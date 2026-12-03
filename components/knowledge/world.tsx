@@ -42,9 +42,12 @@ export function WorldPanel({ projectId, canEdit, characters, world, sources, cou
       {canEdit && (
         <form className="flex flex-col gap-2 border border-line bg-panel-2 p-3" onSubmit={(e) => { e.preventDefault(); s.run(() => kbWorldFollowPrompt({ projectId, prompt: query }), undefined, () => setQuery("")); }}>
           <label className="text-sm font-medium" htmlFor="world-q">Tell me what you want me to look for to inform your world.</label>
+          <p className="text-[11px] text-muted">Separate topics with commas. Following {watches.length} of {WATCH_LIMIT}.</p>
           <textarea id="world-q" className="field min-h-16" value={query} maxLength={1000} onChange={(e) => setQuery(e.target.value)} required
-            placeholder="e.g. AI, semiconductors, the economy, local news and weather for the cities in the story"
-            disabled={watches.length >= WATCH_LIMIT} />
+            placeholder="e.g. AI, semiconductors, the economy, local news and weather for the cities in the story" />
+          {watches.length >= WATCH_LIMIT && (
+            <p role="status" className="text-xs text-warn">The World is following {WATCH_LIMIT} topics, the most it can. Open <b>Manage</b> below and stop one you don&apos;t need to make room.</p>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <button className="btn-primary min-h-10 text-xs" disabled={s.pending || watches.length >= WATCH_LIMIT}>{s.pending ? "Looking…" : "Look"}</button>
             <span className="text-[11px] text-muted">

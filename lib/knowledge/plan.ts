@@ -14,7 +14,8 @@ export interface WatchTopic {
 const WEATHER_WORDS = /^(weather|forecast|forecasts|weather reports?|temperature)$/i;
 
 const LEAD = [
-  /^(please\s+)?(can you\s+|could you\s+)?(find|search( for)?|look( for| up)?|get|follow|show( me)?|track|watch|tell me( about)?|i want( to)?( know)?( about)?|give me)\s+(me\s+)?/i,
+  /^(in addition|additionally|also|plus|as well as|and|&|or|then)\b[,:]?\s*/i,
+  /^(please\s+)?(can you\s+|could you\s+)?(find|search( for)?|look( for| up)?|get|follow|show( me)?|track|watch|monitor|aggregate|collect|gather|compile|bring( in)?|keep up with|tell me( about)?|i want( to)?( know)?( about)?|give me)\s+(me\s+)?/i,
   /^(all\s+)?(the\s+)?(latest\s+|recent\s+)?(news|stories|articles|headlines|updates|information|info)\s*/i,
   /^(about|on|for|regarding|related to|around)\s+/i,
   /^(the\s+following|these|this)\s*:?\s*/i,
@@ -29,11 +30,23 @@ function stripLead(s: string): string {
   return out.replace(/[.!?]+$/, "").trim();
 }
 
+/** A heading such as "Aggregate news about" or "Topics:" leaves nothing (or only a
+ *  preposition) once its lead words are stripped: it isn't a topic. */
+const isHeading = (raw: string, stripped: string) =>
+  !stripped || /^(about|on|for|regarding|around|of|the following|following|topics?|things?|subjects?)$/i.test(stripped)
+  || /\b(about|on|for|regarding|around|of|following)\s*$/i.test(raw.trim()) && stripped.split(/\s+/).length <= 2;
+
+/** "Semiconductor" and "Semiconductors" are the same topic. */
+export const sameTopic = (a: string, b: string) => {
+  const n = (x: string) => x.toLowerCase().trim().split(/\s+/).map((w) => w.replace(/(ies)$/, "y").replace(/(?<=[a-z]{3})s$/, "")).join(" ");
+  return n(a) === n(b);
+};
+
 export function planWatches(prompt: string, cities: string[]): WatchTopic[] {
   const text = stripLead((prompt ?? "").replace(/\r\n?/g, "\n"));
-  const parts = text.split(/[,;\n•]+|:\s+/).map((p) => stripLead(p)).filter(Boolean);
+  const parts = text.split(/[,;\n•]+|:\s+|[.!?]+\s+/).map((raw) => ({ raw, p: stripLead(raw) })).filter(({ raw, p }) => !isHeading(raw, p)).map(({ p }) => p);
   const out: WatchTopic[] = [];
-  const add = (t: WatchTopic) => { if (t.label.length >= 2 && !out.some((x) => x.label.toLowerCase() === t.label.toLowerCase())) out.push({ ...t, label: t.label.slice(0, 200) }); };
+  const add = (t: WatchTopic) => { if (t.label.length >= 2 && !out.some((x) => sameTopic(x.label, t.label))) out.push({ ...t, label: t.label.slice(0, 200) }); };
   for (const part of parts) {
     if (CITY_REF.test(part)) {
       const local = /\b(news|updates|stories|headlines)\b/i.test(part);

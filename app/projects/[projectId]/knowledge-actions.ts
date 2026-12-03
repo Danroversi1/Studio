@@ -9,7 +9,7 @@ import { FetchError, fetchPublic } from "@/lib/knowledge/fetch";
 import { readLinkMeta } from "@/lib/knowledge/link-meta";
 import { identifyFeed, refreshDue, refreshFeed } from "@/lib/knowledge/refresh";
 import { buildWatchFeeds, WATCH_LIMIT } from "@/lib/knowledge/watch";
-import { feedsForTopic, planWatches, type WatchTopic } from "@/lib/knowledge/plan";
+import { feedsForTopic, planWatches, type WatchTopic, sameTopic } from "@/lib/knowledge/plan";
 import { GEOCODE_API, parseGeocode } from "@/lib/knowledge/weather";
 import { supabaseServer } from "@/lib/supabase/server";
 
@@ -267,8 +267,11 @@ export async function kbWorldPlan(input: { projectId: string; prompt: string }):
   ]);
   const places = ((w?.data as { confirmed?: { where?: { value?: { places?: { name: string; kind: string }[] } } } } | null)?.confirmed?.where?.value?.places ?? []);
   const cities = places.filter((p) => p.kind !== "invented" && p.name?.trim()).map((p) => p.name.trim());
-  const used = new Set(((srcs ?? []) as { watch_query: string }[]).map((r) => r.watch_query.toLowerCase())).size;
-  const topics = planWatches(input.prompt, cities);
+  const existing = [...new Set(((srcs ?? []) as { watch_query: string }[]).map((r) => r.watch_query))];
+  const used = new Set(existing.map((q) => q.toLowerCase())).size;
+  // Leave out what she already follows ("Semiconductor" covers "Semiconductors").
+  const topics = planWatches(input.prompt, cities).filter((t) => !existing.some((q) => sameTopic(q, t.label)));
+  if (!topics.length && planWatches(input.prompt, cities).length) return { ok: false, error: "You're already following all of that." };
   if (!topics.length) return { ok: false, error: /cit(y|ies)|places/i.test(input.prompt) && !cities.length
     ? "Your story has no real cities in World & Time yet. Add them there, or type the city names."
     : "Type a few topics, separated by commas (for example: AI, semiconductors, the economy)." };
@@ -280,7 +283,7 @@ export async function kbWorldPlan(input: { projectId: string; prompt: string }):
 export async function kbWorldFollowPrompt(input: { projectId: string; prompt: string }): Promise<R> {
   const plan = await kbWorldPlan(input);
   if (!plan.ok) return plan;
-  if (!plan.free) return { ok: false, error: `You're following ${WATCH_LIMIT} topics already. Stop one first.` };
+  if (!plan.free) return { ok: false, error: `The World is following ${WATCH_LIMIT} topics, the most it can. Open "Manage" below and stop one you don't need, then add the new one.` };
   const sb = await supabaseServer();
   const added: string[] = []; const problems: string[] = []; const skipped: string[] = [];
   for (const topic of plan.topics) {
@@ -309,6 +312,6 @@ export async function kbWorldFollowPrompt(input: { projectId: string; prompt: st
   touch(input.projectId);
   return { ok: true, note: `Now following ${added.join(", ")}. ${total} stories and reports below.`
     + (empty.length ? ` Nothing matched yet for ${empty.join(", ")}.` : "")
-    + (skipped.length ? ` Not added (10-topic limit): ${skipped.join(", ")}.` : "")
+    + (skipped.length ? ` Not added (${WATCH_LIMIT}-topic limit): ${skipped.join(", ")}.` : "")
     + (problems.length ? ` Note: ${problems.join("; ")}.` : "") };
 }

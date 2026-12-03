@@ -6,7 +6,7 @@
 // Checked once a day; each watch keeps only its newest items (see kb_trim_watch).
 import { toPlainText, type FeedItem } from "./feed";
 
-export const WATCH_LIMIT = 10;
+export const WATCH_LIMIT = 30;
 export const PER_SOURCE = 15;
 export const NEWS_SEARCH = "https://news.google.com/rss/search";
 export const HN_SEARCH = "https://hn.algolia.com/api/v1/search_by_date";

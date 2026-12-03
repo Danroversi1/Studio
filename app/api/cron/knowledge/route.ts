@@ -20,7 +20,7 @@ export async function GET(request: Request) {
   const cache: FetchCache = new Map();
   // Society's mood (public US/EU surveys and poll reports): one shared fetch for every film.
   const society = await refreshSociety().catch((e) => ({ error: e instanceof Error ? e.message : "failed" }));
-  const feeds = await refreshDue({ limit: 60, budgetMs: 90_000, cache });
+  const feeds = await refreshDue({ limit: 300, budgetMs: 110_000, cache, concurrency: 6 });
   const films = await scheduledBubbleFilms(12);
   const bubbles: { film: string; ok: boolean; skipped?: boolean; selected?: number; error?: string }[] = [];
   for (const film of films) {

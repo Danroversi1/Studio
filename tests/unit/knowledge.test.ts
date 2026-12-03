@@ -188,3 +188,13 @@ test("World weather: free daily report per city, read without AI", () => {
   assert.ok(w[0].content.startsWith("Now: 61°F (feels like 59°F), overcast, wind 8 mph.\nToday: rain, high 64°F, low 52°F, 70% chance of rain."));
   assert.ok(!Array.isArray(parseWeather("nope", "X")));
 });
+
+test("a sentence with a heading and an 'In addition' becomes clean topics", () => {
+  const t = planWatches("Aggregate news about: AI, Semiconductors, Stocks for major AI, and stock market related major tech companies. In addition, geopolitics and the economy", []);
+  const labels = t.map((x) => x.label);
+  assert.ok(!labels.some((l) => /aggregate|in addition|^and /i.test(l)), labels.join(" | "));
+  assert.ok(labels.includes("Semiconductors"));
+  assert.ok(labels.some((l) => /^stock market related major tech companies$/i.test(l)), labels.join(" | "));
+  assert.ok(labels.some((l) => /geopolitics/i.test(l)));
+  assert.equal(planWatches("semiconductor; Semiconductors", []).length, 1, "singular and plural are one topic");
+});

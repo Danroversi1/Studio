@@ -109,7 +109,7 @@ export async function refreshFeed(sourceId: string, force = false, cache?: Fetch
 }
 
 /** Feeds that are due, oldest first (optionally for one film). Bounded by count and time. */
-export async function refreshDue(opts: { projectId?: string; limit?: number; budgetMs?: number; cache?: FetchCache } = {}): Promise<{ checked: number; ok: number; failed: number }> {
+export async function refreshDue(opts: { projectId?: string; limit?: number; budgetMs?: number; cache?: FetchCache; concurrency?: number } = {}): Promise<{ checked: number; ok: number; failed: number }> {
   const db = supabaseService();
   // Feeds of deleted films are never refreshed.
   let q = db.from("knowledge_sources").select("id, projects!inner(status)").neq("projects.status", "deleted").eq("kind", "feed").is("archived_at", null).is("disconnected_at", null)
@@ -118,12 +118,17 @@ export async function refreshDue(opts: { projectId?: string; limit?: number; bud
   const { data } = await q;
   const started = Date.now();
   let ok = 0, failed = 0, checked = 0;
-  for (const row of data ?? []) {
-    if (Date.now() - started > (opts.budgetMs ?? 45_000)) break;
-    const r = await refreshFeed(String(row.id), false, opts.cache);
-    if (r.skipped) continue;
-    checked++;
-    if (r.ok) ok++; else failed++;
-  }
+  // A few at a time (each is a small public request), so every film's topics fit in the run.
+  const queue = [...(data ?? [])];
+  const worker = async () => {
+    for (let row = queue.shift(); row; row = queue.shift()) {
+      if (Date.now() - started > (opts.budgetMs ?? 45_000)) return;
+      const r = await refreshFeed(String(row.id), false, opts.cache);
+      if (r.skipped) continue;
+      checked++;
+      if (r.ok) ok++; else failed++;
+    }
+  };
+  await Promise.all(Array.from({ length: opts.concurrency ?? 1 }, worker));
   return { checked, ok, failed };
 }
