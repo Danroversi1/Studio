@@ -5,6 +5,20 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  // A password-reset email can bring the person back to any page (Supabase falls back to the
+  // site's main address when the reset page isn't on its allowed list). Wherever the one-time
+  // code lands, hand it to the reset callback so it is used before it expires.
+  const path = request.nextUrl.pathname;
+  if (
+    request.nextUrl.searchParams.has("code") &&
+    !path.startsWith("/api/") &&
+    path !== "/login/reset/callback"
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login/reset/callback";
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
