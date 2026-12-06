@@ -17,6 +17,8 @@ import { saveKnowledgeLink } from "@/app/projects/[projectId]/connect-actions";
 import { PURPOSE_LABEL, TEMPORAL_LABEL, type Purpose, type Temporal } from "@/lib/knowledge/eligibility";
 import { ThumbView } from "@/components/thumb-view";
 import { ItemImpressions, WorldPanel } from "./world";
+import { StoryGroups } from "./story-groups";
+import { headlineOf } from "@/lib/knowledge/stories";
 import { worldSetUp } from "@/app/projects/[projectId]/knowledge-actions";
 import { ROLE_LABEL } from "@/lib/characters/roles";
 import { RoleButtons } from "@/components/characters/role-picker";
@@ -440,11 +442,6 @@ function CharacterStrip({ projectId, canEdit, characters, collections, counts, s
 }
 
 // ---- World: the stories and reports themselves ------------------------------------------
-/** Google News titles end with " - Outlet"; split them so the outlet shows separately. */
-function splitOutlet(title: string): { headline: string; outlet: string | null } {
-  const m = /^(.*\S)\s+[-–—]\s+([^-–—]{2,60})$/.exec(title);
-  return m ? { headline: m[1], outlet: m[2] } : { headline: title, outlet: null };
-}
 function when(iso: string | null): string {
   if (!iso) return "";
   const h = (Date.now() - Date.parse(iso)) / 3_600_000;
@@ -462,6 +459,7 @@ function WorldStories({ projectId, canEdit, items, byId, imp }: {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [limit, setLimit] = useState(40);
+  const [view, setView] = useState<"stories" | "reports">("stories");
   const topicOf = (i: KItem) => byId.get(i.source_id)?.watch_query ?? "Added by you";
   const topics = [...new Set(items.map(topicOf))];
   const latest = (a: KItem, b: KItem) => Date.parse(b.published_at ?? b.retrieved_at) - Date.parse(a.published_at ?? a.retrieved_at);
@@ -499,12 +497,25 @@ function WorldStories({ projectId, canEdit, items, byId, imp }: {
         </div>
       )}
 
-      {stories.length ? (
+      {stories.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="How to read the news">
+          {([["stories", "By story"], ["reports", "Every report"]] as const).map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
+              className={`border px-2 py-1 text-xs ${view === v ? "border-text bg-text text-panel-2" : "border-line hover:border-text"}`}>{label}</button>
+          ))}
+          <span className="text-[11px] text-muted">{view === "stories" ? "Reports about the same thing, together, with who reported it. Grouped by code, no AI." : "Each report by itself, newest first."}</span>
+        </div>
+      )}
+      {view === "stories" && stories.length > 0 ? (
+        <StoryGroups projectId={projectId} canEdit={canEdit}
+          items={stories.map((i) => ({ id: i.id, title: i.title, url: i.url, outlet: i.outlet, published_at: i.published_at, retrieved_at: i.retrieved_at,
+            verification: i.verification, story_key: i.story_key, reaction: byId.get(i.source_id)?.adapter === "hn" }))} />
+      ) : stories.length ? (
         <ul className="flex flex-col divide-y divide-line">
           {stories.slice(0, limit).map((i) => {
             const src = byId.get(i.source_id)!;
             const isHn = src.adapter === "hn";
-            const { headline, outlet } = isHn ? { headline: i.title, outlet: "Hacker News discussion" } : splitOutlet(i.title);
+            const { headline, outlet } = isHn ? { headline: i.title, outlet: "Hacker News discussion" } : headlineOf(i);
             const snippet = i.content && !i.content.toLowerCase().startsWith(headline.toLowerCase().slice(0, 40)) ? i.content.replace(/\nAbout: .*/s, "").slice(0, 280) : "";
             const about = isHn ? /\nAbout: (\S+)/.exec(i.content)?.[1] : null;
             const n = impressionsFor(i.id).length;
@@ -542,7 +553,7 @@ function WorldStories({ projectId, canEdit, items, byId, imp }: {
           })}
         </ul>
       ) : <p className="text-sm text-muted">{items.length ? "Nothing matches." : "Nothing yet. Tell me what to look for above, or add research below."}</p>}
-      {stories.length > limit && <button type="button" className="btn min-h-9 self-start text-xs" onClick={() => setLimit(limit + 40)}>Show more ({stories.length - limit} more)</button>}
+      {view === "reports" && stories.length > limit && <button type="button" className="btn min-h-9 self-start text-xs" onClick={() => setLimit(limit + 40)}>Show more ({stories.length - limit} more)</button>}
       <Status msg={s.msg} />
     </section>
   );

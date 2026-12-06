@@ -315,3 +315,12 @@ export async function kbWorldFollowPrompt(input: { projectId: string; prompt: st
     + (skipped.length ? ` Not added (${WATCH_LIMIT}-topic limit): ${skipped.join(", ")}.` : "")
     + (problems.length ? ` Note: ${problems.join("; ")}.` : "") };
 }
+
+/** Her corrections to how World reports are grouped into stories (plain data, no model). */
+export async function kbItemsStory(input: { projectId: string; itemIds: string[]; mode: "merge" | "split" | "auto" }): Promise<R> {
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("kb_items_story", { p_project: input.projectId, p_items: input.itemIds, p_mode: input.mode });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: input.mode === "merge" ? "Put together as one story." : input.mode === "split" ? "Now its own story." : "Grouped by Studio again." };
+}

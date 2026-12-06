@@ -9,6 +9,7 @@ export interface FeedItem {
   author: string | null;
   published_at: string | null;  // ISO, or null when the feed gives no date (unknown stays unknown)
   content: string;        // plain text summary as provided by the feed (trimmed)
+  outlet?: string | null; // who reported it, when the feed names one per item (RSS <source>, as Google News does)
 }
 export interface ParsedFeed { kind: "rss" | "atom" | "rdf"; title: string; site_url: string | null; items: FeedItem[] }
 
@@ -117,7 +118,8 @@ export function parseFeed(xml: string, opts: { maxItems?: number; maxContent?: n
     const guid = oneLine(child(it, "guid"), 500);
     // Social feeds (e.g. Bluesky, Mastodon) often have no title: use the start of the post.
     const title = rawTitle || (content ? content.replace(/\s+/g, " ").slice(0, 120) : "(untitled)");
-    return { key: guid || url || `${title}|${published ?? ""}`, title, url, author, published_at: published, content };
+    const outlet = oneLine(child(it, "source"), 200) || null;
+    return { key: guid || url || `${title}|${published ?? ""}`, title, url, author, published_at: published, content, outlet };
   });
   return { kind: isRdf ? "rdf" : "rss", title: oneLine(child(chanHead, "title"), 300), site_url: site, items: dedupe(items) };
 }
