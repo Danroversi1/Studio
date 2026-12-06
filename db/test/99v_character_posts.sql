@@ -1,0 +1,49 @@
+-- STUDIO — character posts (carousels): request (budget, access), server-only completion,
+-- edits with version check, approval blocked by failing checks, access.
+\set ON_ERROR_STOP 1
+\pset footer off
+set client_min_messages = warning;
+\set as_dir      'reset role; select tests.claims(''dir'');      set role authenticated;'
+\set as_outsider 'reset role; select tests.claims(''outsider''); set role authenticated;'
+\set as_service  'reset role; select set_config(''request.jwt.claims'', '''', false); set role service_role;'
+\set as_owner    'reset role;'
+
+:as_owner
+delete from tests.results;
+
+:as_dir
+select tests.put('PA', public.create_project('Posts film', 'x'));
+select tests.put('pj', public.create_entity(tests.v('PA'), 'character', 'Jo', '{"summary":"x"}'));
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"k","headline":"h","sources":[]}')$q$, tests.v('PA'), tests.v('pj')), '22023', 'a story needs a report');
+select tests.put('pr', public.post_request(tests.v('PA'), tests.v('pj'), '{"key":"k1","headline":"Storm closes schools","sources":[{"outlets":["AP"],"headline":"Storm closes schools","at":"2026-12-04T10:00:00Z"}]}'));
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"k2","headline":"h","sources":[{"headline":"h"}]}')$q$, tests.v('PA'), tests.v('pj')), 'PT409', 'one post at a time per character');
+select tests.throws(format($q$select public.post_complete(%L, '{}', '[]', '[]', '{}', '{}', 0, 'm')$q$, tests.v('pr')), '42501', 'only the server completes a post');
+
+:as_service
+select tests.put('po', public.post_complete(tests.v('pr'), '{"key":"k1","headline":"Storm closes schools","outlets":["AP"],"sources":[]}',
+  '[{"role":"headline","text":"Storm closes schools"},{"role":"sources","text":"AP"},{"role":"reports","text":"x"},{"role":"consequences","text":"y"},{"role":"follow","text":"z"}]',
+  '[{"id":"outlets","ok":false,"block":true,"message":"Names Reuters"}]', '{"stress":"Tense"}', '{"input_tokens":10,"output_tokens":20}', 0.0123, 'claude-sonnet-5-5'));
+select tests.ok((select status = 'draft' and story_key = 'k1' and jsonb_array_length(slides) = 5 from public.character_posts where id = tests.v('po')), 'draft saved');
+select tests.ok((select status = 'succeeded' from public.agent_runs where id = tests.v('pr')), 'run succeeded');
+select tests.ok((select amount = 0.0123 from public.resource_transactions where agent_run_id = tests.v('pr')), 'cost recorded');
+
+:as_dir
+select tests.throws(format($q$select public.post_decide(%L, %L, 'approved')$q$, tests.v('PA'), tests.v('po')), '22023', 'a failing block check stops approval');
+select tests.throws(format($q$select public.post_edit(%L, %L, '[{"role":"headline","text":"a"}]', '[]', 7)$q$, tests.v('PA'), tests.v('po')), 'PT409', 'a stale edit is refused');
+select tests.ok(public.post_edit(tests.v('PA'), tests.v('po'), '[{"role":"headline","text":"a"},{"role":"sources","text":"b"},{"role":"reports","text":"c"},{"role":"consequences","text":"d"},{"role":"follow","text":"e"}]',
+  '[{"id":"outlets","ok":true,"block":true,"message":"ok"}]', 1) = 2, 'edit saved, version 2');
+select public.post_decide(tests.v('PA'), tests.v('po'), 'approved');
+select tests.ok((select status = 'approved' and decided_by is not null from public.character_posts where id = tests.v('po')), 'approved once checks pass');
+select public.post_edit(tests.v('PA'), tests.v('po'), '[{"role":"headline","text":"a2"},{"role":"sources","text":"b"},{"role":"reports","text":"c"},{"role":"consequences","text":"d"},{"role":"follow","text":"e"}]', '[]', 2);
+select tests.ok((select status = 'draft' from public.character_posts where id = tests.v('po')), 'editing an approved post returns it to draft');
+select tests.throws(format($q$insert into public.character_posts (project_id, character_id, story_key, story, slides, created_by) values (%L, %L, 'k', '{}', '[]', %L)$q$, tests.v('PA'), tests.v('pj'), tests.v('dir')), '42501', 'no direct writes');
+
+:as_outsider
+select tests.ok((select count(*) from public.character_posts where project_id = tests.v('PA')) = 0, 'outsiders see no posts');
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"k3","headline":"h","sources":[{"headline":"h"}]}')$q$, tests.v('PA'), tests.v('pj')), 'PT404', 'outsiders can''t ask for posts');
+select tests.throws(format($q$select public.post_decide(%L, %L, 'rejected')$q$, tests.v('PA'), tests.v('po')), 'PT404', 'outsiders can''t decide');
+
+:as_owner
+select n, label from tests.results where not passed order by n;
+select count(*) filter (where passed) as passed, count(*) filter (where not passed) as failed from tests.results;
+do $$ begin if exists (select 1 from tests.results where not passed) then raise exception 'Character posts test suite FAILED'; end if; end $$;

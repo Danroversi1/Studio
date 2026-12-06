@@ -1,0 +1,51 @@
+// Reads for the Posts desk (as the signed-in user; RLS applies). No model.
+import { supabaseServer } from "../supabase/server";
+import { groupStories, headlineOf, type Story } from "../knowledge/stories";
+import { roleOf, type CastRole } from "../characters/roles";
+import type { Check, Slide, StoryBundle } from "./carousel";
+
+type Db = Awaited<ReturnType<typeof supabaseServer>>;
+
+/** The film's World stories (news reports grouped by code), newest first, plus every outlet seen. */
+export async function loadWorldStories(sb: Db, projectId: string): Promise<{ stories: Story[]; outlets: string[] }> {
+  const { data: world } = await sb.from("knowledge_collections").select("id").eq("project_id", projectId).eq("kind", "world").is("archived_at", null).maybeSingle();
+  if (!world) return { stories: [], outlets: [] };
+  const { data: members } = await sb.from("knowledge_collection_members").select("source_id, item_id").eq("collection_id", world.id);
+  const m = (members ?? []) as { source_id: string | null; item_id: string | null }[];
+  const sourceIds = [...new Set(m.map((x) => x.source_id).filter(Boolean))] as string[];
+  const itemIds = [...new Set(m.map((x) => x.item_id).filter(Boolean))] as string[];
+  if (!sourceIds.length && !itemIds.length) return { stories: [], outlets: [] };
+  const { data: sources } = await sb.from("knowledge_sources").select("id, adapter").eq("project_id", projectId).is("archived_at", null);
+  const adapter = new Map(((sources ?? []) as { id: string; adapter: string | null }[]).map((s) => [s.id, s.adapter]));
+  const or = [sourceIds.length ? `source_id.in.(${sourceIds.join(",")})` : "", itemIds.length ? `id.in.(${itemIds.join(",")})` : ""].filter(Boolean).join(",");
+  const { data: items } = await sb.from("knowledge_items").select("id, source_id, title, url, outlet, published_at, retrieved_at, verification, story_key")
+    .eq("project_id", projectId).is("archived_at", null).or(or)
+    .order("published_at", { ascending: false, nullsFirst: false }).limit(700);
+  const rows = ((items ?? []) as { id: string; source_id: string; title: string; url: string | null; outlet: string | null; published_at: string | null; retrieved_at: string; verification: string; story_key: string | null }[])
+    .filter((i) => adapter.has(i.source_id) && adapter.get(i.source_id) !== "weather");
+  const stories = groupStories(rows.map((i) => ({ ...i, reaction: adapter.get(i.source_id) === "hn" })));
+  const outlets = [...new Set(rows.filter((i) => adapter.get(i.source_id) !== "hn").map((i) => headlineOf(i).outlet).filter(Boolean))] as string[];
+  return { stories, outlets };
+}
+
+export interface PostRow {
+  id: string; character_id: string; story_key: string; story: StoryBundle; slides: Slide[]; checks: Check[];
+  voice: { stress?: string; mood?: string; as_of?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+}
+
+export async function getPostsDesk(projectId: string) {
+  const sb = await supabaseServer();
+  const [{ stories }, { data: chars }, { data: posts }] = await Promise.all([
+    loadWorldStories(sb, projectId),
+    sb.from("entities").select("id, name, metadata").eq("project_id", projectId).eq("kind", "character").is("archived_at", null).neq("status", "archived").order("name"),
+    sb.from("character_posts").select("id, character_id, story_key, story, slides, checks, voice, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(60),
+  ]);
+  const charRows = (chars ?? []) as { id: string; name: string; metadata: Record<string, unknown> | null }[];
+  const { data: profs } = charRows.length
+    ? await sb.from("character_profiles").select("entity_id, confirmed").in("entity_id", charRows.map((c) => c.id))
+    : { data: [] };
+  const voiced = new Set(((profs ?? []) as { entity_id: string; confirmed: Record<string, string> | null }[])
+    .filter((p) => !!(p.confirmed?.writing?.trim() || p.confirmed?.samples?.trim() || p.confirmed?.voice?.trim())).map((p) => p.entity_id));
+  const characters = charRows.map((c) => ({ id: c.id, name: c.name, role: roleOf(c.metadata) as CastRole | null, hasVoice: voiced.has(c.id) }));
+  return { stories: stories.slice(0, 80), characters, posts: (posts ?? []) as PostRow[] };
+}
