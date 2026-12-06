@@ -41,14 +41,46 @@ export function buildMessages(p: MoodPayload) {
   ];
 }
 
-/** Workers AI may answer with a parsed object (JSON mode) or a string holding JSON. */
+/** Pull judgment-shaped objects out of any text, even a cut-off answer. */
+function salvage(text: string): unknown[] {
+  const out: unknown[] = [];
+  for (const m of text.matchAll(/\{[^{}]*"item_key"[^{}]*\}/g)) {
+    try { out.push(JSON.parse(m[0])); } catch { /* skip a broken one */ }
+  }
+  return out;
+}
+
+/** Find the list of judgments in whatever shape the model answered with. */
+function pickList(d: unknown): unknown[] | undefined {
+  if (Array.isArray(d)) return d;
+  if (!d || typeof d !== "object") return undefined;
+  const o = d as Record<string, unknown>;
+  if (Array.isArray(o.judgments)) return o.judgments;
+  for (const k of ["response", "result", "output", "data"]) {
+    const inner = pickList(o[k]);
+    if (inner) return inner;
+  }
+  const arrays = Object.values(o).filter(Array.isArray) as unknown[][];
+  return arrays.length === 1 ? arrays[0] : undefined;
+}
+
+/**
+ * Workers AI may answer with a parsed object (JSON mode), a string holding JSON, JSON wrapped
+ * in prose or code fences, or an answer cut off by the length limit. Read whatever is there;
+ * an empty list means "nothing related" (a quiet day). Undefined only when nothing is readable.
+ */
 export function readAnswer(response: unknown): unknown {
-  if (response && typeof response === "object") return (response as { judgments?: unknown }).judgments;
+  if (response && typeof response === "object") return pickList(response) ?? salvage(JSON.stringify(response));
   if (typeof response !== "string") return undefined;
   const t = response.trim();
-  const a = t.indexOf("{"), b = t.lastIndexOf("}");
-  if (a < 0 || b <= a) return undefined;
-  try { return (JSON.parse(t.slice(a, b + 1)) as { judgments?: unknown }).judgments; } catch { return undefined; }
+  for (const [a, b] of [[t.indexOf("{"), t.lastIndexOf("}")], [t.indexOf("["), t.lastIndexOf("]")]]) {
+    if (a >= 0 && b > a) {
+      try { const list = pickList(JSON.parse(t.slice(a, b + 1))); if (list) return list; } catch { /* try the next shape */ }
+    }
+  }
+  const found = salvage(t);
+  if (found.length) return found;
+  return /judgments/.test(t) || /^\s*[\[{]/.test(t) ? [] : undefined;
 }
 
 export class CloudJudgeError extends Error {
@@ -68,7 +100,7 @@ export async function judgeDay(p: MoodPayload, opts: { env?: Record<string, stri
     method: "POST",
     headers: { Authorization: `Bearer ${env.CLOUDFLARE_AI_TOKEN!.trim()}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      messages: buildMessages(p), max_tokens: 1500, temperature: 0.2,
+      messages: buildMessages(p), max_tokens: 2000, temperature: 0.2,
       ...(withSchema ? { response_format: { type: "json_schema", json_schema: SCHEMA } } : {}),
     }),
     signal: AbortSignal.timeout(45_000),
@@ -86,8 +118,11 @@ export async function judgeDay(p: MoodPayload, opts: { env?: Record<string, stri
     if (e?.code === 4006) throw new CloudJudgeError("Cloudflare's free daily allowance is used up; the rest wait for tomorrow.", true);
     throw new CloudJudgeError(e?.message ? `Cloudflare: ${e.message}` : "Cloudflare didn't answer.");
   }
-  const raw = readAnswer(body.result?.response);
-  if (raw === undefined) throw new CloudJudgeError("The cloud model didn't answer in the expected format.");
+  const raw = readAnswer(body.result?.response ?? body.result);
+  if (raw === undefined) {
+    const peek = JSON.stringify(body.result ?? null).slice(0, 160);
+    throw new CloudJudgeError(`The cloud model didn't answer in the expected format: ${peek}`);
+  }
   return { judgments: cleanJudgments(raw, p), model: `Cloudflare ${model.replace(/^@cf\//, "")}` };
 }
 
@@ -95,31 +130,37 @@ export async function judgeDay(p: MoodPayload, opts: { env?: Record<string, stri
  * Judge a film's waiting days in the cloud, in order, until none are left or time runs out.
  * A day that fails goes back in line (3 tries, then it's a quiet day), like on her computer.
  */
-export async function judgeWaitingInCloud(projectId: string, opts: { budgetMs?: number; maxDays?: number } = {}) {
+export async function judgeWaitingInCloud(projectId: string, opts: { budgetMs?: number; maxDays?: number; workers?: number } = {}) {
   const db = supabaseService();
   const started = Date.now();
   const budget = opts.budgetMs ?? 40_000;
   const max = opts.maxDays ?? 40;
   let judged = 0, failed = 0;
   let error: string | null = null;
-  while (judged + failed < max && Date.now() - started < budget) {
-    const { data: id, error: claimErr } = await db.rpc("mood_claim_cloud", { p_project: projectId });
-    if (claimErr) { error = "Studio couldn't check for moods to judge."; break; }
-    if (!id) break;
-    const { data: m } = await db.from("mood_days").select("character_id, payload").eq("id", id).single();
-    try {
-      const r = await judgeDay(m!.payload as MoodPayload);
-      const { error: e } = await db.rpc("mood_complete_cloud", { p_id: id, p_judgments: r.judgments, p_model: r.model });
-      if (e) throw new CloudJudgeError("Studio couldn't save the judgments.");
-      await settleCharacter(m!.character_id as string);
-      judged++;
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : "Couldn't judge.";
-      await db.rpc("mood_fail_cloud", { p_id: id, p_error: msg });
-      failed++;
-      if (e instanceof CloudJudgeError && e.stopAll) { error = msg; break; }
+  let stop = false;
+  // A few workers side by side: each character's days still go strictly in order (the claim
+  // only offers a character's oldest open day), but different characters are judged at once.
+  const worker = async () => {
+    while (!stop && judged + failed < max && Date.now() - started < budget) {
+      const { data: id, error: claimErr } = await db.rpc("mood_claim_cloud", { p_project: projectId });
+      if (claimErr) { error = "Studio couldn't check for moods to judge."; stop = true; return; }
+      if (!id) return;
+      const { data: m } = await db.from("mood_days").select("character_id, payload").eq("id", id).single();
+      try {
+        const r = await judgeDay(m!.payload as MoodPayload);
+        const { error: e } = await db.rpc("mood_complete_cloud", { p_id: id, p_judgments: r.judgments, p_model: r.model });
+        if (e) throw new CloudJudgeError("Studio couldn't save the judgments.");
+        await settleCharacter(m!.character_id as string);
+        judged++;
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : "Couldn't judge.";
+        await db.rpc("mood_fail_cloud", { p_id: id, p_error: msg });
+        failed++;
+        if (e instanceof CloudJudgeError && e.stopAll) { error = msg; stop = true; return; }
+      }
     }
-  }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, opts.workers ?? 4) }, worker));
   return { judged, failed, error };
 }
 

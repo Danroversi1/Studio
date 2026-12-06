@@ -36,6 +36,11 @@ test("reads answers as objects or as text with JSON inside", () => {
   assert.deepEqual(readAnswer({ judgments: [] }), []);
   assert.deepEqual(readAnswer('Sure! {"judgments":[{"item_key":"k1"}]} done'), [{ item_key: "k1" }]);
   assert.equal(readAnswer("no json"), undefined);
+  assert.deepEqual(readAnswer({ response: { judgments: [1] } }), [1], "nested");
+  assert.deepEqual(readAnswer([{ item_key: "k1" }]), [{ item_key: "k1" }], "a bare list");
+  assert.deepEqual(readAnswer('```json\n{"judgments": []}\n```'), [], "fenced, nothing related");
+  const cut = '{"judgments":[{"item_key":"k1","rule_id":"r1","relation":1,"reason":"a"},{"item_key":"k2","rule_id":"r1","rel';
+  assert.deepEqual(readAnswer(cut), [{ item_key: "k1", rule_id: "r1", relation: 1, reason: "a" }], "a cut-off answer keeps its complete judgments");
 });
 
 test("keeps only judgments about the day's real items and rules", async () => {
