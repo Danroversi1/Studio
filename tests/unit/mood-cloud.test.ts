@@ -20,6 +20,7 @@ test("configured only with both keys", () => {
   assert.equal(cloudJudgeConfigured({}), false);
   assert.equal(cloudJudgeConfigured({ CLOUDFLARE_ACCOUNT_ID: "a" }), false);
   assert.equal(cloudJudgeConfigured(ENV), true);
+  assert.equal(cloudJudgeConfigured({ R2_ACCOUNT_ID: "acc", CLOUDFLARE_AI_TOKEN: "t" }), true, "R2's account ID is the same account");
 });
 
 test("messages match the local Mood Judge: instructions, then data marked as data", () => {

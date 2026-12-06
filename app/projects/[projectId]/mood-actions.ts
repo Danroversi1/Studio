@@ -46,7 +46,7 @@ export async function moodSetJudgeCloud(input: { projectId: string; characterId:
   if (!input.on) { touch(input.projectId, input.characterId); return { ok: true, note: "The cloud no longer judges moods; days wait." }; }
   if (!cloudJudgeConfigured()) {
     touch(input.projectId, input.characterId);
-    return { ok: true, note: "Cloudflare is chosen. Days are judged once CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN are added in Vercel." };
+    return { ok: true, note: "Cloudflare is chosen. Days are judged once CLOUDFLARE_AI_TOKEN is added in Vercel." };
   }
   const r = await judgeWaitingInCloud(input.projectId, { budgetMs: 45_000 });
   touch(input.projectId, input.characterId);

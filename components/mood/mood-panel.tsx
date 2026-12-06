@@ -61,7 +61,7 @@ export function MoodPanel({ projectId, characterId, name, canEdit, m }: { projec
       {m.waiting > 0 && (
         <p className="text-xs text-warn">
           {m.judgeCloud
-            ? <>{m.waiting} day{m.waiting === 1 ? "" : "s"} waiting for Cloudflare{m.cloudReady ? " (judged each morning)" : ": add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN in Vercel to start"}.
+            ? <>{m.waiting} day{m.waiting === 1 ? "" : "s"} waiting for Cloudflare{m.cloudReady ? " (judged each morning)" : ": add CLOUDFLARE_AI_TOKEN in Vercel to start"}.
                 {m.cloudReady && canEdit && <> <button type="button" className="text-accent underline" disabled={pending} onClick={() => run(() => moodJudgeNow({ projectId, characterId }))}>{pending ? "Judging…" : "Judge now"}</button></>}</>
             : m.judge ? `${m.waiting} day${m.waiting === 1 ? "" : "s"} waiting for ${m.judge.name} to judge (last seen ${ago(m.judge.lastSeen)}). Days are judged when that computer is on and the Mood Judge is running.`
             : `${m.waiting} day${m.waiting === 1 ? "" : "s"} waiting: choose who judges moods below.`}

@@ -4,7 +4,7 @@
 // Cloudflare's daily allowance; no Anthropic or OpenAI call. Never imported by the daily
 // refresh or the routine paths (tests/unit/no-model-calls.test.ts).
 import { supabaseService } from "../supabase/server";
-import { cloudJudgeConfigured } from "./cloud-config";
+import { cloudAccountId, cloudJudgeConfigured } from "./cloud-config";
 import { JUDGE_INSTRUCTIONS } from "./judge";
 import { settleCharacter } from "./run";
 import { cleanJudgments, type Judgment, type MoodPayload } from "./score";
@@ -61,9 +61,9 @@ type Fetch = typeof fetch;
 export async function judgeDay(p: MoodPayload, opts: { env?: Record<string, string | undefined>; fetchImpl?: Fetch } = {}): Promise<{ judgments: Judgment[]; model: string }> {
   const env = opts.env ?? process.env;
   const f = opts.fetchImpl ?? fetch;
-  if (!cloudJudgeConfigured(env)) throw new CloudJudgeError("Cloudflare isn't connected yet (CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN in Vercel).", true);
+  if (!cloudJudgeConfigured(env)) throw new CloudJudgeError("Cloudflare isn't connected yet (add CLOUDFLARE_AI_TOKEN in Vercel).", true);
   const model = env.CLOUDFLARE_AI_MODEL?.trim() || CLOUD_MODEL_DEFAULT;
-  const url = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(env.CLOUDFLARE_ACCOUNT_ID!.trim())}/ai/run/${model}`;
+  const url = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(cloudAccountId(env))}/ai/run/${model}`;
   const call = (withSchema: boolean) => f(url, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.CLOUDFLARE_AI_TOKEN!.trim()}`, "Content-Type": "application/json" },
