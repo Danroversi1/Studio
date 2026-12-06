@@ -2,6 +2,7 @@
 // Script desk: scenes from the outline, proposed dialogue and her decisions. Proposals sit
 // beside her script; accepting writes a new revision and changes only that scene.
 import { ActionStatus as Status, useAction as useRun } from "@/components/use-action";
+import { STRESS_LEVELS, STRESS_LEVEL_LABEL } from "@/lib/characters/state";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { acceptDialogue, cancelDialogue, checkDialogueResearch, continueDrafts, decideDialogue, developDialogue, pinSceneResearch, reviewDialogue, saveAutoDraft } from "@/app/projects/[projectId]/dialogue-actions";
@@ -10,7 +11,7 @@ import type { ProposalView } from "@/lib/dialogue/data";
 import { renderElements, type DialogueElement } from "@/lib/dialogue/scenes";
 
 interface SceneRow { key: string; heading: string; beatId: string | null; beatNumber: number | null; beatText: string | null; characters: string[]; text: string }
-interface Ctx { scene_key: string; story_date: string | null; story_date_note: string | null; objectives: Record<string, string>; runtime_seconds: number | null; tone: string | null; pinned_snapshot_id: string | null }
+interface Ctx { scene_key: string; story_date: string | null; story_date_note: string | null; objectives: Record<string, string>; runtime_seconds: number | null; tone: string | null; pinned_snapshot_id: string | null; states?: Record<string, string> | null }
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   queued: { label: "Queued", cls: "border-line text-muted" }, drafting: { label: "Drafting…", cls: "border-warn text-warn" },
@@ -145,12 +146,13 @@ function SceneSetup({ projectId, canEdit, scene, ctx, characters }: { projectId:
   const [obj, setObj] = useState<Record<string, string>>(ctx?.objectives ?? {});
   const [secs, setSecs] = useState(ctx?.runtime_seconds ? String(ctx.runtime_seconds) : "");
   const [tone, setTone] = useState(ctx?.tone ?? "");
+  const [feel, setFeel] = useState<Record<string, string>>(ctx?.states ?? {});
   return (
     <details className="border border-line bg-panel-2 p-3" open={!ctx}>
       <summary className="cursor-pointer list-none text-xs font-semibold">Scene setup: story time, objectives, length</summary>
       <form className="mt-3 flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); s.run(() => saveSceneContext({ projectId, sceneKey: scene.key, data: {
         beat_id: scene.beatId ?? "", story_date: date, story_date_note: dateNote, objectives: Object.fromEntries(Object.entries(obj).filter(([, v]) => v.trim())),
-        runtime_seconds: secs, tone } }), "Scene setup saved."); }}>
+        runtime_seconds: secs, tone, states: Object.fromEntries(Object.entries(feel).filter(([, v]) => v)) } }), "Scene setup saved."); }}>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-[auto_1fr]">
           <label className="text-xs text-muted">Story date (in the story&apos;s world)
             <input type="date" className="field mt-1" value={date} disabled={!canEdit} onChange={(e) => setDate(e.target.value)} />
@@ -165,6 +167,22 @@ function SceneSetup({ projectId, canEdit, scene, ctx, characters }: { projectId:
             <input className="field mt-1" value={obj[c.id] ?? ""} maxLength={600} disabled={!canEdit} onChange={(e) => setObj({ ...obj, [c.id]: e.target.value })} />
           </label>
         ))}
+        {inScene.length > 0 && (
+          <fieldset className="flex flex-col gap-1.5 border-t border-line pt-2">
+            <legend className="text-xs font-medium text-text">How stressed is each character in this scene?</legend>
+            <p className="text-[11px] text-muted">Stress changes how they talk. &ldquo;As tracked&rdquo; uses their state from World &amp; Time on this scene&apos;s story date. Choosing a level here is for this scene only; it never changes their tracked state.</p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {inScene.map((c) => (
+                <label key={c.id} className="text-xs text-muted">{c.name}
+                  <select className="field mt-1" value={feel[c.id] ?? ""} disabled={!canEdit} onChange={(e) => setFeel({ ...feel, [c.id]: e.target.value })}>
+                    <option value="">As tracked</option>
+                    {STRESS_LEVELS.map((l) => <option key={l} value={l}>{STRESS_LEVEL_LABEL[l]}</option>)}
+                  </select>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         {!inScene.length && <p className="text-xs text-muted">No characters found in this scene yet.</p>}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <label className="text-xs text-muted">Length in seconds (optional)
@@ -233,7 +251,7 @@ function Proposal({ projectId, canEdit, aiReady, scene, p, pinned, scriptVersion
     return m;
   }, [p.result]);
   const prov = p.provenance as { model?: string; provider?: string; location?: string; workflow_version?: string; outline?: { beat_number?: number; beat_hash?: string } | null;
-    characters?: { name: string; profile_version: number }[]; retrieved_item_ids?: string[]; cost_usd?: number; story_date?: string | null; script_version_id?: string; pinned_snapshot_id?: string | null };
+    characters?: { name: string; profile_version: number; state?: { stress: string; source: string; as_of: string; shift_by: string } | null }[]; retrieved_item_ids?: string[]; cost_usd?: number; story_date?: string | null; script_version_id?: string; pinned_snapshot_id?: string | null };
 
   function accept(mode: "all" | "adopt") {
     if (scriptDirty()) { s.setMsg({ kind: "error", text: "You have unsaved changes in the script above. Save or undo them first, so nothing is lost." }); return; }
@@ -406,6 +424,9 @@ function Proposal({ projectId, canEdit, aiReady, scene, p, pinned, scriptVersion
           <dt className="text-muted">Outline</dt><dd>{prov.outline ? `Beat ${prov.outline.beat_number} (version ${String(prov.outline.beat_hash).slice(0, 8)})` : "Not from an outline beat"}</dd>
           <dt className="text-muted">Story date</dt><dd>{prov.story_date ?? "unknown"}</dd>
           <dt className="text-muted">Characters</dt><dd>{(prov.characters ?? []).map((c) => `${c.name} (profile v${c.profile_version})`).join(", ") || "—"}</dd>
+          <dt className="text-muted">Written while</dt><dd>{(prov.characters ?? []).some((c) => c.state !== undefined)
+            ? (prov.characters ?? []).map((c) => c.state ? `${c.name}: ${c.state.stress}${c.state.source === "scene" ? " (set for this scene)" : ` (tracked, ${c.state.as_of})`}${c.state.shift_by === "director" ? ", your voice notes" : ""}` : `${c.name}: not tracked`).join(" · ")
+            : "Drafted before stress shaped voices"}</dd>
           <dt className="text-muted">Research</dt><dd>{(prov.retrieved_item_ids ?? []).length} items · snapshot {p.snapshot_id?.slice(0, 8)}{prov.pinned_snapshot_id ? " (pinned)" : ""}</dd>
           <dt className="text-muted">Script revision</dt><dd>{prov.script_version_id?.slice(0, 8) ?? "—"}</dd>
           {typeof prov.cost_usd === "number" && <><dt className="text-muted">Cost</dt><dd>${prov.cost_usd.toFixed(4)} from the film&apos;s AI budget</dd></>}

@@ -12,10 +12,12 @@ import { latestScript, outlineBeats } from "../knowledge/connect-data";
 import { renderWorld, toWorld } from "../world";
 import { runtimeInfo } from "../runtime";
 import { titleCase } from "../scene-plan";
+import { roleOf } from "../characters/roles";
+import { isStressLevel, loadStates, type VoiceState } from "../characters/state";
 import { supabaseServer } from "../supabase/server";
 import { currentDialogue, sceneFrame, sceneSignature, splitScenes } from "./scenes";
 
-export const WORKFLOW_VERSION = "scene-develop-v3";
+export const WORKFLOW_VERSION = "scene-develop-v4";
 type Sb = Awaited<ReturnType<typeof supabaseServer>>;
 
 export interface ResearchRef { item_id: string; version: number; title: string; source: string; date: string | null; excerpt: string; use: Use; reason: string; collection: string }
@@ -26,6 +28,8 @@ export interface Perspective {
   impressions: { item_id: string; title: string; text: string }[];
   /** What they can know on the current story day (Knowledge Timeline). */
   knowledge?: string;
+  /** How they're doing at this point (stress shapes their voice); null when their feelings aren't tracked. */
+  state?: VoiceState | null;
 }
 export interface DialogueRequest {
   scene_key: string; heading: string; beat: { id: string; part: string; index: number; text: string; hash: string } | null;
@@ -54,7 +58,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
 
   const [beats, { data: ctx }, { data: chars }, { data: project }, { data: notes }, { data: world }, { data: board }] = await Promise.all([
     outlineBeats(sb, projectId),
-    sb.from("scene_contexts").select("story_date, story_date_note, objectives, runtime_seconds, tone, pinned_snapshot_id").eq("project_id", projectId).eq("scene_key", sceneKey).maybeSingle(),
+    sb.from("scene_contexts").select("story_date, story_date_note, objectives, runtime_seconds, tone, pinned_snapshot_id, states").eq("project_id", projectId).eq("scene_key", sceneKey).maybeSingle(),
     sb.from("entities").select("id, name").eq("project_id", projectId).eq("kind", "character").is("archived_at", null).neq("status", "archived"),
     sb.from("projects").select("runtime:settings->>runtime").eq("id", projectId).single(),
     sb.from("story_notebook").select("kind, body, status").eq("project_id", projectId).eq("kind", "decision").neq("status", "archived").limit(40),
@@ -84,6 +88,15 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
   ]);
   const objectives = ((ctx?.objectives ?? {}) as Record<string, string>);
   const storyDate = (ctx?.story_date as string | null) ?? null;
+  // How each tracked character is doing at this point in the story (or as she set it for this scene).
+  const sceneStates = ((ctx as { states?: Record<string, unknown> } | null)?.states ?? {}) as Record<string, unknown>;
+  const { data: roleRows } = ids.length ? await sb.from("entities").select("id, metadata").in("id", ids) : { data: [] };
+  const states = await loadStates(sb, projectId, people.map((p) => {
+    const prof = ((profiles ?? []) as { entity_id: string; confirmed: Record<string, string> }[]).find((x) => x.entity_id === p.id);
+    const ov = sceneStates[p.id];
+    return { id: p.id, role: roleOf(((roleRows ?? []) as { id: string; metadata: Record<string, unknown> | null }[]).find((r) => r.id === p.id)?.metadata ?? null),
+      stressVoice: prof?.confirmed?.stress_voice, pressure: prof?.confirmed?.pressure, override: isStressLevel(ov) ? ov : null };
+  }), { storyDate });
   const order = beats.map((b) => b.id);
   const sceneTime = { story_date: storyDate, beat_id: beat?.id ?? null };
 
@@ -169,7 +182,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
     }
     allRefs.push(...research);
     perspectives.push({ id: p.id, name: p.name, description: desc.slice(0, 1500), profile_version: prof?.version ?? 0,
-      confirmed: prof?.confirmed ?? {}, objective: objectives[p.id] ?? "", research, impressions, knowledge: renderForCharacter(tl, p.id).slice(0, 4000) });
+      confirmed: prof?.confirmed ?? {}, objective: objectives[p.id] ?? "", research, impressions, knowledge: renderForCharacter(tl, p.id).slice(0, 4000), state: states.get(p.id) ?? null });
   }
 
   const { data: storyEnt } = await sb.from("entities").select("id").eq("project_id", projectId).eq("kind", "story").limit(1).maybeSingle();
@@ -200,7 +213,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
   };
   const fingerprint = hash(JSON.stringify({
     w: WORKFLOW_VERSION, s: request.scene_signature, b: beat?.hash ?? null, d: storyDate, ctx: [objectives, request.runtime_seconds, request.tone, request.story_date_note],
-    c: perspectives.map((p) => [p.id, p.profile_version, p.objective, p.research.map((r) => [r.item_id, r.version, r.use]), p.impressions.map((i) => [i.item_id, i.text])]),
+    c: perspectives.map((p) => [p.id, p.profile_version, p.objective, p.research.map((r) => [r.item_id, r.version, r.use]), p.impressions.map((i) => [i.item_id, i.text]), p.state ? [p.state.stress_level, p.state.mood, p.state.shift] : null]),
     canon: hash(JSON.stringify(request.canon)), n: request.director_note, p: parent?.id ?? null,
     ...(opts.events?.length ? { e: opts.events.map((e) => [e.id, e.version]) } : {}),
   }));

@@ -10,6 +10,8 @@ export interface KItem {
   id: string; source_id: string; title: string; url: string | null; author: string | null; published_at: string | null;
   retrieved_at: string; content: string; content_status: string; version: number; director_note: string | null;
   verification: string; verification_note: string | null; updated_at: string; pinned?: boolean;
+  /** Who reported it (news items). */ outlet?: string | null;
+  /** Her grouping correction: "merge:<id>" (same story as others with this key) or "solo:<id>" (its own story). */ story_key?: string | null;
 }
 export interface KCollection { id: string; name: string; description: string | null; character_id?: string | null; kind?: string }
 export interface KMember { collection_id: string; source_id: string | null; item_id: string | null }
