@@ -57,7 +57,16 @@ select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"d1","h
 update public.agent_runs set created_at = now() - interval '10 minutes' where project_id = tests.v('PA');
 :as_dir
 select tests.put('dr', public.post_request(tests.v('PA'), tests.v('pj'), '{"key":"d1","headline":"h","sources":[{"headline":"h"}]}', 'dialogue', tests.v('pk')));
+-- Up to four characters, all different, only in news carousels
+select tests.put('pl', public.create_entity(tests.v('PA'), 'character', 'Lee', '{"summary":"x"}'));
+select tests.put('pm', public.create_entity(tests.v('PA'), 'character', 'Max', '{"summary":"x"}'));
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"d2","headline":"h","sources":[{"headline":"h"}]}', 'conversation', %L, array[%L]::uuid[])$q$, tests.v('PA'), tests.v('pl'), tests.v('pm'), tests.v('pj')), '22023', 'only news carousels take more characters');
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"d2","headline":"h","sources":[{"headline":"h"}]}', 'dialogue', %L, array[%L]::uuid[])$q$, tests.v('PA'), tests.v('pl'), tests.v('pm'), tests.v('pl')), '22023', 'the same character twice is refused');
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"d2","headline":"h","sources":[{"headline":"h"}]}', 'dialogue', %L, array[%L, %L, %L]::uuid[])$q$, tests.v('PA'), tests.v('pl'), tests.v('pm'), tests.v('pj'), tests.v('pk'), tests.v('PA')), '22023', 'four characters at most');
+select tests.put('d4', public.post_request(tests.v('PA'), tests.v('pl'), '{"key":"d2","headline":"h","sources":[{"headline":"h"}]}', 'dialogue', tests.v('pm'), array[tests.v('pj'), tests.v('pk')]::uuid[]));
 :as_service
+select tests.put('dp4', public.post_complete(tests.v('d4'), '{"key":"d2","headline":"h","outlets":[],"sources":[]}', '[{"role":"hook","text":"a"}]', '[]', '{}', '{}', 0.05, 'gpt-6.2-sol + claude-sonnet-5-5'));
+select tests.ok((select extra_ids = array[tests.v('pj'), tests.v('pk')]::uuid[] and partner_id = tests.v('pm') from public.character_posts where id = tests.v('dp4')), 'four-character carousel keeps its cast');
 select tests.put('dp', public.post_complete(tests.v('dr'), '{"key":"d1","headline":"h","outlets":[],"sources":[]}', '[{"role":"hook","text":"a"}]', '[]', '{"caption":"old","trail":[{"step":"Draft"}]}', '{"input_tokens":10,"output_tokens":5}', 0.05, 'gpt-6.2-sol + claude-sonnet-5-5'));
 :as_dir
 select public.post_set_caption(tests.v('PA'), tests.v('dp'), '{"caption":"new caption","alt_text":["Slide 1"]}');

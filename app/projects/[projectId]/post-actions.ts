@@ -49,11 +49,13 @@ type Format = "carousel" | "conversation" | "dialogue";
 
 /** A character writes a carousel, or two characters talk, about one World story (or one she typed in). */
 export async function writePost(input: { projectId: string; characterId: string; storyKey?: string | null; manual?: ManualStory | null; notes?: string;
-  format?: Format; partnerId?: string | null; deep?: boolean; direction?: string }): Promise<R> {
+  format?: Format; partnerId?: string | null; extraIds?: string[]; deep?: boolean; direction?: string }): Promise<R> {
   if (!aiConfigured()) return { ok: false, error: "Writing posts isn't set up on this server." };
   const format: Format = input.format === "conversation" || input.format === "dialogue" ? input.format : "carousel";
   const pair = format !== "carousel";
   if (pair && (!input.partnerId || input.partnerId === input.characterId)) return { ok: false, error: "Choose a second character for the conversation." };
+  // News carousels take two to four characters, all different.
+  const extraIds = format === "dialogue" ? [...new Set((input.extraIds ?? []).filter(Boolean))].filter((id) => id !== input.characterId && id !== input.partnerId).slice(0, 2) : [];
   // The setup boundary: without a key on the server, nothing is sent anywhere.
   if (format === "dialogue" && !openaiConfigured()) return { ok: false, error: "OpenAI isn't connected yet. Add OPENAI_API_KEY to the server's environment variables (Vercel), then redeploy." };
   const sb = await supabaseServer();
@@ -69,16 +71,23 @@ export async function writePost(input: { projectId: string; characterId: string;
   if (!a) return { ok: false, error: "Character not found." };
   const b = pair ? await loadWho(sb, input.projectId, input.partnerId!, story, stories) : null;
   if (pair && !b) return { ok: false, error: "The second character wasn't found." };
+  const extras = [];
+  for (const id of extraIds) {
+    const w = await loadWho(sb, input.projectId, id, story, stories);
+    if (!w) return { ok: false, error: "One of the characters wasn't found." };
+    extras.push(w);
+  }
   const related = a.context.related_world_stories;
   const notes = (input.notes ?? "").trim().slice(0, 1500);
   const bundle: StoryBundle = { ...(manual ?? bundleOf(picked!)), related, ...(notes ? { source_notes: notes } : {}) };
   const { data: runId, error } = await sb.rpc("post_request", { p_project: input.projectId, p_character: input.characterId, p_story: bundle,
-    p_format: format, p_partner: b?.id ?? null });
+    p_format: format, p_partner: b?.id ?? null, p_extra: extras.map((w) => w.id) });
   if (error) return fail(error);
   const known = [...new Set([...outlets, ...bundle.outlets])];
   // How the two are connected on the Connections desk.
-  const between = b ? a.context.connections.filter((c) => c.includes(b.name)) : [];
-  const r = format === "dialogue" && b ? await runDuet(String(runId), { a, b, between, bundle, knownOutlets: known, direction: input.direction })
+  const castAll = b ? [a, b, ...extras] : [a];
+  const between = [...new Set(castAll.flatMap((w) => w.context.connections.filter((c) => castAll.some((o) => o.id !== w.id && c.includes(o.name)))))].slice(0, 12);
+  const r = format === "dialogue" && b ? await runDuet(String(runId), { cast: castAll, between, bundle, knownOutlets: known, direction: input.direction })
     : b ? await runConversation(String(runId), { a, b, bundle, knownOutlets: known, between, deep: !!input.deep })
     : await runPost(String(runId), { name: a.name, description: a.description, profile: a.profile, bundle, knownOutlets: known, state: a.state, context: a.context });
   touch(input.projectId);
@@ -98,12 +107,13 @@ export async function editPost(input: { projectId: string; postId: string; texts
     // Slides, then the caption as the last text. The news slide is rebuilt by code, never edited.
     const old = post.slides as DuetSlide[];
     if (input.texts.length !== old.length + 1) return { ok: false, error: "The carousel changed. Reload and try again." };
-    slides = old.map((t, i) => (t.role === "news" ? t : { ...t, text: text(i) }));
+    slides = old.map((t, i) => (t.role === "news" ? t : { ...t, text: text(i) }));   // a legacy news slide stays as built
     const typed = text(old.length).replace(FICTION_LABEL, "").trim();
     const story = post.story as StoryBundle;
     const caption = typed.includes("Source: ") ? `${typed}${typed.includes(FICTION_LABEL) ? "" : `\n\n${FICTION_LABEL}`}` : buildCaption(typed, story, DEFAULT_CTA);
-    checks = checkDuet(slides, caption, story, [...outlets, ...story.outlets]);
-    const voice = { ...((post.voice ?? {}) as Record<string, unknown>), caption, alt_text: altText(slides) };
+    const v = (post.voice ?? {}) as { cast?: string[]; source_note?: string };
+    checks = checkDuet(slides, caption, story, [...outlets, ...story.outlets], v.cast);
+    const voice = { ...((post.voice ?? {}) as Record<string, unknown>), caption, alt_text: altText(slides, v.source_note) };
     const { error: ve } = await sb.rpc("post_set_caption", { p_project: input.projectId, p_post: input.postId, p_voice: voice });
     if (ve) return fail(ve);
   } else if (post.format === "conversation") {

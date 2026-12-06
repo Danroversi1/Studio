@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { groupStories } from "../../lib/knowledge/stories";
 import { blocked, bundleOf } from "../../lib/posts/carousel";
-import { altText, assembleDuet, buildCaption, checkDuet, duetText, FICTION_LABEL, manualBundle, newsSlide, readCritique, readDraft } from "../../lib/posts/duet";
+import { altText, assembleDuet, buildCaption, checkDuet, duetText, FICTION_LABEL, manualBundle, readCritique, readDraft, sourceLine } from "../../lib/posts/duet";
 import { packet, type PostContext } from "../../lib/posts/correlate";
 import { errorKind, openaiConfigured, openaiCostUsd, openaiSettings, openaiText, OpenAIError, outputText } from "../../lib/ai/openai";
 
@@ -12,40 +12,62 @@ const T = "2026-12-04T10:00:00Z";
 const item = (id: string, title: string, outlet: string) => ({ id, title: `${title} - ${outlet}`, url: null, outlet, published_at: T, retrieved_at: T });
 const b = bundleOf(groupStories([item("a", "Jensen Huang lost his security clearance, official says", "The Hill"), item("b", "Jensen Huang lost his security clearance, official says", "NBC News"),
   item("c", "Official: Jensen Huang security clearance lost, not reinstated", "CBS News")])[0]);
-const J = { id: "j", name: "Johnny" }, A = { id: "a", name: "Armand" };
-const DRAFT = { hook: "A clearance is a promise. Who was it made to?", lines: [
+const J = { id: "j", name: "Johnny" }, A = { id: "a", name: "Armand" }, I = { id: "i", name: "Ilya" };
+const DRAFT = { hook: "The person who runs the world's AI chip supply just lost access to the government's most sensitive labs.",
+  context: ["Nvidia's CEO held a Q-level security clearance, the kind that opens Energy Department nuclear labs. It ended when he resigned in November and wasn't restored when he returned as CEO.",
+    "Clearance holders must report close foreign contacts. He has said it was active during an affair with a woman suspected of links to Chinese intelligence."],
+  lines: [
   { speaker: "A", text: "Everyone reads this as a scandal. I read it as a control that worked exactly as designed, which should worry us more." },
-  { speaker: "B", text: "Worked? He ran the supply line for the whole field." },
+  { speaker: "B", text: "Worked? It caught him after he'd already left." },
   { speaker: "A", text: "And nobody priced that in. Including me." },
   { speaker: "B", text: "You signed your release with less." }],
   question: "When access is the product, who audits the person holding it?", caption: "Two people who build the thing, arguing about who gets to hold the keys.",
-  goals: { A: "get Armand to admit the risk is structural", B: "keep the launch from being questioned" }, turn: "Line 4: Armand makes it personal." };
+  cast: [{ speaker: "A", purpose: "the safety researcher who sees the pattern", goal: "get Armand to admit the risk is structural" }, { speaker: "B", purpose: "the ambitious executive", goal: "keep the launch from being questioned" }],
+  tension: "Whether trust in individuals can carry the weight of access to frontier compute.", turn: "Line 4: Armand makes it personal." };
 
-test("reads a draft and assembles hook, code-built news slide, lines, question", () => {
+test("reads a draft and assembles hook, context, lines, question", () => {
   const d = readDraft(`Here you go: ${JSON.stringify(DRAFT)}`)!;
-  const s = assembleDuet(d, b, J, A);
-  assert.deepEqual(s.map((x) => x.role), ["hook", "news", "line", "line", "line", "line", "question"]);
+  const s = assembleDuet(d, [J, A]);
+  assert.deepEqual(s.map((x) => x.role), ["hook", "context", "context", "line", "line", "line", "line", "question"]);
   assert.deepEqual(s.filter((x) => x.role === "line").map((x) => x.name), ["Johnny", "Armand", "Johnny", "Armand"]);
-  assert.equal(s[1].text, newsSlide(b));
-  assert.match(s[1].text, /Source: .*first reported Dec 4, 2026\. Reported by several outlets\./);
+  assert.match(sourceLine(b), /^Source: .*first reported Dec 4, 2026\. Reported by several outlets\.$/);
   const caption = buildCaption(d.caption, b, "Follow for more.");
   assert.ok(caption.includes(FICTION_LABEL) && caption.includes("Source: ") && caption.endsWith("Follow for more."));
-  const c = checkDuet(s, caption, b, ["The Hill", "NBC News", "CBS News", "Reuters"]);
+  const c = checkDuet(s, caption, b, ["The Hill", "NBC News", "CBS News", "Reuters"], ["j", "a"]);
   assert.equal(c.filter((x) => !x.ok).length, 0, JSON.stringify(c.filter((x) => !x.ok)));
-  assert.match(altText(s)[2], /^Slide 3 of 7\. Johnny says: /);
-  assert.match(duetText(s, caption), /— Caption —[\s\S]*— Alt text —/);
+  const alt = altText(s, sourceLine(b));
+  assert.match(alt[1], /^Slide 2 of 8\. Context: Nvidia/);
+  assert.match(alt[2], /Source: /, "the source line is read with the last context slide");
+  assert.match(alt[3], /^Slide 4 of 8\. Johnny says: /);
+  assert.match(duetText(s, caption, sourceLine(b)), /Slide 2 · Context[\s\S]*\[source line\] Source:[\s\S]*— Caption —[\s\S]*— Alt text —/);
+  assert.equal(d.cast[0].purpose, "the safety researcher who sees the pattern");
+});
+
+test("three or four characters; everyone selected must speak", () => {
+  const three = { ...DRAFT, lines: [...DRAFT.lines, { speaker: "C", text: "You're both assuming the lab was the risk. Follow the export licenses." }],
+    cast: [...DRAFT.cast, { speaker: "C", purpose: "the outside researcher who changes the frame", goal: "move the debate to exports" }] };
+  const d = readDraft(JSON.stringify(three), 3)!;
+  const s = assembleDuet(d, [J, A, I]);
+  assert.deepEqual([...new Set(s.filter((x) => x.role === "line").map((x) => x.name))], ["Johnny", "Armand", "Ilya"]);
+  const cap = buildCaption(d.caption, b, "Follow.");
+  assert.equal(blocked(checkDuet(s, cap, b, [], ["j", "a", "i"])), false);
+  assert.equal(readDraft(JSON.stringify(DRAFT), 3), null, "a selected character who never speaks is a broken draft");
+  const two = assembleDuet(readDraft(JSON.stringify(DRAFT))!, [J, A]);
+  assert.equal(checkDuet(two, cap, b, [], ["j", "a", "i"]).find((x) => x.id === "cast")!.ok, false);
 });
 
 test("rejects drafts with the wrong shape", () => {
   assert.equal(readDraft(JSON.stringify({ ...DRAFT, lines: DRAFT.lines.slice(0, 2) })), null);
-  assert.equal(readDraft(JSON.stringify({ ...DRAFT, lines: [...DRAFT.lines, { speaker: "C", text: "x" }] })), null);
+  assert.equal(readDraft(JSON.stringify({ ...DRAFT, lines: [...DRAFT.lines, { speaker: "C", text: "x" }] })), null, "C isn't selected in a pair");
   assert.equal(readDraft(JSON.stringify({ ...DRAFT, hook: "" })), null);
+  assert.equal(readDraft(JSON.stringify({ ...DRAFT, context: [] })), null, "context comes before any dialogue");
+  assert.equal(readDraft(JSON.stringify({ ...DRAFT, context: ["a", "b", "c", "d"] })), null, "three context slides at most");
 });
 
 test("checks block promotion, unreported outlets, one voice only, a missing fiction label", () => {
   const d = readDraft(JSON.stringify(DRAFT))!;
   const cap = buildCaption(d.caption, b, "Follow.");
-  const mk = (lines: { speaker: string; text: string }[]) => assembleDuet({ ...d, lines: lines as typeof d.lines }, b, J, A);
+  const mk = (lines: { speaker: string; text: string }[]) => assembleDuet({ ...d, lines: lines as typeof d.lines }, [J, A]);
   assert.equal(blocked(checkDuet(mk([...DRAFT.lines.slice(0, 3), { speaker: "B", text: "Follow us for more." }]), cap, b, [])), true);
   assert.equal(blocked(checkDuet(mk([{ speaker: "A", text: "Reuters has it differently." }, ...DRAFT.lines.slice(1)]), cap, b, ["Reuters"])), true);
   assert.equal(blocked(checkDuet(mk(DRAFT.lines.map((l) => ({ ...l, speaker: "A" }))), cap, b, [])), true);
@@ -53,12 +75,15 @@ test("checks block promotion, unreported outlets, one voice only, a missing fict
   const flat = checkDuet(mk(DRAFT.lines.map((l, i) => ({ ...l, text: i ? "Exactly, it is reportedly unconfirmed, allegedly." : l.text }))), cap, b, []);
   assert.equal(flat.find((x) => x.id === "agreement")!.ok, false);
   assert.equal(flat.find((x) => x.id === "caveats")!.ok, false);
+  const ctxOutlet = assembleDuet({ ...d, context: ["Reuters says the clearance was revoked."] }, [J, A]);
+  assert.equal(blocked(checkDuet(ctxOutlet, cap, b, ["Reuters"])), true, "context slides are checked too");
 });
 
 test("Claude's critique: revise only with a brief; scores are bounded", () => {
-  const c = readCritique(JSON.stringify({ verdict: "revise", scores: { fidelity: 9, conversation: 2 }, notes: ["Line 2 could be anyone."], revision_brief: "Make line 2 Armand's." }))!;
+  const c = readCritique(JSON.stringify({ verdict: "revise", scores: { context: 2, fidelity: 9, conversation: 2 }, notes: ["Line 2 could be anyone."], revision_brief: "Make line 2 Armand's." }))!;
   assert.equal(c.verdict, "revise");
   assert.equal(c.scores.fidelity, 5);
+  assert.equal(c.scores.context, 2);
   assert.equal(c.scores.tension, 3);
   assert.equal(readCritique(JSON.stringify({ verdict: "revise", notes: [], revision_brief: "" }))!.verdict, "approve");
 });

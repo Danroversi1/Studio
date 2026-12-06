@@ -7,7 +7,7 @@ import { decidePost, editPost, writePost } from "@/app/projects/[projectId]/post
 import { STANDING_LABEL, type Standing } from "@/lib/knowledge/stories";
 import { carouselText, SLIDE_LABEL, SLIDE_LIMIT, type Check, type Slide } from "@/lib/posts/carousel";
 import { conversationText, TURN_LABEL, TURN_LIMIT, type Turn } from "@/lib/posts/conversation";
-import { DUET_LABEL, DUET_LIMIT, duetText, type DuetSlide } from "@/lib/posts/duet";
+import { CRITIQUE_KEYS, DUET_LABEL, DUET_LIMIT, duetText, type DuetSlide } from "@/lib/posts/duet";
 import type { PostRow } from "@/lib/posts/data";
 
 type StoryLite = { key: string; headline: string; outlets: string[]; standing: Standing; latest: string; reports: number };
@@ -22,7 +22,8 @@ const ago = (iso: string) => {
 function copy(text: string) { void navigator.clipboard?.writeText(text); }
 
 type Fmt = "dialogue" | "carousel" | "conversation";
-const FORMATS: [Fmt, string][] = [["dialogue", "News carousel (two characters; OpenAI drafts, Claude edits)"], ["carousel", "Carousel (one character, 5 slides)"], ["conversation", "Conversation (two characters, 6 turns)"]];
+const FORMATS: [Fmt, string][] = [["dialogue", "News carousel (2–4 characters; OpenAI drafts, Claude edits)"], ["carousel", "Carousel (one character, 5 slides)"], ["conversation", "Conversation (two characters, 6 turns)"]];
+const listNames = (n: string[]) => (n.length <= 2 ? n.join(" and ") : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`);
 const charLabel = (c: CharLite) => `${c.name}${c.role ? ` (${c.role})` : ""}${c.hasVoice ? "" : " · no writing voice yet"}`;
 
 export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, characters, posts }: {
@@ -40,6 +41,7 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
   const [srcs, setSrcs] = useState([{ outlet: "", url: "", date: "" }, { outlet: "", url: "", date: "" }, { outlet: "", url: "", date: "" }]);
   const [notes, setNotes] = useState("");
   const [direction, setDirection] = useState("");
+  const [extras, setExtras] = useState<string[]>([]);
   const pair = format !== "carousel";
   const storyReady = from === "world" ? !!pick : manual.headline.trim().length >= 8 && srcs.some((x) => x.outlet.trim());
   const [deep, setDeep] = useState(false);
@@ -77,18 +79,30 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
                 <p className="text-xs">Create an API key at platform.openai.com, then add it in Vercel (project studio → Environment Variables) as <code>OPENAI_API_KEY</code>, type Secret, Production, and redeploy. Optional: <code>OPENAI_POST_MODEL</code> (default {openai.model}) and <code>OPENAI_POST_MAX_OUTPUT_TOKENS</code> (default {openai.maxOutputTokens}). The key stays on the server; it is never typed into Studio or sent to the browser.</p>
               </div>)}
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex flex-wrap items-center gap-2 text-sm">{format === "conversation" ? "Who brings the news" : format === "dialogue" ? "First character" : "Who writes it"}
+            <label className="flex flex-wrap items-center gap-2 text-sm">{format === "conversation" ? "Who brings the news" : format === "dialogue" ? "Characters: first" : "Who writes it"}
               <select className="field min-h-9 w-auto" value={who} onChange={(e) => setWho(e.target.value)}>
                 {characters.map((c) => <option key={c.id} value={c.id}>{charLabel(c)}</option>)}
               </select>
             </label>
             {pair && (
-              <label className="flex flex-wrap items-center gap-2 text-sm">{format === "dialogue" ? "Second character" : "Who answers"}
+              <label className="flex flex-wrap items-center gap-2 text-sm">{format === "dialogue" ? "Second" : "Who answers"}
                 <select className="field min-h-9 w-auto" value={partner} onChange={(e) => setPartner(e.target.value)}>
                   <option value="">Choose…</option>
                   {characters.filter((c) => c.id !== who).map((c) => <option key={c.id} value={c.id}>{charLabel(c)}</option>)}
                 </select>
               </label>
+            )}
+            {format === "dialogue" && extras.map((x, i) => (
+              <label key={i} className="flex flex-wrap items-center gap-2 text-sm">{i ? "Fourth" : "Third"}
+                <select className="field min-h-9 w-auto" value={x} onChange={(e) => setExtras((r) => r.map((y, j) => (j === i ? e.target.value : y)))}>
+                  <option value="">Choose…</option>
+                  {characters.filter((c) => c.id !== who && c.id !== partner && !extras.some((y, j) => j !== i && y === c.id)).map((c) => <option key={c.id} value={c.id}>{charLabel(c)}</option>)}
+                </select>
+                <button type="button" className="text-xs text-muted underline" onClick={() => setExtras((r) => r.filter((_, j) => j !== i))}>Remove</button>
+              </label>
+            ))}
+            {format === "dialogue" && extras.length < 2 && (
+              <button type="button" className="text-xs text-accent underline" onClick={() => setExtras((r) => [...r, ""])}>+ Add a character (optional)</button>
             )}
           </div>
           {chosen && !chosen.hasVoice && (
@@ -148,11 +162,12 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
               value={direction} onChange={(e) => setDirection(e.target.value)} aria-label="Direction for this post" />
           </>)}
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !storyReady || (pair && (!partner || partner === who)) || (format === "dialogue" && !openai.ready)}
+            <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !storyReady || (pair && (!partner || partner === who)) || (format === "dialogue" && extras.some((x) => !x)) || (format === "dialogue" && !openai.ready)}
               onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: from === "world" ? pick : null,
                 manual: from === "manual" ? { headline: manual.headline, sources: srcs.filter((x) => x.outlet.trim()), status: manual.status, notes: manual.notes } : null,
-                notes: from === "world" ? notes : "", direction, format, partnerId: pair ? partner : null, deep: format === "conversation" && deep }))}>
-              {pending ? (format === "dialogue" ? "Drafting and editing… (up to a minute)" : "Writing…") : pair ? `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"}${format === "dialogue" ? "" : " talking"}` : `Write it as ${nameOf(who)}`}
+                notes: from === "world" ? notes : "", direction, format, partnerId: pair ? partner : null,
+                extraIds: format === "dialogue" ? extras.filter(Boolean) : [], deep: format === "conversation" && deep }))}>
+              {pending ? (format === "dialogue" ? "Drafting and editing… (up to a minute)" : "Writing…") : pair ? (format === "dialogue" ? `Write the carousel (${[who, partner, ...extras].filter(Boolean).map(nameOf).join(", ")})` : `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"} talking`) : `Write it as ${nameOf(who)}`}
             </button>
             {format === "conversation" ? (
               <label className="flex items-center gap-2 text-xs text-muted">
@@ -170,7 +185,7 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
         <h2 id="posts-h" className="text-lg font-medium">Posts</h2>
         {posts.length === 0 ? <p className="text-sm text-muted">None yet.</p>
           : posts.map((p) => <PostCard key={p.id} projectId={projectId} canEdit={canEdit} post={p}
-              author={p.format !== "carousel" && p.partner_id ? `${nameOf(p.character_id)} and ${nameOf(p.partner_id)}` : nameOf(p.character_id)} pending={pending} run={run} />)}
+              author={p.format !== "carousel" && p.partner_id ? listNames([p.character_id, p.partner_id, ...(p.extra_ids ?? [])].map(nameOf)) : nameOf(p.character_id)} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -276,7 +291,7 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
       <Checks checks={post.checks} />
       {duet ? <Editorial post={post} /> : <DrewOn post={post} author={author} />}
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" className="btn min-h-9" onClick={() => copy(duet ? duetText(post.slides as DuetSlide[], post.voice.caption ?? "") : post.format === "conversation" ? conversationText(post.slides as Turn[], post.voice) : carouselText(post.slides as Slide[]))}>Copy all</button>
+        <button type="button" className="btn min-h-9" onClick={() => copy(duet ? duetText(post.slides as DuetSlide[], post.voice.caption ?? "", post.voice.source_note) : post.format === "conversation" ? conversationText(post.slides as Turn[], post.voice) : carouselText(post.slides as Slide[]))}>Copy all</button>
         {canEdit && (editing ? (
           <>
             <button type="button" className="btn-primary min-h-9" disabled={pending}
@@ -308,14 +323,15 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
 function DuetBody({ post, editing, texts, setTexts }: { post: PostRow; editing: boolean; texts: string[]; setTexts: (f: (t: string[]) => string[]) => void }) {
   const slides = post.slides as DuetSlide[];
   const cap = slides.length;
+  const lastContext = slides.map((x) => x.role).lastIndexOf("context");
   const set = (i: number, v: string) => setTexts((t) => t.map((x, j) => (j === i ? v : x)));
   return (
     <div className="flex flex-col gap-3">
       <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {slides.map((s, i) => (
-          <li key={i} className={`flex min-h-40 flex-col gap-2 border border-line p-3 ${s.role === "line" ? "bg-panel-2" : "bg-panel"}`}>
+          <li key={i} className={`flex min-h-40 flex-col gap-2 border p-3 ${s.role === "line" ? "border-line bg-panel-2" : s.role === "context" || s.role === "news" ? "border-dashed border-line bg-panel" : "border-line bg-panel"}`}>
             <div className="flex items-center justify-between gap-2">
-              <span className="eyebrow text-[10px]">{i + 1} · {s.role === "line" ? s.name : DUET_LABEL[s.role]}</span>
+              <span className="eyebrow text-[10px]">{i + 1} · {s.role === "line" ? s.name : DUET_LABEL[s.role]}{s.role === "context" ? " (narration)" : ""}</span>
               {!editing && <button type="button" className="text-[11px] text-accent underline" onClick={() => copy(s.text)}>Copy</button>}
             </div>
             {editing && s.role !== "news" ? (
@@ -325,6 +341,7 @@ function DuetBody({ post, editing, texts, setTexts }: { post: PostRow; editing: 
               </>
             ) : <p className={`whitespace-pre-wrap ${s.role === "hook" || s.role === "question" ? "text-base font-medium" : "text-sm"}`}>{s.text}</p>}
             {editing && s.role === "news" && <span className="text-[10px] text-muted">Built from the source; not editable.</span>}
+            {i === lastContext && post.voice.source_note && <p className="mt-auto border-t border-line pt-2 text-[10px] text-muted">{post.voice.source_note}</p>}
           </li>
         ))}
       </ol>
@@ -336,6 +353,14 @@ function DuetBody({ post, editing, texts, setTexts }: { post: PostRow; editing: 
         {editing ? <textarea className="field min-h-32 text-sm" value={texts[cap] ?? ""} maxLength={3000} onChange={(e) => set(cap, e.target.value)} aria-label="Caption" />
           : <p className="whitespace-pre-wrap text-sm">{post.voice.caption}</p>}
       </div>
+      {!!post.voice.sources?.length && (
+        <div className="flex flex-col gap-0.5 text-xs">
+          <span className="eyebrow text-[10px]">Sources · {post.story.standing_label}</span>
+          {post.voice.sources.map((x, i) => (
+            <span key={i}>{x.outlets.join(", ")} · {x.date}{x.url ? <> · <a className="text-accent underline" href={x.url} target="_blank" rel="noreferrer">link</a></> : null}</span>
+          ))}
+        </div>
+      )}
       {!!post.voice.alt_text?.length && (
         <details className="text-xs">
           <summary className="cursor-pointer text-muted">Alt text ({post.voice.alt_text.length} slides)</summary>
@@ -346,7 +371,7 @@ function DuetBody({ post, editing, texts, setTexts }: { post: PostRow; editing: 
   );
 }
 
-const SCORES: [string, string][] = [["fidelity", "Character fidelity"], ["conversation", "Natural conversation"], ["tension", "Tension"], ["clarity", "Clarity"], ["pacing", "Pacing"]];
+const SCORE_LABEL: Record<string, string> = { context: "Context first", fidelity: "Character fidelity", conversation: "Natural conversation", tension: "Tension", clarity: "Clarity", pacing: "Pacing" };
 
 /** Not for publishing: who wrote what, each character's goal, the turn, and Claude's critique. */
 function Editorial({ post }: { post: PostRow }) {
@@ -360,14 +385,17 @@ function Editorial({ post }: { post: PostRow }) {
           {v.trail.map((t, i) => <li key={i}><span className="font-medium">{t.step}</span>: {t.provider} {t.model}{t.note ? ` · ${t.note}` : ""}</li>)}
         </ol>
       )}
-      {v.aims?.filter((x) => x.aim).map((x) => <p key={x.name}><span className="text-muted">{x.name}&apos;s goal: </span>{x.aim}</p>)}
+      {v.tension && <p><span className="text-muted">Central tension: </span>{v.tension}</p>}
+      {v.roles?.length ? v.roles.map((x) => (
+        <p key={x.name}><span className="text-muted">{x.name}: </span>{x.purpose}{x.goal ? <span className="text-muted"> · wants: {x.goal}</span> : null}</p>
+      )) : v.aims?.filter((x) => x.aim).map((x) => <p key={x.name}><span className="text-muted">{x.name}&apos;s goal: </span>{x.aim}</p>)}
       {v.temperature && <p><span className="text-muted">The turn: </span>{v.temperature}</p>}
       {v.direction && <p><span className="text-muted">Your direction: </span>{v.direction}</p>}
       {v.source_notes && <p><span className="text-muted">Source notes: </span>{v.source_notes}</p>}
       {c && (
         <div className="flex flex-col gap-1">
           <p className="font-medium">Claude&apos;s critique of the first draft ({c.verdict === "revise" ? "asked for a revision" : "approved"})</p>
-          <p className="text-muted">{SCORES.map(([k, label]) => `${label} ${c.scores[k as keyof typeof c.scores]}/5`).join(" · ")}</p>
+          <p className="text-muted">{CRITIQUE_KEYS.filter((k) => c.scores[k] !== undefined).map((k) => `${SCORE_LABEL[k]} ${c.scores[k]}/5`).join(" · ")}</p>
           {c.notes.length > 0 && <ul className="flex list-disc flex-col gap-1 pl-4">{c.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
           {c.revision_brief && <p><span className="text-muted">Revision brief: </span>{c.revision_brief}</p>}
         </div>
@@ -378,7 +406,7 @@ function Editorial({ post }: { post: PostRow }) {
           <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5">{v.first_draft.map((s, i) => <li key={i}>{s.role === "line" ? `${s.name}: ` : ""}{s.text}</li>)}</ol>
         </details>
       )}
-      {v.drew_on && <p className="text-muted">Context sent: only these two characters&apos; packets ({Number(v.drew_on.reaction_rules)} and {Number(v.drew_on_partner?.reaction_rules ?? 0)} relevant reaction rules, their profiles, notes and current state), the story and {Number(v.drew_on.related_stories)} related World stories.</p>}
+      {v.drew_on && <p className="text-muted">Sent to the models: only the selected characters&apos; packets (profile, Development Notes, current state, the reaction rules relevant to this story, connections), the story, your notes and {Number(v.drew_on.related_stories)} related World stories.</p>}
     </div>
   );
 }

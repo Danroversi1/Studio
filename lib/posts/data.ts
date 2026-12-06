@@ -31,14 +31,16 @@ export async function loadWorldStories(sb: Db, projectId: string): Promise<{ sto
 }
 
 export interface PostRow {
-  id: string; character_id: string; partner_id: string | null; format: "carousel" | "conversation" | "dialogue"; story_key: string; story: StoryBundle;
+  id: string; character_id: string; partner_id: string | null; extra_ids: string[] | null; format: "carousel" | "conversation" | "dialogue"; story_key: string; story: StoryBundle;
   /** Carousel: five slides. Conversation: six turns (with speaker and name). */
   slides: (Slide | Turn | DuetSlide)[]; checks: Check[];
   voice: { stress?: string; mood?: string; as_of?: string; why?: string[]; drew_on?: Record<string, number | boolean>; drew_on_partner?: Record<string, number | boolean>;
     speakers?: { name: string; stress?: string; mood?: string }[];
     aims?: { name: string; aim: string }[]; temperature?: string; source_note?: string; cta?: string;
     caption?: string; alt_text?: string[]; source_notes?: string; direction?: string; first_draft?: DuetSlide[] | null;
-    trail?: { step: string; provider: string; model: string; at: string; note?: string }[]; critique?: Critique | null }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+    trail?: { step: string; provider: string; model: string; at: string; note?: string }[]; critique?: Critique | null;
+    roles?: { name: string; purpose: string; goal: string }[]; tension?: string; cast?: string[];
+    sources?: { outlets: string[]; url: string | null; date: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 export async function getPostsDesk(projectId: string) {
@@ -46,7 +48,7 @@ export async function getPostsDesk(projectId: string) {
   const [{ stories }, { data: chars }, { data: posts }] = await Promise.all([
     loadWorldStories(sb, projectId),
     sb.from("entities").select("id, name, metadata").eq("project_id", projectId).eq("kind", "character").is("archived_at", null).neq("status", "archived").order("name"),
-    sb.from("character_posts").select("id, character_id, partner_id, format, story_key, story, slides, checks, voice, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(60),
+    sb.from("character_posts").select("id, character_id, partner_id, extra_ids, format, story_key, story, slides, checks, voice, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(60),
   ]);
   const charRows = (chars ?? []) as { id: string; name: string; metadata: Record<string, unknown> | null }[];
   const { data: profs } = charRows.length
