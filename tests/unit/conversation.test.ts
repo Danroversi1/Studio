@@ -4,40 +4,58 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { groupStories } from "../../lib/knowledge/stories";
 import { blocked, bundleOf } from "../../lib/posts/carousel";
-import { assembleTurns, checkConversation, conversationText, readConversationAnswer } from "../../lib/posts/conversation";
+import { assembleTurns, checkConversation, conversationText, DEFAULT_CTA, readConversationAnswer, sourceNote } from "../../lib/posts/conversation";
 
 const T = "2026-12-04T10:00:00Z";
 const item = (id: string, title: string, outlet: string) => ({ id, title: `${title} - ${outlet}`, url: null, outlet, published_at: T, retrieved_at: T });
 const one = bundleOf(groupStories([item("a", "Jensen Huang lost his security clearance", "Politico")])[0]);
 const J = { id: "j", name: "Johnny" }, M = { id: "m", name: "Marie" };
-const good = ["Politico says Jensen Huang lost his clearance. Only one outlet has it so far.", "That's a big if.", "In my field, access is everything.", "So what changes?", "Maybe who sits in the room.", "Follow us for the next turn."];
-
-test("speakers alternate and the checks pass on a good draft", () => {
+const good = ["Did you see Politico on Huang's clearance?", "I saw a single-source story and a lot of people already deciding what it means.",
+  "You'd say that. Clearance is a proxy for trust, and trust is the thing we never priced into compute governance.", "Never priced? We priced it. We just priced it as export paperwork.",
+  "Then the paperwork failed.", "Or the people did. Which is worse for you?"];
+test("speakers alternate and a good draft passes", () => {
   const t = assembleTurns(good, J, M);
   assert.deepEqual(t.map((x) => x.name), ["Johnny", "Marie", "Johnny", "Marie", "Johnny", "Marie"]);
-  assert.deepEqual(t.map((x) => x.role), ["news", "reply", "reply", "reply", "reply", "cta"]);
-  assert.equal(blocked(checkConversation(t, one, ["Politico", "Reuters"])), false);
-  assert.match(conversationText(t), /^Johnny: Politico says/);
+  assert.deepEqual(t.map((x) => x.role), ["news", "reply", "reply", "reply", "reply", "reply"]);
+  const c = checkConversation(t, one, ["Politico", "Reuters"]);
+  assert.equal(blocked(c), false, JSON.stringify(c.filter((x) => !x.ok)));
+  assert.equal(c.filter((x) => !x.ok).length, 0, JSON.stringify(c.filter((x) => !x.ok)));
 });
 
-test("the opener must attribute the news and flag a one-outlet story", () => {
-  const noSource = assembleTurns(["Jensen Huang lost his clearance. Only one outlet has it.", ...good.slice(1)], J, M);
-  assert.equal(checkConversation(noSource, one, ["Politico"]).find((c) => c.id === "attribution")!.ok, false);
-  const certain = assembleTurns(["Politico says Jensen Huang lost his clearance.", ...good.slice(1)], J, M);
-  const c = checkConversation(certain, one, ["Politico"]);
-  assert.equal(c.find((x) => x.id === "standing")!.ok, false);
-  assert.equal(blocked(c), true);
+test("the source note and CTA live outside the dialogue", () => {
+  const t = assembleTurns(good, J, M);
+  assert.match(sourceNote(one), /^Source: Politico, first reported Dec 4, 2026\. One outlet so far; not confirmed elsewhere\.$/);
+  const text = conversationText(t, { source_note: sourceNote(one), cta: DEFAULT_CTA });
+  assert.match(text, /^Johnny: Did you see/);
+  assert.match(text, /\n—\nSource: Politico.*\nFollow for more conversations about the news\.$/s);
 });
 
-test("an unreported outlet anywhere blocks; long turns block", () => {
-  const t = assembleTurns([good[0], "Reuters says otherwise.", ...good.slice(2)], J, M);
-  assert.equal(blocked(checkConversation(t, one, ["Politico", "Reuters"])), true);
+test("blocks: overstating a one-outlet story, promotion, unreported outlets, long turns", () => {
+  const sure = assembleTurns(["It's official: Huang lost his clearance.", ...good.slice(1)], J, M);
+  assert.equal(checkConversation(sure, one, ["Politico"]).find((c) => c.id === "standing")!.ok, false);
+  const promo = assembleTurns([...good.slice(0, 5), "Follow us for more."], J, M);
+  assert.equal(blocked(checkConversation(promo, one, ["Politico"])), true);
+  const reuters = assembleTurns([good[0], "Reuters says otherwise.", ...good.slice(2)], J, M);
+  assert.equal(blocked(checkConversation(reuters, one, ["Politico", "Reuters"])), true);
   const long = assembleTurns([good[0], "x".repeat(400), ...good.slice(2)], J, M);
   assert.equal(blocked(checkConversation(long, one, ["Politico"])), true);
 });
 
-test("reads the writer's six turns", () => {
-  assert.equal(readConversationAnswer(JSON.stringify({ turns: good, why: [] }))?.turns.length, 6);
+test("warns on dead dialogue: agreement, repeated caveats, tidy summary, flat rhythm", () => {
+  const dead = assembleTurns([
+    "Politico reports Huang lost his clearance, if true.", "Exactly, and it's unconfirmed, so careful.", "You're right, only one outlet so far.",
+    "Great point, it's reportedly serious.", "Absolutely, allegedly it matters.", "Ultimately, it shows trust matters.",
+  ], J, M);
+  const c = checkConversation(dead, one, ["Politico"]);
+  for (const id of ["agreement", "caveats", "summary"]) assert.equal(c.find((x) => x.id === id)!.ok, false, id);
+  assert.equal(blocked(c), false, "these are warnings");
+  const flat = assembleTurns(Array(6).fill("This sentence is exactly forty characters"), J, M);
+  assert.equal(checkConversation(flat, one, ["Politico"]).find((x) => x.id === "rhythm")!.ok, false);
+});
+
+test("reads the writer's turns, aims and temperature", () => {
+  const r = readConversationAnswer(JSON.stringify({ aims: { A: "get her to admit it", B: "change the subject" }, temperature: "turn 5 goes cold", turns: good, why: [] }));
+  assert.equal(r?.turns.length, 6);
+  assert.deepEqual(r?.aims, { a: "get her to admit it", b: "change the subject" });
   assert.equal(readConversationAnswer(JSON.stringify({ turns: good.slice(0, 5) })), null);
-  assert.equal(readConversationAnswer(JSON.stringify({ turns: good.map((text) => ({ text })) }))?.turns[0], good[0]);
 });

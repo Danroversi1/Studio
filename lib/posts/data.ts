@@ -34,7 +34,8 @@ export interface PostRow {
   /** Carousel: five slides. Conversation: six turns (with speaker and name). */
   slides: (Slide | Turn)[]; checks: Check[];
   voice: { stress?: string; mood?: string; as_of?: string; why?: string[]; drew_on?: Record<string, number | boolean>; drew_on_partner?: Record<string, number | boolean>;
-    speakers?: { name: string; stress?: string; mood?: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+    speakers?: { name: string; stress?: string; mood?: string }[];
+    aims?: { name: string; aim: string }[]; temperature?: string; source_note?: string; cta?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 export async function getPostsDesk(projectId: string) {

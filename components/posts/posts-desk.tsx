@@ -29,6 +29,7 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
   const [who, setWho] = useState(characters.find((c) => c.hasVoice)?.id ?? characters[0]?.id ?? "");
   const [pick, setPick] = useState<string | null>(null);
   const [format, setFormat] = useState<"carousel" | "conversation">("carousel");
+  const [deep, setDeep] = useState(false);
   const [partner, setPartner] = useState(characters.find((c) => c.id !== who)?.id ?? "");
   const [q, setQ] = useState("");
   const run = (f: () => Promise<R>) => start(async () => {
@@ -95,10 +96,15 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
           )}
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !pick || (format === "conversation" && (!partner || partner === who))}
-              onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: pick!, format, partnerId: format === "conversation" ? partner : null }))}>
+              onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: pick!, format, partnerId: format === "conversation" ? partner : null, deep: format === "conversation" && deep }))}>
               {pending ? "Writing…" : format === "conversation" ? `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"} talking` : `Write it as ${nameOf(who)}`}
             </button>
-            <span className="text-xs text-muted">One AI call (Claude Haiku, well under 1¢ from the film&apos;s AI budget).</span>
+            {format === "conversation" ? (
+              <label className="flex items-center gap-2 text-xs text-muted">
+                <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} />
+                Deeper arguments (Claude Sonnet, about 5¢ instead of under 1¢)
+              </label>
+            ) : <span className="text-xs text-muted">One AI call (Claude Haiku, well under 1¢ from the film&apos;s AI budget).</span>}
           </div>
         </section>
       )}
@@ -169,7 +175,7 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
           {(post.slides as Turn[]).map((t, i) => (
             <li key={i} className={`flex max-w-3xl flex-col gap-1 border border-line p-3 ${i % 2 ? "self-end bg-panel" : "self-start bg-panel-2"}`}>
               <div className="flex items-center justify-between gap-3">
-                <span className="eyebrow text-[10px]">{t.name} · {TURN_LABEL[t.role]}</span>
+                <span className="eyebrow text-[10px]">{t.name}{TURN_LABEL[t.role] ? ` · ${TURN_LABEL[t.role]}` : ""}</span>
                 {!editing && <button type="button" className="text-[11px] text-accent underline" onClick={() => copy(t.text)}>Copy</button>}
               </div>
               {editing ? (
@@ -201,10 +207,18 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
         ))}
       </ol>
       )}
+      {post.format === "conversation" && (post.voice.source_note || post.voice.aims?.length) && (
+        <div className="flex flex-col gap-1 border-l-2 border-line pl-3 text-xs">
+          {post.voice.source_note && <p><span className="text-muted">Post note: </span>{post.voice.source_note}</p>}
+          {post.voice.cta && <p><span className="text-muted">Ends with: </span>{post.voice.cta}</p>}
+          {post.voice.aims?.filter((x) => x.aim).map((x) => <p key={x.name} className="text-muted">{x.name} wants: {x.aim}</p>)}
+          {post.voice.temperature && <p className="text-muted">Temperature: {post.voice.temperature}</p>}
+        </div>
+      )}
       <Checks checks={post.checks} />
       <DrewOn post={post} author={author} />
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" className="btn min-h-9" onClick={() => copy(post.format === "conversation" ? conversationText(post.slides as Turn[]) : carouselText(post.slides as Slide[]))}>Copy all</button>
+        <button type="button" className="btn min-h-9" onClick={() => copy(post.format === "conversation" ? conversationText(post.slides as Turn[], post.voice) : carouselText(post.slides as Slide[]))}>Copy all</button>
         {canEdit && (editing ? (
           <>
             <button type="button" className="btn-primary min-h-9" disabled={pending}

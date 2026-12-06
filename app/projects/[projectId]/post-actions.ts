@@ -40,7 +40,7 @@ async function loadWho(sb: Db, projectId: string, characterId: string, story: St
 }
 
 /** A character writes a carousel, or two characters talk, about one World story. */
-export async function writePost(input: { projectId: string; characterId: string; storyKey: string; format?: "carousel" | "conversation"; partnerId?: string | null }): Promise<R> {
+export async function writePost(input: { projectId: string; characterId: string; storyKey: string; format?: "carousel" | "conversation"; partnerId?: string | null; deep?: boolean }): Promise<R> {
   if (!aiConfigured()) return { ok: false, error: "Writing posts isn't set up on this server." };
   const format = input.format === "conversation" ? "conversation" : "carousel";
   if (format === "conversation" && (!input.partnerId || input.partnerId === input.characterId)) return { ok: false, error: "Choose a second character for the conversation." };
@@ -61,7 +61,7 @@ export async function writePost(input: { projectId: string; characterId: string;
     ? await runConversation(String(runId), {
         a, b, bundle, knownOutlets: outlets,
         // How the two are connected on the Connections desk.
-        between: a.context.connections.filter((c) => c.includes(b.name)),
+        between: a.context.connections.filter((c) => c.includes(b.name)), deep: !!input.deep,
       })
     : await runPost(String(runId), { name: a.name, description: a.description, profile: a.profile, bundle, knownOutlets: outlets, state: a.state, context: a.context });
   touch(input.projectId);
