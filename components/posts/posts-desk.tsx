@@ -7,6 +7,7 @@ import { decidePost, editPost, writePost } from "@/app/projects/[projectId]/post
 import { STANDING_LABEL, type Standing } from "@/lib/knowledge/stories";
 import { carouselText, SLIDE_LABEL, SLIDE_LIMIT, type Check, type Slide } from "@/lib/posts/carousel";
 import { conversationText, TURN_LABEL, TURN_LIMIT, type Turn } from "@/lib/posts/conversation";
+import { DUET_LABEL, DUET_LIMIT, duetText, type DuetSlide } from "@/lib/posts/duet";
 import type { PostRow } from "@/lib/posts/data";
 
 type StoryLite = { key: string; headline: string; outlets: string[]; standing: Standing; latest: string; reports: number };
@@ -20,15 +21,27 @@ const ago = (iso: string) => {
 
 function copy(text: string) { void navigator.clipboard?.writeText(text); }
 
-export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, posts }: {
-  projectId: string; canEdit: boolean; aiReady: boolean; stories: StoryLite[]; characters: CharLite[]; posts: PostRow[];
+type Fmt = "dialogue" | "carousel" | "conversation";
+const FORMATS: [Fmt, string][] = [["dialogue", "News carousel (two characters; OpenAI drafts, Claude edits)"], ["carousel", "Carousel (one character, 5 slides)"], ["conversation", "Conversation (two characters, 6 turns)"]];
+const charLabel = (c: CharLite) => `${c.name}${c.role ? ` (${c.role})` : ""}${c.hasVoice ? "" : " · no writing voice yet"}`;
+
+export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, characters, posts }: {
+  projectId: string; canEdit: boolean; aiReady: boolean; openai: { ready: boolean; model: string; maxOutputTokens: number };
+  stories: StoryLite[]; characters: CharLite[]; posts: PostRow[];
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [who, setWho] = useState(characters.find((c) => c.hasVoice)?.id ?? characters[0]?.id ?? "");
   const [pick, setPick] = useState<string | null>(null);
-  const [format, setFormat] = useState<"carousel" | "conversation">("carousel");
+  const [format, setFormat] = useState<Fmt>("dialogue");
+  const [from, setFrom] = useState<"world" | "manual">("world");
+  const [manual, setManual] = useState({ headline: "", status: "", notes: "" });
+  const [srcs, setSrcs] = useState([{ outlet: "", url: "", date: "" }, { outlet: "", url: "", date: "" }, { outlet: "", url: "", date: "" }]);
+  const [notes, setNotes] = useState("");
+  const [direction, setDirection] = useState("");
+  const pair = format !== "carousel";
+  const storyReady = from === "world" ? !!pick : manual.headline.trim().length >= 8 && srcs.some((x) => x.outlet.trim());
   const [deep, setDeep] = useState(false);
   const [partner, setPartner] = useState(characters.find((c) => c.id !== who)?.id ?? "");
   const [q, setQ] = useState("");
@@ -51,23 +64,29 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
         <section className="panel flex flex-col gap-4 p-5" aria-labelledby="new-post-h">
           <h2 id="new-post-h" className="text-lg font-medium">Write a new post</h2>
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Format">
-            {([["carousel", "Carousel (one character, 5 slides)"], ["conversation", "Conversation (two characters, 6 turns)"]] as const).map(([v, label]) => (
+            {FORMATS.map(([v, label]) => (
               <button key={v} type="button" aria-pressed={format === v} onClick={() => setFormat(v)}
                 className={`border px-2 py-1 text-xs ${format === v ? "border-text bg-text text-panel-2" : "border-line hover:border-text"}`}>{label}</button>
             ))}
           </div>
           {!aiReady && <p className="text-sm text-warn">Writing posts needs the AI key on the server.</p>}
+          {format === "dialogue" && (openai.ready
+            ? <p className="text-xs text-muted">OpenAI ({openai.model}, up to {openai.maxOutputTokens} tokens per draft) writes the first draft. Claude Sonnet reviews it and may ask for one revision. About 5–10¢ a post; the OpenAI part is billed to your OpenAI account.</p>
+            : <div className="border border-warn/50 bg-warn/10 px-3 py-2 text-sm">
+                <p className="font-medium">OpenAI isn&apos;t connected yet.</p>
+                <p className="text-xs">Create an API key at platform.openai.com, then add it in Vercel (project studio → Environment Variables) as <code>OPENAI_API_KEY</code>, type Secret, Production, and redeploy. Optional: <code>OPENAI_POST_MODEL</code> (default {openai.model}) and <code>OPENAI_POST_MAX_OUTPUT_TOKENS</code> (default {openai.maxOutputTokens}). The key stays on the server; it is never typed into Studio or sent to the browser.</p>
+              </div>)}
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex flex-wrap items-center gap-2 text-sm">{format === "conversation" ? "Who brings the news" : "Who writes it"}
+            <label className="flex flex-wrap items-center gap-2 text-sm">{format === "conversation" ? "Who brings the news" : format === "dialogue" ? "First character" : "Who writes it"}
               <select className="field min-h-9 w-auto" value={who} onChange={(e) => setWho(e.target.value)}>
-                {characters.map((c) => <option key={c.id} value={c.id}>{c.name}{c.hasVoice ? "" : " (no writing voice yet)"}</option>)}
+                {characters.map((c) => <option key={c.id} value={c.id}>{charLabel(c)}</option>)}
               </select>
             </label>
-            {format === "conversation" && (
-              <label className="flex flex-wrap items-center gap-2 text-sm">Who answers
+            {pair && (
+              <label className="flex flex-wrap items-center gap-2 text-sm">{format === "dialogue" ? "Second character" : "Who answers"}
                 <select className="field min-h-9 w-auto" value={partner} onChange={(e) => setPartner(e.target.value)}>
                   <option value="">Choose…</option>
-                  {characters.filter((c) => c.id !== who).map((c) => <option key={c.id} value={c.id}>{c.name}{c.hasVoice ? "" : " (no writing voice yet)"}</option>)}
+                  {characters.filter((c) => c.id !== who).map((c) => <option key={c.id} value={c.id}>{charLabel(c)}</option>)}
                 </select>
               </label>
             )}
@@ -75,6 +94,33 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
           {chosen && !chosen.hasVoice && (
             <p className="text-xs text-muted">Tip: fill in “How they write for an audience” and “Lines in their own words” on {chosen.name}&apos;s page, so the post sounds like them.</p>
           )}
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Where the story comes from">
+            <span className="mr-1 text-sm">Which story</span>
+            {([["world", "From the World"], ["manual", "Enter a story"]] as const).map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={from === v} onClick={() => setFrom(v)}
+                className={`border px-2 py-1 text-xs ${from === v ? "border-text bg-text text-panel-2" : "border-line hover:border-text"}`}>{label}</button>
+            ))}
+          </div>
+          {from === "manual" ? (
+            <div className="flex flex-col gap-2">
+              <input className="field text-sm" placeholder="Headline, as reported" maxLength={300} value={manual.headline} onChange={(e) => setManual((m) => ({ ...m, headline: e.target.value }))} aria-label="Headline" />
+              {srcs.map((x, i) => (
+                <div key={i} className="grid gap-2 sm:grid-cols-[1fr_2fr_auto]">
+                  <input className="field min-h-9 text-sm" placeholder={i ? "Another outlet (optional)" : "Outlet (who reported it)"} maxLength={80} value={x.outlet} onChange={(e) => setSrcs((r) => r.map((y, j) => (j === i ? { ...y, outlet: e.target.value } : y)))} aria-label={`Outlet ${i + 1}`} />
+                  <input className="field min-h-9 text-sm" placeholder="Link to the report" type="url" value={x.url} onChange={(e) => setSrcs((r) => r.map((y, j) => (j === i ? { ...y, url: e.target.value } : y)))} aria-label={`Link ${i + 1}`} />
+                  <input className="field min-h-9 text-sm" type="date" value={x.date} onChange={(e) => setSrcs((r) => r.map((y, j) => (j === i ? { ...y, date: e.target.value } : y)))} aria-label={`Date published ${i + 1}`} />
+                </div>
+              ))}
+              <label className="flex flex-wrap items-center gap-2 text-sm">How well supported
+                <select className="field min-h-9 w-auto text-sm" value={manual.status} onChange={(e) => setManual((m) => ({ ...m, status: e.target.value }))}>
+                  <option value="">Work it out from the outlets</option>
+                  <option value="reported">Reported by several outlets</option><option value="single">One outlet so far</option>
+                  <option value="rumor">Unconfirmed: a rumor or allegation</option><option value="disputed">Disputed</option>
+                </select>
+              </label>
+              <p className="text-xs text-muted">Studio doesn&apos;t check the news itself. The post will state exactly what you enter here, so check the reports first.</p>
+            </div>
+          ) : (<>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm">Which story</p>
             <input className="field min-h-9 w-64 text-sm" placeholder="Search the stories" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the stories" />
@@ -94,17 +140,27 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
               ))}
             </ul>
           )}
+          </>)}
+          {format === "dialogue" && (<>
+            <textarea className="field min-h-16 text-sm" maxLength={1500} placeholder="Source notes (optional): what the reports establish, in your words. The writers may use these facts and nothing beyond them."
+              value={from === "manual" ? manual.notes : notes} onChange={(e) => (from === "manual" ? setManual((m) => ({ ...m, notes: e.target.value })) : setNotes(e.target.value))} aria-label="Source notes" />
+            <textarea className="field min-h-16 text-sm" maxLength={1200} placeholder="Direction for this post (optional): what each character is after, what to avoid."
+              value={direction} onChange={(e) => setDirection(e.target.value)} aria-label="Direction for this post" />
+          </>)}
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !pick || (format === "conversation" && (!partner || partner === who))}
-              onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: pick!, format, partnerId: format === "conversation" ? partner : null, deep: format === "conversation" && deep }))}>
-              {pending ? "Writing…" : format === "conversation" ? `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"} talking` : `Write it as ${nameOf(who)}`}
+            <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !storyReady || (pair && (!partner || partner === who)) || (format === "dialogue" && !openai.ready)}
+              onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: from === "world" ? pick : null,
+                manual: from === "manual" ? { headline: manual.headline, sources: srcs.filter((x) => x.outlet.trim()), status: manual.status, notes: manual.notes } : null,
+                notes: from === "world" ? notes : "", direction, format, partnerId: pair ? partner : null, deep: format === "conversation" && deep }))}>
+              {pending ? (format === "dialogue" ? "Drafting and editing… (up to a minute)" : "Writing…") : pair ? `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"}${format === "dialogue" ? "" : " talking"}` : `Write it as ${nameOf(who)}`}
             </button>
             {format === "conversation" ? (
               <label className="flex items-center gap-2 text-xs text-muted">
                 <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} />
                 Deeper arguments (Claude Sonnet, about 5¢ instead of under 1¢)
               </label>
-            ) : <span className="text-xs text-muted">One AI call (Claude Haiku, well under 1¢ from the film&apos;s AI budget).</span>}
+            ) : format === "carousel" ? <span className="text-xs text-muted">One AI call (Claude Haiku, well under 1¢ from the film&apos;s AI budget).</span>
+              : <span className="text-xs text-muted">Nothing is published or scheduled. You review and edit every draft.</span>}
           </div>
         </section>
       )}
@@ -114,7 +170,7 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
         <h2 id="posts-h" className="text-lg font-medium">Posts</h2>
         {posts.length === 0 ? <p className="text-sm text-muted">None yet.</p>
           : posts.map((p) => <PostCard key={p.id} projectId={projectId} canEdit={canEdit} post={p}
-              author={p.format === "conversation" && p.partner_id ? `${nameOf(p.character_id)} and ${nameOf(p.partner_id)}` : nameOf(p.character_id)} pending={pending} run={run} />)}
+              author={p.format !== "carousel" && p.partner_id ? `${nameOf(p.character_id)} and ${nameOf(p.partner_id)}` : nameOf(p.character_id)} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -161,16 +217,18 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
   projectId: string; canEdit: boolean; post: PostRow; author: string; pending: boolean; run: (f: () => Promise<R>) => void;
 }) {
   const [editing, setEditing] = useState(false);
-  const [texts, setTexts] = useState(post.slides.map((s) => s.text));
+  const duet = post.format === "dialogue";
+  const initial = () => [...post.slides.map((s) => s.text), ...(duet ? [post.voice.caption ?? ""] : [])];
+  const [texts, setTexts] = useState(initial);
   const blocked = post.checks.some((c) => !c.ok && c.block);
   const status = post.status === "approved" ? "Approved" : post.status === "rejected" ? "Set aside" : "Draft";
   return (
     <article className={`panel flex flex-col gap-3 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-medium">{post.format === "conversation" ? `${author} talk about` : `${author} on`}: {post.story.headline}</h3>
+        <h3 className="font-medium">{post.format !== "carousel" ? `${author} talk about` : `${author} on`}: {post.story.headline}</h3>
         <span className="text-xs text-muted">{status} · {post.story.standing_label}{post.voice.speakers ? ` · ${post.voice.speakers.map((x) => `${x.name}${x.stress ? ` ${x.stress.toLowerCase()}` : ""}`).join(", ")}` : post.voice.stress ? ` · written while ${post.voice.stress.toLowerCase()}` : ""} · {ago(post.created_at)}</span>
       </div>
-      {post.format === "conversation" ? (
+      {duet ? <DuetBody post={post} editing={editing} texts={texts} setTexts={setTexts} /> : post.format === "conversation" ? (
         <ol className="flex flex-col gap-2">
           {(post.slides as Turn[]).map((t, i) => (
             <li key={i} className={`flex max-w-3xl flex-col gap-1 border border-line p-3 ${i % 2 ? "self-end bg-panel" : "self-start bg-panel-2"}`}>
@@ -216,14 +274,14 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
         </div>
       )}
       <Checks checks={post.checks} />
-      <DrewOn post={post} author={author} />
+      {duet ? <Editorial post={post} /> : <DrewOn post={post} author={author} />}
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" className="btn min-h-9" onClick={() => copy(post.format === "conversation" ? conversationText(post.slides as Turn[], post.voice) : carouselText(post.slides as Slide[]))}>Copy all</button>
+        <button type="button" className="btn min-h-9" onClick={() => copy(duet ? duetText(post.slides as DuetSlide[], post.voice.caption ?? "") : post.format === "conversation" ? conversationText(post.slides as Turn[], post.voice) : carouselText(post.slides as Slide[]))}>Copy all</button>
         {canEdit && (editing ? (
           <>
             <button type="button" className="btn-primary min-h-9" disabled={pending}
               onClick={() => { run(() => editPost({ projectId, postId: post.id, texts, version: post.version })); setEditing(false); }}>Save and check</button>
-            <button type="button" className="btn min-h-9" onClick={() => { setTexts(post.slides.map((s) => s.text)); setEditing(false); }}>Cancel</button>
+            <button type="button" className="btn min-h-9" onClick={() => { setTexts(initial()); setEditing(false); }}>Cancel</button>
           </>
         ) : (
           <>
@@ -240,8 +298,87 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
             )}
           </>
         ))}
-        {post.model && <span className="text-[11px] text-muted">{post.format === "conversation" ? "Written with" : "Slides 1–3 from the reports; 4–5 written with"} {/sonnet/i.test(post.model) ? "Claude Sonnet" : /haiku/i.test(post.model) ? "Claude Haiku" : post.model}.</span>}
+        {post.model && !duet && <span className="text-[11px] text-muted">{post.format === "conversation" ? "Written with" : "Slides 1–3 from the reports; 4–5 written with"} {/sonnet/i.test(post.model) ? "Claude Sonnet" : /haiku/i.test(post.model) ? "Claude Haiku" : post.model}.</span>}
       </div>
     </article>
+  );
+}
+
+/** A news carousel: the publishable copy (slides, caption, alt text), kept apart from the editorial notes. */
+function DuetBody({ post, editing, texts, setTexts }: { post: PostRow; editing: boolean; texts: string[]; setTexts: (f: (t: string[]) => string[]) => void }) {
+  const slides = post.slides as DuetSlide[];
+  const cap = slides.length;
+  const set = (i: number, v: string) => setTexts((t) => t.map((x, j) => (j === i ? v : x)));
+  return (
+    <div className="flex flex-col gap-3">
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {slides.map((s, i) => (
+          <li key={i} className={`flex min-h-40 flex-col gap-2 border border-line p-3 ${s.role === "line" ? "bg-panel-2" : "bg-panel"}`}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="eyebrow text-[10px]">{i + 1} · {s.role === "line" ? s.name : DUET_LABEL[s.role]}</span>
+              {!editing && <button type="button" className="text-[11px] text-accent underline" onClick={() => copy(s.text)}>Copy</button>}
+            </div>
+            {editing && s.role !== "news" ? (
+              <>
+                <textarea className="field min-h-28 flex-1 text-sm" value={texts[i]} maxLength={2000} onChange={(e) => set(i, e.target.value)} aria-label={`Slide ${i + 1}`} />
+                <span className={`text-[10px] ${texts[i].trim().length > DUET_LIMIT[s.role] ? "text-danger" : "text-muted"}`}>{texts[i].trim().length} / {DUET_LIMIT[s.role]}</span>
+              </>
+            ) : <p className={`whitespace-pre-wrap ${s.role === "hook" || s.role === "question" ? "text-base font-medium" : "text-sm"}`}>{s.text}</p>}
+            {editing && s.role === "news" && <span className="text-[10px] text-muted">Built from the source; not editable.</span>}
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-col gap-1 border border-line p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="eyebrow text-[10px]">Caption</span>
+          {!editing && <button type="button" className="text-[11px] text-accent underline" onClick={() => copy(post.voice.caption ?? "")}>Copy</button>}
+        </div>
+        {editing ? <textarea className="field min-h-32 text-sm" value={texts[cap] ?? ""} maxLength={3000} onChange={(e) => set(cap, e.target.value)} aria-label="Caption" />
+          : <p className="whitespace-pre-wrap text-sm">{post.voice.caption}</p>}
+      </div>
+      {!!post.voice.alt_text?.length && (
+        <details className="text-xs">
+          <summary className="cursor-pointer text-muted">Alt text ({post.voice.alt_text.length} slides)</summary>
+          <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5">{post.voice.alt_text.map((t, i) => <li key={i}>{t.replace(/^Slide \d+ of \d+\. /, "")}</li>)}</ol>
+        </details>
+      )}
+    </div>
+  );
+}
+
+const SCORES: [string, string][] = [["fidelity", "Character fidelity"], ["conversation", "Natural conversation"], ["tension", "Tension"], ["clarity", "Clarity"], ["pacing", "Pacing"]];
+
+/** Not for publishing: who wrote what, each character's goal, the turn, and Claude's critique. */
+function Editorial({ post }: { post: PostRow }) {
+  const v = post.voice;
+  const c = v.critique;
+  return (
+    <div className="flex flex-col gap-2 border-l-2 border-accent/50 pl-3 text-xs">
+      <p className="eyebrow text-[10px]">Editorial notes · not part of the post</p>
+      {!!v.trail?.length && (
+        <ol className="flex flex-col gap-0.5">
+          {v.trail.map((t, i) => <li key={i}><span className="font-medium">{t.step}</span>: {t.provider} {t.model}{t.note ? ` · ${t.note}` : ""}</li>)}
+        </ol>
+      )}
+      {v.aims?.filter((x) => x.aim).map((x) => <p key={x.name}><span className="text-muted">{x.name}&apos;s goal: </span>{x.aim}</p>)}
+      {v.temperature && <p><span className="text-muted">The turn: </span>{v.temperature}</p>}
+      {v.direction && <p><span className="text-muted">Your direction: </span>{v.direction}</p>}
+      {v.source_notes && <p><span className="text-muted">Source notes: </span>{v.source_notes}</p>}
+      {c && (
+        <div className="flex flex-col gap-1">
+          <p className="font-medium">Claude&apos;s critique of the first draft ({c.verdict === "revise" ? "asked for a revision" : "approved"})</p>
+          <p className="text-muted">{SCORES.map(([k, label]) => `${label} ${c.scores[k as keyof typeof c.scores]}/5`).join(" · ")}</p>
+          {c.notes.length > 0 && <ul className="flex list-disc flex-col gap-1 pl-4">{c.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
+          {c.revision_brief && <p><span className="text-muted">Revision brief: </span>{c.revision_brief}</p>}
+        </div>
+      )}
+      {!!v.first_draft?.length && (
+        <details>
+          <summary className="cursor-pointer text-muted">First draft, before the revision</summary>
+          <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5">{v.first_draft.map((s, i) => <li key={i}>{s.role === "line" ? `${s.name}: ` : ""}{s.text}</li>)}</ol>
+        </details>
+      )}
+      {v.drew_on && <p className="text-muted">Context sent: only these two characters&apos; packets ({Number(v.drew_on.reaction_rules)} and {Number(v.drew_on_partner?.reaction_rules ?? 0)} relevant reaction rules, their profiles, notes and current state), the story and {Number(v.drew_on.related_stories)} related World stories.</p>}
+    </div>
   );
 }

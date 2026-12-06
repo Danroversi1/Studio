@@ -33,6 +33,8 @@ export interface StoryBundle {
   outlets: string[];
   /** Other World stories the writer was shown (their outlets and figures may be mentioned). */
   related?: { headline: string; standing: string; outlets: string[]; date: string }[];
+  /** Her own notes on the source (for stories she typed in, or added to a World story). */
+  source_notes?: string;
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();

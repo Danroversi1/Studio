@@ -21,11 +21,11 @@ export const DEFAULT_CTA = "Follow for more conversations about the news.";
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
 const numbers = (s: string) => [...s.matchAll(/\b\d[\d,.]*\b/g)].map((m) => m[0].replace(/[,.]$/, ""));
-const HEDGE = /\b(unconfirmed|not (yet )?confirmed|hasn'?t been confirmed|unverified|one outlet|only one (outlet|source|report)|single source|reportedly|allegedly|if (it'?s|this is) true|if true)\b/gi;
-const CERTAIN = /\b(it'?s (been )?confirmed|confirmed that|officially|it'?s official|we now know|it is a fact)\b/i;
-const AGREE = /^\s*(exactly|absolutely|totally|i agree|agreed|you'?re (so )?right|great point|good point|true[,.!]|so true|100%|couldn'?t agree)/i;
-const SUMMARY = /\b(at the end of the day|in the end|ultimately|to sum up|all in all|bottom line|what this (really )?shows|the (real )?lesson)\b/i;
-const PROMO = /\b(follow (me|us|for)|subscribe|like and share|link in (my )?bio|hit the|smash that|stay tuned|turn on notifications)\b/i;
+export const HEDGE = /\b(unconfirmed|not (yet )?confirmed|hasn'?t been confirmed|unverified|one outlet|only one (outlet|source|report)|single source|reportedly|allegedly|if (it'?s|this is) true|if true)\b/gi;
+export const CERTAIN = /\b(it'?s (been )?confirmed|confirmed that|officially|it'?s official|we now know|it is a fact)\b/i;
+export const AGREE = /^\s*(exactly|absolutely|totally|i agree|agreed|you'?re (so )?right|great point|good point|true[,.!]|so true|100%|couldn'?t agree)/i;
+export const SUMMARY = /\b(at the end of the day|in the end|ultimately|to sum up|all in all|bottom line|what this (really )?shows|the (real )?lesson)\b/i;
+export const PROMO = /\b(follow (me|us|for)|subscribe|like and share|link in (my )?bio|hit the|smash that|stay tuned|turn on notifications)\b/i;
 
 const PUBLIC_STANDING: Record<string, string> = {
   reported: "Reported by several outlets.", confirmed: "Checked against the reports.", single: "One outlet so far; not confirmed elsewhere.",

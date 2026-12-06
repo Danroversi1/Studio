@@ -12,7 +12,7 @@ const FORBIDDEN = [
   "lib/ai/client.ts", "lib/storyboard/suggest.ts", "lib/storyboard/run-job.ts", "lib/agents/run-partner-turn.ts",
   "lib/agents/run-story-breakdown.ts", "lib/agents/run-scene-plan.ts", "lib/agents/run-cast-scan.ts", "lib/agents/run-world-read.ts",
   "lib/agents/run-character-talk.ts", "lib/dialogue/run.ts", "lib/agents/run-impression.ts", "lib/sim/run.ts",
-  "lib/mood/cloud.ts", "lib/posts/run.ts",                        // the cloud mood judge (Workers AI): never from the refresh or routine paths
+  "lib/mood/cloud.ts", "lib/posts/run.ts", "lib/posts/duet-run.ts", "lib/ai/openai.ts",                        // the cloud mood judge (Workers AI): never from the refresh or routine paths
 ];
 const ROUTINE = [
   "app/projects/[projectId]/storyboard-actions.ts",          // every routine server action
@@ -57,7 +57,7 @@ const ROUTINE = [
   // Daily 0–10 moods: queueing, scoring and the routes her computer calls (judging is local).
   "lib/mood/score.ts", "lib/mood/run.ts", "app/api/renderer/judge/poll/route.ts",
   // Posts: picking stories and the checks (only writePost, via the desk, calls a model).
-  "lib/posts/carousel.ts", "lib/posts/data.ts", "lib/posts/correlate.ts", "lib/posts/context.ts", "lib/posts/conversation.ts",
+  "lib/posts/carousel.ts", "lib/posts/data.ts", "lib/posts/correlate.ts", "lib/posts/context.ts", "lib/posts/conversation.ts", "lib/posts/duet.ts",
   "app/api/renderer/judge/[dayId]/complete/route.ts", "app/api/renderer/judge/[dayId]/fail/route.ts",
   // Society's mood: shared public survey data, scoring, the panel and its setting.
   "lib/society/sources.ts", "lib/society/score.ts", "lib/society/refresh.ts", "lib/society/data.ts",

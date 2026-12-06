@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
 import { getPostsDesk } from "@/lib/posts/data";
 import { aiConfigured } from "@/lib/ai/configured";
+import { openaiConfigured, openaiSettings } from "@/lib/ai/openai";
 import { PostsDesk } from "@/components/posts/posts-desk";
 
-export const maxDuration = 90;
+export const maxDuration = 240;
 
 export default async function PostsPage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
@@ -20,12 +21,12 @@ export default async function PostsPage({ params }: { params: Promise<{ projectI
         <p className="eyebrow">{shell.project.name}</p>
         <h1 className="display text-4xl leading-none sm:text-5xl">Posts</h1>
         <p className="max-w-3xl text-muted">
-          A character writes about a real news story as a 5-slide carousel. Slides 1–3 are the facts, taken from the reports
-          (the headline, who reported it, what they said). Slide 4 is the character&apos;s view, slide 5 invites people to follow.
-          Studio checks every draft; you edit and approve. Text only for now, and nothing is posted for you.
+          Characters react to real news. In a news carousel, two characters argue it out: OpenAI writes the first draft, Claude edits,
+          and the source, date and verification status sit on their own slide and in the caption, not in the dialogue.
+          Studio checks every draft; you edit and approve. Text only for now, and nothing is posted or scheduled for you.
         </p>
       </header>
-      <PostsDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()}
+      <PostsDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} openai={{ ready: openaiConfigured(), ...openaiSettings() }}
         stories={desk.stories.map((s) => ({ key: s.key, headline: s.headline, outlets: s.outlets, standing: s.standing, latest: s.latest, reports: s.reports.length }))}
         characters={desk.characters} posts={desk.posts} />
     </div>

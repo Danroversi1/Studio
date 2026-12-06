@@ -49,7 +49,23 @@ select tests.put('cp', public.post_complete(tests.v('cr'), '{"key":"c1","headlin
   '[{"role":"news","speaker":"a","name":"Kim","text":"a"},{"role":"reply","speaker":"b","name":"Jo","text":"b"}]', '[]', '{}', '{}', 0.001, 'claude-haiku-5-5'));
 select tests.ok((select format = 'conversation' and partner_id = tests.v('pj') and character_id = tests.v('pk') from public.character_posts where id = tests.v('cp')), 'conversation saved with both characters');
 
+:as_dir
+-- News carousels (OpenAI drafts, Claude edits): a third format; caption edits
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"d1","headline":"h","sources":[{"headline":"h"}]}', 'dialogue', null)$q$, tests.v('PA'), tests.v('pj')), '22023', 'a news carousel needs a second character');
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"d1","headline":"h","sources":[{"headline":"h"}]}', 'video', %L)$q$, tests.v('PA'), tests.v('pj'), tests.v('pk')), '22023', 'unknown formats are refused');
+:as_owner
+update public.agent_runs set created_at = now() - interval '10 minutes' where project_id = tests.v('PA');
+:as_dir
+select tests.put('dr', public.post_request(tests.v('PA'), tests.v('pj'), '{"key":"d1","headline":"h","sources":[{"headline":"h"}]}', 'dialogue', tests.v('pk')));
+:as_service
+select tests.put('dp', public.post_complete(tests.v('dr'), '{"key":"d1","headline":"h","outlets":[],"sources":[]}', '[{"role":"hook","text":"a"}]', '[]', '{"caption":"old","trail":[{"step":"Draft"}]}', '{"input_tokens":10,"output_tokens":5}', 0.05, 'gpt-6.2-sol + claude-sonnet-5-5'));
+:as_dir
+select public.post_set_caption(tests.v('PA'), tests.v('dp'), '{"caption":"new caption","alt_text":["Slide 1"]}');
+select tests.ok((select format = 'dialogue' and voice ->> 'caption' = 'new caption' and voice -> 'trail' is not null and model like 'gpt-%' from public.character_posts where id = tests.v('dp')), 'news carousel saved; caption edit keeps the model trail');
+select tests.throws(format($q$select public.post_set_caption(%L, %L, '{"caption":"x"}')$q$, tests.v('PA'), tests.v('po')), 'PT404', 'captions are only for news carousels');
+
 :as_outsider
+select tests.throws(format($q$select public.post_set_caption(%L, %L, '{"caption":"x"}')$q$, tests.v('PA'), tests.v('dp')), 'PT404', 'outsiders can''t edit captions');
 select tests.ok((select count(*) from public.character_posts where project_id = tests.v('PA')) = 0, 'outsiders see no posts');
 select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"k3","headline":"h","sources":[{"headline":"h"}]}')$q$, tests.v('PA'), tests.v('pj')), 'PT404', 'outsiders can''t ask for posts');
 select tests.throws(format($q$select public.post_decide(%L, %L, 'rejected')$q$, tests.v('PA'), tests.v('po')), 'PT404', 'outsiders can''t decide');

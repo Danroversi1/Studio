@@ -57,3 +57,29 @@ export function cleanWhy(raw: unknown): string[] {
   if (!Array.isArray(raw)) return [];
   return raw.filter((x): x is string => typeof x === "string" && !!x.trim()).map((x) => x.trim().replace(/\s+/g, " ").slice(0, 220)).slice(0, 7);
 }
+
+const overlap = (text: string, words: Set<string>) => storyWords(text).filter((w) => words.has(w)).length;
+
+/**
+ * The small packet a drafting model gets about ONE character for ONE story: who they are, plus
+ * only the rules, coverage, mood calls and connections that bear on this story or this
+ * pairing. Nothing about other characters, and never the whole project.
+ */
+export function packet(c: PostContext, storyText: string, partnerName: string): PostContext {
+  const words = new Set(storyWords(storyText));
+  const top = <T>(items: T[], text: (x: T) => string, keep: number, floor: number) => {
+    const ranked = items.map((x, i) => ({ x, i, n: overlap(text(x), words) })).sort((p, q) => q.n - p.n || p.i - q.i);
+    const hit = ranked.filter((r) => r.n > 0).slice(0, keep);
+    return (hit.length >= floor ? hit : ranked.slice(0, Math.max(floor, hit.length))).map((r) => r.x);
+  };
+  return {
+    profile: c.profile,
+    reaction_rules: top(c.reaction_rules, (r) => r, 8, 4),
+    coverage: { ...c.coverage, reached_them_recently: top(c.coverage.reached_them_recently, (i) => i.headline, 4, 0) },
+    how_recent_news_sat_with_them: top(c.how_recent_news_sat_with_them, (m) => `${m.headline} ${m.rule}`, 3, 0),
+    related_world_stories: c.related_world_stories.slice(0, 3),
+    own_knowledge: c.own_knowledge.slice(0, 3),
+    accepted_impressions: c.accepted_impressions.slice(0, 2),
+    connections: [...c.connections.filter((x) => x.includes(partnerName)), ...c.connections.filter((x) => !x.includes(partnerName)).slice(0, 3)],
+  };
+}

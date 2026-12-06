@@ -4,6 +4,7 @@ import { groupStories, headlineOf, type Story } from "../knowledge/stories";
 import { roleOf, type CastRole } from "../characters/roles";
 import type { Check, Slide, StoryBundle } from "./carousel";
 import type { Turn } from "./conversation";
+import type { Critique, DuetSlide } from "./duet";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
 
@@ -30,12 +31,14 @@ export async function loadWorldStories(sb: Db, projectId: string): Promise<{ sto
 }
 
 export interface PostRow {
-  id: string; character_id: string; partner_id: string | null; format: "carousel" | "conversation"; story_key: string; story: StoryBundle;
+  id: string; character_id: string; partner_id: string | null; format: "carousel" | "conversation" | "dialogue"; story_key: string; story: StoryBundle;
   /** Carousel: five slides. Conversation: six turns (with speaker and name). */
-  slides: (Slide | Turn)[]; checks: Check[];
+  slides: (Slide | Turn | DuetSlide)[]; checks: Check[];
   voice: { stress?: string; mood?: string; as_of?: string; why?: string[]; drew_on?: Record<string, number | boolean>; drew_on_partner?: Record<string, number | boolean>;
     speakers?: { name: string; stress?: string; mood?: string }[];
-    aims?: { name: string; aim: string }[]; temperature?: string; source_note?: string; cta?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+    aims?: { name: string; aim: string }[]; temperature?: string; source_note?: string; cta?: string;
+    caption?: string; alt_text?: string[]; source_notes?: string; direction?: string; first_draft?: DuetSlide[] | null;
+    trail?: { step: string; provider: string; model: string; at: string; note?: string }[]; critique?: Critique | null }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 export async function getPostsDesk(projectId: string) {
@@ -51,6 +54,8 @@ export async function getPostsDesk(projectId: string) {
     : { data: [] };
   const voiced = new Set(((profs ?? []) as { entity_id: string; confirmed: Record<string, string> | null }[])
     .filter((p) => !!(p.confirmed?.writing?.trim() || p.confirmed?.samples?.trim() || p.confirmed?.voice?.trim())).map((p) => p.entity_id));
-  const characters = charRows.map((c) => ({ id: c.id, name: c.name, role: roleOf(c.metadata) as CastRole | null, hasVoice: voiced.has(c.id) }));
+  // Developed characters first (two characters can share a name; the role tells them apart).
+  const characters = charRows.map((c) => ({ id: c.id, name: c.name, role: roleOf(c.metadata) as CastRole | null, hasVoice: voiced.has(c.id) }))
+    .sort((x, y) => Number(!!y.role) - Number(!!x.role) || x.name.localeCompare(y.name));
   return { stories: stories.slice(0, 80), characters, posts: (posts ?? []) as PostRow[] };
 }
