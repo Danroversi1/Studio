@@ -67,6 +67,10 @@ select tests.put('d4', public.post_request(tests.v('PA'), tests.v('pl'), '{"key"
 :as_service
 select tests.put('dp4', public.post_complete(tests.v('d4'), '{"key":"d2","headline":"h","outlets":[],"sources":[]}', '[{"role":"hook","text":"a"}]', '[]', '{}', '{}', 0.05, 'gpt-6.2-sol + claude-sonnet-5-5'));
 select tests.ok((select extra_ids = array[tests.v('pj'), tests.v('pk')]::uuid[] and partner_id = tests.v('pm') from public.character_posts where id = tests.v('dp4')), 'four-character carousel keeps its cast');
+:as_owner
+update public.character_posts set slides = (select jsonb_agg(jsonb_build_object('role', 'line', 'text', 'x')) from generate_series(1, 14)) where id = tests.v('dp4');
+select tests.ok((select jsonb_array_length(slides) = 14 from public.character_posts where id = tests.v('dp4')), 'a 14-slide carousel fits');
+:as_service
 select tests.put('dp', public.post_complete(tests.v('dr'), '{"key":"d1","headline":"h","outlets":[],"sources":[]}', '[{"role":"hook","text":"a"}]', '[]', '{"caption":"old","trail":[{"step":"Draft"}]}', '{"input_tokens":10,"output_tokens":5}', 0.05, 'gpt-6.2-sol + claude-sonnet-5-5'));
 :as_dir
 select public.post_set_caption(tests.v('PA'), tests.v('dp'), '{"caption":"new caption","alt_text":["Slide 1"]}');
