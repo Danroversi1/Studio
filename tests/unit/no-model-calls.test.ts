@@ -12,6 +12,7 @@ const FORBIDDEN = [
   "lib/ai/client.ts", "lib/storyboard/suggest.ts", "lib/storyboard/run-job.ts", "lib/agents/run-partner-turn.ts",
   "lib/agents/run-story-breakdown.ts", "lib/agents/run-scene-plan.ts", "lib/agents/run-cast-scan.ts", "lib/agents/run-world-read.ts",
   "lib/agents/run-character-talk.ts", "lib/dialogue/run.ts", "lib/agents/run-impression.ts", "lib/sim/run.ts",
+  "lib/mood/cloud.ts",                        // the cloud mood judge (Workers AI): never from the refresh or routine paths
 ];
 const ROUTINE = [
   "app/projects/[projectId]/storyboard-actions.ts",          // every routine server action

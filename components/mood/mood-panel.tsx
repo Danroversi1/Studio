@@ -1,10 +1,11 @@
 "use client";
 // "How {name} is doing": one 0–10 mood, from the harmony between what reached them (their
-// daily coverage) and their own rules. Judged on her own computer; scored by Studio's code.
+// daily coverage) and their own rules. Judged on her own computer or by Cloudflare's free cloud
+// model; scored by Studio's code.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { moodOverride, moodSetJudge, moodSetStart, type MR } from "@/app/projects/[projectId]/mood-actions";
+import { moodJudgeNow, moodOverride, moodSetJudge, moodSetJudgeCloud, moodSetStart, type MR } from "@/app/projects/[projectId]/mood-actions";
 import type { CharacterMood } from "@/lib/mood/data";
 import { moodLabel, showMood } from "@/lib/mood/score";
 
@@ -59,8 +60,11 @@ export function MoodPanel({ projectId, characterId, name, canEdit, m }: { projec
       </p>
       {m.waiting > 0 && (
         <p className="text-xs text-warn">
-          {m.judge ? `${m.waiting} day${m.waiting === 1 ? "" : "s"} waiting for ${m.judge.name} to judge (last seen ${ago(m.judge.lastSeen)}). Days are judged when that computer is on and the Mood Judge is running.`
-            : `${m.waiting} day${m.waiting === 1 ? "" : "s"} waiting: choose the computer that judges moods below.`}
+          {m.judgeCloud
+            ? <>{m.waiting} day{m.waiting === 1 ? "" : "s"} waiting for Cloudflare{m.cloudReady ? " (judged each morning)" : ": add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN in Vercel to start"}.
+                {m.cloudReady && canEdit && <> <button type="button" className="text-accent underline" disabled={pending} onClick={() => run(() => moodJudgeNow({ projectId, characterId }))}>{pending ? "Judging…" : "Judge now"}</button></>}</>
+            : m.judge ? `${m.waiting} day${m.waiting === 1 ? "" : "s"} waiting for ${m.judge.name} to judge (last seen ${ago(m.judge.lastSeen)}). Days are judged when that computer is on and the Mood Judge is running.`
+            : `${m.waiting} day${m.waiting === 1 ? "" : "s"} waiting: choose who judges moods below.`}
         </p>
       )}
       {l && l.judgments.length > 0 && (
@@ -75,7 +79,7 @@ export function MoodPanel({ projectId, characterId, name, canEdit, m }: { projec
               </li>
             );
           })}
-          <li className="text-[11px] text-muted">Judged on your computer{l.model ? ` with ${l.model}` : ""}.</li>
+          <li className="text-[11px] text-muted">{l.model?.startsWith("Cloudflare") ? `Judged in the cloud with ${l.model}.` : `Judged on your computer${l.model ? ` with ${l.model}` : ""}.`}</li>
         </ul>
       )}
       {m.days.filter((d) => d.score !== null).length > 1 && (
@@ -119,12 +123,18 @@ export function MoodPanel({ projectId, characterId, name, canEdit, m }: { projec
       )}
       {canEdit && (
         <label className="flex flex-wrap items-center gap-2 text-xs text-muted">Judged on
-          <select className="field min-h-8 w-auto text-xs" value={m.judge?.id ?? ""} disabled={pending}
-            onChange={(e) => run(() => moodSetJudge({ projectId, characterId, deviceId: e.target.value || null }))}>
-            <option value="">{m.judgeSet && !m.judge ? "A computer that isn't yours" : "No computer chosen"}</option>
+          <select className="field min-h-8 w-auto text-xs" value={m.judgeCloud ? "cloud" : m.judge?.id ?? ""} disabled={pending}
+            onChange={(e) => {
+              const v = e.target.value;
+              run(() => v === "cloud" ? moodSetJudgeCloud({ projectId, characterId, on: true })
+                : v === "" && m.judgeCloud ? moodSetJudgeCloud({ projectId, characterId, on: false })
+                : moodSetJudge({ projectId, characterId, deviceId: v || null }));
+            }}>
+            <option value="">{m.judgeSet && !m.judge && !m.judgeCloud ? "A computer that isn't yours" : "Nobody (days wait)"}</option>
+            <option value="cloud">Cloudflare (free, in the cloud)</option>
             {m.devices.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
-          <span>· one computer for the whole film · runs the free Mood Judge with a local model ·{" "}
+          <span>· one judge for the whole film · Cloudflare uses a free open model within its daily allowance, no computer needed · or a computer runs the free Mood Judge with a local model ·{" "}
             <a className="text-accent" href="https://github.com/Danroversi1/Studio/blob/main/renderer/README.md#studio-mood-judge-how-name-is-doing-worked-out-on-your-computer" target="_blank" rel="noreferrer">set up</a>
             {!m.devices.length && <> · <Link className="text-accent" href={`/projects/${projectId}/storyboards/renderer`}>pair a computer</Link></>}</span>
         </label>
