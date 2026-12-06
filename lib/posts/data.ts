@@ -3,6 +3,7 @@ import { supabaseServer } from "../supabase/server";
 import { groupStories, headlineOf, type Story } from "../knowledge/stories";
 import { roleOf, type CastRole } from "../characters/roles";
 import type { Check, Slide, StoryBundle } from "./carousel";
+import type { Turn } from "./conversation";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
 
@@ -29,8 +30,11 @@ export async function loadWorldStories(sb: Db, projectId: string): Promise<{ sto
 }
 
 export interface PostRow {
-  id: string; character_id: string; story_key: string; story: StoryBundle; slides: Slide[]; checks: Check[];
-  voice: { stress?: string; mood?: string; as_of?: string; why?: string[]; drew_on?: Record<string, number | boolean> }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+  id: string; character_id: string; partner_id: string | null; format: "carousel" | "conversation"; story_key: string; story: StoryBundle;
+  /** Carousel: five slides. Conversation: six turns (with speaker and name). */
+  slides: (Slide | Turn)[]; checks: Check[];
+  voice: { stress?: string; mood?: string; as_of?: string; why?: string[]; drew_on?: Record<string, number | boolean>; drew_on_partner?: Record<string, number | boolean>;
+    speakers?: { name: string; stress?: string; mood?: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 export async function getPostsDesk(projectId: string) {
@@ -38,7 +42,7 @@ export async function getPostsDesk(projectId: string) {
   const [{ stories }, { data: chars }, { data: posts }] = await Promise.all([
     loadWorldStories(sb, projectId),
     sb.from("entities").select("id, name, metadata").eq("project_id", projectId).eq("kind", "character").is("archived_at", null).neq("status", "archived").order("name"),
-    sb.from("character_posts").select("id, character_id, story_key, story, slides, checks, voice, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(60),
+    sb.from("character_posts").select("id, character_id, partner_id, format, story_key, story, slides, checks, voice, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(60),
   ]);
   const charRows = (chars ?? []) as { id: string; name: string; metadata: Record<string, unknown> | null }[];
   const { data: profs } = charRows.length

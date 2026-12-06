@@ -38,6 +38,17 @@ select public.post_edit(tests.v('PA'), tests.v('po'), '[{"role":"headline","text
 select tests.ok((select status = 'draft' from public.character_posts where id = tests.v('po')), 'editing an approved post returns it to draft');
 select tests.throws(format($q$insert into public.character_posts (project_id, character_id, story_key, story, slides, created_by) values (%L, %L, 'k', '{}', '[]', %L)$q$, tests.v('PA'), tests.v('pj'), tests.v('dir')), '42501', 'no direct writes');
 
+:as_dir
+-- Conversations: a second character is required and must differ
+select tests.put('pk', public.create_entity(tests.v('PA'), 'character', 'Kim', '{"summary":"x"}'));
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"c1","headline":"h","sources":[{"headline":"h"}]}', 'conversation', null)$q$, tests.v('PA'), tests.v('pk')), '22023', 'a conversation needs a second character');
+select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"c1","headline":"h","sources":[{"headline":"h"}]}', 'conversation', %L)$q$, tests.v('PA'), tests.v('pk'), tests.v('pk')), '22023', 'not the same character twice');
+select tests.put('cr', public.post_request(tests.v('PA'), tests.v('pk'), '{"key":"c1","headline":"h","sources":[{"headline":"h"}]}', 'conversation', tests.v('pj')));
+:as_service
+select tests.put('cp', public.post_complete(tests.v('cr'), '{"key":"c1","headline":"h","outlets":[],"sources":[]}',
+  '[{"role":"news","speaker":"a","name":"Kim","text":"a"},{"role":"reply","speaker":"b","name":"Jo","text":"b"}]', '[]', '{}', '{}', 0.001, 'claude-haiku-5-5'));
+select tests.ok((select format = 'conversation' and partner_id = tests.v('pj') and character_id = tests.v('pk') from public.character_posts where id = tests.v('cp')), 'conversation saved with both characters');
+
 :as_outsider
 select tests.ok((select count(*) from public.character_posts where project_id = tests.v('PA')) = 0, 'outsiders see no posts');
 select tests.throws(format($q$select public.post_request(%L, %L, '{"key":"k3","headline":"h","sources":[{"headline":"h"}]}')$q$, tests.v('PA'), tests.v('pj')), 'PT404', 'outsiders can''t ask for posts');

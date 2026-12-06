@@ -6,6 +6,7 @@ import { useMemo, useState, useTransition } from "react";
 import { decidePost, editPost, writePost } from "@/app/projects/[projectId]/post-actions";
 import { STANDING_LABEL, type Standing } from "@/lib/knowledge/stories";
 import { carouselText, SLIDE_LABEL, SLIDE_LIMIT, type Check, type Slide } from "@/lib/posts/carousel";
+import { conversationText, TURN_LABEL, TURN_LIMIT, type Turn } from "@/lib/posts/conversation";
 import type { PostRow } from "@/lib/posts/data";
 
 type StoryLite = { key: string; headline: string; outlets: string[]; standing: Standing; latest: string; reports: number };
@@ -27,6 +28,8 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [who, setWho] = useState(characters.find((c) => c.hasVoice)?.id ?? characters[0]?.id ?? "");
   const [pick, setPick] = useState<string | null>(null);
+  const [format, setFormat] = useState<"carousel" | "conversation">("carousel");
+  const [partner, setPartner] = useState(characters.find((c) => c.id !== who)?.id ?? "");
   const [q, setQ] = useState("");
   const run = (f: () => Promise<R>) => start(async () => {
     setMsg(null);
@@ -45,13 +48,29 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
     <div className="flex flex-col gap-6">
       {canEdit && (
         <section className="panel flex flex-col gap-4 p-5" aria-labelledby="new-post-h">
-          <h2 id="new-post-h" className="text-lg font-medium">Write a new carousel</h2>
+          <h2 id="new-post-h" className="text-lg font-medium">Write a new post</h2>
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Format">
+            {([["carousel", "Carousel (one character, 5 slides)"], ["conversation", "Conversation (two characters, 6 turns)"]] as const).map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={format === v} onClick={() => setFormat(v)}
+                className={`border px-2 py-1 text-xs ${format === v ? "border-text bg-text text-panel-2" : "border-line hover:border-text"}`}>{label}</button>
+            ))}
+          </div>
           {!aiReady && <p className="text-sm text-warn">Writing posts needs the AI key on the server.</p>}
-          <label className="flex flex-wrap items-center gap-2 text-sm">Who writes it
-            <select className="field min-h-9 w-auto" value={who} onChange={(e) => setWho(e.target.value)}>
-              {characters.map((c) => <option key={c.id} value={c.id}>{c.name}{c.hasVoice ? "" : " (no writing voice yet)"}</option>)}
-            </select>
-          </label>
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex flex-wrap items-center gap-2 text-sm">{format === "conversation" ? "Who brings the news" : "Who writes it"}
+              <select className="field min-h-9 w-auto" value={who} onChange={(e) => setWho(e.target.value)}>
+                {characters.map((c) => <option key={c.id} value={c.id}>{c.name}{c.hasVoice ? "" : " (no writing voice yet)"}</option>)}
+              </select>
+            </label>
+            {format === "conversation" && (
+              <label className="flex flex-wrap items-center gap-2 text-sm">Who answers
+                <select className="field min-h-9 w-auto" value={partner} onChange={(e) => setPartner(e.target.value)}>
+                  <option value="">Choose…</option>
+                  {characters.filter((c) => c.id !== who).map((c) => <option key={c.id} value={c.id}>{c.name}{c.hasVoice ? "" : " (no writing voice yet)"}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
           {chosen && !chosen.hasVoice && (
             <p className="text-xs text-muted">Tip: fill in “How they write for an audience” and “Lines in their own words” on {chosen.name}&apos;s page, so the post sounds like them.</p>
           )}
@@ -75,20 +94,21 @@ export function PostsDesk({ projectId, canEdit, aiReady, stories, characters, po
             </ul>
           )}
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !pick}
-              onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: pick! }))}>
-              {pending ? "Writing…" : `Write it as ${nameOf(who)}`}
+            <button type="button" className="btn-primary" disabled={pending || !aiReady || !who || !pick || (format === "conversation" && (!partner || partner === who))}
+              onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: pick!, format, partnerId: format === "conversation" ? partner : null }))}>
+              {pending ? "Writing…" : format === "conversation" ? `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"} talking` : `Write it as ${nameOf(who)}`}
             </button>
-            <span className="text-xs text-muted">One AI call (Claude Sonnet, about 1–2¢ from the film&apos;s AI budget).</span>
+            <span className="text-xs text-muted">One AI call (Claude Haiku, well under 1¢ from the film&apos;s AI budget).</span>
           </div>
         </section>
       )}
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm ${msg.kind === "error" ? "text-danger" : "text-muted"}`}>{msg.text}</p>}
 
       <section className="flex flex-col gap-4" aria-labelledby="posts-h">
-        <h2 id="posts-h" className="text-lg font-medium">Carousels</h2>
+        <h2 id="posts-h" className="text-lg font-medium">Posts</h2>
         {posts.length === 0 ? <p className="text-sm text-muted">None yet.</p>
-          : posts.map((p) => <PostCard key={p.id} projectId={projectId} canEdit={canEdit} post={p} author={nameOf(p.character_id)} pending={pending} run={run} />)}
+          : posts.map((p) => <PostCard key={p.id} projectId={projectId} canEdit={canEdit} post={p}
+              author={p.format === "conversation" && p.partner_id ? `${nameOf(p.character_id)} and ${nameOf(p.partner_id)}` : nameOf(p.character_id)} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -141,11 +161,30 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
   return (
     <article className={`panel flex flex-col gap-3 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-medium">{author} on: {post.story.headline}</h3>
-        <span className="text-xs text-muted">{status} · {post.story.standing_label}{post.voice.stress ? ` · written while ${post.voice.stress.toLowerCase()}` : ""} · {ago(post.created_at)}</span>
+        <h3 className="font-medium">{post.format === "conversation" ? `${author} talk about` : `${author} on`}: {post.story.headline}</h3>
+        <span className="text-xs text-muted">{status} · {post.story.standing_label}{post.voice.speakers ? ` · ${post.voice.speakers.map((x) => `${x.name}${x.stress ? ` ${x.stress.toLowerCase()}` : ""}`).join(", ")}` : post.voice.stress ? ` · written while ${post.voice.stress.toLowerCase()}` : ""} · {ago(post.created_at)}</span>
       </div>
+      {post.format === "conversation" ? (
+        <ol className="flex flex-col gap-2">
+          {(post.slides as Turn[]).map((t, i) => (
+            <li key={i} className={`flex max-w-3xl flex-col gap-1 border border-line p-3 ${i % 2 ? "self-end bg-panel" : "self-start bg-panel-2"}`}>
+              <div className="flex items-center justify-between gap-3">
+                <span className="eyebrow text-[10px]">{t.name} · {TURN_LABEL[t.role]}</span>
+                {!editing && <button type="button" className="text-[11px] text-accent underline" onClick={() => copy(t.text)}>Copy</button>}
+              </div>
+              {editing ? (
+                <>
+                  <textarea className="field min-h-20 text-sm" value={texts[i]} maxLength={2000}
+                    onChange={(e) => setTexts((x) => x.map((y, j) => (j === i ? e.target.value : y)))} aria-label={`Turn ${i + 1}, ${t.name}`} />
+                  <span className={`text-[10px] ${texts[i].trim().length > TURN_LIMIT[t.role] ? "text-danger" : "text-muted"}`}>{texts[i].trim().length} / {TURN_LIMIT[t.role]}</span>
+                </>
+              ) : <p className="whitespace-pre-wrap text-sm">{t.text}</p>}
+            </li>
+          ))}
+        </ol>
+      ) : (
       <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {post.slides.map((s: Slide, i) => (
+        {(post.slides as Slide[]).map((s, i) => (
           <li key={s.role} className="flex min-h-48 flex-col gap-2 border border-line bg-panel-2 p-3">
             <div className="flex items-center justify-between gap-2">
               <span className="eyebrow text-[10px]">{SLIDE_LABEL[s.role]}</span>
@@ -161,10 +200,11 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
           </li>
         ))}
       </ol>
+      )}
       <Checks checks={post.checks} />
       <DrewOn post={post} author={author} />
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" className="btn min-h-9" onClick={() => copy(carouselText(post.slides))}>Copy all</button>
+        <button type="button" className="btn min-h-9" onClick={() => copy(post.format === "conversation" ? conversationText(post.slides as Turn[]) : carouselText(post.slides as Slide[]))}>Copy all</button>
         {canEdit && (editing ? (
           <>
             <button type="button" className="btn-primary min-h-9" disabled={pending}
@@ -186,7 +226,7 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
             )}
           </>
         ))}
-        {post.model && <span className="text-[11px] text-muted">Slides 1–3 from the reports; 4–5 written with {/sonnet/i.test(post.model) ? "Claude Sonnet" : /haiku/i.test(post.model) ? "Claude Haiku" : post.model}.</span>}
+        {post.model && <span className="text-[11px] text-muted">{post.format === "conversation" ? "Written with" : "Slides 1–3 from the reports; 4–5 written with"} {/sonnet/i.test(post.model) ? "Claude Sonnet" : /haiku/i.test(post.model) ? "Claude Haiku" : post.model}.</span>}
       </div>
     </article>
   );
