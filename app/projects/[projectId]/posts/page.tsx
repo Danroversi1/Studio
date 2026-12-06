@@ -21,14 +21,14 @@ export default async function PostsPage({ params }: { params: Promise<{ projectI
         <p className="eyebrow">{shell.project.name}</p>
         <h1 className="display text-4xl leading-none sm:text-5xl">Posts</h1>
         <p className="max-w-3xl text-muted">
-          Characters react to real news. In a news carousel, two characters argue it out: OpenAI writes the first draft, Claude edits,
-          and the source, date and verification status sit on their own slide and in the caption, not in the dialogue.
+          Characters react to real news. In a news carousel, OpenAI finds the main ideas in the reporting and writes a debate around
+          them, Claude edits it for the audience you choose and writes a brief, and OpenAI writes the final post from that brief.
           Studio checks every draft; you edit and approve. Text only for now, and nothing is posted or scheduled for you.
         </p>
       </header>
       <PostsDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} openai={{ ready: openaiConfigured(), ...openaiSettings() }}
         stories={desk.stories.map((s) => ({ key: s.key, headline: s.headline, outlets: s.outlets, standing: s.standing, latest: s.latest, reports: s.reports.length }))}
-        characters={desk.characters} posts={desk.posts} />
+        characters={desk.characters} posts={desk.posts} audiences={desk.audiences} />
     </div>
   );
 }

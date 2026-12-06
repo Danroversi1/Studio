@@ -15,6 +15,7 @@ import { loadWorldStories } from "@/lib/posts/data";
 import { runConversation, runPost } from "@/lib/posts/run";
 import { loadPostContext } from "@/lib/posts/context";
 import { runDuet } from "@/lib/posts/duet-run";
+import { cleanAudience, type Audience } from "@/lib/posts/audience";
 import { openaiConfigured } from "@/lib/ai/openai";
 import { altText, buildCaption, checkDuet, FICTION_LABEL, manualBundle, type DuetSlide } from "@/lib/posts/duet";
 import { DEFAULT_CTA } from "@/lib/posts/conversation";
@@ -49,7 +50,7 @@ type Format = "carousel" | "conversation" | "dialogue";
 
 /** A character writes a carousel, or two characters talk, about one World story (or one she typed in). */
 export async function writePost(input: { projectId: string; characterId: string; storyKey?: string | null; manual?: ManualStory | null; notes?: string;
-  format?: Format; partnerId?: string | null; extraIds?: string[]; deep?: boolean; direction?: string }): Promise<R> {
+  format?: Format; partnerId?: string | null; extraIds?: string[]; deep?: boolean; direction?: string; audienceId?: string | null }): Promise<R> {
   if (!aiConfigured()) return { ok: false, error: "Writing posts isn't set up on this server." };
   const format: Format = input.format === "conversation" || input.format === "dialogue" ? input.format : "carousel";
   const pair = format !== "carousel";
@@ -87,7 +88,12 @@ export async function writePost(input: { projectId: string; characterId: string;
   // How the two are connected on the Connections desk.
   const castAll = b ? [a, b, ...extras] : [a];
   const between = [...new Set(castAll.flatMap((w) => w.context.connections.filter((c) => castAll.some((o) => o.id !== w.id && c.includes(o.name)))))].slice(0, 12);
-  const r = format === "dialogue" && b ? await runDuet(String(runId), { cast: castAll, between, bundle, knownOutlets: known, direction: input.direction })
+  let audience: Audience | null = null;
+  if (format === "dialogue" && input.audienceId) {
+    const { data: au } = await sb.from("post_audiences").select("id, name, profile").eq("id", input.audienceId).eq("project_id", input.projectId).is("archived_at", null).maybeSingle();
+    audience = (au as Audience | null) ?? null;
+  }
+  const r = format === "dialogue" && b ? await runDuet(String(runId), { cast: castAll, between, bundle, knownOutlets: known, direction: input.direction, audience })
     : b ? await runConversation(String(runId), { a, b, bundle, knownOutlets: known, between, deep: !!input.deep })
     : await runPost(String(runId), { name: a.name, description: a.description, profile: a.profile, bundle, knownOutlets: known, state: a.state, context: a.context });
   touch(input.projectId);
@@ -137,4 +143,23 @@ export async function decidePost(input: { projectId: string; postId: string; sta
   if (error) return fail(error);
   touch(input.projectId);
   return { ok: true, note: input.status === "approved" ? "Approved. Copy the text when you're ready to make the images." : input.status === "rejected" ? "Set aside." : "Back to draft." };
+}
+
+/** Add (no id) or update an audience. */
+export async function saveAudience(input: { projectId: string; id?: string | null; name: string; profile: string }): Promise<R> {
+  const a = cleanAudience(input.name, input.profile);
+  if (!a) return { ok: false, error: "Give the audience a name and a profile of at least a sentence." };
+  const sb = await supabaseServer();
+  const { data, error } = await sb.rpc("audience_save", { p_project: input.projectId, p_id: input.id ?? null, p_name: a.name, p_profile: a.profile });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, id: String(data), note: input.id ? "Audience saved." : "Audience added." };
+}
+
+export async function archiveAudience(input: { projectId: string; id: string }): Promise<R> {
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("audience_archive", { p_project: input.projectId, p_id: input.id });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: "Audience removed." };
 }

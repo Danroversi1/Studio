@@ -3,7 +3,8 @@
 // approve, copy the text. Text only (an image tool comes later).
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
-import { decidePost, editPost, writePost } from "@/app/projects/[projectId]/post-actions";
+import { archiveAudience, decidePost, editPost, saveAudience, writePost } from "@/app/projects/[projectId]/post-actions";
+import { AUDIENCE_PROFILE_MAX, defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import { STANDING_LABEL, type Standing } from "@/lib/knowledge/stories";
 import { carouselText, SLIDE_LABEL, SLIDE_LIMIT, type Check, type Slide } from "@/lib/posts/carousel";
 import { conversationText, TURN_LABEL, TURN_LIMIT, type Turn } from "@/lib/posts/conversation";
@@ -26,9 +27,9 @@ const FORMATS: [Fmt, string][] = [["dialogue", "News carousel (2–4 characters;
 const listNames = (n: string[]) => (n.length <= 2 ? n.join(" and ") : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`);
 const charLabel = (c: CharLite) => `${c.name}${c.role ? ` (${c.role})` : ""}${c.hasVoice ? "" : " · no writing voice yet"}`;
 
-export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, characters, posts }: {
+export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, characters, posts, audiences }: {
   projectId: string; canEdit: boolean; aiReady: boolean; openai: { ready: boolean; model: string; maxOutputTokens: number };
-  stories: StoryLite[]; characters: CharLite[]; posts: PostRow[];
+  stories: StoryLite[]; characters: CharLite[]; posts: PostRow[]; audiences: Audience[];
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -42,6 +43,7 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
   const [notes, setNotes] = useState("");
   const [direction, setDirection] = useState("");
   const [extras, setExtras] = useState<string[]>([]);
+  const [audienceId, setAudienceId] = useState(defaultAudienceId(audiences));
   const pair = format !== "carousel";
   const storyReady = from === "world" ? !!pick : manual.headline.trim().length >= 8 && srcs.some((x) => x.outlet.trim());
   const [deep, setDeep] = useState(false);
@@ -158,6 +160,13 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
           {format === "dialogue" && (<>
             <textarea className="field min-h-16 text-sm" maxLength={1500} placeholder="Source notes (optional): what the reports establish, in your words. The writers may use these facts and nothing beyond them."
               value={from === "manual" ? manual.notes : notes} onChange={(e) => (from === "manual" ? setManual((m) => ({ ...m, notes: e.target.value })) : setNotes(e.target.value))} aria-label="Source notes" />
+            <label className="flex flex-wrap items-center gap-2 text-sm">Audience
+              <select className="field min-h-9 w-auto text-sm" value={audienceId} onChange={(e) => setAudienceId(e.target.value)}>
+                {audiences.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                <option value="">No specific audience</option>
+              </select>
+              <span className="text-xs text-muted">Claude edits the draft for them and writes the brief for the final version.</span>
+            </label>
             <textarea className="field min-h-16 text-sm" maxLength={1200} placeholder="Direction for this post (optional): what each character is after, what to avoid."
               value={direction} onChange={(e) => setDirection(e.target.value)} aria-label="Direction for this post" />
           </>)}
@@ -166,8 +175,8 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
               onClick={() => run(() => writePost({ projectId, characterId: who, storyKey: from === "world" ? pick : null,
                 manual: from === "manual" ? { headline: manual.headline, sources: srcs.filter((x) => x.outlet.trim()), status: manual.status, notes: manual.notes } : null,
                 notes: from === "world" ? notes : "", direction, format, partnerId: pair ? partner : null,
-                extraIds: format === "dialogue" ? extras.filter(Boolean) : [], deep: format === "conversation" && deep }))}>
-              {pending ? (format === "dialogue" ? "Drafting and editing… (up to a minute)" : "Writing…") : pair ? (format === "dialogue" ? `Write the carousel (${[who, partner, ...extras].filter(Boolean).map(nameOf).join(", ")})` : `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"} talking`) : `Write it as ${nameOf(who)}`}
+                extraIds: format === "dialogue" ? extras.filter(Boolean) : [], audienceId: format === "dialogue" ? audienceId || null : null, deep: format === "conversation" && deep }))}>
+              {pending ? (format === "dialogue" ? "Writing, editing, rewriting… (up to 1½ minutes)" : "Writing…") : pair ? (format === "dialogue" ? `Write the carousel (${[who, partner, ...extras].filter(Boolean).map(nameOf).join(", ")})` : `Write ${nameOf(who)} and ${partner && partner !== who ? nameOf(partner) : "…"} talking`) : `Write it as ${nameOf(who)}`}
             </button>
             {format === "conversation" ? (
               <label className="flex items-center gap-2 text-xs text-muted">
@@ -179,6 +188,7 @@ export function PostsDesk({ projectId, canEdit, aiReady, openai, stories, charac
           </div>
         </section>
       )}
+      <AudienceBuilder projectId={projectId} canEdit={canEdit} audiences={audiences} pending={pending} run={run} />
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm ${msg.kind === "error" ? "text-danger" : "text-muted"}`}>{msg.text}</p>}
 
       <section className="flex flex-col gap-4" aria-labelledby="posts-h">
@@ -371,7 +381,7 @@ function DuetBody({ post, editing, texts, setTexts }: { post: PostRow; editing: 
   );
 }
 
-const SCORE_LABEL: Record<string, string> = { context: "Context first", fidelity: "Character fidelity", conversation: "Natural conversation", tension: "Tension", clarity: "Clarity", pacing: "Pacing" };
+const SCORE_LABEL: Record<string, string> = { audience: "Fit for the audience", context: "Context first", fidelity: "Character fidelity", conversation: "Natural conversation", tension: "Tension", clarity: "Clarity", pacing: "Pacing" };
 
 /** Not for publishing: who wrote what, each character's goal, the turn, and Claude's critique. */
 function Editorial({ post }: { post: PostRow }) {
@@ -385,6 +395,8 @@ function Editorial({ post }: { post: PostRow }) {
           {v.trail.map((t, i) => <li key={i}><span className="font-medium">{t.step}</span>: {t.provider} {t.model}{t.note ? ` · ${t.note}` : ""}</li>)}
         </ol>
       )}
+      {v.audience !== undefined && <p><span className="text-muted">Audience: </span>{v.audience?.name ?? "No specific audience"}</p>}
+      {!!v.ideas?.length && <p><span className="text-muted">Principal ideas found: </span>{v.ideas.join(" · ")}</p>}
       {v.tension && <p><span className="text-muted">Central tension: </span>{v.tension}</p>}
       {v.roles?.length ? v.roles.map((x) => (
         <p key={x.name}><span className="text-muted">{x.name}: </span>{x.purpose}{x.goal ? <span className="text-muted"> · wants: {x.goal}</span> : null}</p>
@@ -394,19 +406,76 @@ function Editorial({ post }: { post: PostRow }) {
       {v.source_notes && <p><span className="text-muted">Source notes: </span>{v.source_notes}</p>}
       {c && (
         <div className="flex flex-col gap-1">
-          <p className="font-medium">Claude&apos;s critique of the first draft ({c.verdict === "revise" ? "asked for a revision" : "approved"})</p>
+          <p className="font-medium">Claude&apos;s edit of the first draft{v.audience ? ` for ${v.audience.name}` : ""}</p>
           <p className="text-muted">{CRITIQUE_KEYS.filter((k) => c.scores[k] !== undefined).map((k) => `${SCORE_LABEL[k]} ${c.scores[k]}/5`).join(" · ")}</p>
           {c.notes.length > 0 && <ul className="flex list-disc flex-col gap-1 pl-4">{c.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
-          {c.revision_brief && <p><span className="text-muted">Revision brief: </span>{c.revision_brief}</p>}
+          {c.hook_strategy && <p><span className="text-muted">How to catch them: </span>{c.hook_strategy}</p>}
+          {c.takeaway && <p><span className="text-muted">What they should understand: </span>{c.takeaway}</p>}
+          {c.revision_brief && <p><span className="text-muted">Brief for the final version: </span>{c.revision_brief}</p>}
         </div>
       )}
       {!!v.first_draft?.length && (
         <details>
-          <summary className="cursor-pointer text-muted">First draft, before the revision</summary>
+          <summary className="cursor-pointer text-muted">First draft, before Claude&apos;s edit</summary>
           <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5">{v.first_draft.map((s, i) => <li key={i}>{s.role === "line" ? `${s.name}: ` : ""}{s.text}</li>)}</ol>
         </details>
       )}
       {v.drew_on && <p className="text-muted">Sent to the models: only the selected characters&apos; packets (profile, Development Notes, current state, the reaction rules relevant to this story, connections), the story, your notes and {Number(v.drew_on.related_stories)} related World stories.</p>}
     </div>
   );
+}
+
+/** Audiences: who posts are for. Claude edits every news carousel for the one selected. */
+function AudienceBuilder({ projectId, canEdit, audiences, pending, run }: {
+  projectId: string; canEdit: boolean; audiences: Audience[]; pending: boolean; run: (f: () => Promise<R>) => void;
+}) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [profile, setProfile] = useState("");
+  const edit = (a: Audience | null) => { setOpen(a?.id ?? "new"); setName(a?.name ?? ""); setProfile(a?.profile ?? ""); };
+  return (
+    <details className="panel p-5">
+      <summary className="cursor-pointer text-lg font-medium">Audiences <span className="text-sm font-normal text-muted">({audiences.length})</span></summary>
+      <div className="mt-3 flex flex-col gap-3">
+        <p className="text-xs text-muted">Who your posts are for. Claude edits each news carousel for the audience you pick and writes the brief for the final version.
+          A profile guides how things are explained; its figures are never put into a post unless the story&apos;s own sources contain them.</p>
+        {audiences.map((a) => (
+          <div key={a.id} className="border border-line p-3">
+            {open === a.id ? null : (
+              <>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-medium">{a.name}</p>
+                  {canEdit && (
+                    <span className="flex gap-3 text-xs">
+                      <button type="button" className="text-accent underline" onClick={() => edit(a)}>Edit</button>
+                      <button type="button" className="text-muted underline" disabled={pending} onClick={() => run(() => archiveAudience({ projectId, id: a.id }))}>Remove</button>
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 line-clamp-3 whitespace-pre-wrap text-xs text-muted">{a.profile}</p>
+              </>
+            )}
+            {open === a.id && form()}
+          </div>
+        ))}
+        {canEdit && (open === "new" ? <div className="border border-line p-3">{form()}</div>
+          : <button type="button" className="self-start text-sm text-accent underline" onClick={() => edit(null)}>+ Add an audience</button>)}
+      </div>
+    </details>
+  );
+  function form() {
+    return (
+      <div className="flex flex-col gap-2">
+        <input className="field text-sm" placeholder="Name, e.g. General Population" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} aria-label="Audience name" />
+        <textarea className="field min-h-64 text-sm" maxLength={AUDIENCE_PROFILE_MAX} placeholder="Who they are, what they already know and picture, what they care about, what would make them stop scrolling, what loses them."
+          value={profile} onChange={(e) => setProfile(e.target.value)} aria-label="Audience profile" />
+        <span className="text-[10px] text-muted">{profile.length} / {AUDIENCE_PROFILE_MAX}</span>
+        <div className="flex gap-2">
+          <button type="button" className="btn-primary min-h-9" disabled={pending}
+            onClick={() => { run(() => saveAudience({ projectId, id: open === "new" ? null : open, name, profile })); setOpen(null); }}>Save audience</button>
+          <button type="button" className="btn min-h-9" onClick={() => setOpen(null)}>Cancel</button>
+        </div>
+      </div>
+    );
+  }
 }

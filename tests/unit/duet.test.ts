@@ -131,3 +131,22 @@ test("OpenAI connection: settings, cost, reading the answer, clear errors", asyn
   const ok = await openaiText({ instructions: "x", input: "y" }, { env, fetchImpl: reply(200, { status: "completed", output: [{ type: "message", content: [{ type: "output_text", text: "hi" }] }], usage: { input_tokens: 1000, output_tokens: 100 } }) });
   assert.deepEqual([ok.text, ok.model, ok.costUsd], ["hi", "gpt-6.2-sol", 0.003]);
 });
+
+test("audiences: cleaned, described to the editor, never a source of facts", async () => {
+  const { cleanAudience, audienceBlock, defaultAudienceId } = await import("../../lib/posts/audience");
+  assert.equal(cleanAudience("G", "x".repeat(30)), null);
+  assert.equal(cleanAudience("General Population", "short"), null);
+  assert.deepEqual(cleanAudience("  General   Population ", "People who meet AI daily.\r\n\n\n\nThey doubt they can spot it."), { name: "General Population", profile: "People who meet AI daily.\n\nThey doubt they can spot it." });
+  assert.match(audienceBlock({ name: "General Population", profile: "x" }), /NOT facts for the post/);
+  assert.match(audienceBlock(null), /none selected/);
+  assert.equal(defaultAudienceId([{ id: "a", name: "A", profile: "" }, { id: "b", name: "B", profile: "" }]), "a");
+});
+
+test("Claude's edit always yields a brief for the final version, with audience scoring", () => {
+  const c = readCritique(JSON.stringify({ scores: { audience: 4, context: 3 }, notes: ["Slide 1 assumes they know Huang."], hook_strategy: "Start from the chip in their phone.", takeaway: "Access is granted to roles, not people.", brief: "Rewrite slide 1 around the phone." }))!;
+  assert.equal(c.verdict, "revise");
+  assert.equal(c.scores.audience, 4);
+  assert.equal(c.hook_strategy, "Start from the chip in their phone.");
+  assert.equal(c.revision_brief, "Rewrite slide 1 around the phone.");
+  assert.equal(readDraft(JSON.stringify({ ...DRAFT, ideas: ["Clearances follow the role", "Unreported foreign contact"] }))!.ideas!.length, 2);
+});

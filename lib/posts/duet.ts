@@ -25,16 +25,22 @@ export type Letter = (typeof LETTERS)[number];
 export const FICTION_LABEL = "Fictional characters from the film Emergence, reacting to real reporting. The dialogue is invented; the news is not.";
 
 export interface DuetDraft {
+  /** The principal ideas the writer found in the source text, which the carousel debates. */
+  ideas?: string[];
   hook: string; context: string[]; lines: { speaker: Letter; text: string }[]; question: string; caption: string;
   /** Per character: why they're in this conversation, and what they want from it right now. */
   cast: { speaker: Letter; purpose: string; goal: string }[];
   tension: string; turn: string;
 }
-export const CRITIQUE_KEYS = ["context", "fidelity", "conversation", "tension", "clarity", "pacing"] as const;
+export const CRITIQUE_KEYS = ["audience", "context", "fidelity", "conversation", "tension", "clarity", "pacing"] as const;
 export interface Critique {
   verdict: "approve" | "revise";
   scores: Record<(typeof CRITIQUE_KEYS)[number], number>;
-  notes: string[]; revision_brief: string;
+  notes: string[];
+  /** The brief OpenAI follows to write the final post, designed for the selected audience. */
+  revision_brief: string;
+  /** How the brief means to grab this audience's attention, and what it should leave them understanding. */
+  hook_strategy?: string; takeaway?: string;
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
@@ -70,7 +76,8 @@ export function readDraft(text: string, castSize = 2): DuetDraft | null {
     const c = castIn.find((y) => String(y?.speaker ?? "").trim().toUpperCase() === x);
     return { speaker: x, purpose: str(c?.purpose, 240), goal: str(c?.goal ?? goals[x], 240) };
   });
-  return { hook, context, lines: lines.map(({ speaker, text: t }) => ({ speaker, text: t })), question, caption: str(d.caption, 1500),
+  const ideas = (Array.isArray(d.ideas) ? d.ideas : []).map((x) => str(x, 300)).filter(Boolean).slice(0, 6);
+  return { ideas, hook, context, lines: lines.map(({ speaker, text: t }) => ({ speaker, text: t })), question, caption: str(d.caption, 1500),
     cast, tension: str(d.tension, 400), turn: str(d.turn, 300) };
 }
 
@@ -154,9 +161,10 @@ export function readCritique(text: string): Critique | null {
   const s = (d.scores ?? {}) as Record<string, unknown>;
   const score = (k: string) => Math.min(5, Math.max(1, Math.round(Number(s[k]) || 3)));
   const notes = (Array.isArray(d.notes) ? d.notes : []).map((n) => str(n, 400)).filter(Boolean).slice(0, 8);
-  const brief = str(d.revision_brief, 1500);
-  const verdict = d.verdict === "revise" && brief ? "revise" : "approve";
-  return { verdict, scores: Object.fromEntries(CRITIQUE_KEYS.map((k) => [k, score(k)])) as Critique["scores"], notes, revision_brief: brief };
+  const brief = str(d.brief ?? d.revision_brief, 2500);
+  const verdict = brief ? "revise" : "approve";
+  return { verdict, scores: Object.fromEntries(CRITIQUE_KEYS.map((k) => [k, score(k)])) as Critique["scores"], notes, revision_brief: brief,
+    hook_strategy: str(d.hook_strategy, 400), takeaway: str(d.takeaway, 400) };
 }
 
 /** Everything publishable, as text: slides, then caption, then alt text. */

@@ -4,6 +4,7 @@ import { groupStories, headlineOf, type Story } from "../knowledge/stories";
 import { roleOf, type CastRole } from "../characters/roles";
 import type { Check, Slide, StoryBundle } from "./carousel";
 import type { Turn } from "./conversation";
+import type { Audience } from "./audience";
 import type { Critique, DuetSlide } from "./duet";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
@@ -40,15 +41,17 @@ export interface PostRow {
     caption?: string; alt_text?: string[]; source_notes?: string; direction?: string; first_draft?: DuetSlide[] | null;
     trail?: { step: string; provider: string; model: string; at: string; note?: string }[]; critique?: Critique | null;
     roles?: { name: string; purpose: string; goal: string }[]; tension?: string; cast?: string[];
-    sources?: { outlets: string[]; url: string | null; date: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+    sources?: { outlets: string[]; url: string | null; date: string }[];
+    audience?: { id: string; name: string } | null; ideas?: string[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 export async function getPostsDesk(projectId: string) {
   const sb = await supabaseServer();
-  const [{ stories }, { data: chars }, { data: posts }] = await Promise.all([
+  const [{ stories }, { data: chars }, { data: posts }, { data: auds }] = await Promise.all([
     loadWorldStories(sb, projectId),
     sb.from("entities").select("id, name, metadata").eq("project_id", projectId).eq("kind", "character").is("archived_at", null).neq("status", "archived").order("name"),
     sb.from("character_posts").select("id, character_id, partner_id, extra_ids, format, story_key, story, slides, checks, voice, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(60),
+    sb.from("post_audiences").select("id, name, profile, updated_at").eq("project_id", projectId).is("archived_at", null).order("created_at"),
   ]);
   const charRows = (chars ?? []) as { id: string; name: string; metadata: Record<string, unknown> | null }[];
   const { data: profs } = charRows.length
@@ -59,5 +62,5 @@ export async function getPostsDesk(projectId: string) {
   // Developed characters first (two characters can share a name; the role tells them apart).
   const characters = charRows.map((c) => ({ id: c.id, name: c.name, role: roleOf(c.metadata) as CastRole | null, hasVoice: voiced.has(c.id) }))
     .sort((x, y) => Number(!!y.role) - Number(!!x.role) || x.name.localeCompare(y.name));
-  return { stories: stories.slice(0, 80), characters, posts: (posts ?? []) as PostRow[] };
+  return { stories: stories.slice(0, 80), characters, posts: (posts ?? []) as PostRow[], audiences: (auds ?? []) as Audience[] };
 }
