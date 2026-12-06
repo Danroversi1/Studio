@@ -45,7 +45,7 @@ export async function runPost(runId: string, input: {
   try {
     const c = input.context;
     const res = await anthropicClient().messages.create({
-      model: POST_MODEL, max_tokens: 1100, system: SYSTEM,
+      model: POST_MODEL, max_tokens: 4000, system: SYSTEM,
       messages: [{ role: "user", content: `<data>${JSON.stringify({
         character: { name: input.name, description: input.description.slice(0, 3000), profile: c.profile, state_now: stateForPrompt(input.state) },
         reaction_rules: c.reaction_rules, coverage: c.coverage, how_recent_news_sat_with_them: c.how_recent_news_sat_with_them,
@@ -58,7 +58,7 @@ export async function runPost(runId: string, input: {
     cost = costUsd(POST_MODEL, usage);
     const text = res.content.find((b) => b.type === "text");
     const w = text && text.type === "text" ? readWriterAnswer(text.text) : null;
-    if (!w) throw new Error("The writer didn't answer in the expected format.");
+    if (!w) throw new Error(res.stop_reason === "max_tokens" ? "The writer ran out of room before finishing." : "The writer didn't answer in the expected format.");
     const slides = assemble(input.bundle, w);
     const checks = checkCarousel(slides, input.bundle, input.knownOutlets);
     const voiceNote = { ...(input.state ? { stress: input.state.stress, mood: input.state.mood, as_of: input.state.as_of } : {}),
