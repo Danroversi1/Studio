@@ -31,6 +31,8 @@ export interface StoryBundle {
   sources: SourceLine[];
   /** Every outlet that reported it (distinct). */
   outlets: string[];
+  /** Other World stories the writer was shown (their outlets and figures may be mentioned). */
+  related?: { headline: string; standing: string; outlets: string[]; date: string }[];
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
@@ -136,17 +138,17 @@ export function checkCarousel(slides: Slide[], b: StoryBundle, knownOutlets: str
   }
   if (!out.some((c) => c.id.startsWith("long-") || c.id.startsWith("empty-"))) add("length", true, true, "Every slide fits on a phone screen.");
 
-  const reported = new Set(b.outlets.map(norm));
+  const reported = new Set([...b.outlets, ...(b.related ?? []).flatMap((r) => r.outlets)].map(norm));
   const others = [...new Set(knownOutlets.filter((o) => !reported.has(norm(o))))];
   const wrong = [...new Set(slides.flatMap((s) => outletsNamed(s.text, others)))];
-  add("outlets", wrong.length === 0, true, wrong.length ? `Names ${wrong.join(", ")}, which didn't report this story.` : "Every outlet named really reported this story.");
+  add("outlets", wrong.length === 0, true, wrong.length ? `Names ${wrong.join(", ")}, which didn't report this story or the related ones.` : "Every outlet named really reported this story (or a related one the writer was shown).");
 
   const first = slides.find((s) => s.role === "headline")?.text ?? "";
   const needsStanding = b.standing !== "reported" && b.standing !== "confirmed";
   const hasStanding = !needsStanding || norm(first).includes(norm(b.standing_label));
   add("standing", hasStanding, true, hasStanding ? `Slide 1 says how well supported it is (${b.standing_label}).` : `Slide 1 must say "${b.standing_label}".`);
 
-  const reportNums = new Set(b.sources.flatMap((s) => numbers(s.headline)));
+  const reportNums = new Set([...b.sources.map((s) => s.headline), ...(b.related ?? []).map((r) => r.headline)].flatMap(numbers));
   const opinion = slides.filter((s) => s.role === "consequences" || s.role === "follow").map((s) => s.text).join(" ");
   const loose = [...new Set(numbers(opinion).filter((n) => !reportNums.has(n)))];
   add("numbers", loose.length === 0, false, loose.length ? `Slides 4–5 use ${loose.join(", ")}, which no report headline contains. Check it's not an invented fact.` : "No new figures in the character's part.");
@@ -161,7 +163,7 @@ export function carouselText(slides: Slide[]): string {
 }
 
 /** Read the writer's JSON answer: { headline?, consequences, follow }. */
-export function readWriterAnswer(text: string): { headline: string | null; consequences: string; follow: string } | null {
+export function readWriterAnswer(text: string): { headline: string | null; consequences: string; follow: string; why: unknown } | null {
   const a = text.indexOf("{"), z = text.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
   try {
@@ -169,6 +171,6 @@ export function readWriterAnswer(text: string): { headline: string | null; conse
     const consequences = typeof d.consequences === "string" ? d.consequences.trim() : "";
     const follow = typeof d.follow === "string" ? d.follow.trim() : "";
     if (!consequences || !follow) return null;
-    return { headline: typeof d.headline === "string" && d.headline.trim() ? d.headline.trim() : null, consequences, follow };
+    return { headline: typeof d.headline === "string" && d.headline.trim() ? d.headline.trim() : null, consequences, follow, why: d.why };
   } catch { return null; }
 }

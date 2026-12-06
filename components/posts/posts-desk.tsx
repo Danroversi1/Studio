@@ -108,6 +108,29 @@ function Checks({ checks }: { checks: Check[] }) {
   );
 }
 
+const DREW: [string, string][] = [["profile_fields", "profile fields"], ["reaction_rules", "reaction rules"], ["coverage_items", "items from their daily coverage"],
+  ["mood_calls", "mood calls"], ["related_stories", "related World stories"], ["own_knowledge", "pieces of their own research"], ["impressions", "accepted impressions"], ["connections", "connections"]];
+
+/** What the writer was given about the character, and what it says shaped the post. */
+function DrewOn({ post, author }: { post: PostRow; author: string }) {
+  const d = post.voice.drew_on;
+  const why = post.voice.why ?? [];
+  if (!d && !why.length) return null;
+  const given = d ? DREW.filter(([k]) => Number(d[k]) > 0).map(([k, label]) => `${d[k]} ${label}`) : [];
+  const missing = d ? DREW.filter(([k]) => !Number(d[k])).map(([, label]) => label) : [];
+  return (
+    <details className="text-xs">
+      <summary className="cursor-pointer text-muted">Why {author} wrote this</summary>
+      <div className="mt-2 flex flex-col gap-2">
+        {why.length > 0 && <ul className="flex list-disc flex-col gap-1 pl-4">{why.map((w, i) => <li key={i}>{w}</li>)}</ul>}
+        {d && <p className="text-muted">Given to the writer: their description and development notes{given.length ? `, ${given.join(", ")}` : ""}.
+          {" "}{d.story_reached_them ? "This story was in their daily coverage." : "This story wasn't in their daily coverage."}</p>}
+        {missing.length > 0 && <p className="text-muted">Nothing yet for: {missing.join(", ")}. Filling these in on {author}&apos;s page makes posts more specific.</p>}
+      </div>
+    </details>
+  );
+}
+
 function PostCard({ projectId, canEdit, post, author, pending, run }: {
   projectId: string; canEdit: boolean; post: PostRow; author: string; pending: boolean; run: (f: () => Promise<R>) => void;
 }) {
@@ -139,6 +162,7 @@ function PostCard({ projectId, canEdit, post, author, pending, run }: {
         ))}
       </ol>
       <Checks checks={post.checks} />
+      <DrewOn post={post} author={author} />
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <button type="button" className="btn min-h-9" onClick={() => copy(carouselText(post.slides))}>Copy all</button>
         {canEdit && (editing ? (

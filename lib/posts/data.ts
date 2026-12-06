@@ -30,7 +30,7 @@ export async function loadWorldStories(sb: Db, projectId: string): Promise<{ sto
 
 export interface PostRow {
   id: string; character_id: string; story_key: string; story: StoryBundle; slides: Slide[]; checks: Check[];
-  voice: { stress?: string; mood?: string; as_of?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+  voice: { stress?: string; mood?: string; as_of?: string; why?: string[]; drew_on?: Record<string, number | boolean> }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 export async function getPostsDesk(projectId: string) {

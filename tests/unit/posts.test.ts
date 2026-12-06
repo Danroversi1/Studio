@@ -65,7 +65,7 @@ test("length limits, new numbers are warnings, text export", () => {
 });
 
 test("reads the writer's JSON, even wrapped", () => {
-  assert.deepEqual(readWriterAnswer('Here: {"consequences":"a","follow":"b"}'), { headline: null, consequences: "a", follow: "b" });
+  assert.deepEqual(readWriterAnswer('Here: {"consequences":"a","follow":"b"}'), { headline: null, consequences: "a", follow: "b", why: undefined });
   assert.equal(readWriterAnswer('{"consequences":"a"}'), null);
 });
 
@@ -75,4 +75,23 @@ test("a character's description includes her longer notes, not just the summary"
   assert.match(d, /A researcher in crisis\.\n\nLed an AI alignment research group\.\nQuietly funny\./);
   assert.equal(characterDescription({ summary: "x", notes: "x" }), "x");
   assert.equal(characterDescription({ notes: "y".repeat(5000) }).length, 3000);
+});
+
+test("related World stories share subjects; their outlets and figures may be mentioned", async () => {
+  const { relatedStories, cleanWhy } = await import("../../lib/posts/correlate");
+  const all = groupStories([
+    item("a", "Jensen Huang lost his security clearance", "Politico"),
+    item("b", "Nvidia chief Jensen Huang questioned over 40 chip exports", "Reuters", 200),
+    item("c", "Storm closes schools across New York City", "AP News", 400),
+  ]);
+  const main = all.find((s) => s.headline.startsWith("Jensen Huang lost"))!;
+  const rel = relatedStories(main, all);
+  assert.deepEqual(rel.map((r) => r.outlets[0]), ["Reuters"]);
+  const bb = { ...bundleOf(main), related: rel };
+  const s = assemble(bb, { headline: null, consequences: "After the Reuters report on 40 chip exports, this could matter more.", follow: "Follow along." });
+  const c = checkCarousel(s, bb, ["Politico", "Reuters", "AP News"]);
+  assert.equal(blocked(c), false);
+  assert.equal(c.find((x) => x.id === "numbers")!.ok, true);
+  assert.equal(blocked(checkCarousel(assemble(bb, { headline: null, consequences: "AP News says so.", follow: "x" }), bb, ["Politico", "Reuters", "AP News"])), true);
+  assert.deepEqual(cleanWhy(["  Expertise:  alignment  ", 3, ""]), ["Expertise: alignment"]);
 });

@@ -11,6 +11,7 @@ import { loadStates } from "@/lib/characters/state";
 import { characterDescription } from "@/lib/characters/describe";
 import { loadWorldStories } from "@/lib/posts/data";
 import { runPost } from "@/lib/posts/run";
+import { loadPostContext } from "@/lib/posts/context";
 import { bundleOf, checkCarousel, SLIDE_ROLES, type Slide, type StoryBundle } from "@/lib/posts/carousel";
 
 
@@ -25,15 +26,20 @@ export async function writePost(input: { projectId: string; characterId: string;
   const { stories, outlets } = await loadWorldStories(sb, input.projectId);
   const story = stories.find((s) => s.key === input.storyKey);
   if (!story) return { ok: false, error: "That story isn't in the World anymore. Choose another." };
-  const bundle = bundleOf(story);
+  const { data: who } = await sb.from("entities").select("name").eq("id", input.characterId).eq("project_id", input.projectId).maybeSingle();
+  if (!who) return { ok: false, error: "Character not found." };
+  const { data: profRow } = await sb.from("character_profiles").select("confirmed").eq("entity_id", input.characterId).maybeSingle();
+  const profile = (profRow?.confirmed ?? {}) as Record<string, string>;
+  // Everything the post is correlated with: profile, reaction rules, their bubble, the mood
+  // judge's calls, related World stories, their own research, accepted impressions, connections.
+  const context = await loadPostContext(sb, { projectId: input.projectId, characterId: input.characterId, name: String(who.name), profile, story, stories });
+  const bundle = { ...bundleOf(story), related: context.related_world_stories };
   const { data: runId, error } = await sb.rpc("post_request", { p_project: input.projectId, p_character: input.characterId, p_story: bundle });
   if (error) return fail(error);
-  const [{ data: ent }, { data: ver }, { data: prof }] = await Promise.all([
+  const [{ data: ent }, { data: ver }] = await Promise.all([
     sb.from("entities").select("name, metadata").eq("id", input.characterId).single(),
     sb.from("versions").select("content").eq("entity_id", input.characterId).order("version_number", { ascending: false }).limit(1).maybeSingle(),
-    sb.from("character_profiles").select("confirmed").eq("entity_id", input.characterId).maybeSingle(),
   ]);
-  const profile = (prof?.confirmed ?? {}) as Record<string, string>;
   // Present day: how they're doing now (posting about today's news doesn't change what they
   // know or feel inside the film).
   const state = (await loadStates(sb, input.projectId, [{ id: input.characterId, role: roleOf((ent?.metadata ?? null) as Record<string, unknown> | null),
@@ -42,7 +48,7 @@ export async function writePost(input: { projectId: string; characterId: string;
   const r = await runPost(String(runId), {
     name: String(ent?.name ?? "The character"),
     description: characterDescription(content),
-    profile, bundle, knownOutlets: outlets, state,
+    profile, bundle, knownOutlets: outlets, state, context,
   });
   touch(input.projectId);
   return r.ok ? { ok: true, id: r.postId, note: "Draft ready. Read the checks, edit anything, then approve." } : { ok: false, error: r.error };
