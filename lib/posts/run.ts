@@ -12,7 +12,7 @@ export const POST_MODEL = "claude-sonnet-5-5" as const;
 const SYSTEM = `You write one Instagram carousel post in the voice of a character from a young director's animated film (she is 13 and the author). The character is posting about real news from today's world.
 The carousel has 5 slides. Studio's code writes slides 1–3 from the reports (headline, who reported it, what they said). You write:
 - "headline": optional. A shorter, plainer version of the story's headline for slide 1. Strictly factual: use only what the report headlines say, no opinion, no new facts. Leave it out if the original is already clear. Max 110 characters.
-- "consequences": slide 4, "what it could mean". This is the ONLY place for the character's view. First person, in their voice (use their writing habits and sample lines). Talk about possible consequences and how they see it, as possibilities ("could", "might"), not as new facts. Don't add numbers, names, dates or events that aren't in the reports. Max ${SLIDE_LIMIT.consequences - 40} characters.
+- "consequences": slide 4, "what it could mean". This is the ONLY place for the character's view. First person, in their voice (use their writing habits and sample lines). Write as the person their description says they are: their profession, expertise, history and convictions decide what they notice first and why it matters to them. If the story touches their field, they speak from inside it with the confidence (or worry) of someone who knows it, not as a bystander. Their doubts and personality still show, but their point of view comes from who they are. Talk about possible consequences and how they see it, as possibilities ("could", "might"), not as new facts. Don't add numbers, names, dates or events that aren't in the reports. Max ${SLIDE_LIMIT.consequences - 40} characters.
 - "follow": slide 5, an invitation to follow/subscribe for more news, in their voice, short. Max ${SLIDE_LIMIT.follow - 30} characters.
 If the story's standing says it is unconfirmed, disputed or from one outlet only, the character must not treat it as certain.
 Their stress level right now ("state_now", null if not tracked) shapes their rhythm and word choice as "voice_shift" describes; they don't name the stress level.
@@ -32,7 +32,7 @@ export async function runPost(runId: string, input: {
     const res = await anthropicClient().messages.create({
       model: POST_MODEL, max_tokens: 700, system: SYSTEM,
       messages: [{ role: "user", content: `<data>${JSON.stringify({
-        character: { name: input.name, description: input.description.slice(0, 1200), voice, state_now: stateForPrompt(input.state) },
+        character: { name: input.name, description: input.description.slice(0, 3000), voice, state_now: stateForPrompt(input.state) },
         story: { headline: input.bundle.headline, standing: input.bundle.standing_label, first_reported: input.bundle.first,
           reports: input.bundle.sources.slice(0, 8).map((s) => ({ headline: s.headline, outlets: s.outlets, date: s.at })) },
       })}</data>\nWrite ${input.name}'s carousel text.` }],

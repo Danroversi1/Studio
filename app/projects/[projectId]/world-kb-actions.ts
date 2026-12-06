@@ -8,6 +8,7 @@ import { runImpression } from "@/lib/agents/run-impression";
 import { supabaseServer } from "@/lib/supabase/server";
 import { roleOf } from "@/lib/characters/roles";
 import { loadStates } from "@/lib/characters/state";
+import { characterDescription } from "@/lib/characters/describe";
 
 type R = { ok: true; id?: string; note?: string } | { ok: false; error: string };
 const fail = (e: { code?: string; message?: string } | null): R => ({ ok: false, error: friendlyError(e).message });
@@ -31,7 +32,7 @@ export async function formImpression(input: { projectId: string; characterId: st
   const state = (await loadStates(sb, input.projectId, [{ id: input.characterId, role: roleOf((ent?.metadata ?? null) as Record<string, unknown> | null),
     stressVoice: confirmed.stress_voice, pressure: confirmed.pressure }])).get(input.characterId) ?? null;
   const r = await runImpression(String(runId), {
-    name: String(ent?.name ?? "Character"), description: String((ver?.content as { summary?: string } | null)?.summary ?? ""),
+    name: String(ent?.name ?? "Character"), description: characterDescription(ver?.content as Record<string, unknown> | null),
     profile: confirmed, profileVersion: prof?.version ?? 0, state,
     item: { title: it.title, source: it.knowledge_sources?.origin ?? it.knowledge_sources?.title ?? "", date: it.published_at?.slice(0, 10) ?? null, content: it.content, version: it.version },
   });

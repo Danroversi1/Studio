@@ -28,7 +28,7 @@ export async function runImpression(runId: string, input: {
     const res = await anthropicClient().messages.create({
       model: IMPRESSION_MODEL, max_tokens: 350, system: SYSTEM,
       messages: [{ role: "user", content: `<data>${JSON.stringify({
-        character: { name: input.name, description: input.description.slice(0, 1500), profile: input.profile, state_now: stateForPrompt(input.state) },
+        character: { name: input.name, description: input.description.slice(0, 3000), profile: input.profile, state_now: stateForPrompt(input.state) },
         world_item: { title: input.item.title, source: input.item.source, date: input.item.date ?? "unknown", content: input.item.content.slice(0, 2500) },
       })}</data>\nHow does ${input.name} experience this?` }],
     });

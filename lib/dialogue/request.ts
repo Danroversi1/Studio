@@ -3,6 +3,7 @@
 // profiles and objectives, story canon, and ONLY the research each character may draw on in
 // this scene (retrieved by keyword, then filtered by the purpose/time rules). The request's
 // fingerprint makes an unchanged request reuse its existing draft instead of drafting again.
+import { characterDescription } from "../characters/describe";
 import { loadTimeline, reachableDay, renderForCharacter } from "../knowledge/timeline-data";
 import { itemDay } from "../knowledge/timeline";
 import { createHash } from "node:crypto";
@@ -113,7 +114,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
   const allRefs: ResearchRef[] = [];
   for (const p of people) {
     const prof = ((profiles ?? []) as { entity_id: string; version: number; confirmed: Record<string, string> }[]).find((x) => x.entity_id === p.id);
-    const desc = String((await latest(p.id))?.content?.summary ?? "");
+    const desc = characterDescription((await latest(p.id))?.content as Record<string, unknown> | null);
     const mine = ((links ?? []) as unknown as (LinkRule & { character_id: string; collection_id: string; knowledge_collections: { name: string } | null })[])
       .filter((l) => l.character_id === p.id && l.purpose !== "director_only");
     let research: ResearchRef[] = [];
@@ -181,7 +182,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
       for (let i = impressions.length - 1; i >= 0; i--) if (!ok(impressions[i].item_id)) impressions.splice(i, 1);
     }
     allRefs.push(...research);
-    perspectives.push({ id: p.id, name: p.name, description: desc.slice(0, 1500), profile_version: prof?.version ?? 0,
+    perspectives.push({ id: p.id, name: p.name, description: desc.slice(0, 3000), profile_version: prof?.version ?? 0,
       confirmed: prof?.confirmed ?? {}, objective: objectives[p.id] ?? "", research, impressions, knowledge: renderForCharacter(tl, p.id).slice(0, 4000), state: states.get(p.id) ?? null });
   }
 

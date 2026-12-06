@@ -68,3 +68,11 @@ test("reads the writer's JSON, even wrapped", () => {
   assert.deepEqual(readWriterAnswer('Here: {"consequences":"a","follow":"b"}'), { headline: null, consequences: "a", follow: "b" });
   assert.equal(readWriterAnswer('{"consequences":"a"}'), null);
 });
+
+test("a character's description includes her longer notes, not just the summary", async () => {
+  const { characterDescription } = await import("../../lib/characters/describe");
+  const d = characterDescription({ summary: "A researcher in crisis.", notes: "Led an AI alignment research group.\r\nQuietly funny." });
+  assert.match(d, /A researcher in crisis\.\n\nLed an AI alignment research group\.\nQuietly funny\./);
+  assert.equal(characterDescription({ summary: "x", notes: "x" }), "x");
+  assert.equal(characterDescription({ notes: "y".repeat(5000) }).length, 3000);
+});

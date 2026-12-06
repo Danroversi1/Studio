@@ -8,6 +8,7 @@ import { friendlyError } from "@/lib/errors";
 import { supabaseServer } from "@/lib/supabase/server";
 import { roleOf } from "@/lib/characters/roles";
 import { loadStates } from "@/lib/characters/state";
+import { characterDescription } from "@/lib/characters/describe";
 import { loadWorldStories } from "@/lib/posts/data";
 import { runPost } from "@/lib/posts/run";
 import { bundleOf, checkCarousel, SLIDE_ROLES, type Slide, type StoryBundle } from "@/lib/posts/carousel";
@@ -40,7 +41,7 @@ export async function writePost(input: { projectId: string; characterId: string;
   const content = (ver?.content ?? {}) as Record<string, unknown>;
   const r = await runPost(String(runId), {
     name: String(ent?.name ?? "The character"),
-    description: String(content.summary ?? content.description ?? ""),
+    description: characterDescription(content),
     profile, bundle, knownOutlets: outlets, state,
   });
   touch(input.projectId);
