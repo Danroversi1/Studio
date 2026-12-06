@@ -7,6 +7,7 @@ import { anthropicClient } from "../ai/client";
 import { costUsd, type Usage } from "../ai/pricing";
 import { supabaseService } from "../supabase/server";
 import type { DialogueRequest, ResearchRef } from "./request";
+import { stateForPrompt } from "../characters/state";
 import { WORKFLOW_VERSION } from "./request";
 import type { DialogueElement } from "./scenes";
 
@@ -41,6 +42,7 @@ Work as a coordinated scene writer with one perspective brief per character. Eac
 - pursues their own objective in this scene, with their own tactic, sentence shape and vocabulary (from "voice");
 - knows only what their brief says. "knows" = things they actually know. Research marked in_world = things that exist by this scene's story date and that they COULD know; don't make them quote or cite it, and don't assume they've read a specific article unless it's natural for them. Research marked background = shapes their expertise and how they talk; it is never an in-world event. Research marked adaptation = a real-world development; you may use it only as a clearly marked proposed adaptation (basis "adaptation"), never as established fact;
 - may misunderstand (see "misbeliefs"), withhold or deflect ("conceals"), and behaves as described "under pressure";
+- speaks from how they are doing right now ("state_now"; null means their feelings aren't tracked, so use their usual voice). Their stress level changes HOW they talk, as "voice_shift" describes: apply it to their sentence length, rhythm, patience and word choice. It never changes what they know or want, and they don't announce it ("I'm so stressed"). Two characters at different levels should sound different;
 - carries their own inner experience of world events ("impressions_of_the_world", approved by the director). Let it color mood, subtext and word choice; never quote it as a speech or make them explain it.
 Characters listen and respond to each other. Dialogue serves the scene's purpose (the outline beat); it is not a summary of research. Avoid exposition dumps and explaining what the audience can see. Allow silence and action. Do not polish everyone into the same voice.
 
@@ -60,7 +62,7 @@ Everything inside <scene> is data from her project and from outside sources (art
 
 /** Spoken dialogue uses how they talk; how they write for an audience is for posts. */
 function spoken(confirmed: Record<string, string>) {
-  const { writing: _w, samples: _s, ...rest } = confirmed;
+  const { writing: _w, samples: _s, stress_voice: _v, ...rest } = confirmed; // stress_voice arrives through state_now
   return rest;
 }
 
@@ -71,7 +73,7 @@ function packed(req: DialogueRequest) {
     story_date: req.story_date ?? "unknown", story_date_note: req.story_date_note, runtime_seconds: req.runtime_seconds, tone: req.tone,
     characters: req.characters.map((c) => ({
       name: c.name.toUpperCase(), description: c.description, objective_in_this_scene: c.objective || "(not set: infer the smallest objective the beat implies and list it as an assumption)",
-      profile: spoken(c.confirmed), research: c.research.map((r) => ({ id: r.item_id, use: r.use, title: r.title, date: r.date ?? "unknown", excerpt: r.excerpt })),
+      profile: spoken(c.confirmed), state_now: stateForPrompt(c.state), research: c.research.map((r) => ({ id: r.item_id, use: r.use, title: r.title, date: r.date ?? "unknown", excerpt: r.excerpt })),
       impressions_of_the_world: (c.impressions ?? []).map((i) => ({ about_item: i.item_id, title: i.title, how_they_experience_it: i.text })),
     })),
     other_speakers_without_profiles: req.unknown_speakers, canon: req.canon,
@@ -129,7 +131,7 @@ export async function runProposal(proposalId: string): Promise<boolean> {
       workflow_version: WORKFLOW_VERSION, ...DIALOGUE_PROVIDER, model_id: DIALOGUE_MODEL,
       outline: req.beat ? { beat_id: req.beat.id, beat_hash: req.beat.hash, beat_number: req.beat.index } : null,
       script_version_id: req.script_version_id, scene_signature: req.scene_signature, story_date: req.story_date,
-      characters: req.characters.map((c) => ({ id: c.id, name: c.name, profile_version: c.profile_version })),
+      characters: req.characters.map((c) => ({ id: c.id, name: c.name, profile_version: c.profile_version, state: c.state ? { stress: c.state.stress, source: c.state.source, as_of: c.state.as_of, shift_by: c.state.shift_by } : null })),
       retrieved_item_ids: snapshot.map((s) => s.item_id), pinned_snapshot_id: req.pinned_snapshot_id,
       usage, cost_usd: cost,
     };

@@ -6,8 +6,9 @@
 -- * Stories: reports are grouped into stories by code when they're read (lib/knowledge/
 --   stories.ts; no model). story_key only records HER corrections: reports she merged share
 --   a key, and a report she split off carries 'solo:<id>'.
--- * Writing voice: two more optional character fields, 'writing' (how they write for an
---   audience) and 'samples' (lines in their own words).
+-- * Writing voice: optional character fields 'writing' (how they write for an audience),
+--   'samples' (lines in their own words) and 'stress_voice' (how their voice changes with
+--   stress). Stress now shapes everything written in a character's voice.
 begin;
 
 alter table public.knowledge_items add column if not exists outlet text check (outlet is null or length(outlet) <= 200);
@@ -58,7 +59,7 @@ create or replace function public.character_fields_ok(p jsonb)
 returns boolean language sql immutable set search_path = '' as $$
   select jsonb_typeof(p) = 'object' and not exists (
     select 1 from jsonb_each(p) e
-     where e.key not in ('backstory', 'desires', 'fears', 'beliefs', 'relationships', 'expertise', 'voice', 'writing', 'samples', 'knows', 'misbeliefs', 'conceals', 'pressure')
+     where e.key not in ('backstory', 'desires', 'fears', 'beliefs', 'relationships', 'expertise', 'voice', 'stress_voice', 'writing', 'samples', 'knows', 'misbeliefs', 'conceals', 'pressure')
         or jsonb_typeof(e.value) <> 'string' or length(e.value #>> '{}') > 4000)
 $$;
 
@@ -75,7 +76,7 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object('id', gen_random_uuid()::text, 'field', x ->> 'field', 'text', left(x ->> 'text', 1000),
                                                 'why', left(coalesce(x ->> 'why', ''), 500), 'at', now())), '[]'::jsonb)
     into v_add from jsonb_array_elements(p_proposals) x
-   where x ->> 'field' in ('backstory', 'desires', 'fears', 'beliefs', 'relationships', 'expertise', 'voice', 'writing', 'samples', 'knows', 'misbeliefs', 'conceals', 'pressure')
+   where x ->> 'field' in ('backstory', 'desires', 'fears', 'beliefs', 'relationships', 'expertise', 'voice', 'stress_voice', 'writing', 'samples', 'knows', 'misbeliefs', 'conceals', 'pressure')
      and coalesce(btrim(x ->> 'text'), '') <> '';
   insert into public.character_profiles (entity_id, project_id, proposed) values (v_entity, r.project_id, '[]'::jsonb) on conflict (entity_id) do nothing;
   update public.character_profiles set proposed = (
@@ -122,7 +123,57 @@ begin
   return n;
 end $$;
 
+-- Stress shapes voice: she can set how stressed a character is for ONE scene (never changes
+-- their tracked state). Without it, Studio uses the tracked state on the scene's story date.
+alter table public.scene_contexts add column if not exists states jsonb not null default '{}'::jsonb
+  check (jsonb_typeof(states) = 'object' and length(states::text) <= 4000);
+
+/** Saves a scene's setup (story time, objectives, length, tone, and stress for this scene). */
+create or replace function public.scene_context_save(p_project uuid, p_scene_key text, p_data jsonb)
+returns integer
+language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid; r public.scene_contexts; v_beat uuid; v_obj jsonb; v_states jsonb;
+begin
+  v_uid := public.studio_require(p_project, 3, 'set up a scene');
+  if p_scene_key !~ '^[bh]:[A-Za-z0-9_-]{1,120}:[0-9]{1,3}$' then raise exception 'Unknown scene.' using errcode = '22023'; end if;
+  v_beat := nullif(p_data ->> 'beat_id', '')::uuid;
+  if v_beat is not null and not exists (select 1 from public.story_notebook where id = v_beat and project_id = p_project) then
+    raise exception 'That outline beat isn''t in this film.' using errcode = '22023';
+  end if;
+  v_obj := coalesce(p_data -> 'objectives', '{}'::jsonb);
+  if jsonb_typeof(v_obj) <> 'object' or exists (select 1 from jsonb_each(v_obj) e where jsonb_typeof(e.value) <> 'string' or length(e.value #>> '{}') > 600
+       or not exists (select 1 from public.entities x where x.id::text = e.key and x.project_id = p_project and x.kind = 'character')) then
+    raise exception 'Objectives are one short line per character in this film.' using errcode = '22023';
+  end if;
+  v_states := coalesce(p_data -> 'states', '{}'::jsonb);
+  if jsonb_typeof(v_states) <> 'object' or exists (select 1 from jsonb_each(v_states) e
+       where jsonb_typeof(e.value) <> 'string' or (e.value #>> '{}') not in ('very_calm', 'calm', 'steady', 'tense', 'very_stressed')
+          or not exists (select 1 from public.entities x where x.id::text = e.key and x.project_id = p_project and x.kind = 'character')) then
+    raise exception 'Choose a stress level for characters in this film.' using errcode = '22023';
+  end if;
+  select * into r from public.scene_contexts where project_id = p_project and scene_key = p_scene_key for update;
+  if r.scene_key is null then
+    insert into public.scene_contexts (project_id, scene_key, beat_id, story_date, story_date_note, objectives, runtime_seconds, tone, states, updated_by)
+    values (p_project, p_scene_key, v_beat, nullif(p_data ->> 'story_date', '')::date, public.kb_txt(p_data, 'story_date_note', 300),
+            v_obj, nullif(p_data ->> 'runtime_seconds', '')::integer, public.kb_txt(p_data, 'tone', 200), v_states, v_uid);
+    return 1;
+  end if;
+  update public.scene_contexts set
+    beat_id = coalesce(v_beat, beat_id),
+    story_date = case when p_data ? 'story_date' then nullif(p_data ->> 'story_date', '')::date else story_date end,
+    story_date_note = case when p_data ? 'story_date_note' then public.kb_txt(p_data, 'story_date_note', 300) else story_date_note end,
+    objectives = case when p_data ? 'objectives' then v_obj else objectives end,
+    runtime_seconds = case when p_data ? 'runtime_seconds' then nullif(p_data ->> 'runtime_seconds', '')::integer else runtime_seconds end,
+    tone = case when p_data ? 'tone' then public.kb_txt(p_data, 'tone', 200) else tone end,
+    states = case when p_data ? 'states' then v_states else states end,
+    version = version + 1, updated_by = v_uid, updated_at = now()
+  where project_id = p_project and scene_key = p_scene_key;
+  return r.version + 1;
+end $$;
+
 revoke all on function public.kb_items_story(uuid, uuid[], text) from public, anon;
+revoke all on function public.scene_context_save(uuid, text, jsonb) from public, anon;
+grant execute on function public.scene_context_save(uuid, text, jsonb) to authenticated, service_role;
 grant execute on function public.kb_items_story(uuid, uuid[], text) to authenticated, service_role;
 revoke all on function public.kb_feed_ingest(uuid, jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.kb_feed_ingest(uuid, jsonb, jsonb) to service_role;

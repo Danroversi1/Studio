@@ -52,7 +52,7 @@ export async function getDialogueDesk(projectId: string) {
   const sb = await supabaseServer();
   const [script, beats, ctx, props, settings, chars] = await Promise.all([
     latestScript(sb, projectId), outlineBeats(sb, projectId),
-    sb.from("scene_contexts").select("scene_key, beat_id, story_date, story_date_note, objectives, runtime_seconds, tone, pinned_snapshot_id, version").eq("project_id", projectId),
+    sb.from("scene_contexts").select("scene_key, beat_id, story_date, story_date_note, objectives, runtime_seconds, tone, pinned_snapshot_id, version, states").eq("project_id", projectId),
     sb.from("dialogue_proposals").select("id, scene_key, status, trigger, parent_id, director_note, created_at, finished_at, decided_at, error, snapshot_id, result, provenance, reviews, flags, event_refs")
       .eq("project_id", projectId).order("created_at", { ascending: false }).limit(120),
     sb.from("dialogue_settings").select("auto_draft, paused").eq("project_id", projectId).maybeSingle(),
@@ -93,7 +93,7 @@ export async function getDialogueDesk(projectId: string) {
       const b = s.beatId ? beats.findIndex((x) => x.id === s.beatId) : -1;
       return { key: s.key, heading: s.heading, beatId: s.beatId, beatNumber: b >= 0 ? b + 1 : null, beatText: b >= 0 ? beats[b].text : null, characters: s.characters, text: s.text };
     }),
-    contexts: (ctx.data ?? []) as { scene_key: string; beat_id: string | null; story_date: string | null; story_date_note: string | null; objectives: Record<string, string>; runtime_seconds: number | null; tone: string | null; pinned_snapshot_id: string | null; version: number }[],
+    contexts: (ctx.data ?? []) as { scene_key: string; beat_id: string | null; story_date: string | null; story_date_note: string | null; objectives: Record<string, string>; runtime_seconds: number | null; tone: string | null; pinned_snapshot_id: string | null; version: number; states: Record<string, string> | null }[],
     proposals,
     settings: { auto_draft: !!settings.data?.auto_draft, paused: !!settings.data?.paused },
     characters: (chars.data ?? []) as { id: string; name: string }[],

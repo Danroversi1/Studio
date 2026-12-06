@@ -69,8 +69,22 @@ select tests.ok(substring('No ending here' from '\s[-–—]\s([^-–—]{2,60})
 select tests.ok(public.character_profile_save(tests.v('P'), tests.v('pa'), 0,
   '{"voice":"short sentences","writing":"dry, first person, signs off with a question","samples":"Nobody asked the machines.\nI did."}') = 1, 'writing voice and sample lines save');
 select tests.ok((select confirmed ->> 'writing' from public.character_profiles where entity_id = tests.v('pa')) like 'dry,%', 'writing voice stored');
-select tests.throws(format($q$select public.character_profile_save(%L, %L, 1, '{"handle":"@ada"}')$q$, tests.v('P'), tests.v('pa')), '22023', 'unknown fields still refused');
+select tests.ok(public.character_profile_save(tests.v('P'), tests.v('pa'), 1,
+  '{"voice":"short sentences","stress_voice":"stops using contractions"}') = 2, 'how their voice changes with stress saves');
+select tests.throws(format($q$select public.character_profile_save(%L, %L, 2, '{"handle":"@ada"}')$q$, tests.v('P'), tests.v('pa')), '22023', 'unknown fields still refused');
 
+
+-- Stress for one scene --------------------------------------------------------------------------
+select tests.ok(public.scene_context_save(tests.v('P'), 'h:scene-one:1', jsonb_build_object('story_date', '2026-12-01',
+  'states', jsonb_build_object(tests.v('pa')::text, 'tense'))) = 1, 'a scene can set how stressed a character is');
+select tests.ok((select states ->> tests.v('pa')::text from public.scene_contexts where project_id = tests.v('P') and scene_key = 'h:scene-one:1') = 'tense', 'stored for that scene');
+select tests.ok(public.scene_context_save(tests.v('P'), 'h:scene-one:1', '{"tone":"quiet"}') = 2, 'saving something else');
+select tests.ok((select states ->> tests.v('pa')::text from public.scene_contexts where project_id = tests.v('P') and scene_key = 'h:scene-one:1') = 'tense', 'keeps the scene''s stress choice');
+select tests.ok(public.scene_context_save(tests.v('P'), 'h:scene-one:1', '{"states":{}}') = 3, 'clearing it');
+select tests.ok((select states from public.scene_contexts where project_id = tests.v('P') and scene_key = 'h:scene-one:1') = '{}'::jsonb, 'goes back to the tracked state');
+select tests.throws(format($q$select public.scene_context_save(%L, 'h:scene-one:1', jsonb_build_object('states', jsonb_build_object(%L, 'furious')))$q$, tests.v('P'), tests.v('pa')), '22023', 'only the five levels');
+select tests.throws(format($q$select public.scene_context_save(%L, 'h:scene-one:1', jsonb_build_object('states', jsonb_build_object(gen_random_uuid()::text, 'calm')))$q$, tests.v('P')), '22023', 'only characters in this film');
+select tests.ok(not exists (select 1 from public.sim_state_changes where project_id = tests.v('P')), 'a scene choice never changes the tracked state');
 :as_owner
 select n, label, detail from tests.results where not passed order by n;
 select count(*) filter (where passed) as passed, count(*) filter (where not passed) as failed from tests.results;
