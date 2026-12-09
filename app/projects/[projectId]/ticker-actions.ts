@@ -11,7 +11,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import type { Audience } from "@/lib/posts/audience";
 import { infoOf, loadConcept, loadKbTone, loadPoints, loadSeries, loadTickerExtras } from "@/lib/ticker/data";
 import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
-import { buildCaption, checkTicker, readingFor, TICKER_ROLES, type Reading, type TickerSlide } from "@/lib/ticker/reading";
+import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
 import { runTicker } from "@/lib/ticker/run";
 import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, type Adapter, type Market } from "@/lib/ticker/sources";
@@ -100,9 +100,18 @@ export async function refreshTickerBoard(input: { projectId: string }): Promise<
   const sb = await supabaseServer();
   const { error } = await sb.rpc("ticker_refresh_check", { p_project: input.projectId });
   if (error) return fail(error);
+  // The latest value of each number before and after, to say how many actually changed.
+  const latest = async () => {
+    const ids = (await loadSeries(sb, input.projectId)).map((x) => x.id);
+    const pts = await loadPoints(sb, ids);
+    return new Map(ids.map((id) => { const p = pts.get(id)?.at(-1); return [id, p ? `${p.day}:${p.value}` : ""]; }));
+  };
+  const before = await latest();
   const r = await refreshTicker({ projectId: input.projectId, budgetMs: 45_000 });
+  const after = await latest();
+  const changed = [...after].filter(([id, v]) => v && v !== (before.get(id) ?? "")).length;
   touch(input.projectId);
-  return { ok: true, note: `${r.read} read${r.failed ? `, ${r.failed} couldn't be read (see the board)` : ""}.` };
+  return { ok: true, note: refreshNote(r.read, r.failed, Math.min(changed, r.read)) };
 }
 
 /** Draft a post about one number's latest reading. */

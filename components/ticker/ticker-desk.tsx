@@ -18,8 +18,8 @@ type R = { ok: true; note?: string; id?: string } | { ok: false; error: string }
 type Run = (f: () => Promise<R>, after?: () => void) => void;
 
 const ago = (iso: string) => {
-  const h = (Date.now() - Date.parse(iso)) / 3_600_000;
-  return h < 1 ? "just now" : h < 24 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} d ago`;
+  const m = (Date.now() - Date.parse(iso)) / 60_000, h = m / 60;
+  return m < 1 ? "just now" : h < 1 ? `${Math.round(m)} min ago` : h < 24 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} d ago`;
 };
 function copy(text: string) { void navigator.clipboard?.writeText(text); }
 
@@ -53,7 +53,8 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
   const label = new Map(board.map((b) => [b.id, b.label]));
   return (
     <div className="flex flex-col gap-8">
-      {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm ${msg.kind === "error" ? "text-danger" : "text-ok"}`}>{msg.text}</p>}
+      {/* Stays in view while scrolling, so the answer to a button far down the page is seen. */}
+      {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`sticky top-2 z-20 border border-line-strong bg-panel px-3 py-2 text-sm shadow-lg ${msg.kind === "error" ? "text-danger" : "text-ok"}`}>{msg.text}</p>}
       <Concept projectId={projectId} canEdit={canEdit} concept={concept} kbVoice={kbVoice} kbCount={kbCount} pending={pending} run={run} />
       <LookLine projectId={projectId} canEdit={canEdit} theme={theme} look={look} deck={deck} pending={pending} run={run} />
 

@@ -288,3 +288,13 @@ test("sports is a market topic, under the same limits as the others", () => {
   assert.ok(MARKET_TAGS.every(([slug]) => /^[a-z0-9-]{2,40}$/.test(slug)));
   for (const q of ["Will the Chiefs win the Super Bowl?", "Will Arsenal win the Premier League?", "Will Alcaraz win Wimbledon?"]) assert.equal(marketAllowed(q), true, q);
 });
+
+import { refreshNote } from "../../lib/ticker/reading";
+test("a refresh says what it read and how much changed", () => {
+  assert.equal(refreshNote(17, 0, 6), "Read 17 numbers just now: 6 changed, 11 the same as the last read. Download counts update once a day; market odds move through the day.");
+  assert.equal(refreshNote(3, 0, 3), "Read 3 numbers just now: all changed.");
+  assert.match(refreshNote(4, 1, 0), /^Read 4 numbers just now: none changed since the last read\. .* 1 number couldn't be read \(see the board\)\.$/);
+  assert.equal(refreshNote(1, 0, 1), "Read 1 number just now: it changed.");
+  assert.equal(refreshNote(0, 2, 0), "None of the 2 numbers could be read (see the board).");
+  assert.equal(refreshNote(0, 0, 0), "There is nothing on the board to read.");
+});

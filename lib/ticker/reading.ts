@@ -218,3 +218,11 @@ export function readTickerAnswer(text: string): { meaning: string; why: string[]
     return { meaning, why };
   } catch { return null; }
 }
+
+/** What a refresh did, in a sentence: how many numbers were read and how many now show a different latest value. Pure. */
+export function refreshNote(read: number, failed: number, changed: number): string {
+  const n = (k: number) => `${k} number${k === 1 ? "" : "s"}`;
+  if (!read) return failed ? `None of the ${n(failed)} could be read (see the board).` : "There is nothing on the board to read.";
+  const moved = changed === 0 ? "none changed since the last read" : changed === read ? (read === 1 ? "it changed" : "all changed") : `${changed} changed, ${read - changed} the same as the last read`;
+  return `Read ${n(read)} just now: ${moved}.${changed < read ? " Download counts update once a day; market odds move through the day." : ""}${failed ? ` ${n(failed)} couldn't be read (see the board).` : ""}`;
+}
