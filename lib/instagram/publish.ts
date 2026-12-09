@@ -37,7 +37,7 @@ export function igErrorText(body: unknown, status: number): { message: string; c
   return { message: code === 190 ? `Instagram didn't accept the access token. ${text}` : text, code };
 }
 
-async function call(f: Fetch, token: string, host: string, path: string, method: "GET" | "POST", params: Record<string, string>): Promise<Json> {
+export async function igCall(f: Fetch, token: string, host: string, path: string, method: "GET" | "POST", params: Record<string, string>): Promise<Json> {
   const url = new URL(`https://${host}/${IG_VERSION}/${path}`);
   const init: RequestInit = { method, headers: { Authorization: `Bearer ${token}` }, cache: "no-store", signal: AbortSignal.timeout(30_000) };
   if (method === "GET") for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -64,7 +64,7 @@ export async function igAccount(accountId: string, o: { fetch?: Fetch; token?: s
   let first: unknown;
   for (const host of o.hosts ?? igHosts()) {
     try {
-      const j = await call(f, token, host, accountId, "GET", { fields: "username" });
+      const j = await igCall(f, token, host, accountId, "GET", { fields: "username" });
       return { host, username: typeof j.username === "string" ? j.username : "" };
     } catch (e) { first ??= e; }
   }
@@ -74,7 +74,7 @@ export async function igAccount(accountId: string, o: { fetch?: Fetch; token?: s
 /** Wait until a container is ready (Meta fetches and checks the image in the background). */
 async function ready(f: Fetch, token: string, host: string, id: string, tries: number, pause: number) {
   for (let i = 0; i < tries; i++) {
-    const j = await call(f, token, host, id, "GET", { fields: "status_code" });
+    const j = await igCall(f, token, host, id, "GET", { fields: "status_code" });
     if (j.status_code === "FINISHED" || j.status_code === "PUBLISHED") return;
     if (j.status_code === "ERROR" || j.status_code === "EXPIRED") throw new IgError("Instagram couldn't use one of the slide images.");
     await sleep(pause);
@@ -102,30 +102,30 @@ export async function igPublishCarousel(input: CarouselInput, o: { fetch?: Fetch
     const alt = (img.alt ?? "").replace(/\s+/g, " ").trim().slice(0, 1000);
     let made: Json;
     try {
-      made = await call(f, token, host, `${accountId}/media`, "POST", alt ? { ...base, alt_text: alt } : base);
+      made = await igCall(f, token, host, `${accountId}/media`, "POST", alt ? { ...base, alt_text: alt } : base);
     } catch (e) {
       // Alt text isn't accepted everywhere; the image matters more than its description.
       if (!alt || !(e instanceof IgError) || e.code === 190) throw e;
-      made = await call(f, token, host, `${accountId}/media`, "POST", base);
+      made = await igCall(f, token, host, `${accountId}/media`, "POST", base);
     }
     children.push(idOf(made, "image container"));
   }
   for (const id of children) await ready(f, token, host, id, 12, pause);
 
-  const carousel = idOf(await call(f, token, host, `${accountId}/media`, "POST", { media_type: "CAROUSEL", children: children.join(","), caption: input.caption }), "carousel container");
+  const carousel = idOf(await igCall(f, token, host, `${accountId}/media`, "POST", { media_type: "CAROUSEL", children: children.join(","), caption: input.caption }), "carousel container");
   await ready(f, token, host, carousel, 20, pause);
 
   let published: Json;
   try {
-    published = await call(f, token, host, `${accountId}/media_publish`, "POST", { creation_id: carousel });
+    published = await igCall(f, token, host, `${accountId}/media_publish`, "POST", { creation_id: carousel });
   } catch (e) {
     if (e instanceof IgError) throw e;
     // No answer at all: see whether the container says it went out.
-    const after = await call(f, token, host, carousel, "GET", { fields: "status_code" }).catch(() => null);
+    const after = await igCall(f, token, host, carousel, "GET", { fields: "status_code" }).catch(() => null);
     if (after?.status_code === "PUBLISHED") return { mediaId: "", permalink: null };
     throw new IgError("Studio never heard back from Instagram. The post may or may not be up: check the account before posting again.", true);
   }
   const mediaId = idOf(published, "post");
-  const link = await call(f, token, host, mediaId, "GET", { fields: "permalink" }).catch(() => null);
+  const link = await igCall(f, token, host, mediaId, "GET", { fields: "permalink" }).catch(() => null);
   return { mediaId, permalink: typeof link?.permalink === "string" && link.permalink.startsWith("https://") ? link.permalink : null };
 }
