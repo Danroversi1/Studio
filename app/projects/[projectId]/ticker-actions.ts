@@ -9,11 +9,12 @@ import { aiConfigured } from "@/lib/ai/configured";
 import { friendlyError } from "@/lib/errors";
 import { supabaseServer } from "@/lib/supabase/server";
 import type { Audience } from "@/lib/posts/audience";
-import { infoOf, loadConcept, loadKbTone, loadPoints, loadSeries, loadTickerExtras } from "@/lib/ticker/data";
+import { infoOf, loadConcept, loadPoints, loadSeries, loadTickerExtras } from "@/lib/ticker/data";
+import { loadTickerContext } from "@/lib/ticker/context";
 import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
 import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
-import { runTicker } from "@/lib/ticker/run";
+import { reviseTickerSlide, runTicker } from "@/lib/ticker/run";
 import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, type Adapter, type Market } from "@/lib/ticker/sources";
 
 type R = { ok: true; id?: string; note?: string } | { ok: false; error: string };
@@ -46,7 +47,7 @@ export async function setTickerKbVoice(input: { projectId: string; on: boolean }
   const { error } = await sb.rpc("ticker_kb_voice_set", { p_project: input.projectId, p_on: input.on });
   if (error) return fail(error);
   touch(input.projectId);
-  return { ok: true, note: input.on ? "New drafts will take their tone from the Knowledge Base (tone only, no facts)." : "New drafts won't read the Knowledge Base." };
+  return { ok: true, note: input.on ? "New drafts will respond to the World feed and the Knowledge Base." : "New drafts will read only the number and the voice notes." };
 }
 
 /** Open markets under a topic, for choosing from. No model; nothing is saved. */
@@ -129,12 +130,39 @@ export async function writeTicker(input: { projectId: string; seriesId: string; 
     const { data: au } = await sb.from("post_audiences").select("id, name, profile").eq("id", input.audienceId).eq("project_id", input.projectId).is("archived_at", null).maybeSingle();
     audience = (au as Audience | null) ?? null;
   }
-  const tone = (await loadTickerExtras(sb, input.projectId)).kbVoice ? await loadKbTone(sb, input.projectId) : [];
+  const context = (await loadTickerExtras(sb, input.projectId)).kbVoice ? await loadTickerContext(sb, input.projectId, infoOf(series), today()) : undefined;
   const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: series.id, p_day: reading.day });
   if (error) return fail(error);
-  const r = await runTicker(String(runId), { reading, concept, audience, today: today(), tone });
+  const r = await runTicker(String(runId), { reading, concept, audience, today: today(), context });
   touch(input.projectId);
   return r.ok ? { ok: true, id: r.postId, note: "Draft ready. Read the checks, edit the line, then approve." } : { ok: false, error: r.error };
+}
+
+/** Rewrite one slide of a post from feedback on it (one small model call); the post is checked again. */
+export async function regenerateTickerSlide(input: { projectId: string; postId: string; slide: number; feedback: string; version: number }): Promise<R> {
+  if (!aiConfigured()) return { ok: false, error: "Writing posts isn't set up on this server." };
+  const feedback = (input.feedback ?? "").replace(/\s+/g, " ").trim();
+  if (feedback.length < 3) return { ok: false, error: "Say what should change on this slide, then regenerate." };
+  if (!Number.isInteger(input.slide) || input.slide < 0 || input.slide >= TICKER_ROLES.length) return { ok: false, error: "Unknown slide." };
+  const sb = await supabaseServer();
+  const { data: post } = await sb.from("ticker_posts").select("id, series_id, day, reading, slides, notes, version").eq("id", input.postId).eq("project_id", input.projectId).maybeSingle();
+  if (!post) return { ok: false, error: "Post not found." };
+  if (post.version !== input.version) return { ok: false, error: "Someone changed this post. Reload to see the latest." };
+  const notes = (post.notes ?? {}) as { caption?: string; audience?: { id: string } | null; feedback?: { slide: number; text: string; at: string }[] };
+  const reading = post.reading as Reading;
+  const concept = await loadConcept(sb, input.projectId);
+  let audience: Audience | null = null;
+  if (notes.audience?.id) {
+    const { data: au } = await sb.from("post_audiences").select("id, name, profile").eq("id", notes.audience.id).eq("project_id", input.projectId).is("archived_at", null).maybeSingle();
+    audience = (au as Audience | null) ?? null;
+  }
+  const context = (await loadTickerExtras(sb, input.projectId)).kbVoice ? await loadTickerContext(sb, input.projectId, reading.series, today()) : undefined;
+  const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: post.series_id, p_day: post.day });
+  if (error) return fail(error);
+  const r = await reviseTickerSlide(String(runId), { postId: post.id, version: post.version, slide: input.slide, feedback, slides: post.slides as TickerSlide[],
+    caption: notes.caption ?? "", reading, concept, audience, today: today(), context, earlier: Array.isArray(notes.feedback) ? notes.feedback : [] });
+  touch(input.projectId);
+  return r.ok ? { ok: true, id: r.postId, note: `Slide ${input.slide + 1} rewritten from your feedback. Read the checks before approving.` } : { ok: false, error: r.error };
 }
 
 /** Save edits (the four slides, then the caption); the checks are worked out again by code. */

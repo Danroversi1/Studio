@@ -4,7 +4,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
+import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import type { BoardRow, TickerConcept, TickerPostRow } from "@/lib/ticker/data";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
@@ -115,7 +115,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
       <section className="flex flex-col gap-4" aria-labelledby="tposts-h">
         <h2 id="tposts-h" className="display text-2xl">Posts</h2>
         {posts.length === 0 ? <p className="panel p-5 text-sm text-muted">No posts yet. Choose a number on the board and draft one.</p>
-          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} theme={theme} projectId={projectId} canEdit={canEdit} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
+          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} theme={theme} projectId={projectId} canEdit={canEdit} aiReady={aiReady} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -140,11 +140,12 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
         <div className="flex flex-col gap-1 md:col-span-2">
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" className="mt-1" checked={kbVoice} disabled={!canEdit || pending} onChange={(e) => { const on = e.target.checked; run(() => setTickerKbVoice({ projectId, on })); }} />
-            <span>Take the tone from this film&apos;s Knowledge Base too</span>
+            <span>Respond to this film&apos;s World feed and Knowledge Base</span>
           </label>
           <p className="help">
-            The writer reads a few items from the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in it yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} now; up to six are read, the ones with the most writing first`}) to pick up
-            its vocabulary and register. Tone only: no fact, figure, name or claim is taken from them, and your voice notes win where the two differ.
+            Besides the number and these voice notes, the writer reads recent reports from the <Link className="underline" href={`/projects/${projectId}/world`}>World feed</Link> that share the number&apos;s subject (the last three weeks)
+            and passages from the research in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in either yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} across both now`}).
+            The line reads the number in that light and names a report it leans on; each post lists what it drew on. Figures still come only from the reading.
           </p>
         </div>
       </div>
@@ -230,7 +231,7 @@ function Checks({ checks }: { checks: Check[] }) {
   );
 }
 
-function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { theme: TickerTheme; projectId: string; canEdit: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run }) {
+function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, run }: { theme: TickerTheme; projectId: string; canEdit: boolean; aiReady: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run }) {
   const [editing, setEditing] = useState(false);
   const initial = () => [...TICKER_ROLES.map((role) => post.slides.find((s) => s.role === role)?.text ?? ""), post.notes.caption ?? ""];
   const [texts, setTexts] = useState(initial);
@@ -242,9 +243,10 @@ function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { 
     <article className={`panel flex flex-col gap-4 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-medium">{title}</h3>
-        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.kb_tone ? " · tone from the Knowledge Base" : ""} · {ago(post.created_at)}</span>
+        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.context ? ` · read ${post.notes.context.world} World report${post.notes.context.world === 1 ? "" : "s"}, ${post.notes.context.knowledge} Knowledge Base passage${post.notes.context.knowledge === 1 ? "" : "s"}` : ""} · {ago(post.created_at)}</span>
       </div>
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
+        pending={pending} onRegenerate={canEdit && aiReady && !editing ? (i, feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: i, feedback, version: post.version }), done) : undefined}
         data={{ feed: post.notes.feed ?? "", source: r.series.source_name, day: fmtDay(post.day), change: r.change, spark: r.spark, texts: texts.slice(0, TICKER_ROLES.length) }} />
       <div>
         <ol className="grid gap-[2px] bg-line sm:grid-cols-2">
@@ -275,6 +277,16 @@ function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { 
           <ul className="mt-1 list-disc pl-5">{post.notes.why.map((w, i) => <li key={i}>{w}</li>)}</ul>
         </details>
       ) : null}
+      {post.notes.drew_on?.length ? (
+        <div className="text-xs text-muted"><span className="eyebrow text-[11px]">Drew on</span>
+          <ul className="mt-1 list-disc pl-5">{post.notes.drew_on.map((w, i) => <li key={i}>{w}</li>)}</ul>
+        </div>
+      ) : post.notes.context ? <p className="text-xs text-muted">The writer read the World feed and the Knowledge Base, and used neither in this line.</p> : null}
+      {post.notes.feedback?.length ? (
+        <details className="text-xs text-muted"><summary className="cursor-pointer">Feedback given ({post.notes.feedback.length})</summary>
+          <ul className="mt-1 list-disc pl-5">{post.notes.feedback.map((f, i) => <li key={i}>Slide {f.slide}: {f.text}</li>)}</ul>
+        </details>
+      ) : null}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <button type="button" className="btn min-h-9" onClick={() => copy(`${tickerText(post.slides)}\n\nCaption\n${post.notes.caption ?? ""}`)}>Copy all</button>
         {canEdit && (editing ? (
@@ -290,7 +302,7 @@ function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { 
             {post.status !== "draft" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "draft" }))}>Back to draft</button>}
           </>
         ))}
-        {post.model && <span className="text-[11px] text-muted">Slides 1–2 from the reading; slide 3 written with {/haiku/i.test(post.model) ? "Claude Haiku" : post.model}.</span>}
+        {post.model && <span className="text-[11px] text-muted">Slides 1–2 from the reading; slide 3 written with {/haiku/i.test(post.model) ? "Claude Haiku" : post.model}. “Regenerate…” under a slide rewrites it from your feedback.</span>}
       </div>
     </article>
   );
@@ -336,7 +348,14 @@ function LookLine({ projectId, canEdit, theme, look, deck, pending, run }: {
 }
 
 /** The four slides as images: small previews, and full-size JPEGs to download. Drawn in the browser. */
-function SlideImages({ theme, data, name }: { theme: TickerTheme; data: SlideData; name: string }) {
+function SlideImages({ theme, data, name, pending, onRegenerate }: {
+  theme: TickerTheme; data: SlideData; name: string; pending?: boolean;
+  /** Rewrite one slide from feedback; `done` runs once it has been saved. */
+  onRegenerate?: (slide: number, feedback: string, done: () => void) => void;
+}) {
+  const [notes, setNotes] = useState(["", "", "", ""]);
+  const [open, setOpen] = useState<number | null>(null);
+  const note = (i: number, v: string) => setNotes((n) => n.map((x, j) => (j === i ? v : x)));
   const [layout, setLayout] = useState<TickerLayout>(theme.layout);
   const [fonts, setFonts] = useState(false);
   const refs = useRef<(HTMLCanvasElement | null)[]>([]);
@@ -376,7 +395,18 @@ function SlideImages({ theme, data, name }: { theme: TickerTheme; data: SlideDat
         {[0, 1, 2, 3].map((i) => (
           <li key={i} className="flex flex-col gap-1">
             <canvas ref={(el) => { refs.current[i] = el; }} width={SLIDE_W / 2} height={SLIDE_H / 2} className="aspect-[4/5] w-full border border-line-strong" role="img" aria-label={`Slide ${i + 1}: ${data.texts[i] ?? ""}`} />
-            <button type="button" className="self-start text-[11px] text-accent underline" onClick={() => download(i)}>Download slide {i + 1}</button>
+            <div className="flex flex-wrap gap-x-3">
+              <button type="button" className="text-[11px] text-accent underline" onClick={() => download(i)}>Download slide {i + 1}</button>
+              {onRegenerate && <button type="button" className="text-[11px] text-accent underline" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{open === i ? "Close" : "Regenerate…"}</button>}
+            </div>
+            {onRegenerate && open === i && (
+              <div className="flex flex-col gap-1">
+                <textarea className="field min-h-20 text-xs" maxLength={600} value={notes[i]} onChange={(e) => note(i, e.target.value)}
+                  placeholder={["Lead with what it measures", "Shorter; drop the range", "More direct. Tie it to the news", "Make the invitation warmer"][i]} aria-label={`Feedback for slide ${i + 1}`} />
+                <button type="button" className="btn-primary min-h-8 self-start px-2 text-xs" disabled={pending || notes[i].trim().length < 3}
+                  onClick={() => onRegenerate(i, notes[i], () => { note(i, ""); setOpen(null); })}>{pending ? "Working…" : `Regenerate slide ${i + 1}`}</button>
+              </div>
+            )}
           </li>
         ))}
       </ol>

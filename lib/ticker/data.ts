@@ -17,7 +17,7 @@ export interface BoardRow {
 }
 export interface TickerPostRow {
   id: string; series_id: string; day: string; reading: Reading; slides: TickerSlide[]; checks: Check[];
-  notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string; kb_tone?: number }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+  notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string; drew_on?: string[]; context?: { world: number; knowledge: number }; feedback?: { slide: number; text: string; at: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 type SeriesRow = Omit<BoardRow, "reading"> & { meta: Record<string, unknown> | null };
@@ -71,21 +71,6 @@ export async function loadTreatmentDeck(sb: Db, projectId: string): Promise<{ fi
     if (link?.kind === "slides") return { fileId: link.id, slides: Array.isArray(r.metadata?.slides) ? (r.metadata!.slides as SlideInfo[]) : null };
   }
   return null;
-}
-
-export interface KbTone { title: string; text: string }
-/** Up to `limit` Knowledge Base items for tone: the ones with the most writing first, each cut short. Pure. */
-export function kbTone(items: { title: string | null; content: string | null; director_note?: string | null }[], limit = 6, each = 500): KbTone[] {
-  const clean = (t: string | null | undefined) => (t ?? "").replace(/\s+/g, " ").trim();
-  return items.map((i) => ({ title: clean(i.title).slice(0, 160), text: [clean(i.director_note), clean(i.content)].filter(Boolean).join(" ").slice(0, each) }))
-    .filter((i) => i.title || i.text)
-    .map((i, at) => ({ i, at })).sort((a, b) => (b.i.text.length >= 80 ? 1 : 0) - (a.i.text.length >= 80 ? 1 : 0) || a.at - b.at)
-    .slice(0, limit).map((x) => x.i);
-}
-export async function loadKbTone(sb: Db, projectId: string): Promise<KbTone[]> {
-  const { data } = await sb.from("knowledge_items").select("title, content, director_note").eq("project_id", projectId).is("archived_at", null)
-    .order("updated_at", { ascending: false }).limit(40);
-  return kbTone((data ?? []) as { title: string | null; content: string | null; director_note: string | null }[]);
 }
 
 /** The film's look for the slide images: the treatment slide she picked, else its default

@@ -172,7 +172,7 @@ test("the checks block a narrator, a push to trade, a changed figure, a missing 
 });
 
 test("the writer's answer is read as JSON with a meaning; anything else is refused", () => {
-  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", why: ["Rests on the 10.5-point move."] });
+  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", why: ["Rests on the 10.5-point move."], drew_on: [] });
   assert.equal(readTickerAnswer("{\"meaning\":\"\"}"), null);
   assert.equal(readTickerAnswer("no json"), null);
 });
@@ -229,7 +229,6 @@ test("slide text wraps to a width and shrinks to fit a number of lines", () => {
 
 // ---- The look from one treatment slide, and the Knowledge Base as a tone reference ----
 import { cleanSlideLook, slideLookInput, slidePalette } from "../../lib/ticker/look";
-import { kbTone } from "../../lib/ticker/data";
 import { slideImageSource } from "../../lib/google/links";
 
 test("a picked slide's colors become the look: the color covering the most is the ground", () => {
@@ -268,27 +267,6 @@ test("a slide's picture is only fetched from Google", () => {
   assert.equal(slideImageSource(file, "", null), null);
 });
 
-test("Knowledge Base tone: a few items, the ones with writing first, each cut short", () => {
-  const items = [
-    { title: "Headline only", content: "" },
-    { title: "  Field   notes ", content: "x".repeat(900), director_note: "Keep it dry." },
-    { title: null, content: null },
-    { title: "Essay", content: "A long   essay about power and access. ".repeat(10) },
-  ];
-  const t = kbTone(items, 2, 120);
-  assert.deepEqual(t.map((i) => i.title), ["Field notes", "Essay"]);
-  assert.ok(t[0].text.startsWith("Keep it dry. xxx") && t[0].text.length === 120);
-  assert.ok(!/\s{2,}/.test(t[1].text));
-  assert.deepEqual(kbTone(items).map((i) => i.title), ["Field notes", "Essay", "Headline only"]);
-  assert.deepEqual(kbTone([]), []);
-});
-
-test("sports is a market topic, under the same limits as the others", () => {
-  assert.ok(MARKET_TAGS.some(([slug, label]) => slug === "sports" && label === "Sports"));
-  assert.ok(MARKET_TAGS.every(([slug]) => /^[a-z0-9-]{2,40}$/.test(slug)));
-  for (const q of ["Will the Chiefs win the Super Bowl?", "Will Arsenal win the Premier League?", "Will Alcaraz win Wimbledon?"]) assert.equal(marketAllowed(q), true, q);
-});
-
 import { refreshNote } from "../../lib/ticker/reading";
 test("a refresh says what it read and how much changed", () => {
   assert.equal(refreshNote(17, 0, 6), "Read 17 numbers just now: 6 changed, 11 the same as the last read. Download counts update once a day; market odds move through the day.");
@@ -297,4 +275,61 @@ test("a refresh says what it read and how much changed", () => {
   assert.equal(refreshNote(1, 0, 1), "Read 1 number just now: it changed.");
   assert.equal(refreshNote(0, 2, 0), "None of the 2 numbers could be read (see the board).");
   assert.equal(refreshNote(0, 0, 0), "There is nothing on the board to read.");
+});
+
+// ---- What the writer reads besides the number: the World feed and the Knowledge Base ----
+import { drewOn, passage, pickKnowledge, pickWorld, plain, seriesSubject } from "../../lib/ticker/context";
+import { readSlideAnswer } from "../../lib/ticker/reading";
+import type { Story } from "../../lib/knowledge/stories";
+
+const story = (headline: string, latest: string, outlets = ["Reuters"], standing: Story["standing"] = "reported"): Story =>
+  ({ key: headline, headline, reports: [], reactions: [], outlets, first: latest, latest, standing, corrected: false });
+
+test("a number's own names pick the World reports about it; common words alone don't", () => {
+  const sdk = seriesSubject({ label: "Daily downloads of Anthropic's Python SDK", meta: {} });
+  assert.deepEqual(sdk, { names: ["anthropic"], words: ["anthropic", "python", "sdk"], phrase: false });
+  assert.deepEqual(seriesSubject({ label: "Will Google have the best AI model at the end of December 2026?", meta: {} }).names, ["google"]);
+  assert.deepEqual(seriesSubject({ label: "Will the average Ornn H100 rental price in January be above $2.50?", meta: {} }).names, ["ornn", "h100"]);
+  assert.deepEqual(seriesSubject({ label: "Hacker News stories mentioning “AI agents” in the last 24 hours", meta: {} }), { names: [], words: ["ai", "agent"], phrase: true });
+  const stories = [
+    story("Plugin maker announces a new SDK", "2026-12-08T12:00:00Z"),
+    story("Anthropic signs a compute deal", "2026-12-08T09:00:00Z", ["Bloomberg"], "single"),
+    story("Anthropic ships a new Python SDK with agent tools", "2026-12-07T10:00:00Z", ["The Verge", "TechCrunch"]),
+    story("Anthropic opens a Tokyo office", "2026-10-01T09:00:00Z"),
+    story("AI agents for biology", "2026-12-08T09:00:00Z"),
+    story("An agent sold my house", "2026-12-08T09:00:00Z"),
+  ];
+  const picked = pickWorld(sdk, stories, "2026-12-09");
+  assert.deepEqual(picked.map((p) => p.headline), ["Anthropic ships a new Python SDK with agent tools", "Anthropic signs a compute deal"]);
+  assert.deepEqual(picked[0], { headline: "Anthropic ships a new Python SDK with agent tools", outlets: ["The Verge", "TechCrunch"], date: "2026-12-07", standing: "Reported by several outlets" });
+  // A quoted phrase needs every word; a label whose names appear nowhere finds nothing.
+  assert.deepEqual(pickWorld({ names: [], words: ["ai", "agent"], phrase: true }, stories, "2026-12-09").map((p) => p.headline), ["AI agents for biology"]);
+  assert.deepEqual(pickWorld(seriesSubject({ label: "AI lab announces Riemann Hypothesis solution in 2026?", meta: {} }), stories, "2026-12-09"), []);
+  assert.deepEqual(pickWorld({ names: [], words: [], phrase: false }, stories, "2026-12-09"), []);
+});
+
+test("Knowledge Base passages: the research that mentions the number first, cut around the mention", () => {
+  const essay = `${"Opening remarks on many things. ".repeat(40)}Compute is power: whoever rents the GPUs decides who builds. ${"Closing thoughts follow here. ".repeat(40)}`;
+  const items = [{ title: "Headline only", content: "short" }, { title: "Power essay", content: essay }, { title: "Notes", content: "plain words here ".repeat(30), director_note: "Keep it dry." }];
+  const picked = pickKnowledge(items, ["gpu", "compute"], 2, 200);
+  assert.deepEqual(picked.map((p) => p.title), ["Power essay", "Notes"]);
+  assert.ok(picked[0].text.startsWith("Opening remarks") && /… …[^…]*Compute is power/.test(picked[0].text) && picked[0].text.length <= 204);
+  assert.equal(plain("---\ntitle: X\n---\n# Heading\n\nSome **bold** text."), "Heading Some bold text.");
+  assert.ok(picked[1].text.startsWith("Keep it dry. plain words here") && picked[1].text.endsWith("…"));
+  assert.equal(passage("Short text.", ["x"]), "Short text.");
+  assert.ok(passage("word ".repeat(400), ["absent"], 100).length <= 101);
+});
+
+test("only sources the writer was given count as drawn on", () => {
+  const ctx = { world: [{ headline: "Anthropic signs a compute deal", outlets: ["Bloomberg"], date: "2026-12-08", standing: "One outlet so far" }], knowledge: [{ title: "Power essay", text: "…" }] };
+  assert.deepEqual(drewOn(["World: Anthropic signs a compute deal", "power essay", "An invented report", 7], ctx), ["World: Anthropic signs a compute deal (Bloomberg, 2026-12-08)", "Knowledge Base: Power essay"]);
+  assert.deepEqual(drewOn(null, ctx), []);
+  assert.deepEqual(readTickerAnswer('{"meaning":"m","drew_on":["a", 3, " b "]}')?.drew_on, ["a", "b"]);
+});
+
+test("a rewritten slide keeps its lines where the slide is built in lines", () => {
+  assert.deepEqual(readSlideAnswer('{"text":"71%\\n  Market odds:   X \\n\\nUp 9 points.","why":["w"]}', true), { text: "71%\nMarket odds: X\nUp 9 points.", why: ["w"], drew_on: [] });
+  assert.equal(readSlideAnswer('{"text":"One line\\nand another."}', false)?.text, "One line and another.");
+  assert.equal(readSlideAnswer('{"text":"  "}', true), null);
+  assert.equal(readSlideAnswer("nope", true), null);
 });

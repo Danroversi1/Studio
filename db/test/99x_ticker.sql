@@ -86,6 +86,22 @@ select tests.put('TK2', public.create_project('Ticker film 2', 'x'));
 select public.ticker_kb_voice_set(tests.v('TK2'), true);
 select tests.ok((select kb_voice and name = '' from public.ticker_settings where project_id = tests.v('TK2')), 'the tone switch works before a concept is saved');
 
+-- Regenerating one slide from feedback: a new version of the same post, saved by the server only.
+select tests.put('r2', public.ticker_request(tests.v('TK'), tests.v('s1'), current_date));
+select tests.throws(format($q$select public.ticker_revise_complete(%L, %L, 1, '[]', '[]', '{}', '{}', 0, 'm')$q$, tests.v('r2'), tests.v('p1')), '42501', 'only the server saves a regenerated slide');
+:as_service
+select tests.throws(format($q$select public.ticker_revise_complete(%L, %L, 99, '[{"role":"number","text":"71%%"}]', '[]', '{}', '{}', 0, 'm')$q$, tests.v('r2'), tests.v('p1')), 'PT409', 'a stale regeneration is refused');
+update public.ticker_posts set status = 'approved' where id = tests.v('p1');
+select tests.ok((select public.ticker_revise_complete(tests.v('r2'), tests.v('p1'), p.version,
+  '[{"role":"number","text":"71%"},{"role":"context","text":"c"},{"role":"meaning","text":"rewritten"},{"role":"follow","text":"f"}]',
+  '[{"id":"voice","ok":true,"block":true,"message":"ok"}]', '{"why":["shorter"],"feedback":[{"slide":3,"text":"shorter","at":"2026-12-09T00:00:00Z"}]}',
+  '{"input_tokens":10,"output_tokens":20}', 0.0009, 'claude-haiku-5-5') = p.version + 1 from public.ticker_posts p where p.id = tests.v('p1')), 'regenerated slide saved as the next version');
+select tests.ok((select status = 'draft' and slides -> 2 ->> 'text' = 'rewritten' and notes ->> 'caption' is not null and notes -> 'feedback' -> 0 ->> 'text' = 'shorter'
+  from public.ticker_posts where id = tests.v('p1')), 'the post goes back to draft, keeps its caption and records the feedback');
+select tests.ok((select status = 'succeeded' from public.agent_runs where id = tests.v('r2')) and (select amount = 0.0009 from public.resource_transactions where agent_run_id = tests.v('r2')), 'regeneration run succeeded and its cost is recorded');
+select tests.throws(format($q$select public.ticker_revise_complete(%L, %L, 1, '[]', '[]', '{}', '{}', 0, 'm')$q$, tests.v('r2'), tests.v('p1')), 'PT409', 'a finished run can''t save twice');
+:as_dir
+
 :as_outsider
 select tests.throws(format($q$select public.ticker_look_set(%L, null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the look');
 select tests.throws(format($q$select public.ticker_kb_voice_set(%L, false)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the tone switch');

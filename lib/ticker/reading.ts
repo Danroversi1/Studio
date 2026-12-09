@@ -206,8 +206,8 @@ export function tickerText(slides: TickerSlide[]): string {
   return slides.map((s, i) => `Slide ${i + 1}\n${s.text.trim()}`).join("\n\n");
 }
 
-/** Read the writer's JSON answer: { meaning, why }. */
-export function readTickerAnswer(text: string): { meaning: string; why: string[] } | null {
+/** Read the writer's JSON answer: { meaning, why, drew_on }. */
+export function readTickerAnswer(text: string): { meaning: string; why: string[]; drew_on: string[] } | null {
   const a = text.indexOf("{"), z = text.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
   try {
@@ -215,7 +215,22 @@ export function readTickerAnswer(text: string): { meaning: string; why: string[]
     const meaning = typeof d.meaning === "string" ? d.meaning.replace(/\s+/g, " ").trim() : "";
     if (!meaning) return null;
     const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 5) : [];
-    return { meaning, why };
+    return { meaning, why, drew_on: strings(d.drew_on) };
+  } catch { return null; }
+}
+const strings = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string").map((v) => v.trim().slice(0, 300)).filter(Boolean).slice(0, 6) : []);
+
+/** Read a rewritten slide: { text, why, drew_on }. Line breaks are kept for the slides built in lines (1, 2 and 4). */
+export function readSlideAnswer(text: string, keepLines: boolean): { text: string; why: string[]; drew_on: string[] } | null {
+  const a = text.indexOf("{"), z = text.lastIndexOf("}");
+  if (a < 0 || z <= a) return null;
+  try {
+    const d = JSON.parse(text.slice(a, z + 1)) as Record<string, unknown>;
+    const raw = typeof d.text === "string" ? d.text : "";
+    const out = (keepLines ? raw.split(/\r?\n/).map((l) => l.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n") : raw.replace(/\s+/g, " ").trim()).slice(0, 2400);
+    if (!out) return null;
+    const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 4) : [];
+    return { text: out, why, drew_on: strings(d.drew_on) };
   } catch { return null; }
 }
 
