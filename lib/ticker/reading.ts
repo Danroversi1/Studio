@@ -1,0 +1,220 @@
+// Ticker posts: one number a day, no narrator. Pure and deterministic (unit-tested): no model,
+// no network.
+//
+//   slide 1  the number, what it measures, and how it moved      — facts, built by this code
+//   slide 2  where it has been, the source, what it is and isn't — facts, built by this code
+//   slide 3  one line of meaning                                 — the only written part
+//   slide 4  follow for tomorrow's number                        — the feed's own line
+//
+// The model writes only slide 3. Every figure on slides 1–2 comes from stored readings, so a
+// post can't show a number the source didn't give. The checks run on every draft and every
+// edit; a failing "block" check stops approval.
+import { ADAPTERS, type Adapter, type Kind, type Point, type Unit } from "./sources";
+
+export const TICKER_ROLES = ["number", "context", "meaning", "follow"] as const;
+export type TickerRole = (typeof TICKER_ROLES)[number];
+export const TICKER_LABEL: Record<TickerRole, string> = { number: "1 · The number", context: "2 · Where it's been", meaning: "3 · What it could mean", follow: "4 · Follow for more" };
+export const TICKER_LIMIT: Record<TickerRole, number> = { number: 220, context: 440, meaning: 280, follow: 180 };
+export const DEFAULT_FOLLOW = "One number a day. Follow for tomorrow's.";
+export const CAPTION_MAX = 2200;
+
+export interface TickerSlide { role: TickerRole; text: string }
+export interface Check { id: string; ok: boolean; block: boolean; message: string }
+export interface SeriesInfo { id: string; kind: Kind; adapter: Adapter; ref: string; label: string; unit: Unit; source_name: string; source_url: string | null; meta?: { volume?: number | null; ends?: string | null; event?: string | null } }
+
+/** What a post is built from (stored with the post as it was). */
+export interface Reading {
+  series: SeriesInfo; day: string;
+  /** The headline figure: today's odds, or the 7-day daily average for download counts. */
+  value: number; basis: "latest" | "avg7";
+  /** What it is compared with (about a week earlier), and the move: points for %, percent for counts. */
+  before: { day: string; value: number } | null; change: number | null;
+  range: { lo: number; hi: number; days: number } | null;
+  spark: number[]; points: number;
+}
+
+const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400_000).toISOString().slice(0, 10);
+const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+/** Compact figures a phone can show: 71%, 8.9M, 412K, 1,204. */
+export function fmt(value: number, unit: Unit): string {
+  if (unit === "%") return `${value >= 99.5 || value <= 0.5 || Number.isInteger(round1(value)) ? Math.round(value) : round1(value)}%`;
+  const a = Math.abs(value);
+  if (a >= 1e9) return `${round1(value / 1e9)}B`;
+  if (a >= 1e6) return `${round1(value / 1e6)}M`;
+  if (a >= 1e4) return `${Math.round(value / 1e3)}K`;
+  return Math.round(value).toLocaleString("en-US");
+}
+export const fmtDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/**
+ * The reading for a day, from a series' stored points. Download counts swing with the week
+ * (weekends are quiet), so their figure is the average of the last 7 days against the 7 days
+ * before. Odds and story counts are the day's own value against the value a week earlier
+ * (the nearest earlier reading within 3 days of it).
+ */
+export function readingFor(series: SeriesInfo, points: Point[], day?: string): Reading | null {
+  const pts = points.filter((p) => Number.isFinite(p.value) && (!day || p.day <= day)).sort((a, b) => a.day.localeCompare(b.day));
+  const last = pts[pts.length - 1];
+  if (!last) return null;
+  const smooth = series.adapter === "pypi" || series.adapter === "npm";
+  const window = (end: string) => pts.filter((p) => p.day > addDays(end, -7) && p.day <= end).map((p) => p.value);
+  let value = last.value, basis: Reading["basis"] = "latest", before: Reading["before"] = null;
+  if (smooth) {
+    const now = window(last.day);
+    if (now.length >= 5) { value = mean(now); basis = "avg7"; }
+    const prev = window(addDays(last.day, -7));
+    if (basis === "avg7" && prev.length >= 5) before = { day: addDays(last.day, -7), value: mean(prev) };
+  } else {
+    const target = addDays(last.day, -7);
+    const cand = pts.filter((p) => p.day <= target && p.day >= addDays(target, -3)).pop();
+    if (cand) before = cand;
+  }
+  const change = !before ? null : series.unit === "%" ? round1(value - before.value) : before.value > 0 ? round1(((value - before.value) / before.value) * 100) : null;
+  const recent = pts.filter((p) => p.day > addDays(last.day, -30));
+  const vals = recent.map((p) => p.value);
+  return {
+    series, day: last.day, value: series.unit === "%" ? round1(value) : Math.round(value), basis,
+    before: before ? { day: before.day, value: series.unit === "%" ? round1(before.value) : Math.round(before.value) } : null, change,
+    range: vals.length >= 5 ? { lo: Math.min(...vals), hi: Math.max(...vals), days: vals.length } : null,
+    spark: vals.slice(-30), points: pts.length,
+  };
+}
+
+/** "Up 9 points in a week." / "Down 12% on the week before." / "Unchanged from a week ago." */
+export function moveLine(r: Reading): string {
+  if (r.change == null) return r.points < 8 ? "First readings; no week-on-week move yet." : "";
+  const pc = r.series.unit === "%";
+  const size = Math.abs(r.change);
+  if (size < (pc ? 0.5 : 1)) return pc ? "Unchanged from a week ago." : "Level with the week before.";
+  const n = pc ? `${size % 1 ? size : Math.round(size)} point${size === 1 ? "" : "s"}` : `${size >= 10 ? Math.round(size) : size}%`;
+  return `${r.change > 0 ? "Up" : "Down"} ${n} ${pc ? "in a week" : r.basis === "avg7" ? "on the week before" : "on a week ago"}.`;
+}
+
+/** How big today's move is, on one scale for odds and counts (for "biggest move on the board"). */
+export const moveSize = (r: Reading) => (r.change == null ? 0 : r.series.unit === "%" ? Math.abs(r.change) / 5 : Math.abs(r.change) / 10);
+export function biggestMove(readings: Reading[]): Reading | null {
+  const moved = readings.filter((r) => moveSize(r) > 0).sort((a, b) => moveSize(b) - moveSize(a));
+  return moved[0] ?? null;
+}
+
+const money = (n: number) => `$${fmt(n, "count")}`;
+
+export function numberSlide(r: Reading): string {
+  const s = r.series;
+  const figure = s.unit === "%" ? fmt(r.value, "%") : `${fmt(r.value, "count")}${r.basis === "avg7" ? " a day" : ""}`;
+  return [figure, s.kind === "market" ? `Market odds: ${s.label}` : s.label, moveLine(r)].filter(Boolean).join("\n");
+}
+
+export function contextSlide(r: Reading): string {
+  const s = r.series, u = s.unit;
+  const lines: string[] = [];
+  if (r.basis === "avg7") lines.push(`Average of the last 7 days.${r.before ? ` The week before: ${fmt(r.before.value, u)} a day.` : ""}`);
+  else if (r.before) lines.push(`${fmtDay(r.before.day).replace(/, \d{4}$/, "")}: ${fmt(r.before.value, u)}.`);
+  if (r.range) lines.push(`${r.range.days}-day range${r.basis === "avg7" ? " (daily)" : ""}: ${fmt(r.range.lo, u)} to ${fmt(r.range.hi, u)}.`);
+  if (s.kind === "market") {
+    const bits = [s.meta?.volume ? `${money(s.meta.volume)} traded so far` : "", s.meta?.ends ? `resolves ${fmtDay(s.meta.ends.slice(0, 10))}` : ""].filter(Boolean).join("; ");
+    if (bits) lines.push(`${bits[0].toUpperCase()}${bits.slice(1)}.`);
+  }
+  lines.push(`Source: ${s.source_name}, ${fmtDay(r.day)}.`);
+  lines.push(ADAPTERS[s.adapter].what);
+  return lines.join("\n");
+}
+
+export function assembleTicker(r: Reading, w: { meaning: string; follow?: string | null }): TickerSlide[] {
+  return [
+    { role: "number", text: numberSlide(r) },
+    { role: "context", text: contextSlide(r) },
+    { role: "meaning", text: w.meaning.trim() },
+    { role: "follow", text: (w.follow ?? "").trim() || DEFAULT_FOLLOW },
+  ];
+}
+
+/** The caption: the feed's line, the source and where to see it, and what the number is. */
+export function buildCaption(r: Reading, meaning: string, feedName?: string | null): string {
+  const s = r.series;
+  return [
+    meaning.trim(),
+    `Source: ${s.source_name}${s.source_url ? ` (${s.source_url})` : ""}, read ${fmtDay(r.day)}.`,
+    ADAPTERS[s.adapter].what,
+    feedName?.trim() ? `${feedName.trim()}: one number a day.` : "",
+  ].filter(Boolean).join("\n\n").slice(0, CAPTION_MAX);
+}
+
+const numbersIn = (s: string) => [...s.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => m[0].replace(/,/g, "").replace(/\.0+$/, ""));
+const FIRST_PERSON = /(^|[^\p{L}])(i|i'm|i've|i'd|i'll|me|my|mine|we|we're|we've|our|ours|us)([^\p{L}]|$)/iu;
+const TRADE = /\b(bet(s|ting)?|wager\w*|gambl\w*|buy(ing)?|sell(ing)?|short(ing)?|go long|stake[sd]?|put (your |some )?money|free money|easy money|payout|profit\w*)\b/i;
+const CERTAIN = /\b(will|is going to|are going to|guarantee[sd]?|certain(ly)?|inevitabl[ey]|no doubt)\b/i;
+
+/**
+ * Checks on a ticker post. Blocks: wrong slides, a slide over its length or empty, slide 1
+ * without the stored figure, slide 2 without the source (or, for markets, without saying
+ * odds aren't a forecast), a narrator ("I", "we"), any push to bet or trade, a reading too
+ * old to post as today's. Warnings: a figure in the written parts that the reading doesn't
+ * contain; a market outcome stated as certain.
+ */
+export function checkTicker(slides: TickerSlide[], r: Reading, today: string): Check[] {
+  const out: Check[] = [];
+  const add = (id: string, ok: boolean, block: boolean, message: string) => out.push({ id, ok, block, message });
+  const roles = slides.map((s) => s.role).join(",");
+  add("shape", roles === TICKER_ROLES.join(","), true, roles === TICKER_ROLES.join(",") ? "Four slides in order." : "A ticker post needs the four slides in order.");
+  for (const s of slides) {
+    const len = s.text.trim().length;
+    if (!len) add(`empty-${s.role}`, false, true, `${TICKER_LABEL[s.role]} is empty.`);
+    else if (len > TICKER_LIMIT[s.role]) add(`long-${s.role}`, false, true, `${TICKER_LABEL[s.role]} is ${len} characters; keep it under ${TICKER_LIMIT[s.role]}.`);
+  }
+  if (!out.some((c) => c.id.startsWith("long-") || c.id.startsWith("empty-"))) add("length", true, true, "Every slide fits on a phone screen.");
+  const text = (role: TickerRole) => slides.find((s) => s.role === role)?.text ?? "";
+
+  const figure = fmt(r.value, r.series.unit);
+  const hasFigure = text("number").includes(figure);
+  add("figure", hasFigure, true, hasFigure ? `Slide 1 shows the stored reading (${figure}).` : `Slide 1 must show the reading as stored: ${figure}.`);
+
+  const named = text("context").toLowerCase().includes(r.series.source_name.toLowerCase());
+  add("source", named, true, named ? `Slide 2 names the source (${r.series.source_name}).` : `Slide 2 must name the source: ${r.series.source_name}.`);
+  if (r.series.kind === "market") {
+    const said = /not a forecast|not a prediction|not predictions/i.test(text("context"));
+    add("odds", said, true, said ? "Slide 2 says odds are a price, not a forecast." : "Slide 2 must say that market odds are a price, not a forecast.");
+  }
+
+  const written = `${text("meaning")} ${text("follow")}`;
+  const narrator = FIRST_PERSON.test(text("meaning"));
+  add("voice", !narrator, true, narrator ? "Slide 3 speaks as “I” or “we”. The ticker has no narrator." : "No narrator: the post speaks about the number, not about itself.");
+  const trade = TRADE.exec(written)?.[0];
+  add("trade", !trade, true, trade ? `“${trade}” reads as a push to bet or trade. The ticker reports; it never advises.` : "Nothing urges anyone to bet, buy or sell.");
+
+  const age = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${r.day}T00:00:00Z`)) / 86400_000);
+  add("fresh", age <= 3, true, age <= 3 ? `The reading is from ${fmtDay(r.day)}.` : `The reading is ${age} days old (${fmtDay(r.day)}). Refresh the board and draft again.`);
+
+  const known = new Set([r.value, r.before?.value, r.change, r.change == null ? null : Math.abs(r.change), r.range?.lo, r.range?.hi, r.range?.days, 7, 24, 30]
+    .filter((n): n is number => n != null).flatMap((n) => [String(n), String(Math.round(n)), ...numbersIn(fmt(n, r.series.unit))]));
+  for (const n of numbersIn(`${numberSlide(r)} ${contextSlide(r)} ${r.series.label}`)) known.add(n);
+  const loose = [...new Set(numbersIn(text("meaning")).filter((n) => !known.has(n)))];
+  add("numbers", loose.length === 0, false, loose.length ? `Slide 3 uses ${loose.join(", ")}, which the reading doesn't contain. Check it's not an invented fact.` : "No new figures in the written part.");
+  if (r.series.kind === "market") {
+    const sure = CERTAIN.exec(text("meaning"))?.[0];
+    add("certainty", !sure, false, sure ? `Slide 3 says “${sure}”. Odds are what traders think today; check it doesn't state the outcome as settled.` : "The outcome isn't stated as settled.");
+  }
+  return out;
+}
+
+export const blocked = (checks: Check[]) => checks.some((c) => !c.ok && c.block);
+
+/** The whole post as plain text, for copying into the image tool. */
+export function tickerText(slides: TickerSlide[]): string {
+  return slides.map((s, i) => `Slide ${i + 1}\n${s.text.trim()}`).join("\n\n");
+}
+
+/** Read the writer's JSON answer: { meaning, why }. */
+export function readTickerAnswer(text: string): { meaning: string; why: string[] } | null {
+  const a = text.indexOf("{"), z = text.lastIndexOf("}");
+  if (a < 0 || z <= a) return null;
+  try {
+    const d = JSON.parse(text.slice(a, z + 1)) as Record<string, unknown>;
+    const meaning = typeof d.meaning === "string" ? d.meaning.replace(/\s+/g, " ").trim() : "";
+    if (!meaning) return null;
+    const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 5) : [];
+    return { meaning, why };
+  } catch { return null; }
+}

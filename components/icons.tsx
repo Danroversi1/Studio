@@ -83,3 +83,7 @@ export const IconCamera = ({ className }: P) => (
 export const IconLibrary = ({ className }: P) => (
   <svg {...base(className)}><path d="M4.5 4v16M8.5 4v16" /><path d="M12.5 5.2l3.7-1 4.3 15.6-3.7 1z" /><path d="M3 20h18" /></svg>
 );
+
+export const IconPulse = ({ className }: P) => (
+  <svg {...base(className)}><path d="M3 12h4l2.5-7 4 14 2.5-7H21" /></svg>
+);

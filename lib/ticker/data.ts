@@ -1,0 +1,70 @@
+// Reads for the Ticker desk (as the signed-in user; RLS applies). No model.
+import { supabaseServer } from "../supabase/server";
+import type { Audience } from "../posts/audience";
+import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type TickerSlide } from "./reading";
+import type { Adapter, Kind, Point, Unit } from "./sources";
+
+type Db = Awaited<ReturnType<typeof supabaseServer>>;
+
+export interface TickerConcept { name: string; promise: string; voice: string; follow: string }
+export interface BoardRow {
+  id: string; kind: Kind; adapter: Adapter; ref: string; label: string; unit: Unit; source_name: string; source_url: string | null;
+  paused: boolean; last_success_at: string | null; last_error: string | null; reading: Reading | null;
+}
+export interface TickerPostRow {
+  id: string; series_id: string; day: string; reading: Reading; slides: TickerSlide[]; checks: Check[];
+  notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+}
+
+type SeriesRow = Omit<BoardRow, "reading"> & { meta: Record<string, unknown> | null };
+export const infoOf = (s: SeriesRow): SeriesInfo => ({
+  id: s.id, kind: s.kind, adapter: s.adapter, ref: s.ref, label: s.label, unit: s.unit, source_name: s.source_name, source_url: s.source_url,
+  meta: { volume: typeof s.meta?.volume === "number" ? s.meta.volume : null, ends: typeof s.meta?.ends === "string" ? s.meta.ends : null, event: typeof s.meta?.event === "string" ? s.meta.event : null },
+});
+
+/** The last 45 days of readings for some series. The API returns at most 1,000 rows per request. */
+export async function loadPoints(sb: Db, seriesIds: string[]): Promise<Map<string, Point[]>> {
+  const by = new Map<string, Point[]>();
+  if (!seriesIds.length) return by;
+  const since = new Date(Date.now() - 45 * 86400_000).toISOString().slice(0, 10);
+  for (let from = 0; from < 6000; from += 1000) {
+    const { data, error } = await sb.from("ticker_points").select("series_id, day, value").in("series_id", seriesIds).gte("day", since).order("series_id").order("day").range(from, from + 999);
+    if (error || !data?.length) break;
+    for (const p of data as { series_id: string; day: string; value: number }[]) {
+      if (!by.has(p.series_id)) by.set(p.series_id, []);
+      by.get(p.series_id)!.push({ day: p.day, value: Number(p.value) });
+    }
+    if (data.length < 1000) break;
+  }
+  return by;
+}
+
+export async function loadSeries(sb: Db, projectId: string, id?: string): Promise<SeriesRow[]> {
+  let q = sb.from("ticker_series").select("id, kind, adapter, ref, label, unit, source_name, source_url, meta, paused, last_success_at, last_error")
+    .eq("project_id", projectId).is("archived_at", null).order("created_at");
+  if (id) q = q.eq("id", id);
+  const { data } = await q;
+  return (data ?? []) as SeriesRow[];
+}
+
+export async function loadConcept(sb: Db, projectId: string): Promise<TickerConcept> {
+  const { data } = await sb.from("ticker_settings").select("name, promise, voice, follow").eq("project_id", projectId).maybeSingle();
+  return { name: data?.name ?? "", promise: data?.promise ?? "", voice: data?.voice ?? "", follow: data?.follow ?? "" };
+}
+
+export async function getTickerDesk(projectId: string) {
+  const sb = await supabaseServer();
+  const [concept, series, { data: posts }, { data: auds }] = await Promise.all([
+    loadConcept(sb, projectId),
+    loadSeries(sb, projectId),
+    sb.from("ticker_posts").select("id, series_id, day, reading, slides, checks, notes, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(40),
+    sb.from("post_audiences").select("id, name, profile, updated_at").eq("project_id", projectId).is("archived_at", null).order("created_at"),
+  ]);
+  const points = await loadPoints(sb, series.map((s) => s.id));
+  const board: BoardRow[] = series.map((s) => {
+    const { meta: _meta, ...row } = s;
+    return { ...row, reading: readingFor(infoOf(s), points.get(s.id) ?? []) };
+  });
+  const top = biggestMove(board.filter((b) => !b.paused && b.reading).map((b) => b.reading!));
+  return { concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[] };
+}

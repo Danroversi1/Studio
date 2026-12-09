@@ -12,7 +12,7 @@ const FORBIDDEN = [
   "lib/ai/client.ts", "lib/storyboard/suggest.ts", "lib/storyboard/run-job.ts", "lib/agents/run-partner-turn.ts",
   "lib/agents/run-story-breakdown.ts", "lib/agents/run-scene-plan.ts", "lib/agents/run-cast-scan.ts", "lib/agents/run-world-read.ts",
   "lib/agents/run-character-talk.ts", "lib/dialogue/run.ts", "lib/agents/run-impression.ts", "lib/sim/run.ts",
-  "lib/mood/cloud.ts", "lib/posts/run.ts", "lib/posts/duet-run.ts", "lib/ai/openai.ts",                        // the cloud mood judge (Workers AI): never from the refresh or routine paths
+  "lib/mood/cloud.ts", "lib/posts/run.ts", "lib/posts/duet-run.ts", "lib/ticker/run.ts", "lib/ai/openai.ts",                        // the cloud mood judge (Workers AI): never from the refresh or routine paths
 ];
 const ROUTINE = [
   "app/projects/[projectId]/storyboard-actions.ts",          // every routine server action
@@ -62,6 +62,8 @@ const ROUTINE = [
   // Society's mood: shared public survey data, scoring, the panel and its setting.
   "lib/society/sources.ts", "lib/society/score.ts", "lib/society/refresh.ts", "lib/society/data.ts",
   "components/society/society-panel.tsx", "app/projects/[projectId]/society-actions.ts",
+  // The Ticker: sources, the daily read, readings, slides and checks (only writeTicker, via the desk, calls a model).
+  "lib/ticker/sources.ts", "lib/ticker/reading.ts", "lib/ticker/refresh.ts", "lib/ticker/data.ts",
 ];
 
 function resolveImport(from: string, spec: string): string | null {

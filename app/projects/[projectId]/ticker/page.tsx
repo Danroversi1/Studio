@@ -1,0 +1,33 @@
+// TICKER: a faceless feed of one real number a day. The film keeps a board of numbers
+// (prediction-market odds, AI and tech signals) that Studio reads daily with no model. A post
+// is one reading: the figure and its context are built by code, one line of meaning is
+// written, the checks run, and a person approves. Nothing is posted.
+import { notFound } from "next/navigation";
+import { getProjectShell } from "@/lib/data";
+import { getTickerDesk } from "@/lib/ticker/data";
+import { aiConfigured } from "@/lib/ai/configured";
+import { TickerDesk } from "@/components/ticker/ticker-desk";
+
+export const maxDuration = 120;
+
+export default async function TickerPage({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const shell = await getProjectShell(projectId);
+  if (!shell || !shell.caps.member || !shell.caps.can_review) notFound();
+  const desk = await getTickerDesk(projectId);
+  return (
+    <div className="mx-auto flex max-w-6xl flex-col gap-6">
+      <header className="flex flex-col gap-2">
+        <p className="eyebrow">{shell.project.name}</p>
+        <h1 className="display text-4xl leading-none sm:text-5xl">Ticker</h1>
+        <p className="max-w-3xl text-muted">
+          One real number a day, with no character and no narrator. Studio reads each number from its public source, builds the
+          slides that carry the facts, and asks for one written line on what it could mean. Studio checks every draft; you edit
+          and approve. Text only for now, and nothing is posted or scheduled for you.
+        </p>
+      </header>
+      <TickerDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} concept={desk.concept} board={desk.board} topId={desk.topId}
+        posts={desk.posts} audiences={desk.audiences} />
+    </div>
+  );
+}

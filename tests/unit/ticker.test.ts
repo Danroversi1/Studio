@@ -1,0 +1,178 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { ADAPTERS, cleanRef, marketAllowed, pageFor, parseEvents, parseHistory, parseHn, parseMarket, parseNpm, parsePypi, SIGNAL_PRESETS, URLS } from "../../lib/ticker/sources";
+import { assembleTicker, biggestMove, blocked, buildCaption, checkTicker, contextSlide, fmt, moveLine, numberSlide, readingFor, readTickerAnswer, tickerText, type SeriesInfo } from "../../lib/ticker/reading";
+
+// Shapes copied from the live services (2026-12-08), trimmed.
+const MARKET = {
+  id: "7276612", slug: "h100-average-rental-price-in-december-2026-above-3pt50",
+  question: "Will the average Ornn H100 rental price in December 2026 be above $3.50?",
+  outcomes: "[\"Yes\", \"No\"]", outcomePrices: "[\"0.036\", \"0.964\"]", volume: "43581.074796", volumeNum: 43581.074796,
+  endDate: "2027-01-01T04:59:00Z", clobTokenIds: "[\"29302898612365575294699493804720399640657359243754498862469284142736533630555\", \"10151571111111111111111111111111111111111111111111111111111111111111111111111\"]",
+  active: true, closed: false, events: [{ slug: "h100-average-rental-price-in-december-2026", title: "H100 average rental price in December 2026?" }],
+};
+const day = (n: number) => new Date(Date.UTC(2026, 11, 8) - n * 86400_000).toISOString().slice(0, 10);
+
+test("a Polymarket market: yes price as a percentage, token, event, volume, end", () => {
+  const m = parseMarket([MARKET])!;
+  assert.equal(m.value, 3.6);
+  assert.equal(m.slug, MARKET.slug);
+  assert.equal(m.event, "H100 average rental price in December 2026?");
+  assert.equal(m.eventSlug, "h100-average-rental-price-in-december-2026");
+  assert.equal(m.volume, 43581.074796);
+  assert.equal(m.ends, "2027-01-01T04:59:00.000Z");
+  assert.match(m.token, /^2930289/);
+  assert.equal(m.closed, false);
+  assert.equal(parseMarket([]), null);
+  assert.equal(parseMarket({ error: "x" }), null);
+  // Only two-outcome Yes/No markets are read.
+  assert.equal(parseMarket([{ ...MARKET, outcomes: "[\"Up\", \"Down\"]" }]), null);
+  assert.equal(parseMarket([{ ...MARKET, outcomePrices: "not json" }]), null);
+  assert.equal(parseMarket([{ ...MARKET, closed: true }])!.closed, true);
+});
+
+test("price history: the last price of each UTC day, in time order", () => {
+  const h = parseHistory({ history: [{ t: 1795478417, p: 0.065 }, { t: 1795564814, p: 0.075 }, { t: 1795564900, p: 0.08 }, { t: "x", p: 1 }, { t: 1795651218, p: 7 }] });
+  assert.deepEqual(h, [{ day: "2026-11-24", value: 6.5 }, { day: "2026-11-25", value: 8 }]);
+  assert.deepEqual(parseHistory(null), []);
+  assert.deepEqual(parseHistory({ history: "no" }), []);
+});
+
+test("market candidates: open, undecided, on-limits, three per event at most", () => {
+  const mk = (slug: string, question: string, yes: number, volume: number, extra: object = {}) => ({ ...MARKET, slug, question, outcomePrices: JSON.stringify([String(yes), String(1 - yes)]), volumeNum: volume, events: undefined, ...extra });
+  const events = [
+    { title: "Which lab ships first?", slug: "which-lab-ships-first", closed: false, markets: [
+      mk("lab-a-ships-first", "Will lab A ship first?", 0.4, 10), mk("lab-b-ships-first", "Will lab B ship first?", 0.3, 40), mk("lab-c-ships-first", "Will lab C ship first?", 0.2, 30),
+      mk("lab-d-ships-first", "Will lab D ship first?", 0.1, 20), mk("lab-e-ships-first", "Will lab E ship first?", 0.001, 99), mk("lab-f-ships-first", "Will lab F ship first?", 0.5, 50, { closed: true }),
+    ] },
+    { title: "Founder news", slug: "founder-news", closed: false, markets: [mk("founder-arrested-by-june", "Will the founder be arrested by June?", 0.2, 500)] },
+    { title: "Old", slug: "old", closed: true, markets: [mk("old-market-question", "Will the old thing happen?", 0.5, 5)] },
+  ];
+  const got = parseEvents(events);
+  assert.deepEqual(got.map((m) => m.slug), ["lab-b-ships-first", "lab-c-ships-first", "lab-d-ships-first"]);
+  assert.equal(got[0].event, "Which lab ships first?");
+  assert.equal(got[0].eventSlug, "which-lab-ships-first");
+  assert.deepEqual(parseEvents({ nope: 1 }), []);
+});
+
+test("markets about deaths, violence, crime, illness and election winners are off limits", () => {
+  for (const q of ["Will the CEO die before 2028?", "Will X be arrested by March?", "Will there be a war over Taiwan in 2027?", "Who wins the 2028 presidential election?", "Will he be diagnosed with cancer?", "Will the senator resign?"]) assert.equal(marketAllowed(q), false, q);
+  for (const q of ["Will OpenAI release GPT-6 before July?", "Will the average H100 rental price be above $3.50?", "Will Nvidia be the largest company by market cap on Dec 31?", "Will an AI model score above 90% on SWE-bench by June?"]) assert.equal(marketAllowed(q), true, q);
+});
+
+test("download counts: mirrors excluded, today's partial day dropped, in date order", () => {
+  const pypi = { data: [{ category: "without_mirrors", date: "2026-12-07", downloads: 9000000 }, { category: "with_mirrors", date: "2026-12-07", downloads: 9900000 },
+    { category: "without_mirrors", date: "2026-12-06", downloads: 6000000 }, { category: "without_mirrors", date: "2026-12-08", downloads: 100 }, { category: "without_mirrors", date: "bad", downloads: 1 }], package: "anthropic", type: "overall_downloads" };
+  assert.deepEqual(parsePypi(pypi, "2026-12-08"), [{ day: "2026-12-06", value: 6000000 }, { day: "2026-12-07", value: 9000000 }]);
+  const npm = { start: "2026-11-08", end: "2026-12-07", package: "openai", downloads: [{ downloads: 5137616, day: "2026-12-06" }, { downloads: 10718109, day: "2026-12-07" }, { downloads: 12, day: "2026-12-08" }] };
+  assert.deepEqual(parseNpm(npm, "2026-12-08"), [{ day: "2026-12-06", value: 5137616 }, { day: "2026-12-07", value: 10718109 }]);
+  assert.deepEqual(parsePypi({ error: "not found" }, "2026-12-08"), []);
+  assert.equal(parseHn({ nbHits: 412, hits: [] }), 412);
+  assert.equal(parseHn({ message: "bad" }), null);
+});
+
+test("references are cleaned before they go into a source address", () => {
+  assert.equal(cleanRef("polymarket", "https://polymarket.com/event/which-lab/will-lab-a-ship-first?tid=1"), "will-lab-a-ship-first");
+  assert.equal(cleanRef("polymarket", "Will-Lab-A-Ship-First"), "will-lab-a-ship-first");
+  assert.equal(cleanRef("polymarket", "../../admin"), null);
+  assert.equal(cleanRef("pypi", "Google_GenAI"), "google-genai");
+  assert.equal(cleanRef("pypi", "a/../b"), null);
+  assert.equal(cleanRef("npm", "@anthropic-ai/sdk"), "@anthropic-ai/sdk");
+  assert.equal(cleanRef("npm", "openai?x=1"), null);
+  assert.equal(cleanRef("hn", "  AI   agents "), "AI agents");
+  assert.equal(cleanRef("hn", "x&numericFilters=1"), null);
+  assert.equal(URLS.npm("@anthropic-ai/sdk"), "https://api.npmjs.org/downloads/range/last-month/@anthropic-ai/sdk");
+  assert.equal(URLS.pypi("anthropic"), "https://pypistats.org/api/packages/anthropic/overall?mirrors=false");
+  assert.match(URLS.hn("AI agents", 1796690000), /query=AI%20agents&hitsPerPage=0&numericFilters=created_at_i%3E1796690000$/);
+  assert.equal(pageFor("polymarket", "will-lab-a-ship-first", "which-lab"), "https://polymarket.com/event/which-lab");
+  for (const p of SIGNAL_PRESETS) assert.equal(cleanRef(p.adapter, p.ref), p.ref, p.ref);
+  for (const a of Object.values(ADAPTERS)) assert.ok(a.what.length > 20 && (a.kind === "market") === (a.unit === "%"));
+});
+
+const market: SeriesInfo = { id: "s1", kind: "market", adapter: "polymarket", ref: "will-x-ship", label: "Will lab A ship model X before July?", unit: "%", source_name: "Polymarket", source_url: "https://polymarket.com/event/x",
+  meta: { volume: 3531290.8, ends: "2027-07-01T04:59:00.000Z", event: "Model X" } };
+const downloads: SeriesInfo = { id: "s2", kind: "signal", adapter: "pypi", ref: "anthropic", label: "Daily downloads of Anthropic's Python SDK", unit: "count", source_name: "PyPI Stats", source_url: "https://pypistats.org/packages/anthropic" };
+const marketPoints = Array.from({ length: 30 }, (_, i) => ({ day: day(29 - i), value: i < 22 ? 58 + (i % 5) : 62 + (i - 22) * 1.5 }));   // ends 72.5 on Dec 8; Dec 1 = 62
+const downloadPoints = Array.from({ length: 28 }, (_, i) => ({ day: day(28 - i), value: (i < 14 ? 6_000_000 : i < 21 ? 8_000_000 : 9_000_000) * ([5, 6].includes(new Date(`${day(28 - i)}T00:00:00Z`).getUTCDay()) ? 0.5 : 1) }));
+
+test("a market reading: the day's odds against a week earlier, in points", () => {
+  const r = readingFor(market, marketPoints)!;
+  assert.equal(r.day, "2026-12-08");
+  assert.equal(r.value, 72.5);
+  assert.equal(r.basis, "latest");
+  assert.deepEqual(r.before, { day: "2026-12-01", value: 62 });
+  assert.equal(r.change, 10.5);
+  assert.equal(moveLine(r), "Up 10.5 points in a week.");
+  assert.deepEqual([r.range!.lo, r.range!.hi, r.range!.days], [58, 72.5, 30]);
+  assert.equal(numberSlide(r), "72.5%\nMarket odds: Will lab A ship model X before July?\nUp 10.5 points in a week.");
+  assert.equal(contextSlide(r), "Dec 1: 62%.\n30-day range: 58% to 72.5%.\n$3.5M traded so far; resolves Jul 1, 2027.\nSource: Polymarket, Dec 8, 2026.\nMarket odds are a price set by traders, not a forecast.");
+  // A day in the past reads only what was known then.
+  assert.equal(readingFor(market, marketPoints, "2026-12-01")!.value, 62);
+  assert.equal(readingFor(market, []), null);
+});
+
+test("a downloads reading: 7-day average against the 7 days before, in percent (weekends don't fake a drop)", () => {
+  const r = readingFor(downloads, downloadPoints)!;
+  assert.equal(r.day, "2026-12-07");
+  assert.equal(r.basis, "avg7");
+  assert.equal(r.value, Math.round((9_000_000 * 5 + 4_500_000 * 2) / 7));
+  assert.equal(r.before!.value, Math.round((8_000_000 * 5 + 4_000_000 * 2) / 7));
+  assert.equal(r.change, 12.5);
+  assert.equal(moveLine(r), "Up 13% on the week before.");
+  assert.match(numberSlide(r), /^7\.7M a day\nDaily downloads of Anthropic's Python SDK\nUp 13% on the week before\.$/);
+  assert.match(contextSlide(r), /^Average of the last 7 days\. The week before: 6\.9M a day\.\n28-day range \(daily\): 3M to 9M\.\nSource: PyPI Stats, Dec 7, 2026\.\nDownloads count installs/);
+  // Too few days: the raw value, and no claimed move.
+  const young = readingFor(downloads, downloadPoints.slice(-3))!;
+  assert.equal(young.basis, "latest");
+  assert.equal(young.change, null);
+  assert.equal(moveLine(young), "First readings; no week-on-week move yet.");
+});
+
+test("figures fit a phone, and the biggest move compares odds and counts on one scale", () => {
+  assert.deepEqual([fmt(71, "%"), fmt(3.6, "%"), fmt(99.8, "%"), fmt(8_872_208, "count"), fmt(412_000, "count"), fmt(1204, "count"), fmt(2_300_000_000, "count")], ["71%", "3.6%", "100%", "8.9M", "412K", "1,204", "2.3B"]);
+  const a = readingFor(market, marketPoints)!, b = readingFor(downloads, downloadPoints)!;
+  assert.equal(biggestMove([b, a])!.series.id, "s1");   // 10.5 points outweighs 12.5%
+  assert.equal(biggestMove([readingFor(downloads, downloadPoints.slice(-3))!]), null);
+});
+
+test("a clean post passes every check; the caption carries the source and what the number is", () => {
+  const r = readingFor(market, marketPoints)!;
+  const slides = assembleTicker(r, { meaning: "Traders have moved toward a launch before July over the past week, which suggests expectations are firming rather than settled.", follow: "" });
+  assert.deepEqual(slides.map((s) => s.role), ["number", "context", "meaning", "follow"]);
+  assert.equal(slides[3].text, "One number a day. Follow for tomorrow's.");
+  const checks = checkTicker(slides, r, "2026-12-08");
+  assert.equal(blocked(checks), false);
+  assert.ok(checks.every((c) => c.ok), JSON.stringify(checks.filter((c) => !c.ok)));
+  const cap = buildCaption(r, slides[2].text, "AI Futures");
+  assert.match(cap, /Source: Polymarket \(https:\/\/polymarket\.com\/event\/x\), read Dec 8, 2026\./);
+  assert.match(cap, /not a forecast/);
+  assert.match(cap, /AI Futures: one number a day\.$/);
+  assert.match(tickerText(slides), /^Slide 1\n72\.5%/);
+});
+
+test("the checks block a narrator, a push to trade, a changed figure, a missing source or disclaimer, and a stale reading", () => {
+  const r = readingFor(market, marketPoints)!;
+  const base = assembleTicker(r, { meaning: "Expectations for a launch before July may be firming.", follow: "" });
+  const edit = (role: string, text: string) => base.map((s) => (s.role === role ? { ...s, text } : s));
+  const failing = (slides: typeof base, today = "2026-12-08") => checkTicker(slides, r, today).filter((c) => !c.ok).map((c) => `${c.id}${c.block ? "!" : ""}`);
+  assert.deepEqual(failing(edit("meaning", "We think a launch before July looks likely.")), ["voice!"]);
+  assert.deepEqual(failing(edit("meaning", "At this price it could be worth buying before July.")), ["trade!"]);
+  assert.deepEqual(failing(edit("follow", "Follow for tomorrow's number, and place your bets.")), ["trade!"]);
+  assert.deepEqual(failing(edit("number", "80%\nMarket odds: Will lab A ship model X before July?")), ["figure!"]);
+  assert.deepEqual(failing(edit("context", "Dec 1: 62%.")), ["source!", "odds!"]);
+  assert.deepEqual(failing(edit("meaning", "")), ["empty-meaning!"]);
+  assert.deepEqual(failing(edit("meaning", "x".repeat(300))), ["long-meaning!"]);
+  assert.deepEqual(failing(base, "2026-12-13"), ["fresh!"]);
+  assert.deepEqual(failing(base.slice(0, 3)), ["shape!"]);
+  // Warnings don't block: a figure the reading doesn't contain, an outcome stated as settled.
+  assert.deepEqual(failing(edit("meaning", "A launch before July will happen, with 40 labs watching.")), ["numbers", "certainty"]);
+  assert.equal(blocked(checkTicker(edit("meaning", "A launch before July will happen."), r, "2026-12-08")), false);
+  // The reading's own figures are fine in the written line.
+  assert.deepEqual(failing(edit("meaning", "From 62% to 72.5% in 7 days: expectations may be firming.")), []);
+});
+
+test("the writer's answer is read as JSON with a meaning; anything else is refused", () => {
+  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", why: ["Rests on the 10.5-point move."] });
+  assert.equal(readTickerAnswer("{\"meaning\":\"\"}"), null);
+  assert.equal(readTickerAnswer("no json"), null);
+});
