@@ -10,7 +10,9 @@ import { friendlyError } from "@/lib/errors";
 import { supabaseServer } from "@/lib/supabase/server";
 import type { Audience } from "@/lib/posts/audience";
 import { infoOf, loadConcept, loadPoints, loadSeries, loadTickerExtras } from "@/lib/ticker/data";
-import { loadTickerContext } from "@/lib/ticker/context";
+import { loadTickerContext, seriesSubject, type TickerContext } from "@/lib/ticker/context";
+import { feedWorld, type WorldFed } from "@/lib/ticker/world";
+import type { SeriesInfo } from "@/lib/ticker/reading";
 import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
 import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type SourceNote, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
@@ -130,13 +132,23 @@ export async function writeTicker(input: { projectId: string; seriesId: string; 
     const { data: au } = await sb.from("post_audiences").select("id, name, profile").eq("id", input.audienceId).eq("project_id", input.projectId).is("archived_at", null).maybeSingle();
     audience = (au as Audience | null) ?? null;
   }
-  const context = (await loadTickerExtras(sb, input.projectId)).kbVoice ? await loadTickerContext(sb, input.projectId, infoOf(series), today()) : undefined;
+  const { context, fed } = await worldContext(sb, input.projectId, infoOf(series));
   const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: series.id, p_day: reading.day });
   if (error) return fail(error);
   const r = await runTicker(String(runId), { reading, concept, audience, today: today(), context });
   touch(input.projectId);
-  return r.ok ? { ok: true, id: r.postId, note: "Draft ready. Read the checks, edit the line, then approve." } : { ok: false, error: r.error };
+  return r.ok ? { ok: true, id: r.postId, note: `Draft ready. Read the checks, edit the copy, then approve.${fedNote(fed)}` } : { ok: false, error: r.error };
 }
+
+/** The Ticker feeds the World: follow and read the number's subject there, then gather what the writer reads from it. */
+async function worldContext(sb: Awaited<ReturnType<typeof supabaseServer>>, projectId: string, info: SeriesInfo): Promise<{ context?: TickerContext; fed: WorldFed | null }> {
+  if (!(await loadTickerExtras(sb, projectId)).kbVoice) return { fed: null };
+  const fed = await feedWorld(sb, projectId, seriesSubject(info));
+  const context = await loadTickerContext(sb, projectId, info, today(), { search: !fed || !!fed.note });
+  revalidatePath(`/projects/${projectId}/world`); revalidatePath(`/projects/${projectId}/knowledge`);
+  return { context, fed };
+}
+const fedNote = (fed: WorldFed | null) => (!fed ? "" : fed.note ? ` ${fed.note}` : ` The World ${fed.started ? "now follows" : "read"} “${fed.topic}”${fed.added ? ` (${fed.added} new report${fed.added === 1 ? "" : "s"})` : ""}.`);
 
 /** The sources saved on a post (written by the server when it was drafted). */
 function savedSources(notes: unknown): SourceNote[] {
@@ -162,7 +174,7 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
     const { data: au } = await sb.from("post_audiences").select("id, name, profile").eq("id", notes.audience.id).eq("project_id", input.projectId).is("archived_at", null).maybeSingle();
     audience = (au as Audience | null) ?? null;
   }
-  const context = (await loadTickerExtras(sb, input.projectId)).kbVoice ? await loadTickerContext(sb, input.projectId, reading.series, today()) : undefined;
+  const { context } = await worldContext(sb, input.projectId, reading.series);
   const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: post.series_id, p_day: post.day });
   if (error) return fail(error);
   const r = await reviseTickerSlide(String(runId), { postId: post.id, version: post.version, slide: input.slide, feedback, slides: post.slides as TickerSlide[],

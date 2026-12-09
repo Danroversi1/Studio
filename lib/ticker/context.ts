@@ -145,11 +145,12 @@ export function drewOn(raw: unknown, ctx: TickerContext): string[] {
 }
 
 /** World reports and Knowledge Base passages for one number (as the signed-in user; RLS applies). */
-export async function loadTickerContext(sb: Db, projectId: string, info: SeriesInfo, today: string): Promise<TickerContext> {
+export async function loadTickerContext(sb: Db, projectId: string, info: SeriesInfo, today: string, opts: { search?: boolean } = {}): Promise<TickerContext> {
   const subject = seriesSubject(info);
   const [{ stories }, found, { data: world }, { data: rich }] = await Promise.all([
     loadWorldStories(sb, projectId),
-    searchNews(subject),
+    // A one-off news search only when the World couldn't follow the subject itself.
+    opts.search === false ? Promise.resolve([]) : searchNews(subject),
     sb.from("knowledge_collections").select("id").eq("project_id", projectId).eq("kind", "world").is("archived_at", null).maybeSingle(),
     sb.from("knowledge_items").select("id, source_id, title, content, director_note").eq("project_id", projectId).is("archived_at", null)
       .in("content_status", ["full_text", "excerpt"]).order("updated_at", { ascending: false }).limit(60),

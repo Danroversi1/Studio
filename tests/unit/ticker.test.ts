@@ -394,3 +394,13 @@ test("sources are kept only when the search really returned them, and the captio
   assert.equal(loose(s), true);
   assert.equal(loose([]), false);
 });
+
+import { worldTopic } from "../../lib/ticker/world";
+test("the World topic a number feeds is its subject as a person would type it", () => {
+  const topic = (label: string) => worldTopic(seriesSubject({ label, meta: {} }));
+  assert.equal(topic("AI lab announces Riemann Hypothesis solution in 2026?"), "Riemann Hypothesis");
+  assert.equal(topic("Will Bitcoin dip to $40,000 by December 31, 2026?"), "Bitcoin");
+  assert.equal(topic("Daily downloads of Anthropic's Python SDK"), "Anthropic");
+  assert.equal(topic("Hacker News stories mentioning “AI agents” in the last 24 hours"), "AI agents");
+  assert.equal(topic("daily downloads of something"), "", "a label that names nothing follows nothing");
+});

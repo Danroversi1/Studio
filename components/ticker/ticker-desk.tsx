@@ -140,12 +140,12 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
         <div className="flex flex-col gap-1 md:col-span-2">
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" className="mt-1" checked={kbVoice} disabled={!canEdit || pending} onChange={(e) => { const on = e.target.checked; run(() => setTickerKbVoice({ projectId, on })); }} />
-            <span>Research the news, and respond to this film&apos;s World feed and Knowledge Base</span>
+            <span>Feed the World from the Ticker, and write from its reports, web research and the Knowledge Base</span>
           </label>
           <p className="help">
-            Before writing, the writer searches the web (up to two searches a draft) for articles about what the number measures, starting from the headlines in the <Link className="underline" href={`/projects/${projectId}/world`}>World feed</Link> and
-            a news search, and reads the research in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in either yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} across both now`}).
-            The explanation is built on those articles and the caption lists them as sources; Studio keeps only sources it can match to a real search result. A draft costs about 2¢ to 3¢ with research (each web search is 1¢), against a tenth of a cent without.
+            When you draft a post, the <Link className="underline" href={`/projects/${projectId}/world`}>World</Link> starts following the number&apos;s subject (news and reactions) and reads it at once; the topic then stays there, checked daily.
+            The writer starts from those reports, searches the web (up to two searches a draft) for the articles behind them, and reads the research in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link>.
+            The caption lists the articles as sources; Studio keeps only sources it can match to a real search result. A draft costs about 2¢ to 3¢ with research (each web search is 1¢), against a tenth of a cent without. The World follows up to 30 topics.
           </p>
         </div>
       </div>
