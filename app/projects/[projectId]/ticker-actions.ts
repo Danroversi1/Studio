@@ -183,7 +183,7 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
   return r.ok ? { ok: true, id: r.postId, note: `${input.slide === TICKER_ROLES.length ? "Caption" : `Slide ${input.slide + 1}`} rewritten from your feedback. Read the checks before approving.` } : { ok: false, error: r.error };
 }
 
-/** From the open-markets list: put the market on the board if it isn't there, read it, and draft its post. */
+/** From the open-markets list: put the market on the board if it isn't there, read it, draft its post, then take it off the board. */
 export async function draftMarketPost(input: { projectId: string; slug: string; audienceId?: string | null }): Promise<R> {
   const ref = cleanRef("polymarket", input.slug ?? "");
   if (!ref) return { ok: false, error: "Unknown market." };
@@ -196,7 +196,12 @@ export async function draftMarketPost(input: { projectId: string; slug: string; 
     seriesId = added.id ?? (await find());
   }
   if (!seriesId) return { ok: false, error: "That market couldn't be added to the board." };
-  return writeTicker({ projectId: input.projectId, seriesId, audienceId: input.audienceId ?? null });
+  const r = await writeTicker({ projectId: input.projectId, seriesId, audienceId: input.audienceId ?? null });
+  if (!r.ok) return r;
+  // A market picked from the list is on the board only to get its post: once drafted, it leaves.
+  const { error } = await sb.rpc("ticker_series_set", { p_project: input.projectId, p_id: seriesId, p_action: "remove" });
+  touch(input.projectId);
+  return error ? r : { ...r, note: `${r.note ?? "Draft ready."} The market left the board now that it has a post.` };
 }
 
 /** Save edits (the four slides, then the caption); the checks are worked out again by code. */
@@ -222,4 +227,13 @@ export async function decideTicker(input: { projectId: string; postId: string; s
   if (error) return fail(error);
   touch(input.projectId);
   return { ok: true, note: input.status === "approved" ? "Approved. Copy the text when you're ready to make the images." : input.status === "rejected" ? "Set aside." : "Back to draft." };
+}
+
+/** Delete a post that was set aside. A post that reached Instagram is kept. */
+export async function deleteTicker(input: { projectId: string; postId: string }): Promise<R> {
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("ticker_post_delete", { p_project: input.projectId, p_post: input.postId });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: "Deleted." };
 }

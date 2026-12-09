@@ -143,6 +143,23 @@ select tests.ok((select status = 'posted' and posted_at is not null and permalin
 :as_dir
 select tests.throws(format($q$select public.ticker_publish_begin(%L, %L, true)$q$, tests.v('TK'), tests.v('p1')), 'PT409', 'a post goes to Instagram once');
 select tests.ok((select count(*) from public.ticker_publishes where post_id = tests.v('p1')) = 3, 'people on the film see the attempts');
+-- Deleting: only a set-aside post, and never one that reached Instagram.
+select tests.throws(format($q$select public.ticker_post_delete(%L, %L)$q$, tests.v('TK'), tests.v('p1')), '22023', 'an approved post can''t be deleted');
+select public.ticker_decide(tests.v('TK'), tests.v('p1'), 'rejected');
+select tests.throws(format($q$select public.ticker_post_delete(%L, %L)$q$, tests.v('TK'), tests.v('p1')), '22023', 'a post that went to Instagram keeps its record');
+select public.ticker_decide(tests.v('TK'), tests.v('p1'), 'approved');
+
+:as_owner
+insert into public.ticker_posts (id, project_id, series_id, day, reading, slides, status, created_by)
+select gen_random_uuid(), project_id, series_id, day, reading, slides, 'rejected', created_by from public.ticker_posts where id = tests.v('p1');
+:as_dir
+select tests.put('pd', (select id from public.ticker_posts where project_id = tests.v('TK') and status = 'rejected' limit 1));
+select public.ticker_post_delete(tests.v('TK'), tests.v('pd'));
+select tests.ok(not exists (select 1 from public.ticker_posts where id = tests.v('pd')), 'a set-aside post is deleted');
+-- A number off the board: its drafted post can still be rewritten; a number with no post can't get one.
+select public.ticker_series_set(tests.v('TK'), tests.v('s1'), 'remove');
+select tests.ok(public.ticker_request(tests.v('TK'), tests.v('s1'), current_date) is not null, 'a post from a removed number can still be rewritten');
+select tests.throws(format($q$select public.ticker_request(%L, %L, current_date)$q$, tests.v('TK'), tests.v('s2')), 'PT404', 'a removed number with no post gets none');
 
 :as_outsider
 select tests.throws(format($q$select public.ticker_look_set(%L, null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the look');
@@ -155,6 +172,7 @@ select tests.throws(format($q$select public.ticker_decide(%L, %L, 'approved')$q$
 select tests.throws(format($q$select public.ticker_settings_save(%L, 'x', 'x', 'x', 'x')$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the concept');
 select tests.throws(format($q$select public.ticker_publish_begin(%L, %L)$q$, tests.v('TK'), tests.v('p1')), 'PT404', 'outsiders can''t post to Instagram');
 select tests.ok((select count(*) from public.ticker_publishes) = 0, 'outsiders see no publishes');
+select tests.throws(format($q$select public.ticker_post_delete(%L, %L)$q$, tests.v('TK'), tests.v('p1')), 'PT404', 'outsiders can''t delete posts');
 
 :as_owner
 select n, label from tests.results where not passed order by n;

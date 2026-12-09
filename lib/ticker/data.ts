@@ -100,7 +100,7 @@ export async function getTickerDesk(projectId: string) {
     sb.from("knowledge_items").select("id", { count: "exact", head: true }).eq("project_id", projectId).is("archived_at", null).then((r) => r.count ?? 0),
     loadConcept(sb, projectId),
     loadSeries(sb, projectId),
-    sb.from("ticker_posts").select("id, series_id, day, reading, slides, checks, notes, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(40),
+    sb.from("ticker_posts").select("id, series_id, day, reading, slides, checks, notes, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(150),
     sb.from("post_audiences").select("id, name, profile, updated_at").eq("project_id", projectId).is("archived_at", null).order("created_at"),
     sb.from("ticker_publishes").select("post_id, status, permalink, error, posted_at, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(200),
   ]);

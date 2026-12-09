@@ -4,7 +4,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addTickerNumber, decideTicker, draftMarketPost, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
+import { addTickerNumber, decideTicker, deleteTicker, draftMarketPost, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import type { BoardRow, TickerConcept, TickerInstagram, TickerPostRow, TickerPublish } from "@/lib/ticker/data";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
@@ -74,6 +74,12 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
     if (r.ok) { after?.(); router.refresh(); }
   });
   const label = new Map(board.map((b) => [b.id, b.label]));
+  // Posts that reached Instagram live under their own tab, newest post first.
+  const [tab, setTab] = useState<"open" | "posted">("open");
+  const isPosted = (p: TickerPostRow) => published[p.id]?.status === "posted";
+  const postedAt = (p: TickerPostRow) => Date.parse(published[p.id]?.posted_at ?? p.created_at);
+  const waiting = posts.filter((p) => !isPosted(p)), done = posts.filter(isPosted).sort((a, b) => postedAt(b) - postedAt(a));
+  const shown = tab === "posted" ? done : waiting;
   return (
     <div className="flex flex-col gap-8">
       {/* Stays in view while scrolling, so the answer to a button far down the page is seen. */}
@@ -144,12 +150,21 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
         )}
       </section>
 
-      {canEdit && <AddNumber projectId={projectId} onBoard={new Set(board.map((b) => `${b.adapter}:${b.ref}`))} pending={pending} run={run} aiReady={aiReady} audienceId={audienceId} />}
+      {canEdit && <AddNumber projectId={projectId} onBoard={new Set(board.map((b) => `${b.adapter}:${b.ref}`))} drafted={new Set(posts.map((p) => `${p.reading.series.adapter}:${p.reading.series.ref}`))} pending={pending} run={run} aiReady={aiReady} audienceId={audienceId} />}
 
       <section className="flex flex-col gap-4" aria-labelledby="tposts-h">
-        <h2 id="tposts-h" className="display text-2xl">Posts</h2>
-        {posts.length === 0 ? <p className="panel p-5 text-sm text-muted">No posts yet. Choose a number on the board and draft one.</p>
-          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} instagram={instagram} publish={published[p.id] ?? null} theme={theme} projectId={projectId} canEdit={canEdit} aiReady={aiReady} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="tposts-h" className="display text-2xl">Posts</h2>
+          {(instagram || done.length > 0) && (
+            <div role="tablist" aria-label="Posts" className="flex gap-1 text-sm">
+              {([["open", `To review (${waiting.length})`], ["posted", `Posted (${done.length})`]] as const).map(([id, text]) => (
+                <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "btn-primary min-h-9" : "btn min-h-9"} onClick={() => setTab(id)}>{text}</button>
+              ))}
+            </div>
+          )}
+        </div>
+        {shown.length === 0 ? <p className="panel p-5 text-sm text-muted">{tab === "posted" ? "Nothing has been posted to Instagram yet." : posts.length === 0 ? "No posts yet. Choose a number on the board and draft one." : "Nothing waiting. Choose a number on the board and draft a post."}</p>
+          : shown.map((p) => <TickerCard key={`${p.id}:${p.version}`} instagram={instagram} publish={published[p.id] ?? null} theme={theme} projectId={projectId} canEdit={canEdit} aiReady={aiReady} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -192,7 +207,7 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
 const DRAFT_BATCH = 6;
 type DraftState = "waiting" | "working" | "done" | string; // any other string: what went wrong
 
-function AddNumber({ projectId, onBoard, pending, run, aiReady, audienceId }: { projectId: string; onBoard: Set<string>; pending: boolean; run: Run; aiReady: boolean; audienceId: string }) {
+function AddNumber({ projectId, onBoard, drafted, pending, run, aiReady, audienceId }: { projectId: string; onBoard: Set<string>; /** Numbers that already have a post. */ drafted: Set<string>; pending: boolean; run: Run; aiReady: boolean; audienceId: string }) {
   const router = useRouter();
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [drafting, setDrafting] = useState<Record<string, DraftState> | null>(null);
@@ -244,18 +259,18 @@ function AddNumber({ projectId, onBoard, pending, run, aiReady, audienceId }: { 
             <button type="button" className="btn-primary min-h-9" disabled={busy || pending || chosen.size === 0} onClick={draftChosen}>
               {busy ? `Drafting ${Object.values(drafting ?? {}).filter((v) => v !== "waiting" && v !== "working").length + 1} of ${Object.keys(drafting ?? {}).length}…` : chosen.size ? `Draft a post for each selected (${chosen.size})` : "Select markets to draft"}
             </button>
-            <span className="text-xs text-muted">Tick up to {DRAFT_BATCH}. Each becomes its own post, written one after another (up to a minute each); a market not yet on the board is added. Posts appear below.</span>
+            <span className="text-xs text-muted">Tick up to {DRAFT_BATCH}. Each becomes its own post, written one after another (up to a minute each); the market leaves the board once its post is drafted. Posts appear below.</span>
           </div>
         )}
         {found && (
           <ul className="flex max-h-96 flex-col gap-[2px] overflow-y-auto bg-line">
             {found.map((m) => {
-              const has = onBoard.has(`polymarket:${m.slug}`);
+              const has = onBoard.has(`polymarket:${m.slug}`), posted = drafted.has(`polymarket:${m.slug}`);
               return (
                 <li key={m.slug} className={`flex flex-wrap items-center gap-x-4 gap-y-1 p-3 text-sm ${chosen.has(m.slug) ? "bg-panel-2" : "bg-panel"}`}>
-                  {aiReady && <input type="checkbox" className="size-4" checked={chosen.has(m.slug)} disabled={busy || (!chosen.has(m.slug) && chosen.size >= DRAFT_BATCH)} onChange={() => toggle(m.slug)} aria-label={`Select: ${m.question}`} />}
+                  {aiReady && <input type="checkbox" className="size-4" checked={chosen.has(m.slug)} disabled={busy || posted || (!chosen.has(m.slug) && chosen.size >= DRAFT_BATCH)} title={posted ? "This market already has a post" : undefined} onChange={() => toggle(m.slug)} aria-label={`Select: ${m.question}`} />}
                   <span className="w-14 shrink-0 font-medium">{fmt(m.value, "%")}</span>
-                  <span className="min-w-56 flex-1">{m.question}{m.event !== m.question && <span className="block text-xs text-muted">{m.event}</span>}
+                  <span className="min-w-56 flex-1">{m.question}{posted && !drafting?.[m.slug] && <span className="badge ml-2">Has a post</span>}{m.event !== m.question && <span className="block text-xs text-muted">{m.event}</span>}
                     {drafting?.[m.slug] && <span role="status" className={`block text-xs ${drafting[m.slug] === "done" ? "text-ok" : drafting[m.slug] === "waiting" || drafting[m.slug] === "working" ? "text-muted" : "text-danger"}`}>
                       {drafting[m.slug] === "done" ? "✓ Draft ready, below." : drafting[m.slug] === "working" ? "Researching and writing…" : drafting[m.slug] === "waiting" ? "Waiting its turn" : drafting[m.slug]}</span>}</span>
                   <span className="text-xs text-muted">{m.volume ? `$${fmt(m.volume, "count")} traded` : ""}{m.ends ? ` · resolves ${fmtDay(m.ends.slice(0, 10))}` : ""}</span>
@@ -338,8 +353,8 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
         <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.research ? ` · ${post.notes.research.searches} web search${post.notes.research.searches === 1 ? "" : "es"}` : ""} · {ago(post.created_at)}</span>
       </div>
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
-        onEdit={canEdit && !editing ? edit : undefined}
-        pending={pending} onRegenerate={canEdit && aiReady && !editing ? (i, feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: i, feedback, version: post.version }), done) : undefined}
+        onEdit={canEdit && !posted && !editing ? edit : undefined}
+        pending={pending} onRegenerate={canEdit && aiReady && !posted && !editing ? (i, feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: i, feedback, version: post.version }), done) : undefined}
         layout={layout} onLayout={setLayout} data={data} />
       <div>
         <ol className="grid gap-[2px] bg-line sm:grid-cols-2">
@@ -360,7 +375,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
         </ol>
       </div>
       <div className="flex flex-col gap-1 text-sm">
-        <CaptionHead pending={pending} onEdit={canEdit && !editing ? () => edit(TICKER_ROLES.length) : undefined} onRegenerate={canEdit && aiReady && !editing ? (feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: TICKER_ROLES.length, feedback, version: post.version }), done) : undefined} />
+        <CaptionHead pending={pending} onEdit={canEdit && !posted && !editing ? () => edit(TICKER_ROLES.length) : undefined} onRegenerate={canEdit && aiReady && !posted && !editing ? (feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: TICKER_ROLES.length, feedback, version: post.version }), done) : undefined} />
         {editing ? <textarea className="field min-h-56 text-sm" value={texts[cap]} maxLength={2200} autoFocus={focus === cap} onChange={(e) => setTexts((t) => t.map((x, j) => (j === cap ? e.target.value : x)))} aria-label="Caption" />
           : <p className="whitespace-pre-wrap text-soft">{texts[cap]}</p>}
       </div>
@@ -396,10 +411,11 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
           </>
         ) : (
           <>
-            <button type="button" className="btn min-h-9" onClick={() => edit(null)}>Edit the copy</button>
+            {!posted && <button type="button" className="btn min-h-9" onClick={() => edit(null)}>Edit the copy</button>}
             {post.status !== "approved" && <button type="button" className="btn-primary min-h-9" disabled={pending || blocked} title={blocked ? "Fix what the checks found first" : undefined} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "approved" }))}>Approve</button>}
-            {post.status !== "rejected" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "rejected" }))}>Set aside</button>}
-            {post.status !== "draft" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "draft" }))}>Back to draft</button>}
+            {post.status !== "rejected" && !posted && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "rejected" }))}>Set aside</button>}
+            {post.status !== "draft" && !posted && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "draft" }))}>Back to draft</button>}
+            {post.status === "rejected" && !posted && <button type="button" className="btn min-h-9 text-danger" disabled={pending} onClick={() => run(() => deleteTicker({ projectId, postId: post.id }))}>Delete</button>}
           </>
         ))}
         {canEdit && !editing && instagram && !posted && post.status !== "rejected" && !confirming && (
