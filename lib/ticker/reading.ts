@@ -174,6 +174,11 @@ export function buildCaption(r: Reading, analysis: string, feedName?: string | n
 const numbersIn = (s: string) => [...s.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => m[0].replace(/,/g, "").replace(/\.0+$/, ""));
 const FIRST_PERSON = /(^|[^\p{L}])(i|i'm|i've|i'd|i'll|me|my|mine|we|we're|we've|our|ours|us)([^\p{L}]|$)/iu;
 const TRADE = /\b(bet(s|ting)?|wager\w*|gambl\w*|buy(ing)?|sell(ing)?|short(ing)?|go long|stake[sd]?|put (your |some )?money|free money|easy money|payout|profit\w*)\b/i;
+// Reporting words that only look like trading advice ("a sell-off", "short-term", "in short") or
+// like a narrator ("US", "AI").
+const DESCRIPTIVE = /\b(sell-?offs?|sold[- ]off|short[- ](term|lived|run|of|supply|notice)|in short|shortfalls?|shortages?|buy-?backs?|buyouts?|best[- ]sell\w*|stakeholders?|profit(s|ability)? (rose|fell|grew|margin\w*|warning\w*)|for-profit|non-?profit)\b/gi;
+const tradeWord = (t: string) => TRADE.exec(t.replace(DESCRIPTIVE, " "))?.[0];
+const hasNarrator = (t: string) => FIRST_PERSON.test(t.replace(/https?:\/\/\S+/g, " ").replace(/\bU\.?S\.?\b/g, " "));
 const CERTAIN = /\b(will|is going to|are going to|guarantee[sd]?|certain(ly)?|inevitabl[ey]|no doubt)\b/i;
 
 /**
@@ -208,14 +213,16 @@ export function checkTicker(slides: TickerSlide[], r: Reading, today: string, ca
   }
 
   const written = `${text("meaning")} ${text("follow")}`;
-  const narrator = FIRST_PERSON.test(text("meaning"));
+  const narrator = hasNarrator(text("meaning"));
   add("voice", !narrator, true, narrator ? "Slide 3 speaks as “I” or “we”. The ticker has no narrator." : "No narrator: the post speaks about the number, not about itself.");
-  const trade = TRADE.exec(written)?.[0];
+  const trade = tradeWord(written);
   add("trade", !trade, true, trade ? `“${trade}” reads as a push to bet or trade. The ticker reports; it never advises.` : "Nothing urges anyone to bet, buy or sell.");
 
   if (caption != null) {
-    const capTrade = TRADE.exec(caption)?.[0], capVoice = FIRST_PERSON.test(caption.replace(/https?:\/\/\S+/g, ""));
-    add("caption", !capTrade && !capVoice, true, capTrade ? `The caption says “${capTrade}”, which reads as a push to bet or trade.` : capVoice ? "The caption speaks as “I” or “we”. The ticker has no narrator." : "The caption has no narrator and no push to bet.");
+    // A caption reports what traders and sources did, so a trading word there is a prompt to look, not a block.
+    const capVoice = hasNarrator(caption), capTrade = tradeWord(caption);
+    add("caption", !capVoice, true, capVoice ? "The caption speaks as “I” or “we”. The ticker has no narrator." : "The caption has no narrator.");
+    add("caption-trade", !capTrade, false, capTrade ? `The caption uses “${capTrade}”. Fine when it describes what traders did; check it isn't telling the reader to bet or trade.` : "Nothing in the caption urges anyone to bet, buy or sell.");
   }
 
   const age = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${r.day}T00:00:00Z`)) / 86400_000);

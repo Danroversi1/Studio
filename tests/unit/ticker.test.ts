@@ -167,7 +167,11 @@ test("the checks block a narrator, a push to trade, a changed figure, a missing 
   const cap = (c: string) => checkTicker(base, r, "2026-12-08", c).filter((x) => !x.ok).map((x) => `${x.id}${x.block ? "!" : ""}`);
   assert.deepEqual(cap("Traders moved toward a launch.\n\nSource: Polymarket (https://polymarket.com/us/x)."), []);
   assert.deepEqual(cap("We read this as momentum."), ["caption!"]);
-  assert.deepEqual(cap("A good moment for betting on it."), ["caption!"]);
+  assert.deepEqual(cap("A good moment for betting on it."), ["caption-trade"], "a trading word in the caption is a warning, not a block");
+  assert.deepEqual(cap("The advisory started the sell-off. In short, a short-term US reaction, and a stock buyback."), [], "reporting words and US aren't advice or a narrator");
+  assert.deepEqual(failing(edit("meaning", "The sell-off in US chip stocks came first. The odds followed.")), []);
+  assert.deepEqual(failing(edit("meaning", "Time to sell before July.")), ["trade!"]);
+  assert.deepEqual(failing(edit("meaning", "It tells us little.")), ["voice!"]);
   assert.deepEqual(failing(base, "2026-12-13"), ["fresh!"]);
   assert.deepEqual(failing(base.slice(0, 3)), ["shape!"]);
   // Warnings don't block: a figure the reading doesn't contain, an outcome stated as settled.
