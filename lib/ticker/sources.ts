@@ -170,4 +170,4 @@ export function defaultLabel(adapter: Exclude<Adapter, "polymarket">, ref: strin
   return adapter === "hn" ? `Hacker News stories mentioning “${ref}” in the last 24 hours` : `Daily downloads of ${ref} (${adapter === "pypi" ? "Python" : "npm"})`;
 }
 
-export const MARKET_TAGS: [string, string][] = [["ai", "AI"], ["tech", "Tech"], ["openai", "OpenAI"], ["big-tech", "Big Tech"], ["science", "Science"], ["economy", "Economy"], ["crypto", "Crypto"], ["culture", "Culture"], ["sports", "Sports"]];
+export const MARKET_TAGS: [string, string][] = [["ai", "AI"], ["tech", "Tech"], ["openai", "OpenAI"], ["anthropic", "Anthropic"], ["big-tech", "Big Tech"], ["science", "Science"], ["economy", "Economy"], ["crypto", "Crypto"], ["culture", "Culture"], ["sports", "Sports"]];
