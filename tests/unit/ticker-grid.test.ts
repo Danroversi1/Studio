@@ -79,3 +79,34 @@ test("a post matched by its link alone is not planned again", () => {
   assert.ok(!g.plan.includes("p1"));
   assert.ok(g.live.some((i) => i.source === "instagram" && i.postId === "p1"));
 });
+
+// ---- Downloading all four slides as one ZIP (lib/zip-write.ts) ----
+import { crc32, zipStore } from "../../lib/zip-write";
+import { readZip } from "../../lib/zip";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+test("crc32 matches the standard check value", () => {
+  assert.equal(crc32(new TextEncoder().encode("123456789")), 0xcbf43926);
+});
+
+test("a stored ZIP opens with the system's unzip and holds the files unchanged", (t) => {
+  const files = [1, 2, 3, 4].map((i) => ({ name: `slide-${i}.jpg`, data: new Uint8Array(Array.from({ length: 500 + i }, (_, k) => (k * i) & 255)) }));
+  const dir = mkdtempSync(join(tmpdir(), "zip-"));
+  writeFileSync(join(dir, "a.zip"), zipStore(files));
+  let listing: string;
+  try { listing = execFileSync("unzip", ["-t", join(dir, "a.zip")], { encoding: "utf8" }); } catch (e) {
+    if ((e as { code?: string }).code === "ENOENT") return t.skip("no unzip here");
+    throw e;
+  }
+  assert.match(listing, /No errors detected/);
+  for (const f of files) assert.match(listing, new RegExp(`${f.name}\\s+OK`));
+});
+
+test("Studio's own ZIP reader gets the same files back", async () => {
+  const files = [{ name: "a-1.jpg", data: new Uint8Array([255, 216, 255, 1, 2, 3]) }, { name: "a-2.jpg", data: new Uint8Array([9, 8, 7]) }];
+  const back = await readZip(zipStore(files));
+  assert.deepEqual(back.map((e) => [e.name, [...e.bytes]]), files.map((f) => [f.name, [...f.data]]));
+});
