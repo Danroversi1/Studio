@@ -9,6 +9,7 @@ import {
   findLookAsset, lookOwner, moveLookRef, removeLookRef, saveLookRef,
 } from "@/app/projects/[projectId]/look-actions";
 import { TreatmentCropPicker } from "@/components/treatment-crop-picker";
+import { DocPictures } from "./doc-pictures";
 import { ThumbView } from "@/components/thumb-view";
 import type { FilmEntity, FilmPicture } from "@/lib/look/data";
 import { sampleAt, suggestPalette } from "@/lib/look/palette";
@@ -23,6 +24,8 @@ export interface LookProps {
   projectId: string; canEdit: boolean; refs: LookRef[]; directions: LookDirection[];
   entities: FilmEntity[]; pictures: FilmPicture[]; scenes: { number: number; heading: string }[];
   deck: { fileId: string; slides: SlideInfo[] | null } | null;
+  /** A Google Doc treatment whose pictures can be picked. */
+  doc?: { fileId: string; title: string } | null;
   designPartnerHref: string | null;
 }
 type Msg = { kind: "error" | "notice"; text: string } | null;
@@ -134,7 +137,7 @@ export function LookAndFeel(props: LookProps) {
 }
 
 // ---- Adding ---------------------------------------------------------------------------------
-function AddReference({ projectId, pictures, entities, deck, onClose, onAdded, onMessage }: LookProps & {
+function AddReference({ projectId, pictures, entities, deck, doc, onClose, onAdded, onMessage }: LookProps & {
   onClose: () => void; onAdded: (ids: string[]) => void; onMessage: (m: Msg) => void;
 }) {
   const [way, setWay] = useState<"upload" | "film" | "treatment" | "link">("upload");
@@ -179,7 +182,7 @@ function AddReference({ projectId, pictures, entities, deck, onClose, onAdded, o
 
   const list = pictures.filter((p) => !q || `${p.label} ${p.entityName ?? ""}`.toLowerCase().includes(q.toLowerCase()));
   const cropEnts = entities.filter((e) => e.thumb?.kind === "crop");
-  const tabs = [["upload", "Upload"], ["film", "From your film"], ...(deck ? [["treatment", "From your treatment"]] : []), ["link", "A link"]] as const;
+  const tabs = [["upload", "Upload"], ["film", "From your film"], ...(deck || doc ? [["treatment", "From your treatment"]] : []), ["link", "A link"]] as const;
   return (
     <div className="flex flex-col gap-3 border border-brand p-3">
       <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Add a reference from">
@@ -252,6 +255,10 @@ function AddReference({ projectId, pictures, entities, deck, onClose, onAdded, o
             if (r.ok) onAdded([r.id!]);
             return r.ok ? { ok: true } : { ok: false, error: r.error };
           }} />
+      )}
+
+      {way === "treatment" && doc && (
+        <DocPictures fileId={doc.fileId} title={doc.title} busy={busy} onPick={(files) => { setWay("upload"); void upload(files); }} />
       )}
 
       {way === "link" && (

@@ -55,3 +55,17 @@ test("access labels and scope cleanup", () => {
   assert.deepEqual(cleanApplies({ entities: [], scenes: [] }), { film: true });
   assert.deepEqual(cleanApplies({ scenes: [2] }), { entities: [], scenes: [2] });
 });
+
+// ---- Pictures picked from a Google Doc treatment ----
+import { docPictureFiles } from "../../components/look/doc-pictures";
+
+test("a Doc treatment's PNG and JPEG pictures become files; other formats are counted, not used", () => {
+  const b = (n: number) => new Uint8Array(n).fill(7);
+  const { files, skipped } = docPictureFiles([
+    { name: "MyTreatment.html", bytes: b(10) }, { name: "images/image10.png", bytes: b(4) }, { name: "images/image2.jpg", bytes: b(5) },
+    { name: "images/image3.gif", bytes: b(6) }, { name: "images/image4.JPEG", bytes: b(3) }, { name: "images/empty.png", bytes: b(0) }, { name: "other/x.png", bytes: b(9) },
+  ], "Poly/Futures: look & tone");
+  assert.deepEqual(files.map((f) => [f.name, f.type, f.size]), [["PolyFutures look  tone picture 2.jpg", "image/jpeg", 5], ["PolyFutures look  tone picture 4.jpg", "image/jpeg", 3], ["PolyFutures look  tone picture 5.png", "image/png", 4]]);
+  assert.equal(skipped, 2);
+  assert.deepEqual(docPictureFiles([{ name: "a.html", bytes: b(1) }], "T"), { files: [], skipped: 0 });
+});

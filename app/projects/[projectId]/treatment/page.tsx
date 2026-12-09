@@ -37,6 +37,8 @@ export default async function TreatmentPage({
   const link = current ? parseGoogleLink(current.source_url) : null;
   const canSeeLook = !!shell.caps.can_review;
   const deckRef = treatments.map((r) => ({ link: parseGoogleLink(r.source_url), meta: r.metadata as Record<string, unknown> | null })).find((x) => x.link?.kind === "slides");
+  // A Google Doc treatment's pictures can be picked for Look & Feel (the one being read first).
+  const docRef = [current, ...treatments].filter((r): r is NonNullable<typeof current> => !!r).map((r) => ({ link: parseGoogleLink(r.source_url), title: r.title || "Treatment" })).find((x) => x.link?.kind === "doc");
   const [look, lookEntities, pictures, sp] = canSeeLook
     ? await Promise.all([getLook(projectId), getFilmEntities(projectId), shell.caps.can_edit ? getFilmPictures(projectId) : Promise.resolve([]), getScreenplay(projectId)])
     : [null, [], [], null];
@@ -114,13 +116,14 @@ export default async function TreatmentPage({
         <LookAndFeel projectId={projectId} canEdit={!!shell.caps.can_edit} refs={look.refs} directions={look.directions}
           entities={lookEntities} pictures={pictures} scenes={lookScenes}
           deck={deckRef?.link ? { fileId: deckRef.link.id, slides: Array.isArray(deckRef.meta?.slides) ? (deckRef.meta!.slides as SlideInfo[]) : null } : null}
+          doc={docRef?.link ? { fileId: docRef.link.id, title: docRef.title } : null}
           designPartnerHref={shell.caps.can_edit && aiConfigured() ? `${base}/partners/design` : null} />
       )}
 
       {story && shell.caps.can_edit && (
         <section className="panel flex flex-col gap-3 p-5" aria-labelledby="link-h">
           <h2 id="link-h" className="display text-[22px]">{current ? "Link another treatment" : "Link your treatment"}</h2>
-          <p className="help">A Google Doc or Google Slides link. You can read it here, pull its pictures in, and let the Story Lead break it down.</p>
+          <p className="help">A Google Doc or Google Slides link. You can read it here, pick its pictures for Look &amp; Feel (Add a reference → From your treatment), and let the Story Lead break it down.</p>
           <form action={addTreatmentLink} className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_16rem_auto]">
             <input type="hidden" name="projectId" value={projectId} />
             <input type="hidden" name="entityId" value={story.id} />
