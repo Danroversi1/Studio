@@ -233,6 +233,9 @@ function Checks({ checks }: { checks: Check[] }) {
 
 function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, run }: { theme: TickerTheme; projectId: string; canEdit: boolean; aiReady: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run }) {
   const [editing, setEditing] = useState(false);
+  // Which field to put the cursor in when editing starts (0–3 the slides, 4 the caption).
+  const [focus, setFocus] = useState<number | null>(null);
+  const edit = (i: number | null) => { setFocus(i); setEditing(true); };
   const initial = () => [...TICKER_ROLES.map((role) => post.slides.find((s) => s.role === role)?.text ?? ""), post.notes.caption ?? ""];
   const [texts, setTexts] = useState(initial);
   const blocked = post.checks.some((c) => !c.ok && c.block);
@@ -246,6 +249,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
         <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.context ? ` · read ${post.notes.context.world} report${post.notes.context.world === 1 ? "" : "s"}, ${post.notes.context.knowledge} Knowledge Base passage${post.notes.context.knowledge === 1 ? "" : "s"}` : ""} · {ago(post.created_at)}</span>
       </div>
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
+        onEdit={canEdit && !editing ? edit : undefined}
         pending={pending} onRegenerate={canEdit && aiReady && !editing ? (i, feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: i, feedback, version: post.version }), done) : undefined}
         data={{ feed: post.notes.feed ?? "", source: r.series.source_name, day: fmtDay(post.day), change: r.change, spark: r.spark, texts: texts.slice(0, TICKER_ROLES.length) }} />
       <div>
@@ -258,7 +262,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
               </div>
               {editing ? (
                 <>
-                  <textarea className="field min-h-32 flex-1 text-sm" value={texts[i]} maxLength={2000} onChange={(e) => setTexts((t) => t.map((x, j) => (j === i ? e.target.value : x)))} aria-label={TICKER_LABEL[role]} />
+                  <textarea className="field min-h-32 flex-1 text-sm" value={texts[i]} maxLength={2000} autoFocus={focus === i} ref={focus === i ? (el) => el?.scrollIntoView({ block: "center", behavior: "smooth" }) : undefined} onChange={(e) => setTexts((t) => t.map((x, j) => (j === i ? e.target.value : x)))} aria-label={TICKER_LABEL[role]} />
                   <span className={`text-[11px] ${texts[i].trim().length > TICKER_LIMIT[role] ? "text-danger" : "text-muted"}`}>{texts[i].trim().length} / {TICKER_LIMIT[role]}</span>
                 </>
               ) : <p className="whitespace-pre-wrap text-sm">{texts[i]}</p>}
@@ -267,8 +271,8 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
         </ol>
       </div>
       <div className="flex flex-col gap-1 text-sm">
-        <CaptionHead pending={pending} onRegenerate={canEdit && aiReady && !editing ? (feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: TICKER_ROLES.length, feedback, version: post.version }), done) : undefined} />
-        {editing ? <textarea className="field min-h-28 text-sm" value={texts[cap]} maxLength={2200} onChange={(e) => setTexts((t) => t.map((x, j) => (j === cap ? e.target.value : x)))} aria-label="Caption" />
+        <CaptionHead pending={pending} onEdit={canEdit && !editing ? () => edit(TICKER_ROLES.length) : undefined} onRegenerate={canEdit && aiReady && !editing ? (feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: TICKER_ROLES.length, feedback, version: post.version }), done) : undefined} />
+        {editing ? <textarea className="field min-h-56 text-sm" value={texts[cap]} maxLength={2200} autoFocus={focus === cap} onChange={(e) => setTexts((t) => t.map((x, j) => (j === cap ? e.target.value : x)))} aria-label="Caption" />
           : <p className="whitespace-pre-wrap text-soft">{texts[cap]}</p>}
       </div>
       <Checks checks={post.checks} />
@@ -296,7 +300,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
           </>
         ) : (
           <>
-            <button type="button" className="btn min-h-9" onClick={() => setEditing(true)}>Edit</button>
+            <button type="button" className="btn min-h-9" onClick={() => edit(null)}>Edit the copy</button>
             {post.status !== "approved" && <button type="button" className="btn-primary min-h-9" disabled={pending || blocked} title={blocked ? "Fix what the checks found first" : undefined} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "approved" }))}>Approve</button>}
             {post.status !== "rejected" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "rejected" }))}>Set aside</button>}
             {post.status !== "draft" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "draft" }))}>Back to draft</button>}
@@ -309,13 +313,14 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
 }
 
 /** The caption's label, with a field to regenerate it from feedback. */
-function CaptionHead({ pending, onRegenerate }: { pending: boolean; onRegenerate?: (feedback: string, done: () => void) => void }) {
+function CaptionHead({ pending, onEdit, onRegenerate }: { pending: boolean; onEdit?: () => void; onRegenerate?: (feedback: string, done: () => void) => void }) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-x-3">
         <span className="eyebrow text-[11px]">Caption</span>
+        {onEdit && <button type="button" className="text-[11px] text-accent underline" onClick={onEdit}>Edit</button>}
         {onRegenerate && <button type="button" className="text-[11px] text-accent underline" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Regenerate…"}</button>}
       </div>
       {onRegenerate && open && (
@@ -368,8 +373,10 @@ function LookLine({ projectId, canEdit, theme, look, deck, pending, run }: {
 }
 
 /** The four slides as images: small previews, and full-size JPEGs to download. Drawn in the browser. */
-function SlideImages({ theme, data, name, pending, onRegenerate }: {
+function SlideImages({ theme, data, name, pending, onEdit, onRegenerate }: {
   theme: TickerTheme; data: SlideData; name: string; pending?: boolean;
+  /** Open this slide's text for editing by hand. */
+  onEdit?: (slide: number) => void;
   /** Rewrite one slide from feedback; `done` runs once it has been saved. */
   onRegenerate?: (slide: number, feedback: string, done: () => void) => void;
 }) {
@@ -417,6 +424,7 @@ function SlideImages({ theme, data, name, pending, onRegenerate }: {
             <canvas ref={(el) => { refs.current[i] = el; }} width={SLIDE_W / 2} height={SLIDE_H / 2} className="aspect-[4/5] w-full border border-line-strong" role="img" aria-label={`Slide ${i + 1}: ${data.texts[i] ?? ""}`} />
             <div className="flex flex-wrap gap-x-3">
               <button type="button" className="text-[11px] text-accent underline" onClick={() => download(i)}>Download slide {i + 1}</button>
+              {onEdit && <button type="button" className="text-[11px] text-accent underline" onClick={() => onEdit(i)}>Edit text</button>}
               {onRegenerate && <button type="button" className="text-[11px] text-accent underline" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{open === i ? "Close" : "Regenerate…"}</button>}
             </div>
             {onRegenerate && open === i && (
