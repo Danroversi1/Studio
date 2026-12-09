@@ -214,7 +214,7 @@ export function readTickerAnswer(text: string): { meaning: string; why: string[]
     const d = JSON.parse(text.slice(a, z + 1)) as Record<string, unknown>;
     const meaning = typeof d.meaning === "string" ? d.meaning.replace(/\s+/g, " ").trim() : "";
     if (!meaning) return null;
-    const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 5) : [];
+    const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 6) : [];
     return { meaning, why };
   } catch { return null; }
 }

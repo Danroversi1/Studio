@@ -4,9 +4,11 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, saveTickerConcept, searchMarkets, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
+import { addTickerNumber, decideTicker, editTicker, linkTickerKnowledge, linkTickerTreatment, refreshTickerBoard, saveTickerConcept, searchMarkets, setTickerNumber, unlinkTickerKnowledge, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
-import type { BoardRow, TickerConcept, TickerPostRow } from "@/lib/ticker/data";
+import type { BoardRow, TickerConcept, TickerPostRow, TickerSources } from "@/lib/ticker/data";
+import { PURPOSES, type TickerPurpose } from "@/lib/ticker/context";
+import { DOC_MIME, SLIDES_MIME, exportText, googleConfig, withFilePermission } from "@/lib/google/client";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
 import type { TickerLayout, TickerTheme } from "@/lib/ticker/look";
 import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
@@ -34,8 +36,8 @@ function Spark({ values, className }: { values: number[]; className?: string }) 
 }
 
 
-export function TickerDesk({ projectId, canEdit, aiReady, theme, concept, board, topId, posts, audiences }: {
-  projectId: string; canEdit: boolean; aiReady: boolean; theme: TickerTheme; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
+export function TickerDesk({ projectId, canEdit, aiReady, sources, theme, concept, board, topId, posts, audiences }: {
+  projectId: string; canEdit: boolean; aiReady: boolean; sources: TickerSources; theme: TickerTheme; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -52,6 +54,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, concept, board,
     <div className="flex flex-col gap-8">
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm ${msg.kind === "error" ? "text-danger" : "text-ok"}`}>{msg.text}</p>}
       <Concept projectId={projectId} canEdit={canEdit} concept={concept} pending={pending} run={run} />
+      <DrawsOn projectId={projectId} canEdit={canEdit} sources={sources} pending={pending} run={run} />
       <LookLine projectId={projectId} theme={theme} />
 
       <section className="flex flex-col gap-3" aria-labelledby="board-h">
@@ -256,6 +259,10 @@ function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { 
           : <p className="whitespace-pre-wrap text-soft">{texts[cap]}</p>}
       </div>
       <Checks checks={post.checks} />
+      {post.notes.drew_on && (post.notes.drew_on.treatment || post.notes.drew_on.knowledge.length > 0) && (
+        <p className="text-xs text-muted">Drew on: {[post.notes.drew_on.treatment ? `the treatment (${post.notes.drew_on.treatment})` : "",
+          ...post.notes.drew_on.knowledge.map((k) => `“${k.title}” from ${k.collection} (${k.purpose})`)].filter(Boolean).join("; ")}.</p>
+      )}
       {post.notes.why?.length ? (
         <details className="text-xs text-muted"><summary className="cursor-pointer">Why the line says this</summary>
           <ul className="mt-1 list-disc pl-5">{post.notes.why.map((w, i) => <li key={i}>{w}</li>)}</ul>
@@ -358,5 +365,73 @@ function SlideImages({ theme, data, name }: { theme: TickerTheme; data: SlideDat
         </label>
       </div>
     </div>
+  );
+}
+
+/** What the ticker draws on, the way a character does: the treatment and linked Knowledge Base collections. */
+function DrawsOn({ projectId, canEdit, sources, pending, run }: { projectId: string; canEdit: boolean; sources: TickerSources; pending: boolean; run: Run }) {
+  const cfg = googleConfig();
+  const [status, setStatus] = useState("");
+  const [err, setErr] = useState("");
+  const linked = new Map(sources.links.map((l) => [l.collection_id, l]));
+  const [purpose, setPurpose] = useState<Record<string, TickerPurpose>>({});
+  const t = sources.treatment;
+  async function read(x: TickerSources["treatments"][number]) {
+    if (!cfg) return;
+    setErr("");
+    try {
+      setStatus("Reading your treatment…");
+      const text = await withFilePermission(cfg, x.fileId, x.kind === "doc" ? DOC_MIME : SLIDES_MIME, "Select your treatment so the ticker can draw on it", (tok) => exportText(tok, x.fileId));
+      if (text.trim().split(/\s+/).filter(Boolean).length < 10) throw new Error("The treatment has almost no text to read.");
+      setStatus("");
+      run(() => linkTickerTreatment({ projectId, referenceId: x.id, title: x.title, text }));
+    } catch (e) { setStatus(""); setErr(e instanceof Error ? e.message : "Couldn't read the treatment."); }
+  }
+  const summary = [t ? "the treatment" : "", sources.links.length ? `${sources.links.length} collection${sources.links.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" and ");
+  return (
+    <details className="panel p-5">
+      <summary className="cursor-pointer font-medium">What the ticker draws on <span className="text-sm font-normal text-muted">{summary || "nothing yet: link your treatment and Knowledge Base, as you would for a character"}</span></summary>
+      <div className="mt-4 flex flex-col gap-6 text-sm">
+        <p className="help">These shape the one written line: what it notices in a number and how it says it. They never supply figures; every number on a post still comes from the reading.</p>
+        <div className="flex flex-col gap-2">
+          <h3 className="font-medium">Treatment</h3>
+          {t ? <p>Linked: <span className="font-medium">{t.title}</span> <span className="text-muted">· {t.words.toLocaleString()} words kept{t.read_at ? ` · read ${ago(t.read_at)}` : ""}. Studio keeps the text as it was then; read it again after you change the document.</span></p>
+            : <p className="text-muted">Not linked.</p>}
+          {sources.treatments.length === 0 ? <p className="text-muted">This film has no Google Doc or Slides treatment yet. Add one on the <Link className="underline" href={`/projects/${projectId}/treatment`}>Treatment page</Link>, then link it here.</p>
+            : !cfg ? <p className="text-warn">Google isn’t set up on this server, so the treatment can’t be read here.</p>
+            : canEdit && (
+              <div className="flex flex-wrap items-center gap-2">
+                {sources.treatments.map((x) => <button key={x.id} type="button" className="btn min-h-9" disabled={pending || !!status} onClick={() => read(x)}>{status && "Reading…"}{!status && (t?.ref === x.id ? `Read “${x.title}” again` : `Link “${x.title}”`)}</button>)}
+                {t && <button type="button" className="btn-quiet min-h-9" disabled={pending} onClick={() => run(() => linkTickerTreatment({ projectId, referenceId: null, text: null }))}>Unlink</button>}
+              </div>
+            )}
+          {err && <p role="alert" className="text-danger">{err}</p>}
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="font-medium">Knowledge Base</h3>
+          {sources.collections.length === 0 ? <p className="text-muted">This film has no collections yet. Make one in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link>, then link it here.</p> : (
+            <ul className="flex flex-col gap-[2px] bg-line">
+              {sources.collections.map((c) => {
+                const l = linked.get(c.id);
+                const p = purpose[c.id] ?? l?.purpose ?? (c.kind === "world" ? "background" : "viewpoint");
+                return (
+                  <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-panel p-3">
+                    <span className="min-w-48 flex-1">{c.name}{c.kind === "world" && <span className="text-muted"> · the film’s World</span>}{l && <span className="badge ml-2 bg-ok-soft text-ok">Linked</span>}</span>
+                    <select className="field min-h-9 w-auto text-sm" value={p} disabled={!canEdit} aria-label={`What the ticker uses ${c.name} for`} title={PURPOSES.find(([k]) => k === p)?.[2]}
+                      onChange={(e) => { const v = e.target.value as TickerPurpose; setPurpose((s) => ({ ...s, [c.id]: v })); if (l) run(() => linkTickerKnowledge({ projectId, collectionId: c.id, purpose: v, note: l.note })); }}>
+                      {PURPOSES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                    </select>
+                    {canEdit && (l
+                      ? <button type="button" className="btn-quiet min-h-9" disabled={pending} onClick={() => run(() => unlinkTickerKnowledge({ projectId, id: l.id }))}>Unlink</button>
+                      : <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => linkTickerKnowledge({ projectId, collectionId: c.id, purpose: p }))}>Link</button>)}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <ul className="text-xs text-muted">{PURPOSES.map(([k, label, hint]) => <li key={k}><span className="text-soft">{label}:</span> {hint}</li>)}</ul>
+        </div>
+      </div>
+    </details>
   );
 }

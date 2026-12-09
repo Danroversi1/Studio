@@ -72,6 +72,35 @@ select tests.throws(format($q$select public.ticker_request(%L, %L, current_date)
 select tests.throws(format($q$select public.ticker_decide(%L, %L, 'approved')$q$, tests.v('TK'), tests.v('p1')), 'PT404', 'outsiders can''t approve');
 select tests.throws(format($q$select public.ticker_settings_save(%L, 'x', 'x', 'x', 'x')$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the concept');
 
+:as_dir
+-- The ticker draws on the film like a character: Knowledge Base collections and the treatment
+select tests.put('kc', public.kb_collection_save(tests.v('TK'), null, 'House style', 'Essays to echo'));
+select tests.throws(format($q$select public.ticker_knowledge_save(%L, %L, 'profession', null)$q$, tests.v('TK'), tests.v('kc')), '22023', 'unknown purposes are refused');
+select tests.put('kl', public.ticker_knowledge_save(tests.v('TK'), tests.v('kc'), 'voice', 'Echo the rhythm'));
+select tests.ok(public.ticker_knowledge_save(tests.v('TK'), tests.v('kc'), 'viewpoint', null) = tests.v('kl'), 'linking again changes the purpose, not the link');
+select tests.ok((select purpose = 'viewpoint' and note is null from public.ticker_knowledge where id = tests.v('kl')), 'purpose and note updated');
+select tests.throws(format($q$select public.ticker_knowledge_save(%L, %L, 'voice', null)$q$, tests.v('TK'), tests.v('TK')), 'PT404', 'only this film''s collections');
+select tests.throws(format($q$insert into public.ticker_knowledge (project_id, collection_id, purpose, created_by) values (%L, %L, 'voice', %L)$q$, tests.v('TK'), tests.v('kc'), tests.v('dir')), '42501', 'no direct writes to the links');
+select tests.put('tr', public.add_reference((select id from public.entities where project_id = tests.v('TK') and kind = 'story' limit 1), 'https://docs.google.com/document/d/abc123/edit', 'Director treatment', 'The director', 'Her treatment', 'permission_granted'));
+select tests.throws(format($q$select public.ticker_treatment_save(%L, %L, 'T', 'too short')$q$, tests.v('TK'), tests.v('tr')), '22023', 'a treatment needs text');
+select tests.throws(format($q$select public.ticker_treatment_save(%L, %L, 'T', %L)$q$, tests.v('TK'), tests.v('TK'), repeat('word ', 20)), 'PT404', 'the treatment must be on this film');
+select public.ticker_treatment_save(tests.v('TK'), tests.v('tr'), 'Director treatment', repeat('A feed about who decides. ', 10));
+select tests.ok((select treatment_ref = tests.v('tr') and treatment_title = 'Director treatment' and treatment_read_at is not null and name = 'AI Futures Daily' from public.ticker_settings where project_id = tests.v('TK')), 'treatment text kept; the concept is untouched');
+select public.ticker_settings_save(tests.v('TK'), 'PolyFutures', 'p', 'v', 'f');
+select tests.ok((select treatment_text is not null and name = 'PolyFutures' from public.ticker_settings where project_id = tests.v('TK')), 'saving the concept keeps the treatment');
+select public.ticker_treatment_save(tests.v('TK'), null, null, null);
+select tests.ok((select treatment_text is null and treatment_ref is null from public.ticker_settings where project_id = tests.v('TK')), 'treatment unlinked');
+
+:as_outsider
+select tests.ok((select count(*) from public.ticker_knowledge where project_id = tests.v('TK')) = 0, 'outsiders see no links');
+select tests.throws(format($q$select public.ticker_knowledge_save(%L, %L, 'voice', null)$q$, tests.v('TK'), tests.v('kc')), 'PT404', 'outsiders can''t link collections');
+select tests.throws(format($q$select public.ticker_treatment_save(%L, %L, 'T', %L)$q$, tests.v('TK'), tests.v('tr'), repeat('word ', 20)), 'PT404', 'outsiders can''t link a treatment');
+
+:as_dir
+select public.ticker_knowledge_remove(tests.v('TK'), tests.v('kl'));
+select tests.ok((select archived_at is not null from public.ticker_knowledge where id = tests.v('kl')), 'link removed');
+select tests.throws(format($q$select public.ticker_knowledge_remove(%L, %L)$q$, tests.v('TK'), tests.v('kl')), 'PT404', 'a removed link can''t be removed again');
+
 :as_owner
 select n, label from tests.results where not passed order by n;
 select count(*) filter (where passed) as passed, count(*) filter (where not passed) as failed from tests.results;

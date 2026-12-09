@@ -63,7 +63,7 @@ const ROUTINE = [
   "lib/society/sources.ts", "lib/society/score.ts", "lib/society/refresh.ts", "lib/society/data.ts",
   "components/society/society-panel.tsx", "app/projects/[projectId]/society-actions.ts",
   // The Ticker: sources, the daily read, readings, slides and checks (only writeTicker, via the desk, calls a model).
-  "lib/ticker/sources.ts", "lib/ticker/reading.ts", "lib/ticker/refresh.ts", "lib/ticker/data.ts", "lib/ticker/look.ts", "lib/ticker/render.ts",
+  "lib/ticker/sources.ts", "lib/ticker/reading.ts", "lib/ticker/refresh.ts", "lib/ticker/data.ts", "lib/ticker/look.ts", "lib/ticker/render.ts", "lib/ticker/context.ts",
 ];
 
 function resolveImport(from: string, spec: string): string | null {

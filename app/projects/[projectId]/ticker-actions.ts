@@ -13,6 +13,7 @@ import { infoOf, loadConcept, loadPoints, loadSeries } from "@/lib/ticker/data";
 import { buildCaption, checkTicker, readingFor, TICKER_ROLES, type Reading, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
 import { runTicker } from "@/lib/ticker/run";
+import { loadTickerContext, type TickerPurpose } from "@/lib/ticker/context";
 import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, type Adapter, type Market } from "@/lib/ticker/sources";
 
 type R = { ok: true; id?: string; note?: string } | { ok: false; error: string };
@@ -101,7 +102,8 @@ export async function writeTicker(input: { projectId: string; seriesId: string; 
   }
   const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: series.id, p_day: reading.day });
   if (error) return fail(error);
-  const r = await runTicker(String(runId), { reading, concept, audience, today: today() });
+  const context = await loadTickerContext(sb, input.projectId, reading).catch(() => null);
+  const r = await runTicker(String(runId), { reading, concept, audience, today: today(), context });
   touch(input.projectId);
   return r.ok ? { ok: true, id: r.postId, note: "Draft ready. Read the checks, edit the line, then approve." } : { ok: false, error: r.error };
 }
@@ -129,4 +131,31 @@ export async function decideTicker(input: { projectId: string; postId: string; s
   if (error) return fail(error);
   touch(input.projectId);
   return { ok: true, note: input.status === "approved" ? "Approved. Copy the text when you're ready to make the images." : input.status === "rejected" ? "Set aside." : "Back to draft." };
+}
+
+/** Link a Knowledge Base collection to the ticker, the way one is connected to a character. */
+export async function linkTickerKnowledge(input: { projectId: string; collectionId: string; purpose: TickerPurpose; note?: string }): Promise<R> {
+  const sb = await supabaseServer();
+  const { data, error } = await sb.rpc("ticker_knowledge_save", { p_project: input.projectId, p_collection: input.collectionId, p_purpose: input.purpose, p_note: input.note ?? null });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, id: String(data), note: "Linked. New drafts will draw on it." };
+}
+
+export async function unlinkTickerKnowledge(input: { projectId: string; id: string }): Promise<R> {
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("ticker_knowledge_remove", { p_project: input.projectId, p_id: input.id });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: "Unlinked." };
+}
+
+/** Keep the treatment's text (read in her browser with her own Google permission) for the ticker's writer; null text unlinks it. */
+export async function linkTickerTreatment(input: { projectId: string; referenceId: string | null; title?: string; text: string | null }): Promise<R> {
+  const text = input.text == null ? null : input.text.replace(/\r/g, "").replace(/\u0000/g, "").trim().slice(0, 60000);
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("ticker_treatment_save", { p_project: input.projectId, p_ref: input.referenceId, p_title: input.title ?? null, p_text: text });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: text == null ? "Treatment unlinked." : `Treatment linked (${text.split(/\s+/).filter(Boolean).length.toLocaleString()} words kept). New drafts will draw on it.` };
 }

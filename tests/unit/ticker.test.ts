@@ -226,3 +226,28 @@ test("slide text wraps to a width and shrinks to fit a number of lines", () => {
   // Lines allowed can depend on the size (a fixed height): nothing is cut off while a smaller size fits.
   assert.deepEqual(fitSize(at, "aa bb cc dd", 30, (size) => Math.floor(60 / size), [30, 20, 10]), { size: 10, lines: ["aa bb", "cc dd"] });
 });
+
+// ---- What the ticker draws on: the treatment and linked knowledge ----
+import { drewOn, PURPOSES, readingTerms, treatmentExcerpt } from "../../lib/ticker/context";
+
+test("the treatment excerpt keeps the opening, then the paragraphs closest to the number, in order", () => {
+  const filler = (n: number) => Array.from({ length: n }, (_, i) => `Paragraph ${i} about cameras, light and the cut of the film in general terms that go on for a while.`).join("\n\n");
+  const text = `PolyFutures is about who gets to decide what machines do.\n\nIt speaks plainly.\n\n${filler(40)}\n\nWhen a lab says it solved a famous hypothesis, ask who checked.\n\n${filler(5)}\n\nRental prices for chips decide who can afford to build.`;
+  const r = { series: { ...market, label: "AI lab announces Riemann Hypothesis solution in 2026?", meta: { event: "Which math problems will AI labs solve?" } } };
+  const terms = readingTerms(r);
+  assert.ok(terms.includes("riemann") && terms.includes("hypothesi"));
+  const ex = treatmentExcerpt(text, terms, 1200);
+  assert.ok(ex.startsWith("PolyFutures is about who gets to decide what machines do.\nIt speaks plainly."));
+  assert.match(ex, /\[…\]\nWhen a lab says it solved a famous hypothesis, ask who checked\./);
+  assert.doesNotMatch(ex, /Rental prices/);
+  assert.ok(ex.length <= 1200);
+  assert.equal(treatmentExcerpt("", terms), "");
+  assert.equal(treatmentExcerpt("Short and whole.", []), "Short and whole.");
+});
+
+test("what a draft drew on is recorded by title, collection and purpose", () => {
+  assert.deepEqual(PURPOSES.map(([k]) => k), ["voice", "viewpoint", "background"]);
+  assert.deepEqual(drewOn({ treatment: { title: "Director treatment", excerpt: "x" }, knowledge: [{ title: "On collective intelligence", collection: "Thinkers", purpose: "viewpoint", note: "", excerpt: "long text" }] }),
+    { treatment: "Director treatment", knowledge: [{ title: "On collective intelligence", collection: "Thinkers", purpose: "viewpoint" }] });
+  assert.deepEqual(drewOn({ treatment: null, knowledge: [] }), { treatment: null, knowledge: [] });
+});

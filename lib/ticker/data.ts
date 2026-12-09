@@ -4,6 +4,9 @@ import type { Audience } from "../posts/audience";
 import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type TickerSlide } from "./reading";
 import type { Adapter, Kind, Point, Unit } from "./sources";
 import { tickerTheme, type TickerTheme } from "./look";
+import type { TickerPurpose } from "./context";
+import { isTreatmentRef } from "../intake";
+import { parseGoogleLink } from "../google/links";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
 
@@ -14,7 +17,7 @@ export interface BoardRow {
 }
 export interface TickerPostRow {
   id: string; series_id: string; day: string; reading: Reading; slides: TickerSlide[]; checks: Check[];
-  notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+  notes: { caption?: string; why?: string[]; drew_on?: { treatment: string | null; knowledge: { title: string; collection: string; purpose: string }[] }; audience?: { id: string; name: string } | null; feed?: string }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 type SeriesRow = Omit<BoardRow, "reading"> & { meta: Record<string, unknown> | null };
@@ -53,6 +56,41 @@ export async function loadConcept(sb: Db, projectId: string): Promise<TickerConc
   return { name: data?.name ?? "", promise: data?.promise ?? "", voice: data?.voice ?? "", follow: data?.follow ?? "" };
 }
 
+export interface TickerSources {
+  /** The treatment kept for the writer, if one was read in. */
+  treatment: { ref: string | null; title: string; words: number; read_at: string | null } | null;
+  /** The film's treatments that can be read in (Google Docs and Slides linked on the Treatment page). */
+  treatments: { id: string; title: string; fileId: string; kind: "doc" | "slides" }[];
+  links: { id: string; collection_id: string; purpose: TickerPurpose; note: string }[];
+  collections: { id: string; name: string; kind: string }[];
+}
+
+/** What the ticker draws on (like a character's connections): its treatment and linked collections. */
+export async function loadSources(sb: Db, projectId: string): Promise<TickerSources> {
+  const [{ data: set }, { data: links }, { data: cols }, { data: story }] = await Promise.all([
+    sb.from("ticker_settings").select("treatment_ref, treatment_title, treatment_text, treatment_read_at").eq("project_id", projectId).maybeSingle(),
+    sb.from("ticker_knowledge").select("id, collection_id, purpose, note").eq("project_id", projectId).is("archived_at", null).order("created_at"),
+    sb.from("knowledge_collections").select("id, name, kind").eq("project_id", projectId).is("archived_at", null).order("name"),
+    sb.from("entities").select("id").eq("project_id", projectId).eq("kind", "story").limit(1).maybeSingle(),
+  ]);
+  let treatments: TickerSources["treatments"] = [];
+  if (story) {
+    const { data: boards } = await sb.from("research_boards").select("id").eq("project_id", projectId).eq("entity_id", story.id);
+    const ids = (boards ?? []).map((b) => b.id);
+    if (ids.length) {
+      const { data: refs } = await sb.from("research_references").select("id, title, source_url, attribution, observations, preview_asset_id, created_at").in("board_id", ids).order("created_at", { ascending: false });
+      treatments = ((refs ?? []) as { id: string; title: string | null; source_url: string; attribution: string | null; observations: string | null; preview_asset_id: string | null }[])
+        .filter((r) => isTreatmentRef(r)).flatMap((r) => { const l = parseGoogleLink(r.source_url); return l && (l.kind === "doc" || l.kind === "slides") ? [{ id: r.id, title: r.title || "Treatment", fileId: l.id, kind: l.kind }] : []; });
+    }
+  }
+  const text = typeof set?.treatment_text === "string" ? set.treatment_text : "";
+  return {
+    treatment: text ? { ref: (set?.treatment_ref as string | null) ?? null, title: String(set?.treatment_title ?? "Treatment"), words: text.trim().split(/\s+/).filter(Boolean).length, read_at: (set?.treatment_read_at as string | null) ?? null } : null,
+    treatments, links: ((links ?? []) as { id: string; collection_id: string; purpose: TickerPurpose; note: string | null }[]).map((l) => ({ ...l, note: l.note ?? "" })),
+    collections: (cols ?? []) as TickerSources["collections"],
+  };
+}
+
 /** The film's look for the slide images: its default direction, else an approved one, else the first. */
 export async function loadTheme(sb: Db, projectId: string): Promise<TickerTheme> {
   const { data } = await sb.from("look_directions").select("name, intention, notes, palette, status, is_default, position").eq("project_id", projectId).neq("status", "archived").order("position").limit(20);
@@ -65,7 +103,8 @@ export async function loadTheme(sb: Db, projectId: string): Promise<TickerTheme>
 
 export async function getTickerDesk(projectId: string) {
   const sb = await supabaseServer();
-  const [theme, concept, series, { data: posts }, { data: auds }] = await Promise.all([
+  const [sources, theme, concept, series, { data: posts }, { data: auds }] = await Promise.all([
+    loadSources(sb, projectId),
     loadTheme(sb, projectId),
     loadConcept(sb, projectId),
     loadSeries(sb, projectId),
@@ -78,5 +117,5 @@ export async function getTickerDesk(projectId: string) {
     return { ...row, reading: readingFor(infoOf(s), points.get(s.id) ?? []) };
   });
   const top = biggestMove(board.filter((b) => !b.paused && b.reading).map((b) => b.reading!));
-  return { theme, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[] };
+  return { sources, theme, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[] };
 }
