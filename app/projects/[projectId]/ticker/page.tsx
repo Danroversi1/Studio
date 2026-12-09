@@ -1,7 +1,8 @@
 // TICKER: a faceless feed of one real number a day. The film keeps a board of numbers
 // (prediction-market odds, AI and tech signals) that Studio reads daily with no model. A post
 // is one reading: the figure and its context are built by code, one line of meaning is
-// written, the checks run, and a person approves. Nothing is posted.
+// written, the checks run, and a person approves. A post goes to Instagram only when a
+// person presses "Approve and post" on it; nothing is scheduled.
 import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
 import { getTickerDesk } from "@/lib/ticker/data";
@@ -24,11 +25,11 @@ export default async function TickerPage({ params }: { params: Promise<{ project
           One real number a day, with no character and no narrator. Studio reads each number from its public source, builds the
           slides that carry the facts, and has the explanation written from articles that bear on the number. Studio checks every draft; you edit
           and approve, then download the four slide images. Their colors come from the slide of your treatment you pick under
-          &ldquo;The look&rdquo; (or the film's Look &amp; Feel). Nothing is posted or scheduled for you.
+          &ldquo;The look&rdquo; (or the film's Look &amp; Feel). {desk.instagram ? <>A post goes to Instagram only when you press &ldquo;Approve and post&rdquo; on it; nothing is scheduled.</> : <>Nothing is posted or scheduled for you.</>}
         </p>
       </header>
       <TickerDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} theme={desk.theme} look={desk.look} deck={desk.deck} kbVoice={desk.kbVoice} kbCount={desk.kbCount} concept={desk.concept} board={desk.board} topId={desk.topId}
-        posts={desk.posts} audiences={desk.audiences} />
+        posts={desk.posts} audiences={desk.audiences} instagram={desk.instagram} published={desk.published} />
     </div>
   );
 }

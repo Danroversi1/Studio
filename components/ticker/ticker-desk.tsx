@@ -6,11 +6,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { addTickerNumber, decideTicker, draftMarketPost, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
-import type { BoardRow, TickerConcept, TickerPostRow } from "@/lib/ticker/data";
+import type { BoardRow, TickerConcept, TickerInstagram, TickerPostRow, TickerPublish } from "@/lib/ticker/data";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
 import type { SlideLook, TickerLayout, TickerTheme } from "@/lib/ticker/look";
 import type { SlideInfo } from "@/lib/slide-match";
 import { SlideLookPicker } from "./slide-look";
+import { beginInstagramPost, checkInstagram, publishInstagramPost, uploadInstagramSlide } from "@/app/projects/[projectId]/ticker-publish-actions";
 import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
 import { MARKET_TAGS, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
 
@@ -22,6 +23,26 @@ const ago = (iso: string) => {
   return m < 1 ? "just now" : h < 1 ? `${Math.round(m)} min ago` : h < 24 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} d ago`;
 };
 function copy(text: string) { void navigator.clipboard?.writeText(text); }
+
+/** The four slides as full-size JPEGs (base64), drawn exactly as the previews are. */
+async function slideJpegs(data: SlideData, t: TickerTheme): Promise<string[]> {
+  await Promise.all(SLIDE_FONTS.map((f) => document.fonts.load(f))).catch(() => null);
+  const out: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    const c = document.createElement("canvas");
+    c.width = SLIDE_W; c.height = SLIDE_H;
+    const ctx = c.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    drawSlide(ctx, i, data, t);
+    const blob = await new Promise<Blob | null>((done) => c.toBlob(done, "image/jpeg", 0.93));
+    if (!blob) throw new Error("no image");
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let bin = "";
+    for (let j = 0; j < bytes.length; j += 0x8000) bin += String.fromCharCode(...bytes.subarray(j, j + 0x8000));
+    out.push(btoa(bin));
+  }
+  return out;
+}
 
 /** The last 30 readings as a line. Decorative: the figures beside it say the same thing. */
 function Spark({ values, className }: { values: number[]; className?: string }) {
@@ -36,9 +57,11 @@ function Spark({ values, className }: { values: number[]; className?: string }) 
 }
 
 
-export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbVoice, kbCount, concept, board, topId, posts, audiences }: {
+export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbVoice, kbCount, concept, board, topId, posts, audiences, instagram, published }: {
   projectId: string; canEdit: boolean; aiReady: boolean; theme: TickerTheme; look: SlideLook | null; deck: { fileId: string; slides: SlideInfo[] | null } | null;
   kbVoice: boolean; kbCount: number; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
+  /** The Instagram account this film's Ticker posts to (null: none linked), and whether the server holds its token. */
+  instagram: TickerInstagram | null; published: Record<string, TickerPublish>;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -57,6 +80,17 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`sticky top-2 z-20 border border-line-strong bg-panel px-3 py-2 text-sm shadow-lg ${msg.kind === "error" ? "text-danger" : "text-ok"}`}>{msg.text}</p>}
       <Concept projectId={projectId} canEdit={canEdit} concept={concept} kbVoice={kbVoice} kbCount={kbCount} pending={pending} run={run} />
       <LookLine projectId={projectId} canEdit={canEdit} theme={theme} look={look} deck={deck} pending={pending} run={run} />
+      {instagram && (
+        <section className="panel flex flex-wrap items-center justify-between gap-3 p-4 text-sm" aria-label="Instagram">
+          <p className="max-w-3xl">
+            <span className="eyebrow mr-2 text-[11px]">Instagram</span>
+            {instagram.ready
+              ? <>Posts go to <strong>@{instagram.username || "the linked account"}</strong>, one at a time, only when you press &ldquo;Approve and post&rdquo; on a post and confirm. Nothing is scheduled.</>
+              : <>Linked to <strong>@{instagram.username || "an account"}</strong>, but this server has no access token yet. Add <code>INSTAGRAM_ACCESS_TOKEN</code> in Vercel and redeploy.</>}
+          </p>
+          {canEdit && instagram.ready && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => checkInstagram({ projectId }))}>{pending ? "Working…" : "Check the connection"}</button>}
+        </section>
+      )}
 
       <section className="flex flex-col gap-3" aria-labelledby="board-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -115,7 +149,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
       <section className="flex flex-col gap-4" aria-labelledby="tposts-h">
         <h2 id="tposts-h" className="display text-2xl">Posts</h2>
         {posts.length === 0 ? <p className="panel p-5 text-sm text-muted">No posts yet. Choose a number on the board and draft one.</p>
-          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} theme={theme} projectId={projectId} canEdit={canEdit} aiReady={aiReady} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
+          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} instagram={instagram} publish={published[p.id] ?? null} theme={theme} projectId={projectId} canEdit={canEdit} aiReady={aiReady} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -263,7 +297,7 @@ function Checks({ checks }: { checks: Check[] }) {
   );
 }
 
-function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, run }: { theme: TickerTheme; projectId: string; canEdit: boolean; aiReady: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run }) {
+function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, run, instagram, publish }: { theme: TickerTheme; projectId: string; canEdit: boolean; aiReady: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run; instagram: TickerInstagram | null; publish: TickerPublish | null }) {
   const [editing, setEditing] = useState(false);
   // Which field to put the cursor in when editing starts (0–3 the slides, 4 the caption).
   const [focus, setFocus] = useState<number | null>(null);
@@ -274,6 +308,29 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
   const status = post.status === "approved" ? "Approved" : post.status === "rejected" ? "Set aside" : "Draft";
   const r = post.reading;
   const cap = TICKER_ROLES.length;
+  const [layout, setLayout] = useState<TickerLayout>(theme.layout);
+  const data: SlideData = { feed: post.notes.feed ?? "", source: r.series.source_name, day: fmtDay(post.day), change: r.change, spark: r.spark, texts: texts.slice(0, TICKER_ROLES.length) };
+  // Posting to Instagram: asked for, then confirmed, on this post only.
+  const [confirming, setConfirming] = useState(false);
+  const posted = publish?.status === "posted";
+  const unsure = publish?.status === "unsure";
+  const handle = instagram?.username ? `@${instagram.username}` : "Instagram";
+  /** Approve if needed, draw and send the four slides as shown here, then publish the carousel. */
+  async function sendToInstagram(): Promise<R> {
+    if (post.status !== "approved") {
+      const a = await decideTicker({ projectId, postId: post.id, status: "approved" });
+      if (!a.ok) return a;
+    }
+    const b = await beginInstagramPost({ projectId, postId: post.id, force: unsure });
+    if (!b.ok || !b.id) return b.ok ? { ok: false, error: "That didn't go through. Try again." } : b;
+    let jpegs: string[];
+    try { jpegs = await slideJpegs(data, { ...theme, layout }); } catch { return { ok: false, error: "This browser couldn't draw the slide images. Nothing was posted." }; }
+    for (let i = 0; i < jpegs.length; i++) {
+      const u = await uploadInstagramSlide({ projectId, publishId: b.id, index: i, jpeg: jpegs[i] });
+      if (!u.ok) return u;
+    }
+    return publishInstagramPost({ projectId, publishId: b.id });
+  }
   return (
     <article className={`panel flex flex-col gap-4 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -283,7 +340,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
         onEdit={canEdit && !editing ? edit : undefined}
         pending={pending} onRegenerate={canEdit && aiReady && !editing ? (i, feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: i, feedback, version: post.version }), done) : undefined}
-        data={{ feed: post.notes.feed ?? "", source: r.series.source_name, day: fmtDay(post.day), change: r.change, spark: r.spark, texts: texts.slice(0, TICKER_ROLES.length) }} />
+        layout={layout} onLayout={setLayout} data={data} />
       <div>
         <ol className="grid gap-[2px] bg-line sm:grid-cols-2">
           {TICKER_ROLES.map((role, i) => (
@@ -345,8 +402,22 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
             {post.status !== "draft" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "draft" }))}>Back to draft</button>}
           </>
         ))}
+        {canEdit && !editing && instagram && !posted && post.status !== "rejected" && !confirming && (
+          <button type="button" className="btn-primary min-h-9" disabled={pending || blocked || !instagram.ready}
+            title={!instagram.ready ? "This server has no Instagram access token yet" : blocked ? "Fix what the checks found first" : undefined}
+            onClick={() => setConfirming(true)}>{unsure ? "Post again to Instagram" : post.status === "approved" ? "Post to Instagram" : "Approve and post"}</button>
+        )}
         {post.model && <span className="text-[11px] text-muted">Slides 1–2 from the reading; slide 3 and the caption written with {/haiku/i.test(post.model) ? "Claude Haiku" : post.model}. “Regenerate…” under a slide or beside the caption rewrites it from your feedback.</span>}
       </div>
+      {confirming && (
+        <div role="group" aria-label="Confirm posting to Instagram" className="flex flex-wrap items-center gap-2 border border-line-strong p-3 text-sm">
+          <p className="min-w-56 flex-1">{post.status === "approved" ? "Post" : "Approve and post"} these four slides and the caption to <strong>{handle}</strong>? It goes public right away, and Studio can&rsquo;t take it down or edit it afterwards.{unsure ? " Check the account first: the last attempt may already be up." : ""}</p>
+          <button type="button" className="btn-primary min-h-9" disabled={pending} onClick={() => { setConfirming(false); run(sendToInstagram); }}>Post now</button>
+          <button type="button" className="btn min-h-9" onClick={() => setConfirming(false)}>Cancel</button>
+        </div>
+      )}
+      {posted && <p className="text-sm text-ok">Posted to {handle}{publish?.posted_at ? ` ${ago(publish.posted_at)}` : ""}.{publish?.permalink ? <> <a className="underline" href={publish.permalink} target="_blank" rel="noopener noreferrer">View on Instagram</a></> : null}</p>}
+      {!posted && publish && (publish.status === "failed" || unsure) && publish.error && <p className={`text-xs ${unsure ? "text-warn" : "text-muted"}`}>Last try to post ({ago(publish.created_at)}): {publish.error}</p>}
     </article>
   );
 }
@@ -412,8 +483,10 @@ function LookLine({ projectId, canEdit, theme, look, deck, pending, run }: {
 }
 
 /** The four slides as images: small previews, and full-size JPEGs to download. Drawn in the browser. */
-function SlideImages({ theme, data, name, pending, onEdit, onRegenerate }: {
+function SlideImages({ theme, layout, onLayout, data, name, pending, onEdit, onRegenerate }: {
   theme: TickerTheme; data: SlideData; name: string; pending?: boolean;
+  /** Poster or editorial; kept by the card so a post to Instagram uses the layout shown. */
+  layout: TickerLayout; onLayout: (l: TickerLayout) => void;
   /** Open this slide's text for editing by hand. */
   onEdit?: (slide: number) => void;
   /** Rewrite one slide from feedback; `done` runs once it has been saved. */
@@ -422,7 +495,6 @@ function SlideImages({ theme, data, name, pending, onEdit, onRegenerate }: {
   const [notes, setNotes] = useState(["", "", "", ""]);
   const [open, setOpen] = useState<number | null>(null);
   const note = (i: number, v: string) => setNotes((n) => n.map((x, j) => (j === i ? v : x)));
-  const [layout, setLayout] = useState<TickerLayout>(theme.layout);
   const [fonts, setFonts] = useState(false);
   const refs = useRef<(HTMLCanvasElement | null)[]>([]);
   const t = { ...theme, layout };
@@ -480,7 +552,7 @@ function SlideImages({ theme, data, name, pending, onEdit, onRegenerate }: {
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <button type="button" className="btn min-h-9" onClick={() => [0, 1, 2, 3].forEach((i) => setTimeout(() => download(i), i * 350))}>Download all four (JPEG, 1080 × 1350)</button>
         <label className="flex items-center gap-2 text-muted">Layout
-          <select className="field min-h-9 w-auto text-sm" value={layout} onChange={(e) => setLayout(e.target.value as TickerLayout)}>
+          <select className="field min-h-9 w-auto text-sm" value={layout} onChange={(e) => onLayout(e.target.value as TickerLayout)}>
             <option value="poster">Poster (centered)</option><option value="editorial">Editorial (left-aligned)</option>
           </select>
         </label>

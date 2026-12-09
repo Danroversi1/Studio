@@ -1,4 +1,5 @@
 // Reads for the Ticker desk (as the signed-in user; RLS applies). No model.
+import { igConfigured } from "../instagram/publish";
 import { supabaseServer } from "../supabase/server";
 import type { Audience } from "../posts/audience";
 import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type SourceNote, type TickerSlide } from "./reading";
@@ -19,6 +20,10 @@ export interface TickerPostRow {
   id: string; series_id: string; day: string; reading: Reading; slides: TickerSlide[]; checks: Check[];
   notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string; drew_on?: string[]; sources?: SourceNote[]; research?: { searches: number; note?: string }; context?: { world: number; knowledge: number }; feedback?: { slide: number; text: string; at: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
+
+/** The latest attempt to put a post on Instagram. */
+export interface TickerPublish { post_id: string; status: "uploading" | "publishing" | "posted" | "failed" | "unsure"; permalink: string | null; error: string | null; posted_at: string | null; created_at: string }
+export interface TickerInstagram { username: string; ready: boolean }
 
 type SeriesRow = Omit<BoardRow, "reading"> & { meta: Record<string, unknown> | null };
 export const infoOf = (s: SeriesRow): SeriesInfo => ({
@@ -57,9 +62,10 @@ export async function loadConcept(sb: Db, projectId: string): Promise<TickerConc
 }
 
 /** The slide she picked as the look, and whether the writer reads the Knowledge Base for tone. */
-export async function loadTickerExtras(sb: Db, projectId: string): Promise<{ look: SlideLook | null; kbVoice: boolean }> {
-  const { data } = await sb.from("ticker_settings").select("look, kb_voice").eq("project_id", projectId).maybeSingle();
-  return { look: cleanSlideLook(data?.look), kbVoice: !!data?.kb_voice };
+export async function loadTickerExtras(sb: Db, projectId: string): Promise<{ look: SlideLook | null; kbVoice: boolean; instagram: string | null }> {
+  const { data } = await sb.from("ticker_settings").select("look, kb_voice, instagram").eq("project_id", projectId).maybeSingle();
+  const ig = data?.instagram as { account_id?: unknown; username?: unknown } | null | undefined;
+  return { look: cleanSlideLook(data?.look), kbVoice: !!data?.kb_voice, instagram: typeof ig?.account_id === "string" ? (typeof ig.username === "string" ? ig.username : "") : null };
 }
 
 /** The film's Google Slides treatment (the deck a look slide is picked from), if one is linked. */
@@ -88,7 +94,7 @@ export async function loadTheme(sb: Db, projectId: string, look: SlideLook | nul
 export async function getTickerDesk(projectId: string) {
   const sb = await supabaseServer();
   const extras = await loadTickerExtras(sb, projectId);
-  const [theme, deck, kbCount, concept, series, { data: posts }, { data: auds }] = await Promise.all([
+  const [theme, deck, kbCount, concept, series, { data: posts }, { data: auds }, { data: pubs }] = await Promise.all([
     loadTheme(sb, projectId, extras.look),
     loadTreatmentDeck(sb, projectId),
     sb.from("knowledge_items").select("id", { count: "exact", head: true }).eq("project_id", projectId).is("archived_at", null).then((r) => r.count ?? 0),
@@ -96,12 +102,17 @@ export async function getTickerDesk(projectId: string) {
     loadSeries(sb, projectId),
     sb.from("ticker_posts").select("id, series_id, day, reading, slides, checks, notes, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(40),
     sb.from("post_audiences").select("id, name, profile, updated_at").eq("project_id", projectId).is("archived_at", null).order("created_at"),
+    sb.from("ticker_publishes").select("post_id, status, permalink, error, posted_at, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(200),
   ]);
+  // Per post: the one that reached Instagram if there is one, else the latest attempt.
+  const published: Record<string, TickerPublish> = {};
+  for (const u of (pubs ?? []) as TickerPublish[]) if (!published[u.post_id] || (u.status === "posted" && published[u.post_id].status !== "posted")) published[u.post_id] = u;
+  const instagram: TickerInstagram | null = extras.instagram == null ? null : { username: extras.instagram, ready: igConfigured() };
   const points = await loadPoints(sb, series.map((s) => s.id));
   const board: BoardRow[] = series.map((s) => {
     const { meta: _meta, ...row } = s;
     return { ...row, reading: readingFor(infoOf(s), points.get(s.id) ?? []) };
   });
   const top = biggestMove(board.filter((b) => !b.paused && b.reading).map((b) => b.reading!));
-  return { theme, look: extras.look, kbVoice: extras.kbVoice, kbCount, deck, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[] };
+  return { theme, look: extras.look, kbVoice: extras.kbVoice, kbCount, deck, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[], instagram, published };
 }

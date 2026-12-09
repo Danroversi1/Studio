@@ -52,7 +52,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // dev-storage URLs carry their own signature and are excluded.
+  // dev-storage URLs carry their own signature and are excluded; so are the slide images
+  // Instagram fetches while a post is being published (a long random token in the address).
   // vendor/ holds public open-source files (the VTracer worker), served as-is.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/dev-storage|vendor/).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/dev-storage|api/ticker-slide|vendor/).*)"],
 };

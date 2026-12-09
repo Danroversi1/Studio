@@ -102,6 +102,48 @@ select tests.ok((select status = 'succeeded' from public.agent_runs where id = t
 select tests.throws(format($q$select public.ticker_revise_complete(%L, %L, 1, '[]', '[]', '{}', '{}', 0, 'm')$q$, tests.v('r2'), tests.v('p1')), 'PT409', 'a finished run can''t save twice');
 :as_dir
 
+-- Posting to Instagram: an approved post, once, by someone who can edit; images held only while it is sent.
+select tests.throws(format($q$select public.ticker_publish_begin(%L, %L)$q$, tests.v('TK'), tests.v('p1')), '22023', 'no posting before an account is linked');
+:as_owner
+select tests.throws(format($q$update public.ticker_settings set instagram = '{"account_id":"abc"}' where project_id = %L$q$, tests.v('TK')), '23514', 'an account id is digits');
+update public.ticker_settings set instagram = '{"account_id":"17841400000000000","username":"feed"}' where project_id = tests.v('TK');
+update public.ticker_posts set status = 'draft' where id = tests.v('p1');
+:as_dir
+select tests.throws(format($q$select public.ticker_publish_begin(%L, %L)$q$, tests.v('TK'), tests.v('p1')), '22023', 'a draft can''t be posted');
+select public.ticker_decide(tests.v('TK'), tests.v('p1'), 'approved');
+select tests.put('u1', public.ticker_publish_begin(tests.v('TK'), tests.v('p1')));
+select tests.throws(format($q$select token from public.ticker_publishes where id = %L$q$, tests.v('u1')), '42501', 'people can''t read the images'' secret address');
+select tests.ok((select status = 'uploading' and account_id = '17841400000000000' and caption <> '' from public.ticker_publishes where id = tests.v('u1')), 'a publish starts by uploading, with the post''s caption');
+select tests.throws(format($q$select public.ticker_publish_image(%L, %L, 0, %L)$q$, tests.v('TK'), tests.v('u1'), encode(decode(repeat('00', 1200), 'hex'), 'base64')), '22023', 'only JPEGs are taken');
+select tests.throws(format($q$select public.ticker_publish_image(%L, %L, 4, %L)$q$, tests.v('TK'), tests.v('u1'), encode(decode('ffd8ff' || repeat('00', 1200), 'hex'), 'base64')), '22023', 'four slides, no more');
+select tests.throws(format($q$select public.ticker_publish_start(%L, %L)$q$, tests.v('TK'), tests.v('u1')), '22023', 'not sent until all four images are in');
+select public.ticker_publish_image(tests.v('TK'), tests.v('u1'), i, encode(decode('ffd8ff' || repeat('00', 1200), 'hex'), 'base64')) from generate_series(0, 3) i;
+select tests.throws(format($q$select count(*) from public.ticker_publish_images where publish_id = %L$q$, tests.v('u1')), '42501', 'people can''t read the held images');
+select tests.throws(format($q$select public.ticker_publish_finish(%L, 'posted', 'm', 'https://www.instagram.com/p/x/', null)$q$, tests.v('u1')), '42501', 'only the server records the result');
+-- A second begin replaces an upload that never finished (nothing left Studio).
+select tests.put('u2', public.ticker_publish_begin(tests.v('TK'), tests.v('p1')));
+select tests.ok((select status = 'failed' from public.ticker_publishes where id = tests.v('u1')), 'an unfinished upload is set aside by the next try');
+select public.ticker_publish_image(tests.v('TK'), tests.v('u2'), i, encode(decode('ffd8ff' || repeat('00', 1200), 'hex'), 'base64')) from generate_series(0, 3) i;
+select public.ticker_publish_start(tests.v('TK'), tests.v('u2'));
+select tests.throws(format($q$select public.ticker_publish_begin(%L, %L)$q$, tests.v('TK'), tests.v('p1')), 'PT409', 'not twice at once');
+select tests.throws(format($q$select public.ticker_publish_image(%L, %L, 0, %L)$q$, tests.v('TK'), tests.v('u2'), encode(decode('ffd8ff' || repeat('00', 1200), 'hex'), 'base64')), 'PT409', 'no new images once it is being sent');
+:as_service
+select tests.ok((select count(*) from public.ticker_publish_images where publish_id = tests.v('u1')) = 0 and (select count(*) from public.ticker_publish_images where publish_id = tests.v('u2')) = 4, 'the set-aside try''s images are gone; the live one holds four');
+select public.ticker_publish_finish(tests.v('u2'), 'unsure', null, null, 'No answer.');
+select tests.throws(format($q$select public.ticker_publish_finish(%L, 'posted', 'm', null, null)$q$, tests.v('u2')), 'PT409', 'a finished publish can''t be finished again');
+:as_dir
+select tests.throws(format($q$select public.ticker_publish_begin(%L, %L)$q$, tests.v('TK'), tests.v('p1')), 'PT409', 'after an unanswered publish, posting again needs a deliberate yes');
+select tests.put('u3', public.ticker_publish_begin(tests.v('TK'), tests.v('p1'), true));
+select public.ticker_publish_image(tests.v('TK'), tests.v('u3'), i, encode(decode('ffd8ff' || repeat('00', 1200), 'hex'), 'base64')) from generate_series(0, 3) i;
+select public.ticker_publish_start(tests.v('TK'), tests.v('u3'));
+:as_service
+select public.ticker_publish_finish(tests.v('u3'), 'posted', '1789', 'https://www.instagram.com/p/abc/', null);
+select tests.ok((select status = 'posted' and posted_at is not null and permalink = 'https://www.instagram.com/p/abc/' from public.ticker_publishes where id = tests.v('u3'))
+  and (select count(*) from public.ticker_publish_images) = 0, 'posted, with its link, and the images dropped');
+:as_dir
+select tests.throws(format($q$select public.ticker_publish_begin(%L, %L, true)$q$, tests.v('TK'), tests.v('p1')), 'PT409', 'a post goes to Instagram once');
+select tests.ok((select count(*) from public.ticker_publishes where post_id = tests.v('p1')) = 3, 'people on the film see the attempts');
+
 :as_outsider
 select tests.throws(format($q$select public.ticker_look_set(%L, null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the look');
 select tests.throws(format($q$select public.ticker_kb_voice_set(%L, false)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the tone switch');
@@ -111,6 +153,8 @@ select tests.throws(format($q$select public.ticker_series_add(%L, 'signal', 'npm
 select tests.throws(format($q$select public.ticker_request(%L, %L, current_date)$q$, tests.v('TK'), tests.v('s1')), 'PT404', 'outsiders can''t request posts');
 select tests.throws(format($q$select public.ticker_decide(%L, %L, 'approved')$q$, tests.v('TK'), tests.v('p1')), 'PT404', 'outsiders can''t approve');
 select tests.throws(format($q$select public.ticker_settings_save(%L, 'x', 'x', 'x', 'x')$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the concept');
+select tests.throws(format($q$select public.ticker_publish_begin(%L, %L)$q$, tests.v('TK'), tests.v('p1')), 'PT404', 'outsiders can''t post to Instagram');
+select tests.ok((select count(*) from public.ticker_publishes) = 0, 'outsiders see no publishes');
 
 :as_owner
 select n, label from tests.results where not passed order by n;

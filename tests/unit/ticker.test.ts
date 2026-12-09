@@ -430,3 +430,89 @@ test("a caption makes room for its analysis before cutting it, and ends on a who
   assert.ok(long.length <= 2200 && /take up room\.\n\nSources\n/.test(long) && !long.includes("…"), "a long analysis ends on a whole sentence");
   assert.equal((long.match(/^- Outlet/gm) ?? []).length, 2);
 });
+
+// ---- Posting to Instagram (lib/instagram/publish.ts), against a pretend Graph API ----
+import { igAccount, IgError, igErrorText, igPublishCarousel } from "../../lib/instagram/publish";
+
+type Call = { host: string; path: string; method: string; params: Record<string, string>; auth: string };
+function graph(answer: (c: Call) => { status?: number; body: unknown } | "drop") {
+  const calls: Call[] = [];
+  const f = (async (input: URL | RequestInfo, init?: RequestInit) => {
+    const u = new URL(String(input));
+    const params = Object.fromEntries(init?.method === "POST" ? new URLSearchParams(init.body as URLSearchParams) : u.searchParams);
+    const c: Call = { host: u.host, path: u.pathname.replace(/^\/v[\d.]+\//, ""), method: init?.method ?? "GET", params, auth: new Headers(init?.headers).get("authorization") ?? "" };
+    calls.push(c);
+    const a = answer(c);
+    if (a === "drop") throw new TypeError("fetch failed");
+    return new Response(JSON.stringify(a.body), { status: a.status ?? 200 });
+  }) as typeof fetch;
+  return { f, calls };
+}
+const IMAGES = [1, 2, 3, 4].map((n) => ({ url: `https://studio.example/api/ticker-slide/tok/${n}.jpg`, alt: `Slide ${n}` }));
+const happy = (c: Call): { status?: number; body: unknown } => {
+  if (c.method === "POST" && c.path === "178/media") return { body: { id: c.params.media_type === "CAROUSEL" ? "car" : `child${c.params.image_url.slice(-5, -4)}` } };
+  if (c.method === "POST" && c.path === "178/media_publish") return { body: { id: "media1" } };
+  if (c.params.fields === "status_code") return { body: { status_code: "FINISHED" } };
+  if (c.params.fields === "permalink") return { body: { permalink: "https://www.instagram.com/p/abc/" } };
+  return { body: { username: "polyfutures" } };
+};
+
+test("a carousel: four image containers, one carousel with the caption, then publish", async () => {
+  const { f, calls } = graph(happy);
+  const out = await igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "The caption" }, { fetch: f, token: "T".repeat(40), pause: 0 });
+  assert.deepEqual(out, { mediaId: "media1", permalink: "https://www.instagram.com/p/abc/" });
+  const posts = calls.filter((c) => c.method === "POST");
+  assert.equal(posts.length, 6);
+  assert.deepEqual(posts.slice(0, 4).map((c) => [c.params.image_url, c.params.is_carousel_item, c.params.alt_text]), IMAGES.map((i) => [i.url, "true", i.alt]));
+  assert.deepEqual([posts[4].params.media_type, posts[4].params.children, posts[4].params.caption], ["CAROUSEL", "child1,child2,child3,child4", "The caption"]);
+  assert.equal(posts[5].params.creation_id, "car");
+  assert.ok(calls.every((c) => c.auth === `Bearer ${"T".repeat(40)}` && !JSON.stringify(c.params).includes("TTTT")), "the token rides in the header only");
+});
+
+test("alt text refused: the image is sent again without it", async () => {
+  const { f, calls } = graph((c) => (c.params.alt_text ? { status: 400, body: { error: { message: "Unsupported parameter alt_text", code: 100 } } } : happy(c)));
+  const out = await igPublishCarousel({ accountId: "178", host: "graph.instagram.com", images: IMAGES, caption: "c" }, { fetch: f, token: "T".repeat(40), pause: 0 });
+  assert.equal(out.mediaId, "media1");
+  assert.equal(calls.filter((c) => c.method === "POST" && c.params.image_url).length, 8);
+});
+
+test("Instagram's own refusal is passed on, and nothing is published", async () => {
+  const { f, calls } = graph((c) => (c.params.media_type === "CAROUSEL" ? { status: 400, body: { error: { message: "raw", error_user_title: "Caption too long", error_user_msg: "Shorten it.", code: 2207010 } } } : happy(c)));
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "c" }, { fetch: f, token: "T".repeat(40), pause: 0 }),
+    (e: unknown) => e instanceof IgError && !e.unsure && e.message === "Caption too long: Shorten it.");
+  assert.ok(!calls.some((c) => c.path.endsWith("media_publish")));
+});
+
+test("an image Instagram can't use stops the post", async () => {
+  const { f } = graph((c) => (c.params.fields === "status_code" ? { body: { status_code: "ERROR" } } : happy(c)));
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "c" }, { fetch: f, token: "T".repeat(40), pause: 0 }), /couldn't use one of the slide images/);
+});
+
+test("no answer to the publish call: unsure, unless the container says it went out", async () => {
+  const lost = graph((c) => (c.path.endsWith("media_publish") ? "drop" : happy(c)));
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "c" }, { fetch: lost.f, token: "T".repeat(40), pause: 0 }), (e: unknown) => e instanceof IgError && e.unsure);
+  let sent = false;
+  const went = graph((c) => { if (c.path.endsWith("media_publish")) { sent = true; return "drop"; } return sent && c.path === "car" ? { body: { status_code: "PUBLISHED" } } : happy(c); });
+  assert.deepEqual(await igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "c" }, { fetch: went.f, token: "T".repeat(40), pause: 0 }), { mediaId: "", permalink: null });
+});
+
+test("a carousel is refused before any call when it can't be valid", async () => {
+  const { f, calls } = graph(happy);
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES.slice(0, 1), caption: "c" }, { fetch: f, token: "T".repeat(40) }), /between 2 and 10/);
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "x".repeat(2201) }, { fetch: f, token: "T".repeat(40) }), /2,200/);
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "c" }, { fetch: f, token: "" }), /no Instagram access token/);
+  assert.equal(calls.length, 0);
+});
+
+test("the account is looked up on each host until one answers", async () => {
+  const { f, calls } = graph((c) => (c.host === "graph.facebook.com" ? { status: 400, body: { error: { message: "Invalid OAuth access token - Cannot parse access token", code: 190 } } } : happy(c)));
+  assert.deepEqual(await igAccount("178", { fetch: f, token: "T".repeat(40), hosts: ["graph.facebook.com", "graph.instagram.com"] }), { host: "graph.instagram.com", username: "polyfutures" });
+  assert.deepEqual(calls.map((c) => c.host), ["graph.facebook.com", "graph.instagram.com"]);
+  const none = graph(() => ({ status: 400, body: { error: { message: "Invalid OAuth access token", code: 190 } } }));
+  await assert.rejects(igAccount("178", { fetch: none.f, token: "T".repeat(40) }), /didn't accept the access token/);
+});
+
+test("Meta's errors read plainly", () => {
+  assert.equal(igErrorText({ error: { message: "  Media   ID is not available ", code: 9007 } }, 400).message, "Media ID is not available");
+  assert.equal(igErrorText(null, 502).message, "Instagram answered with an error (502).");
+});
