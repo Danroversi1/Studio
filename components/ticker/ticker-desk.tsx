@@ -2,11 +2,14 @@
 // The Ticker desk: the feed's concept, the board of numbers, adding a number, and the posts.
 // A post is one reading: Studio builds the facts, the writer adds one line, a person approves.
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, saveTickerConcept, searchMarkets, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import type { BoardRow, TickerConcept, TickerPostRow } from "@/lib/ticker/data";
-import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check, type Reading } from "@/lib/ticker/reading";
+import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
+import type { TickerLayout, TickerTheme } from "@/lib/ticker/look";
+import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
 import { MARKET_TAGS, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
 
 type R = { ok: true; note?: string; id?: string } | { ok: false; error: string };
@@ -30,10 +33,9 @@ function Spark({ values, className }: { values: number[]; className?: string }) 
   );
 }
 
-const figureOf = (r: Reading) => `${fmt(r.value, r.series.unit)}${r.basis === "avg7" ? " a day" : ""}`;
 
-export function TickerDesk({ projectId, canEdit, aiReady, concept, board, topId, posts, audiences }: {
-  projectId: string; canEdit: boolean; aiReady: boolean; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
+export function TickerDesk({ projectId, canEdit, aiReady, theme, concept, board, topId, posts, audiences }: {
+  projectId: string; canEdit: boolean; aiReady: boolean; theme: TickerTheme; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -50,6 +52,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, concept, board, topId,
     <div className="flex flex-col gap-8">
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm ${msg.kind === "error" ? "text-danger" : "text-ok"}`}>{msg.text}</p>}
       <Concept projectId={projectId} canEdit={canEdit} concept={concept} pending={pending} run={run} />
+      <LookLine projectId={projectId} theme={theme} />
 
       <section className="flex flex-col gap-3" aria-labelledby="board-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -108,7 +111,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, concept, board, topId,
       <section className="flex flex-col gap-4" aria-labelledby="tposts-h">
         <h2 id="tposts-h" className="display text-2xl">Posts</h2>
         {posts.length === 0 ? <p className="panel p-5 text-sm text-muted">No posts yet. Choose a number on the board and draft one.</p>
-          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} projectId={projectId} canEdit={canEdit} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
+          : posts.map((p) => <TickerCard key={`${p.id}:${p.version}`} theme={theme} projectId={projectId} canEdit={canEdit} post={p} title={label.get(p.series_id) ?? p.reading.series.label} pending={pending} run={run} />)}
       </section>
     </div>
   );
@@ -213,7 +216,7 @@ function Checks({ checks }: { checks: Check[] }) {
   );
 }
 
-function TickerCard({ projectId, canEdit, post, title, pending, run }: { projectId: string; canEdit: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run }) {
+function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { theme: TickerTheme; projectId: string; canEdit: boolean; post: TickerPostRow; title: string; pending: boolean; run: Run }) {
   const [editing, setEditing] = useState(false);
   const initial = () => [...TICKER_ROLES.map((role) => post.slides.find((s) => s.role === role)?.text ?? ""), post.notes.caption ?? ""];
   const [texts, setTexts] = useState(initial);
@@ -227,19 +230,9 @@ function TickerCard({ projectId, canEdit, post, title, pending, run }: { project
         <h3 className="font-medium">{title}</h3>
         <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""} · {ago(post.created_at)}</span>
       </div>
-      <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
-        {/* A rough preview of slide 1: the figure, the line, the label. The real image is made elsewhere. */}
-        <div className="flex aspect-[4/5] w-full max-w-64 flex-col justify-between border border-line-strong bg-ink p-5" aria-label="Preview of slide 1">
-          <p className="eyebrow text-[11px]">{post.notes.feed || r.series.source_name}</p>
-          <div>
-            <p className="display text-5xl leading-none">{figureOf(r)}</p>
-            <p className="mt-2 text-sm text-soft">{r.series.label}</p>
-          </div>
-          <div className={r.change == null ? "text-muted" : r.change > 0 ? "text-ok" : r.change < 0 ? "text-ember" : "text-muted"}>
-            <Spark values={r.spark} className="h-12 w-full" />
-            <p className="text-xs">{moveLine(r)}</p>
-          </div>
-        </div>
+      <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
+        data={{ feed: post.notes.feed ?? "", source: r.series.source_name, day: fmtDay(post.day), change: r.change, spark: r.spark, texts: texts.slice(0, TICKER_ROLES.length) }} />
+      <div>
         <ol className="grid gap-[2px] bg-line sm:grid-cols-2">
           {TICKER_ROLES.map((role, i) => (
             <li key={role} className="flex flex-col gap-2 bg-panel p-3">
@@ -286,5 +279,84 @@ function TickerCard({ projectId, canEdit, post, title, pending, run }: { project
         {post.model && <span className="text-[11px] text-muted">Slides 1–2 from the reading; slide 3 written with {/haiku/i.test(post.model) ? "Claude Haiku" : post.model}.</span>}
       </div>
     </article>
+  );
+}
+
+/** Which look the slide images use, and how each color was chosen. */
+function LookLine({ projectId, theme }: { projectId: string; theme: TickerTheme }) {
+  const swatches: [string, string][] = [["Ground", theme.bg], ["Type", theme.ink], ["Accent", theme.accent], ["Up", theme.up], ["Down", theme.down]];
+  return (
+    <details className="panel p-5">
+      <summary className="cursor-pointer font-medium">The look{theme.from ? `: ${theme.from}` : ""}{" "}
+        <span className="text-sm font-normal text-muted">{theme.from ? `from Look & Feel · ${theme.layout} layout` : "Studio's own, until the film has a look direction"}</span>
+        <span className="ml-3 inline-flex gap-1 align-middle" aria-hidden="true">{swatches.map(([k, c]) => <span key={k} className="inline-block size-4 border border-line-strong" style={{ background: c }} />)}</span>
+      </summary>
+      <div className="mt-4 flex flex-col gap-3 text-sm">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">{swatches.map(([k, c]) => <li key={k} className="flex items-center gap-2"><span className="inline-block size-4 border border-line-strong" style={{ background: c }} aria-hidden="true" />{k} <span className="text-muted">{c}</span></li>)}</ul>
+        {theme.how.length > 0 && <ul className="list-disc pl-5 text-xs text-muted">{theme.how.map((h, i) => <li key={i}>{h}</li>)}</ul>}
+        <p className="help">
+          The slide images take their colors from the film’s default direction in <Link className="underline" href={`/projects/${projectId}/treatment`}>Look &amp; Feel on the Treatment page</Link>.
+          Label a palette color “background”, “text”, “accent”, “up” or “down” to give it that job; unlabelled colors are assigned by contrast and warmth.
+          Words like “editorial” or “newspaper” in the intention give the left-aligned layout; otherwise the number is centered. You can switch layout per post.
+        </p>
+      </div>
+    </details>
+  );
+}
+
+/** The four slides as images: small previews, and full-size JPEGs to download. Drawn in the browser. */
+function SlideImages({ theme, data, name }: { theme: TickerTheme; data: SlideData; name: string }) {
+  const [layout, setLayout] = useState<TickerLayout>(theme.layout);
+  const [fonts, setFonts] = useState(false);
+  const refs = useRef<(HTMLCanvasElement | null)[]>([]);
+  const t = { ...theme, layout };
+  const key = JSON.stringify([t, data]);
+  useEffect(() => {
+    let live = true;
+    Promise.all(SLIDE_FONTS.map((f) => document.fonts.load(f))).catch(() => null).then(() => { if (live) setFonts(true); });
+    return () => { live = false; };
+  }, []);
+  useEffect(() => {
+    refs.current.forEach((c, i) => {
+      const ctx = c?.getContext("2d");
+      if (!c || !ctx) return;
+      ctx.setTransform(c.width / SLIDE_W, 0, 0, c.height / SLIDE_H, 0, 0);
+      drawSlide(ctx, i, data, t);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, fonts]);
+  function download(i: number) {
+    const c = document.createElement("canvas");
+    c.width = SLIDE_W; c.height = SLIDE_H;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    drawSlide(ctx, i, data, t);
+    c.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `${name}-${i + 1}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, "image/jpeg", 0.93);
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <li key={i} className="flex flex-col gap-1">
+            <canvas ref={(el) => { refs.current[i] = el; }} width={SLIDE_W / 2} height={SLIDE_H / 2} className="aspect-[4/5] w-full border border-line-strong" role="img" aria-label={`Slide ${i + 1}: ${data.texts[i] ?? ""}`} />
+            <button type="button" className="self-start text-[11px] text-accent underline" onClick={() => download(i)}>Download slide {i + 1}</button>
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <button type="button" className="btn min-h-9" onClick={() => [0, 1, 2, 3].forEach((i) => setTimeout(() => download(i), i * 350))}>Download all four (JPEG, 1080 × 1350)</button>
+        <label className="flex items-center gap-2 text-muted">Layout
+          <select className="field min-h-9 w-auto text-sm" value={layout} onChange={(e) => setLayout(e.target.value as TickerLayout)}>
+            <option value="poster">Poster (centered)</option><option value="editorial">Editorial (left-aligned)</option>
+          </select>
+        </label>
+      </div>
+    </div>
   );
 }

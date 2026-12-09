@@ -176,3 +176,53 @@ test("the writer's answer is read as JSON with a meaning; anything else is refus
   assert.equal(readTickerAnswer("{\"meaning\":\"\"}"), null);
   assert.equal(readTickerAnswer("no json"), null);
 });
+
+// ---- The look: slide colors and layout from the film's Look & Feel direction ----
+import { contrast, layoutFor, STUDIO_THEME, tickerTheme } from "../../lib/ticker/look";
+import { fitSize, wrapLines } from "../../lib/ticker/render";
+
+test("no direction, or one without a palette, keeps Studio's own colors", () => {
+  assert.deepEqual(tickerTheme(null), STUDIO_THEME);
+  const t = tickerTheme({ name: "Newsroom", intention: "An editorial, newspaper feel", notes: "", palette: [{ hex: "#112233" }] });
+  assert.equal(t.bg, STUDIO_THEME.bg);
+  assert.equal(t.layout, "editorial");
+  assert.equal(t.from, "Newsroom");
+  assert.match(t.how[0], /one color yet/);
+});
+
+test("unlabelled palette: strongest pair is ground and type, vivid cool is up, vivid warm is down", () => {
+  const t = tickerTheme({ name: "Night desk", intention: "Bold and quiet", notes: "", palette: [{ hex: "#0A1020" }, { hex: "#F2EFE6" }, { hex: "#39C28A" }, { hex: "#E0553A" }, { hex: "#6B7280" }] });
+  assert.deepEqual([t.bg, t.ink, t.up, t.down, t.layout, t.from], ["#0a1020", "#f2efe6", "#39c28a", "#e0553a", "poster", "Night desk"]);
+  assert.ok(["#39c28a", "#e0553a"].includes(t.accent));
+  assert.ok(contrast(t.ink, t.bg) >= 4.5 && contrast(t.soft, t.bg) >= 3);
+  // The same palette with a light intention flips the ground.
+  const light = tickerTheme({ name: "Paper", intention: "Light, like newsprint", notes: "", palette: [{ hex: "#0A1020" }, { hex: "#F2EFE6" }, { hex: "#1B7F5A" }, { hex: "#B5391F" }] });
+  assert.deepEqual([light.bg, light.ink, light.layout], ["#f2efe6", "#0a1020", "editorial"]);
+});
+
+test("labels assign jobs; unreadable type falls back; a palette without warm or cool says so", () => {
+  const t = tickerTheme({ name: "Labelled", intention: "", notes: "", palette: [{ hex: "#101010", label: "Text" }, { hex: "#FFD400", label: "Background yellow" }, { hex: "#0044FF", label: "going up" }, { hex: "#FF2200", label: "Down" }, { hex: "#7A00CC", label: "accent" }] });
+  assert.deepEqual([t.bg, t.ink, t.up, t.down, t.accent], ["#ffd400", "#101010", "#0044ff", "#ff2200", "#7a00cc"]);
+  const faint = tickerTheme({ name: "Faint", intention: "", notes: "", palette: [{ hex: "#777777" }, { hex: "#888888" }, { hex: "#999999" }] });
+  assert.ok(contrast(faint.ink, faint.bg) >= 4.5, "type is readable even when the palette isn't");
+  assert.ok(faint.how.some((h) => /Type: #(f4f3ee|141414)/.test(h)));
+  assert.ok(faint.how.some((h) => /Up and down use the accent/.test(h)));
+  assert.equal(faint.up, faint.accent);
+  assert.equal(layoutFor("A bold poster"), "poster");
+  assert.equal(layoutFor("Dense financial terminal"), "editorial");
+  assert.equal(layoutFor("Bold, minimal", "editorial grid in the notes only"), "poster");
+});
+
+test("slide text wraps to a width and shrinks to fit a number of lines", () => {
+  const measure = (s: string) => s.length * 10;
+  assert.deepEqual(wrapLines(measure, "one two three four", 90), ["one two", "three", "four"]);
+  assert.deepEqual(wrapLines(measure, "a\nb", 90), ["a", "b"]);
+  assert.deepEqual(wrapLines(measure, "supercalifragilistic", 50), ["supercalifragilistic"]);
+  const at = (size: number) => (s: string) => s.length * size * 0.5;
+  assert.deepEqual(fitSize(at, "one two three four", 100, 2, [40, 20, 10]), { size: 20, lines: ["one two", "three four"] });
+  assert.equal(fitSize(at, "one two three four", 20, 1, [40, 20]).lines.length, 1);
+  // A single long word must shrink until it fits the width, not overflow it.
+  assert.equal(fitSize(at, "24.5%", 60, 1, [40, 30, 20]).size, 20);
+  // Lines allowed can depend on the size (a fixed height): nothing is cut off while a smaller size fits.
+  assert.deepEqual(fitSize(at, "aa bb cc dd", 30, (size) => Math.floor(60 / size), [30, 20, 10]), { size: 10, lines: ["aa bb", "cc dd"] });
+});

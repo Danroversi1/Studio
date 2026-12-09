@@ -3,6 +3,7 @@ import { supabaseServer } from "../supabase/server";
 import type { Audience } from "../posts/audience";
 import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type TickerSlide } from "./reading";
 import type { Adapter, Kind, Point, Unit } from "./sources";
+import { tickerTheme, type TickerTheme } from "./look";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
 
@@ -52,9 +53,20 @@ export async function loadConcept(sb: Db, projectId: string): Promise<TickerConc
   return { name: data?.name ?? "", promise: data?.promise ?? "", voice: data?.voice ?? "", follow: data?.follow ?? "" };
 }
 
+/** The film's look for the slide images: its default direction, else an approved one, else the first. */
+export async function loadTheme(sb: Db, projectId: string): Promise<TickerTheme> {
+  const { data } = await sb.from("look_directions").select("name, intention, notes, palette, status, is_default, position").eq("project_id", projectId).neq("status", "archived").order("position").limit(20);
+  const rows = (data ?? []) as { name: string; intention: string | null; notes: string | null; palette: unknown; status: string; is_default: boolean }[];
+  const d = rows.find((r) => r.is_default) ?? rows.find((r) => r.status === "approved") ?? rows[0];
+  if (!d) return tickerTheme(null);
+  const palette = (Array.isArray(d.palette) ? d.palette : []).filter((c): c is { hex: string; label?: string } => !!c && typeof (c as { hex?: unknown }).hex === "string");
+  return tickerTheme({ name: d.name, intention: d.intention ?? "", notes: d.notes ?? "", palette });
+}
+
 export async function getTickerDesk(projectId: string) {
   const sb = await supabaseServer();
-  const [concept, series, { data: posts }, { data: auds }] = await Promise.all([
+  const [theme, concept, series, { data: posts }, { data: auds }] = await Promise.all([
+    loadTheme(sb, projectId),
     loadConcept(sb, projectId),
     loadSeries(sb, projectId),
     sb.from("ticker_posts").select("id, series_id, day, reading, slides, checks, notes, status, version, model, created_at").eq("project_id", projectId).order("created_at", { ascending: false }).limit(40),
@@ -66,5 +78,5 @@ export async function getTickerDesk(projectId: string) {
     return { ...row, reading: readingFor(infoOf(s), points.get(s.id) ?? []) };
   });
   const top = biggestMove(board.filter((b) => !b.paused && b.reading).map((b) => b.reading!));
-  return { concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[] };
+  return { theme, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[] };
 }
