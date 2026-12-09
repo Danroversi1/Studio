@@ -12,6 +12,7 @@ import type { SlideLook, TickerLayout, TickerTheme } from "@/lib/ticker/look";
 import type { SlideInfo } from "@/lib/slide-match";
 import { SlideLookPicker } from "./slide-look";
 import { beginInstagramPost, checkInstagram, publishInstagramPost, uploadInstagramSlide } from "@/app/projects/[projectId]/ticker-publish-actions";
+import { zipStore } from "@/lib/zip-write";
 import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
 import { marketTopics, topicTag, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
 
@@ -545,19 +546,33 @@ function SlideImages({ theme, layout, onLayout, data, name, pending, onEdit, onR
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, fonts]);
-  function download(i: number) {
+  // Downloads are made inside the click, synchronously: a browser lets a page download one file
+  // after an awaited step, then quietly blocks the rest as "automatic downloads".
+  function jpegBytes(i: number): Uint8Array | null {
     const c = document.createElement("canvas");
     c.width = SLIDE_W; c.height = SLIDE_H;
     const ctx = c.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) return null;
     drawSlide(ctx, i, data, t);
-    c.toBlob((blob) => {
-      if (!blob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = `${name}-${i + 1}.jpg`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    }, "image/jpeg", 0.93);
+    const bin = atob(c.toDataURL("image/jpeg", 0.93).split(",")[1] ?? "");
+    const out = new Uint8Array(bin.length);
+    for (let j = 0; j < bin.length; j++) out[j] = bin.charCodeAt(j);
+    return out;
+  }
+  function save(bytes: Uint8Array, type: string, file: string) {
+    const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type }));
+    const a = document.createElement("a");
+    a.href = url; a.download = file;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
+  function download(i: number) {
+    const b = jpegBytes(i);
+    if (b) save(b, "image/jpeg", `${name}-${i + 1}.jpg`);
+  }
+  function downloadAll() {
+    const files = [0, 1, 2, 3].map((i) => ({ name: `${name}-${i + 1}.jpg`, data: jpegBytes(i) })).filter((f): f is { name: string; data: Uint8Array } => !!f.data);
+    if (files.length) save(zipStore(files), "application/zip", `${name}.zip`);
   }
   return (
     <div className="flex flex-col gap-3">
@@ -582,7 +597,7 @@ function SlideImages({ theme, layout, onLayout, data, name, pending, onEdit, onR
         ))}
       </ol>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" className="btn min-h-9" onClick={() => [0, 1, 2, 3].forEach((i) => setTimeout(() => download(i), i * 350))}>Download all four (JPEG, 1080 × 1350)</button>
+        <button type="button" className="btn min-h-9" onClick={downloadAll}>Download all four (ZIP of JPEGs, 1080 × 1350)</button>
         <label className="flex items-center gap-2 text-muted">Layout
           <select className="field min-h-9 w-auto text-sm" value={layout} onChange={(e) => onLayout(e.target.value as TickerLayout)}>
             <option value="poster">Poster (centered)</option><option value="editorial">Editorial (left-aligned)</option>
