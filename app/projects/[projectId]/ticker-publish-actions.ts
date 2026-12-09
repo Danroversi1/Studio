@@ -16,12 +16,29 @@ const fail = (e: { code?: string; message?: string } | null): R => ({ ok: false,
 const touch = (projectId: string) => revalidatePath(`/projects/${projectId}/ticker`);
 const NO_TOKEN = "This server has no Instagram access token yet. Add INSTAGRAM_ACCESS_TOKEN in Vercel, then redeploy.";
 
-/** The address Instagram fetches the images from: this site, as the person is using it. */
-async function siteUrl(): Promise<string> {
+/**
+ * The site address Instagram can fetch the images from. Not every address of this site is
+ * open to the outside (Vercel puts a sign-in wall on some), so each candidate is tried from
+ * here first and the first one that really serves the slide as a JPEG is used.
+ */
+async function openSite(token: string): Promise<string | null> {
   const h = await headers();
   const host = (h.get("x-forwarded-host") ?? h.get("host") ?? "").split(",")[0].trim();
-  if (host && !/^(localhost|127\.|\[::1\])/.test(host)) return `https://${host}`;
-  return (process.env.APP_URL ?? "").replace(/\/+$/, "");
+  const clean = (v: string | undefined | null) => {
+    const t = (v ?? "").trim().replace(/\/+$/, "");
+    if (!t) return "";
+    const url = /^https?:\/\//.test(t) ? t : `https://${t}`;
+    return /^https:\/\/(?!localhost|127\.|\[)[a-z0-9.-]+$/i.test(url) ? url : "";
+  };
+  const candidates = [...new Set([clean(process.env.INSTAGRAM_IMAGE_BASE_URL), clean(process.env.VERCEL_PROJECT_PRODUCTION_URL), clean(process.env.APP_URL), clean(host)].filter(Boolean))];
+  for (const site of candidates) {
+    try {
+      const res = await fetch(`${site}/api/ticker-slide/${token}/1.jpg`, { cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(8000) });
+      const head = new Uint8Array(await res.arrayBuffer()).subarray(0, 3);
+      if (res.status === 200 && (res.headers.get("content-type") ?? "").startsWith("image/jpeg") && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return site;
+    } catch { /* try the next address */ }
+  }
+  return null;
 }
 
 async function linkedAccount(projectId: string): Promise<{ accountId: string; username: string } | null> {
@@ -61,8 +78,6 @@ export async function uploadInstagramSlide(input: { projectId: string; publishId
 
 export async function publishInstagramPost(input: { projectId: string; publishId: string }): Promise<R> {
   if (!igConfigured()) return { ok: false, error: NO_TOKEN };
-  const site = await siteUrl();
-  if (!site) return { ok: false, error: "Studio couldn't work out its own public address, so Instagram can't fetch the images." };
   const sb = await supabaseServer();
   // The person's own rights and the post's state are checked here, by the database.
   const { error } = await sb.rpc("ticker_publish_start", { p_project: input.projectId, p_publish: input.publishId });
@@ -75,6 +90,8 @@ export async function publishInstagramPost(input: { projectId: string; publishId
     if (!pub) throw new IgError("Post not found.");
     const { data: post } = await svc.from("ticker_posts").select("slides").eq("id", pub.post_id).maybeSingle();
     const slides = (post?.slides ?? []) as TickerSlide[];
+    const site = await openSite(pub.token);
+    if (!site) throw new IgError("Instagram couldn't be given the slide images: none of this site's addresses is open to the outside. Nothing was posted.");
     const account = await igAccount(pub.account_id);
     const images = TICKER_ROLES.map((role, i) => ({ url: `${site}/api/ticker-slide/${pub.token}/${i + 1}.jpg`, alt: slides.find((s) => s.role === role)?.text ?? "" }));
     const out = await igPublishCarousel({ accountId: pub.account_id, host: account.host, images, caption: pub.caption });
