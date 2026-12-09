@@ -255,6 +255,25 @@ export async function listSlides(accessToken: string, id: string): Promise<{ id:
   throw new GoogleAccessError(res.status, `Google Slides answered with an error (${res.status}).`);
 }
 
+/** A short-lived address of one slide's picture (Google's own render), asking her to pick the treatment the first time. */
+export async function treatmentSlideImageUrl(cfg: GoogleConfig, fileId: string, slideId: string): Promise<string> {
+  return withFilePermission(cfg, fileId, SLIDES_MIME, "Select your treatment so STUDIO can open it", async (t) => {
+    const res = await fetch(`https://slides.googleapis.com/v1/presentations/${encodeURIComponent(fileId)}/pages/${encodeURIComponent(slideId)}/thumbnail?thumbnailProperties.thumbnailSize=MEDIUM&thumbnailProperties.mimeType=PNG`, {
+      headers: { Authorization: `Bearer ${t}` },
+    });
+    if (res.ok) {
+      const url = ((await res.json()) as { contentUrl?: string }).contentUrl;
+      if (url) return url;
+      throw new GoogleAccessError(502, "Google didn't return the slide's picture.");
+    }
+    const text = await res.text().catch(() => "");
+    if (res.status === 401) token = null;
+    if (/SERVICE_DISABLED|has not been used|is disabled|accessNotConfigured/i.test(text)) throw new SlidesApiOffError("The Google Slides API needs to be switched on for STUDIO.");
+    if (res.status === 404 || res.status === 403 || res.status === 401) throw new GoogleAccessError(res.status, "STUDIO doesn't have permission to open that file yet.");
+    throw new GoogleAccessError(res.status, `Google Slides answered with an error (${res.status}).`);
+  });
+}
+
 /** The treatment's slides, asking her to pick it the first time. */
 export async function treatmentSlides(cfg: GoogleConfig, fileId: string): Promise<{ id: string; text: string }[]> {
   return withFilePermission(cfg, fileId, SLIDES_MIME, "Select your treatment so STUDIO can open it", (t) => listSlides(t, fileId));

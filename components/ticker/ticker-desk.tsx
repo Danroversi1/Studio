@@ -4,11 +4,13 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, saveTickerConcept, searchMarkets, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
+import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import type { BoardRow, TickerConcept, TickerPostRow } from "@/lib/ticker/data";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
-import type { TickerLayout, TickerTheme } from "@/lib/ticker/look";
+import type { SlideLook, TickerLayout, TickerTheme } from "@/lib/ticker/look";
+import type { SlideInfo } from "@/lib/slide-match";
+import { SlideLookPicker } from "./slide-look";
 import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
 import { MARKET_TAGS, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
 
@@ -34,8 +36,9 @@ function Spark({ values, className }: { values: number[]; className?: string }) 
 }
 
 
-export function TickerDesk({ projectId, canEdit, aiReady, theme, concept, board, topId, posts, audiences }: {
-  projectId: string; canEdit: boolean; aiReady: boolean; theme: TickerTheme; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
+export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbVoice, kbCount, concept, board, topId, posts, audiences }: {
+  projectId: string; canEdit: boolean; aiReady: boolean; theme: TickerTheme; look: SlideLook | null; deck: { fileId: string; slides: SlideInfo[] | null } | null;
+  kbVoice: boolean; kbCount: number; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -51,8 +54,8 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, concept, board,
   return (
     <div className="flex flex-col gap-8">
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm ${msg.kind === "error" ? "text-danger" : "text-ok"}`}>{msg.text}</p>}
-      <Concept projectId={projectId} canEdit={canEdit} concept={concept} pending={pending} run={run} />
-      <LookLine projectId={projectId} theme={theme} />
+      <Concept projectId={projectId} canEdit={canEdit} concept={concept} kbVoice={kbVoice} kbCount={kbCount} pending={pending} run={run} />
+      <LookLine projectId={projectId} canEdit={canEdit} theme={theme} look={look} deck={deck} pending={pending} run={run} />
 
       <section className="flex flex-col gap-3" aria-labelledby="board-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -117,7 +120,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, concept, board,
   );
 }
 
-function Concept({ projectId, canEdit, concept, pending, run }: { projectId: string; canEdit: boolean; concept: TickerConcept; pending: boolean; run: Run }) {
+function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }: { projectId: string; canEdit: boolean; concept: TickerConcept; kbVoice: boolean; kbCount: number; pending: boolean; run: Run }) {
   const [c, setC] = useState(concept);
   const set = (k: keyof TickerConcept) => (e: { target: { value: string } }) => setC((x) => ({ ...x, [k]: e.target.value }));
   const dirty = (Object.keys(c) as (keyof TickerConcept)[]).some((k) => c[k] !== concept[k]);
@@ -133,6 +136,16 @@ function Concept({ projectId, canEdit, concept, pending, run }: { projectId: str
           <textarea className="field min-h-16 text-sm" maxLength={400} value={c.promise} onChange={set("promise")} disabled={!canEdit} /></label>
         <label className="flex flex-col md:col-span-2"><span className="label">Voice notes for the one written line (there is no narrator; Studio enforces that)</span>
           <textarea className="field min-h-28 text-sm" maxLength={3000} value={c.voice} onChange={set("voice")} disabled={!canEdit} /></label>
+        <div className="flex flex-col gap-1 md:col-span-2">
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" className="mt-1" checked={kbVoice} disabled={!canEdit || pending} onChange={(e) => { const on = e.target.checked; run(() => setTickerKbVoice({ projectId, on })); }} />
+            <span>Take the tone from this film&apos;s Knowledge Base too</span>
+          </label>
+          <p className="help">
+            The writer reads a few items from the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in it yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} now; up to six are read, the ones with the most writing first`}) to pick up
+            its vocabulary and register. Tone only: no fact, figure, name or claim is taken from them, and your voice notes win where the two differ.
+          </p>
+        </div>
       </div>
       {canEdit && <button type="button" className="btn-primary mt-4 min-h-9" disabled={pending || !dirty} onClick={() => run(() => saveTickerConcept({ projectId, ...c }))}>Save concept</button>}
     </details>
@@ -228,7 +241,7 @@ function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { 
     <article className={`panel flex flex-col gap-4 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-medium">{title}</h3>
-        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""} · {ago(post.created_at)}</span>
+        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.kb_tone ? " · tone from the Knowledge Base" : ""} · {ago(post.created_at)}</span>
       </div>
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
         data={{ feed: post.notes.feed ?? "", source: r.series.source_name, day: fmtDay(post.day), change: r.change, spark: r.spark, texts: texts.slice(0, TICKER_ROLES.length) }} />
@@ -283,21 +296,38 @@ function TickerCard({ projectId, theme, canEdit, post, title, pending, run }: { 
 }
 
 /** Which look the slide images use, and how each color was chosen. */
-function LookLine({ projectId, theme }: { projectId: string; theme: TickerTheme }) {
+function LookLine({ projectId, canEdit, theme, look, deck, pending, run }: {
+  projectId: string; canEdit: boolean; theme: TickerTheme; look: SlideLook | null; deck: { fileId: string; slides: SlideInfo[] | null } | null; pending: boolean; run: Run;
+}) {
+  const [picking, setPicking] = useState(false);
   const swatches: [string, string][] = [["Ground", theme.bg], ["Type", theme.ink], ["Accent", theme.accent], ["Up", theme.up], ["Down", theme.down]];
+  const fromSlide = theme.source === "slide";
   return (
     <details className="panel p-5">
       <summary className="cursor-pointer font-medium">The look{theme.from ? `: ${theme.from}` : ""}{" "}
-        <span className="text-sm font-normal text-muted">{theme.from ? `from Look & Feel · ${theme.layout} layout` : "Studio's own, until the film has a look direction"}</span>
+        <span className="text-sm font-normal text-muted">{fromSlide ? `from your treatment · ${theme.layout} layout` : theme.from ? `from Look & Feel · ${theme.layout} layout` : deck ? "Studio's own, until you pick a slide of your treatment" : "Studio's own, until the film has a treatment or a look direction"}</span>
         <span className="ml-3 inline-flex gap-1 align-middle" aria-hidden="true">{swatches.map(([k, c]) => <span key={k} className="inline-block size-4 border border-line-strong" style={{ background: c }} />)}</span>
       </summary>
       <div className="mt-4 flex flex-col gap-3 text-sm">
         <ul className="flex flex-wrap gap-x-5 gap-y-1">{swatches.map(([k, c]) => <li key={k} className="flex items-center gap-2"><span className="inline-block size-4 border border-line-strong" style={{ background: c }} aria-hidden="true" />{k} <span className="text-muted">{c}</span></li>)}</ul>
         {theme.how.length > 0 && <ul className="list-disc pl-5 text-xs text-muted">{theme.how.map((h, i) => <li key={i}>{h}</li>)}</ul>}
+        {canEdit && (deck ? (
+          <div className="flex flex-col gap-3 border-t border-line pt-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" className={picking ? "btn min-h-9" : "btn-primary min-h-9"} onClick={() => setPicking((p) => !p)}>{picking ? "Close" : look ? "Pick a different slide" : "Pick a slide of your treatment"}</button>
+              {look && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => setTickerLook({ projectId, look: null }), () => setPicking(false))}>Stop using the slide</button>}
+            </div>
+            {picking && <SlideLookPicker projectId={projectId} fileId={deck.fileId} slides={deck.slides} current={look} pending={pending}
+              onPick={(l) => run(() => setTickerLook({ projectId, look: l }), () => setPicking(false))} />}
+          </div>
+        ) : (
+          <p className="help border-t border-line pt-3">To take the look from your treatment, link a Google Slides treatment on the <Link className="underline" href={`/projects/${projectId}/treatment`}>Treatment page</Link>. Then pick one of its slides here.</p>
+        ))}
         <p className="help">
-          The slide images take their colors from the film’s default direction in <Link className="underline" href={`/projects/${projectId}/treatment`}>Look &amp; Feel on the Treatment page</Link>.
-          Label a palette color “background”, “text”, “accent”, “up” or “down” to give it that job; unlabelled colors are assigned by contrast and warmth.
-          Words like “editorial” or “newspaper” in the intention give the left-aligned layout; otherwise the number is centered. You can switch layout per post.
+          {fromSlide ? "The slide images take their colors from the treatment slide you picked. " : "Pick a slide of your treatment and the slide images take its colors. "}
+          Without a slide, they follow the film’s default direction in <Link className="underline" href={`/projects/${projectId}/treatment`}>Look &amp; Feel on the Treatment page</Link>:
+          label a palette color “background”, “text”, “accent”, “up” or “down” to give it that job, and words like “editorial” or “newspaper” in the intention give the left-aligned layout.
+          You can switch layout per post.
         </p>
       </div>
     </details>

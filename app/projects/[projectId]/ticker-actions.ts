@@ -9,7 +9,8 @@ import { aiConfigured } from "@/lib/ai/configured";
 import { friendlyError } from "@/lib/errors";
 import { supabaseServer } from "@/lib/supabase/server";
 import type { Audience } from "@/lib/posts/audience";
-import { infoOf, loadConcept, loadPoints, loadSeries } from "@/lib/ticker/data";
+import { infoOf, loadConcept, loadKbTone, loadPoints, loadSeries, loadTickerExtras } from "@/lib/ticker/data";
+import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
 import { buildCaption, checkTicker, readingFor, TICKER_ROLES, type Reading, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
 import { runTicker } from "@/lib/ticker/run";
@@ -26,6 +27,26 @@ export async function saveTickerConcept(input: { projectId: string; name: string
   if (error) return fail(error);
   touch(input.projectId);
   return { ok: true, note: "Concept saved. New drafts will follow it." };
+}
+
+/** Use one slide of the treatment as the look of the slide images (null goes back to Look & Feel). */
+export async function setTickerLook(input: { projectId: string; look: SlideLook | null }): Promise<R> {
+  const look = input.look ? cleanSlideLook(input.look) : null;
+  if (input.look && !look) return { ok: false, error: "Studio couldn't read enough colors from that slide. Choose another slide." };
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("ticker_look_set", { p_project: input.projectId, p_look: look });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: look ? `Slide ${look.slide} is now the look. Every slide image below is redrawn in its colors.` : "Back to the film's Look & Feel." };
+}
+
+/** Whether the one written line takes its tone from the film's Knowledge Base. */
+export async function setTickerKbVoice(input: { projectId: string; on: boolean }): Promise<R> {
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("ticker_kb_voice_set", { p_project: input.projectId, p_on: input.on });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: input.on ? "New drafts will take their tone from the Knowledge Base (tone only, no facts)." : "New drafts won't read the Knowledge Base." };
 }
 
 /** Open markets under a topic, for choosing from. No model; nothing is saved. */
@@ -99,9 +120,10 @@ export async function writeTicker(input: { projectId: string; seriesId: string; 
     const { data: au } = await sb.from("post_audiences").select("id, name, profile").eq("id", input.audienceId).eq("project_id", input.projectId).is("archived_at", null).maybeSingle();
     audience = (au as Audience | null) ?? null;
   }
+  const tone = (await loadTickerExtras(sb, input.projectId)).kbVoice ? await loadKbTone(sb, input.projectId) : [];
   const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: series.id, p_day: reading.day });
   if (error) return fail(error);
-  const r = await runTicker(String(runId), { reading, concept, audience, today: today() });
+  const r = await runTicker(String(runId), { reading, concept, audience, today: today(), tone });
   touch(input.projectId);
   return r.ok ? { ok: true, id: r.postId, note: "Draft ready. Read the checks, edit the line, then approve." } : { ok: false, error: r.error };
 }

@@ -12,8 +12,34 @@ export interface LookInput { name: string; intention: string; notes: string; pal
 export type TickerLayout = "poster" | "editorial";
 export interface TickerTheme {
   bg: string; ink: string; soft: string; line: string; accent: string; up: string; down: string;
-  layout: TickerLayout; /** The direction it came from (null = Studio's own look). */ from: string | null; /** How each choice was made, for the desk. */ how: string[];
+  layout: TickerLayout; /** The direction or treatment slide it came from (null = Studio's own look). */ from: string | null; /** How each choice was made, for the desk. */ how: string[];
+  /** Where the look came from: a treatment slide she picked, or a Look & Feel direction. */ source?: "slide" | "direction";
 }
+
+/** One slide of the treatment, picked as the ticker's look, and the colors read from it. */
+export interface SlideLook { file_id: string; slide: number; slide_id: string | null; palette: { hex: string; label?: string }[] }
+
+/** A saved slide look, or null when it isn't one (or has under two colors). */
+export function cleanSlideLook(raw: unknown): SlideLook | null {
+  const r = raw as Partial<SlideLook> | null;
+  if (!r || typeof r !== "object" || typeof r.file_id !== "string" || !/^[A-Za-z0-9_-]{10,200}$/.test(r.file_id)) return null;
+  const slide = Number(r.slide);
+  if (!Number.isInteger(slide) || slide < 1 || slide > 999) return null;
+  const palette = (Array.isArray(r.palette) ? r.palette : []).filter((c): c is { hex: string; label?: string } => !!c && typeof c.hex === "string" && /^#[0-9a-f]{6}$/i.test(c.hex))
+    .map((c) => (typeof c.label === "string" && c.label ? { hex: c.hex.toLowerCase(), label: c.label.slice(0, 40) } : { hex: c.hex.toLowerCase() }));
+  if (palette.length < 2) return null;
+  return { file_id: r.file_id, slide, slide_id: typeof r.slide_id === "string" && /^[A-Za-z0-9_.-]{1,100}$/.test(r.slide_id) ? r.slide_id : null, palette: palette.slice(0, 12) };
+}
+
+/** The colors read from a slide, largest area first, as a palette: the color that covers the
+ *  most of the slide is its ground, so the ticker's slides sit on the same ground. */
+export function slidePalette(hexes: string[]): { hex: string; label?: string }[] {
+  const seen = [...new Set(hexes.filter((h) => /^#[0-9a-f]{6}$/i.test(h)).map((h) => h.toLowerCase()))].slice(0, 12);
+  return seen.map((hex, i) => (i === 0 ? { hex, label: "background" } : { hex }));
+}
+
+/** The slide look as the input the theme is built from. */
+export const slideLookInput = (l: SlideLook): LookInput => ({ name: `Treatment slide ${l.slide}`, intention: "", notes: "", palette: l.palette });
 
 export const STUDIO_THEME: TickerTheme = { bg: "#0b0d0b", ink: "#e9ebe6", soft: "#979b91", line: "#2a2e29", accent: "#b8c7b0", up: "#8fc29a", down: "#e07a4f", layout: "poster", from: null, how: [] };
 

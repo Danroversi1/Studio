@@ -59,3 +59,19 @@ export function splitDocExport<T extends { name: string }>(entries: T[]) {
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   return { html, images };
 }
+
+/** Google's own host for file content (slide pictures, thumbnails). */
+export const googleContentHost = (host: string) => /^[a-z0-9-]+\.googleusercontent\.com$/.test(host);
+
+/** Where one slide's picture is fetched from: Google's PNG export of that slide (decks shared by
+ *  link), or `src`, a picture address Google itself handed out. Null for anything else. */
+export function slideImageSource(file: string, slide: string, src: string | null): string | null {
+  if (!new RegExp(`^${ID}$`).test(file)) return null;
+  if (src) {
+    try {
+      const u = new URL(src);
+      return u.protocol === "https:" && googleContentHost(u.hostname) && !u.username && !u.port ? u.toString() : null;
+    } catch { return null; }
+  }
+  return /^[A-Za-z0-9_.-]{1,100}$/.test(slide) ? `https://docs.google.com/presentation/d/${file}/export/png?id=${file}&pageid=${encodeURIComponent(slide)}` : null;
+}

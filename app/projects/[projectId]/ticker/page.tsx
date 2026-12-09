@@ -23,11 +23,11 @@ export default async function TickerPage({ params }: { params: Promise<{ project
         <p className="max-w-3xl text-muted">
           One real number a day, with no character and no narrator. Studio reads each number from its public source, builds the
           slides that carry the facts, and asks for one written line on what it could mean. Studio checks every draft; you edit
-          and approve, then download the four slide images. Their colors and layout come from the film's Look &amp; Feel on the Treatment
-          page. Nothing is posted or scheduled for you.
+          and approve, then download the four slide images. Their colors come from the slide of your treatment you pick under
+          &ldquo;The look&rdquo; (or the film's Look &amp; Feel). Nothing is posted or scheduled for you.
         </p>
       </header>
-      <TickerDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} theme={desk.theme} concept={desk.concept} board={desk.board} topId={desk.topId}
+      <TickerDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} theme={desk.theme} look={desk.look} deck={desk.deck} kbVoice={desk.kbVoice} kbCount={desk.kbCount} concept={desk.concept} board={desk.board} topId={desk.topId}
         posts={desk.posts} audiences={desk.audiences} />
     </div>
   );

@@ -64,7 +64,31 @@ update public.ticker_series set last_attempt_at = now() where id = tests.v('s1')
 :as_dir
 select tests.throws(format($q$select public.ticker_refresh_check(%L)$q$, tests.v('TK')), 'PT409', 'a refresh at most once a minute');
 
+-- The look from one treatment slide, and the Knowledge Base as a tone reference.
+select tests.put('tk_story', public.create_entity(tests.v('TK'), 'character', 'Ticker anchor', '{"summary":"x"}'));
+select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DECKDECKDECK123","slide":3,"slide_id":"p7","palette":[{"hex":"#101010"},{"hex":"#fafafa"}]}')$q$, tests.v('TK')), '22023', 'a slide look needs the deck linked to the film');
+select public.add_reference(tests.v('tk_story'), 'https://docs.google.com/presentation/d/DECKDECKDECK123/edit', 'Director treatment', 'Director (own work)', 'Director treatment', 'permission_granted');
+select public.ticker_look_set(tests.v('TK'), '{"file_id":"DECKDECKDECK123","slide":3,"slide_id":"p7","palette":[{"hex":"#101010","label":"background"},{"hex":"#FAFAFA"}],"extra":"dropped"}');
+select tests.ok((select look = '{"file_id":"DECKDECKDECK123","slide":3,"slide_id":"p7","palette":[{"hex":"#101010","label":"background"},{"hex":"#fafafa"}]}'::jsonb
+  and name = 'AI Futures Daily' from public.ticker_settings where project_id = tests.v('TK')), 'slide look saved (cleaned), concept untouched');
+select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DECKDECKDECK123","slide":0,"palette":[{"hex":"#101010"},{"hex":"#fafafa"}]}')$q$, tests.v('TK')), '22023', 'slide numbers start at 1');
+select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DECKDECKDECK123","slide":2,"palette":[{"hex":"#101010"}]}')$q$, tests.v('TK')), '22023', 'a look needs two colors');
+select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DECKDECKDECK123","slide":2,"palette":[{"hex":"red"},{"hex":"#fafafa"}]}')$q$, tests.v('TK')), '22023', 'colors must be hex');
+select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DECKDECKDECK123","slide":2,"palette":"x"}')$q$, tests.v('TK')), '22023', 'a palette must be a list');
+select tests.throws(format($q$update public.ticker_settings set look = null where project_id = %L$q$, tests.v('TK')), '42501', 'no direct writes to the look');
+select public.ticker_kb_voice_set(tests.v('TK'), true);
+select tests.ok((select kb_voice and look is not null from public.ticker_settings where project_id = tests.v('TK')), 'Knowledge Base tone on, look kept');
+select public.ticker_settings_save(tests.v('TK'), 'AI Futures Daily', 'One number a day.', 'Plain.', 'Follow.');
+select tests.ok((select kb_voice and look ->> 'slide' = '3' from public.ticker_settings where project_id = tests.v('TK')), 'saving the concept keeps the look and the tone switch');
+select public.ticker_look_set(tests.v('TK'), null);
+select tests.ok((select look is null and kb_voice from public.ticker_settings where project_id = tests.v('TK')), 'slide look cleared');
+select tests.put('TK2', public.create_project('Ticker film 2', 'x'));
+select public.ticker_kb_voice_set(tests.v('TK2'), true);
+select tests.ok((select kb_voice and name = '' from public.ticker_settings where project_id = tests.v('TK2')), 'the tone switch works before a concept is saved');
+
 :as_outsider
+select tests.throws(format($q$select public.ticker_look_set(%L, null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the look');
+select tests.throws(format($q$select public.ticker_kb_voice_set(%L, false)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the tone switch');
 select tests.ok((select count(*) from public.ticker_series where project_id = tests.v('TK')) = 0 and (select count(*) from public.ticker_posts where project_id = tests.v('TK')) = 0
   and (select count(*) from public.ticker_points where project_id = tests.v('TK')) = 0 and (select count(*) from public.ticker_settings where project_id = tests.v('TK')) = 0, 'outsiders see nothing');
 select tests.throws(format($q$select public.ticker_series_add(%L, 'signal', 'npm', 'openai', 'openai downloads', 'count', 'npm', null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t add numbers');

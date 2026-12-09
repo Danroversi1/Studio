@@ -226,3 +226,59 @@ test("slide text wraps to a width and shrinks to fit a number of lines", () => {
   // Lines allowed can depend on the size (a fixed height): nothing is cut off while a smaller size fits.
   assert.deepEqual(fitSize(at, "aa bb cc dd", 30, (size) => Math.floor(60 / size), [30, 20, 10]), { size: 10, lines: ["aa bb", "cc dd"] });
 });
+
+// ---- The look from one treatment slide, and the Knowledge Base as a tone reference ----
+import { cleanSlideLook, slideLookInput, slidePalette } from "../../lib/ticker/look";
+import { kbTone } from "../../lib/ticker/data";
+import { slideImageSource } from "../../lib/google/links";
+
+test("a picked slide's colors become the look: the color covering the most is the ground", () => {
+  // A mostly white slide with a navy title and an orange picture.
+  const palette = slidePalette(["#F7F5F0", "#10203A", "#E8632C", "#f7f5f0", "nope"]);
+  assert.deepEqual(palette, [{ hex: "#f7f5f0", label: "background" }, { hex: "#10203a" }, { hex: "#e8632c" }]);
+  const look = cleanSlideLook({ file_id: "1JlPFVu300GPxys0UbWYc_gWV5UlH", slide: 4, slide_id: "g2f_0_12", palette });
+  assert.ok(look);
+  const t = tickerTheme(slideLookInput(look!));
+  assert.deepEqual([t.bg, t.ink, t.from, t.layout], ["#f7f5f0", "#10203a", "Treatment slide 4", "poster"]);
+  assert.equal(t.down, "#e8632c");
+  assert.ok(contrast(t.ink, t.bg) >= 4.5);
+  // A dark slide keeps a dark ground.
+  const dark = tickerTheme(slideLookInput(cleanSlideLook({ file_id: "1JlPFVu300GPxys0UbWYc_gWV5UlH", slide: 2, palette: slidePalette(["#0b0f14", "#d9e2ec", "#3fb6a8"]) })!));
+  assert.deepEqual([dark.bg, dark.ink, dark.up], ["#0b0f14", "#d9e2ec", "#3fb6a8"]);
+});
+
+test("a saved slide look is refused unless it names a deck, a slide and two colors", () => {
+  const ok = { file_id: "1JlPFVu300GPxys0UbWYc_gWV5UlH", slide: 3, slide_id: "p7", palette: [{ hex: "#000000" }, { hex: "#FFFFFF", label: "x".repeat(60) }] };
+  assert.deepEqual(cleanSlideLook(ok), { file_id: ok.file_id, slide: 3, slide_id: "p7", palette: [{ hex: "#000000" }, { hex: "#ffffff", label: "x".repeat(40) }] });
+  assert.equal(cleanSlideLook({ ...ok, slide_id: "bad id!" })?.slide_id, null);
+  for (const bad of [null, "x", { ...ok, file_id: "short" }, { ...ok, slide: 0 }, { ...ok, slide: 2.5 }, { ...ok, palette: [{ hex: "#000000" }] }, { ...ok, palette: [{ hex: "red" }, { hex: "#12345" }] }]) {
+    assert.equal(cleanSlideLook(bad), null);
+  }
+});
+
+test("a slide's picture is only fetched from Google", () => {
+  const file = "1JlPFVu300GPxys0UbWYc_gWV5UlH";
+  assert.equal(slideImageSource(file, "g2f_0_12", null), `https://docs.google.com/presentation/d/${file}/export/png?id=${file}&pageid=g2f_0_12`);
+  assert.equal(slideImageSource(file, "", "https://lh7-us.googleusercontent.com/slidesz/abc=s800"), "https://lh7-us.googleusercontent.com/slidesz/abc=s800");
+  for (const src of ["http://lh3.googleusercontent.com/x", "https://googleusercontent.com.evil.example/x", "https://evil.example/?u=lh3.googleusercontent.com", "https://user@lh3.googleusercontent.com/x", "https://lh3.googleusercontent.com:8443/x", "not a url"]) {
+    assert.equal(slideImageSource(file, "p1", src), null, src);
+  }
+  assert.equal(slideImageSource("../etc", "p1", null), null);
+  assert.equal(slideImageSource(file, "p1/../../x", null), null);
+  assert.equal(slideImageSource(file, "", null), null);
+});
+
+test("Knowledge Base tone: a few items, the ones with writing first, each cut short", () => {
+  const items = [
+    { title: "Headline only", content: "" },
+    { title: "  Field   notes ", content: "x".repeat(900), director_note: "Keep it dry." },
+    { title: null, content: null },
+    { title: "Essay", content: "A long   essay about power and access. ".repeat(10) },
+  ];
+  const t = kbTone(items, 2, 120);
+  assert.deepEqual(t.map((i) => i.title), ["Field notes", "Essay"]);
+  assert.ok(t[0].text.startsWith("Keep it dry. xxx") && t[0].text.length === 120);
+  assert.ok(!/\s{2,}/.test(t[1].text));
+  assert.deepEqual(kbTone(items).map((i) => i.title), ["Field notes", "Essay", "Headline only"]);
+  assert.deepEqual(kbTone([]), []);
+});
