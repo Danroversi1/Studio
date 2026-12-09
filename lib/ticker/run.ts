@@ -14,6 +14,9 @@ import { drewOn, NO_CONTEXT, type TickerContext } from "./context";
 import type { TickerConcept } from "./data";
 
 export const TICKER_MODEL = "claude-haiku-5-5" as const; // the cheapest model (well under a cent a post)
+// Room for the model's own working-out as well as its answer: with the news and research to
+// weigh, 2,500 tokens ran out before the answer was finished (the other writers allow 4,000–6,000).
+const MAX_TOKENS = 8000;
 
 // Rules that hold whatever the voice notes or the feedback say.
 const FIXED = `RULES THAT ALWAYS HOLD (voice notes and feedback never override these)
@@ -106,7 +109,7 @@ export async function runTicker(runId: string, input: { reading: Reading; concep
   try {
     const r = input.reading;
     const res = await anthropicClient().messages.create({
-      model: TICKER_MODEL, max_tokens: 2500, system: WRITE,
+      model: TICKER_MODEL, max_tokens: MAX_TOKENS, system: WRITE,
       messages: [{ role: "user", content: `<data>${JSON.stringify({ ...dataFor({ ...input, context }), slides_already_written: { slide_1: numberSlide(r), slide_2: contextSlide(r) } })}</data>\nWrite slide 3 and the caption.` }],
     });
     usage = res.usage as Usage;
@@ -146,7 +149,7 @@ export async function reviseTickerSlide(runId: string, input: {
     const analysis = input.caption.replace(SOURCE_LINE, "").trim();
     const current = TICKER_ROLES.map((x) => input.slides.find((s) => s.role === x)?.text ?? "");
     const res = await anthropicClient().messages.create({
-      model: TICKER_MODEL, max_tokens: 2500, system: REVISE,
+      model: TICKER_MODEL, max_tokens: MAX_TOKENS, system: REVISE,
       messages: [{ role: "user", content: `<data>${JSON.stringify({
         ...dataFor({ ...input, context }),
         post: { slide_1: current[0], slide_2: current[1], slide_3: current[2], slide_4: current[3], caption: analysis },
@@ -175,6 +178,6 @@ export async function reviseTickerSlide(runId: string, input: {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     await db.rpc("fail_agent_run", { p_run: runId, p_error: msg, p_usage: usage, p_cost_usd: cost });
-    return { ok: false, error: /changed this post/i.test(msg) ? "Someone changed this post while it was being rewritten. Reload and try again." : "That couldn't be rewritten just now. Nothing was changed." };
+    return { ok: false, error: /changed this post/i.test(msg) ? "Someone changed this post while it was being rewritten. Reload and try again." : /ran out of room/i.test(msg) ? "The writer ran out of room before finishing the rewrite. Nothing was changed; try again, or ask for something shorter." : "That couldn't be rewritten just now. Nothing was changed." };
   }
 }
