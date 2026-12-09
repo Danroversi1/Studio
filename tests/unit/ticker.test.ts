@@ -404,3 +404,10 @@ test("the World topic a number feeds is its subject as a person would type it", 
   assert.equal(topic("Hacker News stories mentioning “AI agents” in the last 24 hours"), "AI agents");
   assert.equal(topic("daily downloads of something"), "", "a label that names nothing follows nothing");
 });
+
+import { MARKET_TAGS as TOPICS } from "../../lib/ticker/sources";
+test("market topics: Polymarket's own tags, or a word to search where it has none", () => {
+  for (const [slug, label] of [["sports", "Sports"], ["anthropic", "Anthropic"], ["compute", "Computing"], ["quantum", "Quantum"], ["search-fusion", "Fusion"]]) assert.ok(TOPICS.some(([x, l]) => x === slug && l === label), label);
+  assert.ok(TOPICS.every(([slug]) => /^[a-z0-9-]{2,40}$/.test(slug)));
+  assert.match(URLS.search("fusion"), /public-search\?q=fusion&/);
+});
