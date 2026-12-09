@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ADAPTERS, cleanRef, marketAllowed, pageFor, parseEvents, parseHistory, parseHn, parseMarket, parseNpm, parsePypi, SIGNAL_PRESETS, URLS } from "../../lib/ticker/sources";
+import { ADAPTERS, cleanRef, marketAllowed, MARKET_TAGS, pageFor, parseEvents, parseHistory, parseHn, parseMarket, parseNpm, parsePypi, SIGNAL_PRESETS, URLS } from "../../lib/ticker/sources";
 import { assembleTicker, biggestMove, blocked, buildCaption, checkTicker, contextSlide, fmt, moveLine, numberSlide, readingFor, readTickerAnswer, tickerText, type SeriesInfo } from "../../lib/ticker/reading";
 
 // Shapes copied from the live services (2026-12-08), trimmed.
@@ -281,4 +281,10 @@ test("Knowledge Base tone: a few items, the ones with writing first, each cut sh
   assert.ok(!/\s{2,}/.test(t[1].text));
   assert.deepEqual(kbTone(items).map((i) => i.title), ["Field notes", "Essay", "Headline only"]);
   assert.deepEqual(kbTone([]), []);
+});
+
+test("sports is a market topic, under the same limits as the others", () => {
+  assert.ok(MARKET_TAGS.some(([slug, label]) => slug === "sports" && label === "Sports"));
+  assert.ok(MARKET_TAGS.every(([slug]) => /^[a-z0-9-]{2,40}$/.test(slug)));
+  for (const q of ["Will the Chiefs win the Super Bowl?", "Will Arsenal win the Premier League?", "Will Alcaraz win Wimbledon?"]) assert.equal(marketAllowed(q), true, q);
 });
