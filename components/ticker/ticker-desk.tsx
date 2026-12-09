@@ -143,7 +143,7 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
             <span>Respond to this film&apos;s World feed and Knowledge Base</span>
           </label>
           <p className="help">
-            Besides the number and these voice notes, the writer reads recent reports from the <Link className="underline" href={`/projects/${projectId}/world`}>World feed</Link> that share the number&apos;s subject (the last three weeks)
+            Besides the number and these voice notes, the writer searches the news for the number&apos;s subject (the last week) and reads recent reports from the <Link className="underline" href={`/projects/${projectId}/world`}>World feed</Link> that share the number&apos;s subject (the last three weeks)
             and passages from the research in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in either yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} across both now`}).
             The line reads the number in that light and names a report it leans on; each post lists what it drew on. Figures still come only from the reading.
           </p>
@@ -243,7 +243,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
     <article className={`panel flex flex-col gap-4 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-medium">{title}</h3>
-        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.context ? ` · read ${post.notes.context.world} World report${post.notes.context.world === 1 ? "" : "s"}, ${post.notes.context.knowledge} Knowledge Base passage${post.notes.context.knowledge === 1 ? "" : "s"}` : ""} · {ago(post.created_at)}</span>
+        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.context ? ` · read ${post.notes.context.world} report${post.notes.context.world === 1 ? "" : "s"}, ${post.notes.context.knowledge} Knowledge Base passage${post.notes.context.knowledge === 1 ? "" : "s"}` : ""} · {ago(post.created_at)}</span>
       </div>
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
         pending={pending} onRegenerate={canEdit && aiReady && !editing ? (i, feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: i, feedback, version: post.version }), done) : undefined}
@@ -267,7 +267,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
         </ol>
       </div>
       <div className="flex flex-col gap-1 text-sm">
-        <span className="eyebrow text-[11px]">Caption</span>
+        <CaptionHead pending={pending} onRegenerate={canEdit && aiReady && !editing ? (feedback, done) => run(() => regenerateTickerSlide({ projectId, postId: post.id, slide: TICKER_ROLES.length, feedback, version: post.version }), done) : undefined} />
         {editing ? <textarea className="field min-h-28 text-sm" value={texts[cap]} maxLength={2200} onChange={(e) => setTexts((t) => t.map((x, j) => (j === cap ? e.target.value : x)))} aria-label="Caption" />
           : <p className="whitespace-pre-wrap text-soft">{texts[cap]}</p>}
       </div>
@@ -302,9 +302,29 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
             {post.status !== "draft" && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => decideTicker({ projectId, postId: post.id, status: "draft" }))}>Back to draft</button>}
           </>
         ))}
-        {post.model && <span className="text-[11px] text-muted">Slides 1–2 from the reading; slide 3 written with {/haiku/i.test(post.model) ? "Claude Haiku" : post.model}. “Regenerate…” under a slide rewrites it from your feedback.</span>}
+        {post.model && <span className="text-[11px] text-muted">Slides 1–2 from the reading; slide 3 and the caption written with {/haiku/i.test(post.model) ? "Claude Haiku" : post.model}. “Regenerate…” under a slide or beside the caption rewrites it from your feedback.</span>}
       </div>
     </article>
+  );
+}
+
+/** The caption's label, with a field to regenerate it from feedback. */
+function CaptionHead({ pending, onRegenerate }: { pending: boolean; onRegenerate?: (feedback: string, done: () => void) => void }) {
+  const [open, setOpen] = useState(false);
+  const [note, setNote] = useState("");
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex flex-wrap items-center gap-x-3">
+        <span className="eyebrow text-[11px]">Caption</span>
+        {onRegenerate && <button type="button" className="text-[11px] text-accent underline" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Regenerate…"}</button>}
+      </div>
+      {onRegenerate && open && (
+        <div className="flex flex-col gap-1">
+          <textarea className="field min-h-20 text-xs" maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Go deeper on the second report; end on what to watch next" aria-label="Feedback for the caption" />
+          <button type="button" className="btn-primary min-h-8 self-start px-2 text-xs" disabled={pending || note.trim().length < 3} onClick={() => onRegenerate(note, () => { setNote(""); setOpen(false); })}>{pending ? "Working…" : "Regenerate caption"}</button>
+        </div>
+      )}
+    </div>
   );
 }
 

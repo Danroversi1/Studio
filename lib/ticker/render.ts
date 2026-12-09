@@ -109,8 +109,8 @@ export function drawSlide(ctx: Ctx, i: number, d: SlideData, t: TickerTheme) {
   }
   if (i === 2) {
     text(ctx, "WHAT IT COULD MEAN", M, 250, { size: 26, color: t.accent, weight: 600, spacing: 3 });
-    // Sized so the whole line fits the slide (the checks cap it at 280 characters).
-    const m = fitSize(measureAt(ctx, DISPLAY), body, W, (size) => Math.floor(880 / (size * 1.14)), [96, 84, 74, 66, 58, 52, 46, 40, 36]);
+    // Sized so the whole text fits the slide (the checks cap it at 460 characters).
+    const m = fitSize(measureAt(ctx, DISPLAY), body, W, (size) => Math.floor(880 / (size * 1.14)), [96, 84, 74, 66, 58, 52, 46, 40, 36, 32]);
     m.lines.forEach((ln, k) => text(ctx, ln, M, 250 + 110 + k * m.size * 1.14, { size: m.size, color: t.ink, family: DISPLAY }));
     return;
   }

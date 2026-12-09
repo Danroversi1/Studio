@@ -14,7 +14,7 @@ import { ADAPTERS, type Adapter, type Kind, type Point, type Unit } from "./sour
 export const TICKER_ROLES = ["number", "context", "meaning", "follow"] as const;
 export type TickerRole = (typeof TICKER_ROLES)[number];
 export const TICKER_LABEL: Record<TickerRole, string> = { number: "1 · The number", context: "2 · Where it's been", meaning: "3 · What it could mean", follow: "4 · Follow for more" };
-export const TICKER_LIMIT: Record<TickerRole, number> = { number: 220, context: 440, meaning: 280, follow: 180 };
+export const TICKER_LIMIT: Record<TickerRole, number> = { number: 220, context: 440, meaning: 460, follow: 180 };
 export const DEFAULT_FOLLOW = "One number a day. Follow for tomorrow's.";
 export const CAPTION_MAX = 2200;
 
@@ -131,15 +131,21 @@ export function assembleTicker(r: Reading, w: { meaning: string; follow?: string
   ];
 }
 
-/** The caption: the feed's line, the source and where to see it, and what the number is. */
-export function buildCaption(r: Reading, meaning: string, feedName?: string | null): string {
+/** The caption: the written analysis (or, without one, the line of slide 3), then what code
+ *  knows for certain: the source and where to see it, what the number is, the reports the
+ *  analysis leans on, and the feed's line. The facts at the end are never cut to make room. */
+export function buildCaption(r: Reading, analysis: string, feedName?: string | null, reports: string[] = []): string {
   const s = r.series;
-  return [
-    meaning.trim(),
+  const tail = [
     `Source: ${s.source_name}${s.source_url ? ` (${s.source_url})` : ""}, read ${fmtDay(r.day)}.`,
     ADAPTERS[s.adapter].what,
+    reports.length ? `Related reporting: ${reports.join("; ")}.` : "",
     feedName?.trim() ? `${feedName.trim()}: one number a day.` : "",
-  ].filter(Boolean).join("\n\n").slice(0, CAPTION_MAX);
+  ].filter(Boolean).join("\n\n").slice(0, 1100);
+  const room = CAPTION_MAX - tail.length - 2;
+  const body = analysis.trim();
+  const cut = body.length <= room ? body : `${body.slice(0, room - 1).replace(/\s+\S*$/, "")}…`;
+  return [cut, tail].filter(Boolean).join("\n\n");
 }
 
 const numbersIn = (s: string) => [...s.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => m[0].replace(/,/g, "").replace(/\.0+$/, ""));
@@ -154,7 +160,7 @@ const CERTAIN = /\b(will|is going to|are going to|guarantee[sd]?|certain(ly)?|in
  * old to post as today's. Warnings: a figure in the written parts that the reading doesn't
  * contain; a market outcome stated as certain.
  */
-export function checkTicker(slides: TickerSlide[], r: Reading, today: string): Check[] {
+export function checkTicker(slides: TickerSlide[], r: Reading, today: string, caption?: string): Check[] {
   const out: Check[] = [];
   const add = (id: string, ok: boolean, block: boolean, message: string) => out.push({ id, ok, block, message });
   const roles = slides.map((s) => s.role).join(",");
@@ -184,6 +190,11 @@ export function checkTicker(slides: TickerSlide[], r: Reading, today: string): C
   const trade = TRADE.exec(written)?.[0];
   add("trade", !trade, true, trade ? `“${trade}” reads as a push to bet or trade. The ticker reports; it never advises.` : "Nothing urges anyone to bet, buy or sell.");
 
+  if (caption != null) {
+    const capTrade = TRADE.exec(caption)?.[0], capVoice = FIRST_PERSON.test(caption.replace(/https?:\/\/\S+/g, ""));
+    add("caption", !capTrade && !capVoice, true, capTrade ? `The caption says “${capTrade}”, which reads as a push to bet or trade.` : capVoice ? "The caption speaks as “I” or “we”. The ticker has no narrator." : "The caption has no narrator and no push to bet.");
+  }
+
   const age = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${r.day}T00:00:00Z`)) / 86400_000);
   add("fresh", age <= 3, true, age <= 3 ? `The reading is from ${fmtDay(r.day)}.` : `The reading is ${age} days old (${fmtDay(r.day)}). Refresh the board and draft again.`);
 
@@ -207,7 +218,7 @@ export function tickerText(slides: TickerSlide[]): string {
 }
 
 /** Read the writer's JSON answer: { meaning, why, drew_on }. */
-export function readTickerAnswer(text: string): { meaning: string; why: string[]; drew_on: string[] } | null {
+export function readTickerAnswer(text: string): { meaning: string; caption: string; why: string[]; drew_on: string[] } | null {
   const a = text.indexOf("{"), z = text.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
   try {
@@ -215,19 +226,22 @@ export function readTickerAnswer(text: string): { meaning: string; why: string[]
     const meaning = typeof d.meaning === "string" ? d.meaning.replace(/\s+/g, " ").trim() : "";
     if (!meaning) return null;
     const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 5) : [];
-    return { meaning, why, drew_on: strings(d.drew_on) };
+    return { meaning, caption: paragraphs(d.caption), why, drew_on: strings(d.drew_on) };
   } catch { return null; }
 }
 const strings = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string").map((v) => v.trim().slice(0, 300)).filter(Boolean).slice(0, 6) : []);
 
-/** Read a rewritten slide: { text, why, drew_on }. Line breaks are kept for the slides built in lines (1, 2 and 4). */
-export function readSlideAnswer(text: string, keepLines: boolean): { text: string; why: string[]; drew_on: string[] } | null {
+/** Running text in paragraphs: single spaces inside a paragraph, one blank line between them. */
+export const paragraphs = (x: unknown) => (typeof x === "string" ? x.split(/\r?\n\s*\r?\n|\r?\n/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n\n").slice(0, 2400) : "");
+
+/** Read a rewritten slide: { text, why, drew_on }. Line breaks are kept for the slides built in lines (1, 2 and 4); a caption keeps its paragraphs. */
+export function readSlideAnswer(text: string, keepLines: boolean | "paragraphs"): { text: string; why: string[]; drew_on: string[] } | null {
   const a = text.indexOf("{"), z = text.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
   try {
     const d = JSON.parse(text.slice(a, z + 1)) as Record<string, unknown>;
     const raw = typeof d.text === "string" ? d.text : "";
-    const out = (keepLines ? raw.split(/\r?\n/).map((l) => l.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n") : raw.replace(/\s+/g, " ").trim()).slice(0, 2400);
+    const out = (keepLines === "paragraphs" ? paragraphs(raw) : keepLines ? raw.split(/\r?\n/).map((l) => l.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n") : raw.replace(/\s+/g, " ").trim()).slice(0, 2400);
     if (!out) return null;
     const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 4) : [];
     return { text: out, why, drew_on: strings(d.drew_on) };

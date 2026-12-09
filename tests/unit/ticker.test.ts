@@ -161,7 +161,13 @@ test("the checks block a narrator, a push to trade, a changed figure, a missing 
   assert.deepEqual(failing(edit("number", "80%\nMarket odds: Will lab A ship model X before July?")), ["figure!"]);
   assert.deepEqual(failing(edit("context", "Dec 1: 62%.")), ["source!", "odds!"]);
   assert.deepEqual(failing(edit("meaning", "")), ["empty-meaning!"]);
-  assert.deepEqual(failing(edit("meaning", "x".repeat(300))), ["long-meaning!"]);
+  assert.deepEqual(failing(edit("meaning", "x".repeat(461))), ["long-meaning!"]);
+  assert.deepEqual(failing(edit("meaning", "word ".repeat(80))), [], "three or four sentences fit");
+  // The caption is checked too when there is one: no narrator, no push to bet (a link doesn't count as "us").
+  const cap = (c: string) => checkTicker(base, r, "2026-12-08", c).filter((x) => !x.ok).map((x) => `${x.id}${x.block ? "!" : ""}`);
+  assert.deepEqual(cap("Traders moved toward a launch.\n\nSource: Polymarket (https://polymarket.com/us/x)."), []);
+  assert.deepEqual(cap("We read this as momentum."), ["caption!"]);
+  assert.deepEqual(cap("A good moment for betting on it."), ["caption!"]);
   assert.deepEqual(failing(base, "2026-12-13"), ["fresh!"]);
   assert.deepEqual(failing(base.slice(0, 3)), ["shape!"]);
   // Warnings don't block: a figure the reading doesn't contain, an outcome stated as settled.
@@ -172,7 +178,7 @@ test("the checks block a narrator, a push to trade, a changed figure, a missing 
 });
 
 test("the writer's answer is read as JSON with a meaning; anything else is refused", () => {
-  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", why: ["Rests on the 10.5-point move."], drew_on: [] });
+  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", caption: "", why: ["Rests on the 10.5-point move."], drew_on: [] });
   assert.equal(readTickerAnswer("{\"meaning\":\"\"}"), null);
   assert.equal(readTickerAnswer("no json"), null);
 });
@@ -287,10 +293,10 @@ const story = (headline: string, latest: string, outlets = ["Reuters"], standing
 
 test("a number's own names pick the World reports about it; common words alone don't", () => {
   const sdk = seriesSubject({ label: "Daily downloads of Anthropic's Python SDK", meta: {} });
-  assert.deepEqual(sdk, { names: ["anthropic"], words: ["anthropic", "python", "sdk"], phrase: false });
+  assert.deepEqual(sdk, { names: ["anthropic"], words: ["anthropic", "python", "sdk"], phrase: false, query: "Anthropic" });
   assert.deepEqual(seriesSubject({ label: "Will Google have the best AI model at the end of December 2026?", meta: {} }).names, ["google"]);
   assert.deepEqual(seriesSubject({ label: "Will the average Ornn H100 rental price in January be above $2.50?", meta: {} }).names, ["ornn", "h100"]);
-  assert.deepEqual(seriesSubject({ label: "Hacker News stories mentioning “AI agents” in the last 24 hours", meta: {} }), { names: [], words: ["ai", "agent"], phrase: true });
+  assert.deepEqual(seriesSubject({ label: "Hacker News stories mentioning “AI agents” in the last 24 hours", meta: {} }), { names: [], words: ["ai", "agent"], phrase: true, query: '"AI agents"' });
   const stories = [
     story("Plugin maker announces a new SDK", "2026-12-08T12:00:00Z"),
     story("Anthropic signs a compute deal", "2026-12-08T09:00:00Z", ["Bloomberg"], "single"),
@@ -303,9 +309,9 @@ test("a number's own names pick the World reports about it; common words alone d
   assert.deepEqual(picked.map((p) => p.headline), ["Anthropic ships a new Python SDK with agent tools", "Anthropic signs a compute deal"]);
   assert.deepEqual(picked[0], { headline: "Anthropic ships a new Python SDK with agent tools", outlets: ["The Verge", "TechCrunch"], date: "2026-12-07", standing: "Reported by several outlets" });
   // A quoted phrase needs every word; a label whose names appear nowhere finds nothing.
-  assert.deepEqual(pickWorld({ names: [], words: ["ai", "agent"], phrase: true }, stories, "2026-12-09").map((p) => p.headline), ["AI agents for biology"]);
+  assert.deepEqual(pickWorld({ names: [], words: ["ai", "agent"], phrase: true, query: "" }, stories, "2026-12-09").map((p) => p.headline), ["AI agents for biology"]);
   assert.deepEqual(pickWorld(seriesSubject({ label: "AI lab announces Riemann Hypothesis solution in 2026?", meta: {} }), stories, "2026-12-09"), []);
-  assert.deepEqual(pickWorld({ names: [], words: [], phrase: false }, stories, "2026-12-09"), []);
+  assert.deepEqual(pickWorld({ names: [], words: [], phrase: false, query: "" }, stories, "2026-12-09"), []);
 });
 
 test("Knowledge Base passages: the research that mentions the number first, cut around the mention", () => {
@@ -332,4 +338,33 @@ test("a rewritten slide keeps its lines where the slide is built in lines", () =
   assert.equal(readSlideAnswer('{"text":"One line\\nand another."}', false)?.text, "One line and another.");
   assert.equal(readSlideAnswer('{"text":"  "}', true), null);
   assert.equal(readSlideAnswer("nope", true), null);
+});
+
+import { searchedNotes } from "../../lib/ticker/context";
+import { paragraphs } from "../../lib/ticker/reading";
+test("a written caption keeps its paragraphs, and Studio's source lines always follow it", () => {
+  assert.equal(readTickerAnswer('{"meaning":"m","caption":"One  line.\\n\\n\\nTwo.\\nThree."}')?.caption, "One line.\n\nTwo.\n\nThree.");
+  assert.equal(paragraphs(7), "");
+  const r = readingFor(market, marketPoints)!;
+  const c = buildCaption(r, "First paragraph.\n\nSecond.", "PolyFutures", ["Lab A ships early (Reuters, 2026-12-07)"]);
+  assert.match(c, /^First paragraph\.\n\nSecond\.\n\nSource: Polymarket/);
+  assert.match(c, /Related reporting: Lab A ships early \(Reuters, 2026-12-07\)\.\n\nPolyFutures: one number a day\.$/);
+  const long = buildCaption(r, "word ".repeat(700), "PolyFutures");
+  assert.ok(long.length <= 2200 && /…\n\nSource: Polymarket/.test(long) && long.endsWith("PolyFutures: one number a day."), "a long analysis is cut, the source lines are not");
+  assert.equal(readSlideAnswer('{"text":"A.\\n\\nB."}', "paragraphs")?.text, "A.\n\nB.");
+});
+
+test("news found by search: this week's, about the subject, not a repeat of the World feed", () => {
+  const subject = seriesSubject({ label: "AI lab announces Riemann Hypothesis solution in 2026?", meta: {} });
+  assert.equal(subject.query, "Riemann Hypothesis");
+  const have = [{ headline: "Mathematicians doubt lab claim on Riemann Hypothesis proof", outlets: ["Nature"], date: "2026-12-07", standing: "One outlet so far" }];
+  const found = searchedNotes([
+    { title: "Mathematicians doubt lab claim on Riemann Hypothesis proof - Nature", published_at: "2026-12-07T10:00:00Z" },
+    { title: "Riemann Hypothesis: why a machine proof would matter - Quanta Magazine", outlet: "Quanta Magazine", published_at: "2026-12-08T10:00:00Z" },
+    { title: "Old Riemann Hypothesis explainer resurfaces - Blog", published_at: "2026-11-01T10:00:00Z" },
+    { title: "A hypothesis about cheese - Food Weekly", published_at: "2026-12-08T10:00:00Z" },
+    { title: "Riemann Hypothesis undated", published_at: null },
+  ], have, subject, "2026-12-09");
+  assert.deepEqual(found, [{ headline: "Riemann Hypothesis: why a machine proof would matter", outlets: ["Quanta Magazine"], date: "2026-12-08", standing: "One outlet so far", searched: true }]);
+  assert.deepEqual(drewOn(["Riemann Hypothesis: why a machine proof would matter"], { world: found, knowledge: [] }), ["News: Riemann Hypothesis: why a machine proof would matter (Quanta Magazine, 2026-12-08)"]);
 });

@@ -143,7 +143,7 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
   if (!aiConfigured()) return { ok: false, error: "Writing posts isn't set up on this server." };
   const feedback = (input.feedback ?? "").replace(/\s+/g, " ").trim();
   if (feedback.length < 3) return { ok: false, error: "Say what should change on this slide, then regenerate." };
-  if (!Number.isInteger(input.slide) || input.slide < 0 || input.slide >= TICKER_ROLES.length) return { ok: false, error: "Unknown slide." };
+  if (!Number.isInteger(input.slide) || input.slide < 0 || input.slide > TICKER_ROLES.length) return { ok: false, error: "Unknown slide." };
   const sb = await supabaseServer();
   const { data: post } = await sb.from("ticker_posts").select("id, series_id, day, reading, slides, notes, version").eq("id", input.postId).eq("project_id", input.projectId).maybeSingle();
   if (!post) return { ok: false, error: "Post not found." };
@@ -162,7 +162,7 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
   const r = await reviseTickerSlide(String(runId), { postId: post.id, version: post.version, slide: input.slide, feedback, slides: post.slides as TickerSlide[],
     caption: notes.caption ?? "", reading, concept, audience, today: today(), context, earlier: Array.isArray(notes.feedback) ? notes.feedback : [] });
   touch(input.projectId);
-  return r.ok ? { ok: true, id: r.postId, note: `Slide ${input.slide + 1} rewritten from your feedback. Read the checks before approving.` } : { ok: false, error: r.error };
+  return r.ok ? { ok: true, id: r.postId, note: `${input.slide === TICKER_ROLES.length ? "Caption" : `Slide ${input.slide + 1}`} rewritten from your feedback. Read the checks before approving.` } : { ok: false, error: r.error };
 }
 
 /** Save edits (the four slides, then the caption); the checks are worked out again by code. */
@@ -174,8 +174,8 @@ export async function editTicker(input: { projectId: string; postId: string; tex
   const text = (i: number) => String(input.texts[i] ?? "").trim().slice(0, 2400);
   const slides: TickerSlide[] = TICKER_ROLES.map((role, i) => ({ role, text: text(i) }));
   const reading = post.reading as Reading;
-  const checks = checkTicker(slides, reading, today());
   const caption = text(TICKER_ROLES.length) || buildCaption(reading, slides[2].text, (post.notes as { feed?: string } | null)?.feed);
+  const checks = checkTicker(slides, reading, today(), caption);
   const { error } = await sb.rpc("ticker_edit", { p_project: input.projectId, p_post: input.postId, p_slides: slides, p_checks: checks, p_caption: caption, p_version: input.version });
   if (error) return fail(error);
   touch(input.projectId);
