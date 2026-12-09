@@ -59,6 +59,7 @@ export function SidebarNav({ projectId, storyId, characters, locations, pendingS
         <Item href={`${base}/knowledge`} active={path === `${base}/knowledge`} icon={<IconLibrary />}>Knowledge Base</Item>
         <Item href={`${base}/posts`} active={path === `${base}/posts`} icon={<IconChat />}>Posts</Item>
         <Item href={`${base}/ticker`} active={path === `${base}/ticker`} icon={<IconPulse />}>Ticker</Item>
+        <Item href={`${base}/ticker/grid`} active={path === `${base}/ticker/grid`} icon={<IconFrames />}>Grid workshop</Item>
         <Item href={`${base}/connections`} active={path === `${base}/connections`} icon={<IconLink />}>Connections</Item>
         <Item href={`${base}/treatment`} active={path === `${base}/treatment`} icon={<IconBook />}>Treatment</Item>
         <Item href={`${base}/script`} active={path === `${base}/script`} icon={<IconScript />}>Script desk</Item>

@@ -3,6 +3,7 @@
 // is one reading: the figure and its context are built by code, one line of meaning is
 // written, the checks run, and a person approves. A post goes to Instagram only when a
 // person presses "Approve and post" on it; nothing is scheduled.
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
 import { getTickerDesk } from "@/lib/ticker/data";
@@ -20,7 +21,10 @@ export default async function TickerPage({ params }: { params: Promise<{ project
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <header className="flex flex-col gap-2">
         <p className="eyebrow">{shell.project.name}</p>
-        <h1 className="display text-4xl leading-none sm:text-5xl">Ticker</h1>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h1 className="display text-4xl leading-none sm:text-5xl">Ticker</h1>
+          <Link href={`/projects/${projectId}/ticker/grid`} className="btn min-h-9">Open the grid workshop</Link>
+        </div>
         <p className="max-w-3xl text-muted">
           One real number a day, with no character and no narrator. Studio reads each number from its public source, builds the
           slides that carry the facts, and has the explanation written from articles that bear on the number. Studio checks every draft; you edit
