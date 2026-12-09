@@ -148,16 +148,27 @@ export function sourceLine(x: SourceNote): string {
 export function buildCaption(r: Reading, analysis: string, feedName?: string | null, reports: string[] = [], sources: SourceNote[] = []): string {
   const s = r.series;
   const own = `${s.source_name}${s.source_url ? ` (${s.source_url})` : ""}, read ${fmtDay(r.day)}.`;
-  const tail = [
-    sources.length ? ["Sources", `- ${own}`, ...sources.slice(0, 3).map((x) => `- ${sourceLine(x)}`)].join("\n") : `Source: ${own}`,
+  const tailWith = (lines: string[]) => [
+    sources.length ? ["Sources", `- ${own}`, ...lines.map((x) => `- ${x}`)].join("\n") : `Source: ${own}`,
     ADAPTERS[s.adapter].what,
     !sources.length && reports.length ? `Related reporting: ${reports.join("; ")}.` : "",
     feedName?.trim() ? `${feedName.trim()}: one number a day.` : "",
   ].filter(Boolean).join("\n\n").slice(0, 1500);
-  const room = CAPTION_MAX - tail.length - 2;
   const body = analysis.trim();
-  const cut = body.length <= room ? body : `${body.slice(0, room - 1).replace(/\s+\S*$/, "")}…`;
-  return [cut, tail].filter(Boolean).join("\n\n");
+  const top = sources.slice(0, 3);
+  // Make room for the analysis before cutting it: first each source in full, then without the
+  // "why it matters" sentence, then only what the first two reported.
+  const tails = [tailWith(top.map(sourceLine)), tailWith(top.map((x) => sourceLine({ ...x, bears: "" }))), tailWith(top.slice(0, 2).map((x) => sourceLine({ ...x, bears: "" })))];
+  const tail = tails.find((t) => body.length + t.length + 2 <= CAPTION_MAX) ?? tails[tails.length - 1];
+  const room = CAPTION_MAX - tail.length - 2;
+  let cut = body;
+  if (body.length > room) {
+    // Still too long: end on a whole sentence, never mid-word.
+    const part = body.slice(0, room);
+    const end = Math.max(part.lastIndexOf(". "), part.lastIndexOf(".\n"), part.lastIndexOf("? "), part.lastIndexOf("! "));
+    cut = end > room * 0.5 ? part.slice(0, end + 1) : `${part.slice(0, room - 1).replace(/\s+\S*$/, "")}…`;
+  }
+  return [cut.trim(), tail].filter(Boolean).join("\n\n");
 }
 
 const numbersIn = (s: string) => [...s.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => m[0].replace(/,/g, "").replace(/\.0+$/, ""));

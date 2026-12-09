@@ -411,3 +411,18 @@ test("market topics: Polymarket's own tags, or a word to search where it has non
   assert.ok(TOPICS.every(([slug]) => /^[a-z0-9-]{2,40}$/.test(slug)));
   assert.match(URLS.search("fusion"), /public-search\?q=fusion&/);
 });
+
+test("a caption makes room for its analysis before cutting it, and ends on a whole sentence", () => {
+  const r = readingFor(market, marketPoints)!;
+  const src = (n: number) => ({ outlet: `Outlet ${n}`, date: "2026-12-07", reported: "It reported something specific in a full sentence of ordinary length for a source line", bears: "And this is why that matters to the number in another sentence of similar length", url: `https://example${n}.com/a`, title: "t" });
+  const sources = [src(1), src(2), src(3)];
+  const short = buildCaption(r, "Short analysis.", "PolyFutures", [], sources);
+  assert.ok(/why that matters/.test(short) && (short.match(/^- Outlet/gm) ?? []).length === 3);
+  const sentence = "This sentence is part of the analysis and it is here to take up room. ";
+  const medium = buildCaption(r, sentence.repeat(22).trim(), "PolyFutures", [], sources);
+  assert.ok(medium.length <= 2200 && !/why that matters/.test(medium) && !medium.includes("…"), "the 'why it matters' sentences go first");
+  assert.ok(medium.startsWith(sentence.repeat(22).trim()));
+  const long = buildCaption(r, sentence.repeat(40).trim(), "PolyFutures", [], sources);
+  assert.ok(long.length <= 2200 && /take up room\.\n\nSources\n/.test(long) && !long.includes("…"), "a long analysis ends on a whole sentence");
+  assert.equal((long.match(/^- Outlet/gm) ?? []).length, 2);
+});
