@@ -4,7 +4,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addTickerNumber, decideTicker, deleteTicker, draftMarketPost, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
+import { addTickerNumber, decideTicker, deleteTicker, setTickerTopic, draftMarketPost, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import type { BoardRow, TickerConcept, TickerInstagram, TickerPostRow, TickerPublish } from "@/lib/ticker/data";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
@@ -13,7 +13,7 @@ import type { SlideInfo } from "@/lib/slide-match";
 import { SlideLookPicker } from "./slide-look";
 import { beginInstagramPost, checkInstagram, publishInstagramPost, uploadInstagramSlide } from "@/app/projects/[projectId]/ticker-publish-actions";
 import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
-import { MARKET_TAGS, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
+import { marketTopics, topicTag, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
 
 type R = { ok: true; note?: string; id?: string } | { ok: false; error: string };
 type Run = (f: () => Promise<R>, after?: () => void) => void;
@@ -57,11 +57,13 @@ function Spark({ values, className }: { values: number[]; className?: string }) 
 }
 
 
-export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbVoice, kbCount, concept, board, topId, posts, audiences, instagram, published }: {
+export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbVoice, kbCount, concept, board, topId, posts, audiences, instagram, published, topics }: {
   projectId: string; canEdit: boolean; aiReady: boolean; theme: TickerTheme; look: SlideLook | null; deck: { fileId: string; slides: SlideInfo[] | null } | null;
   kbVoice: boolean; kbCount: number; concept: TickerConcept; board: BoardRow[]; topId: string | null; posts: TickerPostRow[]; audiences: Audience[];
   /** The Instagram account this film's Ticker posts to (null: none linked), and whether the server holds its token. */
   instagram: TickerInstagram | null; published: Record<string, TickerPublish>;
+  /** Market categories this film added to the topic menu. */
+  topics: string[];
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -150,7 +152,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
         )}
       </section>
 
-      {canEdit && <AddNumber projectId={projectId} onBoard={new Set(board.map((b) => `${b.adapter}:${b.ref}`))} drafted={new Set(posts.map((p) => `${p.reading.series.adapter}:${p.reading.series.ref}`))} pending={pending} run={run} aiReady={aiReady} audienceId={audienceId} />}
+      {canEdit && <AddNumber topics={topics} projectId={projectId} onBoard={new Set(board.map((b) => `${b.adapter}:${b.ref}`))} drafted={new Set(posts.map((p) => `${p.reading.series.adapter}:${p.reading.series.ref}`))} pending={pending} run={run} aiReady={aiReady} audienceId={audienceId} />}
 
       <section className="flex flex-col gap-4" aria-labelledby="tposts-h">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -207,7 +209,7 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
 const DRAFT_BATCH = 6;
 type DraftState = "waiting" | "working" | "done" | string; // any other string: what went wrong
 
-function AddNumber({ projectId, onBoard, drafted, pending, run, aiReady, audienceId }: { projectId: string; onBoard: Set<string>; /** Numbers that already have a post. */ drafted: Set<string>; pending: boolean; run: Run; aiReady: boolean; audienceId: string }) {
+function AddNumber({ projectId, topics, onBoard, drafted, pending, run, aiReady, audienceId }: { projectId: string; topics: string[]; onBoard: Set<string>; /** Numbers that already have a post. */ drafted: Set<string>; pending: boolean; run: Run; aiReady: boolean; audienceId: string }) {
   const router = useRouter();
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [drafting, setDrafting] = useState<Record<string, DraftState> | null>(null);
@@ -225,7 +227,15 @@ function AddNumber({ projectId, onBoard, drafted, pending, run, aiReady, audienc
       router.refresh();
     }
   }
-  const [tag, setTag] = useState(MARKET_TAGS[0][0]);
+  const menu = marketTopics(topics);
+  const [tag, setTag] = useState(menu[0].tag);
+  const [topic, setTopic] = useState("");
+  const current = menu.find((t) => t.tag === tag) ?? menu[0];
+  /** Add the typed category to the menu and select it. */
+  const addTopic = () => {
+    const label = topic.replace(/\s+/g, " ").trim(), t = topicTag(label);
+    run(() => setTickerTopic({ projectId, label, on: true }), () => { if (t) setTag(menu.find((m) => m.label.toLowerCase() === label.toLowerCase())?.tag ?? t); setTopic(""); setFound(null); });
+  };
   const [found, setFound] = useState<Market[] | null>(null);
   const [finding, startFind] = useTransition();
   const [findErr, setFindErr] = useState("");
@@ -245,14 +255,20 @@ function AddNumber({ projectId, onBoard, drafted, pending, run, aiReady, audienc
         <h3 className="font-medium">Prediction markets</h3>
         <p className="help">Odds from Polymarket for one yes/no question. Studio reads the price; it never trades, and the ticker never tells anyone to. Markets about deaths, violence, crime, illness or election winners are left out.</p>
         <div className="flex flex-wrap items-center gap-2">
-          <select className="field min-h-9 w-auto text-sm" value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Topic">
-            {MARKET_TAGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          <select className="field min-h-9 w-auto text-sm" value={current.tag} onChange={(e) => setTag(e.target.value)} aria-label="Topic">
+            {menu.map((t) => <option key={t.tag} value={t.tag}>{t.label}</option>)}
           </select>
           <button type="button" className="btn min-h-9" disabled={finding} onClick={find}>{finding ? "Looking…" : "Find open markets"}</button>
           <span className="text-sm text-muted">or</span>
           <input className="field min-h-9 w-72 text-sm" placeholder="Paste a polymarket.com market link" value={link} onChange={(e) => setLink(e.target.value)} aria-label="Polymarket link" />
           <button type="button" className="btn min-h-9" disabled={pending || link.trim().length < 4} onClick={() => { add("polymarket", link); setLink(""); }}>Add</button>
         </div>
+        <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (topic.trim().length >= 2 && !pending) addTopic(); }}>
+          <label htmlFor="ticker-topic" className="text-sm text-muted">Add a category to the menu</label>
+          <input id="ticker-topic" className="field min-h-9 w-56 text-sm" placeholder="e.g. Robotics" maxLength={30} value={topic} onChange={(e) => setTopic(e.target.value)} />
+          <button type="submit" className="btn min-h-9" disabled={pending || topic.trim().length < 2}>Add category</button>
+          {current.own && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => setTickerTopic({ projectId, label: current.label, on: false }), () => { setTag(menu[0].tag); setFound(null); })}>Remove “{current.label}”</button>}
+        </form>
         {findErr && <p role="alert" className="text-sm text-danger">{findErr}</p>}
         {found && aiReady && (
           <div className="flex flex-wrap items-center gap-3">

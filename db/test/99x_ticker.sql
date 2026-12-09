@@ -77,6 +77,15 @@ select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DEC
 select tests.throws(format($q$select public.ticker_look_set(%L, '{"file_id":"DECKDECKDECK123","slide":2,"palette":"x"}')$q$, tests.v('TK')), '22023', 'a palette must be a list');
 select tests.throws(format($q$update public.ticker_settings set look = null where project_id = %L$q$, tests.v('TK')), '42501', 'no direct writes to the look');
 select public.ticker_kb_voice_set(tests.v('TK'), true);
+-- A film's own market categories for the topic menu.
+select public.ticker_topic_set(tests.v('TK'), '  Robotics ', true);
+select public.ticker_topic_set(tests.v('TK'), 'Space  travel', true);
+select public.ticker_topic_set(tests.v('TK'), 'robotics', true);
+select tests.ok((select topics = array['Space travel', 'robotics'] from public.ticker_settings where project_id = tests.v('TK')), 'categories are tidied and never repeated');
+select tests.throws(format($q$select public.ticker_topic_set(%L, 'x', true)$q$, tests.v('TK')), '22023', 'a category needs at least two characters');
+select tests.throws(format($q$select public.ticker_topic_set(%L, '<b>hi</b>', true)$q$, tests.v('TK')), '22023', 'a category is plain words');
+select public.ticker_topic_set(tests.v('TK'), 'ROBOTICS', false);
+select tests.ok((select topics = array['Space travel'] from public.ticker_settings where project_id = tests.v('TK')), 'a category can be removed');
 select tests.ok((select kb_voice and look is not null from public.ticker_settings where project_id = tests.v('TK')), 'Knowledge Base tone on, look kept');
 select public.ticker_settings_save(tests.v('TK'), 'AI Futures Daily', 'One number a day.', 'Plain.', 'Follow.');
 select tests.ok((select kb_voice and look ->> 'slide' = '3' from public.ticker_settings where project_id = tests.v('TK')), 'saving the concept keeps the look and the tone switch');
@@ -164,6 +173,7 @@ select tests.throws(format($q$select public.ticker_request(%L, %L, current_date)
 :as_outsider
 select tests.throws(format($q$select public.ticker_look_set(%L, null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the look');
 select tests.throws(format($q$select public.ticker_kb_voice_set(%L, false)$q$, tests.v('TK')), 'PT404', 'outsiders can''t change the tone switch');
+select tests.throws(format($q$select public.ticker_topic_set(%L, 'Robotics', true)$q$, tests.v('TK')), 'PT404', 'outsiders can''t add categories');
 select tests.ok((select count(*) from public.ticker_series where project_id = tests.v('TK')) = 0 and (select count(*) from public.ticker_posts where project_id = tests.v('TK')) = 0
   and (select count(*) from public.ticker_points where project_id = tests.v('TK')) = 0 and (select count(*) from public.ticker_settings where project_id = tests.v('TK')) = 0, 'outsiders see nothing');
 select tests.throws(format($q$select public.ticker_series_add(%L, 'signal', 'npm', 'openai', 'openai downloads', 'count', 'npm', null)$q$, tests.v('TK')), 'PT404', 'outsiders can''t add numbers');

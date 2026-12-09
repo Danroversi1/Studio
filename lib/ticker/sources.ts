@@ -175,3 +175,18 @@ export function defaultLabel(adapter: Exclude<Adapter, "polymarket">, ref: strin
 // A topic is one of Polymarket's own tags, or "search-<word>" where Polymarket has no tag (it has
 // none for fusion): then its open events are searched for the word instead.
 export const MARKET_TAGS: [string, string][] = [["ai", "AI"], ["tech", "Tech"], ["openai", "OpenAI"], ["anthropic", "Anthropic"], ["compute", "Computing"], ["quantum", "Quantum"], ["search-fusion", "Fusion"], ["big-tech", "Big Tech"], ["science", "Science"], ["economy", "Economy"], ["crypto", "Crypto"], ["culture", "Culture"], ["sports", "Sports"]];
+
+/** A category a person adds: the menu value Polymarket is searched with ("search-<words>"), or null if it can't be one. */
+export function topicTag(label: string): string | null {
+  const slug = label.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 33).replace(/-+$/, "");
+  return slug.length >= 2 ? `search-${slug}` : null;
+}
+/** Studio's topics followed by the film's own, without repeats. */
+export function marketTopics(own: string[]): { tag: string; label: string; own: boolean }[] {
+  const out = MARKET_TAGS.map(([tag, label]) => ({ tag, label, own: false }));
+  for (const label of own) {
+    const tag = topicTag(label);
+    if (tag && !out.some((t) => t.tag === tag || t.label.toLowerCase() === label.toLowerCase())) out.push({ tag, label, own: true });
+  }
+  return out;
+}

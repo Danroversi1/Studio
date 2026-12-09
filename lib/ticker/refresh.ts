@@ -85,7 +85,7 @@ export async function refreshTicker(opts: { projectId?: string; seriesIds?: stri
 /** Open, undecided yes/no markets under one of Polymarket's topics, busiest first. */
 export async function findMarkets(tag: string): Promise<Market[]> {
   if (!/^[a-z0-9-]{2,40}$/.test(tag)) return [];
-  if (tag.startsWith("search-")) return parseEvents((await getJson(URLS.search(tag.slice(7))) as { events?: unknown } | null)?.events);
+  if (tag.startsWith("search-")) return parseEvents((await getJson(URLS.search(tag.slice(7).replace(/-/g, " "))) as { events?: unknown } | null)?.events);
   return parseEvents(await getJson(URLS.events(tag)));
 }
 

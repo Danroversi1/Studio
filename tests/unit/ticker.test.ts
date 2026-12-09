@@ -516,3 +516,16 @@ test("Meta's errors read plainly", () => {
   assert.equal(igErrorText({ error: { message: "  Media   ID is not available ", code: 9007 } }, 400).message, "Media ID is not available");
   assert.equal(igErrorText(null, 502).message, "Instagram answered with an error (502).");
 });
+
+// ---- A film's own market categories ----
+import { marketTopics, topicTag, MARKET_TAGS as BUILT_IN } from "../../lib/ticker/sources";
+
+test("a category becomes a Polymarket search, and the menu never repeats", () => {
+  assert.equal(topicTag("Robotics"), "search-robotics");
+  assert.equal(topicTag("  Space  Travel! "), "search-space-travel");
+  assert.equal(topicTag("x"), null);
+  assert.equal(topicTag("!!"), null);
+  const menu = marketTopics(["Robotics", "sports", "Fusion", "robotics"]);
+  assert.equal(menu.length, BUILT_IN.length + 1);
+  assert.deepEqual(menu.at(-1), { tag: "search-robotics", label: "Robotics", own: true });
+});

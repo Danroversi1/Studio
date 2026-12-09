@@ -62,10 +62,11 @@ export async function loadConcept(sb: Db, projectId: string): Promise<TickerConc
 }
 
 /** The slide she picked as the look, and whether the writer reads the Knowledge Base for tone. */
-export async function loadTickerExtras(sb: Db, projectId: string): Promise<{ look: SlideLook | null; kbVoice: boolean; instagram: string | null }> {
-  const { data } = await sb.from("ticker_settings").select("look, kb_voice, instagram").eq("project_id", projectId).maybeSingle();
+export async function loadTickerExtras(sb: Db, projectId: string): Promise<{ look: SlideLook | null; kbVoice: boolean; instagram: string | null; topics: string[] }> {
+  const { data } = await sb.from("ticker_settings").select("look, kb_voice, instagram, topics").eq("project_id", projectId).maybeSingle();
   const ig = data?.instagram as { account_id?: unknown; username?: unknown } | null | undefined;
-  return { look: cleanSlideLook(data?.look), kbVoice: !!data?.kb_voice, instagram: typeof ig?.account_id === "string" ? (typeof ig.username === "string" ? ig.username : "") : null };
+  return { look: cleanSlideLook(data?.look), kbVoice: !!data?.kb_voice, instagram: typeof ig?.account_id === "string" ? (typeof ig.username === "string" ? ig.username : "") : null,
+    topics: Array.isArray(data?.topics) ? (data.topics as unknown[]).filter((t): t is string => typeof t === "string") : [] };
 }
 
 /** The film's Google Slides treatment (the deck a look slide is picked from), if one is linked. */
@@ -114,5 +115,5 @@ export async function getTickerDesk(projectId: string) {
     return { ...row, reading: readingFor(infoOf(s), points.get(s.id) ?? []) };
   });
   const top = biggestMove(board.filter((b) => !b.paused && b.reading).map((b) => b.reading!));
-  return { theme, look: extras.look, kbVoice: extras.kbVoice, kbCount, deck, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[], instagram, published };
+  return { theme, look: extras.look, kbVoice: extras.kbVoice, kbCount, deck, concept, board, topId: top?.series.id ?? null, posts: (posts ?? []) as TickerPostRow[], audiences: (auds ?? []) as Audience[], instagram, published, topics: extras.topics };
 }

@@ -29,7 +29,7 @@ export default async function TickerPage({ params }: { params: Promise<{ project
         </p>
       </header>
       <TickerDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} theme={desk.theme} look={desk.look} deck={desk.deck} kbVoice={desk.kbVoice} kbCount={desk.kbCount} concept={desk.concept} board={desk.board} topId={desk.topId}
-        posts={desk.posts} audiences={desk.audiences} instagram={desk.instagram} published={desk.published} />
+        posts={desk.posts} audiences={desk.audiences} instagram={desk.instagram} published={desk.published} topics={desk.topics} />
     </div>
   );
 }

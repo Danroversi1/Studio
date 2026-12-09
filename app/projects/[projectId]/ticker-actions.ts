@@ -17,7 +17,7 @@ import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
 import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type SourceNote, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
 import { reviseTickerSlide, runTicker } from "@/lib/ticker/run";
-import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, type Adapter, type Market } from "@/lib/ticker/sources";
+import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, topicTag, type Adapter, type Market } from "@/lib/ticker/sources";
 
 type R = { ok: true; id?: string; note?: string } | { ok: false; error: string };
 const fail = (e: { code?: string; message?: string } | null): R => ({ ok: false, error: friendlyError(e).message });
@@ -50,6 +50,17 @@ export async function setTickerKbVoice(input: { projectId: string; on: boolean }
   if (error) return fail(error);
   touch(input.projectId);
   return { ok: true, note: input.on ? "New drafts will research the news and respond to the World feed and the Knowledge Base." : "New drafts will read only the number and the voice notes." };
+}
+
+/** Add a category of the film's own to the open-markets menu, or remove it. */
+export async function setTickerTopic(input: { projectId: string; label: string; on: boolean }): Promise<R> {
+  const label = (input.label ?? "").replace(/\s+/g, " ").trim();
+  if (input.on && !topicTag(label)) return { ok: false, error: "A category is a word or short phrase: 2 to 30 letters, numbers and spaces." };
+  const sb = await supabaseServer();
+  const { error } = await sb.rpc("ticker_topic_set", { p_project: input.projectId, p_label: label, p_on: input.on });
+  if (error) return fail(error);
+  touch(input.projectId);
+  return { ok: true, note: input.on ? `“${label}” is in the topic menu. Press “Find open markets” to see what Polymarket has for it.` : `“${label}” removed from the topic menu.` };
 }
 
 /** Open markets under a topic, for choosing from. No model; nothing is saved. */
