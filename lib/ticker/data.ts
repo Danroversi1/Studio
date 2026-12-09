@@ -1,7 +1,7 @@
 // Reads for the Ticker desk (as the signed-in user; RLS applies). No model.
 import { supabaseServer } from "../supabase/server";
 import type { Audience } from "../posts/audience";
-import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type TickerSlide } from "./reading";
+import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type SourceNote, type TickerSlide } from "./reading";
 import type { Adapter, Kind, Point, Unit } from "./sources";
 import { cleanSlideLook, slideLookInput, tickerTheme, type SlideLook, type TickerTheme } from "./look";
 import { parseGoogleLink } from "../google/links";
@@ -17,7 +17,7 @@ export interface BoardRow {
 }
 export interface TickerPostRow {
   id: string; series_id: string; day: string; reading: Reading; slides: TickerSlide[]; checks: Check[];
-  notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string; drew_on?: string[]; context?: { world: number; knowledge: number }; feedback?: { slide: number; text: string; at: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
+  notes: { caption?: string; why?: string[]; audience?: { id: string; name: string } | null; feed?: string; drew_on?: string[]; sources?: SourceNote[]; research?: { searches: number; note?: string }; context?: { world: number; knowledge: number }; feedback?: { slide: number; text: string; at: string }[] }; status: "draft" | "approved" | "rejected"; version: number; model: string | null; created_at: string;
 }
 
 type SeriesRow = Omit<BoardRow, "reading"> & { meta: Record<string, unknown> | null };

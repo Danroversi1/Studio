@@ -178,7 +178,7 @@ test("the checks block a narrator, a push to trade, a changed figure, a missing 
 });
 
 test("the writer's answer is read as JSON with a meaning; anything else is refused", () => {
-  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", caption: "", why: ["Rests on the 10.5-point move."], drew_on: [] });
+  assert.deepEqual(readTickerAnswer("Here you go:\n{\"meaning\":\"  It may   be firming. \",\"why\":[\"Rests on the 10.5-point move.\",7]}"), { meaning: "It may be firming.", caption: "", why: ["Rests on the 10.5-point move."], drew_on: [], sources: [] });
   assert.equal(readTickerAnswer("{\"meaning\":\"\"}"), null);
   assert.equal(readTickerAnswer("no json"), null);
 });
@@ -334,7 +334,7 @@ test("only sources the writer was given count as drawn on", () => {
 });
 
 test("a rewritten slide keeps its lines where the slide is built in lines", () => {
-  assert.deepEqual(readSlideAnswer('{"text":"71%\\n  Market odds:   X \\n\\nUp 9 points.","why":["w"]}', true), { text: "71%\nMarket odds: X\nUp 9 points.", why: ["w"], drew_on: [] });
+  assert.deepEqual(readSlideAnswer('{"text":"71%\\n  Market odds:   X \\n\\nUp 9 points.","why":["w"]}', true), { text: "71%\nMarket odds: X\nUp 9 points.", why: ["w"], drew_on: [], sources: [] });
   assert.equal(readSlideAnswer('{"text":"One line\\nand another."}', false)?.text, "One line and another.");
   assert.equal(readSlideAnswer('{"text":"  "}', true), null);
   assert.equal(readSlideAnswer("nope", true), null);
@@ -367,4 +367,30 @@ test("news found by search: this week's, about the subject, not a repeat of the 
   ], have, subject, "2026-12-09");
   assert.deepEqual(found, [{ headline: "Riemann Hypothesis: why a machine proof would matter", outlets: ["Quanta Magazine"], date: "2026-12-08", standing: "One outlet so far", searched: true }]);
   assert.deepEqual(drewOn(["Riemann Hypothesis: why a machine proof would matter"], { world: found, knowledge: [] }), ["News: Riemann Hypothesis: why a machine proof would matter (Quanta Magazine, 2026-12-08)"]);
+});
+
+import { cleanSources, sourceLine } from "../../lib/ticker/reading";
+test("sources are kept only when the search really returned them, and the caption lists them", () => {
+  const found = [{ url: "https://www.reuters.com/markets/bitcoin-slides/", title: "Bitcoin slides to near three-year low" }, { url: "https://apnews.com/article/abc", title: "Quantum fears rattle crypto" }];
+  const given = [{ headline: "Analysts split on a year-end rally", outlets: ["The Block"], date: "2026-12-08" }];
+  const s = cleanSources([
+    { url: "https://reuters.com/markets/bitcoin-slides", outlet: "Reuters", date: "2026-12-07", reported: "Bitcoin fell to   $40,952.89 before recovering to around $47,600.", bears: "The market's $40,000 line came close." },
+    { url: "https://made-up.example/story", outlet: "Made Up", reported: "An invented thing." },
+    { headline: "Analysts split on a year-end rally", reported: "Analysts were divided on a year-end rally.", bears: "" },
+    { url: "https://apnews.com/article/abc", reported: "" },
+    "nonsense",
+  ], found, given);
+  assert.deepEqual(s.map((x) => [x.outlet, x.url, x.date]), [["Reuters", "https://www.reuters.com/markets/bitcoin-slides/", "2026-12-07"], ["The Block", null, "2026-12-08"]]);
+  assert.equal(s[0].reported, "Bitcoin fell to $40,952.89 before recovering to around $47,600.");
+  assert.equal(sourceLine(s[0]), "Reuters, Dec 7: Bitcoin fell to $40,952.89 before recovering to around $47,600. The market's $40,000 line came close. reuters.com");
+  assert.deepEqual(cleanSources(null, found, given), []);
+  const r = readingFor(market, marketPoints)!;
+  const c = buildCaption(r, "Analysis.", "PolyFutures", [], s);
+  assert.match(c, /^Analysis\.\n\nSources\n- Polymarket \(https:[^)]+\), read [^\n]+\n- Reuters, Dec 7: [^\n]+ reuters\.com\n- The Block, Dec 8: Analysts were divided on a year-end rally\.\n\n/);
+  assert.ok(c.endsWith("PolyFutures: one number a day."));
+  // A figure a listed source reported is not flagged on slide 3; an unlisted one is.
+  const slides = assembleTicker(r, { meaning: "Bitcoin fell to $40,952.89 over the weekend.", follow: "" });
+  const loose = (src: typeof s) => checkTicker(slides, r, "2026-12-08", undefined, src).find((x) => x.id === "numbers")!.ok;
+  assert.equal(loose(s), true);
+  assert.equal(loose([]), false);
 });

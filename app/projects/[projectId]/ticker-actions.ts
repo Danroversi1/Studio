@@ -12,7 +12,7 @@ import type { Audience } from "@/lib/posts/audience";
 import { infoOf, loadConcept, loadPoints, loadSeries, loadTickerExtras } from "@/lib/ticker/data";
 import { loadTickerContext } from "@/lib/ticker/context";
 import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
-import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type TickerSlide } from "@/lib/ticker/reading";
+import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type SourceNote, type TickerSlide } from "@/lib/ticker/reading";
 import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
 import { reviseTickerSlide, runTicker } from "@/lib/ticker/run";
 import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, type Adapter, type Market } from "@/lib/ticker/sources";
@@ -47,7 +47,7 @@ export async function setTickerKbVoice(input: { projectId: string; on: boolean }
   const { error } = await sb.rpc("ticker_kb_voice_set", { p_project: input.projectId, p_on: input.on });
   if (error) return fail(error);
   touch(input.projectId);
-  return { ok: true, note: input.on ? "New drafts will respond to the World feed and the Knowledge Base." : "New drafts will read only the number and the voice notes." };
+  return { ok: true, note: input.on ? "New drafts will research the news and respond to the World feed and the Knowledge Base." : "New drafts will read only the number and the voice notes." };
 }
 
 /** Open markets under a topic, for choosing from. No model; nothing is saved. */
@@ -138,6 +138,12 @@ export async function writeTicker(input: { projectId: string; seriesId: string; 
   return r.ok ? { ok: true, id: r.postId, note: "Draft ready. Read the checks, edit the line, then approve." } : { ok: false, error: r.error };
 }
 
+/** The sources saved on a post (written by the server when it was drafted). */
+function savedSources(notes: unknown): SourceNote[] {
+  const raw = (notes as { sources?: unknown } | null)?.sources;
+  return (Array.isArray(raw) ? raw : []).filter((x): x is SourceNote => !!x && typeof x === "object" && typeof (x as SourceNote).reported === "string" && typeof (x as SourceNote).outlet === "string").slice(0, 8);
+}
+
 /** Rewrite one slide of a post from feedback on it (one small model call); the post is checked again. */
 export async function regenerateTickerSlide(input: { projectId: string; postId: string; slide: number; feedback: string; version: number }): Promise<R> {
   if (!aiConfigured()) return { ok: false, error: "Writing posts isn't set up on this server." };
@@ -160,7 +166,7 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
   const { data: runId, error } = await sb.rpc("ticker_request", { p_project: input.projectId, p_series: post.series_id, p_day: post.day });
   if (error) return fail(error);
   const r = await reviseTickerSlide(String(runId), { postId: post.id, version: post.version, slide: input.slide, feedback, slides: post.slides as TickerSlide[],
-    caption: notes.caption ?? "", reading, concept, audience, today: today(), context, earlier: Array.isArray(notes.feedback) ? notes.feedback : [] });
+    caption: notes.caption ?? "", reading, concept, audience, today: today(), context, earlier: Array.isArray(notes.feedback) ? notes.feedback : [], sources: savedSources(post.notes) });
   touch(input.projectId);
   return r.ok ? { ok: true, id: r.postId, note: `${input.slide === TICKER_ROLES.length ? "Caption" : `Slide ${input.slide + 1}`} rewritten from your feedback. Read the checks before approving.` } : { ok: false, error: r.error };
 }
@@ -175,7 +181,7 @@ export async function editTicker(input: { projectId: string; postId: string; tex
   const slides: TickerSlide[] = TICKER_ROLES.map((role, i) => ({ role, text: text(i) }));
   const reading = post.reading as Reading;
   const caption = text(TICKER_ROLES.length) || buildCaption(reading, slides[2].text, (post.notes as { feed?: string } | null)?.feed);
-  const checks = checkTicker(slides, reading, today(), caption);
+  const checks = checkTicker(slides, reading, today(), caption, savedSources(post.notes));
   const { error } = await sb.rpc("ticker_edit", { p_project: input.projectId, p_post: input.postId, p_slides: slides, p_checks: checks, p_caption: caption, p_version: input.version });
   if (error) return fail(error);
   touch(input.projectId);

@@ -140,12 +140,12 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
         <div className="flex flex-col gap-1 md:col-span-2">
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" className="mt-1" checked={kbVoice} disabled={!canEdit || pending} onChange={(e) => { const on = e.target.checked; run(() => setTickerKbVoice({ projectId, on })); }} />
-            <span>Respond to this film&apos;s World feed and Knowledge Base</span>
+            <span>Research the news, and respond to this film&apos;s World feed and Knowledge Base</span>
           </label>
           <p className="help">
-            Besides the number and these voice notes, the writer searches the news for the number&apos;s subject (the last week) and reads recent reports from the <Link className="underline" href={`/projects/${projectId}/world`}>World feed</Link> that share the number&apos;s subject (the last three weeks)
-            and passages from the research in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in either yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} across both now`}).
-            The line reads the number in that light and names a report it leans on; each post lists what it drew on. Figures still come only from the reading.
+            Before writing, the writer searches the web (up to two searches a draft) for articles about what the number measures, starting from the headlines in the <Link className="underline" href={`/projects/${projectId}/world`}>World feed</Link> and
+            a news search, and reads the research in the <Link className="underline" href={`/projects/${projectId}/knowledge`}>Knowledge Base</Link> ({kbCount === 0 ? "nothing in either yet" : `${kbCount} item${kbCount === 1 ? "" : "s"} across both now`}).
+            The explanation is built on those articles and the caption lists them as sources; Studio keeps only sources it can match to a real search result. A draft costs about 2¢ to 3¢ with research (each web search is 1¢), against a tenth of a cent without.
           </p>
         </div>
       </div>
@@ -246,7 +246,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
     <article className={`panel flex flex-col gap-4 p-5 ${post.status === "rejected" ? "opacity-60" : ""}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-medium">{title}</h3>
-        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.context ? ` · read ${post.notes.context.world} report${post.notes.context.world === 1 ? "" : "s"}, ${post.notes.context.knowledge} Knowledge Base passage${post.notes.context.knowledge === 1 ? "" : "s"}` : ""} · {ago(post.created_at)}</span>
+        <span className="text-xs text-muted">{status} · reading of {fmtDay(post.day)}{post.notes.audience ? ` · for ${post.notes.audience.name}` : ""}{post.notes.research ? ` · ${post.notes.research.searches} web search${post.notes.research.searches === 1 ? "" : "es"}` : ""} · {ago(post.created_at)}</span>
       </div>
       <SlideImages theme={theme} name={`${(post.notes.feed || "ticker").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${post.day}`}
         onEdit={canEdit && !editing ? edit : undefined}
@@ -257,7 +257,7 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
           {TICKER_ROLES.map((role, i) => (
             <li key={role} className="flex flex-col gap-2 bg-panel p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="eyebrow text-[11px]">{TICKER_LABEL[role]}{role === "meaning" ? " · written" : role === "follow" ? "" : " · from the reading"}</span>
+                <span className="eyebrow text-[11px]">{TICKER_LABEL[role]}{role === "meaning" ? " · written from research" : role === "follow" ? "" : " · from the reading"}</span>
                 {!editing && <button type="button" className="text-[11px] text-accent underline" onClick={() => copy(texts[i])}>Copy</button>}
               </div>
               {editing ? (
@@ -277,15 +277,22 @@ function TickerCard({ projectId, theme, canEdit, aiReady, post, title, pending, 
       </div>
       <Checks checks={post.checks} />
       {post.notes.why?.length ? (
-        <details className="text-xs text-muted"><summary className="cursor-pointer">Why the line says this</summary>
+        <details className="text-xs text-muted"><summary className="cursor-pointer">Why the explanation says this</summary>
           <ul className="mt-1 list-disc pl-5">{post.notes.why.map((w, i) => <li key={i}>{w}</li>)}</ul>
         </details>
       ) : null}
+      {post.notes.sources?.length ? (
+        <div className="text-xs"><span className="eyebrow text-[11px]">Sources the explanation was built from</span>
+          <ul className="mt-1 list-disc pl-5 text-muted">{post.notes.sources.map((x, i) => (
+            <li key={i}>{x.url ? <a className="underline" href={x.url} target="_blank" rel="noopener noreferrer nofollow">{[x.outlet, x.date].filter(Boolean).join(", ")}</a> : [x.outlet, x.date].filter(Boolean).join(", ")}: {x.reported}{x.bears ? ` ${x.bears}` : ""}</li>
+          ))}</ul>
+        </div>
+      ) : post.notes.research ? <p className="text-xs text-warn">{post.notes.research.note ?? "The research found no article Studio could verify, so this post lists no sources. Read it with that in mind, or regenerate slide 3."}</p> : null}
       {post.notes.drew_on?.length ? (
         <div className="text-xs text-muted"><span className="eyebrow text-[11px]">Drew on</span>
           <ul className="mt-1 list-disc pl-5">{post.notes.drew_on.map((w, i) => <li key={i}>{w}</li>)}</ul>
         </div>
-      ) : post.notes.context ? <p className="text-xs text-muted">The writer read the World feed and the Knowledge Base, and used neither in this line.</p> : null}
+      ) : null}
       {post.notes.feedback?.length ? (
         <details className="text-xs text-muted"><summary className="cursor-pointer">Feedback given ({post.notes.feedback.length})</summary>
           <ul className="mt-1 list-disc pl-5">{post.notes.feedback.map((f, i) => <li key={i}>Slide {f.slide}: {f.text}</li>)}</ul>

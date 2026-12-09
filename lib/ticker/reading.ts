@@ -13,7 +13,7 @@ import { ADAPTERS, type Adapter, type Kind, type Point, type Unit } from "./sour
 
 export const TICKER_ROLES = ["number", "context", "meaning", "follow"] as const;
 export type TickerRole = (typeof TICKER_ROLES)[number];
-export const TICKER_LABEL: Record<TickerRole, string> = { number: "1 · The number", context: "2 · Where it's been", meaning: "3 · What it could mean", follow: "4 · Follow for more" };
+export const TICKER_LABEL: Record<TickerRole, string> = { number: "1 · The number", context: "2 · Where it's been", meaning: "3 · The explanation", follow: "4 · Follow for more" };
 export const TICKER_LIMIT: Record<TickerRole, number> = { number: 220, context: 440, meaning: 460, follow: 180 };
 export const DEFAULT_FOLLOW = "One number a day. Follow for tomorrow's.";
 export const CAPTION_MAX = 2200;
@@ -131,17 +131,29 @@ export function assembleTicker(r: Reading, w: { meaning: string; follow?: string
   ];
 }
 
-/** The caption: the written analysis (or, without one, the line of slide 3), then what code
- *  knows for certain: the source and where to see it, what the number is, the reports the
- *  analysis leans on, and the feed's line. The facts at the end are never cut to make room. */
-export function buildCaption(r: Reading, analysis: string, feedName?: string | null, reports: string[] = []): string {
+/** An article the explanation was built from: found by the writer's research, or a report from the film's World feed. */
+export interface SourceNote { outlet: string; date: string; reported: string; bears: string; url: string | null; title?: string }
+export const hostOfUrl = (u: string | null) => { try { return u ? new URL(u).hostname.replace(/^www\./, "") : ""; } catch { return ""; } };
+/** One source as a caption line: "Reuters, Dec 7: what it reported. How it bears. reuters.com". */
+export function sourceLine(x: SourceNote): string {
+  const end = (t: string) => (t && !/[.!?]$/.test(t) ? `${t}.` : t);
+  const when = /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? fmtDay(x.date).replace(/, \d{4}$/, "") : x.date;
+  return [`${[x.outlet, when].filter(Boolean).join(", ")}:`, end(x.reported), end(x.bears), hostOfUrl(x.url)].filter(Boolean).join(" ");
+}
+
+/** The caption: the written analysis (or, without one, the text of slide 3), then what code
+ *  knows for certain: the number's own source and where to see it, the articles the explanation
+ *  was built from (up to three, each with what it reported), what the measure is, and the
+ *  feed's line. The facts at the end are never cut to make room. */
+export function buildCaption(r: Reading, analysis: string, feedName?: string | null, reports: string[] = [], sources: SourceNote[] = []): string {
   const s = r.series;
+  const own = `${s.source_name}${s.source_url ? ` (${s.source_url})` : ""}, read ${fmtDay(r.day)}.`;
   const tail = [
-    `Source: ${s.source_name}${s.source_url ? ` (${s.source_url})` : ""}, read ${fmtDay(r.day)}.`,
+    sources.length ? ["Sources", `- ${own}`, ...sources.slice(0, 3).map((x) => `- ${sourceLine(x)}`)].join("\n") : `Source: ${own}`,
     ADAPTERS[s.adapter].what,
-    reports.length ? `Related reporting: ${reports.join("; ")}.` : "",
+    !sources.length && reports.length ? `Related reporting: ${reports.join("; ")}.` : "",
     feedName?.trim() ? `${feedName.trim()}: one number a day.` : "",
-  ].filter(Boolean).join("\n\n").slice(0, 1100);
+  ].filter(Boolean).join("\n\n").slice(0, 1500);
   const room = CAPTION_MAX - tail.length - 2;
   const body = analysis.trim();
   const cut = body.length <= room ? body : `${body.slice(0, room - 1).replace(/\s+\S*$/, "")}…`;
@@ -160,7 +172,7 @@ const CERTAIN = /\b(will|is going to|are going to|guarantee[sd]?|certain(ly)?|in
  * old to post as today's. Warnings: a figure in the written parts that the reading doesn't
  * contain; a market outcome stated as certain.
  */
-export function checkTicker(slides: TickerSlide[], r: Reading, today: string, caption?: string): Check[] {
+export function checkTicker(slides: TickerSlide[], r: Reading, today: string, caption?: string, sources: SourceNote[] = []): Check[] {
   const out: Check[] = [];
   const add = (id: string, ok: boolean, block: boolean, message: string) => out.push({ id, ok, block, message });
   const roles = slides.map((s) => s.role).join(",");
@@ -201,8 +213,10 @@ export function checkTicker(slides: TickerSlide[], r: Reading, today: string, ca
   const known = new Set([r.value, r.before?.value, r.change, r.change == null ? null : Math.abs(r.change), r.range?.lo, r.range?.hi, r.range?.days, 7, 24, 30]
     .filter((n): n is number => n != null).flatMap((n) => [String(n), String(Math.round(n)), ...numbersIn(fmt(n, r.series.unit))]));
   for (const n of numbersIn(`${numberSlide(r)} ${contextSlide(r)} ${r.series.label}`)) known.add(n);
+  // A figure one of the listed sources reported is not an invented one.
+  for (const n of numbersIn(sources.map((x) => `${x.reported} ${x.title ?? ""}`).join(" "))) known.add(n);
   const loose = [...new Set(numbersIn(text("meaning")).filter((n) => !known.has(n)))];
-  add("numbers", loose.length === 0, false, loose.length ? `Slide 3 uses ${loose.join(", ")}, which the reading doesn't contain. Check it's not an invented fact.` : "No new figures in the written part.");
+  add("numbers", loose.length === 0, false, loose.length ? `Slide 3 uses ${loose.join(", ")}, which neither the reading nor a listed source contains. Check it's not an invented fact.` : "Every figure in slide 3 is in the reading or in a listed source.");
   if (r.series.kind === "market") {
     const sure = CERTAIN.exec(text("meaning"))?.[0];
     add("certainty", !sure, false, sure ? `Slide 3 says “${sure}”. Odds are what traders think today; check it doesn't state the outcome as settled.` : "The outcome isn't stated as settled.");
@@ -218,7 +232,7 @@ export function tickerText(slides: TickerSlide[]): string {
 }
 
 /** Read the writer's JSON answer: { meaning, why, drew_on }. */
-export function readTickerAnswer(text: string): { meaning: string; caption: string; why: string[]; drew_on: string[] } | null {
+export function readTickerAnswer(text: string): { meaning: string; caption: string; why: string[]; drew_on: string[]; sources: unknown } | null {
   const a = text.indexOf("{"), z = text.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
   try {
@@ -226,7 +240,7 @@ export function readTickerAnswer(text: string): { meaning: string; caption: stri
     const meaning = typeof d.meaning === "string" ? d.meaning.replace(/\s+/g, " ").trim() : "";
     if (!meaning) return null;
     const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 5) : [];
-    return { meaning, caption: paragraphs(d.caption), why, drew_on: strings(d.drew_on) };
+    return { meaning, caption: paragraphs(d.caption), why, drew_on: strings(d.drew_on), sources: d.sources ?? [] };
   } catch { return null; }
 }
 const strings = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string").map((v) => v.trim().slice(0, 300)).filter(Boolean).slice(0, 6) : []);
@@ -235,7 +249,7 @@ const strings = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string =>
 export const paragraphs = (x: unknown) => (typeof x === "string" ? x.split(/\r?\n\s*\r?\n|\r?\n/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n\n").slice(0, 2400) : "");
 
 /** Read a rewritten slide: { text, why, drew_on }. Line breaks are kept for the slides built in lines (1, 2 and 4); a caption keeps its paragraphs. */
-export function readSlideAnswer(text: string, keepLines: boolean | "paragraphs"): { text: string; why: string[]; drew_on: string[] } | null {
+export function readSlideAnswer(text: string, keepLines: boolean | "paragraphs"): { text: string; why: string[]; drew_on: string[]; sources: unknown } | null {
   const a = text.indexOf("{"), z = text.lastIndexOf("}");
   if (a < 0 || z <= a) return null;
   try {
@@ -244,7 +258,7 @@ export function readSlideAnswer(text: string, keepLines: boolean | "paragraphs")
     const out = (keepLines === "paragraphs" ? paragraphs(raw) : keepLines ? raw.split(/\r?\n/).map((l) => l.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n") : raw.replace(/\s+/g, " ").trim()).slice(0, 2400);
     if (!out) return null;
     const why = Array.isArray(d.why) ? d.why.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 240)).filter(Boolean).slice(0, 4) : [];
-    return { text: out, why, drew_on: strings(d.drew_on) };
+    return { text: out, why, drew_on: strings(d.drew_on), sources: d.sources ?? [] };
   } catch { return null; }
 }
 
@@ -254,4 +268,32 @@ export function refreshNote(read: number, failed: number, changed: number): stri
   if (!read) return failed ? `None of the ${n(failed)} could be read (see the board).` : "There is nothing on the board to read.";
   const moved = changed === 0 ? "none changed since the last read" : changed === read ? (read === 1 ? "it changed" : "all changed") : `${changed} changed, ${read - changed} the same as the last read`;
   return `Read ${n(read)} just now: ${moved}.${changed < read ? " Download counts update once a day; market odds move through the day." : ""}${failed ? ` ${n(failed)} couldn't be read (see the board).` : ""}`;
+}
+
+/**
+ * The sources the writer says it built on, kept only when they are real: an address the
+ * search actually returned, or a report Studio gave it by headline. What it says they
+ * reported is kept short. Pure.
+ */
+export function cleanSources(raw: unknown, found: { url: string; title: string }[], given: { headline: string; outlets: string[]; date: string }[], limit = 5): SourceNote[] {
+  const key = (u: string) => { try { const x = new URL(u); return `${x.hostname.replace(/^www\./, "")}${x.pathname.replace(/\/$/, "")}`.toLowerCase(); } catch { return ""; } };
+  const byUrl = new Map(found.map((f) => [key(f.url), f]));
+  const line = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
+  const out: SourceNote[] = [];
+  for (const x of Array.isArray(raw) ? raw : []) {
+    if (!x || typeof x !== "object") continue;
+    const d = x as Record<string, unknown>;
+    const reported = line(d.reported, 220);
+    if (!reported) continue;
+    const hit = typeof d.url === "string" && key(d.url) ? byUrl.get(key(d.url)) : undefined;
+    const head = line(d.headline ?? d.title, 220).toLowerCase();
+    const note = !hit && head ? given.find((g) => g.headline.toLowerCase() === head || (head.length >= 24 && g.headline.toLowerCase().startsWith(head.slice(0, 40)))) : undefined;
+    if (!hit && !note) continue;
+    const item: SourceNote = hit
+      ? { outlet: line(d.outlet, 60) || hostOfUrl(hit.url), date: line(d.date, 24), reported, bears: line(d.bears, 180), url: hit.url, title: hit.title.slice(0, 220) }
+      : { outlet: line(d.outlet, 60) || note!.outlets[0] || "", date: line(d.date, 24) || note!.date, reported, bears: line(d.bears, 180), url: null, title: note!.headline };
+    if (!out.some((o) => (o.url && o.url === item.url) || (!o.url && !item.url && o.title === item.title))) out.push(item);
+    if (out.length >= limit) break;
+  }
+  return out;
 }

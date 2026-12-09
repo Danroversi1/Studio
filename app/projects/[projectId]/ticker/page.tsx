@@ -22,7 +22,7 @@ export default async function TickerPage({ params }: { params: Promise<{ project
         <h1 className="display text-4xl leading-none sm:text-5xl">Ticker</h1>
         <p className="max-w-3xl text-muted">
           One real number a day, with no character and no narrator. Studio reads each number from its public source, builds the
-          slides that carry the facts, and asks for one written line on what it could mean. Studio checks every draft; you edit
+          slides that carry the facts, and has the explanation written from articles that bear on the number. Studio checks every draft; you edit
           and approve, then download the four slide images. Their colors come from the slide of your treatment you pick under
           &ldquo;The look&rdquo; (or the film's Look &amp; Feel). Nothing is posted or scheduled for you.
         </p>
