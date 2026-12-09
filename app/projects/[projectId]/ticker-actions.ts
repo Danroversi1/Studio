@@ -183,6 +183,22 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
   return r.ok ? { ok: true, id: r.postId, note: `${input.slide === TICKER_ROLES.length ? "Caption" : `Slide ${input.slide + 1}`} rewritten from your feedback. Read the checks before approving.` } : { ok: false, error: r.error };
 }
 
+/** From the open-markets list: put the market on the board if it isn't there, read it, and draft its post. */
+export async function draftMarketPost(input: { projectId: string; slug: string; audienceId?: string | null }): Promise<R> {
+  const ref = cleanRef("polymarket", input.slug ?? "");
+  if (!ref) return { ok: false, error: "Unknown market." };
+  const sb = await supabaseServer();
+  const find = async () => (await sb.from("ticker_series").select("id").eq("project_id", input.projectId).eq("adapter", "polymarket").eq("ref", ref).is("archived_at", null).maybeSingle()).data?.id as string | undefined;
+  let seriesId = await find();
+  if (!seriesId) {
+    const added = await addTickerNumber({ projectId: input.projectId, adapter: "polymarket", ref });
+    if (!added.ok) return added;
+    seriesId = added.id ?? (await find());
+  }
+  if (!seriesId) return { ok: false, error: "That market couldn't be added to the board." };
+  return writeTicker({ projectId: input.projectId, seriesId, audienceId: input.audienceId ?? null });
+}
+
 /** Save edits (the four slides, then the caption); the checks are worked out again by code. */
 export async function editTicker(input: { projectId: string; postId: string; texts: string[]; version: number }): Promise<R> {
   const sb = await supabaseServer();

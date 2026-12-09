@@ -4,7 +4,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { addTickerNumber, decideTicker, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
+import { addTickerNumber, decideTicker, draftMarketPost, editTicker, refreshTickerBoard, regenerateTickerSlide, saveTickerConcept, searchMarkets, setTickerKbVoice, setTickerLook, setTickerNumber, writeTicker } from "@/app/projects/[projectId]/ticker-actions";
 import { defaultAudienceId, type Audience } from "@/lib/posts/audience";
 import type { BoardRow, TickerConcept, TickerPostRow } from "@/lib/ticker/data";
 import { DEFAULT_FOLLOW, fmt, fmtDay, moveLine, TICKER_LABEL, TICKER_LIMIT, TICKER_ROLES, tickerText, type Check } from "@/lib/ticker/reading";
@@ -110,7 +110,7 @@ export function TickerDesk({ projectId, canEdit, aiReady, theme, look, deck, kbV
         )}
       </section>
 
-      {canEdit && <AddNumber projectId={projectId} onBoard={new Set(board.map((b) => `${b.adapter}:${b.ref}`))} pending={pending} run={run} />}
+      {canEdit && <AddNumber projectId={projectId} onBoard={new Set(board.map((b) => `${b.adapter}:${b.ref}`))} pending={pending} run={run} aiReady={aiReady} audienceId={audienceId} />}
 
       <section className="flex flex-col gap-4" aria-labelledby="tposts-h">
         <h2 id="tposts-h" className="display text-2xl">Posts</h2>
@@ -154,7 +154,28 @@ function Concept({ projectId, canEdit, concept, kbVoice, kbCount, pending, run }
   );
 }
 
-function AddNumber({ projectId, onBoard, pending, run }: { projectId: string; onBoard: Set<string>; pending: boolean; run: Run }) {
+/** How many posts one press drafts from the open-markets list (each is its own request, one after another). */
+const DRAFT_BATCH = 6;
+type DraftState = "waiting" | "working" | "done" | string; // any other string: what went wrong
+
+function AddNumber({ projectId, onBoard, pending, run, aiReady, audienceId }: { projectId: string; onBoard: Set<string>; pending: boolean; run: Run; aiReady: boolean; audienceId: string }) {
+  const router = useRouter();
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
+  const [drafting, setDrafting] = useState<Record<string, DraftState> | null>(null);
+  const busy = !!drafting && Object.values(drafting).some((v) => v === "waiting" || v === "working");
+  const toggle = (slug: string) => setChosen((c) => { const n = new Set(c); if (n.has(slug)) n.delete(slug); else if (n.size < DRAFT_BATCH) n.add(slug); return n; });
+  /** One post per chosen market, one at a time, each sent to be written by itself. */
+  async function draftChosen() {
+    const slugs = [...chosen];
+    setDrafting(Object.fromEntries(slugs.map((x) => [x, "waiting"])));
+    for (const slug of slugs) {
+      setDrafting((d) => ({ ...d, [slug]: "working" }));
+      const r = await draftMarketPost({ projectId, slug, audienceId: audienceId || null }).catch(() => ({ ok: false as const, error: "That didn't go through." }));
+      setDrafting((d) => ({ ...d, [slug]: r.ok ? "done" : r.error }));
+      if (r.ok) setChosen((c) => { const n = new Set(c); n.delete(slug); return n; });
+      router.refresh();
+    }
+  }
   const [tag, setTag] = useState(MARKET_TAGS[0][0]);
   const [found, setFound] = useState<Market[] | null>(null);
   const [finding, startFind] = useTransition();
@@ -184,16 +205,27 @@ function AddNumber({ projectId, onBoard, pending, run }: { projectId: string; on
           <button type="button" className="btn min-h-9" disabled={pending || link.trim().length < 4} onClick={() => { add("polymarket", link); setLink(""); }}>Add</button>
         </div>
         {findErr && <p role="alert" className="text-sm text-danger">{findErr}</p>}
+        {found && aiReady && (
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="btn-primary min-h-9" disabled={busy || pending || chosen.size === 0} onClick={draftChosen}>
+              {busy ? `Drafting ${Object.values(drafting ?? {}).filter((v) => v !== "waiting" && v !== "working").length + 1} of ${Object.keys(drafting ?? {}).length}…` : chosen.size ? `Draft a post for each selected (${chosen.size})` : "Select markets to draft"}
+            </button>
+            <span className="text-xs text-muted">Tick up to {DRAFT_BATCH}. Each becomes its own post, written one after another (up to a minute each); a market not yet on the board is added. Posts appear below.</span>
+          </div>
+        )}
         {found && (
           <ul className="flex max-h-96 flex-col gap-[2px] overflow-y-auto bg-line">
             {found.map((m) => {
               const has = onBoard.has(`polymarket:${m.slug}`);
               return (
-                <li key={m.slug} className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-panel p-3 text-sm">
+                <li key={m.slug} className={`flex flex-wrap items-center gap-x-4 gap-y-1 p-3 text-sm ${chosen.has(m.slug) ? "bg-panel-2" : "bg-panel"}`}>
+                  {aiReady && <input type="checkbox" className="size-4" checked={chosen.has(m.slug)} disabled={busy || (!chosen.has(m.slug) && chosen.size >= DRAFT_BATCH)} onChange={() => toggle(m.slug)} aria-label={`Select: ${m.question}`} />}
                   <span className="w-14 shrink-0 font-medium">{fmt(m.value, "%")}</span>
-                  <span className="min-w-56 flex-1">{m.question}{m.event !== m.question && <span className="block text-xs text-muted">{m.event}</span>}</span>
+                  <span className="min-w-56 flex-1">{m.question}{m.event !== m.question && <span className="block text-xs text-muted">{m.event}</span>}
+                    {drafting?.[m.slug] && <span role="status" className={`block text-xs ${drafting[m.slug] === "done" ? "text-ok" : drafting[m.slug] === "waiting" || drafting[m.slug] === "working" ? "text-muted" : "text-danger"}`}>
+                      {drafting[m.slug] === "done" ? "✓ Draft ready, below." : drafting[m.slug] === "working" ? "Researching and writing…" : drafting[m.slug] === "waiting" ? "Waiting its turn" : drafting[m.slug]}</span>}</span>
                   <span className="text-xs text-muted">{m.volume ? `$${fmt(m.volume, "count")} traded` : ""}{m.ends ? ` · resolves ${fmtDay(m.ends.slice(0, 10))}` : ""}</span>
-                  <button type="button" className="btn min-h-9" disabled={pending || has} onClick={() => add("polymarket", m.slug)}>{has ? "On the board" : "Add"}</button>
+                  <button type="button" className="btn min-h-9" disabled={pending || busy || has} onClick={() => add("polymarket", m.slug)}>{has ? "On the board" : "Add"}</button>
                 </li>
               );
             })}
