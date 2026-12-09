@@ -43,6 +43,8 @@ export const URLS = {
   market: (slug: string) => `https://gamma-api.polymarket.com/markets?slug=${enc(slug)}`,
   history: (token: string) => `https://clob.polymarket.com/prices-history?market=${enc(token)}&interval=1m&fidelity=1440`,
   events: (tag: string) => `https://gamma-api.polymarket.com/events?closed=false&tag_slug=${enc(tag)}&order=volume24hr&ascending=false&limit=25`,
+  /** Open events whose text matches a word, for subjects Polymarket has no topic for. Answers { events: [...] }. */
+  search: (word: string) => `https://gamma-api.polymarket.com/public-search?q=${enc(word)}&limit_per_type=25&events_status=active`,
   pypi: (pkg: string) => `https://pypistats.org/api/packages/${enc(pkg)}/overall?mirrors=false`,
   npm: (pkg: string) => `https://api.npmjs.org/downloads/range/last-month/${pkg.startsWith("@") ? `@${enc(pkg.slice(1).split("/")[0])}/${enc(pkg.split("/")[1] ?? "")}` : enc(pkg)}`,
   hn: (word: string, sinceEpoch: number) => `https://hn.algolia.com/api/v1/search_by_date?tags=story&query=${enc(word)}&hitsPerPage=0&numericFilters=${enc(`created_at_i>${sinceEpoch}`)}`,
@@ -170,4 +172,6 @@ export function defaultLabel(adapter: Exclude<Adapter, "polymarket">, ref: strin
   return adapter === "hn" ? `Hacker News stories mentioning “${ref}” in the last 24 hours` : `Daily downloads of ${ref} (${adapter === "pypi" ? "Python" : "npm"})`;
 }
 
-export const MARKET_TAGS: [string, string][] = [["ai", "AI"], ["tech", "Tech"], ["openai", "OpenAI"], ["anthropic", "Anthropic"], ["big-tech", "Big Tech"], ["science", "Science"], ["economy", "Economy"], ["crypto", "Crypto"], ["culture", "Culture"], ["sports", "Sports"]];
+// A topic is one of Polymarket's own tags, or "search-<word>" where Polymarket has no tag (it has
+// none for fusion): then its open events are searched for the word instead.
+export const MARKET_TAGS: [string, string][] = [["ai", "AI"], ["tech", "Tech"], ["openai", "OpenAI"], ["anthropic", "Anthropic"], ["compute", "Computing"], ["quantum", "Quantum"], ["search-fusion", "Fusion"], ["big-tech", "Big Tech"], ["science", "Science"], ["economy", "Economy"], ["crypto", "Crypto"], ["culture", "Culture"], ["sports", "Sports"]];
