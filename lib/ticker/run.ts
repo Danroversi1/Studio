@@ -14,9 +14,12 @@ import { drewOn, NO_CONTEXT, type TickerContext } from "./context";
 import type { TickerConcept } from "./data";
 
 export const TICKER_MODEL = "claude-haiku-5-5" as const; // the cheapest model (well under a cent a post)
-// Room for the model's own working-out as well as its answer: with the news and research to
-// weigh, 2,500 tokens ran out before the answer was finished (the other writers allow 4,000–6,000).
-const MAX_TOKENS = 8000;
+// Room for the model's own working-out as well as its answer. Thinking counts against this
+// limit: 2,500 ran out before the answer, and with two web searches to weigh so did 8,000.
+// So the limit is high and the effort low (Haiku's default is medium): less thinking, the
+// same writing. Billing is for tokens used, not for the limit.
+const MAX_TOKENS = 16000;
+const EFFORT = "low" as const;
 
 /** What one web search costs (Anthropic's list price: $10 per 1,000 searches), on top of tokens. */
 export const SEARCH_USD = 0.01;
@@ -115,7 +118,7 @@ function dataFor(input: { reading: Reading; concept: TickerConcept; audience: Au
 }
 
 type Found = { url: string; title: string };
-interface Written { text: string; usage: Usage & { web_search_requests?: number }; cost: number; found: Found[]; stop: string | null; searches: number; note?: string }
+interface Written { text: string; usage: Usage & { web_search_requests?: number; thinking_tokens?: number }; cost: number; found: Found[]; stop: string | null; searches: number; note?: string }
 
 /**
  * One request to the writer, with up to `searches` web searches of its own (Anthropic's
@@ -124,18 +127,20 @@ interface Written { text: string; usage: Usage & { web_search_requests?: number 
  */
 async function callWriter(system: string, user: string, searches: number): Promise<Written> {
   const client = anthropicClient();
-  const sum: Usage & { web_search_requests?: number } = {};
+  const sum: Usage & { web_search_requests?: number; thinking_tokens?: number } = {};
   const add = (u: Record<string, unknown> | null | undefined) => {
     for (const k of ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"] as const) sum[k] = (sum[k] ?? 0) + (Number(u?.[k]) || 0);
     sum.web_search_requests = (sum.web_search_requests ?? 0) + (Number((u?.server_tool_use as { web_search_requests?: number } | undefined)?.web_search_requests) || 0);
+    sum.thinking_tokens = (sum.thinking_tokens ?? 0) + (Number((u?.output_tokens_details as { thinking_tokens?: number } | undefined)?.thinking_tokens) || 0);
   };
-  const run = async (n: number): Promise<Omit<Written, "usage" | "cost" | "note">> => {
+  const run = async (n: number, plain = false): Promise<Omit<Written, "usage" | "cost" | "note">> => {
     const messages: { role: "user" | "assistant"; content: unknown }[] = [{ role: "user", content: user }];
     const found: Found[] = [];
     let text = "", stop: string | null = null;
     for (let turn = 0; turn < 3; turn++) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const res = await client.messages.create({ model: TICKER_MODEL, max_tokens: MAX_TOKENS, system, messages: messages as any,
+        ...(plain ? {} : { output_config: { effort: EFFORT } }),
         ...(n > 0 ? { tools: [{ type: "web_search_20250305" as const, name: "web_search" as const, max_uses: n, user_location: { type: "approximate" as const, country: "US" } }] } : {}) });
       add(res.usage as unknown as Record<string, unknown>);
       stop = res.stop_reason;
@@ -152,9 +157,10 @@ async function callWriter(system: string, user: string, searches: number): Promi
   try { out = await run(searches); }
   catch (e) {
     const status = (e as { status?: number })?.status;
-    if (!searches || (status !== 400 && status !== 403 && status !== 404)) throw e;
-    note = "Web search wasn't available for this request, so the text rests on the headlines Studio found.";
-    out = await run(0);
+    if (status !== 400 && status !== 403 && status !== 404) throw e;
+    // The request itself was refused (the search tool or a setting): once more with neither, so a draft is still written.
+    if (searches) note = "Web search wasn't available for this request, so the text rests on the headlines Studio found.";
+    out = await run(0, true);
   }
   return { ...out, note, usage: sum, cost: costUsd(TICKER_MODEL, sum) + (sum.web_search_requests ?? 0) * SEARCH_USD };
 }
