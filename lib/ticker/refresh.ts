@@ -2,16 +2,16 @@
 // public source and store one value per day. No model. Each number is independent: a failure
 // keeps its earlier readings, is recorded with the reason, and doesn't stop the others.
 import { supabaseService } from "../supabase/server";
-import { fetchPublic } from "../knowledge/fetch";
+import { FetchError, fetchPublic } from "../knowledge/fetch";
 import { parseEvents, parseHistory, parseHn, parseMarket, parseNpm, parsePypi, URLS, type Adapter, type Market, type Point } from "./sources";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-async function getJson(url: string): Promise<unknown> {
+async function getJson(url: string, maxBytes = 4_000_000): Promise<unknown> {
   let last: unknown;
   for (let i = 0; i < 2; i++) {   // one retry
     try {
-      const r = await fetchPublic(url, { timeoutMs: 15_000, maxBytes: 4_000_000, accept: "application/json" });
+      const r = await fetchPublic(url, { timeoutMs: 15_000, maxBytes, accept: "application/json" });
       if (r.status === 200) return JSON.parse(r.body);
       last = new Error(r.status === 404 ? "The source doesn't have that (it answered 404)." : `The source answered ${r.status}.`);
       if (r.status < 500 && r.status !== 429) break;
@@ -83,10 +83,23 @@ export async function refreshTicker(opts: { projectId?: string; seriesIds?: stri
 }
 
 /** Open, undecided yes/no markets under one of Polymarket's topics, busiest first. */
-export async function findMarkets(tag: string): Promise<Market[]> {
+// Sports leagues (NBA, NFL…) list every game as an event carrying dozens of markets (spreads,
+// totals, player props), so 25 of them can weigh well over the 4 MB a reading is allowed. The
+// list of open markets may be bigger, and if even that is too much, fewer events are asked for.
+const DISCOVERY_MAX_BYTES = 24_000_000;
+const DISCOVERY_LIMITS = [25, 8];
+
+export async function findMarkets(tag: string, get: (url: string, maxBytes?: number) => Promise<unknown> = getJson): Promise<Market[]> {
   if (!/^[a-z0-9-]{2,40}$/.test(tag)) return [];
-  if (tag.startsWith("search-")) return parseEvents((await getJson(URLS.search(tag.slice(7).replace(/-/g, " "))) as { events?: unknown } | null)?.events);
-  return parseEvents(await getJson(URLS.events(tag)));
+  for (const limit of DISCOVERY_LIMITS) {
+    try {
+      if (tag.startsWith("search-")) return parseEvents((await get(URLS.search(tag.slice(7).replace(/-/g, " "), limit), DISCOVERY_MAX_BYTES) as { events?: unknown } | null)?.events);
+      return parseEvents(await get(URLS.events(tag, limit), DISCOVERY_MAX_BYTES));
+    } catch (e) {
+      if (!(e instanceof FetchError && e.kind === "too_large") || limit === DISCOVERY_LIMITS.at(-1)) throw e;
+    }
+  }
+  return [];
 }
 
 /** One market by its address or slug, to put on the board. */
