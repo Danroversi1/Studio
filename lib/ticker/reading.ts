@@ -20,7 +20,7 @@ export const CAPTION_MAX = 2200;
 
 export interface TickerSlide { role: TickerRole; text: string }
 export interface Check { id: string; ok: boolean; block: boolean; message: string }
-export interface SeriesInfo { id: string; kind: Kind; adapter: Adapter; ref: string; label: string; unit: Unit; source_name: string; source_url: string | null; meta?: { volume?: number | null; ends?: string | null; event?: string | null } }
+export interface SeriesInfo { id: string; kind: Kind; adapter: Adapter; ref: string; label: string; unit: Unit; source_name: string; source_url: string | null; meta?: { volume?: number | null; /** Kalshi: contracts traded. */ contracts?: number | null; ends?: string | null; event?: string | null } }
 
 /** What a post is built from (stored with the post as it was). */
 export interface Reading {
@@ -114,7 +114,7 @@ export function contextSlide(r: Reading): string {
   else if (r.before) lines.push(`${fmtDay(r.before.day).replace(/, \d{4}$/, "")}: ${fmt(r.before.value, u)}.`);
   if (r.range) lines.push(`${r.range.days}-day range${r.basis === "avg7" ? " (daily)" : ""}: ${fmt(r.range.lo, u)} to ${fmt(r.range.hi, u)}.`);
   if (s.kind === "market") {
-    const bits = [s.meta?.volume ? `${money(s.meta.volume)} traded so far` : "", s.meta?.ends ? `resolves ${fmtDay(s.meta.ends.slice(0, 10))}` : ""].filter(Boolean).join("; ");
+    const bits = [s.meta?.volume ? `${money(s.meta.volume)} traded so far` : s.meta?.contracts ? `${fmt(s.meta.contracts, "count")} contracts traded so far` : "", s.meta?.ends ? `resolves ${fmtDay(s.meta.ends.slice(0, 10))}` : ""].filter(Boolean).join("; ");
     if (bits) lines.push(`${bits[0].toUpperCase()}${bits.slice(1)}.`);
   }
   lines.push(`Source: ${s.source_name}, ${fmtDay(r.day)}.`);

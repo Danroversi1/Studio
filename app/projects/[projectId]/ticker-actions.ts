@@ -15,9 +15,9 @@ import { feedWorld, type WorldFed } from "@/lib/ticker/world";
 import type { SeriesInfo } from "@/lib/ticker/reading";
 import { cleanSlideLook, type SlideLook } from "@/lib/ticker/look";
 import { buildCaption, checkTicker, readingFor, refreshNote, TICKER_ROLES, type Reading, type SourceNote, type TickerSlide } from "@/lib/ticker/reading";
-import { findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
+import { findKalshiMarkets, findMarkets, lookupMarket, refreshTicker } from "@/lib/ticker/refresh";
 import { reviseTickerSlide, runTicker } from "@/lib/ticker/run";
-import { ADAPTERS, cleanRef, defaultLabel, marketAllowed, pageFor, topicTag, type Adapter, type Market } from "@/lib/ticker/sources";
+import { ADAPTERS, cleanRef, defaultLabel, isMarketSource, MARKET_SOURCES, marketAllowed, pageFor, topicTag, type Adapter, type Market, type MarketSource } from "@/lib/ticker/sources";
 
 type R = { ok: true; id?: string; note?: string } | { ok: false; error: string };
 const fail = (e: { code?: string; message?: string } | null): R => ({ ok: false, error: friendlyError(e).message });
@@ -60,37 +60,55 @@ export async function setTickerTopic(input: { projectId: string; label: string; 
   const { error } = await sb.rpc("ticker_topic_set", { p_project: input.projectId, p_label: label, p_on: input.on });
   if (error) return fail(error);
   touch(input.projectId);
-  return { ok: true, note: input.on ? `“${label}” is in the topic menu. Press “Find open markets” to see what Polymarket has for it.` : `“${label}” removed from the topic menu.` };
+  return { ok: true, note: input.on ? `“${label}” is in the topic menu. Press “Find open markets” to see what Polymarket and Kalshi have for it.` : `“${label}” removed from the topic menu.` };
 }
 
-/** Open markets under a topic, for choosing from. No model; nothing is saved. */
-export async function searchMarkets(input: { projectId: string; tag: string }): Promise<{ ok: true; markets: Market[] } | { ok: false; error: string }> {
+const SOURCE_NAME: Record<MarketSource, string> = { polymarket: "Polymarket", kalshi: "Kalshi" };
+
+/**
+ * Open markets under a topic, for choosing from, from Polymarket, Kalshi or both. No model;
+ * nothing is saved. With both, the two lists alternate, and one source failing still shows the other.
+ */
+export async function searchMarkets(input: { projectId: string; tag: string; sources?: MarketSource[] }): Promise<{ ok: true; markets: Market[]; note?: string } | { ok: false; error: string }> {
   const sb = await supabaseServer();
   const { data: caps } = await sb.rpc("my_project_capabilities", { p_project: input.projectId });
   if (!(caps as { can_edit?: boolean } | null)?.can_edit) return { ok: false, error: "Your access level doesn't allow you to edit the ticker." };
-  try {
-    const markets = await findMarkets(input.tag);
-    return markets.length ? { ok: true, markets } : { ok: false, error: "No open yes/no markets were found under that topic." };
-  } catch (e) { return { ok: false, error: e instanceof Error ? e.message : "Polymarket couldn't be reached." }; }
+  const sources = MARKET_SOURCES.filter((x) => (input.sources?.length ? input.sources : MARKET_SOURCES).includes(x));
+  const answers = await Promise.allSettled(sources.map((x) => (x === "kalshi" ? findKalshiMarkets(input.tag) : findMarkets(input.tag))));
+  const lists = answers.map((a) => (a.status === "fulfilled" ? a.value : []));
+  const markets: Market[] = [];
+  for (let i = 0; i < Math.max(0, ...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) markets.push(l[i]);
+  const why = (e: unknown, name: string) => (e instanceof Error ? e.message : `${name} couldn't be reached.`);
+  const failed = answers.flatMap((a, i) => (a.status === "rejected" ? [`${SOURCE_NAME[sources[i]]}: ${why(a.reason, SOURCE_NAME[sources[i]])}`] : []));
+  const empty = answers.flatMap((a, i) => (a.status === "fulfilled" && !a.value.length ? [SOURCE_NAME[sources[i]]] : []));
+  if (!markets.length) return { ok: false, error: failed.length ? `Couldn't search. ${failed.join(" ")}` : "No open yes/no markets were found under that topic." };
+  const note = [failed.length ? `Couldn't search ${failed.join(" ")}` : "", empty.length && sources.length > 1 ? `${empty.join(" and ")} had nothing open under this topic.` : ""].filter(Boolean).join(" ");
+  return { ok: true, markets, ...(note ? { note } : {}) };
 }
 
 /** Put a number on the board, then read it straight away. */
 export async function addTickerNumber(input: { projectId: string; adapter: Adapter; ref: string; label?: string }): Promise<R> {
-  const ref = cleanRef(input.adapter, input.ref ?? "");
-  if (!ref) return { ok: false, error: input.adapter === "polymarket" ? "Paste a Polymarket market link or its slug." : input.adapter === "hn" ? "Enter a word or short phrase (up to 40 characters)." : "Enter the package's exact name." };
+  let ref = cleanRef(input.adapter, input.ref ?? "");
+  if (!ref) return { ok: false, error: input.adapter === "polymarket" ? "Paste a Polymarket market link or its slug." : input.adapter === "kalshi" ? "Paste a Kalshi market link or its ticker." : input.adapter === "hn" ? "Enter a word or short phrase (up to 40 characters)." : "Enter the package's exact name." };
   const a = ADAPTERS[input.adapter];
   let label = (input.label ?? "").replace(/\s+/g, " ").trim().slice(0, 240);
   let meta: Record<string, unknown> = {};
   let page = pageFor(input.adapter, ref);
-  if (input.adapter === "polymarket") {
+  if (isMarketSource(input.adapter)) {
+    const name = SOURCE_NAME[input.adapter];
     let m: Market | null;
-    try { m = await lookupMarket(ref); } catch (e) { return { ok: false, error: e instanceof Error ? e.message : "Polymarket couldn't be reached." }; }
-    if (!m) return { ok: false, error: "That isn't a yes/no market Polymarket lists. Open the market on polymarket.com and paste its link." };
+    try { m = await lookupMarket(ref, input.adapter); } catch (e) { return { ok: false, error: e instanceof Error ? e.message : `${name} couldn't be reached.` }; }
+    if (!m) return { ok: false, error: input.adapter === "kalshi"
+      ? "That isn't a single yes/no market Kalshi lists. A link to an event with several outcomes can't say which one: find it with “Find open markets” instead."
+      : "That isn't a yes/no market Polymarket lists. Open the market on polymarket.com and paste its link." };
     if (m.closed) return { ok: false, error: "That market has closed." };
     if (!marketAllowed(m.question) || !marketAllowed(m.event)) return { ok: false, error: "The ticker doesn't follow markets about deaths, violence, crime, illness or election winners." };
+    ref = m.slug;   // a Kalshi link names the event; the board keeps the market's own ticker
     label = m.question;
-    meta = { event: m.event, event_slug: m.eventSlug, volume: m.volume, ends: m.ends, question: m.question };
-    page = pageFor("polymarket", ref, m.eventSlug);
+    meta = m.source === "kalshi"
+      ? { event: m.event, event_slug: m.eventSlug, series: m.token, contracts: m.contracts ?? null, ends: m.ends, question: m.question }
+      : { event: m.event, event_slug: m.eventSlug, volume: m.volume, ends: m.ends, question: m.question };
+    page = pageFor(input.adapter, m.slug, m.source === "kalshi" ? m.token : m.eventSlug);
   } else if (label.length < 2) label = defaultLabel(input.adapter, ref);
   const sb = await supabaseServer();
   const { data: id, error } = await sb.rpc("ticker_series_add", { p_project: input.projectId, p_kind: a.kind, p_adapter: input.adapter, p_ref: ref, p_label: label,
@@ -195,14 +213,15 @@ export async function regenerateTickerSlide(input: { projectId: string; postId: 
 }
 
 /** From the open-markets list: put the market on the board if it isn't there, read it, draft its post, then take it off the board. */
-export async function draftMarketPost(input: { projectId: string; slug: string; audienceId?: string | null }): Promise<R> {
-  const ref = cleanRef("polymarket", input.slug ?? "");
+export async function draftMarketPost(input: { projectId: string; slug: string; source?: MarketSource; audienceId?: string | null }): Promise<R> {
+  const source: MarketSource = isMarketSource(input.source) ? input.source : "polymarket";
+  const ref = cleanRef(source, input.slug ?? "");
   if (!ref) return { ok: false, error: "Unknown market." };
   const sb = await supabaseServer();
-  const find = async () => (await sb.from("ticker_series").select("id").eq("project_id", input.projectId).eq("adapter", "polymarket").eq("ref", ref).is("archived_at", null).maybeSingle()).data?.id as string | undefined;
+  const find = async () => (await sb.from("ticker_series").select("id").eq("project_id", input.projectId).eq("adapter", source).eq("ref", ref).is("archived_at", null).maybeSingle()).data?.id as string | undefined;
   let seriesId = await find();
   if (!seriesId) {
-    const added = await addTickerNumber({ projectId: input.projectId, adapter: "polymarket", ref });
+    const added = await addTickerNumber({ projectId: input.projectId, adapter: source, ref });
     if (!added.ok) return added;
     seriesId = added.id ?? (await find());
   }
