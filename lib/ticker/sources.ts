@@ -42,9 +42,9 @@ export function cleanRef(adapter: Adapter, raw: string): string | null {
 export const URLS = {
   market: (slug: string) => `https://gamma-api.polymarket.com/markets?slug=${enc(slug)}`,
   history: (token: string) => `https://clob.polymarket.com/prices-history?market=${enc(token)}&interval=1m&fidelity=1440`,
-  events: (tag: string) => `https://gamma-api.polymarket.com/events?closed=false&tag_slug=${enc(tag)}&order=volume24hr&ascending=false&limit=25`,
+  events: (tag: string, limit = 25) => `https://gamma-api.polymarket.com/events?closed=false&tag_slug=${enc(tag)}&order=volume24hr&ascending=false&limit=${limit}`,
   /** Open events whose text matches a word, for subjects Polymarket has no topic for. Answers { events: [...] }. */
-  search: (word: string) => `https://gamma-api.polymarket.com/public-search?q=${enc(word)}&limit_per_type=25&events_status=active`,
+  search: (word: string, limit = 25) => `https://gamma-api.polymarket.com/public-search?q=${enc(word)}&limit_per_type=${limit}&events_status=active`,
   pypi: (pkg: string) => `https://pypistats.org/api/packages/${enc(pkg)}/overall?mirrors=false`,
   npm: (pkg: string) => `https://api.npmjs.org/downloads/range/last-month/${pkg.startsWith("@") ? `@${enc(pkg.slice(1).split("/")[0])}/${enc(pkg.split("/")[1] ?? "")}` : enc(pkg)}`,
   hn: (word: string, sinceEpoch: number) => `https://hn.algolia.com/api/v1/search_by_date?tags=story&query=${enc(word)}&hitsPerPage=0&numericFilters=${enc(`created_at_i>${sinceEpoch}`)}`,

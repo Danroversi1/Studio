@@ -529,3 +529,25 @@ test("a category becomes a Polymarket search, and the menu never repeats", () =>
   assert.equal(menu.length, BUILT_IN.length + 1);
   assert.deepEqual(menu.at(-1), { tag: "search-robotics", label: "Robotics", own: true });
 });
+
+import { findMarkets } from "../../lib/ticker/refresh";
+import { FetchError } from "../../lib/knowledge/fetch";
+test("a topic whose open markets are too big to read (NBA) asks for fewer events instead of failing", async () => {
+  const ev = { title: "Lakers vs. Celtics", slug: "nba-lal-bos", markets: [{ slug: "lal-bos", question: "Lakers vs. Celtics", outcomes: '["Yes","No"]', outcomePrices: '["0.55","0.45"]', clobTokenIds: '["1","2"]', volume: "1000" }] };
+  const asked: string[] = [];
+  const get = async (url: string, maxBytes?: number) => {
+    asked.push(url);
+    assert.ok((maxBytes ?? 0) > 4_000_000, "finding markets may read more than a single reading");
+    if (/limit(_per_type)?=25/.test(url)) throw new FetchError("The page is too large to read.", 200, "too_large");
+    return url.includes("public-search") ? { events: [ev] } : [ev];
+  };
+  await findMarkets("search-nba", get);
+  assert.equal(asked.length, 2);
+  assert.match(asked[1], /public-search\?q=nba&limit_per_type=8&/);
+  asked.length = 0;
+  await findMarkets("sports", get);
+  assert.match(asked[1], /tag_slug=sports&.*limit=8/);
+  const never = async () => { throw new FetchError("The page is too large to read.", 200, "too_large"); };
+  await assert.rejects(findMarkets("sports", never), /too large/);
+  await assert.rejects(findMarkets("sports", async () => { throw new Error("The source answered 500."); }), /500/);
+});
