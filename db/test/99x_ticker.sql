@@ -19,6 +19,9 @@ select tests.throws(format($q$select public.ticker_series_add(%L, 'market', 'pyp
 select tests.throws(format($q$select public.ticker_series_add(%L, 'signal', 'rss', 'x', 'Some feed', 'count', 'RSS', null)$q$, tests.v('TK')), '22023', 'unknown sources are refused');
 select tests.put('s1', public.ticker_series_add(tests.v('TK'), 'market', 'polymarket', 'will-x-happen', 'Will X happen?', '%', 'Polymarket', 'https://polymarket.com/event/x'));
 select tests.throws(format($q$select public.ticker_series_add(%L, 'market', 'polymarket', 'will-x-happen', 'Will X happen?', '%%', 'Polymarket', null)$q$, tests.v('TK')), 'PT409', 'the same number twice is refused');
+select tests.put('k1', public.ticker_series_add(tests.v('TK'), 'market', 'kalshi', 'KXELONMARS-99', 'Will Elon Musk visit Mars before Aug 1, 2099?', '%', 'Kalshi', 'https://kalshi.com/markets/kxelonmars'));
+select tests.throws(format($q$select public.ticker_series_add(%L, 'signal', 'kalshi', 'KXOTHER-1', 'Kalshi as a signal', 'count', 'Kalshi', null)$q$, tests.v('TK')), '22023', 'a Kalshi number is a market');
+select public.ticker_series_set(tests.v('TK'), tests.v('k1')::uuid, 'remove');
 select tests.put('s2', public.ticker_series_add(tests.v('TK'), 'signal', 'pypi', 'anthropic', 'anthropic downloads', 'count', 'PyPI Stats', 'https://pypistats.org/packages/anthropic'));
 select tests.throws(format($q$insert into public.ticker_series (project_id, kind, adapter, ref, label, unit, source_name, created_by) values (%L, 'signal', 'npm', 'x', 'xx', 'count', 'npm', %L)$q$, tests.v('TK'), tests.v('dir')), '42501', 'no direct writes to the board');
 select tests.throws(format($q$insert into public.ticker_points (series_id, project_id, day, value) values (%L, %L, current_date, 1)$q$, tests.v('s1'), tests.v('TK')), '42501', 'people can''t write readings');
