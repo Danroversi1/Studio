@@ -1,5 +1,6 @@
 // Reads for the Ticker desk (as the signed-in user; RLS applies). No model.
 import { igConfigured } from "../instagram/publish";
+import { reconcileInstagram } from "../instagram/reconcile";
 import { supabaseServer } from "../supabase/server";
 import type { Audience } from "../posts/audience";
 import { biggestMove, readingFor, type Check, type Reading, type SeriesInfo, type SourceNote, type TickerSlide } from "./reading";
@@ -93,6 +94,8 @@ export async function loadTheme(sb: Db, projectId: string, look: SlideLook | nul
 }
 
 export async function getTickerDesk(projectId: string) {
+  // Posts Instagram put up despite answering with an error are recorded as posted first.
+  await reconcileInstagram(projectId);
   const sb = await supabaseServer();
   const extras = await loadTickerExtras(sb, projectId);
   const [theme, deck, kbCount, concept, series, { data: posts }, { data: auds }, { data: pubs }] = await Promise.all([

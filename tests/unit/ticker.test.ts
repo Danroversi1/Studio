@@ -551,3 +551,40 @@ test("a topic whose open markets are too big to read (NBA) asks for fewer events
   await assert.rejects(findMarkets("sports", never), /too large/);
   await assert.rejects(findMarkets("sports", async () => { throw new Error("The source answered 500."); }), /500/);
 });
+
+test("Instagram refuses the publish request but publishes anyway: recorded as posted, found by caption", async () => {
+  const blocked = { status: 400, body: { error: { message: "action is blocked: We restrict certain activity to protect our community.", code: 9 } } };
+  const recent = { body: { data: [{ id: "old", caption: "Other", permalink: "https://www.instagram.com/p/old/" }, { id: "media9", caption: "The  caption\n", permalink: "https://www.instagram.com/p/new/" }] } };
+  const { f } = graph((c) => {
+    if (c.path.endsWith("media_publish")) return blocked;
+    if (c.path === "car" && c.params.fields === "status_code") return { body: { status_code: "PUBLISHED" } };
+    if (c.path === "178/media" && c.method === "GET") return recent;
+    return happy(c);
+  });
+  assert.deepEqual(await igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "The caption" }, { fetch: f, token: "T".repeat(40), pause: 0 }),
+    { mediaId: "media9", permalink: "https://www.instagram.com/p/new/" });
+  // The same refusal with the container not published is still a failure, in Instagram's words.
+  const { f: f2 } = graph((c) => (c.path.endsWith("media_publish") ? blocked : happy(c)));
+  await assert.rejects(igPublishCarousel({ accountId: "178", host: "graph.facebook.com", images: IMAGES, caption: "c" }, { fetch: f2, token: "T".repeat(40), pause: 0 }),
+    (e: unknown) => e instanceof IgError && !e.unsure && /action is blocked/.test(e.message));
+});
+
+import { matchPosted } from "../../lib/instagram/match";
+test("failed attempts are matched to the account's posts by caption, once each, on the latest attempt", () => {
+  const media = [
+    { id: "m2", kind: "carousel" as const, caption: "Second post", permalink: "https://www.instagram.com/p/2/", timestamp: "2026-12-11T04:05:20+0000", images: [] },
+    { id: "m1", kind: "carousel" as const, caption: "First  post", permalink: "https://www.instagram.com/p/1/", timestamp: "2026-12-11T04:00:00+0000", images: [] },
+    { id: "m0", kind: "carousel" as const, caption: "Old post", permalink: null, timestamp: "2026-11-01T00:00:00+0000", images: [] },
+  ];
+  const pending = [
+    { id: "a1", post_id: "p1", caption: "First post", created_at: "2026-12-11T03:59:33Z" },
+    { id: "a2", post_id: "p1", caption: "First post", created_at: "2026-12-11T04:02:31Z" },
+    { id: "b1", post_id: "p2", caption: "Second post", created_at: "2026-12-11T04:04:57Z" },
+    { id: "c1", post_id: "p3", caption: "Never went up", created_at: "2026-12-11T04:10:00Z" },
+    { id: "d1", post_id: "p4", caption: "Old post", created_at: "2026-12-10T00:00:00Z" },
+  ];
+  assert.deepEqual(matchPosted(pending, media), [
+    { publishId: "a2", mediaId: "m1", permalink: "https://www.instagram.com/p/1/", postedAt: "2026-12-11T04:00:00+0000" },
+    { publishId: "b1", mediaId: "m2", permalink: "https://www.instagram.com/p/2/", postedAt: "2026-12-11T04:05:20+0000" },
+  ]);
+});

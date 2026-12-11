@@ -82,6 +82,17 @@ async function ready(f: Fetch, token: string, host: string, id: string, tries: n
   throw new IgError("Instagram took too long to read the slide images. Nothing was posted; try again.");
 }
 
+export const sameCaption = (a: string, b: string) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+
+/** The account's newest post with this caption, among its last few. Null when none matches. */
+async function igFindByCaption(f: Fetch, token: string, host: string, accountId: string, caption: string): Promise<CarouselResult | null> {
+  const j = await igCall(f, token, host, `${accountId}/media`, "GET", { fields: "id,caption,permalink", limit: "5" }).catch(() => null);
+  const rows = Array.isArray(j?.data) ? (j.data as Json[]) : [];
+  const hit = rows.find((m) => typeof m.id === "string" && typeof m.caption === "string" && sameCaption(m.caption, caption));
+  if (!hit) return null;
+  return { mediaId: hit.id as string, permalink: typeof hit.permalink === "string" && hit.permalink.startsWith("https://") ? hit.permalink : null };
+}
+
 export interface CarouselInput { accountId: string; host: string; images: { url: string; alt?: string }[]; caption: string }
 export interface CarouselResult { mediaId: string; permalink: string | null }
 
@@ -119,10 +130,13 @@ export async function igPublishCarousel(input: CarouselInput, o: { fetch?: Fetch
   try {
     published = await igCall(f, token, host, `${accountId}/media_publish`, "POST", { creation_id: carousel });
   } catch (e) {
-    if (e instanceof IgError) throw e;
-    // No answer at all: see whether the container says it went out.
+    // Instagram sometimes refuses the publish request ("action is blocked", a rate or spam
+    // notice) and publishes the post anyway, and an answer can also get lost on the way.
+    // Either way the carousel container knows: if it says PUBLISHED, the post is up.
+    if (e instanceof IgError && e.code === 190) throw e;
     const after = await igCall(f, token, host, carousel, "GET", { fields: "status_code" }).catch(() => null);
-    if (after?.status_code === "PUBLISHED") return { mediaId: "", permalink: null };
+    if (after?.status_code === "PUBLISHED") return (await igFindByCaption(f, token, host, accountId, input.caption)) ?? { mediaId: "", permalink: null };
+    if (e instanceof IgError) throw e;
     throw new IgError("Studio never heard back from Instagram. The post may or may not be up: check the account before posting again.", true);
   }
   const mediaId = idOf(published, "post");
