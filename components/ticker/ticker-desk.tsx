@@ -14,7 +14,7 @@ import { SlideLookPicker } from "./slide-look";
 import { beginInstagramPost, checkInstagram, publishInstagramPost, uploadInstagramSlide } from "@/app/projects/[projectId]/ticker-publish-actions";
 import { zipStore } from "@/lib/zip-write";
 import { drawSlide, SLIDE_FONTS, SLIDE_H, SLIDE_W, type SlideData } from "@/lib/ticker/render";
-import { marketTopics, topicTag, SIGNAL_PRESETS, type Adapter, type Market } from "@/lib/ticker/sources";
+import { marketTopics, topicTag, SIGNAL_PRESETS, type Adapter, type Market, type MarketSource } from "@/lib/ticker/sources";
 
 type R = { ok: true; note?: string; id?: string } | { ok: false; error: string };
 type Run = (f: () => Promise<R>, after?: () => void) => void;
@@ -218,11 +218,12 @@ function AddNumber({ projectId, topics, onBoard, drafted, pending, run, aiReady,
   const toggle = (slug: string) => setChosen((c) => { const n = new Set(c); if (n.has(slug)) n.delete(slug); else if (n.size < DRAFT_BATCH) n.add(slug); return n; });
   /** One post per chosen market, one at a time, each sent to be written by itself. */
   async function draftChosen() {
-    const slugs = [...chosen];
-    setDrafting(Object.fromEntries(slugs.map((x) => [x, "waiting"])));
-    for (const slug of slugs) {
+    const keys = [...chosen];   // "<source>:<slug>", the same key the board uses
+    setDrafting(Object.fromEntries(keys.map((x) => [x, "waiting"])));
+    for (const slug of keys) {
       setDrafting((d) => ({ ...d, [slug]: "working" }));
-      const r = await draftMarketPost({ projectId, slug, audienceId: audienceId || null }).catch(() => ({ ok: false as const, error: "That didn't go through." }));
+      const [source, ...rest] = slug.split(":");
+      const r = await draftMarketPost({ projectId, slug: rest.join(":"), source: source as MarketSource, audienceId: audienceId || null }).catch(() => ({ ok: false as const, error: "That didn't go through." }));
       setDrafting((d) => ({ ...d, [slug]: r.ok ? "done" : r.error }));
       if (r.ok) setChosen((c) => { const n = new Set(c); n.delete(slug); return n; });
       router.refresh();
@@ -238,31 +239,44 @@ function AddNumber({ projectId, topics, onBoard, drafted, pending, run, aiReady,
     run(() => setTickerTopic({ projectId, label, on: true }), () => { if (t) setTag(menu.find((m) => m.label.toLowerCase() === label.toLowerCase())?.tag ?? t); setTopic(""); setFound(null); });
   };
   const [found, setFound] = useState<Market[] | null>(null);
+  const [from, setFrom] = useState<"both" | MarketSource>("both");
+  const [findNote, setFindNote] = useState("");
+  const [linkFrom, setLinkFrom] = useState<MarketSource>("polymarket");
   const [finding, startFind] = useTransition();
   const [findErr, setFindErr] = useState("");
   const [link, setLink] = useState("");
-  const [adapter, setAdapter] = useState<Exclude<Adapter, "polymarket">>("pypi");
+  const [adapter, setAdapter] = useState<Exclude<Adapter, MarketSource>>("pypi");
   const [ref, setRef] = useState("");
   const add = (a: Adapter, r: string, label?: string) => run(() => addTickerNumber({ projectId, adapter: a, ref: r, label }));
   const find = () => startFind(async () => {
-    setFindErr("");
-    const r = await searchMarkets({ projectId, tag }).catch(() => ({ ok: false as const, error: "That didn't go through. Try again." }));
-    if (r.ok) setFound(r.markets); else { setFound(null); setFindErr(r.error); }
+    setFindErr(""); setFindNote("");
+    const r = await searchMarkets({ projectId, tag, sources: from === "both" ? ["polymarket", "kalshi"] : [from] }).catch(() => ({ ok: false as const, error: "That didn't go through. Try again." }));
+    if (r.ok) { setFound(r.markets); setFindNote(r.note ?? ""); } else { setFound(null); setFindErr(r.error); }
   });
   return (
     <section className="panel flex flex-col gap-5 p-5" aria-labelledby="add-h">
       <h2 id="add-h" className="display text-2xl">Add a number</h2>
       <div className="flex flex-col gap-3">
         <h3 className="font-medium">Prediction markets</h3>
-        <p className="help">Odds from Polymarket for one yes/no question. Studio reads the price; it never trades, and the ticker never tells anyone to. Markets about deaths, violence, crime, illness or election winners are left out.</p>
+        <p className="help">Odds from Polymarket or Kalshi for one yes/no question. Studio reads the price; it never trades, and the ticker never tells anyone to. Markets about deaths, violence, crime, illness or election winners are left out.</p>
         <div className="flex flex-wrap items-center gap-2">
           <select className="field min-h-9 w-auto text-sm" value={current.tag} onChange={(e) => setTag(e.target.value)} aria-label="Topic">
             {menu.map((t) => <option key={t.tag} value={t.tag}>{t.label}</option>)}
           </select>
+          <select className="field min-h-9 w-auto text-sm" value={from} onChange={(e) => { setFrom(e.target.value as typeof from); setFound(null); }} aria-label="Where to look">
+            <option value="both">Polymarket and Kalshi</option>
+            <option value="polymarket">Polymarket only</option>
+            <option value="kalshi">Kalshi only</option>
+          </select>
           <button type="button" className="btn min-h-9" disabled={finding} onClick={find}>{finding ? "Looking…" : "Find open markets"}</button>
           <span className="text-sm text-muted">or</span>
-          <input className="field min-h-9 w-72 text-sm" placeholder="Paste a polymarket.com market link" value={link} onChange={(e) => setLink(e.target.value)} aria-label="Polymarket link" />
-          <button type="button" className="btn min-h-9" disabled={pending || link.trim().length < 4} onClick={() => { add("polymarket", link); setLink(""); }}>Add</button>
+          <input className="field min-h-9 w-72 text-sm" placeholder={linkFrom === "kalshi" ? "Paste a kalshi.com market link" : "Paste a polymarket.com market link"} value={link}
+            onChange={(e) => { const v = e.target.value; setLink(v); if (/kalshi\.com/i.test(v)) setLinkFrom("kalshi"); else if (/polymarket\.com/i.test(v)) setLinkFrom("polymarket"); }} aria-label="Market link" />
+          <select className="field min-h-9 w-auto text-sm" value={linkFrom} onChange={(e) => setLinkFrom(e.target.value as MarketSource)} aria-label="Link from">
+            <option value="polymarket">Polymarket</option>
+            <option value="kalshi">Kalshi</option>
+          </select>
+          <button type="button" className="btn min-h-9" disabled={pending || link.trim().length < 4} onClick={() => { add(linkFrom, link); setLink(""); }}>Add</button>
         </div>
         <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (topic.trim().length >= 2 && !pending) addTopic(); }}>
           <label htmlFor="ticker-topic" className="text-sm text-muted">Add a category to the menu</label>
@@ -271,6 +285,7 @@ function AddNumber({ projectId, topics, onBoard, drafted, pending, run, aiReady,
           {current.own && <button type="button" className="btn min-h-9" disabled={pending} onClick={() => run(() => setTickerTopic({ projectId, label: current.label, on: false }), () => { setTag(menu[0].tag); setFound(null); })}>Remove “{current.label}”</button>}
         </form>
         {findErr && <p role="alert" className="text-sm text-danger">{findErr}</p>}
+        {findNote && <p role="status" className="text-sm text-muted">{findNote}</p>}
         {found && aiReady && (
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn-primary min-h-9" disabled={busy || pending || chosen.size === 0} onClick={draftChosen}>
@@ -282,16 +297,16 @@ function AddNumber({ projectId, topics, onBoard, drafted, pending, run, aiReady,
         {found && (
           <ul className="flex max-h-96 flex-col gap-[2px] overflow-y-auto bg-line">
             {found.map((m) => {
-              const has = onBoard.has(`polymarket:${m.slug}`), posted = drafted.has(`polymarket:${m.slug}`);
+              const key = `${m.source}:${m.slug}`, has = onBoard.has(key), posted = drafted.has(key);
               return (
-                <li key={m.slug} className={`flex flex-wrap items-center gap-x-4 gap-y-1 p-3 text-sm ${chosen.has(m.slug) ? "bg-panel-2" : "bg-panel"}`}>
-                  {aiReady && <input type="checkbox" className="size-4" checked={chosen.has(m.slug)} disabled={busy || posted || (!chosen.has(m.slug) && chosen.size >= DRAFT_BATCH)} title={posted ? "This market already has a post" : undefined} onChange={() => toggle(m.slug)} aria-label={`Select: ${m.question}`} />}
+                <li key={key} className={`flex flex-wrap items-center gap-x-4 gap-y-1 p-3 text-sm ${chosen.has(key) ? "bg-panel-2" : "bg-panel"}`}>
+                  {aiReady && <input type="checkbox" className="size-4" checked={chosen.has(key)} disabled={busy || posted || (!chosen.has(key) && chosen.size >= DRAFT_BATCH)} title={posted ? "This market already has a post" : undefined} onChange={() => toggle(key)} aria-label={`Select: ${m.question}`} />}
                   <span className="w-14 shrink-0 font-medium">{fmt(m.value, "%")}</span>
-                  <span className="min-w-56 flex-1">{m.question}{posted && !drafting?.[m.slug] && <span className="badge ml-2">Has a post</span>}{m.event !== m.question && <span className="block text-xs text-muted">{m.event}</span>}
-                    {drafting?.[m.slug] && <span role="status" className={`block text-xs ${drafting[m.slug] === "done" ? "text-ok" : drafting[m.slug] === "waiting" || drafting[m.slug] === "working" ? "text-muted" : "text-danger"}`}>
-                      {drafting[m.slug] === "done" ? "✓ Draft ready, below." : drafting[m.slug] === "working" ? "Researching and writing…" : drafting[m.slug] === "waiting" ? "Waiting its turn" : drafting[m.slug]}</span>}</span>
-                  <span className="text-xs text-muted">{m.volume ? `$${fmt(m.volume, "count")} traded` : ""}{m.ends ? ` · resolves ${fmtDay(m.ends.slice(0, 10))}` : ""}</span>
-                  <button type="button" className="btn min-h-9" disabled={pending || busy || has} onClick={() => add("polymarket", m.slug)}>{has ? "On the board" : "Add"}</button>
+                  <span className="min-w-56 flex-1">{m.question}{posted && !drafting?.[key] && <span className="badge ml-2">Has a post</span>}{m.event !== m.question && <span className="block text-xs text-muted">{m.event}</span>}
+                    {drafting?.[key] && <span role="status" className={`block text-xs ${drafting[key] === "done" ? "text-ok" : drafting[key] === "waiting" || drafting[key] === "working" ? "text-muted" : "text-danger"}`}>
+                      {drafting[key] === "done" ? "✓ Draft ready, below." : drafting[key] === "working" ? "Researching and writing…" : drafting[key] === "waiting" ? "Waiting its turn" : drafting[key]}</span>}</span>
+                  <span className="text-xs text-muted"><span className="badge mr-2">{m.source === "kalshi" ? "Kalshi" : "Polymarket"}</span>{m.volume ? `$${fmt(m.volume, "count")} traded` : m.contracts ? `${fmt(m.contracts, "count")} contracts traded` : ""}{m.ends ? ` · resolves ${fmtDay(m.ends.slice(0, 10))}` : ""}</span>
+                  <button type="button" className="btn min-h-9" disabled={pending || busy || has} onClick={() => add(m.source, m.slug)}>{has ? "On the board" : "Add"}</button>
                 </li>
               );
             })}

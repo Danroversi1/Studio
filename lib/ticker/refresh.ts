@@ -3,17 +3,19 @@
 // keeps its earlier readings, is recorded with the reason, and doesn't stop the others.
 import { supabaseService } from "../supabase/server";
 import { FetchError, fetchPublic } from "../knowledge/fetch";
-import { parseEvents, parseHistory, parseHn, parseMarket, parseNpm, parsePypi, URLS, type Adapter, type Market, type Point } from "./sources";
+import { kalshiTopic, parseEvents, parseHistory, parseHn, parseKalshiEvents, parseKalshiHistory, parseMarket, parseNpm, parsePypi, pickKalshiSeries, readKalshiMarket, URLS, type Adapter, type Market, type MarketSource, type Point } from "./sources";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-async function getJson(url: string, maxBytes = 4_000_000): Promise<unknown> {
+export class NotFound extends Error {}
+
+async function getJson(url: string, maxBytes = 4_000_000, timeoutMs = 15_000): Promise<unknown> {
   let last: unknown;
   for (let i = 0; i < 2; i++) {   // one retry
     try {
-      const r = await fetchPublic(url, { timeoutMs: 15_000, maxBytes, accept: "application/json" });
+      const r = await fetchPublic(url, { timeoutMs, maxBytes, accept: "application/json" });
       if (r.status === 200) return JSON.parse(r.body);
-      last = new Error(r.status === 404 ? "The source doesn't have that (it answered 404)." : `The source answered ${r.status}.`);
+      last = r.status === 404 ? new NotFound("The source doesn't have that (it answered 404).") : new Error(`The source answered ${r.status}.`);
       if (r.status < 500 && r.status !== 429) break;
     } catch (e) { last = e instanceof SyntaxError ? new Error("The source answered, but not with data.") : e; }
     await new Promise((res) => setTimeout(res, 1200));
@@ -31,6 +33,14 @@ export async function readSeries(adapter: Adapter, ref: string): Promise<SeriesR
     if (!m) throw new Error("That isn't a yes/no market Polymarket lists.");
     const history = parseHistory(await getJson(URLS.history(m.token)).catch(() => null)).filter((p) => p.day < day);
     const meta = { event: m.event, event_slug: m.eventSlug, volume: m.volume, ends: m.ends, question: m.question };
+    return { points: m.closed ? history : [...history, { day, value: m.value }], meta, ended: m.closed };
+  }
+  if (adapter === "kalshi") {
+    const m = await kalshiMarket(ref);
+    if (!m) throw new Error("That isn't a yes/no market Kalshi lists.");
+    const now = Math.floor(Date.now() / 1000);
+    const history = parseKalshiHistory(await getJson(URLS.kalshiHistory(m.token, m.slug, now - 90 * 86400, now)).catch(() => null)).filter((p) => p.day < day);
+    const meta = { event: m.event, event_slug: m.eventSlug, series: m.token, contracts: m.contracts ?? null, ends: m.ends, question: m.question };
     return { points: m.closed ? history : [...history, { day, value: m.value }], meta, ended: m.closed };
   }
   if (adapter === "pypi") return { points: parsePypi(await getJson(URLS.pypi(ref)), day) };
@@ -102,7 +112,45 @@ export async function findMarkets(tag: string, get: (url: string, maxBytes?: num
   return [];
 }
 
-/** One market by its address or slug, to put on the board. */
-export async function lookupMarket(slug: string): Promise<Market | null> {
+/**
+ * Open markets on Kalshi for a topic: the busiest series that fit it, then their open events.
+ * One series failing doesn't lose the others.
+ */
+const KALSHI_SERIES = 12;
+export async function findKalshiMarkets(tag: string, get: (url: string, maxBytes?: number, timeoutMs?: number) => Promise<unknown> = getJson): Promise<Market[]> {
+  if (!/^[a-z0-9-]{2,40}$/.test(tag)) return [];
+  const topic = kalshiTopic(tag);
+  if (!topic) return [];
+  // The whole series list (for a word search) is a few megabytes; it may take longer than one reading.
+  const series = pickKalshiSeries(await get(URLS.kalshiSeries(topic.category), DISCOVERY_MAX_BYTES, 30_000), topic, KALSHI_SERIES);
+  if (!series.length) return [];
+  const answers = await Promise.allSettled(series.map((t) => get(URLS.kalshiEvents(t), DISCOVERY_MAX_BYTES)));
+  const events = answers.flatMap((a) => (a.status === "fulfilled" && Array.isArray((a.value as { events?: unknown } | null)?.events) ? (a.value as { events: unknown[] }).events : []));
+  if (!events.length && answers.every((a) => a.status === "rejected")) throw (answers[0] as PromiseRejectedResult).reason;
+  return parseKalshiEvents(events);
+}
+
+/**
+ * One Kalshi market by its ticker. A pasted link names its event: an event with a single
+ * market is that market; one with several can't say which, so it isn't read.
+ */
+export async function kalshiMarket(ticker: string): Promise<Market | null> {
+  let market: unknown = null;
+  try { market = ((await getJson(URLS.kalshiMarket(ticker))) as { market?: unknown } | null)?.market ?? null; }
+  catch (e) { if (!(e instanceof NotFound)) throw e; }
+  if (market) {
+    const et = String((market as { event_ticker?: unknown }).event_ticker ?? "");
+    const event = et ? ((await getJson(URLS.kalshiEvent(et)).catch(() => null)) as { event?: Record<string, unknown> } | null)?.event : undefined;
+    return readKalshiMarket(market, event ? { ...event, markets: undefined } : { event_ticker: et });
+  }
+  type EventAnswer = { event?: Record<string, unknown>; markets?: unknown };
+  const ev = await getJson(URLS.kalshiEvent(ticker, true)).then((j) => j as EventAnswer | null, (e) => { if (e instanceof NotFound) return null; throw e; });
+  const ms = Array.isArray(ev?.markets) ? ev!.markets : Array.isArray(ev?.event?.markets) ? (ev!.event!.markets as unknown[]) : [];
+  return ev?.event && ms.length === 1 ? readKalshiMarket(ms[0], { ...ev.event, markets: ms }) : null;
+}
+
+/** One market by its address, slug or ticker, to put on the board. */
+export async function lookupMarket(slug: string, source: MarketSource = "polymarket"): Promise<Market | null> {
+  if (source === "kalshi") return kalshiMarket(slug);
   return parseMarket(await getJson(URLS.market(slug)));
 }

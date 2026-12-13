@@ -551,3 +551,100 @@ test("a topic whose open markets are too big to read (NBA) asks for fewer events
   await assert.rejects(findMarkets("sports", never), /too large/);
   await assert.rejects(findMarkets("sports", async () => { throw new Error("The source answered 500."); }), /500/);
 });
+
+// ---- Kalshi (shapes from the live public API, 2026-12-11, trimmed) ----
+import { kalshiTopic, parseKalshiEvents, parseKalshiHistory, pickKalshiSeries, readKalshiMarket } from "../../lib/ticker/sources";
+import { findKalshiMarkets } from "../../lib/ticker/refresh";
+const K_MARKET = {
+  ticker: "KXELONMARS-99", event_ticker: "KXELONMARS-99", market_type: "binary", status: "active", title: "Will Elon Musk visit Mars before Aug 1, 2099?",
+  yes_sub_title: "Mars", no_sub_title: "Mars", yes_bid_dollars: "0.1100", yes_ask_dollars: "0.1200", last_price_dollars: "0.1100",
+  volume_fp: "128658.21", volume_24h_fp: "1.00", close_time: "2099-08-01T04:59:00Z",
+};
+const K_EVENT = { event_ticker: "KXELONMARS-99", series_ticker: "KXELONMARS", title: "Will Elon Musk visit Mars in his lifetime?", sub_title: "Before 2099", category: "Science and Technology", markets: [K_MARKET] };
+const K_GAME = {
+  event_ticker: "KXNBAGAME-26DEC11LALBOS", series_ticker: "KXNBAGAME", title: "Los Angeles L at Boston Winner?",
+  markets: ["LAL", "BOS"].map((t, i) => ({ ...K_MARKET, ticker: `KXNBAGAME-26DEC11LALBOS-${t}`, event_ticker: "KXNBAGAME-26DEC11LALBOS", title: "Los Angeles L at Boston Winner?",
+    yes_sub_title: t === "LAL" ? "Los Angeles L" : "Boston", yes_bid_dollars: i ? "0.6100" : "0.3800", yes_ask_dollars: i ? "0.6200" : "0.3900", volume_fp: i ? "900.00" : "1200.00" })),
+};
+
+test("a Kalshi market: the bid/ask middle as a percentage, ticker, series, contracts, end", () => {
+  const m = readKalshiMarket(K_MARKET, K_EVENT)!;
+  assert.equal(m.source, "kalshi");
+  assert.equal(m.slug, "KXELONMARS-99");
+  assert.equal(m.value, 11.5);
+  assert.equal(m.token, "KXELONMARS");
+  assert.equal(m.question, "Will Elon Musk visit Mars before Aug 1, 2099?");
+  assert.equal(m.event, "Will Elon Musk visit Mars in his lifetime?");
+  assert.equal(m.contracts, 128658.21);
+  assert.equal(m.volume, null, "Kalshi counts contracts, not dollars");
+  assert.equal(m.ends, "2099-08-01T04:59:00.000Z");
+  assert.equal(m.closed, false);
+  // A wide spread falls back to the last trade; a non-binary or unpriced market isn't read.
+  assert.equal(readKalshiMarket({ ...K_MARKET, yes_bid_dollars: "0.0100", yes_ask_dollars: "0.9900", last_price_dollars: "0.4000" }, K_EVENT)!.value, 40);
+  assert.equal(readKalshiMarket({ ...K_MARKET, market_type: "scalar" }, K_EVENT), null);
+  assert.equal(readKalshiMarket({ ...K_MARKET, yes_bid_dollars: null, yes_ask_dollars: null, last_price_dollars: "0.0000" }, K_EVENT), null);
+  assert.equal(readKalshiMarket({ ...K_MARKET, status: "closed" }, K_EVENT)!.closed, true);
+  // In an event with several markets, the Yes side says which one.
+  const games = parseKalshiEvents([K_GAME]);
+  assert.deepEqual(games.map((g) => g.question), ["Los Angeles L at Boston Winner? (Los Angeles L)", "Los Angeles L at Boston Winner? (Boston)"]);
+  assert.deepEqual(games.map((g) => g.value), [38.5, 61.5]);
+});
+
+test("Kalshi candidates follow the same limits as Polymarket's", () => {
+  const war = { ...K_EVENT, event_ticker: "KXWAR-1", title: "Will a war start?", markets: [{ ...K_MARKET, ticker: "KXWAR-1", title: "Will a war start?" }] };
+  const sure = { ...K_EVENT, event_ticker: "KXSURE-1", markets: [{ ...K_MARKET, ticker: "KXSURE-1", yes_bid_dollars: "0.9800", yes_ask_dollars: "0.9900" }] };
+  assert.deepEqual(parseKalshiEvents([K_EVENT, war, sure, K_EVENT]).map((m) => m.slug), ["KXELONMARS-99"]);
+  assert.deepEqual(parseKalshiEvents(null), []);
+});
+
+test("Kalshi daily candles: the day's close, else the bid/ask middle", () => {
+  const h = parseKalshiHistory({ candlesticks: [
+    { end_period_ts: 1795564800, price: { close_dollars: "0.4200" }, yes_bid: { close_dollars: "0.4100" }, yes_ask: { close_dollars: "0.4300" } },
+    { end_period_ts: 1795651200, price: { close_dollars: null }, yes_bid: { close_dollars: "0.5000" }, yes_ask: { close_dollars: "0.5200" } },
+    { end_period_ts: "x", price: { close_dollars: "0.5" } },
+  ] });
+  assert.deepEqual(h, [{ day: "2026-11-24", value: 42 }, { day: "2026-11-25", value: 51 }]);
+  assert.deepEqual(parseKalshiHistory({}), []);
+});
+
+test("Kalshi references: a ticker or a kalshi.com link, never a path", () => {
+  assert.equal(cleanRef("kalshi", "https://kalshi.com/markets/kxelonmars/will-elon-musk-visit-mars/kxelonmars-99"), "KXELONMARS-99");
+  assert.equal(cleanRef("kalshi", "kxnbagame-26dec11lalbos-lal"), "KXNBAGAME-26DEC11LALBOS-LAL");
+  assert.equal(cleanRef("kalshi", "../../admin"), null);
+  assert.equal(pageFor("kalshi", "KXELONMARS-99", "KXELONMARS"), "https://kalshi.com/markets/kxelonmars");
+  assert.equal(ADAPTERS.kalshi.kind, "market");
+  assert.match(URLS.kalshiHistory("KXELONMARS", "KXELONMARS-99", 1, 2), /\/series\/KXELONMARS\/markets\/KXELONMARS-99\/candlesticks\?start_ts=1&end_ts=2&period_interval=1440$/);
+});
+
+test("Kalshi topics: a category (narrowed by tag or word), or a word across every series", () => {
+  for (const [tag] of TOPICS) assert.ok(kalshiTopic(tag), `${tag} has a Kalshi lookup`);
+  assert.deepEqual(kalshiTopic("search-robotics"), { words: ["robotics"] });
+  const series = { series: [
+    { ticker: "KXAIMODEL", title: "Top AI model", tags: ["AI"], volume_fp: "500.00" },
+    { ticker: "KXSPACEX", title: "SpaceX launches", tags: ["Space"], volume_fp: "9000.00" },
+    { ticker: "KXOPENAIIPO", title: "OpenAI IPO", tags: [], volume_fp: "800.00" },
+    { ticker: "KXCHAIR", title: "Fed chair", tags: ["AI"], volume_fp: "100.00" },
+    { ticker: "KXWARS", title: "War in 2027", tags: ["AI"], volume_fp: "99999.00" },
+  ] };
+  assert.deepEqual(pickKalshiSeries(series, kalshiTopic("ai")!), ["KXOPENAIIPO", "KXAIMODEL", "KXCHAIR"], "by tag or word, busiest first, never off-limits");
+  assert.deepEqual(pickKalshiSeries(series, kalshiTopic("tech")!), ["KXSPACEX", "KXOPENAIIPO", "KXAIMODEL", "KXCHAIR"]);
+  assert.deepEqual(pickKalshiSeries(series, { words: ["chair"] }), ["KXCHAIR"], "whole words only");
+  assert.deepEqual(pickKalshiSeries(series, { words: ["ai"] }).includes("KXCHAIR"), true, "matches the tag, not 'chair'");
+});
+
+test("finding Kalshi markets: series first, then their open events; one series failing loses only itself", async () => {
+  const asked: string[] = [];
+  const get = async (url: string) => {
+    asked.push(url);
+    if (url.includes("/series?")) return { series: [{ ticker: "KXNBAGAME", title: "NBA game", tags: ["Basketball"], volume_fp: "10" }, { ticker: "KXBROKEN", title: "Broken", tags: [], volume_fp: "5" }] };
+    if (url.includes("KXBROKEN")) throw new Error("The source answered 500.");
+    return { events: [K_GAME], cursor: "" };
+  };
+  const ms = await findKalshiMarkets("sports", get);
+  assert.match(asked[0], /\/series\?include_volume=true&category=Sports$/);
+  assert.match(asked[1], /events\?series_ticker=KXNBAGAME&status=open&with_nested_markets=true/);
+  assert.equal(ms.length, 2);
+  assert.ok(ms.every((m) => m.source === "kalshi"));
+  await assert.rejects(findKalshiMarkets("sports", async (u: string) => { if (u.includes("/series?")) return { series: [{ ticker: "KXA", title: "A" }] }; throw new Error("The source answered 503."); }), /503/);
+  assert.deepEqual(await findKalshiMarkets("../x", get), []);
+});

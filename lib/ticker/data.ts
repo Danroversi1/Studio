@@ -28,7 +28,7 @@ export interface TickerInstagram { username: string; ready: boolean }
 type SeriesRow = Omit<BoardRow, "reading"> & { meta: Record<string, unknown> | null };
 export const infoOf = (s: SeriesRow): SeriesInfo => ({
   id: s.id, kind: s.kind, adapter: s.adapter, ref: s.ref, label: s.label, unit: s.unit, source_name: s.source_name, source_url: s.source_url,
-  meta: { volume: typeof s.meta?.volume === "number" ? s.meta.volume : null, ends: typeof s.meta?.ends === "string" ? s.meta.ends : null, event: typeof s.meta?.event === "string" ? s.meta.event : null },
+  meta: { volume: typeof s.meta?.volume === "number" ? s.meta.volume : null, contracts: typeof s.meta?.contracts === "number" ? s.meta.contracts : null, ends: typeof s.meta?.ends === "string" ? s.meta.ends : null, event: typeof s.meta?.event === "string" ? s.meta.event : null },
 });
 
 /** The last 45 days of readings for some series. The API returns at most 1,000 rows per request. */
