@@ -522,7 +522,7 @@ function LookLine({ projectId, canEdit, theme, look, deck, pending, run }: {
         <p className="help">
           {fromSlide ? "The slide images take their colors from the treatment slide you picked. " : "Pick a slide of your treatment and the slide images take its colors. "}
           Without a slide, they follow the film’s default direction in <Link className="underline" href={`/projects/${projectId}/treatment`}>Look &amp; Feel on the Treatment page</Link>:
-          label a palette color “background”, “text”, “accent”, “up” or “down” to give it that job, and words like “editorial” or “newspaper” in the intention give the left-aligned layout.
+          label a palette color “background”, “text”, “accent”, “up” or “down” to give it that job, and words like “editorial” or “newspaper” in the intention give the editorial layout (a top rule and a smaller figure).
           You can switch layout per post.
         </p>
       </div>
@@ -615,7 +615,7 @@ function SlideImages({ theme, layout, onLayout, data, name, pending, onEdit, onR
         <button type="button" className="btn min-h-9" onClick={downloadAll}>Download all four (ZIP of JPEGs, 1080 × 1350)</button>
         <label className="flex items-center gap-2 text-muted">Layout
           <select className="field min-h-9 w-auto text-sm" value={layout} onChange={(e) => onLayout(e.target.value as TickerLayout)}>
-            <option value="poster">Poster (centered)</option><option value="editorial">Editorial (left-aligned)</option>
+            <option value="poster">Poster (big figure)</option><option value="editorial">Editorial (top rule, smaller figure)</option>
           </select>
         </label>
       </div>

@@ -16,6 +16,8 @@ export type TickerRole = (typeof TICKER_ROLES)[number];
 export const TICKER_LABEL: Record<TickerRole, string> = { number: "1 · The number", context: "2 · Where it's been", meaning: "3 · The explanation", follow: "4 · Follow for more" };
 export const TICKER_LIMIT: Record<TickerRole, number> = { number: 220, context: 440, meaning: 460, follow: 180 };
 export const DEFAULT_FOLLOW = "One number a day. Follow for tomorrow's.";
+/** Drawn under the follow line on the last slide: shares and saves reach more people than a follow ask alone. */
+export const SHARE_LINE = "Send this to someone who'd want it. Save for later.";
 export const CAPTION_MAX = 2200;
 
 export interface TickerSlide { role: TickerRole; text: string }
@@ -104,7 +106,25 @@ const money = (n: number) => `$${fmt(n, "count")}`;
 export function numberSlide(r: Reading): string {
   const s = r.series;
   const figure = s.unit === "%" ? fmt(r.value, "%") : `${fmt(r.value, "count")}${r.basis === "avg7" ? " a day" : ""}`;
-  return [figure, s.kind === "market" ? `Market odds: ${s.label}` : s.label, moveLine(r)].filter(Boolean).join("\n");
+  // "First readings…" stays on the board list; on the slide it fills the space and says nothing.
+  return [figure, s.kind === "market" ? `Market odds: ${s.label}` : s.label, r.change == null ? "" : moveLine(r)].filter(Boolean).join("\n");
+}
+
+/** Lines on slide 1 that only say there is no move yet (posts saved before Dec 15 carry one). */
+export const isFillerLine = (s: string) => /^First readings\b/i.test(s.trim());
+
+/**
+ * Slide 1's hook: why the number matters now, taken from the explanation's first sentence (the
+ * world event), so slide 1 opens on the news and the figure follows. "" when the explanation is
+ * empty or its first sentence is too long to read at a glance. Pure.
+ */
+export function hookLine(meaning: string, max = 140): string {
+  const t = meaning.replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  // A sentence ends at . ! or ? followed by a space and a capital, so "$4.1M" and "U.S. markets" don't cut it.
+  const m = t.match(/^.+?[.!?](?=\s+[A-Z"“(]|$)/);
+  const first = (m ? m[0] : t).trim();
+  return first.length <= max ? first : "";
 }
 
 export function contextSlide(r: Reading): string {
