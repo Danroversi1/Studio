@@ -2,6 +2,7 @@
 // canvas. Runs in the browser only; no model, no network. The words come from the post's
 // slides as approved; the colors and layout come from the film's look (lib/ticker/look.ts).
 import type { TickerTheme } from "./look";
+import { hookLine, isFillerLine, SHARE_LINE } from "./reading";
 
 export const SLIDE_W = 1080, SLIDE_H = 1350;
 const M = 88;
@@ -70,7 +71,9 @@ function frame(ctx: Ctx, i: number, d: SlideData, t: TickerTheme) {
   text(ctx, d.day, SLIDE_W - M, M + 26, { size: 26, color: t.soft, align: "right" });
   rule(ctx, SLIDE_H - M - 44, t.line);
   text(ctx, `Source: ${d.source}`, M, SLIDE_H - M, { size: 26, color: t.soft });
-  text(ctx, `${i + 1} / 4`, SLIDE_W - M, SLIDE_H - M, { size: 26, color: t.soft, align: "right" });
+  // Slide 1 says to swipe; the middle slides point on; the last one just counts.
+  const pager = i === 0 ? "Swipe  →" : i < 3 ? `${i + 1} / 4  →` : `${i + 1} / 4`;
+  text(ctx, pager, SLIDE_W - M, SLIDE_H - M, { size: 26, color: i === 0 ? t.ink : t.soft, weight: i === 0 ? 600 : 400, align: "right" });
 }
 
 /** Draw slide i (0–3) in 1080 × 1350 units. Scale the context first for a smaller preview. */
@@ -78,14 +81,24 @@ export function drawSlide(ctx: Ctx, i: number, d: SlideData, t: TickerTheme) {
   const W = SLIDE_W - 2 * M;
   const move = d.change == null || d.change === 0 ? t.soft : d.change > 0 ? t.up : t.down;
   const ed = t.layout === "editorial";
-  const cx = ed ? M : SLIDE_W / 2, align: CanvasTextAlign = ed ? "left" : "center";
+  // Left-aligned in both layouts: the eye reads a slide top-left to bottom-right (the Z-pattern),
+  // and centered blocks of text are slower to read.
+  const cx = M, align: CanvasTextAlign = "left";
   frame(ctx, i, d, t);
   const body = (d.texts[i] ?? "").trim();
 
   if (i === 0) {
-    const [figure = "", label = "", moved = ""] = body.split("\n").map((s) => s.trim());
-    const f = fitSize(measureAt(ctx, DISPLAY), figure, W, 1, ed ? [300, 260, 220, 180, 150, 120, 96] : [400, 340, 290, 240, 200, 160, 130, 104]);
-    const fy = ed ? 470 : 560;
+    const [figure = "", label = "", moved = ""] = body.split("\n").map((s) => s.trim()).filter((s) => s && !isFillerLine(s));
+    // The hook: why now, in one line of news above the figure (the explanation's first sentence).
+    const hook = hookLine(d.texts[2] ?? "");
+    let fy = ed ? 470 : 560;
+    // Never cut a hook short: if it can't fit in three lines, slide 1 goes without one.
+    const hm = measureAt(ctx, SANS, 600), h = fitSize(hm, hook, W, 3, [50, 46, 42, 38, 34]);
+    if (hook && wrapLines(hm(h.size), hook, W).length <= 3) {
+      h.lines.forEach((ln, k) => text(ctx, ln, cx, 210 + k * h.size * 1.22, { size: h.size, color: t.ink, weight: 600, align }));
+      fy = Math.max(fy, 210 + (h.lines.length - 1) * h.size * 1.22 + (ed ? 300 : 360));
+    }
+    const f = fitSize(measureAt(ctx, DISPLAY), figure, W, 1, ed || hook ? [300, 260, 220, 180, 150, 120, 96] : [400, 340, 290, 240, 200, 160, 130, 104]);
     text(ctx, f.lines[0] ?? figure, cx, fy, { size: f.size, color: t.ink, family: DISPLAY, align });
     const l = fitSize(measureAt(ctx, SANS), label, W, 4, [44, 40, 36, 32]);
     l.lines.forEach((ln, k) => text(ctx, ln, cx, fy + 96 + k * l.size * 1.3, { size: l.size, color: t.ink, align }));
@@ -114,8 +127,11 @@ export function drawSlide(ctx: Ctx, i: number, d: SlideData, t: TickerTheme) {
     m.lines.forEach((ln, k) => text(ctx, ln, M, 250 + 110 + k * m.size * 1.14, { size: m.size, color: t.ink, family: DISPLAY }));
     return;
   }
-  const f = fitSize(measureAt(ctx, DISPLAY), body, W, 6, [130, 112, 96, 84, 72, 62]);
+  // The follow line sits in the space above the share line and the feed's name (top 180 to 1000).
+  const f = fitSize(measureAt(ctx, DISPLAY), body, W, (size) => Math.floor(820 / (size * 1.08)), [130, 112, 96, 84, 72, 62]);
   const h = f.lines.length * f.size * 1.08;
-  f.lines.forEach((ln, k) => text(ctx, ln, cx, (SLIDE_H - h) / 2 + f.size * 0.82 + k * f.size * 1.08, { size: f.size, color: t.ink, family: DISPLAY, align }));
+  f.lines.forEach((ln, k) => text(ctx, ln, cx, 180 + (820 - h) / 2 + f.size * 0.82 + k * f.size * 1.08, { size: f.size, color: t.ink, family: DISPLAY, align }));
+  const share = wrapLines(measureAt(ctx, SANS)(36), SHARE_LINE, W);
+  share.forEach((ln, k) => text(ctx, ln, cx, SLIDE_H - M - 220 + k * 36 * 1.3, { size: 36, color: t.soft, align }));
   if (d.feed) text(ctx, d.feed, cx, SLIDE_H - M - 110, { size: 44, color: t.accent, weight: 600, align });
 }

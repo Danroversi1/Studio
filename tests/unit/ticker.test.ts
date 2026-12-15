@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ADAPTERS, cleanRef, marketAllowed, MARKET_TAGS, pageFor, parseEvents, parseHistory, parseHn, parseMarket, parseNpm, parsePypi, SIGNAL_PRESETS, URLS } from "../../lib/ticker/sources";
-import { assembleTicker, biggestMove, blocked, buildCaption, checkTicker, contextSlide, fmt, moveLine, numberSlide, readingFor, readTickerAnswer, tickerText, type SeriesInfo } from "../../lib/ticker/reading";
+import { assembleTicker, biggestMove, blocked, buildCaption, checkTicker, contextSlide, fmt, hookLine, isFillerLine, moveLine, numberSlide, readingFor, readTickerAnswer, tickerText, type SeriesInfo } from "../../lib/ticker/reading";
 
 // Shapes copied from the live services (2026-12-08), trimmed.
 const MARKET = {
@@ -126,6 +126,19 @@ test("a downloads reading: 7-day average against the 7 days before, in percent (
   assert.equal(young.basis, "latest");
   assert.equal(young.change, null);
   assert.equal(moveLine(young), "First readings; no week-on-week move yet.");
+  // …which the board list shows, but slide 1 leaves out: it fills space and says nothing.
+  assert.doesNotMatch(numberSlide(young), /First readings/);
+  assert.equal(numberSlide(young).split("\n").length, 2);
+  assert.ok(isFillerLine("First readings; no week-on-week move yet.") && !isFillerLine("Up 3 points in a week."));
+});
+
+test("slide 1's hook is the explanation's first sentence, whole or not at all", () => {
+  assert.equal(hookLine("Nvidia flagged that its partners were struggling to secure financing on December 10. The odds rose."), "Nvidia flagged that its partners were struggling to secure financing on December 10.");
+  // Decimals and abbreviations don't end the sentence.
+  assert.equal(hookLine("U.S. markets lost $4.1M in an hour. Then odds moved."), "U.S. markets lost $4.1M in an hour.");
+  assert.equal(hookLine("One sentence with no stop"), "One sentence with no stop");
+  assert.equal(hookLine(""), "");
+  assert.equal(hookLine(`${"word ".repeat(40)}end. Next.`), "");   // too long to read at a glance
 });
 
 test("figures fit a phone, and the biggest move compares odds and counts on one scale", () => {
