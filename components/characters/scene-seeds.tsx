@@ -187,7 +187,7 @@ export function SceneSeeds({ project, character, name, day, arc, disabled, onCue
     </details>
   );
 }
-function RuleDraft({ text, character }: { text: string; character: string }) {
+export function RuleDraft({ text, character }: { text: string; character: string }) {
   const [rule, setRule] = useState(text),
     [note, setNote] = useState("");
   function stage() {
@@ -206,15 +206,16 @@ function RuleDraft({ text, character }: { text: string; character: string }) {
         className="field my-2 w-full"
         aria-label="Suggested rule"
         value={rule}
-        maxLength={280}
+        maxLength={300}
         onChange={(e) => {
           setRule(e.target.value);
           setNote("");
         }}
       />
-      <button className="btn text-xs" type="button" disabled={!rule.trim()} onClick={stage}>
+      <button className="btn text-xs" type="button" disabled={rule.trim().length < 2 || rule.length > 300} onClick={stage}>
         Add to unsaved rules
       </button>
+      {rule.length > 300 && <p role="alert">Shorten this rule to 300 characters before adding it.</p>}
       {note && (
         <p role="status" className="text-xs text-muted">
           {note}

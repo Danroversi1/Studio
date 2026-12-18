@@ -11,6 +11,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { advanceDay, reassessEvent } from "@/lib/sim/run";
 import { buildRequest, WORKFLOW_VERSION, type ApprovedEvent } from "@/lib/dialogue/request";
 import { processQueue } from "@/lib/dialogue/run";
+import { ruleEditPlan } from "@/lib/sim/rule-edit";
 import { isTracked, parseBullets, type EventData } from "@/lib/sim/rules";
 import { roleOf } from "@/lib/characters/roles";
 
@@ -173,17 +174,21 @@ export async function simDevelopDialogue(input: { projectId: string; sceneKey: s
 }
 
 /** Rules as one box of bullet points (a character's, or the world's): one rule per bullet, saved as versions. */
-export async function simSaveBullets(input: { projectId: string; family: "character" | "periphery"; characterId?: string | null; text: string }): Promise<{ ok: true; note: string } | { ok: false; error: string }> {
+export async function simSaveBullets(input: { projectId: string; family: "character" | "periphery"; characterId?: string | null; text: string; baseline?: { versions: string[]; initial: string[] } }): Promise<{ ok: true; note: string } | { ok: false; error: string }> {
   const sb = await supabaseServer();
   const bullets = parseBullets(input.text);
-  let q = sb.from("sim_rules").select("id, when_text, stress, happiness, tend_text, relief_text, enabled")
+  let q = sb.from("sim_rules").select("id, version, when_text, stress, happiness, tend_text, relief_text, enabled")
     .eq("project_id", input.projectId).eq("family", input.family).is("archived_at", null).order("created_at");
   q = input.family === "character" ? q.eq("character_id", input.characterId ?? "") : q.is("character_id", null);
   const { data: cur, error: e1 } = await q;
   if (e1) return { ok: false, error: friendlyError(e1).message };
+  const plan = input.family === "character" && input.baseline
+    ? ruleEditPlan(cur ?? [], input.baseline, bullets) : undefined;
+  if (plan === null) return { ok: false, error: "Rules changed elsewhere. Copy your draft and reload before saving." };
   const rows = (cur ?? []) as { id: string; when_text: string; stress: number; happiness: number; tend_text: string | null; relief_text: string | null; enabled: boolean }[];
   let changed = 0;
   for (let i = 0; i < Math.max(rows.length, bullets.length); i++) {
+    if (plan?.[i] === "keep") continue;
     const r = rows[i], b = bullets[i];
     if (r && !b) {
       const { error } = await sb.rpc("sim_rule_remove", { p_project: input.projectId, p_rule: r.id });
