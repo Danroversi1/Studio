@@ -53,7 +53,7 @@ test("word overlap requires two distinct terms belonging to that character", () 
 });
 
 const pair = { project: "p", speaker: "a", partner: "b" };
-function fake(directors: string[]) {
+function fake(directors: string[], participants = ["a"]) {
   const reads: string[] = [];
   const report = {
     id: "n",
@@ -64,7 +64,10 @@ function fake(directors: string[]) {
   const rows: Record<string, unknown> = {
     sim_settings: { buffer_anchor: date },
     bubble_snapshots: null,
-    entities: [{ metadata: { cast_role: "protagonist" } }, { metadata: {} }],
+    entities: [
+      { id: "b", name: "Armand", metadata: {} },
+      { id: "a", name: "Johnny", metadata: { cast_role: "protagonist" } },
+    ],
     projects: [
       { id: "p", name: "Current" },
       { id: "q", name: "Other" },
@@ -77,13 +80,17 @@ function fake(directors: string[]) {
         approved_version: 2,
         sim_event_versions: [1, 2].map((version) => ({
           version,
-          data: { title: "Version " + version, characters: [{ character_id: "a" }] },
+          data: {
+            title: "Version " + version,
+            characters: participants.map((character_id) => ({ character_id })),
+          },
         })),
       },
     ],
     knowledge_items: [
       report,
       report,
+      { ...report, id: "watch", title: "Individual report", knowledge_sources: { watch_character: "b" } },
       { ...report, title: "Future", published_at: date },
       { ...report, title: "Other", knowledge_sources: { watch_character: "c" } },
     ],
@@ -120,11 +127,33 @@ test("the director sees the approved version, unique eligible reports, and only 
   const result = await worldCues(db, pair, 1, 2, null);
   assert.deepEqual(
     result.items.map((x) => x.title),
-    ["Version 2", "Hearing"],
+    ["Version 2", "Hearing", "Individual report"],
   );
   assert.ok(!reads.includes("ticker_points"));
   assert.ok(!reads.includes("sim_rules"));
   const withMarket = await worldCues(db, pair, 1, 1, "q");
   assert.equal(withMarket.items.at(-1)?.kind, "Market");
   assert.match(withMarket.items.at(-1)!.title, /13 percentage points/);
+});
+
+test("a watch and a one-sided event require separate reveals, regardless of cast order", async () => {
+  const { db } = fake(["p"]);
+  const { items } = await worldCues(db, pair, 1, 1, null);
+  const [event, report, watch] = items;
+  assert.equal(watch.source, "Armand’s feed");
+  assert.equal(watch.revealTo, "Johnny");
+  assert.equal(event.source, "Johnny");
+  assert.equal(event.revealTo, "Armand");
+  assert.equal(stage([watch], "question"), "");
+  assert.equal(stage([event], "question", watch.id), "");
+  assert.equal(stage([event, report], "question"), "");
+  assert.match(stage([watch], "question", watch.id), /Johnny learns this now.*Armand’s feed/);
+  assert.match(stage([event], "question", event.id), /Armand learns this now.*involving Johnny/);
+  assert.match(stage([report], "question"), /Hearing/);
+});
+test("both participants are named for a joint event and unrelated events are excluded", async () => {
+  const joint = await worldCues(fake(["p"], ["b", "a", "c"]).db, pair, 1, 1, null);
+  assert.match(stage([joint.items[0]], "question"), /involving Johnny and Armand/);
+  const other = await worldCues(fake(["p"], ["c"]).db, pair, 1, 1, null);
+  assert.ok(!other.items.some((x) => x.kind === "Event"));
 });

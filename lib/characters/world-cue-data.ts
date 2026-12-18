@@ -73,7 +73,7 @@ export async function worldCues(
       .order("run_date")
       .limit(1)
       .maybeSingle(),
-    db.from("entities").select("metadata").eq("project_id", project).in("id", ids),
+    db.from("entities").select("id,name,metadata").eq("project_id", project).in("id", ids),
     db
       .from("sim_events")
       .select("id,day,approved_version,sim_event_versions(version,data)")
@@ -137,10 +137,25 @@ export async function worldCues(
   ]);
   if (news.error) throw Error("Reports unavailable");
   const items: Cue[] = [];
+  const people = ids.map((id) => cast.data.find((c) => c.id === id));
+  const [firstPerson, secondPerson] = people;
+  if (!firstPerson?.name || !secondPerson?.name) throw Error("Pair unavailable");
+  const pairCast = [firstPerson, secondPerson];
   for (const e of events.data) {
     const v = e.sim_event_versions.find((x: { version: number }) => x.version === e.approved_version);
-    if (v?.data?.title && v.data.characters?.some((c: { character_id: string }) => ids.includes(c.character_id)))
-      items.push({ kind: "Event", id: e.id, date: String(e.day), title: v.data.title, source: "Approved event" });
+    if (!v?.data?.title || !Array.isArray(v.data.characters)) continue;
+    const involved = pairCast.filter((person) =>
+      v.data.characters.some((c: { character_id: string }) => c.character_id === person.id),
+    );
+    if (!involved.length) continue;
+    items.push({
+      kind: "Event",
+      id: e.id,
+      date: String(e.day),
+      title: v.data.title,
+      source: involved.map((c) => c.name).join(" and "),
+      ...(involved.length === 1 ? { revealTo: pairCast.find((c) => c.id !== involved[0].id)!.name } : {}),
+    });
   }
   const seen = new Set<string>();
   for (const n of news.data) {
@@ -156,11 +171,13 @@ export async function worldCues(
       date < start
     )
       continue;
+    const owner = pairCast.find((c) => c.id === src.watch_character);
     seen.add(key);
     items.push({
       id: n.id,
       kind: "Report",
-      source: src.watch_character ? "a character feed" : src.title,
+      source: owner ? owner.name + "’s feed" : src.title,
+      ...(owner ? { revealTo: pairCast.find((c) => c.id !== owner.id)!.name } : {}),
       date,
       title: n.title,
     });

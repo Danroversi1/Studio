@@ -18,10 +18,12 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
   const [pending, start] = useTransition();
   const [error, setError] = useState(false);
   const [film, setFilm] = useState("");
+  const [revealId, setRevealId] = useState<string>();
   const [story, setStory] = useState("");
   const [market, setMarket] = useState("");
   const [search, setSearch] = useState("");
   function load(id: string) {
+    setRevealId(undefined);
     setFilm(id);
     setMarket("");
     setError(false);
@@ -43,7 +45,8 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
   const markets = items.filter((x) => x.kind === "Market");
   const selected = [...list.filter((x) => x.id === story), ...markets.filter((x) => x.id === market)];
   const tension = decision(a.name, b.name, viewAt(rows, a.id, b.id, day), viewAt(rows, b.id, a.id, day));
-  const cue = stage(selected, tension.question);
+  const restricted = selected.find((i) => i.revealTo);
+  const cue = stage(selected, tension.question, revealId);
   const combined = [premise.trim(), cue].filter(Boolean).join("\n");
   return (
     <section className="rounded-lg border border-line p-4 space-y-3">
@@ -84,17 +87,26 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
             aria-label="Filter sources"
             value={search}
             onChange={(e) => {
+              setRevealId(undefined);
               setSearch(e.target.value);
               setStory("");
             }}
           />
           <label className="block">
             Approved events involving either character · Past week of reports
-            <select className="field w-full" value={story} onChange={(e) => setStory(e.target.value)}>
+            <select
+              className="field w-full"
+              value={story}
+              onChange={(e) => {
+                setRevealId(undefined);
+                setStory(e.target.value);
+              }}
+            >
               <option value="">{list.length ? "Choose a source (optional)" : "No matching sources"}</option>
               {list.map((x) => (
                 <option key={x.id} value={x.id}>
-                  {x.kind === "Event" ? "Day " + x.date : x.date} · {x.title}
+                  {x.kind === "Event" ? "Day " + x.date + " · Involving " + x.source : x.date + " · " + x.source} ·{" "}
+                  {x.title}
                 </option>
               ))}
             </select>
@@ -151,25 +163,49 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
                   );
                 })}
               </div>
-              <h5 className="eyebrow">Shared cue preview</h5>
-              <p className="whitespace-pre-wrap break-words">{cue}</p>
-              {combined.length > 800 && (
-                <p role="alert">
-                  The combined cue exceeds 800 characters. Shorten the existing cue or select fewer sources.
-                </p>
+              {restricted && (
+                <div className="space-y-2">
+                  <p>
+                    {restricted.kind === "Event" ? "Event involving " + restricted.source : restricted.source} ·{" "}
+                    {restricted.title}
+                  </p>
+                  <p className="text-xs text-muted">
+                    We can’t assume {restricted.revealTo} knows this. The reveal applies only to this take. After
+                    adding it, edit the shared text to remove it.
+                  </p>
+                  <label className="flex gap-2 items-center">
+                    <input
+                      type="checkbox"
+                      checked={revealId === restricted.id}
+                      onChange={(e) => setRevealId(e.target.checked ? restricted.id : undefined)}
+                    />
+                    Reveal this to {restricted.revealTo} in the scene
+                  </label>
+                </div>
               )}
-              <button
-                type="button"
-                className="btn"
-                disabled={combined.length > 800 || premise.endsWith(cue)}
-                onClick={() => onUseCue(combined)}
-              >
-                {premise.endsWith(cue)
-                  ? "Added to cue"
-                  : premise.trim()
-                    ? "Append to shared cue"
-                    : "Use shared cue"}
-              </button>
+              {cue && (
+                <>
+                  <h5 className="eyebrow">Shared cue preview</h5>
+                  <p className="whitespace-pre-wrap break-words">{cue}</p>
+                  {combined.length > 800 && (
+                    <p role="alert">
+                      The combined cue exceeds 800 characters. Shorten the existing cue or select fewer sources.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={combined.length > 800 || premise.endsWith(cue)}
+                    onClick={() => onUseCue(combined)}
+                  >
+                    {premise.endsWith(cue)
+                      ? "Added to cue"
+                      : premise.trim()
+                        ? "Append to shared cue"
+                        : "Use shared cue"}
+                  </button>
+                </>
+              )}
             </>
           )}
         </fieldset>

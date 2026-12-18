@@ -3,7 +3,14 @@ import type { CastRole } from "./roles";
 import { dimensions, type Relationship } from "./relationships";
 import type { Point } from "../ticker/sources";
 
-export type Cue = { id: string; date: string; source: string; title: string; kind: "Event" | "Report" | "Market" };
+export type Cue = {
+  revealTo?: string;
+  id: string;
+  date: string;
+  source: string;
+  title: string;
+  kind: "Event" | "Report" | "Market";
+};
 export type Reaction = { character_id: string; when_text: string; tend_text: string | null };
 export type Signals = { through: string; items: Cue[]; films: { id: string; name: string }[]; rules: Reaction[] };
 export function sharedThrough(anchor: string, day: number, a: CastRole | null, b: CastRole | null) {
@@ -57,14 +64,17 @@ export function decision(a: string, b: string, left?: Relationship, right?: Rela
   }[gap.k];
   return { question, why: `Largest gap in ${gap.k} · ${a} → ${b} ${left[gap.k]} · ${b} → ${a} ${right[gap.k]}` };
 }
-export function stage(items: Cue[], question: string) {
+export function stage(items: Cue[], question: string, revealId?: string) {
+  if (items.some((i) => i.revealTo && i.id !== revealId)) return "";
   return [
-    ...items.map((i) =>
-      i.kind === "Event"
-        ? `Shared event (day ${i.date}): ${i.title}`
-        : i.kind === "Market"
-          ? `${i.source} Yes price on ${i.date} (traders’ expectations only): ${i.title}`
-          : `They see a report from ${i.source} dated ${i.date}: “${i.title}”`,
+    ...items.map(
+      (i) =>
+        (i.revealTo ? `In this take, ${i.revealTo} learns this now. ` : "") +
+        (i.kind === "Event"
+          ? `Day ${i.date} event involving ${i.source}: ${i.title}`
+          : i.kind === "Market"
+            ? `${i.source} Yes price on ${i.date} (traders’ expectations only): ${i.title}`
+            : `They see a report from ${i.source} dated ${i.date}: “${i.title}”`),
     ),
     ...(items.length > 1
       ? [

@@ -4,7 +4,7 @@
 2. Choose **Browse sources**. Search for a feed headline or select an approved event involving either character. You can also choose a market on its own.
 3. To put a second signal beside the first, choose a film under **Compare with a Ticker** and select a daily move. You decide which signals belong in one scene.
 4. Read the director notes. The largest difference between the two views suggests a decision to play. With no difference or an unset view, the pair faces a deadline for a joint statement. On the open day, two shared keywords can suggest an existing reaction rule. Review the match yourself.
-5. Add the preview to the shared cue. Edit what both characters can see or hear before letting the first speaker talk. If only one character knows something, leave it out of the shared cue. Changing day clears the cue and take.
+5. Add the preview to the shared cue. Edit what both characters can see or hear before letting the first speaker talk. Individual watches name the owner. Events name the participating members of the pair. If a source belongs to just one character, explicitly choose to reveal it to the other in this scene or leave it out. This does not record a discovery. Once you have added the text, edit the shared cue directly to remove it. Changing day clears the cue and take.
 
 ## What the dates mean
 
