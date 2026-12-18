@@ -1,4 +1,13 @@
 "use server";
+import {
+  conflictSystem,
+  motivations,
+  prepareConflict,
+  readConflict,
+  playFocus,
+  type Positions,
+  type Focus,
+} from "@/lib/characters/motivations";
 import { worldCues } from "@/lib/characters/world-cue-data";
 import {
   boundedChange,
@@ -380,11 +389,65 @@ export async function approveView(
     : { ok: true };
 }
 
+async function loadMotives(pair: Pair, day: number) {
+  const { db, rows, today } = await readPair(pair);
+  if (!Number.isInteger(day) || day < 1 || day > today) throw Error("Invalid story day");
+  const [a, b] = await Promise.all(
+    [pair.speaker, pair.partner].map((character) => readRoom({ project: pair.project, character })),
+  );
+  const options = { a: motivations(a.arc, day, a.profile), b: motivations(b.arc, day, b.profile) };
+  return { db, rows, options, a: a.name, b: b.name };
+}
+
+export async function openMotives(pair: Pair, day: number) {
+  return (await loadMotives(pair, day)).options;
+}
+
+export async function findConflict(pair: Pair, day: number, premise: string, chosen: Positions) {
+  if (!aiConfigured()) return { error: "Rehearsal AI is unavailable." };
+  const { db, rows, options, a, b } = await loadMotives(pair, day);
+  let ctx;
+  try {
+    ctx = prepareConflict(options, chosen, day, premise);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Check both motivations." };
+  }
+  const left = viewAt(rows, pair.speaker, pair.partner, day),
+    right = viewAt(rows, pair.partner, pair.speaker, day);
+  const context = JSON.stringify({
+    day,
+    sharedCue: premise,
+    first: { name: a, position: "a", view: left && directionText(left, b) },
+    second: { name: b, position: "b", view: right && directionText(right, a) },
+    sources: ctx.evidence.map(({ side, source }, i) => ({
+      number: i + 1,
+      position: side,
+      label: source.label,
+      text: source.text,
+    })),
+  });
+  if (context.length > 30000) return { error: "Narrow the scene by choosing a motivation for each character." };
+  const result = await runExercise(
+    db,
+    { project: pair.project, character: pair.speaker },
+    day,
+    "What if",
+    "Pair dilemma · " + premise,
+    context,
+    conflictSystem,
+    seedSchema,
+    (out) => ({ exercise: "pair-dilemma", partner: pair.partner, ...readConflict(out, ctx) }),
+  );
+  if ("error" in result) return { error: result.error };
+  return result.output;
+}
+
 export async function facePartner(
   pair: Pair,
   day: number,
   premise: string,
   runIds: string[],
+  focus: Focus = null,
 ): Promise<{ output: Exchange } | { error: string }> {
   if (!aiConfigured() || !premise.trim() || premise.length > 800 || !Array.isArray(runIds) || runIds.length > 6)
     return { error: "Check the premise and model setup." };
@@ -394,6 +457,14 @@ export async function facePartner(
   const sources = roomBrief(arc, day, profile);
   const view = viewAt(rows, speaker, partner, day);
   if (view) sources.push(directionText(view, other));
+  if (focus) {
+    try {
+      const priority = playFocus(motivations(arc, day, profile), focus);
+      if (priority) sources.push(priority);
+    } catch {
+      return { error: "The motivation changed. Start a new take and reopen motivations." };
+    }
+  }
   const prior: Exchange[] = [];
   if (runIds.length) {
     const { data, error } = await db
@@ -434,7 +505,10 @@ export async function facePartner(
     "Rehearsal",
     "Confrontation · " + premise,
     context,
-    confrontationSystem,
+    focus
+      ? confrontationSystem +
+          " Your last numbered source is the director’s chosen private priority. Play it through a specific action, keeping its wording and private reasons in subtext."
+      : confrontationSystem,
     confrontationSchema,
     (out, run) => {
       const line = out.line.trim().slice(0, 800);

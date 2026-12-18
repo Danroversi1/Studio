@@ -1,4 +1,6 @@
 "use client";
+import { Motivations } from "./motivations";
+import { automatic, type Positions } from "@/lib/characters/motivations";
 import { WorldCues } from "./world-cues";
 import { useState, useTransition } from "react";
 import { approveView, facePartner, openPair } from "@/app/projects/[projectId]/room-actions";
@@ -98,6 +100,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
     [premise, setPremise] = useState("");
   const [lines, setLines] = useState<Exchange[]>([]),
     [status, setStatus] = useState("");
+  const [takeNumber, newTake] = useState(0);
+  const [focus, setFocus] = useState<Positions>(automatic);
   const [review, setReview] = useState<{ who: string; take?: Exchange }>();
   const next = lines.length % 2 ? b : a,
     other = next === a ? b : a;
@@ -112,6 +116,7 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
           day,
           premise,
           lines.slice(-6).map((l) => l.run),
+          next === a ? focus.a : focus.b,
         );
         if ("error" in result) return setStatus(result.error);
         setLines([...lines, result.output]);
@@ -137,6 +142,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
             setDay(+e.target.value);
             setPremise("");
             setLines([]);
+            setFocus(automatic);
+            newTake((n) => n + 1);
             setStatus("");
           }}
         />
@@ -212,6 +219,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
                         if (res.error) return setStatus(res.error);
                         setReview(undefined);
                         setLines([]);
+                        setFocus(automatic);
+                        newTake((n) => n + 1);
                         setStatus("Approved for " + who.name + " only. A new take will use this history.");
                         try {
                           setData(await openPair(pair));
@@ -334,6 +343,20 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
             value={premise}
             onChange={(e) => setPremise(e.target.value)}
           />
+          <fieldset disabled={!!review || !!lines.length}>
+            <Motivations
+              key={takeNumber}
+              pair={{ project, speaker: a.id, partner: b.id }}
+              day={day}
+              a={a}
+              b={b}
+              premise={premise}
+              focus={focus}
+              onFocus={setFocus}
+              start={start}
+              onCue={setPremise}
+            />
+          </fieldset>
           {lines.map((t, i) => {
             const who = t.speaker === a.id ? a : b;
             const view = viewAt(data.rows, t.speaker, t.partner, data.today);
@@ -387,6 +410,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
               disabled={!!review}
               onClick={() => {
                 setLines([]);
+                setFocus(automatic);
+                newTake((n) => n + 1);
                 setStatus("");
               }}
             >
