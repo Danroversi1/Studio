@@ -1,4 +1,5 @@
 "use client";
+import { Appraisal } from "./appraisal";
 import { useState, useTransition } from "react";
 import {
   marketHistory,
@@ -16,6 +17,7 @@ export function MarketLibrary({ project }: { project: string }) {
   const [note, setNote] = useState(""),
     [search, setSearch] = useState(""),
     [stakeId, setStake] = useState("");
+  const [revision, setRevision] = useState(0);
   const [history, setHistory] = useState<{ series: string; rows: LinkRow[] }>();
   function showHistory(series: string) {
     if (history?.series === series) {
@@ -39,6 +41,7 @@ export function MarketLibrary({ project }: { project: string }) {
         setHistory(undefined);
         message = await action?.();
         setDesk(await openMarkets(project));
+        setRevision((n) => n + 1);
         setNote(message ?? "");
       } catch {
         setNote(
@@ -107,6 +110,12 @@ export function MarketLibrary({ project }: { project: string }) {
               ))}
             </select>
           </label>
+          <Appraisal
+            key={revision + ":" + (stake?.id ?? "all")}
+            project={project}
+            day={desk.day}
+            stake={stake}
+          />
           {!desk.stakes.length && (
             <p>To link a future, open a character’s rehearsal room and approve a stake under a commitment.</p>
           )}
