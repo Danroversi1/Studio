@@ -9,7 +9,7 @@ export async function getCharacterAgent(projectId: string, entityId: string) {
     sb.from("character_knowledge").select("id, purpose, temporal, scope_terms, collection_id, knowledge_collections(name)").eq("project_id", projectId)
       .eq("character_id", entityId).is("archived_at", null),
     sb.from("agent_runs").select("id, status, created_at, input_payload, output_payload, error_message").eq("project_id", projectId)
-      .eq("task_type", "character_talk").eq("input_payload->>entity_id", entityId).order("created_at", { ascending: false }).limit(6),
+      .eq("task_type", "character_talk").neq("prompt_version", "room-v1").eq("input_payload->>entity_id", entityId).order("created_at", { ascending: false }).limit(6),
   ]);
   const profile: CharacterProfile = p.data ? { version: p.data.version, confirmed: p.data.confirmed ?? {}, proposed: p.data.proposed ?? [] } : { version: 0, confirmed: {}, proposed: [] };
   return {

@@ -289,6 +289,7 @@ function Proposal({ projectId, canEdit, aiReady, scene, p, pinned, scriptVersion
       {p.stale.outline && <p className="text-xs text-warn">The outline beat changed after this draft. Develop the scene again to draft from the new beat. This draft stays as it is.</p>}
       {(p.event_refs?.length ?? 0) > 0 && <p className="text-xs text-muted">From {p.event_refs!.length} approved story event{p.event_refs!.length === 1 ? "" : "s"} in the <a className="text-accent" href={`/projects/${projectId}/world#simulation`}>World &amp; Time</a>.</p>}
       {p.stale.scene && <p className="text-xs text-warn">The scene in your script changed after this draft. Compare carefully: accepting replaces the scene&apos;s dialogue.</p>}
+      <p className="text-xs text-muted">Initial knowledge check · Only cited research is checked against each speaker’s brief. Verify dated revelations and deceptions manually.</p>
       {(r.warnings ?? []).map((w, i) => <p key={i} className="text-xs text-warn">{w}</p>)}
 
       {p.status === "accepted" && (

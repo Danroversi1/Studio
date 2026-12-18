@@ -45,7 +45,7 @@ export async function talkAboutCharacter(input: { projectId: string; entityId: s
     sb.from("character_profiles").select("confirmed, proposed").eq("entity_id", input.entityId).maybeSingle(),
     sb.from("character_knowledge").select("purpose, knowledge_collections(name)").eq("character_id", input.entityId).is("archived_at", null),
     sb.from("story_world").select("data, version").eq("project_id", input.projectId).maybeSingle(),
-    sb.from("agent_runs").select("input_payload, output_payload").eq("project_id", input.projectId).eq("task_type", "character_talk")
+    sb.from("agent_runs").select("input_payload, output_payload").eq("project_id", input.projectId).eq("task_type", "character_talk").neq("prompt_version", "room-v1")
       .eq("status", "succeeded").eq("input_payload->>entity_id", input.entityId).order("created_at", { ascending: false }).limit(4),
   ]);
   const summary = String((await latest(input.entityId))?.content?.summary ?? "");

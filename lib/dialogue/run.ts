@@ -7,6 +7,7 @@ import { anthropicClient } from "../ai/client";
 import { costUsd, type Usage } from "../ai/pricing";
 import { supabaseService } from "../supabase/server";
 import type { DialogueRequest, ResearchRef } from "./request";
+import { unsupportedSources } from "../characters/room";
 import { stateForPrompt } from "../characters/state";
 import { WORKFLOW_VERSION } from "./request";
 import type { DialogueElement } from "./scenes";
@@ -71,9 +72,10 @@ function packed(req: DialogueRequest) {
     heading: req.heading, outline_beat: req.beat ? { part: req.beat.part, number: req.beat.index, text: req.beat.text } : null,
     kept_text: req.kept_text, her_current_dialogue: req.current_dialogue || null, previous_scene: req.previous_scene || null,
     story_date: req.story_date ?? "unknown", story_date_note: req.story_date_note, runtime_seconds: req.runtime_seconds, tone: req.tone,
+    ...(req.characters.some(c => c.approved_history) ? { history_legend: "Director-approved per character through this scene. Expression = voice only, Revelation = learned fact, Exception = action not a changed value, Deception = lie. Current dated commitments take precedence over undated values. Private wording is subtext. Stakes are possible futures." } : {}),
     characters: req.characters.map((c) => ({
       name: c.name.toUpperCase(), description: c.description, objective_in_this_scene: c.objective || "(not set: infer the smallest objective the beat implies and list it as an assumption)",
-      profile: spoken(c.confirmed), state_now: stateForPrompt(c.state), research: c.research.map((r) => ({ id: r.item_id, use: r.use, title: r.title, date: r.date ?? "unknown", excerpt: r.excerpt })),
+      approved_history: c.approved_history, profile: spoken(c.confirmed), state_now: stateForPrompt(c.state), research: c.research.map((r) => ({ id: r.item_id, use: r.use, title: r.title, date: r.date ?? "unknown", excerpt: r.excerpt })),
       impressions_of_the_world: (c.impressions ?? []).map((i) => ({ about_item: i.item_id, title: i.title, how_they_experience_it: i.text })),
     })),
     other_speakers_without_profiles: req.unknown_speakers, canon: req.canon,
@@ -90,6 +92,8 @@ function clean(out: { elements: DialogueElement[]; assumptions: string[]; open_c
     const ids = (e.item_ids ?? []).filter((id) => allowed.has(id));
     if ((e.item_ids ?? []).length !== ids.length) flags.push("A source reference that wasn't provided was removed.");
     const speaker = e.type === "dialogue" ? (e.speaker ?? "").toUpperCase().trim() : "";
+    if (speaker && unsupportedSources(speaker, ids, req.characters).length)
+      flags.push(`${speaker} cites research outside their brief. Check what they could know in this scene.`);
     if (speaker && !names.has(speaker)) flags.push(`${speaker} isn't a character in this scene.`);
     const basis = e.basis === "research" && !ids.length ? "invention" : e.basis;
     return { type: e.type, ...(speaker ? { speaker } : {}), ...(e.parenthetical ? { parenthetical: e.parenthetical.slice(0, 80) } : {}),
