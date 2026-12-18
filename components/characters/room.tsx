@@ -1,6 +1,12 @@
 "use client";
 import { useState, useTransition } from "react";
-import { openRoom, playTurn, recordBeat } from "@/app/projects/[projectId]/room-actions";
+import {
+  openRoom,
+  playTurn,
+  recordBeat,
+  withdrawBeat,
+  withdrawalHistory,
+} from "@/app/projects/[projectId]/room-actions";
 import { activeValues, kinds, modes, type Arc, type Kind, type Mode, type Turn } from "@/lib/characters/room";
 import { fictionalDate, isTracked } from "@/lib/sim/rules";
 import { tally } from "@/lib/characters/state";
@@ -79,12 +85,15 @@ function Session({
     [notice, setNotice] = useState("");
   const [busy, start] = useTransition();
   const [editing, setEditing] = useState(false);
+  const [audit, setAudit] = useState<Awaited<ReturnType<typeof withdrawalHistory>> | null>(null);
+  const [correction, setCorrection] = useState("");
   const values = activeValues(arc.beats, day);
   const weight = kind === "Commitment" || kind === "Transformation" || kind === "Stake";
   const state = tally(arc.initial, arc.changes, day);
   const dates = [...new Set([1, arc.today, ...arc.changes.map((c) => c.day)])].sort((a, b) => a - b);
   const x = (d: number) => (arc.today === 1 ? 0 : (600 * (d - 1)) / (arc.today - 1));
   function reset() {
+    setCorrection("");
     setTurns([]);
     setQuestion("");
     setNotice("");
@@ -182,7 +191,8 @@ function Session({
           }}
         />
         <p className="text-xs text-muted">
-          Changing day or mode clears the conversation. Earlier days use voice cues and dated records only.
+          Changing day or mode clears the conversation. Earlier days keep identity and voice. Knowledge and
+          relationships need dated records.
         </p>
         <details>
           <summary className="cursor-pointer">What changed through day {day}?</summary>
@@ -208,6 +218,96 @@ function Session({
             Only recorded changes appear here. Audience notes stay separate from character knowledge.
           </p>
         </details>
+        {approve && (
+          <details>
+            <summary className="cursor-pointer">Correct an approved record</summary>
+            <p className="text-xs text-muted">
+              Withdrawal removes a record from every story day and clears this take. Existing drafts and the audit
+              history remain. To show a genuine change over time, use Transformation.
+            </p>
+            {arc.beats
+              .filter((b) => b.day <= day)
+              .reverse()
+              .map((b) => (
+                <div key={b.id} className="border-t border-line py-2">
+                  <p>
+                    Day {b.day} · {b.kind} · {b.body}
+                  </p>
+                  {arc.beats.some((item) => item.parent_id === b.id) ? (
+                    <p className="text-xs text-muted">
+                      Withdraw linked records first. Check later days for dependencies.
+                    </p>
+                  ) : (
+                    <form
+                      className="flex flex-wrap gap-2 mt-2"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const reason = String(new FormData(e.currentTarget).get("reason") ?? "").trim();
+                        if (!reason) return setCorrection("Give a reason for withdrawing this entry.");
+                        setCorrection("");
+                        start(async () => {
+                          try {
+                            const result = await withdrawBeat(target, b.id, reason);
+                            if (result.error) return setCorrection(result.error);
+                            reset();
+                            setAudit(null);
+                            setArc({ ...arc, beats: arc.beats.filter((item) => item.id !== b.id) });
+                            setCorrection("Record withdrawn. The next take will use the corrected history.");
+                          } catch {
+                            setCorrection("Could not confirm withdrawal. Reopen the room to check history.");
+                          }
+                        });
+                      }}
+                    >
+                      <input
+                        name="reason"
+                        required
+                        disabled={editing}
+                        maxLength={600}
+                        className="field min-w-0 flex-1"
+                        placeholder="Reason for withdrawal"
+                        aria-label={"Reason to withdraw " + b.body}
+                      />
+                      <button type="submit" className="btn" disabled={editing}>
+                        Withdraw record
+                      </button>
+                    </form>
+                  )}
+                </div>
+              ))}
+            <p role="status">{busy ? "Working…" : correction}</p>
+            <button
+              type="button"
+              className="btn mt-2"
+              onClick={() => {
+                if (audit) return setAudit(null);
+                start(async () => {
+                  try {
+                    setAudit(await withdrawalHistory(target));
+                  } catch {
+                    setCorrection("Could not load withdrawal history.");
+                  }
+                });
+              }}
+            >
+              {audit ? "Hide withdrawals" : "View withdrawals"}
+            </button>
+            {audit?.length === 0 && <p>No withdrawals.</p>}
+            {audit?.map((b) => (
+              <div key={b.id} className="mt-2 text-muted">
+                <p>
+                  Day {b.day} · {b.kind} · {b.body}
+                </p>
+                <p>
+                  Withdrawn {new Date(b.withdrawn_at).toLocaleString()} · {b.withdrawal_reason}
+                </p>
+              </div>
+            ))}
+          </details>
+        )}
+        <p className="text-xs text-muted">
+          Initial audience view · Manual notes only. Screen order and accidental reveals are unchecked.
+        </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {(["Character", "Audience"] as const).map((side) => (
             <div key={side}>

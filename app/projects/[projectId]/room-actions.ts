@@ -39,6 +39,7 @@ async function readRoom({ project, character }: Target) {
     db
       .from("character_beats")
       .select("id,day,kind,body,details,parent_id")
+      .is("withdrawn_at", null)
       .eq("project_id", project)
       .eq("character_id", character)
       .order("day")
@@ -185,4 +186,42 @@ export async function playTurn(
     });
     return { error: "No complete answer. Your question is still here." };
   }
+}
+
+export async function withdrawBeat(target: Target, id: string, reason: string) {
+  const db = await supabaseServer();
+  const { error } = await db.rpc("room_withdraw", {
+    p_project: target.project,
+    p_entity: target.character,
+    p_id: id,
+    p_reason: reason.trim(),
+  });
+  if (!error) return { ok: true } as const;
+  return {
+    error:
+      error.code === "PT409"
+        ? "Withdraw linked entries first, or reopen the room if the record has changed."
+        : friendlyError(error).message,
+  } as const;
+}
+
+// Audit history is read separately and never enters a model request.
+export async function withdrawalHistory(target: Target) {
+  const db = await supabaseServer();
+  const { data, error } = await db
+    .from("character_beats")
+    .select("id,day,kind,body,withdrawn_at,withdrawal_reason")
+    .eq("project_id", target.project)
+    .eq("character_id", target.character)
+    .not("withdrawn_at", "is", null)
+    .order("withdrawn_at", { ascending: false });
+  if (error) throw Error("Could not load withdrawals");
+  return (data ?? []) as {
+    id: string;
+    day: number;
+    kind: string;
+    body: string;
+    withdrawn_at: string;
+    withdrawal_reason: string;
+  }[];
 }

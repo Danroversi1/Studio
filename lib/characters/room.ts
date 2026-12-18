@@ -56,25 +56,18 @@ export function activeValues(beats: Beat[], day: number) {
 export function roomBrief(arc: Arc, day: number, profile: Record<string, string>) {
   if (!Number.isInteger(day) || day < 1 || day > arc.today) throw Error("Invalid story day");
   const sources: string[] = [];
-  // Undated profile fields describe the current character. On earlier days
-  // use only delivery cues and the dated record, never current plot knowledge.
+  // Stable identity is shared across the arc. Time-sensitive undated facts
+  // are safe only on the open day. Earlier days use dated evidence instead.
   for (const key of [
     "voice",
     "stress_voice",
     "pressure",
-    ...(day === arc.today
-      ? [
-          "backstory",
-          "desires",
-          "fears",
-          "beliefs",
-          "relationships",
-          "expertise",
-          "knows",
-          "misbeliefs",
-          "conceals",
-        ]
-      : []),
+    "backstory",
+    "desires",
+    "fears",
+    "beliefs",
+    "expertise",
+    ...(day === arc.today ? ["relationships", "knows", "misbeliefs", "conceals"] : []),
   ]) {
     if (profile[key]?.trim()) sources.push(key + " — " + profile[key].slice(0, 1000));
   }

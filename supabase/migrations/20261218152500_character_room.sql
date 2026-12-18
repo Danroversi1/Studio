@@ -11,6 +11,12 @@ create table public.character_beats (
   parent_id uuid references public.character_beats(id),
   source_run uuid unique references public.agent_runs(id) on delete set null,
   approved_by uuid not null,
+  withdrawn_at timestamptz,
+  withdrawn_by uuid,
+  withdrawal_reason text,
+  check (num_nonnulls(withdrawn_at, withdrawn_by, withdrawal_reason) in (0,3)),
+
+
   created_at timestamptz not null default now()
 );
 create index character_beats_order on public.character_beats(character_id,day,seq);
@@ -29,7 +35,7 @@ begin
   end if;
   perform public.character_check(p_project,p_entity);
   if p_day > public.timeline_world_day(p_project) then raise exception 'Future day'; end if;
-  if p_parent is not null and not exists(select from public.character_beats where id=p_parent and character_id=p_entity and project_id=p_project and kind='Commitment' and day<=p_day) then
+  if p_parent is not null and not exists(select from public.character_beats where id=p_parent and character_id=p_entity and project_id=p_project and kind='Commitment' and day<=p_day and withdrawn_at is null for update) then
     raise exception 'Unknown commitment';
   end if;
   if p_kind in ('Transformation','Stake') and p_parent is null then raise exception 'Choose a commitment'; end if;
@@ -70,3 +76,29 @@ end $$;
 revoke all on function public.room_request(uuid,uuid,int,text,text), public.room_record(uuid,uuid,int,text,text,jsonb,uuid,uuid), public.room_complete(uuid,jsonb,jsonb,numeric,text) from public,anon,authenticated;
 grant execute on function public.room_request(uuid,uuid,int,text,text),public.room_record(uuid,uuid,int,text,text,jsonb,uuid,uuid) to authenticated;
 grant execute on function public.room_complete(uuid,jsonb,jsonb,numeric,text) to service_role;
+
+-- A correction removes the record from every story day. Preserve the original
+-- text, author and source. A linked commitment must be corrected child-first.
+create function public.room_withdraw(p_project uuid,p_entity uuid,p_id uuid,p_reason text)
+returns void language plpgsql security definer set search_path='' as $$
+declare uid uuid;
+begin
+  uid := public.studio_require(p_project,4,'withdraw character history');
+  if (public.my_project_capabilities(p_project)->>'can_approve_canonical')::boolean is not true then
+    raise exception 'Director approval required' using errcode='42501';
+  end if;
+  perform public.character_check(p_project,p_entity);
+  if length(coalesce(p_reason,'')) > 600 or coalesce(p_reason,'') !~ '[^[:space:]]' then
+    raise exception 'Give a reason up to 600 characters.' using errcode='22023';
+  end if;
+  perform 1 from public.character_beats where id=p_id and project_id=p_project
+    and character_id=p_entity and withdrawn_at is null for update;
+  if not found then raise exception 'No active record' using errcode='PT409'; end if;
+  if exists(select from public.character_beats where parent_id=p_id and withdrawn_at is null) then
+    raise exception 'Withdraw linked entries first' using errcode='PT409';
+  end if;
+  update public.character_beats set withdrawn_at=now(), withdrawn_by=uid,
+    withdrawal_reason=btrim(p_reason) where id=p_id;
+end $$;
+revoke all on function public.room_withdraw(uuid,uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.room_withdraw(uuid,uuid,uuid,text) to authenticated;

@@ -28,7 +28,19 @@ select tests.ok(not exists(select from public.character_profiles where entity_id
 :as_dir
 select tests.ok((select count(*) from public.character_beats where project_id=tests.v('film'))=1,'improv is outside history');
 select tests.throws(format($q$select public.room_record(%L,%L,1,'Expression','Test','{}',null,%L)$q$,tests.v('film'),tests.v('b'),tests.v('run')),'P0001','cannot transfer a line');
-select public.room_record(tests.v('film'),tests.v('a'),1,'Exception','I hid it.','{}',tests.v('value'),tests.v('run'));
+select tests.put('exception',public.room_record(tests.v('film'),tests.v('a'),1,'Exception','I hid it.','{}',tests.v('value'),tests.v('run')));
+select tests.put('wrong',public.room_record(tests.v('film'),tests.v('a'),1,'Revelation','Wrong fact','{}',null,null));
+select tests.throws(format($q$select public.room_withdraw(%L,%L,%L,'Correction')$q$,tests.v('film'),tests.v('b'),tests.v('wrong')),'PT409','cross-character withdrawal blocked');
+select tests.throws(format($q$select public.room_withdraw(%L,%L,%L,'   ')$q$,tests.v('film'),tests.v('a'),tests.v('wrong')),'22023','reason is required');
+select tests.throws(format($q$select public.room_withdraw(%L,%L,%L,'Correction')$q$,tests.v('film'),tests.v('a'),tests.v('value')),'PT409','linked commitment protected');
+select public.room_withdraw(tests.v('film'),tests.v('a'),tests.v('wrong'),'Wrong day');
+select tests.ok(not exists(select from public.character_beats where id=tests.v('wrong') and withdrawn_at is null),'withdrawn fact leaves active history');
+select tests.ok(exists(select from public.character_beats where id=tests.v('wrong') and body='Wrong fact' and withdrawn_by=tests.v('dir') and withdrawal_reason='Wrong day' and withdrawn_at is not null),'audit information retained');
+select tests.throws(format($q$select public.room_withdraw(%L,%L,%L,'Overwrite')$q$,tests.v('film'),tests.v('a'),tests.v('wrong')),'PT409','reason immutable');
+select public.room_withdraw(tests.v('film'),tests.v('a'),tests.v('exception'),'Wrong value');
+select public.room_withdraw(tests.v('film'),tests.v('a'),tests.v('value'),'Incorrect');
+select tests.throws(format($q$select public.room_record(%L,%L,1,'Stake','Test','{"weight":10}',%L,null)$q$,tests.v('film'),tests.v('a'),tests.v('value')),'P0001','cannot link to withdrawn commitment');
+select tests.put('keep',public.room_record(tests.v('film'),tests.v('a'),1,'Expression','Keep','{}',null,null));
 select tests.throws(format($q$select public.room_record(%L,%L,1,'Exception','Again','{}',null,%L)$q$,tests.v('film'),tests.v('a'),tests.v('run')),'23505','cannot approve twice');
 :as_owner
 insert into public.project_members(project_id,user_id,project_role,access_level,accepted_at)
@@ -36,6 +48,7 @@ values(tests.v('film'),tests.v('committer'),'collaborator','commit',now());
 select tests.claims('committer');
 set role authenticated;
 select tests.throws(format($q$select public.room_record(%L,%L,1,'Revelation','Test','{}',null,null)$q$,tests.v('film'),tests.v('a')),'42501','commit access alone cannot approve');
+select tests.throws(format($q$select public.room_withdraw(%L,%L,%L,'Correction')$q$,tests.v('film'),tests.v('a'),tests.v('keep')),'42501','commit permission cannot withdraw');
 :as_outsider
 select tests.ok(not exists(select from public.character_beats),'history private');
 select tests.throws(format($q$select public.room_record(%L,%L,1,'Revelation','Test','{}',null,null)$q$,tests.v('film'),tests.v('a')),'PT404','outsider cannot approve');

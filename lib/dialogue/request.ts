@@ -119,7 +119,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
     const day = simDayOf(calendar.data?.start_date, storyDate);
     if (day && day > 0) {
       const records = await sb.from("character_beats").select("id, character_id, day, kind, body, details, parent_id")
-        .eq("project_id", projectId).in("character_id", ids).lte("day", day).neq("kind", "Audience").order("day").order("seq");
+        .eq("project_id", projectId).in("character_id", ids).is("withdrawn_at", null).lte("day", day).neq("kind", "Audience").order("day").order("seq");
       // A missing migration leaves pre-existing drafting available.
       if (records.error && !["PGRST205", "42P01"].includes(records.error.code))
         return { ok: false, error: "Could not check approved character history. Try again." };

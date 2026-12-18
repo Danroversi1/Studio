@@ -67,3 +67,15 @@ test("scene proposals get only approved, dated character evidence", () => {
     ["y"],
   );
 });
+test("past interviews preserve identity but withhold undated knowledge and relationships", () => {
+  const identity = ["backstory", "desires", "fears", "beliefs", "expertise", "voice", "pressure", "stress_voice"];
+  const current = ["relationships", "knows", "misbeliefs", "conceals"];
+  const profile = Object.fromEntries([...identity, ...current].map((k) => [k, "field-" + k]));
+  const past = roomBrief(arc, 2, profile);
+  const now = roomBrief(arc, 4, profile);
+  for (const key of identity) assert.ok(past.includes(key + " — field-" + key));
+  for (const key of current) {
+    assert.ok(!past.join(" ").includes("field-" + key));
+    assert.ok(now.includes(key + " — field-" + key));
+  }
+});
