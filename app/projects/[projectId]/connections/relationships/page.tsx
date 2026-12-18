@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Relationships } from "@/components/characters/relationships";
+import { aiConfigured } from "@/lib/ai/configured";
+import { getConnectContext } from "@/lib/knowledge/connect-data";
+import { getProjectShell } from "@/lib/data";
+
+export default async function RelationshipPage({ params }: { params: Promise<{ projectId: string }> }) {
+  const { projectId } = await params;
+  const shell = await getProjectShell(projectId);
+  if (!shell?.caps.can_edit) notFound();
+  const { characters } = await getConnectContext(projectId);
+  return (
+    <div className="mx-auto max-w-4xl space-y-5">
+      <Link className="text-sm text-muted" href={`/projects/${projectId}/connections`}>← Connections</Link>
+      <p className="eyebrow">{shell.project.name}</p>
+      <h1 className="display text-4xl">Relationships</h1>
+      {characters.length < 2 ? <p>Add two characters to rehearse a scene.</p> :
+        <Relationships project={projectId} people={characters} approve={!!shell.caps.can_approve_canonical} ready={aiConfigured()} />}
+    </div>
+  );
+}

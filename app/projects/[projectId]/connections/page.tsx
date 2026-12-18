@@ -1,3 +1,4 @@
+import Link from "next/link";
 // CONNECTIONS: every part of the story on one board.
 import { notFound } from "next/navigation";
 import { ConnectionsDesk } from "@/components/connections-desk";
@@ -29,6 +30,7 @@ export default async function ConnectionsPage({ params }: { params: Promise<{ pr
         <h1 className="display text-4xl leading-none sm:text-5xl">Connections</h1>
         <p className="max-w-2xl text-muted">Everything in your story on one board. Pin it, string it, name it, and choose what research each character can draw on.</p>
       </header>
+      {shell.caps.can_edit && <Link className="btn self-start" href={`/projects/${projectId}/connections/relationships`}>Rehearse a relationship →</Link>}
       <ConnectionsDesk projectId={projectId} canEdit={!!shell.caps.can_edit} links={board.links}
         input={{ entities, references, notes: board.notes, positions: board.positions, script, base: `/projects/${projectId}` }}
         characters={kc.characters} collections={kc.collections} knowledge={kc.links} beats={kc.beats}

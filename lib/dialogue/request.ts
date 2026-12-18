@@ -14,6 +14,7 @@ import { renderWorld, toWorld } from "../world";
 import { runtimeInfo } from "../runtime";
 import { titleCase } from "../scene-plan";
 import { roleOf } from "../characters/roles";
+import { viewAt, directionText, type Relationship } from "../characters/relationships";
 import { sceneHistory, type Beat as RoomBeat } from "../characters/room";
 import { simDayOf, isStressLevel, loadStates, type VoiceState } from "../characters/state";
 import { supabaseServer } from "../supabase/server";
@@ -125,8 +126,16 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
         return { ok: false, error: "Could not check approved character history. Try again." };
       const rows = (records.data ?? []) as (RoomBeat & { character_id: string })[];
       if (rows.length >= 1000) return { ok: false, error: "Too many history entries to verify in one scene." };
+      const arcs = ids.length > 1 ? await sb.from("relationship_arcs").select("id,day,speaker,partner,trust,respect,affection,resentment")
+        .eq("project_id", projectId).in("speaker", ids).in("partner",ids).lte("day",day).order("day").order("seq") : null;
+      if ((arcs?.error && !["PGRST205", "42P01"].includes(arcs.error.code)) || (arcs?.data?.length ?? 0) >= 1000)
+        return {ok:false,error:"Could not verify dated relationships."};
       for (const id of ids) {
-        const text = sceneHistory(rows.filter(r => r.character_id === id), day);
+        const directions = people.flatMap(other => {
+          const view = viewAt((arcs?.data ?? []) as Relationship[],id,other.id,day);
+          return view ? [directionText(view,other.name)] : [];
+        });
+        const text = [sceneHistory(rows.filter(r => r.character_id === id), day), ...directions].filter(Boolean).join("\n");
         if (text) history.set(id, text);
       }
     }
