@@ -151,6 +151,12 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
             <>
               <div className="bg-panel-2 p-3 space-y-2 rounded-md">
                 <h5 className="eyebrow">Director notes · Excluded from the cue</h5>
+                {data.marketNotes?.filter(n => n.series === market).map((n, i) => (
+                  <p key={i} className="break-words">
+                    <strong>{n.character === a.id ? a.name : b.name} · Linked stake ({n.weight})</strong>
+                    <br />{n.body} · {n.meaning}
+                  </p>
+                ))}
                 <p>{tension.why}</p>
                 <p>Optional starting question · {tension.question}</p>
                 {[a, b].map((who) => {

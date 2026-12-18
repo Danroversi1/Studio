@@ -12,14 +12,24 @@ export type Cue = {
   kind: "Event" | "Report" | "Market";
 };
 export type Reaction = { character_id: string; when_text: string; tend_text: string | null };
-export type Signals = { through: string; items: Cue[]; films: { id: string; name: string }[]; rules: Reaction[] };
+export type Signals = {
+  marketNotes?: { series: string; character: string; body: string; weight: number; meaning: string }[];
+  through: string;
+  items: Cue[];
+  films: { id: string; name: string }[];
+  rules: Reaction[];
+};
 export function sharedThrough(anchor: string, day: number, a: CastRole | null, b: CastRole | null) {
   return realDateOf(Math.min(day, reachOf(a, null, day), reachOf(b, null, day)), anchor);
 }
 export function move(points: Point[], through: string) {
   const current = points.find((p) => p.day === through);
   const prior = points.find((p) => p.day === realDateOf(0, through));
-  if (!current || !prior || ![prior.value, current.value].every((v) => Number.isFinite(v) && v >= 0 && v <= 100))
+  if (
+    !current ||
+    !prior ||
+    ![prior.value, current.value].every((v) => Number.isFinite(v) && v >= 0 && v <= 100)
+  )
     return null;
   const delta = Math.round((current.value - prior.value) * 10) / 10;
   if (!delta) return null;
@@ -62,7 +72,10 @@ export function decision(a: string, b: string, left?: Relationship, right?: Rela
     affection: `${high} can protect ${low} by taking responsibility in public. Will ${low} let them?`,
     resentment: `${low} asks ${high} to share credit for the response. What does ${high} want in return?`,
   }[gap.k];
-  return { question, why: `Largest gap in ${gap.k} · ${a} → ${b} ${left[gap.k]} · ${b} → ${a} ${right[gap.k]}` };
+  return {
+    question,
+    why: `Largest gap in ${gap.k} · ${a} → ${b} ${left[gap.k]} · ${b} → ${a} ${right[gap.k]}`,
+  };
 }
 export function stage(items: Cue[], question: string, revealId?: string) {
   if (items.some((i) => i.revealTo && i.id !== revealId)) return "";
