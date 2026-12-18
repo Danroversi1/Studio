@@ -1,5 +1,6 @@
 "use client";
-import { SceneSeeds } from "./scene-seeds";
+import { reactionIdeas } from "@/lib/characters/reactions";
+import { SceneSeeds, RuleDraft } from "./scene-seeds";
 import { useRef, useState, useTransition } from "react";
 import {
   openRoom,
@@ -28,7 +29,7 @@ const effects: Record<Kind, string> = {
   Stake: "Describe a possible future tied to a commitment. Negative scores mean they dread it.",
   Audience: "Track what the audience has learned. This note stays out of rehearsal.",
 };
-type Props = { project: string; character: string; name: string; approve: boolean; ready: boolean };
+type Props = { profile: Record<string, string>; project: string; character: string; name: string; approve: boolean; ready: boolean };
 export function Room(props: Props) {
   const [arc, setArc] = useState<Arc>();
   const [busy, start] = useTransition();
@@ -66,6 +67,7 @@ export function Room(props: Props) {
 }
 
 function Session({
+  profile,
   project,
   character,
   name,
@@ -113,6 +115,12 @@ function Session({
     setParent("");
     setEditing(true);
     setNotice("");
+  }
+  function fromProfile(text: string, root = "") {
+    draft();
+    setKind(root ? "Stake" : "Commitment");
+    setParent(root);
+    setBody(text);
   }
   function ask() {
     const q = question.trim() || hints[mode];
@@ -475,6 +483,7 @@ function Session({
           )}
           <textarea
             className="field w-full"
+            autoFocus
             aria-label="Approved wording"
             value={body}
             required
@@ -577,22 +586,71 @@ function Session({
       <div className="space-y-2 border-t border-line pt-3">
         <h4 className="eyebrow">Commitments and stakes</h4>
         {values.length === 0 && <p>Which principle would {name} struggle to give up?</p>}
-        {values.map((v) => (
-          <div key={v.id}>
-            <strong>
-              {v.details.weight} · {v.body}
-            </strong>
-            <p>{v.details.private}</p>
-            {v.details.need && <p className="text-muted">Underlying need · {v.details.need}</p>}
-            {arc.beats
-              .filter((b) => b.day <= day && b.kind === "Stake" && b.parent_id === v.id)
-              .map((b) => (
-                <p key={b.id}>
-                  ↳ {b.body} ({b.details.weight}) · {b.details.reason}
-                </p>
+        {approve && (
+          <details className="border border-line p-3 space-y-2">
+            <summary className="cursor-pointer">Start from the confirmed profile</summary>
+            <p>Rewrite a belief as a principle. Turn a desire or fear into a future under that principle.
+              Review each draft before approving it for day {day}.</p>
+            {(["beliefs", "desires", "fears"] as const).map(key => {
+              const text = profile[key]?.trim();
+              if (!text) return <p key={key} className="text-muted">No confirmed {key} yet.</p>;
+              return (
+                <div key={key} className="space-y-1">
+                  <strong className="capitalize">{key}</strong>
+                  <p className="whitespace-pre-wrap">{text}</p>
+                  {text.length <= 1500 ? (
+                    <button type="button" className="btn text-xs" disabled={editing}
+                      onClick={() => fromProfile(text)}>
+                      Draft commitment from {key}
+                    </button>
+                  ) : <p>Copy one idea into a dated record (up to 1,500 characters).</p>}
+                </div>
+              );
+            })}
+          </details>
+        )}
+        {approve && values.length > 0 && isTracked(arc.role) && (
+          <p className="text-xs text-muted">
+            {day === arc.today
+              ? "Review suggested reactions for free. Save rules applies your edits next day. Revisit saved rules if a motivation changes."
+              : "Return to the open day to draft reaction rules."}
+          </p>
+        )}
+        {reactionIdeas(arc.beats, day).map(({ value: v, rule, stakes }) => {
+          const canStage = approve && !editing && day === arc.today && isTracked(arc.role);
+          return (
+            <article key={v.id} className="border border-line p-3 space-y-2">
+              <strong>Priority {v.details.weight} · {v.body}</strong>
+              {v.details.private && <p>{v.details.private}</p>}
+              {v.details.need && <p className="text-muted">Underlying need · {v.details.need}</p>}
+              {canStage && <RuleDraft key={rule} text={rule} character={character} />}
+              {stakes.map(({ stake, mixed, rule: suggestion }) => (
+                <div className="pl-3 border-l border-line space-y-1" key={stake.id}>
+                  <p>Day {stake.day} · {stake.body} ({stake.details.weight})</p>
+                  {stake.details.reason && <p className="text-muted">{stake.details.reason}</p>}
+                  {mixed ? (
+                    <p className="text-warn">This future is both wanted and feared. What would {name} lose by getting it?</p>
+                  ) : !suggestion ? (
+                    <p className="text-muted">Neutral stake · no automatic direction.</p>
+                  ) : canStage && <RuleDraft key={suggestion} text={suggestion} character={character} />}
+                </div>
               ))}
-          </div>
-        ))}
+              {approve && (
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="btn text-xs" disabled={editing}
+                    onClick={() => fromProfile("", v.id)}>Add linked stake</button>
+                  {(["desires", "fears"] as const).map(key => {
+                    const text = profile[key]?.trim();
+                    return text && text.length <= 1500 ? (
+                      <button type="button" key={key} className="btn text-xs" disabled={editing}
+                        onClick={() => fromProfile(text, v.id)}>Draft stake from {key}</button>
+                    ) : null;
+                  })}
+                </div>
+              )}
+            </article>
+          );
+        })}
         {approve && (
           <button className="btn" disabled={editing} onClick={() => draft()}>
             Add dated record

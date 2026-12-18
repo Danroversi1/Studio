@@ -6,8 +6,8 @@ import { parseBullets } from "@/lib/sim/rules";
 import { useEffect, useState, useTransition } from "react";
 import { simSaveBullets } from "@/app/projects/[projectId]/sim-actions";
 
-export function RulesBox({ projectId, characterId = null, name, initial, canEdit, family = "character", title, intro, placeholder }: {
-  projectId: string; characterId?: string | null; name: string; initial: string[]; canEdit: boolean;
+export function RulesBox({ projectId, characterId = null, name, initial, versions, canEdit, family = "character", title, intro, placeholder }: {
+  projectId: string; characterId?: string | null; name: string; initial: string[]; versions?: string[]; canEdit: boolean;
   family?: "character" | "periphery"; title?: string; intro?: string; placeholder?: string;
 }) {
   const router = useRouter();
@@ -43,11 +43,14 @@ export function RulesBox({ projectId, characterId = null, name, initial, canEdit
         <div className="flex items-center gap-3">
           <button type="button" className="btn-primary min-h-9 text-xs" disabled={pending || text === start}
             onClick={() => go(async () => {
-              const r = await simSaveBullets({ projectId, family, characterId, text });
+              const r = await simSaveBullets({ projectId, family, characterId, text, baseline: versions ? { versions, initial } : undefined });
               setMsg(r.ok ? { kind: "ok", text: r.note } : { kind: "error", text: r.error });
-              if (r.ok) router.refresh();
+              if (r.ok) {
+                if (versions && r.changed === 0) setText(start);
+                router.refresh();
+              }
             })}>{pending ? "Saving…" : "Save rules"}</button>
-          <span className="text-[11px] text-muted">One rule per line, as many as you like.</span>
+          <span className="text-[11px] text-muted">One rule per line.{versions && " Rules display in creation order. Moving lines alone won’t change that order."}</span>
         </div>
       )}
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-xs ${msg.kind === "error" ? "text-danger" : "text-muted"}`}>{msg.text}</p>}
