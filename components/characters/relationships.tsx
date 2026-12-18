@@ -1,4 +1,5 @@
 "use client";
+import { WorldCues } from "./world-cues";
 import { useState, useTransition } from "react";
 import { approveView, facePartner, openPair } from "@/app/projects/[projectId]/room-actions";
 import {
@@ -123,6 +124,7 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
     <fieldset id="pair-controls" className="space-y-4 mt-4 min-w-0 text-sm" disabled={pending}>
       <label className="block">
         Story day {day} of {data.today}
+        {data.today > 1 && premise && " · Changing day clears the cue and take."}
         <input
           className="w-full"
           aria-label="Relationship day"
@@ -133,6 +135,7 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
           disabled={!!review || data.today === 1}
           onChange={(e) => {
             setDay(+e.target.value);
+            setPremise("");
             setLines([]);
             setStatus("");
           }}
@@ -223,8 +226,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
                 >
                   <p className="text-xs text-muted">
                     0 = none · 100 = strongest. Only this direction changes. Approval records a dated entry and
-                    clears the take. To correct scores, record a new entry. Only a manual director adjustment
-                    can reverse an approved stress change.
+                    clears the take. To correct scores, record a new entry. Only a manual director adjustment can
+                    reverse an approved stress change.
                   </p>
                   {dimensions.map((k) => (
                     <label key={k} className="flex justify-between items-center capitalize">
@@ -310,6 +313,18 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
             One Claude call per turn. Both characters hear the shared cue and up to six visible lines. Private
             briefs stay separate. Changing the pair or day clears the take. Runs remain logged.
           </p>
+          {!lines.length && !review && (
+            <WorldCues
+              key={day}
+              project={project}
+              a={a}
+              b={b}
+              day={day}
+              rows={rows}
+              premise={premise}
+              onUseCue={setPremise}
+            />
+          )}
           <textarea
             className="field w-full"
             aria-label="Shared scene cue"

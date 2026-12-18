@@ -1,4 +1,5 @@
 "use server";
+import { worldCues } from "@/lib/characters/world-cue-data";
 import {
   boundedChange,
   confrontationSchema,
@@ -335,6 +336,12 @@ async function readPair(pair: Pair) {
     other: people.data.find((x) => x.id === partner)!.name as string,
   };
 }
+export async function findWorldCues(pair: Pair, day: number, marketFilm: string | null) {
+  const { db, today } = await readPair(pair);
+  if (!Number.isInteger(day) || day < 1 || day > today) throw Error("Invalid story day");
+  return worldCues(db, pair, day, today, marketFilm);
+}
+
 export async function openPair(pair: Pair) {
   const { rows, today } = await readPair(pair);
   return { rows, today };
