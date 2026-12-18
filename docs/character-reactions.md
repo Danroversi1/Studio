@@ -14,4 +14,4 @@ On the open day, a tracked character’s public commitment and signed stakes off
 
 **Add to unsaved rules** places a line in the character’s existing editor. Edit it there or delete it. **Save rules** applies the changes from the next day. Recording a commitment alone never changes the simulation. Later transformations or withdrawals do not rewrite saved rules. Review those separately.
 
-The editor checks the loaded rule versions before saving. Appending preserves unchanged rules in place. Rearranging lines can change which rule is edited. Saves still use individual database calls, so concurrent writes during a save are possible.
+The editor checks the loaded rule versions before saving. Unchanged sentences keep their existing effects and enabled status even when other lines move, disappear or are inserted. The list displays in creation order. Identical sentences match once per occurrence, preferring the same position and then the earliest available copy. Remaining lines replace unmatched rules in order. Extra lines create rules and leftover rules are removed. Saves still use individual database calls, so concurrent writes during a save are possible.

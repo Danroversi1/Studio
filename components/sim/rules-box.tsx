@@ -45,9 +45,12 @@ export function RulesBox({ projectId, characterId = null, name, initial, version
             onClick={() => go(async () => {
               const r = await simSaveBullets({ projectId, family, characterId, text, baseline: versions ? { versions, initial } : undefined });
               setMsg(r.ok ? { kind: "ok", text: r.note } : { kind: "error", text: r.error });
-              if (r.ok) router.refresh();
+              if (r.ok) {
+                if (versions && r.changed === 0) setText(start);
+                router.refresh();
+              }
             })}>{pending ? "Saving…" : "Save rules"}</button>
-          <span className="text-[11px] text-muted">One rule per line, as many as you like.</span>
+          <span className="text-[11px] text-muted">One rule per line.{versions && " Rules display in creation order. Moving lines alone won’t change that order."}</span>
         </div>
       )}
       {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-xs ${msg.kind === "error" ? "text-danger" : "text-muted"}`}>{msg.text}</p>}

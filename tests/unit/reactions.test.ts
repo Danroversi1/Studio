@@ -31,9 +31,38 @@ test("distinguishes dreaded, neutral and unresolved mixed futures", () => {
 test("appending preserves displayed sentences and rejects stale rule versions", () => {
   const rows = [{ id: "x", version: 2 }];
   const before = { versions: ["x:2"], initial: ["When tense, Johnny investigates."] };
-  assert.deepEqual(ruleEditPlan(rows, before, [...before.initial, "New rule"]), ["keep"]);
-  assert.deepEqual(ruleEditPlan(rows, before, ["Changed"]), ["edit"]);
-  assert.deepEqual(ruleEditPlan(rows, before, []), ["edit"]);
+  assert.deepEqual(ruleEditPlan(rows, before, [...before.initial, "New rule"]), [{ row: undefined, text: "New rule" }]);
+  assert.deepEqual(ruleEditPlan(rows, before, ["Changed"]), [{ row: rows[0], text: "Changed" }]);
+  assert.deepEqual(ruleEditPlan(rows, before, []), [{ row: rows[0], text: undefined }]);
   assert.equal(ruleEditPlan([{ id: "x", version: 3 }], before, []), null);
   assert.equal(ruleEditPlan([], before, []), null);
+});
+
+const rules = [
+  { id: "a", version: 1, enabled: true, stress: 0 },
+  { id: "b", version: 1, enabled: true, stress: 2 },
+  { id: "c", version: 1, enabled: false, stress: -1 },
+];
+const initial = ["First.", "Middle.", "Last."];
+function edits(lines: string[], displayed = initial) {
+  return ruleEditPlan(rules, { versions: ["a:1", "b:1", "c:1"], initial: displayed }, lines);
+}
+
+test("middle insertion and deletion leave every surviving rule out of the write plan", () => {
+  assert.deepEqual(edits(["First.", "Added.", "Middle.", "Last."]), [{ row: undefined, text: "Added." }]);
+  assert.deepEqual(edits(["First.", "Last."]), [{ row: rules[1], text: undefined }]);
+  assert.deepEqual(edits(["Middle.", "Last."]), [{ row: rules[0], text: undefined }]);
+});
+
+test("reordering causes no writes and combined edits target only unmatched rules", () => {
+  assert.deepEqual(edits(["Last.", "First.", "Middle."]), []);
+  assert.deepEqual(edits(["Last.", "Changed.", "Middle."]), [{ row: rules[0], text: "Changed." }]);
+  assert.deepEqual(edits([]), rules.map(row => ({ row, text: undefined })));
+});
+
+test("duplicates reserve same-position matches and consume moved copies only once", () => {
+  const duplicate = ["Same.", "Other.", "Same."];
+  assert.deepEqual(edits(["Other.", "Same.", "Same."], duplicate), []);
+  assert.deepEqual(edits(["Other.", "Changed.", "Same."], duplicate), [{ row: rules[0], text: "Changed." }]);
+  assert.deepEqual(edits(["Same.", "Same.", "Same.", "Other."], duplicate), [{ row: undefined, text: "Same." }]);
 });
