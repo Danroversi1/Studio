@@ -106,3 +106,7 @@ test("each cue gets a separate action without copying hidden notes or the other 
   assert.match(cueFor(result.seed, "b"), /Publish the warning/);
   assert.ok(left.length <= 1500);
 });
+test("a solo dilemma still needs distinct motive wording", () => {
+  const evidence = early.evidence.map((x) => ({ ...x, text: "Shared value" }));
+  assert.throws(() => readSeed(raw, { ...early, evidence }), /Duplicate choices/);
+});

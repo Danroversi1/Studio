@@ -46,7 +46,7 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
   const selected = [...list.filter((x) => x.id === story), ...markets.filter((x) => x.id === market)];
   const tension = decision(a.name, b.name, viewAt(rows, a.id, b.id, day), viewAt(rows, b.id, a.id, day));
   const restricted = selected.find((i) => i.revealTo);
-  const cue = stage(selected, tension.question, revealId);
+  const cue = stage(selected, "", revealId).trim();
   const combined = [premise.trim(), cue].filter(Boolean).join("\n");
   return (
     <section className="rounded-lg border border-line p-4 space-y-3">
@@ -152,6 +152,7 @@ export function WorldCues({ project, a, b, day, rows, premise, onUseCue }: Props
               <div className="bg-panel-2 p-3 space-y-2 rounded-md">
                 <h5 className="eyebrow">Director notes · Excluded from the cue</h5>
                 <p>{tension.why}</p>
+                <p>Optional starting question · {tension.question}</p>
                 {[a, b].map((who) => {
                   const match = selected.map((x) => matchRule(data.rules, who.id, x.title)).find(Boolean);
                   if (!match) return null;
