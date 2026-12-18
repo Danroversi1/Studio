@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
 import { getTickerDesk } from "@/lib/ticker/data";
 import { aiConfigured } from "@/lib/ai/configured";
+import { MarketLibrary } from "@/components/ticker/market-library";
 import { TickerDesk } from "@/components/ticker/ticker-desk";
 
 export const maxDuration = 120;
@@ -32,6 +33,7 @@ export default async function TickerPage({ params }: { params: Promise<{ project
           &ldquo;The look&rdquo; (or the film's Look &amp; Feel). {desk.instagram ? <>A post goes to Instagram only when you press &ldquo;Approve and post&rdquo; on it; nothing is scheduled.</> : <>Nothing is posted or scheduled for you.</>}
         </p>
       </header>
+      {shell.caps.can_approve_canonical && <MarketLibrary key={projectId} project={projectId} />}
       <TickerDesk projectId={projectId} canEdit={!!shell.caps.can_edit} aiReady={aiConfigured()} theme={desk.theme} look={desk.look} deck={desk.deck} kbVoice={desk.kbVoice} kbCount={desk.kbCount} concept={desk.concept} board={desk.board} topId={desk.topId}
         posts={desk.posts} audiences={desk.audiences} instagram={desk.instagram} published={desk.published} topics={desk.topics} />
     </div>

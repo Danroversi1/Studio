@@ -1,0 +1,159 @@
+"use server";
+import { supabaseServer } from "@/lib/supabase/server";
+import { pageFor, isMarketSource } from "@/lib/ticker/sources";
+import {
+  linkError,
+  library,
+  type Contract,
+  type Stake,
+  type LinkRow,
+  type Relation,
+} from "@/lib/ticker/market-stakes";
+import { addTickerNumber } from "./ticker-actions";
+
+type Db = Awaited<ReturnType<typeof supabaseServer>>;
+async function directs(db: Db, project: string) {
+  const caps = await db.rpc("my_project_capabilities", { p_project: project });
+  return !caps.error && caps.data?.can_approve_canonical === true;
+}
+
+async function contracts(db: Db, project: string) {
+  const films = await db.from("projects").select("id,name").neq("status", "deleted").order("name");
+  if (films.error) throw Error("Films unavailable");
+  const rows = await Promise.all(
+    films.data.map(async (f) => {
+      if (!(await directs(db, f.id))) return [];
+      const result = await db
+        .from("ticker_series")
+        .select("id,adapter,ref,label,meta,paused")
+        .eq("project_id", f.id)
+        .eq("kind", "market")
+        .eq("unit", "%")
+        .is("archived_at", null)
+        .order("label");
+      if (result.error) throw Error("Markets unavailable");
+      return result.data.flatMap((s): Contract[] => {
+        if (!isMarketSource(s.adapter)) return [];
+        const meta = s.meta ?? {};
+        const slug = s.adapter === "kalshi" ? meta.series : meta.event_slug;
+        return [
+          {
+            id: s.id,
+            adapter: s.adapter,
+            ref: s.ref,
+            question: String(meta.question ?? s.label),
+            deadline: String(meta.ends ?? ""),
+            url: pageFor(s.adapter, s.ref, typeof slug === "string" ? slug : null),
+            film: f.name,
+            local: project === f.id,
+            paused: s.paused,
+          },
+        ];
+      });
+    }),
+  );
+  return library(rows.flat());
+}
+
+export async function openMarkets(project: string) {
+  const db = await supabaseServer();
+  if (!(await directs(db, project))) throw Error("Director required");
+  const [markets, clock, cast, beats, links] = await Promise.all([
+    contracts(db, project),
+    db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle(),
+    db
+      .from("entities")
+      .select("id,name")
+      .eq("project_id", project)
+      .eq("kind", "character")
+      .is("archived_at", null),
+    db
+      .from("character_beats")
+      .select("id,character_id,day,body,details")
+      .eq("project_id", project)
+      .eq("kind", "Stake")
+      .is("withdrawn_at", null)
+      .order("seq", { ascending: false }),
+    db
+      .from("market_stakes")
+      .select("id,series_id,stake_id,day,relation,question,deadline,ended_day")
+      .eq("project_id", project)
+      .is("ended_day", null),
+  ]);
+  if (
+    clock.error ||
+    cast.error ||
+    beats.error ||
+    links.error ||
+    [cast.data, beats.data, links.data].some((x) => x.length >= 1000)
+  )
+    throw Error("Library unavailable");
+  const day = (clock.data?.clock_day ?? 0) + 1;
+  const stakes = beats.data.flatMap((s): Stake[] => {
+    const person = cast.data.find((c) => c.id === s.character_id);
+    if (!person || s.day > day) return [];
+    return [
+      {
+        id: s.id,
+        character_id: s.character_id,
+        day: s.day,
+        body: s.body,
+        weight: s.details.weight,
+        name: person.name,
+      },
+    ];
+  });
+  return { markets, day, stakes, links: links.data as LinkRow[] };
+}
+
+export async function followMarket(project: string, id: string) {
+  const db = await supabaseServer();
+  if (!(await directs(db, project))) throw Error("Director required");
+  const source = (await contracts(db, project)).find((m) => m.id === id && !m.local);
+  if (!source) throw Error("Reopen library");
+  // Fetch the public contract afresh. No film-private metadata or posts are copied.
+  return addTickerNumber({ projectId: project, adapter: source.adapter, ref: source.ref });
+}
+
+export async function linkMarket(
+  project: string,
+  market: Pick<Contract, "id" | "question" | "deadline">,
+  stake: string,
+  relation: Relation,
+  day: number,
+  previous: string | null,
+) {
+  const db = await supabaseServer();
+  const result = await db.rpc("market_stake_link", {
+    p_project: project,
+    p_series: market.id,
+    p_stake: stake,
+    p_relation: relation,
+    p_question: market.question,
+    p_deadline: market.deadline,
+    p_day: day,
+    p_previous: previous,
+  });
+  return result.error ? linkError(result.error) : null;
+}
+
+export async function unlinkMarket(project: string, id: string, day: number) {
+  const db = await supabaseServer();
+  const result = await db.rpc("market_stake_unlink", { p_project: project, p_link: id, p_day: day });
+  return result.error ? linkError(result.error) : null;
+}
+
+export async function marketHistory(project: string, series: string) {
+  const db = await supabaseServer();
+  if (!(await directs(db, project))) throw Error("Director required");
+  const result = await db
+    .from("market_stakes")
+    .select("id,series_id,stake_id,day,relation,question,deadline,ended_day")
+    .eq("project_id", project)
+    .eq("series_id", series)
+    .not("ended_day", "is", null)
+    .order("approved_at", { ascending: false })
+    .limit(50);
+  if (result.error) throw Error("History unavailable");
+  return result.data as LinkRow[];
+}

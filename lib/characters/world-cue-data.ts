@@ -1,4 +1,5 @@
 import type { supabaseServer } from "../supabase/server";
+import { currentLink, relations, type LinkRow } from "../ticker/market-stakes";
 import { realDateOf } from "../knowledge/timeline";
 import { roleOf } from "./roles";
 import { move, sharedThrough, type Signals, type Cue } from "./world-cues";
@@ -9,10 +10,10 @@ async function director(db: Db, id: string) {
   const result = await db.rpc("my_project_capabilities", { p_project: id });
   return !result.error && result.data?.can_approve_canonical === true;
 }
-async function marketMoves(db: Db, film: string, through: string) {
+async function marketMoves(db: Db, film: string, through: string, ids: string[], day: number) {
   const series = await db
     .from("ticker_series")
-    .select("id,label,adapter")
+    .select("id,label,adapter,meta")
     .eq("project_id", film)
     .eq("kind", "market")
     .eq("unit", "%")
@@ -22,7 +23,7 @@ async function marketMoves(db: Db, film: string, through: string) {
     .order("id")
     .limit(100);
   if (series.error) throw Error("Markets unavailable");
-  if (!series.data.length) return [];
+  if (!series.data.length) return { items: [], notes: [] };
   const points = await db
     .from("ticker_points")
     .select("series_id,day,value")
@@ -33,7 +34,7 @@ async function marketMoves(db: Db, film: string, through: string) {
     )
     .in("day", [through, realDateOf(0, through)]);
   if (points.error) throw Error("Readings unavailable");
-  return series.data
+  const items = series.data
     .flatMap((s) => {
       const m = move(
         points.data.filter((p) => p.series_id === s.id),
@@ -43,7 +44,7 @@ async function marketMoves(db: Db, film: string, through: string) {
         ? [
             {
               id: s.id,
-              title: s.label + " · " + m.label,
+              title: (s.meta?.question ?? s.label) + " · " + m.label,
               source: s.adapter === "kalshi" ? "Kalshi" : "Polymarket",
               date: through,
               kind: "Market" as const,
@@ -53,6 +54,55 @@ async function marketMoves(db: Db, film: string, through: string) {
         : [];
     })
     .sort((a, b) => b.size - a.size);
+  const notes: NonNullable<Signals["marketNotes"]> = [];
+  if (ids.length && items.length) {
+    const links = await db
+      .from("market_stakes")
+      .select("series_id,stake_id,question,deadline,relation,day,id,ended_day")
+      .eq("project_id", film)
+      .in(
+        "series_id",
+        items.map((i) => i.id),
+      )
+      .lte("day", day)
+      .or(`ended_day.is.null,ended_day.gt.${day}`);
+    // Older databases can still browse market moves before the migration.
+    if (links.error && !["42P01", "PGRST205"].includes(links.error.code)) throw Error("Links unavailable");
+    if (links.data?.length) {
+      const beats = await db
+        .from("character_beats")
+        .select("id,character_id,body,details,day")
+        .eq("project_id", film)
+        .eq("kind", "Stake")
+        .in("character_id", ids)
+        .is("withdrawn_at", null)
+        .lte("day", day);
+      if (beats.error) throw Error("Stakes unavailable");
+      for (const link of links.data as LinkRow[]) {
+        const stake = beats.data.find((b) => b.id === link.stake_id);
+        const m = series.data.find((s) => s.id === link.series_id);
+        if (
+          !stake ||
+          !m ||
+          !currentLink(
+            link,
+            { id: m.id, paused: false, question: m.meta?.question ?? m.label, deadline: m.meta?.ends ?? "" },
+            stake,
+            day,
+          )
+        )
+          continue;
+        notes.push({
+          series: m.id,
+          character: stake.character_id,
+          body: stake.body,
+          weight: stake.details.weight,
+          meaning: relations[link.relation],
+        });
+      }
+    }
+  }
+  return { items, notes };
 }
 // Caller verifies project editor access, both identities, and the open day.
 export async function worldCues(
@@ -107,10 +157,12 @@ export async function worldCues(
     rules?.error
   )
     throw Error("World unavailable");
-  const anchor = settings.data?.buffer_anchor ?? first.data?.run_date ?? new Date().toISOString().slice(0, 10);
+  const anchor =
+    settings.data?.buffer_anchor ?? first.data?.run_date ?? new Date().toISOString().slice(0, 10);
   const through = sharedThrough(anchor, day, roleOf(cast.data[0].metadata), roleOf(cast.data[1].metadata));
   const films = projects.data.filter((p) => p.id === project);
-  if (await director(db, project)) {
+  const isDirector = await director(db, project);
+  if (isDirector) {
     const others = await Promise.all(
       projects.data.filter((p) => p.id !== project).map(async (p) => ((await director(db, p.id)) ? p : null)),
     );
@@ -123,7 +175,9 @@ export async function worldCues(
   const [news, markets] = await Promise.all([
     db
       .from("knowledge_items")
-      .select("id,title,published_at,retrieved_at,knowledge_sources!inner(title,kind,watch_character,archived_at)")
+      .select(
+        "id,title,published_at,retrieved_at,knowledge_sources!inner(title,kind,watch_character,archived_at)",
+      )
       .eq("project_id", project)
       .eq("knowledge_sources.kind", "feed")
       .is("archived_at", null)
@@ -133,7 +187,9 @@ export async function worldCues(
       )
       .order("published_at", { ascending: false, nullsFirst: false })
       .limit(200),
-    marketFilm ? marketMoves(db, marketFilm, through) : [],
+    marketFilm
+      ? marketMoves(db, marketFilm, through, isDirector && marketFilm === project ? ids : [], day)
+      : { items: [], notes: [] },
   ]);
   if (news.error) throw Error("Reports unavailable");
   const items: Cue[] = [];
@@ -182,5 +238,11 @@ export async function worldCues(
       title: n.title,
     });
   }
-  return { through, items: [...items, ...markets], films, rules: rules?.data ?? [] };
+  return {
+    through,
+    items: [...items, ...markets.items],
+    marketNotes: markets.notes,
+    films,
+    rules: rules?.data ?? [],
+  };
 }
