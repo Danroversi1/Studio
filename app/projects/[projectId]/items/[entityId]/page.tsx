@@ -1,3 +1,4 @@
+import { Room } from "@/components/characters/room";
 import { CharacterAgent } from "@/components/characters/character-agent";
 import { RoleButtons } from "@/components/characters/role-picker";
 import { MoodPanel } from "@/components/mood/mood-panel";
@@ -490,6 +491,8 @@ export default async function ItemWorkspace({
           {kind === "character" && bubble && !bubble.eligible && bubble.history > 0 && (
             <p className="text-xs text-muted">{entity.name}&apos;s daily coverage is paused while they aren&apos;t a protagonist, antagonist or supporting character. {bubble.history} earlier day{bubble.history === 1 ? " is" : "s are"} kept; choose one of those roles to see them and resume.</p>
           )}
+
+          {kind === "character" && agent && caps.can_edit && <Room key={entityId} project={projectId} character={entityId} name={entity.name} approve={!!caps.can_approve_canonical} ready={aiConfigured()} />}
 
           {kind === "character" && agent && (
             <CharacterAgent projectId={projectId} entityId={entityId} name={entity.name} canEdit={!!caps.can_edit} aiReady={aiConfigured()}

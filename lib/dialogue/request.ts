@@ -14,7 +14,8 @@ import { renderWorld, toWorld } from "../world";
 import { runtimeInfo } from "../runtime";
 import { titleCase } from "../scene-plan";
 import { roleOf } from "../characters/roles";
-import { isStressLevel, loadStates, type VoiceState } from "../characters/state";
+import { sceneHistory, type Beat as RoomBeat } from "../characters/room";
+import { simDayOf, isStressLevel, loadStates, type VoiceState } from "../characters/state";
 import { supabaseServer } from "../supabase/server";
 import { currentDialogue, sceneFrame, sceneSignature, splitScenes } from "./scenes";
 
@@ -29,6 +30,7 @@ export interface Perspective {
   impressions: { item_id: string; title: string; text: string }[];
   /** What they can know on the current story day (Knowledge Timeline). */
   knowledge?: string;
+  approved_history?: string;
   /** How they're doing at this point (stress shapes their voice); null when their feelings aren't tracked. */
   state?: VoiceState | null;
 }
@@ -111,6 +113,24 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
   }
   const perspectives: Perspective[] = [];
   const tl = await loadTimeline(sb, projectId);
+  const history = new Map<string, string>();
+  if (storyDate && ids.length) {
+    const calendar = await sb.from("sim_settings").select("start_date").eq("project_id", projectId).maybeSingle();
+    const day = simDayOf(calendar.data?.start_date, storyDate);
+    if (day && day > 0) {
+      const records = await sb.from("character_beats").select("id, character_id, day, kind, body, details, parent_id")
+        .eq("project_id", projectId).in("character_id", ids).lte("day", day).neq("kind", "Audience").order("day").order("seq");
+      // A missing migration leaves pre-existing drafting available.
+      if (records.error && !["PGRST205", "42P01"].includes(records.error.code))
+        return { ok: false, error: "Could not check approved character history. Try again." };
+      const rows = (records.data ?? []) as (RoomBeat & { character_id: string })[];
+      if (rows.length >= 1000) return { ok: false, error: "Too many history entries to verify in one scene." };
+      for (const id of ids) {
+        const text = sceneHistory(rows.filter(r => r.character_id === id), day);
+        if (text) history.set(id, text);
+      }
+    }
+  }
   const allRefs: ResearchRef[] = [];
   for (const p of people) {
     const prof = ((profiles ?? []) as { entity_id: string; version: number; confirmed: Record<string, string> }[]).find((x) => x.entity_id === p.id);
@@ -183,7 +203,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
     }
     allRefs.push(...research);
     perspectives.push({ id: p.id, name: p.name, description: desc.slice(0, 3000), profile_version: prof?.version ?? 0,
-      confirmed: prof?.confirmed ?? {}, objective: objectives[p.id] ?? "", research, impressions, knowledge: renderForCharacter(tl, p.id).slice(0, 4000), state: states.get(p.id) ?? null });
+      approved_history: history.get(p.id), confirmed: prof?.confirmed ?? {}, objective: objectives[p.id] ?? "", research, impressions, knowledge: renderForCharacter(tl, p.id).slice(0, 4000), state: states.get(p.id) ?? null });
   }
 
   const { data: storyEnt } = await sb.from("entities").select("id").eq("project_id", projectId).eq("kind", "story").limit(1).maybeSingle();
@@ -215,6 +235,7 @@ export async function buildRequest(sb: Sb, projectId: string, sceneKey: string, 
   const fingerprint = hash(JSON.stringify({
     w: WORKFLOW_VERSION, s: request.scene_signature, b: beat?.hash ?? null, d: storyDate, ctx: [objectives, request.runtime_seconds, request.tone, request.story_date_note],
     c: perspectives.map((p) => [p.id, p.profile_version, p.objective, p.research.map((r) => [r.item_id, r.version, r.use]), p.impressions.map((i) => [i.item_id, i.text]), p.state ? [p.state.stress_level, p.state.mood, p.state.shift] : null]),
+    ...(history.size ? { approved_history: [...history] } : {}),
     canon: hash(JSON.stringify(request.canon)), n: request.director_note, p: parent?.id ?? null,
     ...(opts.events?.length ? { e: opts.events.map((e) => [e.id, e.version]) } : {}),
   }));
