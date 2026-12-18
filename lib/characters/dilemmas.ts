@@ -1,6 +1,6 @@
 import { activeValues, type Arc } from "./room";
 
-export type Anchor = { label: string; text: string; root?: string };
+export type Anchor = { label: string; text: string; root?: string; desirability?: number };
 export type DilemmaInput = { pair: string[]; premise: string };
 export type Choice = { protect: string; action: string; cost: string; reaction: string; source: Anchor };
 export type Seed = { situation: string; question: string; a: Choice; b: Choice; trigger: string };
@@ -58,6 +58,7 @@ export function motiveSources(arc: Arc, day: number, profile: Record<string, str
       .slice(-5)) {
       anchors.push({
         label: "Possible future · desirability " + stake.details.weight,
+        desirability: stake.details.weight,
         text: [stake.body, stake.details.reason].filter(Boolean).join(" — "),
         root: v.id,
       });
@@ -108,6 +109,7 @@ function clean(x: string, max = 350) {
 export function readSeed(
   raw: RawSeed,
   ctx: ReturnType<typeof prepareDilemma>,
+  mode: "solo" | "pair" = "solo",
 ): { seed: Seed } | { reason: string } {
   if (raw.viable === false) return { reason: clean(raw.question) };
   if (raw.viable !== true || raw.a.source === raw.b.source) throw Error("Missing independent evidence");
@@ -125,7 +127,8 @@ export function readSeed(
   }
   const a = choice(raw.a, 0),
     b = choice(raw.b, 1);
-  if (a.action.toLowerCase() === b.action.toLowerCase() || a.source.text === b.source.text)
+  // Two speakers can share a value. Distinct indexes and ownership were checked above.
+  if (a.action.toLowerCase() === b.action.toLowerCase() || (mode === "solo" && a.source.text === b.source.text))
     throw Error("Duplicate choices");
   return {
     seed: { situation: clean(raw.situation, 500), question: clean(raw.question), a, b, trigger: ctx.trigger },

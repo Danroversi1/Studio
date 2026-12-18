@@ -109,3 +109,26 @@ test("invalid or missing inputs stop before a paid request", () => {
   assert.throws(() => prepareConflict({ ...options, b: [] }, automatic, 1, cue));
   assert.throws(() => prepareConflict(options, { a: options.b[0], b: null }, 1, cue));
 });
+test("two characters can protect the same value with opposing actions", () => {
+  const left = options.a[0];
+  const right = { ...left, root: "other" };
+  const shared = prepareConflict({ a: [left], b: [right] }, automatic, 1, cue);
+  const result = readConflict(draft, shared);
+  assert.ok("seed" in result);
+  assert.deepEqual(result.seed.a.source, left);
+  assert.deepEqual(result.seed.b.source, right);
+  assert.throws(() => readConflict({ ...draft, b: { ...b, source: 1 } }, shared));
+  assert.throws(() => readConflict({ ...draft, a: { ...a, source: 2 }, b: { ...b, source: 1 } }, shared));
+  assert.throws(() => readConflict({ ...draft, b: { ...b, action: a.action } }, shared));
+});
+test("only negative stakes direct a speaker to prevent a future", () => {
+  for (const weight of [-1, 0, 80]) {
+    const pool = motivations({ ...arc, beats: [value, { ...arc.beats[1], details: { weight } }] }, 1, {});
+    const stake = pool.find((x) => x.desirability === weight)!;
+    // The client cannot change the sign of a server-verified stake.
+    const text = playFocus(pool, { ...stake, desirability: -weight })!;
+    assert.equal(text.includes("Prevent this future."), weight < 0);
+  }
+  for (const x of [options.a[0], options.a[1], options.b[0]])
+    assert.doesNotMatch(playFocus([x], x)!, /future|negative/i);
+});

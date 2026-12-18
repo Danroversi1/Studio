@@ -38,12 +38,13 @@ export function checkedFocus(options: Anchor[], wanted: Focus) {
 export function playFocus(options: Anchor[], wanted: Focus) {
   if (!wanted) return undefined;
   const x = checkedFocus(options, wanted);
-  return (
-    "Play this as your private priority, without stating it outright. A future is hypothetical. Avoid a negatively rated outcome. " +
-    x.label +
-    " — " +
-    x.text
-  );
+  const future =
+    x.desirability === undefined
+      ? ""
+      : x.desirability < 0
+        ? " Prevent this future."
+        : " This future is hypothetical.";
+  return `Play this as your private priority, without stating it outright.${future} ${x.label} — ${x.text}`;
 }
 
 export function prepareConflict(options: Options, chosen: Positions, day: number, trigger: string) {
@@ -62,12 +63,16 @@ export function prepareConflict(options: Options, chosen: Positions, day: number
 
 export function readConflict(raw: Parameters<typeof readSeed>[0], ctx: ReturnType<typeof prepareConflict>) {
   // Reuse the scene seed checks, with source ownership replacing the two commitment IDs.
-  const result = readSeed(raw, {
-    day: ctx.day,
-    trigger: ctx.trigger,
-    pair: ["a", "b"],
-    evidence: ctx.evidence.map(({ side, source }) => ({ ...source, root: side })),
-  });
+  const result = readSeed(
+    raw,
+    {
+      day: ctx.day,
+      trigger: ctx.trigger,
+      pair: ["a", "b"],
+      evidence: ctx.evidence.map(({ side, source }) => ({ ...source, root: side })),
+    },
+    "pair",
+  );
   if ("reason" in result) return result;
   const seed = result.seed;
   return {
