@@ -50,7 +50,7 @@ begin
     and r.output_payload->>'partner'=p_partner::text and (r.output_payload->>'previous') is not distinct from p_previous::text)
  then raise exception 'This take does not match the current pair' using errcode='22023'; end if;
  if p_stress<>0 and (p_day<>today or p_run is null or not exists(
-    select from public.agent_runs where id=p_run and output_payload->>'responding'='true'
+    select from public.agent_runs where id=p_run and project_id=p_project and output_payload->>'responding'='true'
  ) or not exists(select from public.entities where id=p_speaker and metadata->>'cast_role' in ('protagonist','antagonist','supporting')))
  then raise exception 'Stress needs a tracked response on the open day' using errcode='22023'; end if;
  insert into public.relationship_arcs(project_id,speaker,partner,day,trust,respect,affection,resentment,reason,source_run,stress_delta,approved_by)

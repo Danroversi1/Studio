@@ -223,7 +223,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
                 >
                   <p className="text-xs text-muted">
                     0 = none · 100 = strongest. Only this direction changes. Approval records a dated entry and
-                    clears the take. Corrections use a new entry.
+                    clears the take. To correct scores, record a new entry. Only a manual director adjustment
+                    can reverse an approved stress change.
                   </p>
                   {dimensions.map((k) => (
                     <label key={k} className="flex justify-between items-center capitalize">
