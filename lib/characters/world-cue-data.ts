@@ -58,13 +58,14 @@ async function marketMoves(db: Db, film: string, through: string, ids: string[],
   if (ids.length && items.length) {
     const links = await db
       .from("market_stakes")
-      .select("series_id,stake_id,question,deadline,relation,day,id")
+      .select("series_id,stake_id,question,deadline,relation,day,id,ended_day")
       .eq("project_id", film)
       .in(
         "series_id",
         items.map((i) => i.id),
       )
-      .lte("day", day);
+      .lte("day", day)
+      .or(`ended_day.is.null,ended_day.gt.${day}`);
     // Older databases can still browse market moves before the migration.
     if (links.error && !["42P01", "PGRST205"].includes(links.error.code)) throw Error("Links unavailable");
     if (links.data?.length) {

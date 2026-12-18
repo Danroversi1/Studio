@@ -1,7 +1,14 @@
 "use server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { pageFor, isMarketSource } from "@/lib/ticker/sources";
-import { library, type Contract, type Stake, type LinkRow, type Relation } from "@/lib/ticker/market-stakes";
+import {
+  linkError,
+  library,
+  type Contract,
+  type Stake,
+  type LinkRow,
+  type Relation,
+} from "@/lib/ticker/market-stakes";
 import { addTickerNumber } from "./ticker-actions";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
@@ -69,8 +76,9 @@ export async function openMarkets(project: string) {
       .order("seq", { ascending: false }),
     db
       .from("market_stakes")
-      .select("id,series_id,stake_id,day,relation,question,deadline")
-      .eq("project_id", project),
+      .select("id,series_id,stake_id,day,relation,question,deadline,ended_day")
+      .eq("project_id", project)
+      .is("ended_day", null),
   ]);
   if (
     clock.error ||
@@ -113,6 +121,7 @@ export async function linkMarket(
   stake: string,
   relation: Relation,
   day: number,
+  previous: string | null,
 ) {
   const db = await supabaseServer();
   const result = await db.rpc("market_stake_link", {
@@ -123,12 +132,28 @@ export async function linkMarket(
     p_question: market.question,
     p_deadline: market.deadline,
     p_day: day,
+    p_previous: previous,
   });
-  if (result.error) throw Error("Cannot link");
+  return result.error ? linkError(result.error) : null;
 }
 
-export async function unlinkMarket(project: string, id: string) {
+export async function unlinkMarket(project: string, id: string, day: number) {
   const db = await supabaseServer();
-  const result = await db.rpc("market_stake_unlink", { p_project: project, p_link: id });
-  if (result.error) throw Error("Cannot unlink");
+  const result = await db.rpc("market_stake_unlink", { p_project: project, p_link: id, p_day: day });
+  return result.error ? linkError(result.error) : null;
+}
+
+export async function marketHistory(project: string, series: string) {
+  const db = await supabaseServer();
+  if (!(await directs(db, project))) throw Error("Director required");
+  const result = await db
+    .from("market_stakes")
+    .select("id,series_id,stake_id,day,relation,question,deadline,ended_day")
+    .eq("project_id", project)
+    .eq("series_id", series)
+    .not("ended_day", "is", null)
+    .order("approved_at", { ascending: false })
+    .limit(50);
+  if (result.error) throw Error("History unavailable");
+  return result.data as LinkRow[];
 }

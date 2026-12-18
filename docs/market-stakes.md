@@ -8,13 +8,13 @@ In the destination film open **Ticker → Open market library**. Directors see l
 
 ## Decide what a price means
 
-Choose an approved character stake. Shared words rank candidates for review. Differences in numbers and announcement wording lower their rank. Open the source and verify the actor, deadline and exact settlement criteria. A provider link may lead to a series or event, so check the contract reference. Similar wording cannot establish equivalence.
+Choose an approved character stake. Shared words rank candidates for review. An undated stake can still match a market with a deadline. Studio warns when both sides contain numbers and those numbers differ, or when only one side describes an announcement. Warnings break ties without erasing shared words. Open the source and verify the actor, deadline and exact settlement criteria. A provider link may lead to a series or event, so check the contract reference. Similar wording cannot establish equivalence.
 
 - Choose **Yes** if settlement at Yes means the future happens.
 - Choose **No** if settlement at No means the future happens.
 - Choose **Related context only** if the contract is an indirect signal. For example, announcing AGI and actually achieving it can be different events.
 
-A character who fears an outcome still uses Yes if Yes means it occurs. Desirability belongs to the character. A director must explicitly approve each link. Unlink removes the annotation from all views and leaves the stake and market intact. Pauses, withdrawals and changes to the question or end date suppress the annotation. Check the source for other changes in settlement terms. Remove and reapprove stale links as needed.
+A character who fears an outcome still uses Yes if Yes means it occurs. Desirability belongs to the character. A director must explicitly approve each link. Select the same stake and choose **Approve replacement** to correct its meaning in one step. **Unlink** ends a link on the open story day. Earlier days keep their previous approvals subject to the contract and stake checks below. Only the last decision on a given day applies that day. **Approval history** shows the latest 50 ended approvals for that market, including same-day corrections. Pauses, withdrawals and changes to the question or end date suppress the annotation. Check the source for other changes in settlement terms. Review and replace stale links as needed. An outdated editor cannot overwrite or remove a newer approval.
 
 ## Rehearse
 

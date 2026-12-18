@@ -29,15 +29,27 @@ values(tests.v('film'),tests.v('committer'),'collaborator','commit',now());
 select tests.claims('committer');
 set role authenticated;
 select tests.ok(not exists(select from public.market_stakes),'commit users cannot read links');
-select tests.throws(format($q$select public.market_stake_unlink(%L,%L)$q$,tests.v('film'),tests.v('link')),'42501','commit users cannot unlink');
+select tests.throws(format($q$select public.market_stake_unlink(%L,%L,1)$q$,tests.v('film'),tests.v('link')),'42501','commit users cannot unlink');
 select tests.throws(format($q$select public.market_stake_link(%L,%L,%L,'yes','Trials restart?','2030',1)$q$,tests.v('film'),tests.v('series'),tests.v('stake')),'42501','commit users cannot link');
 :as_outsider
 select tests.ok(not exists(select from public.market_stakes),'links private');
+:as_owner
+insert into public.sim_settings(project_id,clock_day) values(tests.v('film'),1)
+ on conflict(project_id) do update set clock_day=1;
 :as_dir
-select public.market_stake_unlink(tests.v('film'),tests.v('link'));
-select tests.ok(not exists(select from public.market_stakes),'unlink works');
+select tests.throws(format($q$select public.market_stake_unlink(%L,%L,1)$q$,tests.v('film'),tests.v('link')),'P0001','stale unlink day rejected');
+select tests.throws(format($q$select public.market_stake_link(%L,%L,%L,'no','Trials restart?','2030',2)$q$,tests.v('film'),tests.v('series'),tests.v('stake')),'23505','duplicate requires explicit replacement');
+select tests.throws(format($q$select public.market_stake_link(%L,%L,%L,'invalid','Trials restart?','2030',2,%L)$q$,tests.v('film'),tests.v('series'),tests.v('stake'),tests.v('link')),'23514','invalid replacement rolls back');
+select tests.ok(exists(select from public.market_stakes where id=tests.v('link') and ended_day is null),'failed replacement leaves approval intact');
+select tests.put('nextlink',public.market_stake_link(tests.v('film'),tests.v('series'),tests.v('stake'),'no','Trials restart?','2030',2,tests.v('link')));
+select tests.ok(exists(select from public.market_stakes where id=tests.v('link') and relation='yes' and day=1 and ended_day=2 and ended_by=auth.uid()),'previous approval retained');
+select tests.throws(format($q$select public.market_stake_link(%L,%L,%L,'yes','Trials restart?','2030',2,%L)$q$,tests.v('film'),tests.v('series'),tests.v('stake'),tests.v('link')),'P0001','stale replacement rejected');
+select tests.throws(format($q$select public.market_stake_unlink(%L,%L,2)$q$,tests.v('film'),tests.v('link')),'P0001','old link cannot remove replacement');
+select tests.ok(exists(select from public.market_stakes where id=tests.v('nextlink') and relation='no' and ended_day is null),'new approval remains active');
+select public.market_stake_unlink(tests.v('film'),tests.v('nextlink'),2);
+select tests.ok((select count(*)=2 and count(ended_day)=2 from public.market_stakes where series_id=tests.v('series')),'unlink retains both approvals');
 select public.room_withdraw(tests.v('film'),tests.v('a'),tests.v('stake'),'Changed');
-select tests.throws(format($q$select public.market_stake_link(%L,%L,%L,'yes','Trials restart?','2030',1)$q$,tests.v('film'),tests.v('series'),tests.v('stake')),'P0001','withdrawn stake rejected');
+select tests.throws(format($q$select public.market_stake_link(%L,%L,%L,'yes','Trials restart?','2030',2)$q$,tests.v('film'),tests.v('series'),tests.v('stake')),'P0001','withdrawn stake rejected');
 :as_owner
 select n,label from tests.results where not passed;
 do $$ begin if exists(select from tests.results where not passed) then raise exception 'Market tests failed'; end if; end $$;

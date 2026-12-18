@@ -26,6 +26,7 @@ export const relations = {
 };
 export type Relation = keyof typeof relations;
 export type LinkRow = {
+  ended_day: number | null;
   id: string;
   series_id: string;
   stake_id: string;
@@ -57,14 +58,27 @@ export function candidate(stake: string, question: string) {
     ...new Set(a.filter((w) => b.has(w) && w.length >= 3 && !generic.has(w) && !/^[0-9]+$/.test(w))),
   ];
   const numbers = (s: string) => s.match(/\d+(?:\.\d+)?/g)?.join(",") ?? "";
-  const differentNumbers = numbers(stake) !== numbers(question);
+  const left = numbers(stake),
+    right = numbers(question);
   const announcement = (s: string) => /\b(announc\w*|declar\w*|claim\w*)\b/i.test(s);
-  const warning = differentNumbers
-    ? "Check dates and thresholds"
-    : announcement(stake) !== announcement(question)
-      ? "An announcement may differ from the event"
-      : "";
-  return { shared, warning, score: warning ? 0 : shared.length };
+  const warnings = [];
+  if (left && right && left !== right) warnings.push("Check dates and thresholds");
+  if (announcement(stake) !== announcement(question))
+    warnings.push("An announcement may differ from the event");
+  return { shared, warning: warnings.join(" · "), score: shared.length };
+}
+
+// Return only messages intended for the director, never raw database details.
+export function linkError(error: { code: string; message: string }): string {
+  if (error.code === "42501" || error.code === "PT404")
+    return "Check that you still have director access to this film.";
+  if (error.code === "23505" || error.message === "Link changed")
+    return "This link changed elsewhere. Check the latest approval before trying again.";
+  if (error.message === "Day changed") return "The story day changed. Review the new day before approving.";
+  if (error.message === "Stake changed") return "This stake is no longer available. Choose an active stake.";
+  if (error.message === "Market changed")
+    return "The market changed or is no longer active. Check its question, deadline and status.";
+  return "Couldn’t confirm the change. Check the library before trying again.";
 }
 export function currentLink(
   link: LinkRow,
@@ -78,6 +92,7 @@ export function currentLink(
     stake.id === link.stake_id &&
     stake.day <= link.day &&
     link.day <= day &&
+    (link.ended_day == null || day < link.ended_day) &&
     m.question === link.question &&
     m.deadline === link.deadline
   );

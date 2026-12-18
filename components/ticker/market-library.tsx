@@ -1,12 +1,13 @@
 "use client";
 import { useState, useTransition } from "react";
 import {
+  marketHistory,
   openMarkets,
   followMarket,
   linkMarket,
   unlinkMarket,
 } from "@/app/projects/[projectId]/market-actions";
-import { candidate, currentLink, relations, type Relation } from "@/lib/ticker/market-stakes";
+import { candidate, currentLink, relations, type Relation, type LinkRow } from "@/lib/ticker/market-stakes";
 
 type Desk = Awaited<ReturnType<typeof openMarkets>>;
 export function MarketLibrary({ project }: { project: string }) {
@@ -15,16 +16,35 @@ export function MarketLibrary({ project }: { project: string }) {
   const [note, setNote] = useState(""),
     [search, setSearch] = useState(""),
     [stakeId, setStake] = useState("");
-  function refresh(action?: () => Promise<string>) {
+  const [history, setHistory] = useState<{ series: string; rows: LinkRow[] }>();
+  function showHistory(series: string) {
+    if (history?.series === series) {
+      setHistory(undefined);
+      return;
+    }
     start(async () => {
       setNote("");
       try {
-        const message = await action?.();
+        setHistory({ series, rows: await marketHistory(project, series) });
+      } catch {
+        setNote("Couldn’t load earlier approvals. Check your director access and try again.");
+      }
+    });
+  }
+  function refresh(action?: () => Promise<string>) {
+    start(async () => {
+      setNote("");
+      let message: string | undefined;
+      try {
+        setHistory(undefined);
+        message = await action?.();
         setDesk(await openMarkets(project));
         setNote(message ?? "");
       } catch {
         setNote(
-          "Couldn’t confirm the current library. Reopen it to check the film, markets and permissions.",
+          [message, "Couldn’t refresh the library. Reopen it to check the film and permissions."]
+            .filter(Boolean)
+            .join(" "),
         );
         setDesk(undefined);
       }
@@ -36,7 +56,12 @@ export function MarketLibrary({ project }: { project: string }) {
       [m.question, m.film, m.ref, m.adapter].join(" ").toLowerCase().includes(search.trim().toLowerCase()),
     )
     .map((m) => ({ m, match: candidate(stake?.body ?? "", m.question) }))
-    .sort((a, b) => b.match.score - a.match.score || Number(b.m.local) - Number(a.m.local));
+    .sort(
+      (a, b) =>
+        b.match.score - a.match.score ||
+        Number(!!a.match.warning) - Number(!!b.match.warning) ||
+        Number(b.m.local) - Number(a.m.local),
+    );
   return (
     <section className="panel p-5 space-y-3">
       <header className="flex flex-wrap items-center justify-between gap-2">
@@ -112,6 +137,7 @@ export function MarketLibrary({ project }: { project: string }) {
           <div className="max-h-[32rem] overflow-auto divide-y divide-line">
             {markets.map(({ m, match }) => {
               const existing = desk.links.filter((l) => l.series_id === m.id);
+              const previous = existing.find((l) => l.stake_id === stake?.id);
               return (
                 <article key={m.id} className="py-4 space-y-2 break-words">
                   <p className="text-xs text-muted">
@@ -140,8 +166,8 @@ export function MarketLibrary({ project }: { project: string }) {
                           className="btn text-xs"
                           onClick={() =>
                             refresh(async () => {
-                              await unlinkMarket(project, l.id);
-                              return "Link removed.";
+                              const error = await unlinkMarket(project, l.id, desk.day);
+                              return error ?? "Link ended. Earlier approvals are in history.";
                             })
                           }
                         >
@@ -150,6 +176,39 @@ export function MarketLibrary({ project }: { project: string }) {
                       </div>
                     );
                   })}
+                  {m.local && (
+                    <div>
+                      <button
+                        type="button"
+                        className="btn text-xs"
+                        aria-expanded={history?.series === m.id}
+                        onClick={() => showHistory(m.id)}
+                      >
+                        {history?.series === m.id ? "Hide history" : "Approval history"}
+                      </button>
+                      {history?.series === m.id && (
+                        <div className="text-xs space-y-2 mt-2">
+                          <p>
+                            {history.rows.length
+                              ? "Earlier approvals · latest 50, newest first"
+                              : "No earlier approvals."}
+                          </p>
+                          {history.rows.map((row) => {
+                            const prior = desk.stakes.find((s) => s.id === row.stake_id);
+                            return (
+                              <p key={row.id}>
+                                Approved day {row.day} · Ended day {row.ended_day} ·{" "}
+                                {prior ? prior.name + " · " + prior.body : "Stake unavailable"} ·{" "}
+                                {relations[row.relation]}
+                                <br />
+                                {row.question} {row.deadline && " · " + row.deadline}
+                              </p>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {!m.local ? (
                     <div>
                       <button
@@ -167,22 +226,23 @@ export function MarketLibrary({ project }: { project: string }) {
                     </div>
                   ) : (
                     stake &&
-                    !m.paused &&
-                    !existing.some((l) => l.stake_id === stake.id) && (
+                    !m.paused && (
                       <form
-                        key={JSON.stringify([m.question, m.deadline, stake.id])}
+                        key={JSON.stringify([m.question, m.deadline, stake.id, previous?.id, desk.day])}
                         className="flex flex-wrap gap-2"
                         onSubmit={(e) => {
                           e.preventDefault();
                           const relation = new FormData(e.currentTarget).get("relation") as Relation;
                           refresh(async () => {
-                            await linkMarket(
+                            const error = await linkMarket(
                               project,
                               { id: m.id, question: m.question, deadline: m.deadline },
                               stake.id,
                               relation,
                               desk.day,
+                              previous?.id ?? null,
                             );
+                            if (error) return error;
                             return "Link approved for " + stake.name + ".";
                           });
                         }}
@@ -201,7 +261,9 @@ export function MarketLibrary({ project }: { project: string }) {
                             </option>
                           ))}
                         </select>
-                        <button className="btn-primary">Approve link</button>
+                        <button className="btn-primary">
+                          {previous ? "Approve replacement" : "Approve link"}
+                        </button>
                       </form>
                     )
                   )}
