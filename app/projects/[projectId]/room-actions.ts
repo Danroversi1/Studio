@@ -1,5 +1,6 @@
 "use server";
 import { supabaseServer, supabaseService } from "@/lib/supabase/server";
+import { prepareDilemma, readSeed, seedSchema, seedSystem, type DilemmaInput } from "@/lib/characters/dilemmas";
 import { roleOf } from "@/lib/characters/roles";
 import { roomBrief, supportFor, type Mode, type Arc, type Turn, type Beat } from "@/lib/characters/room";
 import { anthropicClient } from "@/lib/ai/client";
@@ -130,6 +131,69 @@ export async function playTurn(
       .map((t) => ({ line: t.line.slice(0, 1200), question: t.question.slice(0, 1500) })),
     question,
   });
+  const result = await runExercise(db, target, day, mode, question, context, system, schema, (out, run) => {
+    const turn: Turn = {
+      run,
+      question,
+      line: out.line.trim().slice(0, 1500),
+      support: supportFor(sources, out.ids),
+      invention: out.invention.slice(0, 600),
+      tension: out.tension.slice(0, 600),
+    };
+    if (!turn.line) throw Error("Empty line");
+    return turn;
+  });
+  return "error" in result ? { error: result.error } : { turn: result.output };
+}
+
+export async function proposeScene(target: Target, day: number, input: DilemmaInput) {
+  if (!aiConfigured()) return { error: "Set up the writing model to suggest a scene." };
+  const { arc, profile, name, db } = await readRoom(target);
+  let ctx: ReturnType<typeof prepareDilemma>;
+  try {
+    ctx = prepareDilemma(arc, day, profile, input);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Check the scene inputs." };
+  }
+  const context = JSON.stringify({
+    name,
+    day,
+    trigger: ctx.trigger,
+    sources: ctx.evidence.map(({ label, text, root }, i) => ({
+      number: i + 1,
+      label,
+      text,
+      position: ctx.pair.length ? (ctx.pair[0] === root ? "A" : "B") : undefined,
+    })),
+  });
+  if (context.length > 30000) return { error: "Select two commitments to narrow the scene." };
+  // A seed is a What if exercise, isolated from both dialogue and character-partner history.
+  const result = await runExercise(
+    db,
+    target,
+    day,
+    "What if",
+    "Scene seed · " + (ctx.trigger || "Explore competing motives"),
+    context,
+    seedSystem,
+    seedSchema,
+    (out) => ({ exercise: "scene-seed", ...readSeed(out, ctx) }),
+  );
+  if ("error" in result) return { error: result.error };
+  return result.output;
+}
+
+async function runExercise<T>(
+  db: Awaited<ReturnType<typeof supabaseServer>>,
+  target: Target,
+  day: number,
+  mode: Mode,
+  question: string,
+  context: string,
+  system: string,
+  schema: Record<string, unknown>,
+  decode: (raw: ReturnType<typeof JSON.parse>, run: string) => T,
+): Promise<{ output: T } | { error: string }> {
   const service = supabaseService();
   const { data: run, error } = await db.rpc("room_request", {
     p_project: target.project,
@@ -159,24 +223,16 @@ export async function playTurn(
     const block = res.content.find((x) => x.type === "text");
     if (!block || res.stop_reason !== "end_turn") throw Error("Incomplete answer");
     const out = JSON.parse(block.text);
-    const turn: Turn = {
-      run,
-      question,
-      line: out.line.trim().slice(0, 1500),
-      support: supportFor(sources, out.ids),
-      invention: out.invention.slice(0, 600),
-      tension: out.tension.slice(0, 600),
-    };
-    if (!turn.line) throw Error("Empty line");
+    const output = decode(out, run);
     const saved = await service.rpc("room_complete", {
       p_run: run,
-      p_output: turn,
+      p_output: output,
       p_usage: usage,
       p_cost: cost,
       p_model: CHARACTER_MODEL,
     });
     if (saved.error) throw Error("Could not log turn");
-    return { turn };
+    return { output };
   } catch {
     await service.rpc("fail_agent_run", {
       p_run: run,

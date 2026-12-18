@@ -2,7 +2,8 @@
 // A character's rules as one plain box of bullet points (one rule per line). Saved as versioned
 // rules; changes apply from the next day.
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { parseBullets } from "@/lib/sim/rules";
+import { useEffect, useState, useTransition } from "react";
 import { simSaveBullets } from "@/app/projects/[projectId]/sim-actions";
 
 export function RulesBox({ projectId, characterId = null, name, initial, canEdit, family = "character", title, intro, placeholder }: {
@@ -14,6 +15,21 @@ export function RulesBox({ projectId, characterId = null, name, initial, canEdit
   const [text, setText] = useState(start);
   const [pending, go] = useTransition();
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  useEffect(() => {
+    if (!characterId || family !== "character" || !canEdit || pending) return;
+    function stage(event: Event) {
+      const detail = (event as CustomEvent).detail;
+      if (detail?.character !== characterId || typeof detail.rule !== "string") return;
+      const [rule] = parseBullets(detail.rule.replace(/\s+/g, " "));
+      if (!rule) return;
+      event.preventDefault();
+      setText(current => parseBullets(current).includes(rule) ? current : [current, "- " + rule].filter(Boolean).join("\n"));
+      setMsg({ kind: "ok", text: "Review this suggestion alongside your existing rules. Save rules to apply edits." });
+      document.getElementById("rules")?.scrollIntoView({ block: "center" });
+    }
+    window.addEventListener("studio:stage-reaction", stage);
+    return () => window.removeEventListener("studio:stage-reaction", stage);
+  }, [characterId, family, canEdit, pending]);
   return (
     <section id={family === "character" ? "rules" : "world-rules"} className="panel flex flex-col gap-2 p-5" aria-labelledby={`${family}-rules-h`}>
       <h3 id={`${family}-rules-h`} className="text-lg font-medium">{title ?? `How ${name} reacts`}</h3>

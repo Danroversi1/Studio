@@ -23,11 +23,23 @@ History views read up to 999 rows per stream and fail closed at the limit. Promp
 |---|---|---|
 | What did the audience learn first? | Link reveals to edit order as well as story day. Link replacement notes to withdrawn entries. | A flashback can reveal something late without teaching a character early. |
 | What did an interaction cost? | Extend Connections with directed trust, respect, affection and resentment. | A change in one direction leaves the other untouched. |
-| How do values guide reactions? | Derive editable reaction suggestions from commitments and stakes. | Existing director-authored rules survive, and suggestions require approval. |
-| What pressures this commitment? | Suggest a dilemma from two commitments and a dated event. Let the director choose which scene to explore. | Dismissing a seed changes no history. |
 | How does a real event change expectations? | Shared daily series with project subscriptions, explicit resolution criteria and reviewed stake matches. Group news and price movement in one appraisal. | An announcement never resolves a stake requiring actual achievement. A duplicate story creates no second impulse. |
 | How long does pressure last? | Replay code-based decay toward personal baselines, unresolved concerns and contact-limited propagation. | Quiet days reduce a transient reaction while a pending deadline remains. |
 | Would a different choice matter? | Save a fork of a dated take and compare consequences before importing selected changes. | The original timeline replays identically after a fork. |
 | Does the performance survive the cut? | Compare a short sequence using versioned character sheets, scene lighting, rough compositions and expression edits. | Score identity, blocking and cost per approved frame. Keep lens and lighting suggestions overridable. |
 
 Keep equity ingestion deferred pending data rights and cost checks. Keep publishing separate from simulation. Use observation timestamps and flag unknown ordering when only daily data exists. Never let a live refresh change an approved story day.
+
+## Scene seeds
+
+Open **Explore character → Scene seeds**. Pick a story day and use automatic selection or choose two specific commitments. On a first visit, a saved profile with at least two usable fields can supply the motives. Profile interpretations remain tentative. Only a separately approved record can establish a new commitment.
+
+Use an earlier discovery, briefing, revelation or exception, or write a hypothetical trigger. For example, try “The committee asks for a signature before the final safety report arrives.” Without a prompt the room uses the latest eligible item, or imagines a situation if none exists. Headlines and odds entered here are hypotheses. There is no automatic market feed in this release.
+
+**Find a dilemma** uses one budgeted What if request. Each path shows the action, its cost and one supporting record. The source link identifies supplied material. The interpretation and the scene are inventions. The model can report that it found no useful conflict. Automatic selection considers up to ten ranked commitments with five recent stakes each, their private wording, and selected profile fields. Explicit selection limits evidence to the two chosen commitments, their private wording and linked stakes. Audience notes and underlying needs stay outside the prompt.
+
+**Rehearse A** and **Rehearse B** each load an editable cue and clear the previous conversation. Each send uses one regular rehearsal request. The first answer to each cue appears alongside its choice for comparison within this session. Changing the day or room history, replacing or dismissing the seed, or closing the room clears the comparison. A separate director approval is required to promote any line. Existing log and billing records remain.
+
+**Suggested reaction rule** lets you edit a proposal before adding it to the existing unsaved rules. Check the whole draft and choose **Save rules** to apply changes from the next day. Dismissing a scene does not undo rules you deliberately staged. Untracked roles without an editable rules box can copy the suggestion.
+
+No new database migration or background job is required after the character room migration.
