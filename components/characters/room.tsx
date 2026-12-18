@@ -1,5 +1,6 @@
 "use client";
-import { useState, useTransition } from "react";
+import { SceneSeeds } from "./scene-seeds";
+import { useRef, useState, useTransition } from "react";
 import {
   openRoom,
   playTurn,
@@ -74,6 +75,8 @@ function Session({
   setArc,
 }: Props & { arc: Arc; setArc: (a: Arc) => void }) {
   const target = { project, character };
+  const compareTake = useRef<((line: string) => void) | null>(null);
+  const cueBox = useRef<HTMLTextAreaElement>(null);
   const [day, setDay] = useState(arc.today),
     [mode, setMode] = useState<Mode>("Interview");
   const [turns, setTurns] = useState<Turn[]>([]),
@@ -93,6 +96,7 @@ function Session({
   const dates = [...new Set([1, arc.today, ...arc.changes.map((c) => c.day)])].sort((a, b) => a - b);
   const x = (d: number) => (arc.today === 1 ? 0 : (600 * (d - 1)) / (arc.today - 1));
   function reset() {
+    compareTake.current = null;
     setCorrection("");
     setTurns([]);
     setQuestion("");
@@ -123,6 +127,8 @@ function Session({
           turns.map(({ question, line }) => ({ question, line })),
         );
         if ("error" in result) return setNotice(result.error);
+        compareTake.current?.(result.turn.line);
+        compareTake.current = null;
         setTurns([...turns, result.turn]);
         setQuestion("");
       } catch {
@@ -333,6 +339,24 @@ function Session({
           ))}
         </div>
       </div>
+      {ready && (
+        <SceneSeeds
+          key={day + ":" + arc.beats.map((b) => b.id).join(",")}
+          project={project}
+          character={character}
+          name={name}
+          arc={arc}
+          day={day}
+          disabled={editing}
+          onCue={(text, record) => {
+            reset();
+            compareTake.current = record;
+            setMode("Rehearsal");
+            setQuestion(text);
+            cueBox.current?.focus();
+          }}
+        />
+      )}
       <div className="flex flex-wrap gap-2">
         {modes.map((m) => (
           <button
@@ -365,6 +389,7 @@ function Session({
         >
           <textarea
             className="field w-full"
+            ref={cueBox}
             aria-label={mode + " prompt"}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
