@@ -1,4 +1,17 @@
 "use server";
+import {
+  boundedChange,
+  confrontationSchema,
+  confrontationSystem,
+  dimensions,
+  directionText,
+  heard,
+  viewAt,
+  type Exchange,
+  type Pair,
+  type Ratings,
+  type Relationship,
+} from "@/lib/characters/relationships";
 import { supabaseServer, supabaseService } from "@/lib/supabase/server";
 import { prepareDilemma, readSeed, seedSchema, seedSystem, type DilemmaInput } from "@/lib/characters/dilemmas";
 import { roleOf } from "@/lib/characters/roles";
@@ -280,4 +293,159 @@ export async function withdrawalHistory(target: Target) {
     withdrawn_at: string;
     withdrawal_reason: string;
   }[];
+}
+
+async function readPair(pair: Pair) {
+  const { speaker, partner, project } = pair;
+  if (speaker === partner) throw Error("Choose two characters");
+  const db = await supabaseServer();
+  const [caps, people, settings, records] = await Promise.all([
+    db.rpc("my_project_capabilities", { p_project: project }),
+    db
+      .from("entities")
+      .select("id,name,metadata")
+      .eq("kind", "character")
+      .eq("project_id", project)
+      .in("id", [speaker, partner])
+      .is("archived_at", null)
+      .neq("status", "archived"),
+    db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle(),
+    db
+      .from("relationship_arcs")
+      .select("id,day,speaker,partner,trust,respect,affection,resentment,reason,stress_delta")
+      .eq("project_id", project)
+      .in("speaker", [speaker, partner])
+      .in("partner", [speaker, partner])
+      .order("day")
+      .order("seq"),
+  ]);
+  if (
+    !caps.data?.can_edit ||
+    people.data?.length !== 2 ||
+    settings.error ||
+    records.error ||
+    !records.data ||
+    records.data.length >= 1000
+  )
+    throw Error("Cannot verify the relationship history");
+  return {
+    db,
+    rows: records.data as Relationship[],
+    today: (settings.data?.clock_day ?? 0) + 1,
+    other: people.data.find((x) => x.id === partner)!.name as string,
+  };
+}
+export async function openPair(pair: Pair) {
+  const { rows, today } = await readPair(pair);
+  return { rows, today };
+}
+export async function approveView(
+  pair: Pair,
+  day: number,
+  scores: Ratings,
+  reason: string,
+  previous: string | null,
+  run: string | null,
+  stress: number,
+) {
+  const db = await supabaseServer();
+  const { error } = await db.rpc("relationship_approve", {
+    p_project: pair.project,
+    p_speaker: pair.speaker,
+    p_partner: pair.partner,
+    p_day: day,
+    p_trust: scores.trust,
+    p_respect: scores.respect,
+    p_affection: scores.affection,
+    p_resentment: scores.resentment,
+    p_reason: reason,
+    p_previous: previous,
+    p_run: run,
+    p_stress: stress,
+  });
+  return error
+    ? {
+        error:
+          error.code === "PT409"
+            ? "This view has changed. Reopen the pair before recording a new decision."
+            : friendlyError(error).message,
+      }
+    : { ok: true };
+}
+
+export async function facePartner(
+  pair: Pair,
+  day: number,
+  premise: string,
+  runIds: string[],
+): Promise<{ output: Exchange } | { error: string }> {
+  if (!aiConfigured() || !premise.trim() || premise.length > 800 || !Array.isArray(runIds) || runIds.length > 6)
+    return { error: "Check the premise and model setup." };
+  const { speaker, partner, project } = pair;
+  const { db, rows, today, other } = await readPair(pair);
+  const { arc, profile, name } = await readRoom({ project, character: speaker });
+  const sources = roomBrief(arc, day, profile);
+  const view = viewAt(rows, speaker, partner, day);
+  if (view) sources.push(directionText(view, other));
+  const prior: Exchange[] = [];
+  if (runIds.length) {
+    const { data, error } = await db
+      .from("agent_runs")
+      .select("id,output_payload")
+      .eq("project_id", project)
+      .eq("prompt_version", "room-v1")
+      .eq("status", "succeeded")
+      .eq("input_payload->>room_day", String(day))
+      .in("id", runIds);
+    if (error || data?.length !== runIds.length) return { error: "Could not verify this take. Start a new one." };
+    for (const id of runIds) {
+      const t = data.find((x) => x.id === id)?.output_payload;
+      if (
+        t?.exercise !== "confrontation" ||
+        t.premise !== premise ||
+        !((t.speaker === speaker && t.partner === partner) || (t.speaker === partner && t.partner === speaker)) ||
+        t.speaker === prior.at(-1)?.speaker
+      )
+        return { error: "Start a new exchange for this pair." };
+      prior.push(t);
+    }
+    if (prior.at(-1)?.speaker !== partner) return { error: "Let the other character speak next." };
+  }
+  const responding = prior.length > 0;
+  const context = JSON.stringify({
+    speaker: name,
+    partner: other,
+    day,
+    premise,
+    seen_and_heard: heard(prior, speaker, partner),
+    sources: sources.map((text, i) => ({ id: i + 1, text })),
+  });
+  return runExercise(
+    db,
+    { project, character: speaker },
+    day,
+    "Rehearsal",
+    "Confrontation · " + premise,
+    context,
+    confrontationSystem,
+    confrontationSchema,
+    (out, run) => {
+      const line = out.line.trim().slice(0, 800);
+      if (!line) throw Error("Empty exchange");
+      return {
+        exercise: "confrontation",
+        run,
+        speaker,
+        partner,
+        previous: view?.id ?? null,
+        premise,
+        line,
+        responding,
+        reason: out.reason.trim().slice(0, 450),
+        support: supportFor(sources, out.ids),
+        change: Object.fromEntries(dimensions.map((k) => [k, responding ? boundedChange(out[k]) : 0])) as Ratings,
+        stress: responding && day === today ? boundedChange(out.stress) : 0,
+      };
+    },
+  );
 }
