@@ -101,6 +101,7 @@ export type Inference = {
   basis: string;
 };
 export type Scene = {
+  thread: number; // index of the first encounter in this run, never a persistent ID
   day: number;
   left: string;
   right: string;

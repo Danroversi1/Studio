@@ -2,13 +2,17 @@
 
 Open World & Time → Daily briefing → 30-day rehearsal as a director. This is a private what-if exercise. It never prepares a day, generates dialogue, posts, spends AI budget or records an approval. Closing the tab discards the exercise. Reload to start from the latest approved state.
 
+See the [five capabilities, exit test and decision inventory](intelligence-scope.md).
+
 ## What to try
 
-1. Start with Reports and markets and Recorded by that day. Use the day strip to explore scene proposals. Check each side’s active aim and its source. Compare what they expected with the action the other person took.
+1. Start with Reports and markets and Recorded by that day. Start with Story choices. Explore this scene opens the exact encounter. Expand Day by day for the timeline, cast diagnostics and survey experiment. Check each side’s active aim and its source. Compare what they expected with the action the other person took.
 2. Select Neither to isolate the cast’s own pressures. Then try reports alone and markets alone. A source can redirect a decision without changing anyone’s stress score.
 3. To test a historical price series imported later, explicitly select Include later imports. This is a retrospective scenario. Switch back before interpreting results as evidence available to Studio on that day.
 4. For one person, optionally choose a region, survey theme and one to three points of sensitivity. Check the original run alongside the trial. The selection does not establish nationality, a personality trait or a fact the person knows.
-5. Review distinct scene questions and threshold crossings first. Compare follow-ups separately. This is an estimate of story opportunities. It measures neither elapsed directing time nor all the approvals that a real month of production would require.
+5. Finish on Story choices. The first five decisions appear in story order. Open Other possibilities for any remaining choices. Follow-ups stay with their opening. A breaking point gets its own question only with an active goal and no encounter that day. A quiet run needs no response. Exploring and leaving a question open both preserve the approved story.
+
+In the character room, directors also see a performance choice on the latest solo Rehearsal line or latest pair reply, outside review. It uses a short excerpt, names and punctuation. It cannot infer a hidden intention. The prompt adds no calls or records. Generating turns still uses the existing budget and run log. Only the separate review controls can promote a line or change a relationship.
 
 ## Scope and assumptions
 
