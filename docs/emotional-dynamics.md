@@ -31,3 +31,18 @@ Nothing starts selected. **Select routine recoveries** adds eligible changes tha
 The director’s approval calls the existing quiet-day calculation for every selected preview in one transaction. A stale, already scored or otherwise invalid entry cancels the entire group. After a connection problem, reload to check the latest approvals before retrying. Each approved beat can still be withdrawn individually under the normal rules. Reviewing or approving a group never advances the clock.
 
 Apply 20261219161000_daily_cast_review.sql after emotional dynamics. It adds two director-only functions. There is no backfill or scheduled job. Verify with db/test/99zz_emotional_review.sql and tests/unit/cast-review.test.ts.
+
+## Society’s mood in Daily cast review
+
+Choose a region and a theme, then a character. Compare the survey with their current scores and an active fear or aspiration. The strongest active concern appears first. Choose another if it fits the scene better. From Day 2 the arrows beside the character show the previous close and current scores. The quiet-day proposals remain in the approval board below.
+
+This is a private director comparison. Choosing a region here is temporary. It assigns no nationality or opinion to a character. The public trend covers months and the character change covers one story day. Studio never subtracts those scores, infers a reaction, or changes a selection, target, concern, prompt or character memory. The director-only approval preview below still contains private fear titles and performance cues.
+
+**Dates and coverage**
+
+- The open day maps to the film’s knowledge timeline, using its Day 1 date or its earliest bubble snapshot. The comparison stops at that date or today in UTC, whichever comes first. A missing date leaves the board usable.
+- **Recorded** is when Studio collected the survey value. The survey month and the recording must both fit the cutoff. The 0–10 index compares each eligible indicator with up to ten years of its own history. A direction requires consecutive months. An equal split between improving and worsening indicators reads as mixed.
+- **Published** identifies a finding from a dated original release. Daily refreshes overwrite earlier timestamps and values, so Studio also includes six linked releases from October–December 2026 for historical gaps. Each has a survey month and a separate publication date. They supply individual findings only, with no synthetic index.
+- A survey month older than 92 days drops out. If nothing qualifies, the panel shows no reading. This is a limited archive. Additions belong in lib/society/releases.ts with a primary link and publication date.
+
+No migration, scheduled task, model call or change to scoring. Coverage lives in tests/unit/society-backdrop.test.ts and tests/unit/cast-context.test.ts.
