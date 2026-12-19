@@ -1,4 +1,6 @@
 "use server";
+import { suggestEvidence } from "./evidence-actions";
+import { checkedEvidence } from "@/lib/characters/concern-evidence";
 import { supabaseServer } from "@/lib/supabase/server";
 import { readConcerns } from "@/lib/characters/concern-data";
 import { concernError, type Decision, type Desk, type Target } from "@/lib/characters/concerns";
@@ -74,12 +76,25 @@ export async function openConcerns(target: Target): Promise<Desk> {
 
 export async function approveConcern({ project, character }: Target, d: Decision) {
   const db = await supabaseServer();
+  let note = d.note;
+  if (d.evidence !== undefined) {
+    const stale = "Evidence changed or is unavailable. Check for evidence again before approving.";
+    if (!d.root || !d.previous || d.event || !["counter", "reinforce"].includes(d.action)) return stale;
+    try {
+      const { signals } = await suggestEvidence({ project, character }, d.day, d.root, d.previous);
+      const approved = checkedEvidence(signals, d.evidence, d.note);
+      if (!approved) return stale;
+      note = approved;
+    } catch {
+      return stale;
+    }
+  }
   const { error } = await db.rpc("concern_approve", {
     p_project: project,
     p_character: character,
     p_day: d.day,
     p_action: d.action,
-    p_note: d.note,
+    p_note: note,
     p_intensity: d.intensity,
     p_event: d.event || null,
     p_root: d.root ?? null,

@@ -1,5 +1,7 @@
 "use client";
 
+import { suggestEvidence } from "@/app/projects/[projectId]/evidence-actions";
+import type { Signal } from "@/lib/characters/concern-evidence";
 import { useState, useTransition } from "react";
 import { openConcerns, approveConcern } from "@/app/projects/[projectId]/concern-actions";
 import {
@@ -20,7 +22,7 @@ function EntryLine({ entry: e }: { entry: Entry }) {
       <div className="text-xs text-muted">
         Day {e.day} · {actions[e.action]} · {e.intensity}/100
       </div>
-      <p>{e.note}</p>
+      <p>{e.note.replace(/^\[(?:market|news):[a-f0-9:-]+\] /, "")}</p>
       {e.event_id && (
         <p className="text-xs text-muted">
           Event · Day {e.event_day} · {e.event_title}
@@ -127,7 +129,8 @@ function Editor({ desk, concern: c, save }: EditorProps) {
           </label>
           <label>
             <input type="checkbox" name="share" /> Use as subtext in director room exercises. The model
-            receives the title, kind and intensity. Generated lines may reflect this and are logged.
+            receives the title, kind and intensity. Generated lines may reflect this and are logged for
+            collaborators with access to runs.
           </label>
         </>
       )}
@@ -169,6 +172,124 @@ function Editor({ desk, concern: c, save }: EditorProps) {
       </div>
       <button className="btn-primary" type="submit">
         {withdraw ? "Approve withdrawal" : c ? "Approve change" : "Approve concern"} · Day {desk.day}
+      </button>
+    </form>
+  );
+}
+
+function Evidence({ desk, concern: c, save, target }: EditorProps & { concern: Concern; target: Target }) {
+  const [busy, start] = useTransition();
+  const [result, setResult] = useState<Awaited<ReturnType<typeof suggestEvidence>>>();
+  const [failed, setFailed] = useState(false);
+  const [pick, setPick] = useState<Signal>();
+  function check() {
+    start(async () => {
+      setPick(undefined);
+      setFailed(false);
+      setResult(undefined);
+      try {
+        setResult(await suggestEvidence(target, desk.day, c.root.id, c.last.id));
+      } catch {
+        setFailed(true);
+      }
+    });
+  }
+  return (
+    <div className="grid min-w-0 gap-2">
+      <button type="button" className="btn justify-self-start" disabled={busy} onClick={check}>
+        {busy ? "Checking…" : result ? "Check again" : "Check for evidence"}
+      </button>
+      {failed && (
+        <p role="alert">Couldn’t check evidence. Reload the panel to check the day and latest approval.</p>
+      )}
+      {result && (
+        <p className="text-xs text-muted" role="status">
+          {result.through
+            ? "Through " +
+              result.through +
+              " · Seven days of this character’s coverage and the latest daily change in linked markets. " +
+              (result.signals.length
+                ? "Check the source. Coverage doesn’t establish what they read. A price move doesn’t explain why it moved. Count a shared development once."
+                : "No unused matches. Check the media bubble, stake links and daily readings.")
+            : "Set the film’s timeline anchor or collect its first media coverage to date the evidence."}
+        </p>
+      )}
+      {result?.signals.map((s) => (
+        <div key={s.key} className="rounded-lg bg-panel-2 p-3 grid min-w-0 gap-2">
+          <div className="text-xs text-muted">
+            {s.date} · {s.source}
+          </div>
+          <p className="font-medium">{s.title}</p>
+          <p className="text-xs">{s.reason}</p>
+          <div className="flex items-center flex-wrap gap-3">
+            {s.url && (
+              <a className="text-accent underline" href={s.url} target="_blank" rel="noopener noreferrer">
+                Open source ↗
+              </a>
+            )}
+            <button type="button" className="btn" onClick={() => setPick(pick === s ? undefined : s)}>
+              {pick === s ? "Cancel review" : "Review evidence"}
+            </button>
+          </div>
+          {pick === s && <EvidenceForm signal={s} desk={desk} concern={c} save={save} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function EvidenceForm({
+  signal,
+  desk,
+  concern: c,
+  save,
+}: EditorProps & { concern: Concern; signal: Signal }) {
+  const [action, set] = useState<"reinforce" | "counter" | "">("");
+  const min = action === "counter" ? 0 : c.intensity + 1,
+    max = action === "counter" ? c.intensity - 1 : 100;
+  return (
+    <form
+      className="grid min-w-0 gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!action) return;
+        const data = new FormData(e.currentTarget);
+        save({
+          day: desk.day,
+          action,
+          root: c.root.id,
+          previous: c.last.id,
+          intensity: Number(data.get("intensity")),
+          note: String(data.get("note") ?? ""),
+          evidence: JSON.stringify(signal),
+        });
+      }}
+    >
+      <label>
+        Effect on intensity · currently {c.intensity}
+        <select
+          required
+          className="field"
+          value={action}
+          onChange={(e) => set(e.target.value as typeof action)}
+        >
+          <option value="">Choose the effect</option>
+          {c.intensity < 100 && <option value="reinforce">Reinforces</option>}
+          {c.intensity > 0 && <option value="counter">Counters</option>}
+        </select>
+      </label>
+      {action && (
+        <label>
+          New intensity ({min}–{max})
+          <input key={action} className="field" name="intensity" type="number" min={min} max={max} required />
+        </label>
+      )}
+      <label>
+        What did they take from it?
+        <textarea name="note" className="field" maxLength={200} required />
+      </label>
+      <button className="btn-primary" disabled={!action}>
+        Approve evidence · Day {desk.day}
       </button>
     </form>
   );
@@ -294,6 +415,15 @@ export function Concerns({ project, character, name }: Target & { name: string }
                     <EntryLine key={e.id} entry={e} />
                   ))}
                 </ol>
+                {editable && !resolved && (
+                  <Evidence
+                    key={desk.day + ":" + last.id}
+                    desk={desk}
+                    target={target}
+                    concern={c}
+                    save={load}
+                  />
+                )}
                 {editable && (
                   <details key={last.id}>
                     <summary className="cursor-pointer text-accent">Update or correct</summary>

@@ -65,7 +65,7 @@ async function contracts(db: Db, project: string, localOnly: boolean) {
 export async function openMarkets(project: string) {
   return marketDesk(project, false);
 }
-async function marketDesk(project: string, localOnly: boolean) {
+export async function marketDesk(project: string, localOnly: boolean) {
   const db = await supabaseServer();
   if (!(await directs(db, project))) throw Error("Director required");
   const [markets, clock, cast, beats, links] = await Promise.all([
