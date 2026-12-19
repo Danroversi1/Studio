@@ -14,13 +14,23 @@ select tests.put('fear',public.concern_approve(tests.v('film'),tests.v('a'),1,'o
  p_kind=>'Fear',p_title=>'Safety',p_settle_when=>'Audit',p_fade=>2));
 do $$
 declare p uuid:=tests.v('film'); a uuid:=tests.v('a'); choice jsonb:=jsonb_build_object('mode','trigger','id',tests.v('rule'));
- preview jsonb; saved jsonb;
+ preview jsonb; saved jsonb; opening integer;
 begin
  perform tests.ok(public.emotion_review(p,a,1)#>>'{preview,ds}'='0','no opening recovery');
  preview:=public.emotion_review(p,a,1,choice)->'preview';
+ opening:=(preview->>'stress')::integer;
+ perform tests.ok(public.temperament_save(p,a,1,0,15,5,20,70,'Vigilant')=1,'save before any beat');
+ perform tests.throws(format('select public.temperament_save(%L,%L,1,0,15,5,20,70,%L)',p,a,'Late'),'P0001','stale editor');
+ perform tests.throws(format('select public.emotion_review(%L,%L,1,%L,%L,%L)',p,a,choice,preview,'test'),'P0001','profile edit invalidates preview');
+ preview:=public.emotion_review(p,a,1,choice)->'preview';
+ perform tests.ok((preview->>'stress')::integer=opening and preview->>'baseStress'='15'
+    and preview->>'threshold'='70','resting scores separate from opening');
  perform tests.ok(preview->>'ds'='7' and preview->>'dh'='-7' and preview->>'burden'='4','independent reaction and fear target');
  perform tests.throws(format('select public.emotion_review(%L,%L,1,%L,%L,%L)',p,a,choice,preview-'source','test'),'P0001','reject stale preview');
  saved:=public.emotion_review(p,a,1,choice,preview,'Private reason');
+ perform tests.ok(public.temperament_save(p,a,1,1,10,0,25,65,'Revised')=2,'edit after approval');
+ perform tests.ok(public.emotion_review(p,a,1)#>>'{saved,threshold}'='70'
+   and public.emotion_review(p,a,1)#>>'{profile,threshold}'='65','beat snapshot preserved');
  perform tests.ok(exists(select from public.sim_state_changes where character_id=a and d_stress=7 and note='Director-approved emotional beat'),'generic score');
  perform tests.throws(format('select public.emotion_review(%L,%L,1,%L,%L,%L)',p,a,choice,preview,'test'),'P0001','one approval');
  perform public.emotion_review(p,a,1,jsonb_build_object('mode','withdraw','id',saved->>'id'));
@@ -32,6 +42,8 @@ insert into public.project_members(project_id,user_id,project_role,access_level,
 values(tests.v('film'),tests.v('committer'),'collaborator','commit',now());
 select tests.claims('committer');
 set role authenticated;
+select tests.ok(not exists(select from public.character_temperaments),'private temperament');
+select tests.throws(format('select public.temperament_save(%L,%L,1,2,0,0,20,60,%L)',tests.v('film'),tests.v('a'),'Attempt'),'42501','private edits');
 select tests.ok(not exists(select from public.emotional_beats),'private');
 select tests.throws(format('select public.emotion_review(%L,%L,1)',tests.v('film'),tests.v('a')),'42501','director only');
 reset role;

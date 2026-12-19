@@ -75,7 +75,15 @@ export default async function Dynamics({
         <p>Select a tracked protagonist, antagonist or supporting character.</p>
       ) : review?.data ? (
         <Panel
-          key={current.id + "-" + day + "-" + (review.data.id ?? review.data.preview.revision)}
+          key={
+            current.id +
+            "-" +
+            day +
+            "-" +
+            (review.data.id ?? review.data.preview.revision) +
+            "-" +
+            review.data.profile.version
+          }
           project={projectId}
           initial={review.data}
         />

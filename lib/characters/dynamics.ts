@@ -9,8 +9,6 @@ export type Rule = {
 export type Contact = { id: string; label: string; trust: number; opening: number; reason: string };
 export type Choice = {
   mode: "trigger" | "quiet" | "contact";
-  rate: number;
-  threshold: number;
   id?: string;
   stress?: number;
   happiness?: number;
@@ -34,8 +32,17 @@ export type Beat = {
   busy: boolean;
   voice: string | null;
 };
-export type Review =
-  { preview: Beat; rules: Rule[]; contacts: Contact[] } | { saved: Beat; note: string; id: string };
+export type Temperament = {
+  version: number;
+  stress: number;
+  happiness: number;
+  recovery: number;
+  threshold: number;
+  rationale: string;
+};
+export type Review = { profile: Temperament } & (
+  { preview: Beat; rules: Rule[]; contacts: Contact[] } | { saved: Beat; note: string; id: string }
+);
 
 export function direction({
   stress,

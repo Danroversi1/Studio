@@ -26,7 +26,7 @@ create function public.emotion_review(p_project uuid,p_character uuid,p_day int,
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
  uid uuid; person text; voice text; s int; h int; base_s int; base_h int; raw_s bigint; raw_h bigint;
- ds int:=0; dh int:=0; rate int; threshold int; burden int; prior jsonb;
+ ds int:=0; dh int:=0; rate int; threshold int; burden int; temper public.character_temperaments; profile jsonb;
  rules jsonb; contacts jsonb; fears jsonb; selected jsonb; result jsonb;
  mode text:=coalesce(p_choice->>'mode','quiet'); busy boolean; saved public.emotional_beats; cid uuid;
 begin
@@ -53,25 +53,31 @@ begin
   update public.emotional_beats set withdrawn_at=now(),withdrawn_by=uid where id=saved.id;
   return jsonb_build_object('withdrawn',true);
  end if;
- if saved.id is not null then
-  if p_expected is not null then raise exception 'Already approved'; end if;
-  return jsonb_build_object('saved',saved.detail,'note',saved.note,'id',saved.id,'name',person);
- end if;
- select detail into prior from public.emotional_beats where project_id=p_project and character_id=p_character
- and day<p_day and withdrawn_at is null order by day desc limit 1;
- rate:=coalesce((p_choice->>'rate')::int,(prior->>'rate')::int,20);
- threshold:=coalesce((p_choice->>'threshold')::int,(prior->>'threshold')::int,60);
- if rate not between 0 and 50 or threshold not between 20 and 100 then raise exception 'Invalid settings'; end if;
- select confirmed->>'stress_voice' into voice from public.character_profiles
- where entity_id=p_character and project_id=p_project;
  select start_stress,start_happiness into base_s,base_h from public.sim_char_states
  where character_id=p_character and project_id=p_project for share;
  base_s:=coalesce(base_s,0); base_h:=coalesce(base_h,0);
+ select * into temper from public.character_temperaments
+ where project_id=p_project and character_id=p_character and day<=p_day
+ order by version desc limit 1;
+ rate:=coalesce(temper.recovery,20);
+ threshold:=coalesce(temper.threshold,60);
+ profile:=jsonb_build_object('version',coalesce(temper.version,0),
+   'stress',coalesce(temper.stress,base_s),'happiness',coalesce(temper.happiness,base_h),
+   'recovery',rate,'threshold',threshold,'rationale',coalesce(temper.rationale,''));
+ if saved.id is not null then
+  if p_expected is not null then raise exception 'Already approved'; end if;
+  return jsonb_build_object('saved',saved.detail,'note',saved.note,'id',saved.id,'name',person,'profile',profile);
+ end if;
+ select confirmed->>'stress_voice' into voice from public.character_profiles
+ where entity_id=p_character and project_id=p_project;
  select base_s+coalesce(sum(d_stress),0),base_h+coalesce(sum(d_happiness),0),coalesce(bool_or(day=p_day),false)
  into raw_s,raw_h,busy from public.sim_state_changes
  where project_id=p_project and character_id=p_character and day<=p_day;
  s:=greatest(-100,least(100,raw_s)); h:=greatest(-100,least(100,raw_h));
 
+ -- Only recovery uses the resting scores. The ledger still starts at the opening scores.
+ base_s:=(profile->>'stress')::integer;
+ base_h:=(profile->>'happiness')::integer;
  -- Tonight's carry depends on the two strongest unresolved fears, never on article count.
  with latest as (
   select distinct on(root_id) * from public.character_concerns where character_id=p_character
@@ -126,16 +132,16 @@ begin
  if raw_s<>s or raw_h<>h then ds:=0; dh:=0; busy:=true; end if;
  ds:=greatest(-100,least(100,s+ds))-s; dh:=greatest(-100,least(100,h+dh))-h;
  result:=jsonb_build_object('name',person,'character',p_character,'day',p_day,'mode',mode,'source',selected,'revision',(select count(*) from public.emotional_beats where character_id=p_character and day=p_day),
-  'stress',s,'happiness',h,'baseStress',base_s,'baseHappiness',base_h,'rate',rate,'threshold',threshold,
+  'profileVersion',coalesce(temper.version,0),'stress',s,'happiness',h,'baseStress',base_s,'baseHappiness',base_h,'rate',rate,'threshold',threshold,
   'fears',fears,'burden',burden,'busy',busy,'ds',ds,'dh',dh,'voice',voice);
- if p_expected is null then return jsonb_build_object('preview',result,'rules',rules,'contacts',contacts); end if;
+ if p_expected is null then return jsonb_build_object('preview',result,'profile',profile,'rules',rules,'contacts',contacts); end if;
  if result is distinct from p_expected or busy or (ds=0 and dh=0) then raise exception 'Preview changed or no movement'; end if;
  if nullif(btrim(p_note),'') is null or length(p_note)>400 then raise exception 'Reason required'; end if;
  insert into public.sim_state_changes(project_id,character_id,day,kind,d_stress,d_happiness,note,created_by)
  values(p_project,p_character,p_day,'director',ds,dh,'Director-approved emotional beat',uid) returning id into cid;
  insert into public.emotional_beats(project_id,character_id,day,detail,note,change_id,approved_by)
  values(p_project,p_character,p_day,result,btrim(p_note),cid,uid) returning id into cid;
- return jsonb_build_object('saved',result,'note',btrim(p_note),'id',cid,'name',person);
+ return jsonb_build_object('saved',result,'profile',profile,'note',btrim(p_note),'id',cid,'name',person);
 end $$;
 revoke all on function public.emotion_review(uuid,uuid,int,jsonb,jsonb,text) from public,anon;
 grant execute on function public.emotion_review(uuid,uuid,int,jsonb,jsonb,text) to authenticated;

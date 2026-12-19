@@ -3,7 +3,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { direction, type Beat, type Choice, type Review } from "@/lib/characters/dynamics";
 import { stressLabel, happinessLabel } from "@/lib/sim/rules";
-import { reviewBeat } from "./actions";
+import { reviewBeat, saveTemperament } from "./actions";
 
 function Outcome({ beat: b }: { beat: Beat }) {
   const cue = direction(b);
@@ -55,7 +55,7 @@ export function Panel({ project, initial }: { project: string; initial: Review }
   const router = useRouter();
   const [review, setReview] = useState(initial);
   const b = "saved" in review ? review.saved : review.preview;
-  const [choice, setChoice] = useState<Choice>({ mode: "quiet", rate: b.rate, threshold: b.threshold });
+  const [choice, setChoice] = useState<Choice>({ mode: "quiet" });
   const [fresh, setFresh] = useState(true);
   const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
@@ -93,6 +93,26 @@ export function Panel({ project, initial }: { project: string; initial: Review }
       setMessage("");
     });
   }
+  const profile = review.profile;
+  function save(form: FormData) {
+    start(async () => {
+      const ok = await saveTemperament(project, b.character, b.day, {
+        version: profile.version,
+        stress: Number(form.get("stress")),
+        happiness: Number(form.get("happiness")),
+        threshold: Number(form.get("threshold")),
+        recovery: Number(form.get("recovery")),
+        rationale: String(form.get("rationale") ?? "").trim(),
+      }).catch(() => false);
+      setFresh(false);
+      if (!ok) {
+        setMessage("Couldn’t save temperament. Check the fields and reload for the latest version.");
+        return;
+      }
+      setMessage("Saved. Refreshing the review…");
+      router.refresh();
+    });
+  }
   const ready =
     choice.mode === "quiet" ||
     (!!choice.id && (choice.mode === "contact" || !!choice.stress || !!choice.happiness));
@@ -101,9 +121,63 @@ export function Panel({ project, initial }: { project: string; initial: Review }
       <header>
         <h2 className="display text-3xl">{b.name}</h2>
         <p className="text-sm text-muted">
-          Personal baseline · Stress {b.baseStress} · Happiness {b.baseHappiness}
+          Resting stress {profile.stress} · Happiness {profile.happiness} · Recovery {profile.recovery}% ·
+          Breaking point {profile.threshold}
         </p>
+        {profile.rationale && <p className="mt-2">{profile.rationale}</p>}
       </header>
+      <details className="panel p-4">
+        <summary className="cursor-pointer text-accent">Edit temperament and resilience</summary>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            save(new FormData(event.currentTarget));
+          }}
+        >
+          <fieldset disabled={pending} className="mt-4 grid gap-3">
+            <p className="text-sm text-muted">
+              These private settings guide future previews. Saving resets this draft and preserves opening
+              scores, current scores and approved beats. The breaking point guides rehearsal only.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  ["stress", "Resting stress", -100, 100],
+                  ["happiness", "Resting happiness", -100, 100],
+                  ["recovery", "Quiet-day recovery (%)", 0, 50],
+                  ["threshold", "Breaking point", 20, 100],
+                ] as const
+              ).map(([key, label, min, max]) => (
+                <label key={key} className="grid gap-1">
+                  {label}
+                  <input
+                    className="field"
+                    type="number"
+                    required
+                    name={key}
+                    min={min}
+                    max={max}
+                    defaultValue={profile[key]}
+                  />
+                </label>
+              ))}
+            </div>
+            <label className="grid gap-1">
+              Why does this temperament fit?
+              <textarea
+                className="field"
+                name="rationale"
+                required
+                maxLength={500}
+                defaultValue={profile.rationale}
+              />
+            </label>
+            <button className="btn btn-primary" type="submit">
+              Save temperament for {b.name}
+            </button>
+          </fieldset>
+        </form>
+      </details>
       {"saved" in review ? (
         <>
           <p className="eyebrow">Approved for day {b.day}</p>
@@ -226,31 +300,6 @@ export function Panel({ project, initial }: { project: string; initial: Review }
             <p className="text-sm text-muted">
               Exchanges require an approved relationship entry today, trust of 50 or more and no prior
               transfer. Stress moves up to 10 points toward the partner’s opening score.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="grid gap-2">
-                Quiet-day recovery · {choice.rate}%
-                <input
-                  type="range"
-                  min={0}
-                  max={50}
-                  value={choice.rate}
-                  onChange={(e) => edit({ rate: Number(e.target.value) })}
-                />
-              </label>
-              <label className="grid gap-2">
-                Breaking point · {choice.threshold}
-                <input
-                  type="range"
-                  min={20}
-                  max={100}
-                  value={choice.threshold}
-                  onChange={(e) => edit({ threshold: Number(e.target.value) })}
-                />
-              </label>
-            </div>
-            <p className="text-sm text-muted">
-              Both settings carry forward on approval. The breaking point guides rehearsal only.
             </p>
             {!fresh && (
               <button className="btn btn-primary" disabled={!ready} onClick={() => submit("preview")}>
