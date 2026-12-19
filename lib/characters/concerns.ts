@@ -36,6 +36,7 @@ export type Desk = {
 };
 export type Target = { project: string; character: string };
 export type Decision = {
+  evidence?: string;
   day: number;
   action: Action;
   note: string;
