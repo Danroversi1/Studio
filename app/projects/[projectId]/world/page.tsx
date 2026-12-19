@@ -71,6 +71,7 @@ export default async function WorldPage({ params, searchParams }: {
           <p className="eyebrow">{shell.project.name}</p>
           <h1 className="display text-4xl leading-none sm:text-5xl">World &amp; Time</h1>
           <p className="max-w-2xl text-muted">Where your story lives. When it unfolds. How it moves, day by day.</p>
+          {caps.can_approve_canonical && <Link className="text-accent" prefetch={false} href={`${base}/briefing`}>Daily director briefing →</Link>}
         </header>
         <Flash error={error} notice={notice} />
 
