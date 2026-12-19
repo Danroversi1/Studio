@@ -9,6 +9,18 @@ import { readBackdrop } from "./backdrop-data";
 type Db = ReturnType<typeof supabaseService>;
 type Window = { anchor: string; day: number; through: string };
 
+// Fresh per invocation. Only these aggregate labels go into run metadata.
+// Never include raw values, character identifiers or database error details.
+type ReadStatus = "not_requested" | "skipped_no_window" | "unavailable" | "empty" | "loaded";
+export type ContextReads = {
+  personal_mood: ReadStatus | "skipped_no_tracked_cast" | "partial_failure";
+  society_mood: ReadStatus | "skipped_no_regions" | "skipped_cutoff_changed" | "archive_only" | "archive_only_empty";
+};
+
+export function contextReads(): ContextReads {
+  return { personal_mood: "not_requested", society_mood: "not_requested" };
+}
+
 // The general timeline falls back to today for films without coverage. A mood
 // requires a real anchor and the same open day as the proposal or reassessment.
 export async function moodWindow(
@@ -43,16 +55,36 @@ export async function moodWindow(
 
 // Reuse the cast comparison's dated observations, expiry, revision checks and
 // published releases. Send only the public summary, never raw poll text.
-export async function proposalSociety(db: Db, project: string, window: Window | null) {
-  if (!window) return [];
+export async function proposalSociety(
+  db: Db,
+  project: string,
+  window: Window | null,
+  reads: ContextReads = contextReads(),
+) {
+  if (!window) {
+    reads.society_mood = "skipped_no_window";
+    return [];
+  }
   try {
     const frame = await readBackdrop(db, project, window.day);
-    if (!frame || frame.through !== window.through) return [];
-    return frame.signals
+    if (!frame || frame.through !== window.through) {
+      reads.society_mood = "skipped_cutoff_changed";
+      return [];
+    }
+    if (!frame.regions.length) {
+      reads.society_mood = "skipped_no_regions";
+      return [];
+    }
+    const signals = frame.signals
       .filter((s) => s.sources.length && (s.level || s.trend))
       .map(({ region, theme, level, trend }) => ({ region, theme, level, trend, through: frame.through }));
+    reads.society_mood = frame.archiveOnly
+      ? signals.length ? "archive_only" : "archive_only_empty"
+      : signals.length ? "loaded" : "empty";
+    return signals;
   } catch {
     // An unavailable survey does not prevent proposing the day.
+    reads.society_mood = "unavailable";
     return [];
   }
 }
@@ -64,9 +96,13 @@ export async function proposalMoods(
   project: string,
   window: Window | null,
   cast: { id: string; metadata: Record<string, unknown> | null }[],
+  reads: ContextReads = contextReads(),
 ) {
   const mood = new Map<string, number>();
-  if (!window) return mood;
+  if (!window) {
+    reads.personal_mood = "skipped_no_window";
+    return mood;
+  }
   const groups = new Map<string, string[]>();
   for (const person of cast) {
     const role = roleOf(person.metadata);
@@ -77,6 +113,11 @@ export async function proposalMoods(
     ids.push(person.id);
     groups.set(through, ids);
   }
+  if (!groups.size) {
+    reads.personal_mood = "skipped_no_tracked_cast";
+    return mood;
+  }
+  let failures = 0;
   await Promise.all(
     [...groups].map(async ([through, ids]) => {
       const until = realDateOf(2, through) + "T00:00:00Z";
@@ -96,16 +137,24 @@ export async function proposalMoods(
             .order("day", { ascending: false })
             .order("character_id")
             .range(from, from + 499);
-          if (error || !data) return;
+          if (error || !data) {
+            failures++;
+            return;
+          }
           for (const m of data)
             if (remaining.delete(m.character_id)) mood.set(m.character_id, Number(m.override ?? m.score));
           if (data.length < 500) return;
         }
       } catch {
         // Optional personal mood never blocks the simulation.
-        return;
+        failures++;
       }
     }),
   );
+  // Keep successes from other cutoffs or earlier pages and distinguish
+  // a clean empty query from one that could not finish.
+  reads.personal_mood = failures
+    ? failures < groups.size || mood.size ? "partial_failure" : "unavailable"
+    : mood.size ? "loaded" : "empty";
   return mood;
 }

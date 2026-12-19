@@ -5,7 +5,7 @@
 import { anthropicClient } from "../ai/client";
 import { costUsd, type Usage } from "../ai/pricing";
 import { supabaseService } from "../supabase/server";
-import { moodWindow, proposalMoods, proposalSociety } from "../society/proposal-context";
+import { contextReads, moodWindow, proposalMoods, proposalSociety, type ContextReads } from "../society/proposal-context";
 import { friendlyError } from "../errors";
 import type { LinkRule } from "../knowledge/eligibility";
 import { byRole, roleOf } from "../characters/roles";
@@ -73,7 +73,7 @@ type Db = ReturnType<typeof supabaseService>;
 
 interface CharCtx { id: string; name: string; role: string | null; summary: string; profile: Record<string, string>; stress: number; happiness: number; mood: number | null }
 
-async function characterContext(db: Db, projectId: string, window: Awaited<ReturnType<typeof moodWindow>>): Promise<CharCtx[]> {
+async function characterContext(db: Db, projectId: string, window: Awaited<ReturnType<typeof moodWindow>>, reads: ContextReads): Promise<CharCtx[]> {
   const { data: ents } = await db.from("entities").select("id, name, metadata, current_version_id").eq("project_id", projectId).eq("kind", "character")
     .is("archived_at", null).neq("status", "archived");
   const rows = (ents ?? []) as { id: string; name: string; metadata: Record<string, unknown> | null }[];
@@ -84,7 +84,7 @@ async function characterContext(db: Db, projectId: string, window: Awaited<Retur
     db.from("character_profiles").select("entity_id, confirmed").in("entity_id", ids),
     db.from("sim_char_states").select("character_id, start_stress, start_happiness").in("character_id", ids),
     db.from("sim_state_changes").select("character_id, d_stress, d_happiness").in("character_id", ids),
-    proposalMoods(db, projectId, window, rows),
+    proposalMoods(db, projectId, window, rows, reads),
   ]);
   const summary = new Map<string, string>();
   for (const v of (vers ?? []) as { entity_id: string; content: { summary?: string } | null }[]) if (!summary.has(v.entity_id)) summary.set(v.entity_id, String(v.content?.summary ?? ""));
@@ -229,11 +229,12 @@ export async function advanceDay(input: { projectId: string; trigger: "manual" |
     if (tl.worldDay !== run.day || s.clock_day + 1 !== run.day) throw Error("Story day changed");
     const since = coverageWindow(tl).from + "T00:00:00Z";
     const window = await moodWindow(db, input.projectId, s, run.day, tl);
-    const chars = await characterContext(db, input.projectId, window);
+    const reads = contextReads();
+    const chars = await characterContext(db, input.projectId, window, reads);
     const mat = await material(db, input.projectId, chars, storyDate, tl);
     const past = await history(db, input.projectId);
     const inputs = { story_date: storyDate, since, item_ids: mat.material.map((m) => ({ id: m.id, version: m.version })), characters: chars.map((c) => c.id),
-      rules: rules.map((r) => ({ id: r.id, version: r.version })), stale_sources: mat.stale };
+      rules: rules.map((r) => ({ id: r.id, version: r.version })), stale_sources: mat.stale, context_reads: reads };
     if (run.remaining <= 0 || !chars.length) {
       const note = !chars.length ? "No characters yet: add them in your Story's Cast." : "This day already has its events.";
       await db.rpc("sim_run_complete", { p_run: run.run_id, p_events: [], p_inputs: inputs, p_note: note, p_usage: {}, p_cost_usd: 0, p_model: SIM_MODEL });
@@ -242,7 +243,7 @@ export async function advanceDay(input: { projectId: string; trigger: "manual" |
     const data = {
       fictional_day: run.day, fictional_date: storyDate ?? "not set", max_events: run.remaining,
       story_so_far: past, characters: charsFor(chars, rules), rules: rulesFor(rules, chars),
-      society_mood: await proposalSociety(db, input.projectId, window),
+      society_mood: await proposalSociety(db, input.projectId, window, reads),
       knowledge_timeline: timelineFor(tl, chars),
       world_material: mat.material.map((m) => ({ id: m.id, title: m.title, outlet: m.source, published: m.published_at?.slice(0, 10) ?? "unknown",
         excerpt: mat.facts.get(m.id)?.content ?? "", who_can_encounter: (mat.access[m.id] ?? []).map((id) => chars.find((c) => c.id === id)?.name).filter(Boolean) })),
@@ -293,7 +294,11 @@ export async function reassessEvent(input: { projectId: string; eventId: string;
     const tl = await loadTimeline(db, input.projectId);
     if (ev?.day !== tl.worldDay || s.clock_day + 1 !== tl.worldDay) throw Error("Story day changed");
     const window = await moodWindow(db, input.projectId, s, ev.day, tl);
-    const chars = await characterContext(db, input.projectId, window);
+    const reads = contextReads();
+    const chars = await characterContext(db, input.projectId, window, reads);
+    // Reassessment has no sim_runs input record and never requests public
+    // surveys. Keep the labels out of the event, prompt and billing metadata.
+    if (reads.personal_mood !== "loaded") console.info("[simulation_reassess] context_reads", reads);
     const mat = await material(db, input.projectId, chars, storyDate, tl, ids);
     const given = mat.material.filter((m) => ids.includes(m.id));
     const res = await anthropicClient().messages.create({
