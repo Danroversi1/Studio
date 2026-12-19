@@ -1,8 +1,9 @@
-import { privateAngle } from "../../lib/ticker/observatory";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
   classify,
+  privateAngle,
+  enabledExercise,
   compare,
   measure,
   watch,
@@ -140,4 +141,30 @@ test("shared fear can drive opposing private choices without changing the shared
   assert.match(a, /rival/);
   assert.match(b, /stop/);
   assert.ok(!rehearsal("race", false).includes(a) && !rehearsal("race", false).includes(b));
+});
+
+test("saved topic overrides wording and explicit exclusion survives refresh", () => {
+  const saved = { series_id: m.id, question: m.question, deadline: m.deadline, topic: "other" as const };
+  assert.equal(watch(desk, [], through, [saved])[0].topic, "other");
+  assert.equal(watch(desk, [], through, [{ ...saved, series_id: "different" }])[0].topic, "claim");
+  const [assigned] = watch(desk, [], through, [{ ...saved, topic: "review" }]);
+  assert.equal(assigned.topic, "review");
+  assert.equal(assigned.suggested, "claim");
+});
+test("changed question or deadline suppresses even a valid auto suggestion until reviewed", () => {
+  for (const delta of [{ question: "Original?" }, { deadline: "2029" }]) {
+    const [r] = watch(desk, [], through, [
+      { series_id: m.id, question: m.question, deadline: m.deadline, topic: "claim", ...delta },
+    ]);
+    assert.equal(r.stale, true);
+    assert.equal(r.topic, "other");
+  }
+});
+
+test("a saved rehearsal link cannot revive an exercise disabled for this film", () => {
+  assert.equal(enabledExercise(["control"], "race"), undefined);
+  assert.equal(enabledExercise(undefined, "race"), undefined);
+  assert.equal(enabledExercise([], "race"), undefined);
+  assert.equal(enabledExercise(["race"], ["race", "control"]), undefined);
+  assert.equal(enabledExercise(["race"], "race"), "race");
 });

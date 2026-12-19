@@ -1,4 +1,5 @@
 "use client";
+import { TopicSetting } from "./observatory-settings";
 import Link from "next/link";
 import { useState } from "react";
 import { realDateOf } from "@/lib/knowledge/timeline";
@@ -8,16 +9,21 @@ import {
   prompts,
   privateAngle,
   rehearsal,
-  themes,
   topics,
-  type Topic,
   type Measured,
   type Watch,
   type Theme,
 } from "@/lib/ticker/observatory";
 import { relations } from "@/lib/ticker/market-stakes";
 
-type Data = { day: number; story: string | null; through: string; rows: Watch[] };
+type Data = {
+  enabled: Theme[];
+  version: number;
+  day: number;
+  story: string | null;
+  through: string;
+  rows: Watch[];
+};
 const price = (n: number | undefined) => (n == null ? "—" : n + "%");
 const change = (n: number | null) =>
   n == null ? "Missing reading" : n === 0 ? "Flat" : (n > 0 ? "+" : "") + n + " pp";
@@ -183,9 +189,9 @@ function Panel({ project, result }: { project: string; result: ReturnType<typeof
 }
 export function Observatory({ project, data }: { project: string; data: Data }) {
   const [days, setDays] = useState<1 | 7>(1);
-  const [changes, setChanges] = useState<Record<string, Topic>>({});
-  const rows = data.rows.map((r) => measure({ ...r, topic: changes[r.id] ?? r.topic }, data.through, days));
-  const results = themes.map((t) => compare(t, rows)).sort((a, b) => b.signal - a.signal);
+
+  const rows = data.rows.map((r) => measure(r, data.through, days));
+  const results = data.enabled.map((t) => compare(t, rows)).sort((a, b) => b.signal - a.signal);
   const ready = rows.filter((r) => r.delta !== null).length;
   const signals = results.filter((r) => r.signal >= 1).length;
   return (
@@ -213,7 +219,7 @@ export function Observatory({ project, data }: { project: string; data: Data }) 
         </div>
         <div className="flex gap-x-8 gap-y-2 flex-wrap border-y border-line py-3 text-sm">
           <strong>
-            {signals} of {themes.length} patterns active
+            {signals} of {data.enabled.length} patterns active
           </strong>
           <span>
             {ready} of {rows.length} markets comparable
@@ -231,15 +237,13 @@ export function Observatory({ project, data }: { project: string; data: Data }) 
       {!rows.length ? (
         <p>Follow a market in the Ticker library to begin.</p>
       ) : (
-        results.map((r) => (
-          <Panel key={r.theme + days + JSON.stringify(changes)} result={r} project={project} />
-        ))
+        results.map((r) => <Panel key={r.theme + days + ":" + data.version} result={r} project={project} />)
       )}
       <section className="panel p-4 space-y-3" id="watchlist">
         <h2 className="display text-2xl">Watchlist</h2>
         <p className="help">
-          Topics are suggestions based on the question. Adjust them for this visit. Reload to reset and fetch
-          fresh readings. Paused and past-date markets are omitted.
+          Save a topic to use it across visits for this film. Choose Auto and save to restore the suggestion.
+          Paused and past-date markets are omitted.
         </p>
         {rows.map((row) => (
           <div
@@ -252,18 +256,7 @@ export function Observatory({ project, data }: { project: string; data: Data }) 
             <span className="tabular-nums">
               {price(row.before)} → {price(row.after)}
             </span>
-            <select
-              className="field"
-              aria-label={"Topic for " + row.question}
-              value={row.topic}
-              onChange={(e) => setChanges({ ...changes, [row.id]: e.target.value as Topic })}
-            >
-              {Object.entries(topics).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
+            <TopicSetting row={row} version={data.version} project={project} />
           </div>
         ))}
       </section>

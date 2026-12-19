@@ -1,4 +1,6 @@
 "use server";
+import { revalidatePath } from "next/cache";
+import { observatorySettings } from "@/lib/ticker/observatory-settings";
 import { watch } from "@/lib/ticker/observatory";
 import { groupsFor, reading } from "@/lib/ticker/appraisal";
 import { roleOf } from "@/lib/characters/roles";
@@ -212,6 +214,9 @@ export async function previewReactions(project: string, day: number) {
 
 // The director sees current market research independently of the film's story clock.
 export async function openObservatory(project: string) {
+  const settings = await observatorySettings(project);
+  if (!settings) throw Error("Settings unavailable");
+  if (!settings.enabled.length) return null;
   const desk = await marketDesk(project, true);
   const db = await supabaseServer();
   const today = new Date().toISOString().slice(0, 10);
@@ -247,6 +252,38 @@ export async function openObservatory(project: string) {
     day: desk.day,
     story: anchor ? realDateOf(desk.day, anchor) : null,
     through,
-    rows: watch(desk, points.data, through),
+    enabled: settings.enabled,
+    version: settings.version,
+    rows: watch(desk, points.data, through, settings.saved),
   };
+}
+
+export async function saveObservatory(
+  project: string,
+  version: number,
+  change: { themes: string[] } | { series: string; question: string; deadline: string; topic: string },
+) {
+  const db = await supabaseServer();
+  if (!(await directs(db, project))) return "Director required.";
+  const { error } = await db.rpc("observatory_save", {
+    p_project: project,
+    p_version: version,
+    p_themes: "themes" in change ? change.themes : null,
+    ...("series" in change
+      ? {
+          p_series: change.series,
+          p_topic: change.topic,
+          p_question: change.question,
+          p_deadline: change.deadline,
+        }
+      : {}),
+  });
+  if (error)
+    return ["Settings changed", "Market changed"].includes(error.message)
+      ? "Settings or market terms changed. Reload before saving."
+      : "Couldn’t save. Check your director access and reload.";
+  revalidatePath(`/projects/${project}/ticker`);
+  revalidatePath(`/projects/${project}/ticker/observatory`);
+  revalidatePath(`/projects/${project}/connections/relationships`);
+  return null;
 }

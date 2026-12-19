@@ -12,7 +12,7 @@ export const topics = {
   other: "Outside comparisons",
 };
 export type Topic = keyof typeof topics;
-// Suggest a topic only. The director can change it for this session.
+// Suggest a topic only. A saved assignment takes precedence.
 // An announcement, an external assessment and an incident have different meanings.
 export function classify(question: string): Topic {
   const q = question.toLowerCase();
@@ -60,10 +60,16 @@ export type Theme = keyof typeof prompts;
 export const themes = Object.keys(prompts) as Theme[];
 type Desk = { markets: Contract[]; links: LinkRow[]; stakes: Stake[]; day: number };
 export type Sample = Point & { series_id: string };
-export function watch(desk: Desk, points: Sample[], through: string) {
+export type SavedTopic = { series_id: string; question: string; deadline: string; topic: Topic };
+export function watch(desk: Desk, points: Sample[], through: string, saved: SavedTopic[] = []) {
   return desk.markets
     .filter((m) => m.local && !m.paused && (!m.deadline || m.deadline.slice(0, 10) >= through))
     .map((m) => {
+      const assignment = saved.find((s) => s.series_id === m.id);
+      const stale =
+        !!assignment && (assignment.question !== m.question || assignment.deadline !== m.deadline);
+      const suggested = classify(m.question);
+      const topic: Topic = stale ? "other" : (assignment?.topic ?? suggested);
       const interests = desk.links.flatMap((l) => {
         const s = desk.stakes.find((x) => x.id === l.stake_id);
         if (!s || !currentLink(l, m, s, desk.day) || !Number.isFinite(s.weight) || Math.abs(s.weight) > 100)
@@ -84,7 +90,10 @@ export function watch(desk: Desk, points: Sample[], through: string) {
         url: m.url,
         adapter: m.adapter,
         deadline: m.deadline,
-        topic: classify(m.question),
+        topic,
+        suggested,
+        saved: assignment?.topic,
+        stale,
         interests,
         values: values.map(({ day, value }) => ({ day, value })),
       };
@@ -124,6 +133,9 @@ export function compare(theme: Theme, rows: Measured[]) {
   return { theme, left, right, pairs, signal: pairs[0]?.strength ?? -1 };
 }
 
+export function enabledExercise(enabled: Theme[] | undefined, requested: unknown) {
+  return enabled?.find((t) => t === requested);
+}
 export function rehearsal(theme: Theme, reverse: boolean) {
   return reverse ? prompts[theme].reverse : prompts[theme].cue;
 }

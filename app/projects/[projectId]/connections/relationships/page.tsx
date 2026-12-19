@@ -1,4 +1,5 @@
-import { themes, rehearsal } from "@/lib/ticker/observatory";
+import { observatorySettings } from "@/lib/ticker/observatory-settings";
+import { enabledExercise, rehearsal } from "@/lib/ticker/observatory";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Relationships } from "@/components/characters/relationships";
@@ -18,7 +19,8 @@ export default async function RelationshipPage({
   if (!shell?.caps.can_edit) notFound();
   const { characters } = await getConnectContext(projectId);
   const q = await searchParams;
-  const exercise = shell.caps.can_approve_canonical && themes.find((t) => t === q.exercise);
+  const config = shell.caps.can_approve_canonical && q.exercise ? await observatorySettings(projectId) : null;
+  const exercise = enabledExercise(config?.enabled, q.exercise);
   const first = characters.find((c) => c.id === q.first);
   const second = characters.find((c) => c.id === q.second && c.id !== first?.id);
   const initial = exercise

@@ -7,7 +7,8 @@ export default async function ObservatoryPage({ params }: { params: Promise<{ pr
   const { projectId } = await params;
   const shell = await getProjectShell(projectId);
   if (!shell?.caps.member || !shell.caps.can_review || !shell.caps.can_approve_canonical) notFound();
-  const data = await openObservatory(projectId).catch(() => null);
+  const data = await openObservatory(projectId).catch(() => undefined);
+  if (data === null) notFound();
   return (
     <main className="mx-auto max-w-6xl space-y-5">
       <Link className="link-accent" href={`/projects/${projectId}/ticker`}>
