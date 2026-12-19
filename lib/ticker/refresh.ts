@@ -3,7 +3,7 @@
 // keeps its earlier readings, is recorded with the reason, and doesn't stop the others.
 import { supabaseService } from "../supabase/server";
 import { FetchError, fetchPublic } from "../knowledge/fetch";
-import { kalshiTopic, parseEvents, parseHistory, parseHn, parseKalshiEvents, parseKalshiHistory, parseMarket, parseNpm, parsePypi, pickKalshiSeries, readKalshiMarket, URLS, type Adapter, type Market, type MarketSource, type Point } from "./sources";
+import { kalshiTopic, parseEvents, parseHistory, parseWindowHistory, parseHn, parseKalshiEvents, parseKalshiHistory, parseMarket, parseNpm, parsePypi, pickKalshiSeries, readKalshiMarket, URLS, type Adapter, type Market, type MarketSource, type Point } from "./sources";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -153,4 +153,14 @@ export async function kalshiMarket(ticker: string): Promise<Market | null> {
 export async function lookupMarket(slug: string, source: MarketSource = "polymarket"): Promise<Market | null> {
   if (source === "kalshi") return kalshiMarket(slug);
   return parseMarket(await getJson(URLS.market(slug)));
+}
+
+// Explicit historical windows, independent of the regular daily refresh.
+export async function historicalReadings(m: Market, start:string,end:string){
+ const from=Date.parse(start)/1000,to=Date.parse(end)/1000;
+ if(!Number.isFinite(from+to)||to<=from||to-from>7*86400)throw Error("Invalid history window");
+ if(m.source==="kalshi")return parseKalshiHistory(await getJson(URLS.kalshiHistory(m.token,m.slug,from,to)));
+ const url=new URL("https://data-api.polymarket.com/v2/prices-history");
+ url.search=new URLSearchParams({token_id:m.token,start:String(from),end:String(to)}).toString();
+ return parseWindowHistory(await getJson(url.href),from,to);
 }
