@@ -24,6 +24,7 @@ export default async function TickerPage({ params }: { params: Promise<{ project
         <p className="eyebrow">{shell.project.name}</p>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h1 className="display text-4xl leading-none sm:text-5xl">Ticker</h1>
+          {shell.caps.can_approve_canonical && <Link href={`/projects/${projectId}/ticker/observatory`} className="btn-primary min-h-9 sm:ml-auto">Open Observatory</Link>}
           <Link href={`/projects/${projectId}/ticker/grid`} className="btn min-h-9">Open the grid workshop</Link>
         </div>
         <p className="max-w-3xl text-muted">

@@ -1,4 +1,5 @@
 "use server";
+import { watch } from "@/lib/ticker/observatory";
 import { groupsFor, reading } from "@/lib/ticker/appraisal";
 import { roleOf } from "@/lib/characters/roles";
 import { realDateOf } from "@/lib/knowledge/timeline";
@@ -20,11 +21,12 @@ async function directs(db: Db, project: string) {
   return !caps.error && caps.data?.can_approve_canonical === true;
 }
 
-async function contracts(db: Db, project: string) {
+async function contracts(db: Db, project: string, localOnly: boolean) {
   const films = await db.from("projects").select("id,name").neq("status", "deleted").order("name");
   if (films.error) throw Error("Films unavailable");
   const rows = await Promise.all(
     films.data.map(async (f) => {
+      if (localOnly && f.id !== project) return [];
       if (!(await directs(db, f.id))) return [];
       const result = await db
         .from("ticker_series")
@@ -59,10 +61,13 @@ async function contracts(db: Db, project: string) {
 }
 
 export async function openMarkets(project: string) {
+  return marketDesk(project, false);
+}
+async function marketDesk(project: string, localOnly: boolean) {
   const db = await supabaseServer();
   if (!(await directs(db, project))) throw Error("Director required");
   const [markets, clock, cast, beats, links] = await Promise.all([
-    contracts(db, project),
+    contracts(db, project, localOnly),
     db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle(),
     db
       .from("entities")
@@ -112,7 +117,7 @@ export async function openMarkets(project: string) {
 export async function followMarket(project: string, id: string) {
   const db = await supabaseServer();
   if (!(await directs(db, project))) throw Error("Director required");
-  const source = (await contracts(db, project)).find((m) => m.id === id && !m.local);
+  const source = (await contracts(db, project, false)).find((m) => m.id === id && !m.local);
   if (!source) throw Error("Reopen library");
   // Fetch the public contract afresh. No film-private metadata or posts are copied.
   return addTickerNumber({ projectId: project, adapter: source.adapter, ref: source.ref });
@@ -203,4 +208,45 @@ export async function previewReactions(project: string, day: number) {
       g.inputs,
     ),
   }));
+}
+
+// The director sees current market research independently of the film's story clock.
+export async function openObservatory(project: string) {
+  const desk = await marketDesk(project, true);
+  const db = await supabaseServer();
+  const today = new Date().toISOString().slice(0, 10);
+  const ids = desk.markets.filter((m) => m.local && !m.paused).map((m) => m.id);
+  const [clock, first, points] = await Promise.all([
+    db.from("sim_settings").select("buffer_anchor").eq("project_id", project).maybeSingle(),
+    db
+      .from("bubble_snapshots")
+      .select("run_date,entities!inner(project_id)")
+      .eq("entities.project_id", project)
+      .order("run_date")
+      .limit(1)
+      .maybeSingle(),
+    ids.length
+      ? db
+          .from("ticker_points")
+          .select("series_id,day,value")
+          .eq("project_id", project)
+          .in("series_id", ids)
+          .gte("day", realDateOf(-7, today))
+          .lte("day", today)
+      : { data: [], error: null },
+  ]);
+  if (clock.error || first.error || points.error || points.data.length >= 1000)
+    throw Error("Observatory unavailable");
+  const anchor = clock.data?.buffer_anchor ?? first.data?.run_date;
+  const yesterday = realDateOf(0, today);
+  const through =
+    points.data.some((p) => p.day === today) || !points.data.some((p) => p.day === yesterday)
+      ? today
+      : yesterday;
+  return {
+    day: desk.day,
+    story: anchor ? realDateOf(desk.day, anchor) : null,
+    through,
+    rows: watch(desk, points.data, through),
+  };
 }

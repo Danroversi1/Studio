@@ -14,11 +14,17 @@ import {
   type Relationship,
 } from "@/lib/characters/relationships";
 import { isTracked } from "@/lib/sim/rules";
-type Props = { project: string; people: Person[]; approve: boolean; ready: boolean };
+type Props = {
+  initial?: { cue: string; first: string; second: string };
+  project: string;
+  people: Person[];
+  approve: boolean;
+  ready: boolean;
+};
 const signed = (n: number) => (n > 0 ? "+" + n : String(n));
 export function Relationships(p: Props) {
-  const [left, setLeft] = useState(""),
-    [right, setRight] = useState("");
+  const [left, setLeft] = useState(p.initial?.first ?? ""),
+    [right, setRight] = useState(p.initial?.second ?? "");
   const [data, setData] = useState<{ today: number; rows: Relationship[] }>();
   const [busy, start] = useTransition(),
     [error, setError] = useState("");
@@ -27,10 +33,18 @@ export function Relationships(p: Props) {
   if (p.people.length < 2) return null;
   return (
     <details open className="panel p-5 space-y-4">
-      <summary className="cursor-pointer text-lg font-medium">Relationships · Rehearse a confrontation</summary>
+      <summary className="cursor-pointer text-lg font-medium">
+        Relationships · Rehearse a confrontation
+      </summary>
       <p className="text-sm text-muted">
         Choose two people. Each has a separate view of the other. The first person opens the scene.
       </p>
+      {p.initial && (
+        <p className="bg-accent-soft p-3 text-sm">
+          Observatory · Hypothetical exercise. Open the pair to review this shared cue before improvising.{" "}
+          {p.initial.cue}
+        </p>
+      )}
       <fieldset className="flex items-end gap-3 flex-wrap" disabled={busy}>
         {["First speaker", "Scene partner"].map((label, i) => (
           <label className="text-xs text-muted flex-1 min-w-40" key={label}>
@@ -95,9 +109,9 @@ type PairProps = Props & {
   pending: boolean;
   start: ReturnType<typeof useTransition>[1];
 };
-function PairRoom({ project, a, b, approve, ready, data, setData, pending, start }: PairProps) {
+function PairRoom({ initial, project, a, b, approve, ready, data, setData, pending, start }: PairProps) {
   const [day, setDay] = useState(data.today),
-    [premise, setPremise] = useState("");
+    [premise, setPremise] = useState(initial?.cue ?? "");
   const [lines, setLines] = useState<Exchange[]>([]),
     [status, setStatus] = useState("");
   const [takeNumber, newTake] = useState(0);
@@ -202,7 +216,9 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
                   onSubmit={(e) => {
                     e.preventDefault();
                     const form = new FormData(e.currentTarget);
-                    const ratings = Object.fromEntries(dimensions.map((k) => [k, Number(form.get(k))])) as Ratings;
+                    const ratings = Object.fromEntries(
+                      dimensions.map((k) => [k, Number(form.get(k))]),
+                    ) as Ratings;
                     const note = String(form.get("reason") ?? "").trim();
                     if (!note) return setStatus("Give a reason before approving.");
                     start(async () => {
@@ -234,9 +250,9 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
                   }}
                 >
                   <p className="text-xs text-muted">
-                    0 = none · 100 = strongest. Only this direction changes. Approval records a dated entry and
-                    clears the take. To correct scores, record a new entry. Only a manual director adjustment can
-                    reverse an approved stress change.
+                    0 = none · 100 = strongest. Only this direction changes. Approval records a dated entry
+                    and clears the take. To correct scores, record a new entry. Only a manual director
+                    adjustment can reverse an approved stress change.
                   </p>
                   {dimensions.map((k) => (
                     <label key={k} className="flex justify-between items-center capitalize">
@@ -254,8 +270,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
                   ))}
                   {take && day === data.today && isTracked(who.role) && (
                     <label className="block text-xs text-muted">
-                      Also change {who.name}’s stress by −10 to +10. Suggested {signed(take.stress)}. Leave at 0 to
-                      keep current stress.
+                      Also change {who.name}’s stress by −10 to +10. Suggested {signed(take.stress)}. Leave at
+                      0 to keep current stress.
                       <input
                         type="number"
                         className="field w-full"
@@ -305,7 +321,8 @@ function PairRoom({ project, a, b, approve, ready, data, setData, pending, start
             .map((r) => (
               <li key={r.id} className="border-t border-line py-2">
                 <strong>
-                  Day {r.day} · {r.speaker === a.id ? a.name : b.name} → {r.speaker === a.id ? b.name : a.name}
+                  Day {r.day} · {r.speaker === a.id ? a.name : b.name} →{" "}
+                  {r.speaker === a.id ? b.name : a.name}
                 </strong>{" "}
                 · {r.reason}
                 <p className="text-xs text-muted">
