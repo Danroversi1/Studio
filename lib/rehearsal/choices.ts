@@ -42,7 +42,14 @@ export function storyChoices(run: Run, actors: Pick<Actor, "id" | "name">[]) {
   // by new evidence. A fading concern alone creates no obligation.
   const turns = new Map<string, Choice>();
   for (const step of run.steps) {
-    if (step.turn?.kind !== "redirect" || !step.goal || !step.cue || inScene.has(step) || step.crossing)
+    if (
+      step.turn?.kind !== "redirect" ||
+      !step.turn.cueChangedAim ||
+      !step.goal ||
+      !step.cue ||
+      inScene.has(step) ||
+      step.crossing
+    )
       continue;
     const previous = steps.get(step.day - 1 + "/" + step.actor);
     if (!previous?.goal || ![previous.goal.concern, step.goal.concern].includes(step.cue.concern)) continue;
@@ -55,10 +62,7 @@ export function storyChoices(run: Run, actors: Pick<Actor, "id" | "name">[]) {
     const choice: Choice = {
       day: step.day,
       actor: step.actor,
-      question:
-        "Does " +
-        names.get(step.actor) +
-        " put the original plan on hold or finish it first?",
+      question: "Does " + names.get(step.actor) + " put the original plan on hold or finish it first?",
       stakes: [...stakes(previous), ...stakes(step)],
       followUps: [],
     };
@@ -79,5 +83,21 @@ export function storyChoices(run: Run, actors: Pick<Actor, "id" | "name">[]) {
     });
   }
   choices.sort((a, b) => a.day - b.day);
-  return { shortlist: choices.slice(0, SHORTLIST), more: choices.slice(SHORTLIST) };
+  if (choices.length <= SHORTLIST) return { shortlist: choices, more: [] };
+
+  // Only evidence at the opening can earn a place. A late repeat cannot
+  // promote a minor early meeting. Keep chronological order within each list.
+  const ranked = choices.map((choice) => {
+    const opening = [steps.get(choice.day + "/" + choice.actor)!];
+    if (choice.scene) opening.push(steps.get(choice.day + "/" + choice.scene.right)!);
+    return {
+      choice,
+      crossing: Number(opening.some((s) => s.crossing)),
+      intensity: Math.max(...opening.map((s) => s.goal!.intensity)),
+      surprises: choice.scene?.readings.filter((r) => r.expected !== r.observed).length ?? 0,
+    };
+  });
+  ranked.sort((a, b) => b.crossing - a.crossing || b.intensity - a.intensity || b.surprises - a.surprises);
+  const selected = new Set(ranked.slice(0, SHORTLIST).map((r) => r.choice));
+  return { shortlist: choices.filter((c) => selected.has(c)), more: choices.filter((c) => !selected.has(c)) };
 }

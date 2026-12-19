@@ -114,3 +114,31 @@ test("Only five invitations are visible by default, and the rest remain availabl
   );
   assert.deepEqual(before, storyChoices(run(prepare(...cast.reverse())), cast));
 });
+
+test("A stronger late choice can displace an early one without losing chronological order", () => {
+  const cast = Array.from("ABCDEFG").map((id, i) => {
+    const a = person(id);
+    a.rate = 100;
+    a.restStress = 65;
+    a.concerns[0].intensity = i === 5 ? 99 : 40 + i;
+    return a;
+  });
+  const trial = run(prepare(...cast));
+  // The later actor is already in the timeline. Change only the day of their crossing.
+  for (const s of trial.steps) if (s.actor === "F") s.crossing = s.day === 24;
+  const { shortlist, more } = storyChoices(trial, cast);
+  assert.deepEqual(
+    shortlist.map((c) => [c.actor, c.day]),
+    [
+      ["C", 4],
+      ["D", 4],
+      ["E", 4],
+      ["G", 4],
+      ["F", 24],
+    ],
+  );
+  assert.deepEqual(
+    more.map((c) => c.actor),
+    ["A", "B"],
+  );
+});

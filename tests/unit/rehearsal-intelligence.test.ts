@@ -135,6 +135,37 @@ test("A private conflict between active objectives gives one choice, and going b
   assert.equal(r.scenes.length, 0);
 });
 
+test("A signal that leaves today’s priority unchanged cannot create a new choice", () => {
+  const a = actor("Ada", "Keep the original plan", "Aspiration");
+  a.concerns[0].fade = 5;
+  a.concerns.push({ ...a.concerns[0], id: "other", title: "Meet the deadline", intensity: 74, fade: 0 });
+  const seed = setup(a);
+  const baseline = run(seed);
+  // Day 2 priority is 70 + 2 for persistence. A half-point move in favor
+  // of the old plan raises it to 73, still behind the competing 74.
+  expose(seed, a, 2, { movement: 0.5 });
+  const r = run(seed);
+  assert.equal(r.steps[1].goal?.concern, "other");
+  assert.equal(r.steps[1].goal?.concern, baseline.steps[1].goal?.concern);
+  assert.equal(r.steps[1].turn?.why, baseline.steps[1].turn?.why);
+  assert.equal(storyChoices(r, [a]).shortlist.length, 0);
+});
+
+test("A reversal above the breaking point changes the reading but leaves the plan on hold", () => {
+  const a = actor("Ada", "Can the lab stay open?");
+  a.stress = a.restStress = 80;
+  const seed = setup(a);
+  expose(seed, a, 1, {});
+  expose(seed, a, 2, { effect: "lower" });
+  const [first, second] = run(seed).steps;
+  assert.equal(first.goal?.tactic, "pause");
+  assert.equal(second.recalled?.action, "verify");
+  assert.equal(second.goal?.tactic, "pause");
+  assert.equal(second.goal?.task, first.goal?.task);
+  assert.equal(second.changed, false);
+  assert.equal(second.turn, undefined);
+});
+
 test("An immaterial shared price movement cannot start a meeting or undo an existing response", () => {
   const a = actor("Lio", "Ask Mae for a date", "Aspiration"),
     b = actor("Mae", "Verify it"),
@@ -196,4 +227,13 @@ test("Multi-person societal influence is reversible and can create a decision on
     [["A", 2]],
   );
   assert.deepEqual(run(seed), base);
+});
+
+test("A workplace confidentiality promise cannot turn into a day together", () => {
+  const a = actor("Ana", "Get Ben to promise to keep my work confidential", "Aspiration");
+  a.concerns[0].test = "A signed NDA on the design.";
+  const b = actor("Ben", "Unclear terms");
+  assert.doesNotMatch(run(setup(a, b)).scenes[0].question, /a day together/);
+  a.concerns[0].title = "Make a decision about our future that Ben will keep even if work intervenes";
+  assert.match(run(setup(a, b)).scenes[0].question, /a day together/);
 });

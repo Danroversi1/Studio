@@ -596,6 +596,10 @@ export function Lab({ seed }: { seed: Seed }) {
         {choices.more.length > 0 && (
           <details className="border-t border-line pt-4">
             <summary className="cursor-pointer">Other possibilities ({choices.more.length})</summary>
+            <p className="help mt-2">
+              The five above give priority to breaking points, then stronger concerns, then unexpected
+              responses. Both lists follow story order.
+            </p>
             {list(choices.more)}
           </details>
         )}

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { BubbleEntry } from "../../lib/bubbles/select";
 import { reports } from "../../lib/characters/concern-evidence";
+import { relatedTheme } from "../../lib/rehearsal/society";
 import { run } from "../../lib/rehearsal/engine";
 import { makeSeed, type Raw } from "../../lib/rehearsal/sources";
 import type { Actor } from "../../lib/rehearsal/types";
@@ -228,4 +229,83 @@ test("A linked stake cannot silently relax an AGI subject check or double-count 
     cues(raw).map((c) => c.title),
     ["AGI passes the reasoning benchmark by 2030"],
   );
+});
+
+test("A previously approved story blocks other outlets for the same concern in either order", () => {
+  const raw = fixture();
+  const original = item("original", b.title + " - Daily");
+  const reprint = item("reprint", b.title + " - Telegraph");
+  put(raw, "B", original);
+  const [approved] = reports(raw.snapshots, date, "Competitive safety standards");
+  const concern = raw.actors[1].concerns[0];
+  concern.used = [approved.key];
+  raw.snapshots[0].items.push(reprint);
+  assert.deepEqual(cues(raw), []);
+  raw.snapshots[0].items.reverse();
+  assert.deepEqual(cues(raw), []);
+  raw.actors[1].concerns.push({ ...concern, id: "other", used: [] });
+  assert.deepEqual(
+    cues(raw).map((c) => c.concern),
+    ["other"],
+  );
+});
+
+test("An approved headline is remembered as its snapshot ages out without reading ahead", () => {
+  const raw = fixture();
+  put(raw, "B", item("original", b.title + " - Daily"));
+  const [approved] = reports(raw.snapshots, date, "Competitive safety standards");
+  raw.actors[1].concerns[0].used = [approved.key];
+  raw.snapshots.push({
+    character_id: "B",
+    run_date: "2026-11-28",
+    items: [item("later", b.title + " - Telegraph")],
+  });
+  assert.deepEqual(cues(raw), []);
+  raw.snapshots[0].updated_at = "2026-11-30T00:00:00Z";
+  assert.match(cues(raw)[0].id, /news:later:/);
+});
+
+test("An explicit announcement differs from a demonstration even with the same subject and year", () => {
+  const raw = fixture();
+  const target = "OpenAI announces AGI in public before 2030";
+  raw.actors[1].concerns[0].title = target;
+  put(raw, "B", item("demo", "OpenAI demonstrates AGI in public before 2030"), item("yes", target));
+  assert.deepEqual(
+    cues(raw).map((c) => c.title),
+    [target],
+  );
+});
+
+test("Opposite sides of the same deadline are different leads", () => {
+  for (const [wanted, wrong] of [
+    ["before", "after"],
+    ["after", "before"],
+    ["by", "after"],
+  ]) {
+    const raw = fixture();
+    const target = "Factory union accepts contract " + wanted + " 2030";
+    raw.actors[1].concerns[0].title = target;
+    put(raw, "B", item("wrong", "Factory union accepts contract " + wrong + " 2030"), item("yes", target));
+    assert.deepEqual(
+      cues(raw).map((c) => c.title),
+      [target],
+    );
+  }
+});
+
+test("Survey suggestions use only the linked stake text available to this person on the opening day", () => {
+  const raw = fixture();
+  const stake = { id: "stake", body: "Pay the rent", day: 1, character_id: "B", name: "B", weight: 50 };
+  raw.desk.stakes.push(stake);
+  raw.actors[1].concerns[0].stake = stake.id;
+  const person = () => makeSeed(raw).actors[1];
+  assert.equal(person().concerns[0].stake, stake.body);
+  assert.deepEqual(relatedTheme(person()), { theme: "affordability", title: stake.body });
+  stake.day = 2;
+  assert.equal(person().concerns[0].stake, undefined);
+  assert.equal(relatedTheme(person()), undefined);
+  stake.day = 1;
+  stake.character_id = "A";
+  assert.equal(person().concerns[0].stake, undefined);
+  assert.equal(relatedTheme(person()), undefined);
 });

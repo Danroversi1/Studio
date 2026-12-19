@@ -1,5 +1,5 @@
 "use client";
-import { takeQuestion } from "@/lib/rehearsal/take-choices";
+import { citesPriority, takeQuestion } from "@/lib/rehearsal/take-choices";
 import { reactionIdeas } from "@/lib/characters/reactions";
 import { SceneSeeds, RuleDraft } from "./scene-seeds";
 import { useRef, useState, useTransition } from "react";
@@ -568,7 +568,7 @@ function Session({
               {name} · {mode}
             </p>
             <p className="text-base whitespace-pre-wrap">{t.line}</p>
-            {approve && mode === "Rehearsal" && i === 0 && !editing && (
+            {approve && mode === "Rehearsal" && i === 0 && !editing && citesPriority(t.support) && (
               <aside className="bg-accent-soft p-3">
                 <p className="eyebrow">Director’s choice</p>
                 <p>{takeQuestion(name, t.line)}</p>

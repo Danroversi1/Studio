@@ -70,13 +70,15 @@ function advance(
         )[0];
   let recalled: Step["recalled"];
   let impression: string | undefined;
+  let attentionBeforeCue: number | undefined;
   if (cue) {
     const key = cue.concern;
     const impact = attentionImpact(cue);
     recalled = remember(s.memory, day, cue, find(key)!.c);
     impression = s.memory.beliefs.get(key)?.previous.reading;
     const change = cue.effect === "lower" ? -impact : impact;
-    s.attention.set(key, clamp((s.attention.get(key) ?? 0) + change, 15));
+    attentionBeforeCue = s.attention.get(key) ?? 0;
+    s.attention.set(key, clamp(attentionBeforeCue + change, 15));
   }
   const burden = Math.min(
     12,
@@ -111,7 +113,7 @@ function advance(
   } else if (day > 1) response = "Recovery is set to zero.";
   if (cue && !scored) response += " The source affects attention only.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
-  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled);
+  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue);
   s.goal = goal;
   return {
     day,

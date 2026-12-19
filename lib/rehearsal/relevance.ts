@@ -36,6 +36,14 @@ const genericSubjects = new Set(
   ),
 );
 
+// A four-digit year can describe opposite windows even when the digits match.
+function yearLimits(text: string) {
+  return Array.from(text.matchAll(/\b(before|by|after)\s+(\d{4})\b/gi), ([, word, year]) => ({
+    year,
+    later: word.toLowerCase() === "after",
+  }));
+}
+
 // A headline may direct attention, never settle a question or assign a feeling.
 // Require two terms in a single authored field and a distinct third term.
 // A test can supply detail, but at least one subject term must come from the concern or stake.
@@ -46,7 +54,9 @@ export function reportMatcher(
   rules: string[],
 ) {
   const numbers = (s: string) => [...new Set(s.match(/\d+(?:\.\d+)?/g) ?? [])].sort().join(",");
-  const announces = (s: string) => /\b(announc|declar|claim)\w*/i.test(s);
+  const announces = (s: string) =>
+    /\b(?:announc(?:e|es|ed|ing|ements?)|declar(?:e|es|ed|ing|ations?))\b/i.test(s);
+  const claims = (s: string) => /\bclaim\w*/i.test(s);
   // Evaluate title and stake separately. A matching word in an unrelated
   // stake must never satisfy a subject check for the title or vice versa.
   const candidates = [
@@ -62,6 +72,8 @@ export function reportMatcher(
       subjects,
       testKeys: [...terms(test).keys()],
       announced: announces(text),
+      claimed: claims(text),
+      limits: yearLimits(text + " " + test),
       expected: numbers(text + " " + test),
     };
   });
@@ -70,10 +82,14 @@ export function reportMatcher(
     const words = terms(headline);
     if (words.size < 3) return;
     const actual = numbers(headline);
+    const limits = yearLimits(headline);
     for (const field of candidates) {
       if (!field.subjects.some((k) => words.has(k))) continue;
-      if (announces(headline) && !field.announced) continue;
+      if (announces(headline) !== field.announced) continue;
+      // A "claimed breakthrough" can still be tested by an independent report.
+      if (claims(headline) && !field.claimed && !field.announced) continue;
       if (field.expected && actual && field.expected !== actual) continue;
+      if (field.limits.some((a) => limits.some((b) => a.year === b.year && a.later !== b.later))) continue;
       const hits = field.keys.filter((k) => words.has(k));
       const test = field.testKeys.filter((k) => words.has(k));
       if (hits.length < 2 && test.length < 2) continue;

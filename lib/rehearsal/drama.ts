@@ -42,7 +42,12 @@ function request(lead: Actor, goal: Goal, partner: Actor) {
       /\b(change (?:\w+ )?minds?|prove .+ wrong|disprove|falsif\w+)\b/i.test(text)
     )
       return `Does ${b} tell ${a} what result would change their mind before the test, or wait to see the outcome?`;
-    if (/\b(together|promise|commitment)\b/i.test(text) && /\bwork\b/i.test(text))
+    if (
+      /\b(promise|commitment|together|our future)\b/i.test(text) &&
+      /\b(work (?:intervenes|calls|interrupts|gets in the way)|(?:day|time|evening|weekend) together.{0,65}\bwork)\b/i.test(
+        text,
+      )
+    )
       return `Does ${b} promise ${a} a day together even if work calls, or ask for more time?`;
   }
   if (

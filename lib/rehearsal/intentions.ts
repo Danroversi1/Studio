@@ -85,13 +85,20 @@ export function decide(
   named: ReturnType<typeof namedCast>,
   cue?: Cue,
   recalled?: Recall,
+  attentionBeforeCue?: number,
 ): Pick<Step, "goal" | "changed" | "turn"> {
   const prior = state.goal;
-  const score = ({ c, level }: Priority) =>
-    level + (state.attention.get(c.id) ?? 0) + (prior?.concern === c.id ? 2 : 0);
-  const ranked = [...active].sort(
-    (a, b) => score(b) - score(a) || b.level - a.level || a.c.id.localeCompare(b.c.id),
-  );
+  const rank = (beforeCue?: number) => {
+    const score = ({ c, level }: Priority) => {
+      const attention =
+        beforeCue !== undefined && c.id === cue?.concern ? beforeCue : (state.attention.get(c.id) ?? 0);
+      return level + attention + (prior?.concern === c.id ? 2 : 0);
+    };
+    return [...active].sort(
+      (a, b) => score(b) - score(a) || b.level - a.level || a.c.id.localeCompare(b.c.id),
+    );
+  };
+  const ranked = rank();
   if (!ranked.length)
     return {
       changed: !!prior,
@@ -113,7 +120,8 @@ export function decide(
   const delay = partners.length === 1 ? 3 : 7;
   const mismatch = previous && surprise(state.mind, day);
   const relevant = cue?.concern === c.id;
-  const review = recalled?.concern === c.id;
+  const paused = state.stress >= person.threshold;
+  const review = !paused && recalled?.concern === c.id;
   let tactic: Tactic = fear ? "verify" : "press";
   let why = fear
     ? "Test the strongest unresolved fear before acting."
@@ -121,7 +129,7 @@ export function decide(
   let task: string | undefined;
   let initiative = false;
   let responseTo: Goal["responseTo"];
-  if (state.stress >= person.threshold) {
+  if (paused) {
     tactic = "pause";
     why = "The pressure has become too much to act today.";
   } else if (review) {
@@ -168,6 +176,7 @@ export function decide(
   const keep = previous?.tactic === tactic;
   const goal: Goal = {
     concern: c.id,
+    intensity: ranked[0].level,
     aim: c.title,
     test: c.test,
     kind: c.kind,
@@ -184,14 +193,19 @@ export function decide(
   };
   const switched = prior && !previous;
   const stillActive = switched && ranked.some((p) => p.c.id === prior.concern);
+  // Re-run the same tie-break after fading but before today's signal. Merely
+  // mentioning an aim that would have switched anyway creates no new choice.
+  const cueChangedAim =
+    !!stillActive && attentionBeforeCue !== undefined && rank(attentionBeforeCue)[0].c.id !== c.id;
   const changed = !!prior && (!keep || !!responseTo || !!review);
   const turn: Step["turn"] = switched
     ? {
         kind: stillActive ? "redirect" : "replace",
+        cueChangedAim,
         before: prior.aim,
         why: !stillActive
           ? "The previous concern faded."
-          : cue && [prior.concern, c.id].includes(cue.concern)
+          : cueChangedAim
             ? "The new information changed which aim came first."
             : "The other concern now carries more weight after fading and changes in attention.",
       }

@@ -34,9 +34,11 @@ export function makeSeed(raw: Raw): Seed {
     const rules = raw.rules.filter((r) => r.character_id === actor.id).map((r) => r.when_text);
     const concerns = actor.concerns.map((c) => {
       const stake = desk.stakes.find((s) => s.id === c.stake && s.character_id === actor.id && s.day <= day);
-      return { c, stake, match: reportMatcher(c, stake?.body, rules) };
+      const history = (c.used ?? []).map((k) => ({ note: "[" + k + "] " }));
+      return { c, stake, match: reportMatcher(c, stake?.body, rules), history, approved: new Set<string>() };
     });
     const seen = new Set<string>();
+    const signals = new Map<BubbleEntry, ReturnType<typeof reportSignal>>();
     for (let d = day; d < day + DAYS; d++) {
       const date = anchor && sharedThrough(anchor, d, actor.role, actor.role);
       const through = date && date <= today ? date : null;
@@ -75,10 +77,15 @@ export function makeSeed(raw: Raw): Seed {
           if ((eligible.get(item.item_id)?.version ?? 0) < item.version) eligible.set(item.item_id, item);
         }
       }
+      const stories = [...eligible.values()].map((item) => {
+        const date = (item.published_at ?? item.retrieved_at).slice(0, 10);
+        const signal = signals.get(item) ?? reportSignal(item, date, "");
+        signals.set(item, signal);
+        return { item, signal, headline: storyKey(item) };
+      });
       const fresh = new Set<string>();
-      for (const { c, stake, match } of concerns) {
+      for (const { c, stake, match, history, approved } of concerns) {
         if (c.intensity - (d - day) * c.fade <= 0) continue;
-        const history = (c.used ?? []).map((k) => ({ note: "[" + k + "] " }));
         const direct = movements(desk, points, through, actor.id, stake?.id ?? null);
         const indirect = influenced(
           raw.influences.filter((l) => l.root_id === c.id),
@@ -129,15 +136,19 @@ export function makeSeed(raw: Raw): Seed {
             happiness,
           });
         }
-        const offered = new Set<string>();
-        for (const item of eligible.values()) {
-          const headline = storyKey(item);
+        // The approval marker includes the outlet, while storyKey ignores it.
+        // Learn approved story keys only from versions in reach. Check all
+        // outlets before offering any, even when a syndicate came first.
+        if (history.length) {
+          for (const { headline, signal } of stories) {
+            if (!unused({ history }, [signal]).length) approved.add(headline);
+          }
+        }
+        const offered = new Set(approved);
+        for (const { item, headline, signal } of stories) {
           if (seen.has(headline) || seen.has(item.item_id) || offered.has(headline)) continue;
           const reason = match(item.title);
           if (!reason) continue;
-          const date = (item.published_at ?? item.retrieved_at).slice(0, 10);
-          const signal = reportSignal(item, date, reason);
-          if (!unused({ history }, [signal]).length) continue;
           offered.add(headline);
           fresh.add(headline);
           fresh.add(item.item_id);
@@ -147,7 +158,7 @@ export function makeSeed(raw: Raw): Seed {
             type: "Report",
             date: signal.date,
             title: signal.title,
-            reason: signal.reason,
+            reason,
             concern: c.id,
             effect: "uncertain",
             stress: 0,

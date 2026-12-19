@@ -67,6 +67,7 @@ export type Experiment = { actor: string; region: Region; theme: Theme; strength
 export type Tactic = "verify" | "press" | "pause" | "consult";
 export type Goal = {
   concern: string;
+  intensity: number;
   aim: string;
   test: string;
   kind: Pressure["kind"];
@@ -98,6 +99,7 @@ export type Step = {
   impression?: string;
   turn?: {
     kind: "redirect" | "adapt" | "release" | "replace" | "reconsider" | "respond";
+    cueChangedAim?: boolean;
     before: string;
     why: string;
   };
