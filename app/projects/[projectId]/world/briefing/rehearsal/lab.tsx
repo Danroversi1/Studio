@@ -70,10 +70,12 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
           <p className="eyebrow">Reconsidering Day {recalled.day}</p>
           <p className="my-1 font-medium">{recalled.aim}</p>
           <p>
-            {recalled.title} · {recalled.original.date}
+            {recalled.title}
+            {recalled.original.date && " · " + recalled.original.date}
           </p>
           <p>First impression · {recalled.first}</p>
-          {recalled.previous.day !== recalled.original.day && (
+          {(recalled.previous.day !== recalled.original.day ||
+            recalled.previous.reading !== recalled.original.reading) && (
             <p>
               Day {recalled.previous.day} · {recalled.previous.title} · {recalled.previous.reading}
             </p>
@@ -232,6 +234,11 @@ export function Lab({ seed }: { seed: Seed }) {
             : "No knowledge calendar · Internal pressures only"}
         </p>
       </div>
+      {seed.perspectivesUnavailable && (
+        <p className="help">
+          Saved interpretations are unavailable. This run uses the concern history and observed actions.
+        </p>
+      )}
       <label className="flex flex-wrap items-center gap-2 text-sm">
         Outside sources
         <select
@@ -519,7 +526,7 @@ export function Lab({ seed }: { seed: Seed }) {
           </div>
           <div className="border-t border-line pt-4">
             <Perspective step={step} linked={linkedConcern(step)} name={name} />
-            {step.recalled && (
+            {step.recalled && step.recalled.original.type !== "Concern" && (
               <button
                 className="btn mt-3"
                 onClick={() => explore({ day: step.recalled!.day, actor: step.actor })}

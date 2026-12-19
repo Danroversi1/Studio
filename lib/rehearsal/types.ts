@@ -1,6 +1,8 @@
 import type { CastRole } from "../characters/roles";
 import type { Region, Theme } from "../society/sources";
 export const DAYS = 30;
+type Reading = { day: number; sourceDay: number; reading: string; effect: Cue["effect"] };
+export type OpeningMemory = { first: Reading; latest: Reading };
 export type Pressure = {
   id: string;
   title: string;
@@ -11,6 +13,7 @@ export type Pressure = {
   stake?: string;
   commitment?: string;
   used?: string[];
+  memory?: OpeningMemory;
 };
 export type Actor = {
   id: string;
@@ -25,6 +28,7 @@ export type Actor = {
   scored: boolean;
   concerns: Pressure[];
   views: { partner: string; trust: number }[];
+  expectations?: { target: string; expected: Tactic; day: number }[];
 };
 export type Cue = {
   id: string; // exact source identity, including version or market day
@@ -56,6 +60,7 @@ export type Exposure = {
   surveys: Survey[];
 };
 export type Seed = {
+  perspectivesUnavailable?: boolean;
   day: number;
   anchor: string | null;
   today: string;

@@ -75,7 +75,8 @@ function advance(
     const key = cue.concern;
     const impact = attentionImpact(cue);
     recalled = remember(s.memory, day, cue, find(key)!.c);
-    impression = s.memory.beliefs.get(key)?.previous.reading;
+    const reading = s.memory.beliefs.get(key)?.previous;
+    if (reading?.id === cue.id) impression = reading.reading;
     const change = cue.effect === "lower" ? -impact : impact;
     attentionBeforeCue = s.attention.get(key) ?? 0;
     s.attention.set(key, clamp(attentionBeforeCue + change, 15));
@@ -146,10 +147,19 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         happiness: a.happiness,
         attention: new Map(),
         mind: createMind(),
-        memory: createMemory(),
+        memory: createMemory(a.concerns, seed.day),
       } as State,
     ]),
   );
+  const predictFor = (observer: Actor, target: string, goal: Goal, day: number) =>
+    predict(
+      states.get(observer.id)!.mind,
+      target,
+      goal.tactic,
+      observer.views.find((v) => v.partner === target)?.trust,
+      day,
+      { day: seed.day, expectations: observer.expectations },
+    );
   const exposures = new Map(
     seed.exposures.map((e) => [
       e.actor + "/" + e.day,
@@ -214,8 +224,8 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         if (!shared && day !== seed.day && !l.changed && !r.changed && !l.crossing && !r.crossing) continue;
         const ls = states.get(a.id)!,
           rs = states.get(b.id)!;
-        const left = predict(ls.mind, b.id, x.tactic, a.views.find((v) => v.partner === b.id)?.trust, day),
-          right = predict(rs.mind, a.id, y.tactic, b.views.find((v) => v.partner === a.id)?.trust, day);
+        const left = predictFor(a, b.id, x, day),
+          right = predictFor(b, a.id, y, day);
         const key = JSON.stringify([a.id, b.id, x.concern, y.concern, shared?.subject ?? "pair"]);
         const repeat = seen.has(key);
         // One staging per distinct combination of goals and visible actions.
