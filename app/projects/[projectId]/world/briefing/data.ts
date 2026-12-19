@@ -13,7 +13,7 @@ function complete<T>(result: { data: T[] | null; error: unknown }) {
 }
 
 // Page the append-only ledgers in a stable order so long films keep their full history.
-async function pages<T>(
+export async function pages<T>(
   load: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
 ) {
   const rows: T[] = [];
@@ -24,7 +24,8 @@ async function pages<T>(
   }
 }
 
-export async function loadBriefing(project: string) {
+// Shared server-only inputs. marketDesk checks director access before any private reads.
+export async function loadBriefingInputs(project: string) {
   const desk = await marketDesk(project, true);
   const db = await supabaseServer();
   const { day } = desk;
@@ -76,7 +77,7 @@ export async function loadBriefing(project: string) {
     pages((from, to) =>
       db
         .from("relationship_arcs")
-        .select("speaker,partner,day,seq,reason")
+        .select("speaker,partner,day,seq,reason,trust")
         .eq("project_id", project)
         .lte("day", day)
         .order("seq")
@@ -87,7 +88,13 @@ export async function loadBriefing(project: string) {
   const anchor = settings.data?.buffer_anchor ?? first.data?.run_date;
 
   const influences = complete(links) as (Influence & { root_id: string })[];
-  const cast = livingCast(complete(people), entries, complete(starts), changes, day, anchor);
+  const initial = complete(starts);
+  const cast = livingCast(complete(people), entries, initial, changes, day, anchor);
+  return { db, desk, day, anchor, cast, arcs, initial, changes, influences };
+}
+
+export async function loadBriefing(project: string) {
+  const { db, desk, day, anchor, cast, arcs, influences } = await loadBriefingInputs(project);
   const pairs = encounters(cast, arcs, day);
   const feeds = new Map<string, ReturnType<typeof availableReports>>();
   const dates = [...new Set(cast.flatMap((p) => (p.through ? [p.through] : [])))].sort();
