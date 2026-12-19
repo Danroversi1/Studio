@@ -1,6 +1,7 @@
 import { Room } from "@/components/characters/room";
 import { CharacterAgent } from "@/components/characters/character-agent";
 import { RoleButtons } from "@/components/characters/role-picker";
+import { Concerns } from "@/components/characters/concerns";
 import { MoodPanel } from "@/components/mood/mood-panel";
 import { getCharacterMood } from "@/lib/mood/data";
 import { getCharacterRules } from "@/lib/sim/data";
@@ -481,6 +482,9 @@ export default async function ItemWorkspace({
             <p className="text-xs text-muted">How a character is doing (0–10) is tracked for protagonists, antagonists and supporting characters. Choose a role above to track {entity.name}&apos;s.</p>
           )}
 
+          {kind === "character" && caps.can_approve_canonical && (
+            <Concerns key={entityId} project={projectId} character={entityId} name={entity.name} />
+          )}
           {kind === "character" && charRules && (
             <RulesBox key={entityId + charRules.map((r) => `${r.id}:${r.version}`).join(",")} versions={charRules.map(r => r.id + ":" + r.version)} projectId={projectId} characterId={entityId} name={entity.name} canEdit={!!caps.can_edit}
               initial={charRules.map((r) => ruleSentence(r, entity.name))} />
