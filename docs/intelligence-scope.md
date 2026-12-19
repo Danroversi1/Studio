@@ -8,7 +8,7 @@ Finish these five capabilities in rehearsal, test them together, then start the 
 
 | Capability | Done when |
 | --- | --- |
-| 1. Personal relevance | For two characters outside the first trial’s central pairings, a dated report that matters reaches the intended person, a plausible decoy is rejected and neither travels across a private feed or back in time. |
+| 1. Societal influence | Two people can try different survey trends together. Only eligible quiet days change. Reset reproduces the original run and the director can see whether any story choice changed. |
 | 2. Theory of mind | Each partner predicts an observable action from their own perspective, can be wrong, and updates after seeing it without learning the other’s private motive. |
 | 3. Reconstructed memory | Contrary evidence changes a person’s interpretation while the first impression, source and day stay intact and earlier days replay unchanged. |
 | 4. Autonomous intentions | A character sustains a goal on quiet days, changes course for an identifiable reason and lets a faded concern go without creating an approved event. |
@@ -16,13 +16,25 @@ Finish these five capabilities in rehearsal, test them together, then start the 
 
 ## One exit test
 
-Use the same frozen opening for 30 days with recorded evidence, reports only, markets only and neither. Keep any run with later imports clearly separate as hindsight. Also try one solo rehearsal and one exchange. For each capability keep a concrete passing example and a case that should stay quiet or unchanged. An empty feed is a gap in the test. It cannot establish that the engine rejected a decoy.
+Use the same frozen opening for 30 days with recorded evidence, reports only, markets only and neither. Keep any run with later imports clearly separate as hindsight. Also try one solo rehearsal and one exchange. For each capability keep a concrete passing example and a case that should stay quiet or unchanged. Personal relevance remains an exit test. For two characters outside the central pairings, try a dated report and a plausible decoy in their individual feeds. Keep these controls separate from recorded news. Check that the report stays with the intended person, respects their date and cannot be replaced by the decoy. An empty feed is a gap in the test. It cannot establish that the engine rejected a decoy.
 
 End **each** run with what the director could choose. A take offers one reading to try. A month shows up to five openings in story order with further choices available on request. Each names the people, the moment, what is at stake and two possible actions. A quiet run can end with no question. No required response, quota or implicit approval. Counts and traces are supporting material.
 
 For each question, record whether the director would explore it, leave it open or fold it into another choice, and why. Until the Desk exists this is an evaluation note kept with the private trial, never a vote that Studio silently records. Compare the lists across runs. A different score alone adds no director work. Once the five tests pass and the choices have been reviewed, freeze the engine and design the Desk from the retained decisions.
 
-**Current evidence.** The first recorded trial produced two opening choices even without external sources. A third surfaced with markets on the final day. Only two of ten characters had a matching outside source. The relevance check for two others and the director’s judgment of the questions are still open. The existing rule-based experiments are hypotheses. These results do not establish that the phase is complete.
+## Trial results
+
+The five mechanisms run together in private rehearsal. Their boundaries are covered in the rehearsal unit tests. These are hypotheses about staging. The creative review of the choices is still open.
+
+| Check | Observed in the ten-person trial | What stayed unchanged |
+| --- | --- | --- |
+| Society | Two hypothetical settings changed final stress by −2 and −1. | The four opening questions survived. Reset restored the baseline. |
+| Theory of mind | Someone expected a demand on Day 1, saw a request for evidence and adjusted the approach on Day 2. | The other person’s private motive stayed out of the prediction. |
+| Memory | A Day 30 market move changed the urgency of a Day 1 report. | The report and its first interpretation stayed available. Its truth remained open. |
+| Intentions | After three days of checking, a character approached the person involved. | The same initiative appeared with outside sources off. No meeting was approved. |
+| Emergence | A choice about who can stop the work appeared only with market evidence. | Three other questions survived with neither source. Follow-ups stayed with the first question. |
+
+The recorded run produced four choices, reports alone three, markets alone four and neither three. The retrospective comparison produced five. Later imports cannot establish what the cast could have known earlier. Only two of ten had a matching outside report or market move in the recorded run. Separate synthetic reports for two others passed the relevance check and both near misses were excluded. This tests the filter, while real-world coverage remains sparse. Keep private inputs and individual judgments out of the repository.
 
 ## Decision inventory for the Desk
 
@@ -32,6 +44,8 @@ These refine entries 26–28 in the director decision audit. They are optional d
 | --- | --- | --- | --- | --- |
 | 26a | First distinct encounter | Does one person promise something now or ask for evidence first? | Show both aims, the day and the exact encounter. Group later takes under it. | Nothing is scheduled. |
 | 26b | Someone reaches a limit alone while pursuing a goal | Walk away or ask someone to step in? | Show the day and pressure. Avoid a second question when a meeting already covers it. | The film’s scores stay untouched. |
+| 26c | New evidence puts a second aim first, away from a meeting or threshold crossing | Pause the original plan or finish it first? | Show both aims and group later reversals. | Both remain open. |
+| 26d | Optional comparison of social conditions | Does another interpretation merit a take? | Compare with the same cast and sources. Flag changed openings and show the original scores. | Survey influence stays off by default. |
 | 27a | Latest solo rehearsal line | Play it straight or allow doubt to show? | Use the visible line and replace the suggestion with the next take. | The line stays a rehearsal. |
 | 27b | Latest answer in a pair | Press for more or let the answer stand? | Use only the visible reply and the two names. | The relationship stays as approved. |
 | 28 | Explicit review of a chosen line | What, if anything, does this establish in the story? | Keep the existing dated review and permissions separate from exploration. | No promotion. |
