@@ -335,3 +335,11 @@ export function marketTopics(own: string[]): { tag: string; label: string; own: 
   }
   return out;
 }
+
+// The v2 endpoint returns epoch seconds and fractions. Ignore settlement points.
+export function parseWindowHistory(json:unknown, from:number, to:number) {
+  const body=json as {data?: {timestamp:number;price:number;resolution_seconds:number}[];pagination?:{has_more?:boolean}};
+  if (!Array.isArray(body?.data) || body.pagination?.has_more !== false) throw Error("Incomplete price history");
+  return parseHistory({history:body.data.filter(p=>p?.resolution_seconds>0 && p.timestamp>=from && p.timestamp<to)
+    .map(p=>({t:p.timestamp,p:p.price}))});
+}

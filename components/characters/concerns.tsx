@@ -1,5 +1,6 @@
 "use client";
 
+import { InfluencePanel } from "./influence-panel";
 import { suggestEvidence } from "@/app/projects/[projectId]/evidence-actions";
 import type { Signal } from "@/lib/characters/concern-evidence";
 import { useState, useTransition } from "react";
@@ -182,7 +183,9 @@ function Evidence({ desk, concern: c, save, target }: EditorProps & { concern: C
   const [result, setResult] = useState<Awaited<ReturnType<typeof suggestEvidence>>>();
   const [failed, setFailed] = useState(false);
   const [pick, setPick] = useState<Signal>();
-  function check() {
+  const [message, notify] = useState("");
+  function check(message = "") {
+    notify(message);
     start(async () => {
       setPick(undefined);
       setFailed(false);
@@ -196,9 +199,24 @@ function Evidence({ desk, concern: c, save, target }: EditorProps & { concern: C
   }
   return (
     <div className="grid min-w-0 gap-2">
-      <button type="button" className="btn justify-self-start" disabled={busy} onClick={check}>
-        {busy ? "Checking…" : result ? "Check again" : "Check for evidence"}
+      <button type="button" className="btn justify-self-start" disabled={busy} onClick={() => check()}>
+        {busy ? "Checking…" : result ? "Check again" : "Check for evidence & market influences"}
       </button>
+      {message && <p role="status">{message}</p>}
+      {result && (
+        <InfluencePanel
+          scope={{ ...target, day: desk.day, root: c.root.id, previous: c.last.id }}
+          result={result}
+          refresh={check}
+        />
+      )}
+      {result && (
+        <p className="text-xs text-muted">
+          {result.noCoverage
+            ? "No media snapshots in reach. Market influences can still apply."
+            : "News suggestions need two shared words from the concern or stake."}
+        </p>
+      )}
       {failed && (
         <p role="alert">Couldn’t check evidence. Reload the panel to check the day and latest approval.</p>
       )}
@@ -244,7 +262,13 @@ function EvidenceForm({
   concern: c,
   save,
 }: EditorProps & { concern: Concern; signal: Signal }) {
-  const [action, set] = useState<"reinforce" | "counter" | "">("");
+  const [action, set] = useState<"reinforce" | "counter" | "">(
+    signal.suggested === "reinforce" && c.intensity < 100
+      ? "reinforce"
+      : signal.suggested === "counter" && c.intensity > 0
+        ? "counter"
+        : "",
+  );
   const min = action === "counter" ? 0 : c.intensity + 1,
     max = action === "counter" ? c.intensity - 1 : 100;
   return (

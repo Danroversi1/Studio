@@ -7,6 +7,8 @@ import { move } from "./world-cues";
 import { realDateOf } from "../knowledge/timeline";
 
 export type Signal = {
+  suggested?: "reinforce" | "counter";
+  linkId?: string;
   key: string;
   title: string;
   date: string;

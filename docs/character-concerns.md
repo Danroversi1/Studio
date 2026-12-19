@@ -44,3 +44,30 @@ On the open story day, choose **Check for evidence** on an unresolved concern. S
 Choose **Review evidence**, select the effect, enter a new intensity and explain what the character took from it. **Approve evidence** rechecks the displayed source on the server before calling the existing approval function. A concurrent change to the concern or day is checked again in the database. Source reads and approval are separate transactions. The approved note records a compact marker, date, source, abbreviated headline or contract question, price movement where applicable and the director’s interpretation. Source URLs are available during review. The note remains private to the director. Rehearsal continues to receive only the existing opted-in subtext.
 
 The suggestion list skips an approved item ID, matching normalized headline or contract/date for this concern. An article revised under the same ID stays suppressed. Withdrawal restores eligibility. Paraphrases, cross-source duplication and manual notes still need director judgment. The source marker supports filtering within the panel. It is editable text through the existing director approval API and supplies no independent proof of provenance. No signal automatically changes a concern, emotional score or character knowledge.
+
+## Phase 8.3 · Emotional influence
+
+**Open concerns → Check for evidence & market influences → Market influence** works for any unresolved concern on the open story day, including characters without a stake or media bubble. Pick an active prediction market from this film, decide what a rise in the Yes price would do to intensity, and explain why. The opposite direction applies when the price falls. Approve the link. To change it, select the same market and approve a replacement. Removal and replacement retain the previous record. A resolved concern offers no suggestions. Its links can become active again if reopened.
+
+A director can then review a suggestion, reverse its direction or ignore it. Approval requires a resulting intensity and a written interpretation. No automatic edits, scheduled AI work or new canon events occur. The existing stakeholder context labels stay intact. A direct Yes/No stake match takes precedence over an influence for the same concern and market. Prices describe changing expectations. A sandbox disclosure can worry Armand even if it concerns another lab and says nothing conclusive about his system.
+
+### First rehearsal in Emergence
+
+These are optional interpretations for the director to test. No film data is seeded.
+
+| Concern | Market to consider | If Yes rises |
+| --- | --- | --- |
+| Armand worries that monitoring changes behavior | OpenAI sandbox disclosure | Raise if he doubts how well his own evaluations generalize. |
+| Johnny questions the release decision | Independent audit legislation | Lower if outside scrutiny reassures him. Raise instead if he fears discovery. |
+| Jacques feels competitive pressure | Rival at the top of the model ranking | Raise if he expects pressure to compromise a safety threshold. |
+| Intelligence director worries about a briefing | A lab announcing AGI | Raise if a public claim makes independent corroboration harder before a decision. |
+
+For Marie’s relationship with Johnny, a missed commitment is stronger evidence than any market on the present board. Leave such concerns unlinked until there is a credible connection.
+
+### History and safeguards
+
+**Fill missing prices** appears for an eligible influence without the two required readings. It requests one week per contract ending at the earlier of the character’s routine cutoff and the last complete UTC day. It adds only missing values to the film's shared Ticker. It leaves the regular daily refresh policy unchanged. Historical Polymarket readings use the last available sample per UTC date from the [v2 price history endpoint](https://docs.polymarket.com/api-reference/markets/get-prices-history). Kalshi uses Studio’s existing daily candlestick parser. Historical samples can differ in time from scheduled observations. No interpolation or forward filling is performed. A market that opened after the scene may have no usable history. A missing day, an unchanged price, changed contract terms or a paused market precludes a suggestion.
+
+Approval rechecks the current link and signal. The new unique index protects active market/date markers per concern even when the director writes a different explanation. Withdrawal restores eligibility. This protection relies on Studio's standard marker. It cannot identify equivalent events across different contracts, hand-written notes or adjacent days. Review those together before deciding whether anything actually changed.
+
+Apply `20261219040000_concern_influences.sql` after review. The migration adds a director-only table, an approval function and indexes. Check for duplicate active market/date markers on existing concerns before rollout. If present, review them with the director before migrating. Pre-migration evidence browsing continues with influence controls unavailable. Test both provider imports against a staging film and confirm the reading dates in the Ticker before using them for a scene.
