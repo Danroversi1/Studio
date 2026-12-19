@@ -1,4 +1,5 @@
 "use client";
+import { takeQuestion } from "@/lib/rehearsal/take-choices";
 import { reactionIdeas } from "@/lib/characters/reactions";
 import { SceneSeeds, RuleDraft } from "./scene-seeds";
 import { useRef, useState, useTransition } from "react";
@@ -560,13 +561,19 @@ function Session({
       {turns
         .slice()
         .reverse()
-        .map((t) => (
+        .map((t, i) => (
           <article key={t.run} className="space-y-2 border-l-2 border-line pl-4">
             <p className="text-muted">{t.question}</p>
             <p className="eyebrow">
               {name} · {mode}
             </p>
             <p className="text-base whitespace-pre-wrap">{t.line}</p>
+            {approve && mode === "Rehearsal" && i === 0 && !editing && (
+              <aside className="bg-accent-soft p-3">
+                <p className="eyebrow">Director’s choice</p>
+                <p>{takeQuestion(name, t.line)}</p>
+              </aside>
+            )}
             {t.tension && <p className="text-warn">Scene question · {t.tension}</p>}
             <details>
               <summary className="cursor-pointer">Why this line?</summary>

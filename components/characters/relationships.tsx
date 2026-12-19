@@ -1,4 +1,5 @@
 "use client";
+import { takeQuestion } from "@/lib/rehearsal/take-choices";
 import { Motivations } from "./motivations";
 import { automatic, type Positions } from "@/lib/characters/motivations";
 import { WorldCues } from "./world-cues";
@@ -382,6 +383,12 @@ function PairRoom({ initial, project, a, b, approve, ready, data, setData, pendi
               <article className="border-l-2 border-line pl-4 space-y-1" key={t.run}>
                 <p className="eyebrow">{who.name}</p>
                 <p className="whitespace-pre-wrap">{t.line}</p>
+                {approve && t.responding && i === lines.length - 1 && !review && (
+                  <aside className="bg-accent-soft p-3 break-words">
+                    <p className="eyebrow">Director’s choice</p>
+                    <p>{takeQuestion(who.name, t.line, next.name)}</p>
+                  </aside>
+                )}
                 <details>
                   <summary className="cursor-pointer text-xs text-muted">
                     Performance references{t.responding ? " and proposed changes" : ""}

@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { run } from "@/lib/rehearsal/engine";
 import { DAYS, type Experiment, type Seed, type Step, type Tactic } from "@/lib/rehearsal/types";
@@ -98,6 +100,22 @@ export function Lab({ seed }: { seed: Seed }) {
     [inputs, baseline, active, target, region, theme, strength, backfill],
   );
   const { steps, scenes } = result;
+  const choices = useMemo(() => storyChoices(result, seed.actors), [result, seed.actors]);
+  const replay = useRef<HTMLDetailsElement>(null);
+  const perspective = useRef<HTMLElement>(null);
+  const explore = ({ day, actor, scene }: Moment) => {
+    // Mount the right day before moving keyboard focus, even for a second scene on that day.
+    flushSync(() => {
+      setDay(day);
+      setFocus(actor);
+    });
+    replay.current!.open = true;
+    if (scene) {
+      const encounter = document.getElementById("encounter-" + scenes.indexOf(scene)) as HTMLDetailsElement;
+      encounter.open = true;
+      encounter.querySelector("summary")?.focus();
+    } else perspective.current?.focus();
+  };
   const total = (repeat: boolean) => scenes.filter((s) => s.repeat === repeat).length;
   const crossings = steps.filter((s) => s.crossing);
   const changes = steps.filter((s) => s.changed);
@@ -118,81 +136,106 @@ export function Lab({ seed }: { seed: Seed }) {
   const trialEnd = active && target ? pick(steps, lastDay, target) : undefined;
   const defaultEnd = active && target ? pick(baseline.steps, lastDay, target) : undefined;
   const counts = [
-    [total(false) + crossings.length, "Possible decisions"],
+    [total(false), "New encounters"],
     [total(true), "Repeated encounters"],
     [changes.length, "Changes of plan"],
     [crossings.length, "Breaking point crossings"],
   ] as const;
-  return (
-    <>
-      <section aria-label="Cast overview" className="grid gap-2">
-        <div className="flex flex-wrap justify-between gap-1 text-sm text-muted">
-          <p>
-            {seed.actors.length} characters · Story days {seed.day}–{lastDay}
+  const list = (items: typeof choices.shortlist) => (
+    <ol className="divide-y divide-line">
+      {items.map((choice) => (
+        <li
+          key={choice.scene ? "scene-" + choice.scene.thread : choice.day + "-" + choice.actor}
+          className="grid gap-2 py-5 break-words"
+        >
+          <p className="eyebrow">
+            Day {choice.day} · {choice.stakes.map((s) => s.name).join(" and ")}
           </p>
-          <p>
-            {seed.anchor
-              ? "Knowledge calendar · " +
-                realDateOf(seed.day, seed.anchor) +
-                " to " +
-                realDateOf(lastDay, seed.anchor)
-              : "No knowledge calendar · Internal pressures only"}
-          </p>
-        </div>
+          <h3 className="text-xl font-semibold">{choice.question}</h3>
+          <div className="grid gap-1 text-sm text-soft">
+            {choice.stakes.map((m, index) => (
+              <p key={index}>
+                <span className="font-medium text-ink">
+                  {m.name} · {m.kind}
+                </span>{" "}
+                — {m.aim}
+              </p>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button className="btn" onClick={() => explore(choice)}>
+              {choice.scene ? "Explore this scene" : "Explore this moment"}
+            </button>
+            {choice.followUps.length > 0 && (
+              <details>
+                <summary className="cursor-pointer text-sm">See how it plays out</summary>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {choice.followUps.map((m) => (
+                    <button key={m.day} className="chip" onClick={() => explore(m)}>
+                      Follow-up · Day {m.day}
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+  const settings = (
+    <section aria-label="Cast overview" className="grid gap-2">
+      <div className="flex flex-wrap justify-between gap-1 text-sm text-muted">
+        <p>
+          {seed.actors.length} characters · Story days {seed.day}–{lastDay}
+        </p>
+        <p>
+          {seed.anchor
+            ? "Knowledge calendar · " +
+              realDateOf(seed.day, seed.anchor) +
+              " to " +
+              realDateOf(lastDay, seed.anchor)
+            : "No knowledge calendar · Internal pressures only"}
+        </p>
+      </div>
+      <label className="flex flex-wrap items-center gap-2 text-sm">
+        Outside sources
+        <select
+          className="field w-auto max-w-full"
+          value={sources}
+          onChange={(e) => setSources(e.target.value)}
+        >
+          <option value="both">Reports and markets</option>
+          <option value="Report">Reports only</option>
+          <option value="Market">Markets only</option>
+          <option value="none">Neither</option>
+        </select>
+      </label>
+      {(sources === "both" || sources === "Market") && (
         <label className="flex flex-wrap items-center gap-2 text-sm">
-          Outside sources
+          Price history
           <select
             className="field w-auto max-w-full"
-            value={sources}
-            onChange={(e) => setSources(e.target.value)}
+            value={backfill ? "retrospective" : "recorded"}
+            onChange={(e) => setBackfill(e.target.value === "retrospective")}
           >
-            <option value="both">Reports and markets</option>
-            <option value="Report">Reports only</option>
-            <option value="Market">Markets only</option>
-            <option value="none">Neither</option>
+            <option value="recorded">Recorded by that day</option>
+            <option value="retrospective">Include later imports</option>
           </select>
-          <span className="text-muted" aria-live="polite">
-            {new Set(steps.filter((s) => s.cue).map((s) => s.actor)).size} of {seed.actors.length} characters
-            have a matching source in this run
-          </span>
+          {backfill && (
+            <span className="text-ember">Retrospective · Later imports are hypothetical evidence only.</span>
+          )}
         </label>
-        {(sources === "both" || sources === "Market") && (
-          <label className="flex flex-wrap items-center gap-2 text-sm">
-            Price history
-            <select
-              className="field w-auto max-w-full"
-              value={backfill ? "retrospective" : "recorded"}
-              onChange={(e) => setBackfill(e.target.value === "retrospective")}
-            >
-              <option value="recorded">Recorded by that day</option>
-              <option value="retrospective">Include later imports</option>
-            </select>
-            {backfill && (
-              <span className="text-ember">
-                Retrospective · Later imports are hypothetical evidence only.
-              </span>
-            )}
-          </label>
-        )}
-        {trial && (
-          <p className="text-sm text-ember">
-            Temporary experiment · {name(trial.actor)} · {region} · {themes[theme]} · ±{strength}
-          </p>
-        )}
-        <dl className="grid grid-cols-2 gap-3 border-y border-line py-4 sm:grid-cols-4">
-          {counts.map(([n, label]) => (
-            <div key={label} className="flex flex-col-reverse gap-1">
-              <dt className="text-xs text-muted">{label}</dt>
-              <dd className="display text-4xl">{n}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="help">
-          Estimate for the full cast · {total(false)} new scene ideas plus {crossings.length} crossings. A
-          repeat doesn’t add another decision. No approvals are required here.
+      )}
+      {trial && (
+        <p className="text-sm text-ember">
+          Temporary experiment · {name(trial.actor)} · {region} · {themes[theme]} · ±{strength}
         </p>
-      </section>
-
+      )}
+    </section>
+  );
+  const days = (
+    <>
       <section className="grid gap-3" aria-label="Story day">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="display text-3xl" aria-live="polite">
@@ -255,8 +298,13 @@ export function Lab({ seed }: { seed: Seed }) {
           ))}
         {todayScenes.length === 0 && <p className="help">No encounters suggested for Day {day}.</p>}
         {todayScenes.map((scene, i) => (
-          <details className="panel" key={[day, scene.left, scene.right, i].join("-")} open={i === 0}>
-            <summary className="cursor-pointer p-4 sm:p-5">
+          <details
+            id={"encounter-" + scenes.indexOf(scene)}
+            className="panel"
+            key={[day, scene.left, scene.right, i].join("-")}
+            open={i === 0}
+          >
+            <summary className="scroll-mt-20 cursor-pointer p-4 sm:p-5">
               <span className="eyebrow">
                 {name(scene.left)} and {name(scene.right)} ·{" "}
                 {scene.repeat ? "Repeat encounter" : "New scene idea"}
@@ -264,6 +312,9 @@ export function Lab({ seed }: { seed: Seed }) {
               <span className="mt-2 block text-lg font-semibold">{scene.question}</span>
             </summary>
             <div className="grid gap-3 px-4 pb-4 text-sm sm:px-5 sm:pb-5">
+              <a className="link-accent w-fit" href="#story-choices">
+                Back to story choices ↓
+              </a>
               <p>{scene.cause}</p>
               <p className="help">
                 Each prediction is a hypothesis. Characters can observe actions in rehearsal. They cannot see
@@ -324,7 +375,15 @@ export function Lab({ seed }: { seed: Seed }) {
         ))}
       </section>
 
-      <section className="panel grid gap-5 p-4 sm:p-6" aria-label="Character perspective">
+      <section
+        ref={perspective}
+        tabIndex={-1}
+        className="panel grid scroll-mt-20 gap-5 p-4 sm:p-6"
+        aria-label="Character perspective"
+      >
+        <a className="link-accent w-fit" href="#story-choices">
+          Back to story choices ↓
+        </a>
         <div className="grid gap-3 sm:grid-cols-2 sm:items-end">
           <label className="grid gap-1 text-sm text-muted">
             Follow a character
@@ -503,6 +562,57 @@ export function Lab({ seed }: { seed: Seed }) {
             </>
           )}
         </div>
+      </section>
+    </>
+  );
+  return (
+    <>
+      {settings}
+      <details ref={replay}>
+        <summary className="cursor-pointer py-2 text-sm font-medium">
+          Day by day, sources and survey experiment
+        </summary>
+        <div className="grid gap-5 pt-2">
+          <a className="link-accent w-fit" href="#story-choices">
+            Back to story choices ↓
+          </a>
+          <span className="text-muted" aria-live="polite">
+            {new Set(steps.filter((s) => s.cue).map((s) => s.actor)).size} of {seed.actors.length} characters
+            have a matching source in this run
+          </span>
+          <dl className="grid grid-cols-2 gap-3 border-y border-line py-4 sm:grid-cols-4">
+            {counts.map(([n, label]) => (
+              <div key={label} className="flex flex-col-reverse gap-1">
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className="display text-4xl">{n}</dd>
+              </div>
+            ))}
+          </dl>
+          {days}
+        </div>
+      </details>
+
+      <section
+        id="story-choices"
+        tabIndex={-1}
+        aria-labelledby="choices-title"
+        className="panel scroll-mt-20 px-5 py-5 sm:px-7"
+      >
+        <h2 className="display text-3xl" id="choices-title">
+          Story choices
+        </h2>
+        <p className="help mt-2" aria-live="polite">
+          {choices.shortlist.length
+            ? "Explore a possibility or leave it open. Each person’s reasons are private. Nothing here changes the film."
+            : "Nothing calls for a scene this time. You can leave the story as it is."}
+        </p>
+        {choices.shortlist.length > 0 && list(choices.shortlist)}
+        {choices.more.length > 0 && (
+          <details className="border-t border-line pt-4">
+            <summary className="cursor-pointer">Other possibilities ({choices.more.length})</summary>
+            {list(choices.more)}
+          </details>
+        )}
       </section>
     </>
   );

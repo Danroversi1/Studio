@@ -306,7 +306,7 @@ export function run(seed: Seed, experiment?: Experiment, includeBackfill = false
           },
     ]),
   );
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   let yesterday: Step[] = [];
   const staged = new Set<string>();
   const unique = new Set(
@@ -366,7 +366,8 @@ export function run(seed: Seed, experiment?: Experiment, includeBackfill = false
         // Price fluctuations alone never book a second scene.
         const staging = JSON.stringify([key, x.tactic, y.tactic]);
         if (staged.has(staging) && !l.crossing && !r.crossing) continue;
-        seen.add(key);
+        const thread = seen.get(key) ?? result.scenes.length;
+        seen.set(key, thread);
         staged.add(staging);
         const cause = shared
           ? (l.cue?.id === r.cue?.id
@@ -382,6 +383,7 @@ export function run(seed: Seed, experiment?: Experiment, includeBackfill = false
             : "A recorded relationship connects two competing choices.";
         const question = sceneQuestion(a.name, x, b.name, y, left.expected, right.expected, repeat);
         result.scenes.push({
+          thread,
           day,
           left: a.id,
           right: b.id,
