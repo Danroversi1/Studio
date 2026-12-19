@@ -215,11 +215,32 @@ test("revisions never leak their date or publisher to an earlier day", () => {
   assert.equal(updated.trend, "better");
 });
 
-test("reject invalid publisher or first observation metadata", () => {
-  const current = point("2026-12-01", 3);
-  for (const source_id of ["__proto__", "ec_bcs", "polls"]) {
-    assert.throws(() => backdrop("2026-12-19", ["US"], [{ ...current, source_id }]), /survey source/);
+test("retired or invalid publishers leave valid scores, trends and other themes intact", () => {
+  const through = "2026-12-19";
+  const expected = backdrop(through, ["US", "EU"], history);
+  for (const source_id of ["retired", "__proto__", "ec_bcs", "polls"]) {
+    // The unverified series would otherwise cancel the valid jobs trend.
+    const bad = history.map((p) => ({ ...p, series: "us.sce.job_find", source_id }));
+    assert.deepEqual(backdrop(through, ["US", "EU"], [...history, ...bad]), expected);
   }
+});
+
+test("skip individual unavailable observations before calculating history or choosing an archive", () => {
+  const retired = { ...point("2026-12-01", 99), source_id: "retired" };
+  assert.deepEqual(backdrop("2026-12-19", ["US"], [retired]), backdrop("2026-12-19", ["US"], []));
+  const removed = history.map((p, i) => (i === 1 ? { ...p, source_id: "retired" } : p));
+  assert.deepEqual(
+    backdrop("2026-12-19", ["US"], removed),
+    backdrop(
+      "2026-12-19",
+      ["US"],
+      history.filter((_, i) => i !== 1),
+    ),
+  );
+});
+
+test("reject invalid first observation metadata", () => {
+  const current = point("2026-12-01", 3);
   assert.throws(
     () =>
       backdrop(
