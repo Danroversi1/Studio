@@ -360,6 +360,7 @@ export function Concerns({ project, character, name }: Target & { name: string }
   return (
     <section
       className="panel flex flex-col gap-3 p-5 text-sm break-words"
+      id="concerns"
       aria-label="Concerns"
       aria-busy={busy}
     >

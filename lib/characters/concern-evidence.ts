@@ -121,7 +121,7 @@ export function evidenceNote(s: Signal, note: string) {
       : str;
   return `[${s.key}] ${s.date} · ${clip(s.source, 95)} · ${clip(s.title, 200)} — ${clean(note)}`;
 }
-export function unused(c: Pick<Concern, "history">, items: Signal[]) {
+export function unused(c: { history: Pick<Concern["history"][number], "note">[] }, items: Signal[]) {
   const keys = c.history.map((e) => e.note.match(/^\[([^\]]+)\] /)?.[1]).filter((k): k is string => !!k);
   return items.filter((s) => {
     if (!s.key.startsWith("news:")) return !keys.includes(s.key);
