@@ -41,8 +41,18 @@ This is a private director comparison. Choosing a region here is temporary. It a
 **Dates and coverage**
 
 - The open day maps to the film’s knowledge timeline, using its Day 1 date or its earliest bubble snapshot. The comparison stops at that date or today in UTC, whichever comes first. A missing date leaves the board usable.
-- **Recorded** is when Studio collected the survey value. The survey month and the recording must both fit the cutoff. The 0–10 index compares each eligible indicator with up to ten years of its own history. A direction requires consecutive months. An equal split between improving and worsening indicators reads as mixed.
-- **Published** identifies a finding from a dated original release. Daily refreshes overwrite earlier timestamps and values, so Studio also includes six linked releases from October–December 2026 for historical gaps. Each has a survey month and a separate publication date. They supply individual findings only, with no synthetic index.
+- **Recorded** is when Studio first retained this version of a survey value. A correction shows the first observation and the date the revision was recorded. The survey month and the recording must both fit the cutoff. The 0–10 index compares each eligible indicator with up to ten years of its own history. A direction requires consecutive months. An equal split between improving and worsening indicators reads as mixed.
+- **Published** identifies a finding from a dated original release. Before revision tracking began, daily refreshes overwrote earlier timestamps and values. Studio includes six linked releases from October–December 2026 for historical gaps. Each has a survey month and a separate publication date. They supply individual findings only, with no synthetic index.
 - A survey month older than 92 days drops out. If nothing qualifies, the panel shows no reading. This is a limited archive. Additions belong in lib/society/releases.ts with a primary link and publication date.
 
-No migration, scheduled task, model call or change to scoring. Coverage lives in tests/unit/society-backdrop.test.ts and tests/unit/cast-context.test.ts.
+The comparison runs without a model call or change to scoring. Coverage lives in tests/unit/society-backdrop.test.ts and tests/unit/cast-context.test.ts.
+
+### Keeping survey history · Phase 8.8.1
+
+The same daily survey refresh still supplies the latest values to World and the daily simulation. For Daily cast review, Studio keeps each distinct version. If a publisher reports 12%, repeats it, then corrects the same survey month to 14%, the first two days still show 12%. A later return to 12% creates another dated version.
+
+- Apply `20261219165926_society_point_revisions.sql` before deploying the history reader. The migration briefly holds writes to `society_points` while it copies each existing reading with its retained fetch time and installs the triggers. It leaves those original rows intact. Earlier versions lost before installation cannot be recovered from the survey month.
+- The current table keeps the most recent fetch timestamp, even on identical refreshes. Older responses are skipped. New readings and changes in value or source append a version using the database clock, in the same transaction as the upsert. There is no second job.
+- `society_points_at` selects the last version observed by the end of the requested UTC day for every month used in the comparison. Same-day updates can change that day's result. The version ID settles timestamp ties. The dates describe when Studio observed each value. Only the linked releases give publication dates.
+- As with current survey data, signed-in users can read public observations. The service can append observations but cannot change or backdate them. Character information remains behind the existing director check. If the database function is missing, the comparison labels the gap and uses only dated public releases.
+- For an isolated database check, run `db/test/99zz_society_revisions.sql` with the repository test harness. After installation, verify the initial revision count against the current point count before the next refresh. After that, revisions may outnumber current points.

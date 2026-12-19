@@ -1,13 +1,12 @@
 import type { supabaseServer } from "../supabase/server";
-import { realDateOf } from "../knowledge/timeline";
-import { backdrop, worldCutoff, type Observation } from "./backdrop";
+import { backdrop, worldCutoff, type Backdrop, type Observation } from "./backdrop";
 import { SERIES, type Region } from "./sources";
 
 type Db = Awaited<ReturnType<typeof supabaseServer>>;
 
 // Called only after the page's director check and successful emotion_cast.
 // Neither the open day nor the film's region choices come from the browser.
-export async function readBackdrop(db: Db, project: string, day: number) {
+export async function readBackdrop(db: Db, project: string, day: number): Promise<Backdrop | null> {
   const [settings, first, choices] = await Promise.all([
     db.from("sim_settings").select("clock_day,buffer_anchor").eq("project_id", project).maybeSingle(),
     db
@@ -31,21 +30,17 @@ export async function readBackdrop(db: Db, project: string, day: number) {
 
   const since = String(Number(through.slice(0, 4)) - 10) + "-01-01";
   const ids = SERIES.filter((s) => regions.includes(s.region)).map((s) => s.id);
-  const points: Observation[] = [];
-  for (;;) {
-    const page = await db
-      .from("society_points")
-      .select("series,period,value,fetched_at")
-      .in("series", ids)
-      .gte("period", since)
-      .lte("period", through)
-      .lt("fetched_at", realDateOf(2, through) + "T00:00:00Z")
-      .order("series")
-      .order("period")
-      .range(points.length, points.length + 999);
-    if (page.error || !page.data) throw Error("Survey readings unavailable");
-    points.push(...page.data);
-    if (page.data.length < 1000) break;
+  // One version per series and survey month, including the historical
+  // observations used as the denominator for each percentile.
+  const { data, error } = await db.rpc("society_points_at", {
+    p_series: ids,
+    p_since: since,
+    p_through: through,
+  });
+  if (error?.code === "PGRST202" || error?.code === "42883") {
+    // A preview may run before the migration. Never substitute current values.
+    return { ...backdrop(through, regions, []), archiveOnly: true };
   }
-  return backdrop(through, regions, points);
+  if (error || !Array.isArray(data)) throw Error("Survey history unavailable");
+  return backdrop(through, regions, data as Observation[]);
 }

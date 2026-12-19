@@ -41,6 +41,7 @@ export interface SocietyRefresh { sources: Record<string, { ok: boolean; points?
 export async function refreshSociety(): Promise<SocietyRefresh> {
   const db = supabaseService();
   const now = new Date().toISOString();
+  const today = now.slice(0, 10);
   const minPeriod = `${SINCE}-01`;
   const result: SocietyRefresh = { sources: {} };
   await db.from("society_sources").upsert(Object.entries(SOURCES).map(([id, s]) => ({ id, label: s.label })), { onConflict: "id", ignoreDuplicates: false });
@@ -48,7 +49,9 @@ export async function refreshSociety(): Promise<SocietyRefresh> {
   await Promise.all((Object.keys(readers) as (keyof typeof readers)[]).map(async (id) => {
     await db.from("society_sources").update({ last_attempt_at: now }).eq("id", id);
     try {
-      const pts = (await readers[id]()).filter((p) => p.period >= minPeriod);
+      // Ignore future placeholders until their survey month. The database
+      // records new or revised observations atomically with the current upsert.
+      const pts = (await readers[id]()).filter((p) => p.period >= minPeriod && p.period <= today);
       if (!pts.length) throw new Error("The source answered, but nothing could be read from it.");
       for (let i = 0; i < pts.length; i += 500) {
         const { error } = await db.from("society_points").upsert(pts.slice(i, i + 500).map((p) => ({ ...p, source_id: id, fetched_at: now })), { onConflict: "series,period" });

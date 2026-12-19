@@ -3,7 +3,12 @@ import { releases, type Trend } from "./releases";
 import { fmtValue, moods, moodWord } from "./score";
 import { SOURCES, THEME_LABEL, type Point, type Region, type Theme } from "./sources";
 
-export type Observation = Point & { fetched_at: string };
+export type Observation = Point & {
+  fetched_at: string;
+  source_id?: string;
+  first_recorded_at?: string;
+  revised?: boolean;
+};
 export type Signal = {
   region: Region;
   theme: Theme;
@@ -17,9 +22,10 @@ export type Signal = {
     period: string;
     basis: "Published" | "Recorded";
     date: string;
+    firstRecorded?: string;
   }[];
 };
-export type Backdrop = { through: string; regions: Region[]; signals: Signal[] };
+export type Backdrop = { through: string; regions: Region[]; signals: Signal[]; archiveOnly?: boolean };
 
 export function worldCutoff(day: number, anchor: string | null, now: Date) {
   if (!anchor || !Number.isInteger(day) || day < 1 || realDateOf(1, anchor) !== anchor) return null;
@@ -88,7 +94,12 @@ export function backdrop(through: string, regions: Region[], points: Observation
       const month = new Date(latest.period + "T00:00:00Z");
       month.setUTCMonth(month.getUTCMonth() - 1);
       if (r.change && points.at(-2)?.period === month.toISOString().slice(0, 10)) changes.push(r.change);
-      const source = SOURCES[r.series.source];
+      const sourceId = latest.source_id ?? r.series.source;
+      if (!Object.hasOwn(SOURCES, sourceId)) throw Error("Unknown survey source");
+      const source = SOURCES[sourceId as keyof typeof SOURCES];
+      if (!source.page || source.region !== region) throw Error("Invalid survey source");
+      const first = Date.parse(latest.first_recorded_at ?? "");
+      if (latest.revised && !(first <= Date.parse(latest.fetched_at))) throw Error("Invalid survey revision");
       return [
         {
           publisher: source.short,
@@ -97,6 +108,7 @@ export function backdrop(through: string, regions: Region[], points: Observation
           detail: r.series.label + " · " + fmtValue(r.series, latest.value),
           basis: "Recorded",
           date: new Date(latest.fetched_at).toISOString().slice(0, 10),
+          firstRecorded: latest.revised ? new Date(first).toISOString().slice(0, 10) : undefined,
         },
       ];
     });
