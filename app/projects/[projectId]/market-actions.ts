@@ -1,4 +1,7 @@
 "use server";
+import { groupsFor, reading } from "@/lib/ticker/appraisal";
+import { roleOf } from "@/lib/characters/roles";
+import { realDateOf } from "@/lib/knowledge/timeline";
 import { supabaseServer } from "@/lib/supabase/server";
 import { pageFor, isMarketSource } from "@/lib/ticker/sources";
 import {
@@ -156,4 +159,48 @@ export async function marketHistory(project: string, series: string) {
     .limit(50);
   if (result.error) throw Error("History unavailable");
   return result.data as LinkRow[];
+}
+
+export async function previewReactions(project: string, day: number) {
+  const desk = await openMarkets(project);
+  if (desk.day !== day) throw Error("Day changed");
+  if (!desk.links.some((link) => link.relation === "yes" || link.relation === "no")) return [];
+  const db = await supabaseServer();
+  const [settings, first, cast] = await Promise.all([
+    db.from("sim_settings").select("buffer_anchor").eq("project_id", project).maybeSingle(),
+    db
+      .from("bubble_snapshots")
+      .select("run_date,entities!inner(project_id)")
+      .eq("entities.project_id", project)
+      .order("run_date")
+      .limit(1)
+      .maybeSingle(),
+    db
+      .from("entities")
+      .select("id,metadata")
+      .eq("project_id", project)
+      .eq("kind", "character")
+      .is("archived_at", null),
+  ]);
+  if (settings.error || first.error || cast.error) throw Error("Timeline unavailable");
+  const anchor = settings.data?.buffer_anchor ?? first.data?.run_date;
+  if (!anchor) throw Error("Missing anchor");
+  const groups = groupsFor(desk, new Map(cast.data.map((c) => [c.id, roleOf(c.metadata)])), anchor);
+  if (!groups.length) return [];
+  const dates = new Set(groups.flatMap((g) => [g.through, realDateOf(0, g.through)]));
+  const points = await db
+    .from("ticker_points")
+    .select("series_id,day,value")
+    .eq("project_id", project)
+    .in("series_id", [...new Set(groups.map((g) => g.market.id))])
+    .in("day", [...dates]);
+  if (points.error) throw Error("Readings unavailable");
+  return groups.map((g) => ({
+    ...g,
+    move: reading(
+      points.data.filter((p) => p.series_id === g.market.id),
+      g.through,
+      g.inputs,
+    ),
+  }));
 }

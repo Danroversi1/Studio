@@ -23,3 +23,13 @@ In **Connections → Relationships**, open the pair, browse sources and select t
 ## Release
 
 Apply the additive market_stakes migration before enabling the library. Existing rehearsal can still load moves without the table. Test with a director of both films, a single-film director and a collaborator. Exercise a context-only link, a paused contract and a withdrawn stake.
+
+## Preview emotional reactions
+
+In the market library select a stake and move the what-if slider to test a hypothetical change in the likelihood of that future. This works without a contract. The slider resets when you switch stakes or refresh the library.
+
+**Preview all linked reactions** separately checks the film's approved Yes and No links across tracked characters on the open day. It uses each character's routine cutoff and the previous calendar date. Missing or invalid readings cannot establish a move. The film needs a timeline anchor or an earliest bubble snapshot for dated previews. A market price is a signal of trader expectations. It establishes neither an event nor what caused the move.
+
+For a Yes link use the daily Yes change in percentage points rounded to one decimal. Reverse its sign for a No link. Multiply by signed desirability divided by 100. A positive result suggests happiness and a negative one suggests stress. For example, a 20-point rise with a −75 Yes stake suggests +3 stress. For each contract and character, take the strongest magnitude on each axis, divide by five, round to the nearest integer and cap at ten. These are provisional writing choices. They allow mixed feelings. There is no total across contracts.
+
+This preview never records an exposure or changes mood, history, rules or posts. Check for news and other contracts covering the same development before making a manual mood adjustment. No automatic decay, carryover or resolution is applied here.
