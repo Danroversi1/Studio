@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { observatorySettings } from "@/lib/ticker/observatory-settings";
-import { watch } from "@/lib/ticker/observatory";
+import { watch, settingsError } from "@/lib/ticker/observatory";
 import { groupsFor, reading } from "@/lib/ticker/appraisal";
 import { roleOf } from "@/lib/characters/roles";
 import { realDateOf } from "@/lib/knowledge/timeline";
@@ -278,10 +278,7 @@ export async function saveObservatory(
         }
       : {}),
   });
-  if (error)
-    return ["Settings changed", "Market changed"].includes(error.message)
-      ? "Settings or market terms changed. Reload before saving."
-      : "Couldn’t save. Check your director access and reload.";
+  if (error) return settingsError(error);
   revalidatePath(`/projects/${project}/ticker`);
   revalidatePath(`/projects/${project}/ticker/observatory`);
   revalidatePath(`/projects/${project}/connections/relationships`);

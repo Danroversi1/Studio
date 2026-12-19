@@ -61,9 +61,30 @@ export const themes = Object.keys(prompts) as Theme[];
 type Desk = { markets: Contract[]; links: LinkRow[]; stakes: Stake[]; day: number };
 export type Sample = Point & { series_id: string };
 export type SavedTopic = { series_id: string; question: string; deadline: string; topic: Topic };
+export function settingsError(error: { code: string; message: string }) {
+  if (error.code === "23514") return "Invalid market topic. Choose a listed topic or Auto and save again.";
+  if (error.message === "Check exercises")
+    return "Enable at least one exercise in Ticker → Observatory settings before saving a topic.";
+  if (error.message === "Settings changed" || error.message === "Market changed")
+    return "Settings or market terms changed. Reload before saving.";
+  return "Couldn’t save. Check your director access and reload.";
+}
+
+// Compare calendar days in UTC. A year alone includes the whole year.
+export function withinDeadline(raw: string, through: string) {
+  const value = raw.trim();
+  if (!value) return true;
+  const stamp = /^\d{4}$/.test(value) ? value + "-12-31" : value;
+  const zoned = /(?:Z|[+-]\d{2}:?\d{2}|UTC|GMT)$/i.test(stamp);
+  const time = Date.parse(
+    zoned ? stamp : /^\d{4}-\d\d-\d\d(?:T|$)/.test(stamp) ? stamp + "Z" : stamp + " UTC",
+  );
+  return Number.isFinite(time) && time >= Date.parse(through + "T00:00:00Z");
+}
+
 export function watch(desk: Desk, points: Sample[], through: string, saved: SavedTopic[] = []) {
   return desk.markets
-    .filter((m) => m.local && !m.paused && (!m.deadline || m.deadline.slice(0, 10) >= through))
+    .filter((m) => m.local && !m.paused && withinDeadline(m.deadline, through))
     .map((m) => {
       const assignment = saved.find((s) => s.series_id === m.id);
       const stale =

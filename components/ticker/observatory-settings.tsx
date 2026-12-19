@@ -41,7 +41,8 @@ export function ExerciseSettings({ project, version, enabled }: Props & { enable
       >
         <fieldset className="space-y-2" disabled={busy}>
           <legend className="text-muted mb-2">
-            Choose exercises for this film. Clear all to turn the Observatory off and keep saved topics.
+            Enable at least one exercise to save market topics. Turning all exercises off hides the
+            Observatory and keeps your saved topics.
           </legend>
           {themes.map((t) => (
             <label key={t} className="flex gap-2 items-center">

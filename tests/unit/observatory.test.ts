@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   classify,
+  settingsError,
+  withinDeadline,
   privateAngle,
   enabledExercise,
   compare,
@@ -167,4 +169,20 @@ test("a saved rehearsal link cannot revive an exercise disabled for this film", 
   assert.equal(enabledExercise([], "race"), undefined);
   assert.equal(enabledExercise(["race"], ["race", "control"]), undefined);
   assert.equal(enabledExercise(["race"], "race"), "race");
+});
+
+test("market deadline comparisons use UTC days including the final day", () => {
+  for (const end of ["Dec 31, 2026", "2026-12-31", "2026", "2026-12-31T23:59:59Z"]) {
+    assert.ok(withinDeadline(end, "2026-12-31"));
+    assert.equal(watch({ ...desk, markets: [{ ...m, deadline: end }] }, [], through).length, 0);
+  }
+  assert.ok(withinDeadline("2026-12-31T23:59:59-05:00", "2027-01-01"));
+  assert.ok(withinDeadline("", through));
+  assert.ok(!withinDeadline("unknown", through));
+});
+test("settings errors explain invalid topics and disabled exercises without leaking details", () => {
+  assert.match(settingsError({ code: "23514", message: "internal" }), /Invalid market topic/);
+  assert.match(settingsError({ code: "P0001", message: "Check exercises" }), /Enable at least one/);
+  assert.match(settingsError({ code: "P0001", message: "Market changed" }), /Reload/);
+  assert.doesNotMatch(settingsError({ code: "other", message: "internal" }), /internal/);
 });
