@@ -44,6 +44,11 @@ export function Cast({ data, base }: { data: Data; base: string }) {
                 "Mood not tracked"
               )}
             </p>
+            {p.mood && (
+              <Link className="text-accent" prefetch={false} href={base + "/world/briefing/dynamics?character=" + p.id}>
+                Review emotional response →
+              </Link>
+            )}
             {!p.open.length && <p className="text-muted">No open concerns</p>}
             {p.open.map((c) => (
               <div className="grid gap-1 border-t border-line pt-2" key={c.root.id}>

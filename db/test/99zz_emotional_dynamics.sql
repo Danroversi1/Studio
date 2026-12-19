@@ -1,0 +1,39 @@
+\set ON_ERROR_STOP 1
+reset role;
+delete from tests.results;
+select tests.claims('dir');
+set role authenticated;
+select tests.put('film',public.create_project('Dynamics','x'));
+select tests.put('a',public.create_entity(tests.v('film'),'character','A','{"summary":"x"}'));
+reset role;
+update public.entities set metadata='{"cast_role":"supporting"}' where id=tests.v('a');
+set role authenticated;
+select tests.put('rule',public.sim_rule_save(tests.v('film'),null,jsonb_build_object(
+ 'family','character','character_id',tests.v('a'),'when_text','A warning arrives','stress',1,'happiness',-1)));
+select tests.put('fear',public.concern_approve(tests.v('film'),tests.v('a'),1,'open','Origin',60,
+ p_kind=>'Fear',p_title=>'Safety',p_settle_when=>'Audit',p_fade=>2));
+do $$
+declare p uuid:=tests.v('film'); a uuid:=tests.v('a'); choice jsonb:=jsonb_build_object('mode','trigger','id',tests.v('rule'));
+ preview jsonb; saved jsonb;
+begin
+ perform tests.ok(public.emotion_review(p,a,1)#>>'{preview,ds}'='0','no opening recovery');
+ preview:=public.emotion_review(p,a,1,choice)->'preview';
+ perform tests.ok(preview->>'ds'='7' and preview->>'dh'='-7' and preview->>'burden'='4','independent reaction and fear target');
+ perform tests.throws(format('select public.emotion_review(%L,%L,1,%L,%L,%L)',p,a,choice,preview-'source','test'),'P0001','reject stale preview');
+ saved:=public.emotion_review(p,a,1,choice,preview,'Private reason');
+ perform tests.ok(exists(select from public.sim_state_changes where character_id=a and d_stress=7 and note='Director-approved emotional beat'),'generic score');
+ perform tests.throws(format('select public.emotion_review(%L,%L,1,%L,%L,%L)',p,a,choice,preview,'test'),'P0001','one approval');
+ perform public.emotion_review(p,a,1,jsonb_build_object('mode','withdraw','id',saved->>'id'));
+ perform tests.ok(not exists(select from public.sim_state_changes where character_id=a),'withdrawal removes score');
+ perform tests.ok(exists(select from public.emotional_beats where character_id=a and withdrawn_at is not null),'audit retained');
+end $$;
+reset role;
+insert into public.project_members(project_id,user_id,project_role,access_level,accepted_at)
+values(tests.v('film'),tests.v('committer'),'collaborator','commit',now());
+select tests.claims('committer');
+set role authenticated;
+select tests.ok(not exists(select from public.emotional_beats),'private');
+select tests.throws(format('select public.emotion_review(%L,%L,1)',tests.v('film'),tests.v('a')),'42501','director only');
+reset role;
+select n,label from tests.results where not passed;
+do $$ begin if exists(select from tests.results where not passed) then raise exception 'Dynamics tests failed'; end if; end $$;
