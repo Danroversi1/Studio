@@ -249,6 +249,12 @@ function CharacterChanges({ chars, setChars, sim }: { chars: EventCharacter[]; s
   const set = (i: number, patch: Partial<EventCharacter>) => setChars(chars.map((c, j) => (j === i ? { ...c, ...patch } : c)));
   return (
     <div className="flex flex-col gap-2">
+      {chars.some(c => sim.characters.find(x => x.id === c.character_id)?.tracked) && (
+        <p className="text-xs text-muted">
+          Approving this event records a score for each tracked character listed, even at zero.
+          That blocks a separate emotional beat for the day and locks any beat already approved.
+        </p>
+      )}
       {chars.map((c, i) => (
         <div key={c.character_id} className="flex flex-col gap-1 border-l-2 border-line pl-2">
           <div className="flex items-center justify-between gap-2"><span className="text-sm font-semibold">{c.name}</span>
