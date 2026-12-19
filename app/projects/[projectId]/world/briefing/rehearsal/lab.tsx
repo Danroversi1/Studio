@@ -5,24 +5,11 @@ import { flushSync } from "react-dom";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { run } from "@/lib/rehearsal/engine";
-import { DAYS, type Experiment, type Seed, type Step, type Tactic } from "@/lib/rehearsal/types";
-import type { Region, Theme } from "@/lib/society/sources";
+import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
+import { SocietyControls } from "./society-controls";
+import { actions as tactics } from "@/lib/rehearsal/drama";
 
-const tactics: Record<Tactic, string> = {
-  verify: "ask for evidence",
-  press: "press for a decision",
-  pause: "hold back",
-  consult: "ask for help",
-};
-const themes: Record<Theme, string> = {
-  wellbeing: "Well-being",
-  jobs: "Jobs",
-  prices: "Prices and inflation",
-  affordability: "Affordability",
-};
-const signed = (n: number) => (n > 0 ? "+" + n : String(n));
-
-function Perspective({ step, linked }: { step: Step; linked?: string }) {
+function Perspective({ step, linked, name }: { step: Step; linked?: string; name: (id: string) => string }) {
   const { goal, cue, recalled } = step;
   return (
     <div className="grid content-start gap-4 text-sm">
@@ -31,7 +18,15 @@ function Perspective({ step, linked }: { step: Step; linked?: string }) {
         {goal ? (
           <>
             <h3 className="my-2 text-lg font-semibold">{goal.aim}</h3>
-            <p>{goal.why}</p>
+            <p className="font-medium">Next move · {goal.task}</p>
+            <p className="mt-1">{goal.why}</p>
+            {goal.responseTo && (
+              <p className="mt-2 text-soft">
+                On Day {goal.responseTo.day}, {name(step.actor)} expected {name(goal.responseTo.target)} to{" "}
+                {tactics[goal.responseTo.expected]}. Instead, {name(goal.responseTo.target)} chose to{" "}
+                {tactics[goal.responseTo.actual]}.
+              </p>
+            )}
             <p className="mt-2 text-soft">What could settle it · {goal.test}</p>
             {goal.stake && <p className="text-soft">At stake · {goal.stake}</p>}
             {goal.commitment && <p className="text-soft">Commitment · {goal.commitment}</p>}
@@ -42,7 +37,21 @@ function Perspective({ step, linked }: { step: Step; linked?: string }) {
       </div>
       <div className="border-t border-line pt-3">
         <p className="eyebrow">What changed?</p>
+        {step.turn && ["redirect", "replace", "release"].includes(step.turn.kind) && (
+          <p className="mt-2">
+            Previous aim · {step.turn.before}
+            <br />
+            {step.turn.why}
+          </p>
+        )}
         <p className="my-2">{step.response}</p>
+        {step.survey && (
+          <p className="mb-2 text-soft">
+            Survey · {step.survey.source} · {step.survey.date} ·{" "}
+            {step.survey.trend === "better" ? "Improving" : "Worsening"} {step.survey.theme}. Resting stress
+            shifts by {step.shift} and happiness by {-step.shift} for this rehearsal.
+          </p>
+        )}
         {cue && (
           <div className="border-l-2 border-brand pl-3">
             <p className="text-xs text-muted">
@@ -52,15 +61,32 @@ function Perspective({ step, linked }: { step: Step; linked?: string }) {
             <p className="font-medium">{cue.title}</p>
             {linked && <p>Relevant concern · {linked}</p>}
             <p className="text-soft">{cue.reason}</p>
+            {step.impression && !recalled && <p className="mt-2">Interpretation · {step.impression}</p>}
           </div>
         )}
       </div>
       {recalled && (
         <div className="bg-accent-soft p-4">
           <p className="eyebrow">Reconsidering Day {recalled.day}</p>
-          <p className="my-1 font-medium">{recalled.title}</p>
+          <p className="my-1 font-medium">{recalled.aim}</p>
+          <p>
+            {recalled.title} · {recalled.original.date}
+          </p>
           <p>First impression · {recalled.first}</p>
-          <p>Today’s interpretation · {recalled.now}</p>
+          {recalled.previous.day !== recalled.original.day && (
+            <p>
+              Day {recalled.previous.day} · {recalled.previous.title} · {recalled.previous.reading}
+            </p>
+          )}
+          <p className="mt-2">Today’s interpretation · {recalled.now}</p>
+          <p>{recalled.reason}</p>
+          {goal?.concern !== recalled.concern ? (
+            <p className="mt-1">
+              This changes the reading of a different concern. The current aim still comes first.
+            </p>
+          ) : (
+            goal?.tactic !== recalled.action && <p className="mt-1">Pressure puts this on hold.</p>
+          )}
         </div>
       )}
     </div>
@@ -84,23 +110,32 @@ export function Lab({ seed }: { seed: Seed }) {
   const first = baseline.scenes.find((s) => !s.repeat);
   const [day, setDay] = useState(first?.day ?? seed.day);
   const [focus, setFocus] = useState(first?.left ?? seed.actors[0].id);
-  const [region, setRegion] = useState<Region>(seed.regions[0] ?? "US");
-  const [theme, setTheme] = useState<Theme>("wellbeing");
-  const [strength, setStrength] = useState<Experiment["strength"]>(1);
-  const [target, setTarget] = useState<string | null>(null);
+  const [plans, setPlans] = useState<Experiment[]>([]);
   const actor = seed.actors.find((a) => a.id === focus) ?? seed.actors[0];
   const name = (id: string) => seed.actors.find((a) => a.id === id)?.name ?? "Unknown character";
   const linkedConcern = (s: Step) =>
     s.cue && s.goal?.concern !== s.cue.concern
       ? seed.actors.find((a) => a.id === s.actor)?.concerns.find((c) => c.id === s.cue?.concern)?.title
       : undefined;
-  const active = target !== null && seed.regions.includes(region) && seed.actors.some((a) => a.id === target);
+  const active = plans.length > 0;
   const result = useMemo(
-    () => (active && target ? run(inputs, { actor: target, region, theme, strength }, backfill) : baseline),
-    [inputs, baseline, active, target, region, theme, strength, backfill],
+    () => (plans.length ? run(inputs, plans, backfill) : baseline),
+    [inputs, baseline, plans, backfill],
   );
   const { steps, scenes } = result;
   const choices = useMemo(() => storyChoices(result, seed.actors), [result, seed.actors]);
+  const comparison = useMemo(() => {
+    if (!active) return;
+    const original = storyChoices(baseline, seed.actors);
+    const openings = (set: typeof choices) =>
+      [...set.shortlist, ...set.more].map((c) => JSON.stringify([c.day, c.question, c.stakes]));
+    const before = new Set(openings(original)),
+      after = new Set(openings(choices));
+    return {
+      added: [...after].filter((k) => !before.has(k)).length,
+      removed: [...before].filter((k) => !after.has(k)).length,
+    };
+  }, [active, baseline, seed.actors, choices]);
   const replay = useRef<HTMLDetailsElement>(null);
   const perspective = useRef<HTMLElement>(null);
   const explore = ({ day, actor, scene }: Moment) => {
@@ -130,11 +165,6 @@ export function Lab({ seed }: { seed: Seed }) {
   const before = day === seed.day ? actor : pick(arc, day - 1);
   const exposures = seed.exposures.filter((e) => e.actor === actor.id);
   const coverage = exposures.filter((e) => e.coverage).length;
-  const trial = active && target ? pick(steps, day, target) : undefined;
-  const survey = trial?.survey;
-  const daysWithSurvey = steps.filter((s) => s.actor === target && s.survey);
-  const trialEnd = active && target ? pick(steps, lastDay, target) : undefined;
-  const defaultEnd = active && target ? pick(baseline.steps, lastDay, target) : undefined;
   const counts = [
     [total(false), "New encounters"],
     [total(true), "Repeated encounters"],
@@ -149,14 +179,18 @@ export function Lab({ seed }: { seed: Seed }) {
           className="grid gap-2 py-5 break-words"
         >
           <p className="eyebrow">
-            Day {choice.day} · {choice.stakes.map((s) => s.name).join(" and ")}
+            Day {choice.day} · {[...new Set(choice.stakes.map((s) => s.name))].join(" and ")}
           </p>
           <h3 className="text-xl font-semibold">{choice.question}</h3>
           <div className="grid gap-1 text-sm text-soft">
             {choice.stakes.map((m, index) => (
               <p key={index}>
                 <span className="font-medium text-ink">
-                  {m.name} · {m.kind}
+                  {!choice.scene && choice.stakes.length === 2
+                    ? index === 0
+                      ? "Original aim"
+                      : "Competing aim"
+                    : m.name + " · " + m.kind}
                 </span>{" "}
                 — {m.aim}
               </p>
@@ -227,11 +261,15 @@ export function Lab({ seed }: { seed: Seed }) {
           )}
         </label>
       )}
-      {trial && (
-        <p className="text-sm text-ember">
-          Temporary experiment · {name(trial.actor)} · {region} · {themes[theme]} · ±{strength}
-        </p>
-      )}
+      <SocietyControls
+        seed={seed}
+        plans={plans}
+        onChange={setPlans}
+        result={result}
+        baseline={baseline}
+        day={day}
+        follow={(actor, day) => explore({ actor, day })}
+      />
     </section>
   );
   const days = (
@@ -323,9 +361,14 @@ export function Lab({ seed }: { seed: Seed }) {
               <div className="grid gap-4 sm:grid-cols-2">
                 {scene.readings.map((r) => {
                   const point = pick(steps, day, r.observer);
-                  const { goal, cue } = point;
-                  const linked = linkedConcern(point);
-                  const sameSource = cue && cue.id === pick(steps, day, r.target).cue?.id;
+                  const { goal } = point;
+                  const source = r.sourceDay != null ? pick(steps, r.sourceDay, r.observer) : undefined;
+                  const cue = source?.cue;
+                  const linked =
+                    source &&
+                    cue?.concern !== goal?.concern &&
+                    seed.actors.find((a) => a.id === r.observer)?.concerns.find((c) => c.id === cue?.concern)
+                      ?.title;
                   return (
                     <div key={r.observer} className="grid content-start gap-1 border-t border-line pt-3">
                       <p className="eyebrow">
@@ -334,12 +377,13 @@ export function Lab({ seed }: { seed: Seed }) {
                       {goal && (
                         <>
                           <p className="font-medium">{goal.aim}</p>
-                          <p className="text-soft">Intends to {tactics[goal.tactic]}.</p>
+                          <p className="text-soft">{goal.task}</p>
                         </>
                       )}
-                      {sameSource && linked && <p>Relevant concern · {linked}</p>}
-                      {sameSource && (
+                      {linked && <p>Relevant concern · {linked}</p>}
+                      {cue && (
                         <p className="text-soft">
+                          Day {r.sourceDay} ·{" "}
                           {cue.effect === "raise"
                             ? "The signal makes the concern more urgent."
                             : cue.effect === "lower"
@@ -354,6 +398,12 @@ export function Lab({ seed }: { seed: Seed }) {
                         {name(r.target)}’s choice · {tactics[r.observed]}
                       </p>
                       <p className="mt-1 text-xs text-muted">{r.basis}</p>
+                      <p className="text-soft">{r.update}</p>
+                      {point.recalled && (
+                        <p className="mt-1 text-soft">
+                          Reconsiders Day {point.recalled.day} · {point.recalled.reason}
+                        </p>
+                      )}
                     </div>
                   );
                 })}
@@ -442,6 +492,9 @@ export function Lab({ seed }: { seed: Seed }) {
             {step.goal && (
               <p className="text-lg font-semibold first-letter:uppercase">
                 {tactics[step.goal.tactic]} · Since Day {step.goal.since}
+                <span className="block text-sm font-normal text-soft">
+                  Pursuing this aim since Day {step.goal.started}
+                </span>
               </p>
             )}
             <dl className="grid grid-cols-2 gap-2">
@@ -451,7 +504,7 @@ export function Lab({ seed }: { seed: Seed }) {
                   <dd className="display text-3xl">
                     {before[k]} → {step[k]}
                   </dd>
-                  {active && <dd className="text-xs text-muted">Without experiment · {base[k]}</dd>}
+                  {active && <dd className="text-xs text-muted">Without societal influence · {base[k]}</dd>}
                 </div>
               ))}
             </dl>
@@ -465,102 +518,16 @@ export function Lab({ seed }: { seed: Seed }) {
             </p>
           </div>
           <div className="border-t border-line pt-4">
-            <Perspective step={step} linked={linkedConcern(step)} />
+            <Perspective step={step} linked={linkedConcern(step)} name={name} />
+            {step.recalled && (
+              <button
+                className="btn mt-3"
+                onClick={() => explore({ day: step.recalled!.day, actor: step.actor })}
+              >
+                See the first impression · Day {step.recalled.day}
+              </button>
+            )}
           </div>
-        </div>
-
-        <div className="grid gap-3 border-t border-line pt-4">
-          <label className="flex items-center gap-3 font-medium">
-            <input
-              type="checkbox"
-              className="size-5 shrink-0 accent-brand"
-              disabled={!seed.regions.length}
-              checked={active}
-              onChange={(e) => setTarget(e.target.checked ? actor.id : null)}
-            />
-            Test society’s influence on {trial ? name(trial.actor) : actor.name}
-          </label>
-          <p className="help">
-            {seed.regions.length
-              ? "The experiment stays with one person while you follow the cast. Turn it off to restore the original rehearsal."
-              : "No regions selected or survey history unavailable. The rest of the rehearsal still works."}
-          </p>
-          {trial && trialEnd && defaultEnd && (
-            <>
-              {trial.actor !== actor.id && (
-                <button className="btn w-fit" onClick={() => setTarget(actor.id)}>
-                  Switch experiment to {actor.name}
-                </button>
-              )}
-              <div className="grid gap-3 sm:grid-cols-3">
-                <label className="text-sm text-muted">
-                  Region
-                  <select
-                    className="field"
-                    value={region}
-                    onChange={(e) => setRegion(e.target.value as Region)}
-                  >
-                    {seed.regions.map((r) => (
-                      <option key={r} value={r}>
-                        {r === "EU" ? "EU / euro area" : "United States"}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="text-sm text-muted">
-                  Theme
-                  <select className="field" value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
-                    {Object.entries(themes).map(([k, v]) => (
-                      <option key={k} value={k}>
-                        {v}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="text-sm text-muted">
-                  Sensitivity
-                  <select
-                    className="field"
-                    value={strength}
-                    onChange={(e) => setStrength(Number(e.target.value) as Experiment["strength"])}
-                  >
-                    {[1, 2, 3].map((n) => (
-                      <option key={n} value={n}>
-                        ±{n} {n === 1 ? "point" : "points"}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <div aria-live="polite" className="grid gap-2 bg-accent-soft p-4 text-sm">
-                {survey ? (
-                  <>
-                    <p>
-                      {survey.source} · {survey.date} ·{" "}
-                      {survey.trend === "better" ? "Improving" : "Worsening"}
-                    </p>
-                    <p>
-                      Day {day} · Stress target {signed(trial.shift)} · Happiness target{" "}
-                      {signed(-trial.shift)}
-                    </p>
-                  </>
-                ) : (
-                  <p>No survey shift on Day {day}.</p>
-                )}
-                <p>
-                  Days with a reading · {daysWithSurvey.length} of {DAYS}. On Day {lastDay}, compared with the
-                  same sources without survey influence, {name(trial.actor)} has a change in stress of{" "}
-                  {signed(trialEnd.stress - defaultEnd.stress)} and happiness of{" "}
-                  {signed(trialEnd.happiness - defaultEnd.happiness)}.
-                </p>
-                {!survey && daysWithSurvey[0] && (
-                  <button className="btn w-fit" onClick={() => setDay(daysWithSurvey[0].day)}>
-                    First reading · Day {daysWithSurvey[0].day}
-                  </button>
-                )}
-              </div>
-            </>
-          )}
         </div>
       </section>
     </>
@@ -570,7 +537,7 @@ export function Lab({ seed }: { seed: Seed }) {
       {settings}
       <details ref={replay}>
         <summary className="cursor-pointer py-2 text-sm font-medium">
-          Day by day, sources and survey experiment
+          Day by day, intentions and evidence
         </summary>
         <div className="grid gap-5 pt-2">
           <a className="link-accent w-fit" href="#story-choices">
@@ -601,6 +568,25 @@ export function Lab({ seed }: { seed: Seed }) {
         <h2 className="display text-3xl" id="choices-title">
           Story choices
         </h2>
+        {(active || (backfill && (sources === "both" || sources === "Market"))) && (
+          <p className="mt-2 text-sm text-ember">
+            {active && "Societal influence is on for this rehearsal. "}
+            {backfill &&
+              (sources === "both" || sources === "Market") &&
+              "Hindsight · later market imports included."}
+          </p>
+        )}
+        {comparison && (
+          <p className="text-sm mt-1" aria-live="polite">
+            {comparison.added || comparison.removed
+              ? "Compared with influence off · " +
+                comparison.added +
+                " openings added, " +
+                comparison.removed +
+                " removed. A different day counts as a different opening."
+              : "The same choices open on the same days with influence off."}
+          </p>
+        )}
         <p className="help mt-2" aria-live="polite">
           {choices.shortlist.length
             ? "Explore a possibility or leave it open. Each person’s reasons are private. Nothing here changes the film."
@@ -610,6 +596,10 @@ export function Lab({ seed }: { seed: Seed }) {
         {choices.more.length > 0 && (
           <details className="border-t border-line pt-4">
             <summary className="cursor-pointer">Other possibilities ({choices.more.length})</summary>
+            <p className="help mt-2">
+              The five above give priority to breaking points, then stronger concerns, then unexpected
+              responses. Both lists follow story order.
+            </p>
             {list(choices.more)}
           </details>
         )}

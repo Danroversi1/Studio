@@ -67,6 +67,7 @@ export type Experiment = { actor: string; region: Region; theme: Theme; strength
 export type Tactic = "verify" | "press" | "pause" | "consult";
 export type Goal = {
   concern: string;
+  intensity: number;
   aim: string;
   test: string;
   kind: Pressure["kind"];
@@ -75,8 +76,13 @@ export type Goal = {
   tactic: Tactic;
   why: string;
   since: number;
+  started: number;
+  task: string;
+  initiative: boolean;
+  partners: string[];
+  responseTo?: { target: string; day: number; expected: Tactic; actual: Tactic };
 };
-export type Recall = { day: number; title: string; first: string; now: string };
+export type Recall = import("./memory").Recall;
 export type Step = {
   actor: string;
   day: number;
@@ -90,15 +96,25 @@ export type Step = {
   shift: number;
   goal?: Goal;
   recalled?: Recall;
+  impression?: string;
+  turn?: {
+    kind: "redirect" | "adapt" | "release" | "replace" | "reconsider" | "respond";
+    cueChangedAim?: boolean;
+    before: string;
+    why: string;
+  };
   changed: boolean;
   crossing: boolean;
 };
 export type Inference = {
   observer: string;
+  sourceDay?: number;
   target: string;
   expected: Tactic;
   observed: Tactic;
   basis: string;
+  nextExpected: Tactic;
+  update: string;
 };
 export type Scene = {
   thread: number; // index of the first encounter in this run, never a persistent ID

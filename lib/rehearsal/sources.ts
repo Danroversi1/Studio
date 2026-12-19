@@ -1,11 +1,12 @@
 import { storyKey, type BubbleEntry } from "../bubbles/select";
-import { movements, reports, unused } from "../characters/concern-evidence";
+import { movements, reportSignal, unused } from "../characters/concern-evidence";
 import { influenced, type Influence } from "../characters/influences";
-import { matchRule, move, sharedThrough } from "../characters/world-cues";
+import { move, sharedThrough } from "../characters/world-cues";
 import { realDateOf } from "../knowledge/timeline";
 import type { Region } from "../society/sources";
 import { reaction } from "../ticker/appraisal";
-import { candidate, type Contract, type LinkRow, type Stake } from "../ticker/market-stakes";
+import type { Contract, LinkRow, Stake } from "../ticker/market-stakes";
+import { reportMatcher } from "./relevance";
 import { DAYS, type Actor, type Cue, type Exposure, type Seed, type Survey } from "./types";
 
 export type Raw = {
@@ -30,10 +31,14 @@ export function makeSeed(raw: Raw): Seed {
   const exposures: Exposure[] = [];
   for (const actor of raw.actors) {
     const snapshots = raw.snapshots.filter((x) => x.character_id === actor.id);
-    const rules = raw.rules
-      .filter((r) => r.character_id === actor.id)
-      .map((r) => ({ ...r, tend_text: null }));
+    const rules = raw.rules.filter((r) => r.character_id === actor.id).map((r) => r.when_text);
+    const concerns = actor.concerns.map((c) => {
+      const stake = desk.stakes.find((s) => s.id === c.stake && s.character_id === actor.id && s.day <= day);
+      const history = (c.used ?? []).map((k) => ({ note: "[" + k + "] " }));
+      return { c, stake, match: reportMatcher(c, stake?.body, rules), history, approved: new Set<string>() };
+    });
     const seen = new Set<string>();
+    const signals = new Map<BubbleEntry, ReturnType<typeof reportSignal>>();
     for (let d = day; d < day + DAYS; d++) {
       const date = anchor && sharedThrough(anchor, d, actor.role, actor.role);
       const through = date && date <= today ? date : null;
@@ -49,27 +54,38 @@ export function makeSeed(raw: Raw): Seed {
       if (!through) continue;
       const before = realDateOf(0, through);
       const points = raw.prices.filter((p) => p.day === through || p.day === before);
-      const eligible = snapshots
-        .filter((s) => inTime(s) && s.run_date <= through && s.run_date >= realDateOf(-5, through))
-        .map((s) => ({
-          ...s,
-          items: s.items.filter(
-            (i) =>
-              i.title &&
-              i.item_id &&
-              Number.isInteger(i.version) &&
-              [i.retrieved_at, i.published_at ?? i.retrieved_at].every(
-                (t) => t && Date.parse(t) < Date.parse(realDateOf(2, through) + "T00:00:00Z"),
-              ),
-          ),
-        }));
+      // Use one dated version throughout matching, explanation and identity.
+      // A later snapshot supersedes an older copy only once it is in reach.
+      const start = realDateOf(-5, through);
+      const end = Date.parse(realDateOf(2, through) + "T00:00:00Z");
+      const eligible = new Map<string, BubbleEntry>();
+      for (const snapshot of snapshots) {
+        if (!inTime(snapshot) || snapshot.run_date > through || snapshot.run_date < start) continue;
+        for (const item of snapshot.items) {
+          if (
+            !item.title ||
+            !item.item_id ||
+            !item.source_id ||
+            !Number.isSafeInteger(item.version) ||
+            item.version <= 0 ||
+            item.key !== item.item_id + ":" + item.version ||
+            ![item.retrieved_at, item.published_at ?? item.retrieved_at].every(
+              (t) => t && t.slice(0, 10) <= through && Date.parse(t) < end,
+            )
+          )
+            continue;
+          if ((eligible.get(item.item_id)?.version ?? 0) < item.version) eligible.set(item.item_id, item);
+        }
+      }
+      const stories = [...eligible.values()].map((item) => {
+        const date = (item.published_at ?? item.retrieved_at).slice(0, 10);
+        const signal = signals.get(item) ?? reportSignal(item, date, "");
+        signals.set(item, signal);
+        return { item, signal, headline: storyKey(item) };
+      });
       const fresh = new Set<string>();
-      for (const c of actor.concerns) {
+      for (const { c, stake, match, history, approved } of concerns) {
         if (c.intensity - (d - day) * c.fade <= 0) continue;
-        const history = (c.used ?? []).map((k) => ({ note: "[" + k + "] " }));
-        const stake = desk.stakes.find(
-          (s) => s.id === c.stake && s.character_id === actor.id && s.day <= day,
-        );
         const direct = movements(desk, points, through, actor.id, stake?.id ?? null);
         const indirect = influenced(
           raw.influences.filter((l) => l.root_id === c.id),
@@ -120,32 +136,29 @@ export function makeSeed(raw: Raw): Seed {
             happiness,
           });
         }
-        // An article may focus attention, but word overlap cannot establish
-        // agreement, truth, or a particular direction of emotional change.
-        const news = unused({ history }, reports(eligible, through, c.title, stake?.body));
-        for (const signal of news) {
-          // The manual evidence picker supports loose suggestions. A replay
-          // needs another anchor before it assumes the person followed one.
-          const overlap = candidate(c.title + " " + (stake?.body ?? ""), signal.title).shared;
-          const matching = matchRule(rules, actor.id, signal.title);
-          if (overlap.length < 3 && !matching) continue;
-          const itemId = signal.key.split(":")[1];
-          const item = eligible
-            .flatMap((s) => s.items)
-            .find((i) => i.item_id === itemId && i.title.trim().replace(/\s+/g, " ") === signal.title);
-          if (!item) continue;
-          const headline = storyKey(item);
-          if (seen.has(headline) || seen.has(itemId)) continue;
+        // The approval marker includes the outlet, while storyKey ignores it.
+        // Learn approved story keys only from versions in reach. Check all
+        // outlets before offering any, even when a syndicate came first.
+        if (history.length) {
+          for (const { headline, signal } of stories) {
+            if (!unused({ history }, [signal]).length) approved.add(headline);
+          }
+        }
+        const offered = new Set(approved);
+        for (const { item, headline, signal } of stories) {
+          if (seen.has(headline) || seen.has(item.item_id) || offered.has(headline)) continue;
+          const reason = match(item.title);
+          if (!reason) continue;
+          offered.add(headline);
           fresh.add(headline);
-          fresh.add(itemId);
-
+          fresh.add(item.item_id);
           cues.push({
             id: signal.key + ":" + item.version,
             subject: "story:" + headline,
             type: "Report",
             date: signal.date,
             title: signal.title,
-            reason: signal.reason + (matching ? " · Possible rule match — " + matching.rule.when_text : ""),
+            reason,
             concern: c.id,
             effect: "uncertain",
             stress: 0,
