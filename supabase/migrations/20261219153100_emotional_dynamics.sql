@@ -45,6 +45,10 @@ begin
  and day=p_day and withdrawn_at is null;
  if mode='withdraw' then
   if saved.id is null or saved.id::text is distinct from p_choice->>'id' then raise exception 'Beat changed'; end if;
+  -- Approval requires an unscored day. Any other score depends on the approved state.
+  if exists (select 1 from public.sim_state_changes where project_id=p_project
+    and character_id=p_character and day=p_day and id<>saved.change_id)
+  then raise exception 'Later score exists'; end if;
   if saved.change_id is not null then
    delete from public.sim_state_changes where id=saved.change_id and project_id=p_project
     and character_id=p_character and day=p_day and kind='director' and event_id is null;
@@ -145,4 +149,30 @@ begin
 end $$;
 revoke all on function public.emotion_review(uuid,uuid,int,jsonb,jsonb,text) from public,anon;
 grant execute on function public.emotion_review(uuid,uuid,int,jsonb,jsonb,text) to authenticated;
+-- Director adjustments must use the same open day as the reviewer. Previously they
+-- landed on the last closed day, changing the partner's opening stress retroactively.
+create or replace function public.sim_state_set(p_project uuid, p_character uuid, p_stress integer, p_happiness integer, p_note text)
+returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid; v_s integer := greatest(-100, least(100, coalesce(p_stress, 0))); v_h integer := greatest(-100, least(100, coalesce(p_happiness, 0)));
+        cur record; v_day integer;
+begin
+  v_uid := public.studio_require(p_project, 3, 'change the simulation');
+  perform public.character_check(p_project, p_character);
+  perform public.sim_settings_row(p_project);
+  select clock_day + 1 into strict v_day from public.sim_settings where project_id=p_project for update;
+  perform 1 from public.entities where project_id=p_project and id=p_character for update;
+  if not exists (select 1 from public.sim_state_changes where character_id = p_character) then
+    insert into public.sim_char_states (character_id, project_id, start_stress, start_happiness, updated_by)
+    values (p_character, p_project, v_s, v_h, v_uid)
+    on conflict (character_id) do update set start_stress = excluded.start_stress, start_happiness = excluded.start_happiness, updated_by = v_uid, updated_at = now();
+    return 'start';
+  end if;
+  -- History exists: never rewrite it. Record a present-day intervention instead.
+  select * into cur from public.sim_current_state(p_character);
+  if cur.stress = v_s and cur.happiness = v_h then return 'unchanged'; end if;
+  insert into public.sim_state_changes (project_id, character_id, day, kind, d_stress, d_happiness, note, created_by)
+  values (p_project, p_character, v_day, 'director', v_s - cur.stress, v_h - cur.happiness, nullif(left(btrim(coalesce(p_note, '')), 500), ''), v_uid);
+  return 'adjusted';
+end $$;
 commit;

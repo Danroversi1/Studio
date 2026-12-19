@@ -16,6 +16,6 @@ Without a profile the targets default to the opening scores, recovery to 20% and
 
 ## Approval and correction
 
-Approval recalculates the preview, checks the day and records a generic director change. It preserves starting scores and the separate daily mood. Any existing score entry today blocks a new response. If past changes have taken an axis beyond ±100, review the state history first. Other simulation tools still work after approval, so avoid scoring the same incident again. Withdraw on the open day to remove only that change and keep a private audit record. After closing, use a director adjustment.
+Approval recalculates the preview, checks the day and records a generic director change. It preserves starting scores and the separate daily mood. Any existing score entry today blocks a new response. If past changes have taken an axis beyond ±100, review the state history first. Other simulation tools still work after approval, so avoid scoring the same incident again. Withdraw on the open day while the beat is the only score change for this character. A later change locks withdrawal to protect dependent scores. If the day closed or another score was recorded, use a director adjustment. With existing history, adjustments now land on the open day and preserve closed days.
 
 Apply 20261219153008_character_temperaments.sql once, followed by 20261219153100_emotional_dynamics.sql before using the panel. No background jobs or backfill. Verify with tests/unit/dynamics.test.ts and db/test/99zz_emotional_dynamics.sql.

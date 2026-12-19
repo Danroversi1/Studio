@@ -80,12 +80,23 @@ export function Panel({ project, initial }: { project: string; initial: Review }
       ).catch(() => null);
       if (!result) {
         setFresh(false);
-        setMessage("Couldn’t confirm this response. Reload to check the open day and latest evidence.");
+        setMessage(
+          action === "withdraw"
+            ? "Couldn’t withdraw. Check for a later score change or a closed day."
+            : "Couldn’t confirm this response. Reload to check the open day and latest evidence.",
+        );
         return;
       }
       if ("withdrawn" in result) {
         setMessage("Withdrawn. Refreshing…");
         router.refresh();
+        return;
+      }
+      if (result.profile.version !== review.profile.version) {
+        setFresh(false);
+        setMessage(
+          "Temperament changed in another editor. Reload before editing or approving this response.",
+        );
         return;
       }
       setReview(result);
@@ -129,6 +140,7 @@ export function Panel({ project, initial }: { project: string; initial: Review }
       <details className="panel p-4">
         <summary className="cursor-pointer text-accent">Edit temperament and resilience</summary>
         <form
+          key={profile.version}
           onSubmit={(event) => {
             event.preventDefault();
             save(new FormData(event.currentTarget));
@@ -186,8 +198,8 @@ export function Panel({ project, initial }: { project: string; initial: Review }
           <details>
             <summary className="cursor-pointer">Correct this beat</summary>
             <p className="my-3">
-              Remove this change from the open day and retain the private approval record. Other changes stay
-              in place.
+              You can withdraw only while this is the only score change today. The private approval record
+              stays in the history.
             </p>
             <button className="btn" disabled={pending} onClick={() => submit("withdraw")}>
               Withdraw this beat

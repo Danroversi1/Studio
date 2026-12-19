@@ -36,6 +36,21 @@ begin
  perform public.emotion_review(p,a,1,jsonb_build_object('mode','withdraw','id',saved->>'id'));
  perform tests.ok(not exists(select from public.sim_state_changes where character_id=a),'withdrawal removes score');
  perform tests.ok(exists(select from public.emotional_beats where character_id=a and withdrawn_at is not null),'audit retained');
+ -- Repeat at a boundary. Withdrawing -14 after a +10 adjustment would leave 108.
+ perform public.sim_state_set(p,a,98,0,null);
+ choice:=choice || '{"stress":-2,"happiness":0}'::jsonb;
+ preview:=public.emotion_review(p,a,1,choice)->'preview';
+ saved:=public.emotion_review(p,a,1,choice,preview,'Relief');
+ perform tests.ok(public.sim_state_set(p,a,94,0,'Later decision')='adjusted','later score');
+ perform tests.ok(exists(select from public.sim_state_changes where character_id=a and day=1 and d_stress=10),'adjustment on open day');
+ perform tests.throws(format('select public.emotion_review(%L,%L,1,%L)',p,a,
+   jsonb_build_object('mode','withdraw','id',saved->>'id')),'P0001','cannot withdraw under a later change');
+ perform tests.ok((select stress from public.sim_state_of(p,a))=94,'score retained');
+ perform public.sim_day_close(p,1);
+ perform tests.ok((public.emotion_review(p,a,2)#>>'{preview,ds}')::int<0,'recovery remains available');
+ perform public.sim_state_set(p,a,80,0,'Next day');
+ perform tests.ok(exists(select from public.sim_state_changes where character_id=a and day=2 and d_stress=-14)
+  and (public.emotion_review(p,a,2)#>>'{preview,busy}')::boolean,'new adjustment leaves closed day intact and prevents duplicate scoring');
 end $$;
 reset role;
 insert into public.project_members(project_id,user_id,project_role,access_level,accepted_at)
