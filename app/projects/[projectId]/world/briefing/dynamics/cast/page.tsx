@@ -1,9 +1,40 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { byRole } from "@/lib/characters/roles";
 import type { CastRow } from "@/lib/characters/cast-review";
+import { readCastContext } from "@/lib/characters/cast-context";
+import { readBackdrop } from "@/lib/society/backdrop-data";
+import { Society } from "./society";
 import { Board } from "./board";
+
+async function PublicMood({
+  db,
+  project,
+  day,
+  rows,
+}: {
+  db: Awaited<ReturnType<typeof supabaseServer>>;
+  project: string;
+  day: number;
+  rows: CastRow[];
+}) {
+  try {
+    const data = await readBackdrop(db, project, day);
+    if (!data) return <p className="help">Society’s mood needs a Day 1 date on the knowledge timeline.</p>;
+    if (!data.regions.length)
+      return (
+        <Link className="link-accent" href={"/projects/" + project + "/world#society"}>
+          Choose regions in Society’s mood to compare the cast →
+        </Link>
+      );
+    const cast = await readCastContext(db, project, day, rows).catch(() => null);
+    return <Society data={data} cast={cast} />;
+  } catch {
+    return <p className="help">Society’s mood couldn’t load. You can still review the cast.</p>;
+  }
+}
 
 export default async function CastReview({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
@@ -13,6 +44,7 @@ export default async function CastReview({ params }: { params: Promise<{ project
   const { data, error } = await db.rpc("emotion_cast", { p_project: projectId });
   const base = "/projects/" + projectId + "/world/briefing";
   const available = !error && Number.isInteger(data?.day) && Array.isArray(data?.rows);
+  const rows = available ? byRole<CastRow>(data.rows) : [];
   return (
     <div className="mx-auto grid max-w-5xl gap-5">
       <nav className="flex flex-wrap justify-between gap-2 text-sm text-accent">
@@ -31,13 +63,16 @@ export default async function CastReview({ params }: { params: Promise<{ project
         <p role="alert">
           The cast review couldn’t load. Use Emotional dynamics to review one character at a time.
         </p>
-      ) : data.rows.length ? (
-        <Board
-          key={projectId + "-" + data.day}
-          project={projectId}
-          day={data.day}
-          rows={byRole<CastRow>(data.rows)}
-        />
+      ) : rows.length ? (
+        <>
+          <Suspense
+            key={"society-" + projectId + "-" + data.day}
+            fallback={<p className="help">Loading society’s mood…</p>}
+          >
+            <PublicMood db={db} project={projectId} day={data.day} rows={rows} />
+          </Suspense>
+          <Board key={projectId + "-" + data.day} project={projectId} day={data.day} rows={rows} />
+        </>
       ) : (
         <p className="panel p-5">
           Choose a protagonist, antagonist or supporting character in the cast to start tracking scores.
