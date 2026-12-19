@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { direction } from "../../lib/characters/dynamics";
+import { direction, dynamicsError } from "../../lib/characters/dynamics";
 const beat = { stress: 53, ds: 7, threshold: 60, voice: "Counts every word.", source: null };
 test("threshold is inclusive and uses the character's voice", () => {
   const cue = direction(beat);
@@ -29,4 +29,14 @@ test("private contact reason stays out of the performance cue", () => {
     source: { id: "2", label: "A", reason: "secret", trust: 90, opening: 100 },
   });
   assert.deepEqual(cue, direction(beat));
+});
+
+test("the director can distinguish a stale day, profile, and locked withdrawal", () => {
+  assert.match(dynamicsError("Day changed", "P0001"), /story day changed/);
+  assert.match(dynamicsError("Temperament changed", "P0001"), /Temperament changed/);
+  assert.match(dynamicsError("Later score exists", "P0001"), /no longer withdraw/);
+});
+test("unknown diagnostics cannot expose database details", () => {
+  for (const code of ["P0001", "42501", "23514"])
+    assert.doesNotMatch(dynamicsError("private row detail", code), /private row/);
 });

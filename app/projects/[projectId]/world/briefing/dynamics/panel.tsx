@@ -87,6 +87,11 @@ export function Panel({ project, initial }: { project: string; initial: Review }
         );
         return;
       }
+      if ("error" in result) {
+        setFresh(false);
+        setMessage(result.error);
+        return;
+      }
       if ("withdrawn" in result) {
         setMessage("Withdrawn. Refreshing…");
         router.refresh();
@@ -107,17 +112,17 @@ export function Panel({ project, initial }: { project: string; initial: Review }
   const profile = review.profile;
   function save(form: FormData) {
     start(async () => {
-      const ok = await saveTemperament(project, b.character, b.day, {
+      const result = await saveTemperament(project, b.character, b.day, {
         version: profile.version,
         stress: Number(form.get("stress")),
         happiness: Number(form.get("happiness")),
         threshold: Number(form.get("threshold")),
         recovery: Number(form.get("recovery")),
         rationale: String(form.get("rationale") ?? "").trim(),
-      }).catch(() => false);
+      }).catch(() => null);
       setFresh(false);
-      if (!ok) {
-        setMessage("Couldn’t save temperament. Check the fields and reload for the latest version.");
+      if (!result?.ok) {
+        setMessage(result?.error ?? "Couldn’t confirm the save. Reload before trying again.");
         return;
       }
       setMessage("Saved. Refreshing the review…");
@@ -137,6 +142,11 @@ export function Panel({ project, initial }: { project: string; initial: Review }
         </p>
         {profile.rationale && <p className="mt-2">{profile.rationale}</p>}
       </header>
+      <p className="text-sm text-muted">
+        Once a character has score history, a manual score adjustment counts on the open day. It blocks a new
+        emotional beat that day and prevents withdrawal of one already approved. Editing temperament leaves
+        today’s scores alone.
+      </p>
       <details className="panel p-4">
         <summary className="cursor-pointer text-accent">Edit temperament and resilience</summary>
         <form
@@ -335,7 +345,8 @@ export function Panel({ project, initial }: { project: string; initial: Review }
                   </label>
                   <p className="text-sm text-muted">
                     Only the score change and a generic credit enter the shared history. Keep this response
-                    out of later event scores. You can withdraw until the day closes.
+                    out of later event scores. You can withdraw while the day is open and this is the only
+                    score change.
                   </p>
                   <button
                     className="btn btn-primary"

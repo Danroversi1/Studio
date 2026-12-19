@@ -271,7 +271,8 @@ function PairRoom({ initial, project, a, b, approve, ready, data, setData, pendi
                   {take && day === data.today && isTracked(who.role) && (
                     <label className="block text-xs text-muted">
                       Also change {who.name}’s stress by −10 to +10. Suggested {signed(take.stress)}. Leave at
-                      0 to keep current stress.
+                      0 to keep current stress. A stress change blocks another emotional beat today and
+                      prevents withdrawal of an approved beat.
                       <input
                         type="number"
                         className="field w-full"

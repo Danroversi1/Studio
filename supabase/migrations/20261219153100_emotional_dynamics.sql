@@ -8,7 +8,7 @@ create table public.emotional_beats (
  day int not null check(day>0),
  detail jsonb not null,
  note text not null check(length(btrim(note)) between 1 and 400),
- change_id uuid,
+ change_id uuid not null,
  approved_by uuid not null, approved_at timestamptz not null default now(),
  withdrawn_at timestamptz, withdrawn_by uuid,
  check((withdrawn_at is null)=(withdrawn_by is null))
@@ -33,13 +33,19 @@ begin
  uid:=public.studio_require(p_project,4,'review emotional dynamics');
  if (public.my_project_capabilities(p_project)->>'can_approve_canonical')::boolean is not true
  then raise exception 'Director required' using errcode='42501'; end if;
- if p_expected is not null or mode='withdraw' then perform public.sim_settings_row(p_project); end if;
- perform 1 from public.sim_settings where project_id=p_project for update;
+ -- Previews are advisory and may run in a read-only transaction. Approvals repeat
+ -- all reads while holding the writer locks and compare the complete preview.
+ if p_expected is not null or mode='withdraw' then
+  perform public.sim_settings_row(p_project);
+  perform 1 from public.sim_settings where project_id=p_project for update;
+  perform 1 from public.entities where project_id=p_project and id=p_character for update;
+  perform 1 from public.sim_char_states where project_id=p_project and character_id=p_character for share;
+ end if;
  if p_day is null or p_day<1 or public.timeline_world_day(p_project) is distinct from p_day then
   raise exception 'Day changed'; end if;
  select name into person from public.entities where project_id=p_project and id=p_character
  and kind='character' and archived_at is null and status<>'archived'
- and metadata->>'cast_role' in ('protagonist','antagonist','supporting') for update;
+ and metadata->>'cast_role' in ('protagonist','antagonist','supporting');
  if not found then raise exception 'Tracked character required'; end if;
  select * into saved from public.emotional_beats where project_id=p_project and character_id=p_character
  and day=p_day and withdrawn_at is null;
@@ -49,16 +55,16 @@ begin
   if exists (select 1 from public.sim_state_changes where project_id=p_project
     and character_id=p_character and day=p_day and id<>saved.change_id)
   then raise exception 'Later score exists'; end if;
-  if saved.change_id is not null then
-   delete from public.sim_state_changes where id=saved.change_id and project_id=p_project
-    and character_id=p_character and day=p_day and kind='director' and event_id is null;
-   if not found then raise exception 'Ledger changed'; end if;
-  end if;
+  delete from public.sim_state_changes where id=saved.change_id and project_id=p_project
+   and character_id=p_character and day=p_day and kind='director' and event_id is null
+   and created_by=saved.approved_by and d_stress=(saved.detail->>'ds')::int
+   and d_happiness=(saved.detail->>'dh')::int;
+  if not found then raise exception 'Ledger changed'; end if;
   update public.emotional_beats set withdrawn_at=now(),withdrawn_by=uid where id=saved.id;
   return jsonb_build_object('withdrawn',true);
  end if;
  select start_stress,start_happiness into base_s,base_h from public.sim_char_states
- where character_id=p_character and project_id=p_project for share;
+ where character_id=p_character and project_id=p_project;
  base_s:=coalesce(base_s,0); base_h:=coalesce(base_h,0);
  select * into temper from public.character_temperaments
  where project_id=p_project and character_id=p_character and day<=p_day

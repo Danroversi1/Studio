@@ -12,6 +12,12 @@ select tests.put('rule',public.sim_rule_save(tests.v('film'),null,jsonb_build_ob
  'family','character','character_id',tests.v('a'),'when_text','A warning arrives','stress',1,'happiness',-1)));
 select tests.put('fear',public.concern_approve(tests.v('film'),tests.v('a'),1,'open','Origin',60,
  p_kind=>'Fear',p_title=>'Safety',p_settle_when=>'Audit',p_fade=>2));
+-- FOR UPDATE / FOR SHARE and incidental writes would fail in this transaction.
+begin read only;
+select public.emotion_review(tests.v('film'),tests.v('a'),1)->'preview' is not null;
+select public.emotion_review(tests.v('film'),tests.v('a'),1,
+  jsonb_build_object('mode','trigger','id',tests.v('rule')))->'preview' is not null;
+commit;
 do $$
 declare p uuid:=tests.v('film'); a uuid:=tests.v('a'); choice jsonb:=jsonb_build_object('mode','trigger','id',tests.v('rule'));
  preview jsonb; saved jsonb; opening integer;

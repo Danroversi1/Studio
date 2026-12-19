@@ -1,7 +1,13 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
-import type { Beat, Choice, Review, Temperament } from "@/lib/characters/dynamics";
+import {
+  dynamicsError,
+  type Beat,
+  type Choice,
+  type Review,
+  type Temperament,
+} from "@/lib/characters/dynamics";
 
 export async function reviewBeat(
   project: string,
@@ -10,7 +16,7 @@ export async function reviewBeat(
   choice: Choice | { mode: "withdraw"; id: string },
   expected: Beat | null,
   note: string,
-): Promise<Review | { withdrawn: true } | null> {
+): Promise<Review | { withdrawn: true } | { error: string } | null> {
   const db = await supabaseServer();
   const { data, error } = await db.rpc("emotion_review", {
     p_project: project,
@@ -20,7 +26,8 @@ export async function reviewBeat(
     p_expected: expected,
     p_note: note,
   });
-  if (error || !data) return null;
+  if (error) return { error: dynamicsError(error.message, error.code) };
+  if (!data) return null;
   if (expected || data.withdrawn) revalidatePath("/projects/" + project, "layout");
   return data;
 }
@@ -38,7 +45,8 @@ export async function saveTemperament(project: string, character: string, day: n
     p_threshold: profile.threshold,
     p_rationale: profile.rationale,
   });
-  if (error || data !== profile.version + 1) return false;
+  if (error) return { ok: false, error: dynamicsError(error.message, error.code) } as const;
+  if (data !== profile.version + 1) return null;
   revalidatePath("/projects/" + project, "layout");
-  return true;
+  return { ok: true } as const;
 }
