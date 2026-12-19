@@ -21,3 +21,13 @@ Approval recalculates the preview, checks the day and records a generic director
 Previews run without row locks. Approval locks and recalculates the response before writing. A successful withdrawal deletes the exact shared score entry after checking its author and both deltas. The private beat keeps the decision, original score details, reason, approver and withdrawal record. This allows a replacement beat on the same day without an extra score in the ledger.
 
 Apply 20261219153008_character_temperaments.sql once, followed by 20261219153100_emotional_dynamics.sql before using the panel. No background jobs or backfill. Verify with tests/unit/dynamics.test.ts and db/test/99zz_emotional_dynamics.sql.
+
+## Daily cast review
+
+From **Daily briefing → Daily cast review**, compare each tracked character’s current scores with a quiet-day preview. On Day 1 the screen shows opening scores. Open an individual name to direct a reaction or trusted exchange. For characters with an approved beat, the cast view shows the latest scores through the open day, including subsequent adjustments. Their individual view keeps the original approval snapshot.
+
+Nothing starts selected. **Select routine recoveries** adds eligible changes that keep stress below the breaking point without increasing stress or decreasing happiness. Tick other changes individually, including a return from above the breaking point. Check the names and give one private reason that applies to everyone selected. Use separate groups for different reasons. The limit is 50 at once.
+
+The director’s approval calls the existing quiet-day calculation for every selected preview in one transaction. A stale, already scored or otherwise invalid entry cancels the entire group. After a connection problem, reload to check the latest approvals before retrying. Each approved beat can still be withdrawn individually under the normal rules. Reviewing or approving a group never advances the clock.
+
+Apply 20261219161000_daily_cast_review.sql after emotional dynamics. It adds two director-only functions. There is no backfill or scheduled job. Verify with db/test/99zz_emotional_review.sql and tests/unit/cast-review.test.ts.

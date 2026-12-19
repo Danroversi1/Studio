@@ -58,6 +58,9 @@ export default async function Dynamics({
           change.
         </p>
       </header>
+      <Link prefetch={false} className="text-accent text-sm" href={base + "/dynamics/cast"}>
+        Compare the cast and approve quiet days →
+      </Link>
       <nav aria-label="Tracked cast" className="flex flex-wrap gap-2">
         {cast.map((c) => (
           <Link
