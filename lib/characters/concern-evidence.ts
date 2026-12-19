@@ -34,6 +34,19 @@ function safeUrl(s: string | null) {
   }
 }
 
+// Manual review and rehearsal must agree on the key used by approved notes.
+export function reportSignal(item: BubbleEntry, date: string, reason: string): Signal {
+  const hash = createHash("sha256").update(headline(item.title)).digest("hex").slice(0, 16);
+  return {
+    key: "news:" + item.item_id + ":" + hash,
+    title: clean(item.title),
+    date,
+    source: "News · " + clean(item.source),
+    url: safeUrl(item.url),
+    reason,
+  };
+}
+
 const stop = new Set(
   "and for are but not has its how can was who new our his her their into could may why what when out all over about".split(
     " ",
@@ -56,12 +69,11 @@ export function reports(snapshots: Snapshot[], through: string, title: string, s
       seen.add(h);
       seen.add(item.item_id);
       found.push({
-        key: "news:" + item.item_id + ":" + createHash("sha256").update(h).digest("hex").slice(0, 16),
-        title: clean(item.title),
-        date,
-        source: "News · " + clean(item.source),
-        url: safeUrl(item.url),
-        reason: "Shared words · " + shared.join(", ") + (match.warning ? " · " + match.warning : ""),
+        ...reportSignal(
+          item,
+          date,
+          "Shared words · " + shared.join(", ") + (match.warning ? " · " + match.warning : ""),
+        ),
         score: shared.length,
       });
     }
