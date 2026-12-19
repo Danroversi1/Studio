@@ -98,16 +98,38 @@ function fakeDb({
   first,
   day = 1,
   regions = ["EU"],
-  fail = false,
+  errorCode,
 }: {
   anchor?: string;
   first?: string;
   day?: number;
   regions?: string[];
-  fail?: boolean;
+  errorCode?: string;
 }) {
   const calls: string[] = [];
   const db = {
+    rpc(name: string, args: { p_series: string[]; p_since: string; p_through: string }) {
+      calls.push(name);
+      assert.equal(name, "society_points_at");
+      assert.ok(args.p_series.length && args.p_series.every((id) => id.startsWith("eu.")));
+      assert.equal(args.p_since, "2015-01-01");
+      assert.equal(args.p_through, "2025-11-20");
+      return errorCode
+        ? { error: { code: errorCode } }
+        : {
+            data: [
+              {
+                series: "eu.ec.unemp",
+                period: "2025-10-01",
+                value: 15,
+                source_id: "ec_bcs",
+                fetched_at: "2025-11-19T23:00:00Z",
+                first_recorded_at: "2025-11-10T00:00:00Z",
+                revised: true,
+              },
+            ],
+          };
+    },
     from(table: string) {
       calls.push(table);
       const data: Record<string, unknown> = {
@@ -125,37 +147,13 @@ function fakeDb({
         limit() {
           return q;
         },
-        gte() {
-          return q;
-        },
-        lte() {
-          return q;
-        },
         eq(key: string, value: string) {
           assert.equal(value, "film");
           assert.equal(key, table === "bubble_snapshots" ? "entities.project_id" : "project_id");
           return q;
         },
-        in(key: string, ids: string[]) {
-          assert.equal(key, "series");
-          assert.ok(ids.length && ids.every((id) => id.startsWith("eu.")));
-          return q;
-        },
-        lt(key: string, value: string) {
-          assert.equal(key, "fetched_at");
-          assert.equal(value, "2025-11-21T00:00:00Z");
-          return q;
-        },
         maybeSingle() {
           return { data: data[table] };
-        },
-        range(from: number, to: number) {
-          assert.equal(to, from + 999);
-          return from === 0
-            ? { data: Array(1000).fill(point("2025-10-01", 2)) }
-            : fail
-              ? { error: "unavailable" }
-              : { data: [] };
         },
       };
       return q;
@@ -170,18 +168,92 @@ test("signed-in loader respects the film settings, earliest snapshot and explici
     const data = await readBackdrop(db, "film", 1);
     assert.equal(data?.through, "2025-11-20");
     assert.deepEqual(data?.regions, ["EU"]);
-    assert.equal(calls.filter((t) => t === "society_points").length, 2);
+    assert.equal(calls.filter((t) => t === "society_points_at").length, 1);
+    assert.ok(!calls.includes("society_points"));
+    assert.equal(data?.signals[0].sources[0].date, "2025-11-19");
+    assert.equal(data?.signals[0].sources[0].firstRecorded, "2025-11-10");
   }
 });
 
-test("no unbounded reads after changed day, missing date, disabled regions or a failed page", async () => {
+test("no unbounded reads after changed day, missing date, disabled regions or failed history read", async () => {
   const missing = fakeDb({});
   assert.equal(await readBackdrop(missing.db, "film", 1), null);
   const off = fakeDb({ first: "2025-11-20", regions: [] });
   assert.deepEqual((await readBackdrop(off.db, "film", 1))?.regions, []);
   const stale = fakeDb({ day: 2 });
   await assert.rejects(readBackdrop(stale.db, "film", 1), /settings unavailable/);
-  for (const { calls } of [missing, off, stale]) assert.ok(!calls.includes("society_points"));
-  const partial = fakeDb({ first: "2025-11-20", fail: true });
-  await assert.rejects(readBackdrop(partial.db, "film", 1), /readings unavailable/);
+  for (const { calls } of [missing, off, stale]) assert.ok(!calls.includes("society_points_at"));
+  const partial = fakeDb({ first: "2025-11-20", errorCode: "42501" });
+  await assert.rejects(readBackdrop(partial.db, "film", 1), /history unavailable/);
+});
+
+test("a missing migration allows dated releases only, with an explicit gap", async () => {
+  for (const errorCode of ["PGRST202", "42883"]) {
+    const { db, calls } = fakeDb({ first: "2025-11-20", errorCode });
+    const data = await readBackdrop(db, "film", 1);
+    assert.equal(data?.archiveOnly, true);
+    assert.ok(data?.signals.every((s) => s.sources.length === 0));
+    assert.ok(!calls.includes("society_points"));
+  }
+});
+
+test("revisions never leak their date or publisher to an earlier day", () => {
+  const revision = {
+    ...point("2026-11-01", 1, "2026-12-20T00:00:00Z"),
+    first_recorded_at: "2026-12-19T12:00:00Z",
+    revised: true,
+    source_id: "umich",
+  };
+  const old = backdrop("2026-12-19", ["US"], [...history, revision]).signals[0];
+  assert.equal(old.sources[0].firstRecorded, undefined);
+  assert.equal(old.sources[0].publisher, "NY Fed SCE");
+  assert.equal(old.trend, "worse");
+  const updated = backdrop("2026-12-20", ["US"], [...history.slice(0, -1), revision]).signals[0];
+  assert.equal(updated.sources[0].publisher, "U. Michigan");
+  assert.equal(updated.sources[0].firstRecorded, "2026-12-19");
+  assert.equal(updated.sources[0].date, "2026-12-20");
+  assert.equal(updated.trend, "better");
+});
+
+test("retired or invalid publishers leave valid scores, trends and other themes intact", () => {
+  const through = "2026-12-19";
+  const expected = backdrop(through, ["US", "EU"], history);
+  for (const source_id of ["retired", "__proto__", "ec_bcs", "polls"]) {
+    // The unverified series would otherwise cancel the valid jobs trend.
+    const bad = history.map((p) => ({ ...p, series: "us.sce.job_find", source_id }));
+    assert.deepEqual(backdrop(through, ["US", "EU"], [...history, ...bad]), expected);
+  }
+});
+
+test("skip individual unavailable observations before calculating history or choosing an archive", () => {
+  const retired = { ...point("2026-12-01", 99), source_id: "retired" };
+  assert.deepEqual(backdrop("2026-12-19", ["US"], [retired]), backdrop("2026-12-19", ["US"], []));
+  const removed = history.map((p, i) => (i === 1 ? { ...p, source_id: "retired" } : p));
+  assert.deepEqual(
+    backdrop("2026-12-19", ["US"], removed),
+    backdrop(
+      "2026-12-19",
+      ["US"],
+      history.filter((_, i) => i !== 1),
+    ),
+  );
+});
+
+test("reject invalid first observation metadata", () => {
+  const current = point("2026-12-01", 3);
+  assert.throws(
+    () =>
+      backdrop(
+        "2026-12-19",
+        ["US"],
+        [
+          {
+            ...current,
+            revised: true,
+            first_recorded_at: "2027-01-01T00:00:00Z",
+          },
+        ],
+      ),
+    /survey revision/,
+  );
 });

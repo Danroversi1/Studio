@@ -32,7 +32,16 @@ function Finding({ signal }: { signal: Signal }) {
             <a className="text-accent underline" target="_blank" rel="noopener noreferrer" href={s.url}>
               {s.publisher} ↗
             </a>{" "}
-            · {date(s.period, true)} survey · {s.basis} {date(s.date)}
+            · {date(s.period, true)} survey ·{" "}
+            {s.firstRecorded ? (
+              <>
+                First recorded {date(s.firstRecorded)} · Revision recorded {date(s.date)}
+              </>
+            ) : (
+              <>
+                {s.basis} {date(s.date)}
+              </>
+            )}
           </p>
         </div>
       ))}
@@ -123,6 +132,11 @@ export function Society({ data, cast }: { data: Backdrop; cast: CastContext[] | 
           ))}
         </div>
       </header>
+      {data.archiveOnly && (
+        <p className="help" role="status">
+          Survey history is unavailable. Only dated releases are shown.
+        </p>
+      )}
       <div role="group" aria-label="Survey theme" className="grid grid-cols-2 gap-1 sm:grid-cols-4">
         {group.map((s) => (
           <button
