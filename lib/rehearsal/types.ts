@@ -1,0 +1,112 @@
+import type { CastRole } from "../characters/roles";
+import type { Region, Theme } from "../society/sources";
+export const DAYS = 30;
+export type Pressure = {
+  id: string;
+  title: string;
+  kind: "Fear" | "Aspiration";
+  test: string;
+  intensity: number;
+  fade: number;
+  stake?: string;
+  commitment?: string;
+  used?: string[];
+};
+export type Actor = {
+  id: string;
+  name: string;
+  role: CastRole;
+  stress: number;
+  happiness: number;
+  restStress: number;
+  restHappiness: number;
+  rate: number;
+  threshold: number;
+  scored: boolean;
+  concerns: Pressure[];
+  views: { partner: string; trust: number }[];
+};
+export type Cue = {
+  id: string; // exact source identity, including version or market day
+  subject: string; // same underlying subject over time
+  title: string;
+  date: string;
+  reason: string;
+  type: "Report" | "Market";
+  movement?: number;
+  recorded?: string;
+  concern: string;
+  effect: "raise" | "lower" | "uncertain";
+  stress: number;
+  happiness: number;
+};
+export type Survey = {
+  region: Region;
+  theme: Theme;
+  trend: "better" | "worse";
+  source: string;
+  date: string;
+};
+export type Exposure = {
+  actor: string;
+  day: number;
+  through: string | null;
+  coverage: boolean;
+  cues: Cue[];
+  surveys: Survey[];
+};
+export type Seed = {
+  day: number;
+  anchor: string | null;
+  today: string;
+  actors: Actor[];
+  exposures: Exposure[];
+  regions: Region[];
+};
+export type Experiment = { actor: string; region: Region; theme: Theme; strength: 1 | 2 | 3 };
+export type Tactic = "verify" | "press" | "pause" | "consult";
+export type Goal = {
+  concern: string;
+  aim: string;
+  test: string;
+  kind: Pressure["kind"];
+  commitment?: string;
+  stake?: string;
+  tactic: Tactic;
+  why: string;
+  since: number;
+};
+export type Recall = { day: number; title: string; first: string; now: string };
+export type Step = {
+  actor: string;
+  day: number;
+  through: string | null;
+  stress: number;
+  happiness: number;
+  burden: number;
+  response: string;
+  cue?: Cue;
+  survey?: Survey;
+  shift: number;
+  goal?: Goal;
+  recalled?: Recall;
+  changed: boolean;
+  crossing: boolean;
+};
+export type Inference = {
+  observer: string;
+  target: string;
+  expected: Tactic;
+  observed: Tactic;
+  basis: string;
+};
+export type Scene = {
+  day: number;
+  left: string;
+  right: string;
+  cause: string;
+  question: string;
+  readings: Inference[];
+  repeat: boolean;
+};
+export type Run = { steps: Step[]; scenes: Scene[] };

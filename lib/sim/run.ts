@@ -5,15 +5,15 @@
 import { anthropicClient } from "../ai/client";
 import { costUsd, type Usage } from "../ai/pricing";
 import { supabaseService } from "../supabase/server";
-import { getSociety } from "../society/data";
-import { forPrompt } from "../society/score";
+import { moodWindow, proposalMoods, proposalSociety } from "../society/proposal-context";
 import { friendlyError } from "../errors";
-import { eligibility, type LinkRule } from "../knowledge/eligibility";
+import type { LinkRule } from "../knowledge/eligibility";
 import { byRole, roleOf } from "../characters/roles";
-import { discoveredItems, loadTimeline, reachableDay, type Timeline } from "../knowledge/timeline-data";
-import { itemDay, realDateOf } from "../knowledge/timeline";
+import { loadTimeline, type Timeline } from "../knowledge/timeline-data";
+import { realDateOf } from "../knowledge/timeline";
+import { coverageWindow, proposedCoverage, readers, type Snapshot } from "./coverage";
 import { checkEvent, checkRun, dayOneFromTimeline, fictionalDate, isTracked, FLEXIBILITY_PROMPT, ruleSentence, stressLabel, happinessLabel, bound,
-  type CheckContext, type EventData, type Material, type RawEvent, type SimRule } from "./rules";
+  type CheckContext, type EventData, type RawEvent, type SimRule } from "./rules";
 
 export const SIM_MODEL = "claude-haiku-5-5" as const; // smallest model: low cost
 export const SIM_PROVIDER = { provider: "Anthropic", model: "Claude Haiku 5.5", location: "Cloud (Anthropic's servers)" };
@@ -63,7 +63,7 @@ For each event:
 - depends_on_refs: refs of earlier events in this run it needs.
 - rationale: one short sentence connecting it to her rules or the material. No hidden reasoning.
 Rules of kind "periphery" ("how the world works") describe how the world around the story operates: how news spreads, what reaches whom, how people and institutions respond. Use them to decide what events happen and who they reach; never cite them in rule_ids and never use them to set feelings. Rules of kind "character" are how that one character's feelings react to what reaches them (their news, what they're told, what happens to them).
-society_mood is how people in the story's societies (US, EU) feel right now about jobs, prices, affordability and well-being, from large public surveys of people (0 = as gloomy as in the last ten years, 10 = as upbeat; trend vs the month before). Use it to judge relevance: world material touching themes where people feel gloomiest, or where the mood is shifting, matters more to ordinary people in the story; say so in "relevance" when it applies. Featured and other untracked characters are the voices of society: their reactions reflect the mood of the society they live in. It describes the public mood, not any one person; never treat it as a fact about a specific character, and don't quote its numbers as story events.
+When supplied, society_mood describes public surveys available by the world cutoff for each region and theme. A level compares public mood with its historical range (0 gloomy, 10 upbeat). A trend alone gives direction, never a level. Missing themes or fields are unknown. Use this background only for relevance and the reactions of featured and other untracked characters. Never turn it into a specific person's knowledge, an emotional score or a story event. Never infer surveys when the field is absent or empty.
 knowledge_timeline says how far each character's routine knowledge reaches. A protagonist marked "one day behind" gets world news a day late: on this day he can't "encounter_source" today's news (who_can_encounter already leaves him out), but he can be directly involved, observe what happens around him, be told by someone, or work things out from the gaps he has closed (his discoveries). Predictions he makes come only from what he has encountered. Nobody in this run knows what comes after this day.
 Respect what each character knows; never give someone information they couldn't have. Stay consistent with the committed story, the chronology and her world. Don't kill characters or make major irreversible plot moves; propose small, playable developments. Age-appropriate.
 note: one sentence summarizing the day (or why there are no events).
@@ -73,21 +73,19 @@ type Db = ReturnType<typeof supabaseService>;
 
 interface CharCtx { id: string; name: string; role: string | null; summary: string; profile: Record<string, string>; stress: number; happiness: number; mood: number | null }
 
-async function characterContext(db: Db, projectId: string): Promise<CharCtx[]> {
+async function characterContext(db: Db, projectId: string, window: Awaited<ReturnType<typeof moodWindow>>): Promise<CharCtx[]> {
   const { data: ents } = await db.from("entities").select("id, name, metadata, current_version_id").eq("project_id", projectId).eq("kind", "character")
     .is("archived_at", null).neq("status", "archived");
   const rows = (ents ?? []) as { id: string; name: string; metadata: Record<string, unknown> | null }[];
   if (!rows.length) return [];
   const ids = rows.map((r) => r.id);
-  const [{ data: vers }, { data: profs }, { data: starts }, { data: changes }, { data: moods }] = await Promise.all([
+  const [{ data: vers }, { data: profs }, { data: starts }, { data: changes }, mood] = await Promise.all([
     db.from("versions").select("entity_id, content, version_number").in("entity_id", ids).order("version_number", { ascending: false }),
     db.from("character_profiles").select("entity_id, confirmed").in("entity_id", ids),
     db.from("sim_char_states").select("character_id, start_stress, start_happiness").in("character_id", ids),
     db.from("sim_state_changes").select("character_id, d_stress, d_happiness").in("character_id", ids),
-    db.from("mood_days").select("character_id, score, override, day").in("character_id", ids).not("score", "is", null).order("day", { ascending: false }).limit(ids.length * 5),
+    proposalMoods(db, projectId, window, rows),
   ]);
-  const mood = new Map<string, number>();
-  for (const m of (moods ?? []) as { character_id: string; score: number; override: number | null }[]) if (!mood.has(m.character_id)) mood.set(m.character_id, Number(m.override ?? m.score));
   const summary = new Map<string, string>();
   for (const v of (vers ?? []) as { entity_id: string; content: { summary?: string } | null }[]) if (!summary.has(v.entity_id)) summary.set(v.entity_id, String(v.content?.summary ?? ""));
   const prof = new Map(((profs ?? []) as { entity_id: string; confirmed: Record<string, string> }[]).map((p) => [p.entity_id, p.confirmed]));
@@ -109,56 +107,45 @@ async function characterContext(db: Db, projectId: string): Promise<CharCtx[]> {
   })).slice(0, 12);
 }
 
-/** New world material since the last run, and who could encounter each item by the story's date. */
-async function material(db: Db, projectId: string, characters: CharCtx[], storyDate: string | null, since: string, onlyIds?: string[], tl?: Timeline) {
-  const { data: links } = await db.from("character_knowledge").select("character_id, collection_id, purpose, temporal, scope_terms, from_beat")
-    .eq("project_id", projectId).is("archived_at", null).neq("purpose", "director_only");
+/** New world material available on this knowledge day, independent of cron timing. */
+async function material(db: Db, projectId: string, characters: CharCtx[], storyDate: string | null, tl: Timeline, onlyIds?: string[]) {
+  const window = coverageWindow(tl, !!onlyIds);
+  const until = realDateOf(2, window.through) + "T00:00:00Z";
+  const { data: links, error } = await db.from("character_knowledge").select("character_id, collection_id, purpose, temporal, scope_terms, from_beat")
+    .eq("project_id", projectId).is("archived_at", null);
+  if (error) throw Error("Knowledge connections unavailable");
   const ls = ((links ?? []) as (LinkRule & { character_id: string; collection_id: string })[]).filter((l) => characters.some((c) => c.id === l.character_id));
   const colIds = [...new Set(ls.map((l) => l.collection_id))];
-  // Characters' media bubbles: coverage proposed for exposure (never exposure itself) is
-  // material the day's event review can draw on, for that character only.
-  const bubble = await bubbleProposals(db, characters, onlyIds ? new Date(Date.now() - 30 * 86400_000).toISOString() : since);
-  if (!colIds.length && !bubble.length) return { material: [] as Material[], access: {} as Record<string, string[]>, facts: new Map<string, { content: string }>(), stale: false };
-  const { data: mem } = await db.from("knowledge_collection_members").select("collection_id, source_id, item_id").in("collection_id", colIds);
+  const bubble = await bubbleProposals(db, projectId, characters, window);
+  const { data: mem, error: memberError } = colIds.length ? await db.from("knowledge_collection_members").select("collection_id, source_id, item_id")
+    .eq("project_id", projectId).in("collection_id", colIds) : { data: [], error: null };
+  if (memberError) throw Error("Knowledge collections unavailable");
   const members = (mem ?? []) as { collection_id: string; source_id: string | null; item_id: string | null }[];
-  const srcIds = [...new Set(members.map((m) => m.source_id).filter(Boolean))] as string[];
-  const itemIds = [...new Set(members.map((m) => m.item_id).filter(Boolean))] as string[];
-  const sel = "id, version, title, url, published_at, retrieved_at, content, source_id, knowledge_sources!inner(title, origin, archived_at, last_success_at, status)";
-  const bubbleIds = [...new Set(bubble.map((x) => x.item_id))];
-  const [a, b] = onlyIds ? [await db.from("knowledge_items").select(sel).in("id", onlyIds.length ? onlyIds : ["00000000-0000-0000-0000-000000000000"]), { data: [] }] : await Promise.all([
-    srcIds.length ? (tl
-      // The day's material is what the world holds on this story day (and the day before), by date.
-      ? db.from("knowledge_items").select(sel).in("source_id", srcIds).is("archived_at", null)
-          .or(`published_at.gte.${realDateOf(tl.worldDay - 1, tl.anchor)},and(published_at.is.null,retrieved_at.gte.${realDateOf(tl.worldDay - 1, tl.anchor)})`)
-          .order("retrieved_at", { ascending: false }).limit(200)
-      : db.from("knowledge_items").select(sel).in("source_id", srcIds).is("archived_at", null).gte("retrieved_at", since).order("retrieved_at", { ascending: false }).limit(60)) : { data: [] },
-    [...itemIds, ...bubbleIds].length ? db.from("knowledge_items").select(sel).in("id", [...new Set([...itemIds, ...bubbleIds])]).is("archived_at", null).limit(60) : { data: [] },
+  const candidates = members.filter((m) => ls.some((l) => l.collection_id === m.collection_id && l.purpose !== "director_only"));
+  const srcIds = [...new Set(candidates.flatMap((m) => m.source_id ? [m.source_id] : []))];
+  const itemIds = onlyIds ?? [...new Set([...candidates.flatMap((m) => m.item_id ? [m.item_id] : []),
+    ...bubble.map((x) => x.item_id), ...tl.discoveries.flatMap((d) => d.item_id && d.day === tl.worldDay ? [d.item_id] : [])])];
+  const sel = "id, version, title, url, published_at, retrieved_at, content, source_id, knowledge_sources!inner(title, origin, archived_at, watch_character, watch_query)";
+  const query = () => db.from("knowledge_items").select(sel).eq("project_id", projectId).is("archived_at", null)
+    .lt("retrieved_at", until).or(`published_at.is.null,published_at.lt.${until}`).order("retrieved_at", { ascending: false });
+  const [a, b] = await Promise.all([
+    !onlyIds && srcIds.length ? query().in("source_id", srcIds).gte("retrieved_at", window.from).limit(200) : { data: [] },
+    itemIds.length ? query().in("id", itemIds).limit(200) : { data: [] },
   ]);
   type Row = { id: string; version: number; title: string; url: string | null; published_at: string | null; retrieved_at: string; content: string; source_id: string;
-    knowledge_sources: { title: string; origin: string | null; archived_at: string | null; last_success_at: string | null; status: string } };
-  const rows = [...new Map([...((a.data ?? []) as unknown as Row[]), ...((b.data ?? []) as unknown as Row[])].filter((r) => !r.knowledge_sources.archived_at)
-    // Never the future buffer: the simulation's context is shared by every character's reaction.
-    .filter((r) => !tl || itemDay(r, tl.anchor) <= tl.worldDay)
-    .map((r) => [r.id, r])).values()]
-    .sort((x, y) => Date.parse(y.published_at ?? y.retrieved_at) - Date.parse(x.published_at ?? x.retrieved_at)).slice(0, 30);
-  const colsOfItem = (r: Row) => members.filter((m) => m.item_id === r.id || m.source_id === r.source_id).map((m) => m.collection_id);
+    knowledge_sources: { title: string; origin: string | null; archived_at: string | null; watch_character: string | null; watch_query: string | null } };
+  if (("error" in a && a.error) || ("error" in b && b.error)) throw Error("Coverage unavailable");
+  const candidatesById = new Map([...((a.data ?? []) as unknown as Row[]), ...((b.data ?? []) as unknown as Row[])].map((r) => [r.id, r]));
   const access: Record<string, string[]> = {};
-  for (const r of rows) {
-    const cols = colsOfItem(r);
-    access[r.id] = [...new Set(ls.filter((l) => cols.includes(l.collection_id)
-      && eligibility(l, { title: r.title, content: r.content ?? "", published_at: r.published_at }, { story_date: storyDate, beat_id: null }, []).use === "in_world")
-      .map((l) => l.character_id))];
-    for (const x of bubble) if (x.item_id === r.id && !access[r.id].includes(x.character_id)) access[r.id].push(x.character_id);
-    // The Knowledge Timeline: the protagonist's routine feeds reach only the day before,
-    // unless he closed this gap himself (a discovery).
-    if (tl) {
-      const d = itemDay(r, tl.anchor);
-      for (const c of characters) {
-        const can = reachableDay(tl, c.id, d, r.id);
-        if (!can) access[r.id] = access[r.id].filter((id) => id !== c.id);
-        else if (discoveredItems(tl, c.id).has(r.id) && !access[r.id].includes(c.id)) access[r.id].push(c.id);
-      }
-    }
+  const rows: Row[] = [];
+  for (const r of [...candidatesById.values()].sort((x, y) => Date.parse(y.published_at ?? y.retrieved_at) - Date.parse(x.published_at ?? x.retrieved_at))) {
+    if (r.knowledge_sources.archived_at) continue;
+    const cols = members.filter((m) => m.item_id === r.id || m.source_id === r.source_id).map((m) => m.collection_id);
+    const ids = readers(window, r, storyDate, characters, ls.filter((l) => cols.includes(l.collection_id)), bubble, tl.discoveries);
+    if (!ids.length) continue;
+    access[r.id] = ids;
+    rows.push(r);
+    if (rows.length >= 30) break;
   }
   const stale = rows.length === 0;
   return {
@@ -167,26 +154,17 @@ async function material(db: Db, projectId: string, characters: CharCtx[], storyD
   };
 }
 
-/** Items the daily bubble refresh proposed for exposure (recent snapshots, active bubbles). */
-async function bubbleProposals(db: Db, characters: CharCtx[], since: string): Promise<{ character_id: string; item_id: string }[]> {
+async function bubbleProposals(db: Db, project: string, characters: CharCtx[], window: ReturnType<typeof coverageWindow>) {
   const ids = characters.filter((c) => isTracked(c.role)).map((c) => c.id);
   if (!ids.length) return [];
-  const [{ data: snaps }, { data: off }] = await Promise.all([
-    db.from("bubble_snapshots").select("character_id, items").in("character_id", ids).gte("run_date", since.slice(0, 10)).order("run_date", { ascending: false }).limit(ids.length * 31),
-    db.from("character_bubbles").select("character_id").in("character_id", ids).eq("active", false),
+  const [snaps, off] = await Promise.all([
+    db.from("bubble_snapshots").select("character_id,run_date,updated_at,items").eq("project_id", project).in("character_id", ids)
+      .gte("run_date", window.from).lte("run_date", window.through).order("run_date", { ascending: false }).limit(ids.length * 31),
+    db.from("character_bubbles").select("character_id").eq("project_id", project).in("character_id", ids).eq("active", false),
   ]);
-  const paused = new Set(((off ?? []) as { character_id: string }[]).map((x) => x.character_id));
-  return ((snaps ?? []) as { character_id: string; items: { item_id: string; propose?: boolean }[] }[])
-    .filter((s) => !paused.has(s.character_id))
-    .flatMap((s) => s.items.filter((e) => e.propose).map((e) => ({ character_id: s.character_id, item_id: e.item_id })));
-}
-
-/** Society's mood for the film's chosen societies (shared public survey data; no model). */
-async function societyMood(db: Db, projectId: string) {
-  try {
-    const s = await getSociety(db as unknown as Parameters<typeof getSociety>[0], projectId);
-    return forPrompt(s.moods).filter((m) => m.mood_0_10 !== null);
-  } catch { return []; }
+  if (snaps.error || off.error) throw Error("Personal coverage unavailable");
+  const paused = new Set(((off.data ?? []) as { character_id: string }[]).map((x) => x.character_id));
+  return proposedCoverage(window, (snaps.data ?? []) as Snapshot[], paused);
 }
 
 async function history(db: Db, projectId: string) {
@@ -245,14 +223,14 @@ export async function advanceDay(input: { projectId: string; trigger: "manual" |
     const { data: s } = await db.from("sim_settings").select("*").eq("project_id", input.projectId).single();
     const settings = s as { max_events: number; intensity: 1 | 2 | 3; flexibility: 1 | 2 | 3; start_date: string | null };
     const storyDate = fictionalDate(settings.start_date, run.day);
-    const { data: lastRun } = await db.from("sim_runs").select("started_at").eq("project_id", input.projectId).eq("status", "succeeded")
-      .order("started_at", { ascending: false }).limit(1).maybeSingle();
-    const since = lastRun?.started_at ?? new Date(Date.now() - 3 * 86_400_000).toISOString();
     const { data: ruleRows } = await db.from("sim_rules").select("*").eq("project_id", input.projectId).is("archived_at", null).eq("enabled", true);
     const rules = (ruleRows ?? []) as SimRule[];
-    const chars = await characterContext(db, input.projectId);
     const tl = await loadTimeline(db, input.projectId);
-    const mat = await material(db, input.projectId, chars, storyDate, since, undefined, tl);
+    if (tl.worldDay !== run.day || s.clock_day + 1 !== run.day) throw Error("Story day changed");
+    const since = coverageWindow(tl).from + "T00:00:00Z";
+    const window = await moodWindow(db, input.projectId, s, run.day, tl);
+    const chars = await characterContext(db, input.projectId, window);
+    const mat = await material(db, input.projectId, chars, storyDate, tl);
     const past = await history(db, input.projectId);
     const inputs = { story_date: storyDate, since, item_ids: mat.material.map((m) => ({ id: m.id, version: m.version })), characters: chars.map((c) => c.id),
       rules: rules.map((r) => ({ id: r.id, version: r.version })), stale_sources: mat.stale };
@@ -264,7 +242,7 @@ export async function advanceDay(input: { projectId: string; trigger: "manual" |
     const data = {
       fictional_day: run.day, fictional_date: storyDate ?? "not set", max_events: run.remaining,
       story_so_far: past, characters: charsFor(chars, rules), rules: rulesFor(rules, chars),
-      society_mood: await societyMood(db, input.projectId),
+      society_mood: await proposalSociety(db, input.projectId, window),
       knowledge_timeline: timelineFor(tl, chars),
       world_material: mat.material.map((m) => ({ id: m.id, title: m.title, outlet: m.source, published: m.published_at?.slice(0, 10) ?? "unknown",
         excerpt: mat.facts.get(m.id)?.content ?? "", who_can_encounter: (mat.access[m.id] ?? []).map((id) => chars.find((c) => c.id === id)?.name).filter(Boolean) })),
@@ -305,16 +283,18 @@ export async function reassessEvent(input: { projectId: string; eventId: string;
       db.from("sim_event_versions").select("data").eq("event_id", input.eventId).eq("version", input.version).single(),
       db.from("sim_settings").select("*").eq("project_id", input.projectId).single(),
       db.from("sim_rules").select("*").eq("project_id", input.projectId).is("archived_at", null).eq("enabled", true),
-      db.from("sim_events").select("day").eq("id", input.eventId).single(),
+      db.from("sim_events").select("day").eq("project_id", input.projectId).eq("id", input.eventId).single(),
     ]);
     const d = ver?.data as EventData;
     const settings = s as { intensity: 1 | 2 | 3; flexibility: 1 | 2 | 3; start_date: string | null };
     const rules = (ruleRows ?? []) as SimRule[];
-    const chars = await characterContext(db, input.projectId);
     const storyDate = fictionalDate(settings.start_date, ev?.day ?? 1);
     const ids = d.sources.map((x) => x.item_id);
     const tl = await loadTimeline(db, input.projectId);
-    const mat = await material(db, input.projectId, chars, storyDate, "1970-01-01T00:00:00Z", ids, tl);
+    if (ev?.day !== tl.worldDay || s.clock_day + 1 !== tl.worldDay) throw Error("Story day changed");
+    const window = await moodWindow(db, input.projectId, s, ev.day, tl);
+    const chars = await characterContext(db, input.projectId, window);
+    const mat = await material(db, input.projectId, chars, storyDate, tl, ids);
     const given = mat.material.filter((m) => ids.includes(m.id));
     const res = await anthropicClient().messages.create({
       model: SIM_MODEL, max_tokens: 1200,
