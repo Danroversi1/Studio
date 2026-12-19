@@ -35,7 +35,7 @@ export function briefing(rows: Reaction[]) {
     const contrast = !!(a && b);
     const scene =
       a && b
-        ? `Only one condition can go into the agreement before the meeting ends. ${a.name} wants a commitment on “${a.title}” while ${b.name} feels less pressure over “${b.title}”. Whose condition survives?\n\n${a.name}’s test — ${a.test}\n${b.name}’s test — ${b.test}`
+        ? `What if ${a.name} felt more urgency about “${a.title}” just as ${b.name} began to feel less pressure about “${b.title}”? If they could run only one test today, which would they choose, and who would have to wait?\n\n${a.name}’s test — ${a.test}\n${b.name}’s test — ${b.test}`
         : partner
           ? `Ask ${lead.name} and ${partner.name} to choose which question gets investigated first. What does ${partner.name} risk by letting “${lead.title}” take priority over “${partner.title}”?`
           : `Give ${lead.name} a deadline before they can settle “${lead.title}”. What do they commit to before they know enough?\nWhat would settle it\n${lead.test}`;

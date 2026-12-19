@@ -89,3 +89,9 @@ test("duplicate rows are collapsed by concern and an empty day has no invented s
   assert.equal(briefing([a, a])[0].reactions.length, 1);
   assert.deepEqual(briefing([]), []);
 });
+test("a contrast proposes a possibility without asserting a meeting or a change in feeling", () => {
+  const [group] = briefing([a, b]);
+  assert.match(group.scene, /^What if Ilya felt more urgency/);
+  assert.match(group.scene, /Armand began to feel less pressure/);
+  assert.doesNotMatch(group.scene, /meeting|feels less pressure/);
+});
