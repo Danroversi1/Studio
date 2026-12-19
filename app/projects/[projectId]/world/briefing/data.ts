@@ -1,12 +1,10 @@
 import "server-only";
 import { marketDesk } from "../../market-actions";
 import { supabaseServer } from "@/lib/supabase/server";
-import { concernsAt } from "@/lib/characters/concerns";
+import { livingCast, availableReports, encounters } from "@/lib/characters/living-cast";
 import { briefing, type Reaction } from "@/lib/characters/briefing";
 import { influenced, validInfluence, type Influence } from "@/lib/characters/influences";
 import { movements, reports, unused } from "@/lib/characters/concern-evidence";
-import { sharedThrough } from "@/lib/characters/world-cues";
-import { roleOf } from "@/lib/characters/roles";
 import { realDateOf } from "@/lib/knowledge/timeline";
 
 function complete<T>(result: { data: T[] | null; error: unknown }) {
@@ -14,11 +12,23 @@ function complete<T>(result: { data: T[] | null; error: unknown }) {
   return result.data;
 }
 
+// Page the append-only ledgers in a stable order so long films keep their full history.
+async function pages<T>(
+  load: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+) {
+  const rows: T[] = [];
+  for (;;) {
+    const page = complete(await load(rows.length, rows.length + 499));
+    rows.push(...page);
+    if (page.length < 500) return rows;
+  }
+}
+
 export async function loadBriefing(project: string) {
   const desk = await marketDesk(project, true);
   const db = await supabaseServer();
   const { day } = desk;
-  const [settings, first, people, history, links] = await Promise.all([
+  const [settings, first, people, entries, links, starts, changes, arcs] = await Promise.all([
     db.from("sim_settings").select("buffer_anchor").eq("project_id", project).maybeSingle(),
     db
       .from("bubble_snapshots")
@@ -34,34 +44,52 @@ export async function loadBriefing(project: string) {
       .eq("kind", "character")
       .is("archived_at", null)
       .neq("status", "archived"),
-    db
-      .from("character_concerns")
-      .select(
-        "character_id,id,root_id,day,seq,action,intensity,kind,title,fade,use_in_room,withdrawn_at,note,stake_id,settle_when",
-      )
-      .eq("project_id", project)
-      .lte("day", day)
-      .is("withdrawn_at", null),
+    pages((from, to) =>
+      db
+        .from("character_concerns")
+        .select(
+          "character_id,id,root_id,day,seq,action,intensity,kind,title,fade,use_in_room,withdrawn_at,note,stake_id,settle_when",
+        )
+        .eq("project_id", project)
+        .lte("day", day)
+        .is("withdrawn_at", null)
+        .order("seq")
+        .range(from, to),
+    ),
     db
       .from("concern_influences")
       .select("id,root_id,series_id,question,deadline,direction,day,reason")
       .eq("project_id", project)
       .is("ended_day", null)
       .lte("day", day),
+    db.from("sim_char_states").select("character_id,start_stress,start_happiness").eq("project_id", project),
+    pages((from, to) =>
+      db
+        .from("sim_state_changes")
+        .select("character_id,day,d_stress,d_happiness")
+        .eq("project_id", project)
+        .lte("day", day)
+        .order("created_at")
+        .order("id")
+        .range(from, to),
+    ),
+    pages((from, to) =>
+      db
+        .from("relationship_arcs")
+        .select("speaker,partner,day,seq,reason")
+        .eq("project_id", project)
+        .lte("day", day)
+        .order("seq")
+        .range(from, to),
+    ),
   ]);
   if (settings.error || first.error) throw Error("Timeline unavailable");
   const anchor = settings.data?.buffer_anchor ?? first.data?.run_date;
-  const entries = complete(history);
+
   const influences = complete(links) as (Influence & { root_id: string })[];
-  const cast = complete(people).flatMap((person) => {
-    const role = roleOf(person.metadata);
-    const through = anchor ? sharedThrough(anchor, day, role, role) : null;
-    const open = concernsAt(
-      entries.filter((e) => e.character_id === person.id),
-      day,
-    ).filter((c) => !c.resolved);
-    return open.length ? [{ person, through, open }] : [];
-  });
+  const cast = livingCast(complete(people), entries, complete(starts), changes, day, anchor);
+  const pairs = encounters(cast, arcs, day);
+  const feeds = new Map<string, ReturnType<typeof availableReports>>();
   const dates = [...new Set(cast.flatMap((p) => (p.through ? [p.through] : [])))].sort();
   const rows: Reaction[] = [];
   const gaps: { name: string; character: string; question: string; through: string }[] = [];
@@ -72,7 +100,7 @@ export async function loadBriefing(project: string) {
         .select("character_id,run_date,items")
         .in(
           "character_id",
-          cast.map((p) => p.person.id),
+          cast.map((p) => p.id),
         )
         .gte("run_date", realDateOf(-5, dates[0]))
         .lte("run_date", dates[dates.length - 1]),
@@ -84,7 +112,9 @@ export async function loadBriefing(project: string) {
     ]);
     const news = complete(snapshots);
     const points = complete(prices);
-    for (const { person, through, open } of cast) {
+    for (const person of cast) {
+      const { through, open } = person;
+      feeds.set(person.id, availableReports(news, person));
       if (!through) continue;
       const { id: character, name } = person;
       const coverage = news.filter((n) => n.character_id === character);
@@ -109,9 +139,9 @@ export async function loadBriefing(project: string) {
             name,
             through,
             root: r.id,
-            title: r.title!,
-            kind: r.kind!,
-            test: r.settle_when!,
+            title: c.title,
+            kind: c.kind,
+            test: c.test,
             intensity: c.intensity,
             signal,
           });
@@ -124,7 +154,13 @@ export async function loadBriefing(project: string) {
     anchor,
     groups: briefing(rows),
     gaps,
-    people: cast.length,
+    cast: cast.map((p) => ({
+      ...p,
+      feed: feeds.get(p.id) ?? [],
+      signals: new Set(rows.filter((r) => r.character === p.id).map((r) => r.signal.key)).size,
+      missing: gaps.filter((g) => g.character === p.id).length,
+    })),
+    pairs,
     count: cast.reduce((n, p) => n + p.open.length, 0),
   };
 }
