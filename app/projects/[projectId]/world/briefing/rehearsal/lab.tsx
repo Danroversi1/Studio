@@ -8,6 +8,7 @@ import { run } from "@/lib/rehearsal/engine";
 import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
 import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
 import { JudgeControls } from "./judge-controls";
+import { RetestPreview } from "./retest-preview";
 import { SocietyControls } from "./society-controls";
 import { actions as tactics } from "@/lib/rehearsal/drama";
 
@@ -603,6 +604,7 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           {days}
         </div>
       </details>
+      <RetestPreview seed={inputs} result={result} />
 
       <section
         id="story-choices"
