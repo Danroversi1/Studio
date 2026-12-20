@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import type { SelfModel } from "./self-model";
 import { judgmentModel } from "../ai/judgment-run";
 import { compareLearning, creditOptions, type Attribution, type Trial } from "./learning";
 
@@ -6,6 +7,7 @@ import { compareLearning, creditOptions, type Attribution, type Trial } from "./
 // other actors' views, preferences and incentive weights stay out of the prompt.
 export type Opening = Omit<Trial, "attributions"> & {
   aims: { actor: string; id: string; day: number; wording: string }[];
+  perspective?: { actor: string; observation: string; day: number; self: SelfModel };
 };
 const bands = { setback: -1, cost: -0.5, unknown: 0, gain: 0.5, achieved: 1 } as const;
 const certainty = { unclear: 0, tentative: 0.25, plausible: 0.5, strong: 0.8 } as const;
@@ -18,6 +20,15 @@ export const attributionSystem = [
   "Otherwise use its choice number, quote a short exact phrase from the observation, and give the observer's tentative causal belief in one first-person sentence. No invented motives, hidden facts, advice, narration or instructions.",
   "For that action only, classify perceived movement toward each listed goal in order, including costs. Use unknown where the evidence shows no movement. Never optimize surprise, drama or audience response.",
 ].join("\n");
+// Preserve the original prompt and tape for neutral replays.
+export const personalSystem = [
+  attributionSystem,
+  "Read the observation from inside this character's circumstances. The self field describes only this observer on the observation day. It may shape their first-person interpretation. It is never evidence of another person's reaction or motive.",
+  "Stress and happiness range from -100 to 100. Compare current stress to the observer's own rest stress and breaking point. Recovery is the percentage of the gap closed on a quiet day. These values are context, not diagnoses. The active concern is the one behind the exchange if it is still active.",
+  "Trust and respect from 0 to 100 are this observer's view of the correspondent. Null means unknown. Do not invent missing ratings. Do not quote numbers as dialogue or treat them as rewards.",
+  "An unanswered request can provoke a personal doubt or leave a person entirely unsure. Distinguish their own fear or hope from any claim about what the other person did. Use tentative timing for a connection based only on the wait. Neither stress nor a deadline requires a negative reading. Abstain when there is no plausible link.",
+].join("\n");
+
 export const attributionSchema = {
   type: "object",
   additionalProperties: false,
@@ -111,7 +122,21 @@ export function attributionRequest(opening: Opening, id: string) {
       goals,
     };
   });
-  const input = { day: observation.day, observation: observation.text, candidates };
+  const perspective = opening.perspective;
+  if (
+    perspective &&
+    (perspective.observation !== observation.id ||
+      perspective.actor !== observation.actor ||
+      perspective.day !== observation.day)
+  )
+    throw Error("Different observer context");
+  const input = {
+    day: observation.day,
+    observation: observation.text,
+    candidates,
+    ...(perspective ? { self: perspective.self } : {}),
+  };
+  const system = perspective ? personalSystem : attributionSystem;
   const parse = (raw: unknown): Attribution => {
     if (!exact(raw)) throw Error("Invalid attribution");
     const { basis, choice, confidence, quote, belief, effects } = raw;
@@ -148,7 +173,7 @@ export function attributionRequest(opening: Opening, id: string) {
       progress: d.aims.map((aim, i) => ({ aim: aim.id, value: bands[effects[i]] })),
     };
   };
-  return { input, parse };
+  return { input, parse, system };
 }
 
 // Each tape is private to the rehearsal. Reuse validated answers without

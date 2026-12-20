@@ -2,10 +2,12 @@
 // Freeze the questions and the control paths before requesting any reading.
 import { createHash } from "node:crypto";
 import { enact } from "./aftermath";
-import { attributionSystem } from "./attribution";
-import { consequencePages, replayReading } from "./consequence-page";
+import type { ExchangeUpdate } from "./decision";
+import { compareLearning, type Lesson } from "./learning";
+import { attributionRequest, attributionSystem, personalSystem } from "./attribution";
+import { consequencePages, replayReading, exchangeOpening, type Perspective } from "./consequence-page";
 import { replayExchange, reviewedExchange, type ExchangeInput } from "./exchange-trial";
-import type { Run } from "./types";
+import type { Run, Seed } from "./types";
 
 const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const project = "offline-exchange-v1";
@@ -31,12 +33,17 @@ function summarize(path: Run) {
   };
 }
 
-function prepare(parent: Parent) {
+function checkedSeed(parent: Parent) {
   const original = replayExchange(parent);
   if (digest(original) !== digest(parent.comparison)) throw Error("Different parent trial");
   const checked = reviewedExchange(parent);
   const seed = { ...checked.seed, experience: checked.experience };
-  const { path, jobs, snapshot } = consequencePages(project, seed);
+  return { seed, original };
+}
+
+function prepare(parent: Parent, mode: Perspective) {
+  const { seed, original } = checkedSeed(parent);
+  const { path, jobs, snapshot } = consequencePages(project, seed, mode);
   const baseline = summarize(path);
   const off = summarize(enact(seed, { learning: false }).path);
   const questions = jobs.map(({ page, input, opening, event }) => ({
@@ -49,12 +56,19 @@ function prepare(parent: Parent) {
     action: event.action.pick.action,
     without: summarize(enact(seed, { without: event.receipt.id }).path),
   }));
-  const run = { parent: original.hash, snapshot, system: attributionSystem, baseline, off, questions };
+  const run = {
+    parent: original.hash,
+    snapshot,
+    system: mode === "neutral" ? attributionSystem : personalSystem,
+    baseline,
+    off,
+    questions,
+  };
   return { seed, preflight: { ...run, fingerprint: digest(run) } };
 }
 
-export function prepareObservations(parent: Parent) {
-  return prepare(parent).preflight;
+export function prepareObservations(parent: Parent, mode: Perspective = "personal") {
+  return prepare(parent, mode).preflight;
 }
 
 type Reply = { key: string; input: unknown; reply: unknown };
@@ -63,7 +77,9 @@ export function replayObservations(
   recorded: ReturnType<typeof prepareObservations>,
   replies: Reply[],
 ) {
-  const { seed, preflight } = prepare(parent);
+  // Archived runs retain their original instructions and exact fingerprint.
+  const mode = recorded.system === attributionSystem ? "neutral" : "personal";
+  const { seed, preflight } = prepare(parent, mode);
   if (digest(recorded) !== digest(preflight)) throw Error("Different preflight");
   if (
     !Array.isArray(replies) ||
@@ -74,7 +90,7 @@ export function replayObservations(
   const comparisons = preflight.questions.map((q) => {
     const row = replies.find((r) => r.key === q.key);
     if (!row || digest(row.input) !== digest(q.input)) throw Error("Different personal evidence");
-    const { lesson, path, result } = replayReading(project, seed, q.key, row.reply);
+    const { lesson, path, result } = replayReading(project, seed, q.key, row.reply, mode);
     const outcome = summarize(path);
     return {
       key: q.key,
@@ -86,4 +102,71 @@ export function replayObservations(
     };
   });
   return { comparisons, hash: digest([preflight.fingerprint, replies, comparisons]) };
+}
+
+// Local, sequential exercise. The next prompt depends on the path reached so
+// far. Never apply an old question's answer to a different action or actor.
+function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
+  if (!Array.isArray(rows)) throw Error("Missing reading history");
+  const readings: ExchangeUpdate[] = [];
+  const trace: Lesson[] = [];
+  const start = enact(seed);
+  let run = start;
+  let chain = digest([
+    "exchange-sequence-v1",
+    seed,
+    mode === "personal" ? personalSystem : attributionSystem,
+  ]);
+  for (let i = 0; ; i++) {
+    const event = run.observations.filter((o) => !o.concurrent)[i];
+    if (!event) {
+      if (i !== rows.length) throw Error("Unmatched reading");
+      return {
+        complete: true,
+        next: null,
+        fingerprint: chain,
+        trace,
+        baseline: summarize(start.path),
+        outcome: summarize(run.path),
+      };
+    }
+    const opening = exchangeOpening(seed, run.path, event, mode);
+    const job = attributionRequest(opening, event.receipt.id);
+    if (!job) throw Error("Missing witnessed exchange");
+    const key = digest([chain, opening, job.input]);
+    if (i === rows.length) {
+      // The blind reader sees only system + input, never the private key,
+      // the trace, the model's prior answers or a hypothetical later day.
+      return {
+        complete: false,
+        next: { key, system: job.system, input: job.input },
+        fingerprint: chain,
+        trace,
+      };
+    }
+    const row = rows[i];
+    if (!row || row.key !== key || digest(row.input) !== digest(job.input))
+      throw Error("Stale or out-of-order reading");
+    const parsed = job.parse(row.reply);
+    const [lesson] = compareLearning({ ...opening, attributions: [parsed] }).trace;
+    if (lesson.reason === "updated") {
+      const { pick, fact } = event.action;
+      readings.push({ lesson, concern: fact.concern, route: pick.route });
+      run = enact(seed, { readings });
+      trace.push(run.applied.at(-1)!.lesson);
+    } else trace.push(lesson);
+    chain = digest([key, row.reply, trace.at(-1)]);
+  }
+}
+
+export function replaySequence(parent: Parent, rows: Reply[], mode: Perspective = "personal") {
+  const { seed } = checkedSeed(parent);
+  return sequence(seed, rows, mode);
+}
+
+// Fresh private rehearsals support several independent report versions.
+// Do not import a prior review for unrelated evidence.
+export function readSequence(seed: Seed, rows: Reply[], mode: Perspective = "personal") {
+  if (!seed || "experience" in seed) throw Error("Expected an unreviewed rehearsal");
+  return sequence(seed, rows, mode);
 }

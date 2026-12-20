@@ -15,7 +15,16 @@ export type Experience = {
   probe?: { id: string; fact: string; day: number };
   trace: Lesson[];
 };
-type History = { prior: Values; trace: Lesson[]; origin: string; seed: string; situation: string };
+type History = {
+  actor: string;
+  concern: string;
+  prior: Values;
+  trace: Lesson[];
+  origin: string;
+  seed: string;
+  situation: string;
+};
+const round = (n: number) => Math.round(n * 1e9) / 1e9;
 type Fact = { actor: string; concern: string; subject: string; id: string; day: number };
 export type Route = "outside" | "private" | "reader";
 export type Pick = {
@@ -61,13 +70,107 @@ function observed(path: Run, fact: Fact) {
 export function decisionBook(seed: Seed, learning: boolean) {
   const histories = new Map<string, History>();
   const seen = new Set<string>();
-  // A lesson about asking another person for verification must not reduce
-  // the value of checking privately. Keep it separate from task feedback.
-  let update: ExchangeUpdate | undefined;
-  function remember(next: ExchangeUpdate) {
-    if (update) throw Error("Expected one isolated reading");
-    update = next;
+  const updates: ExchangeUpdate[] = [];
+
+  // Start from the latest lab evidence, then carry forward the actual
+  // movement earned on this route. An outside setback must not erode a
+  // private check. Receipt processing includes today, decisions stop yesterday.
+  function state(row: History, route: Route, through: number) {
+    const values: Values = { wait: 0, ...row.prior };
+    const lessons: Lesson[] = [];
+    if (learning) {
+      for (const l of row.trace) {
+        if (l.day > through || !l.action || l.after == null) continue;
+        values[l.action] = l.after;
+        lessons.push(l);
+      }
+      for (const u of updates) {
+        const l = u.lesson;
+        if (
+          !l.action ||
+          l.day > through ||
+          l.actor !== row.actor ||
+          l.situation !== row.situation ||
+          u.concern !== row.concern ||
+          (l.action === "verify" && u.route !== route)
+        )
+          continue;
+        const before = values[l.action];
+        if (before == null) continue;
+        const after = Math.min(1, Math.max(-1, round(before + l.delta)));
+        values[l.action] = after;
+        lessons.push({ ...l, after });
+      }
+    }
+    return { values, lessons };
   }
+
+  // Lab receipts for the same actor and action are booked first. Do not
+  // spend a fresh exchange budget in that situation on the same day.
+  function taskConflict(row: History, action: Action, day: number) {
+    return (
+      learning &&
+      Array.from(histories.values()).some(
+        (r) =>
+          r.actor === row.actor &&
+          r.situation === row.situation &&
+          r.trace.some((l) => l.action === action && l.day === day),
+      )
+    );
+  }
+
+  function remember({ concern, route, lesson }: ExchangeUpdate): Lesson {
+    const { actor, situation, action, observation, day, confidence, reward } = lesson;
+    if (lesson.reason !== "updated") return { ...lesson, delta: 0 };
+    if (
+      !actor ||
+      !situation ||
+      !action ||
+      !observation ||
+      !Number.isSafeInteger(day) ||
+      day < 1 ||
+      (lesson.decisionDay != null && lesson.decisionDay >= day) ||
+      confidence == null ||
+      !Number.isFinite(confidence) ||
+      confidence <= 0 ||
+      confidence > 1 ||
+      lesson.basis === "unclear" ||
+      (lesson.basis === "timing" && confidence > 0.25) ||
+      reward == null ||
+      !Number.isFinite(reward) ||
+      Math.abs(reward) > 1 ||
+      !["private", "outside", "reader"].includes(route)
+    )
+      throw Error("Invalid exchange reading");
+    const row = Array.from(histories.values()).find(
+      (r) => r.actor === actor && r.situation === situation && r.concern === concern,
+    );
+    if (!row) throw Error("Unknown exchange context");
+    if ((updates.at(-1)?.lesson.day ?? 0) > day) throw Error("Out-of-order exchange reading");
+    if (updates.some((u) => u.lesson.actor === actor && u.lesson.observation === observation))
+      throw Error("Duplicate exchange credit");
+    if (taskConflict(row, action, day)) throw Error("Concurrent lab feedback");
+    const before = state(row, route, day).values[action];
+    if (before == null) throw Error("Unavailable exchange action");
+    // Movement in either direction spends the same budget, even across
+    // separate concerns or verification routes in this situation.
+    const spent = round(
+      updates.reduce(
+        (n, { lesson: l }) =>
+          l.actor === actor && l.situation === situation && l.action === action && l.day === day
+            ? n + Math.abs(l.delta)
+            : n,
+        0,
+      ),
+    );
+    const after = learning ? movement(before, reward, confidence, spent) : before;
+    const delta = round(after - before);
+    const reason = delta ? "updated" : spent >= 0.05 ? "limit" : reward ? "unchanged" : "neutral";
+    const effective: Lesson = { ...lesson, before, after, delta, reason };
+    if (delta) updates.push({ concern, route, lesson: effective });
+    return { ...effective };
+  }
+
   function history(path: Run, fact: Fact) {
     const review = seed.experience;
     const policy =
@@ -80,6 +183,8 @@ export function decisionBook(seed: Seed, learning: boolean) {
       row =
         policy && review
           ? {
+              actor: fact.actor,
+              concern: fact.concern,
               prior: policy.prior,
               seed: review.seed,
               situation: review.situation,
@@ -92,7 +197,14 @@ export function decisionBook(seed: Seed, learning: boolean) {
               ),
               origin: "Uses this character’s frozen preferences.",
             }
-          : { ...observed(path, fact), seed: retestCalendar(seed), situation: fact.concern, trace: [] };
+          : {
+              ...observed(path, fact),
+              actor: fact.actor,
+              concern: fact.concern,
+              seed: retestCalendar(seed),
+              situation: fact.concern,
+              trace: [],
+            };
       histories.set(key, row);
     }
     return { row, review: policy ? review : undefined };
@@ -197,22 +309,7 @@ export function decisionBook(seed: Seed, learning: boolean) {
     delete values.escalate;
     if (answer || revisit) delete values.conceal;
     const route: Route = answer ? "reader" : outside ? "outside" : "private";
-    const lessons = learning ? [...row.trace] : [];
-    if (learning && update && update.concern === fact.concern) {
-      const l = update.lesson;
-      if (
-        l.actor === fact.actor &&
-        l.situation === row.situation &&
-        l.day < step.day &&
-        (l.action !== "verify" || route === update.route) &&
-        l.action &&
-        values[l.action] != null
-      ) {
-        // Apply just the earned difference on top of any newer lab evidence.
-        const current = probe(p, row.seed, values, lessons).after[l.action]!;
-        lessons.push({ ...l, after: Math.min(1, Math.max(-1, Math.round((current + l.delta) * 1e9) / 1e9)) });
-      }
-    }
+    const { lessons } = state(row, route, step.day - 1);
     const choice = probe(p, row.seed, values, lessons);
     const action = choice.on;
     const details = Object.entries(choice.after)
@@ -238,13 +335,9 @@ export function decisionBook(seed: Seed, learning: boolean) {
   function atReceipt(path: Run, fact: DecisionFact, pick: Pick, day: number) {
     const { row } = history(path, fact);
     const values = { ...pick.values };
-    let concurrent = false;
-    if (learning)
-      for (const l of row.trace) {
-        if (l.reason !== "updated" || !l.action || l.day > day || values[l.action] === undefined) continue;
-        values[l.action] = l.after;
-        if (l.action === pick.action && l.day === day) concurrent = true;
-      }
+    const current = state(row, pick.route, day).values;
+    for (const action of Object.keys(values) as Action[]) values[action] = current[action];
+    const concurrent = taskConflict(row, pick.action, day);
     return { values, concurrent };
   }
   return { learn, decide, remember, atReceipt, receive: (fact: Fact) => seen.add(fact.id) };

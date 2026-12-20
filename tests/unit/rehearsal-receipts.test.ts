@@ -177,3 +177,19 @@ test("A quiet choice teaches nothing until an independent copy of the exact repo
     assert.deepEqual(receipts(13, who), []);
   }
 });
+
+test("One incoming copy cannot reward two earlier private acts on the same version", () => {
+  const { at, path, receipts } = trial();
+  at("b", 2).cue = report();
+  at("c", 2).cue = report();
+  at("b", 6).inbox = [message("a", 5)];
+  at("b", 7).answer = answer("continue");
+  at("b", 8).dispatch = { ...send("withhold"), request: key("b") };
+  at("b", 11).inbox = [message("c", 10)];
+  assert.deepEqual(receipts(11, "b"), []);
+  path.steps.reverse();
+  assert.deepEqual(receipts(11, "b"), []);
+  assert.deepEqual(at("b", 11).inbox, [message("c", 10)]);
+  delete at("b", 8).dispatch;
+  assert.equal(receipts(11, "b")[0].kind, "discovery");
+});
