@@ -16,7 +16,7 @@ Both calls use Studio's existing low-cost text model. An explicit request requir
 
 ## Learning from a private observation
 
-The learning code is an offline test harness with a server-only adapter. It does not run as part of the live world or on opening rehearsal. No new database table stores lessons. The real cast experiment is pending.
+The learning code is an offline test harness with a server-only adapter. It does not run as part of the live world or on opening rehearsal. No new database table stores lessons. Private cast comparisons run separately from the film.
 
 1. Freeze the policy version, random seed, one path, feasible actions, dated observations, weighted objectives and decisions before examining outcomes. Only use existing priorities. Omit a decision from learning if the evidence cannot support weights or feasible actions.
 2. Build a dated witness log at execution time, independently of later outcomes. For each receipt, offer every action by that actor with a matching witness record for that actor on or after the action and strictly before that person's first receipt of this outcome version. A syndicated copy cannot credit a later action. A correction gets its own version. Same-day order is unknown. Sort by day and ID. Reject old inclusion lists. An optional exclusion needs an eligible decision and a reason. Store vetoes in the private replay, even if all choices were excluded. The judge sees only this person's observation, numbered actions, relevant known fact and dated goal descriptions. Changing a partner's account, a future correction or the hidden cause must leave the request identical.
@@ -27,7 +27,7 @@ The learning code is an offline test harness with a server-only adapter. It does
 
 ## Can a choice change in 30 days?
 
-The repository contains no frozen action preferences or outcome calendar for Johnny and Armand. The 447 person/headline pairs count exposure. They cannot supply either input. Keep the cast comparison pending until those inputs exist. Do not assign values to make a particular action win.
+The repository contains no frozen action preferences or outcome calendar for Johnny and Armand. The 447 person/headline pairs count exposure. They cannot supply either input. Require a private, frozen opening for any cast comparison. Do not assign values to make a particular action win.
 
 Use the offline command on a private JSON plan outside version control. Supply `firstDay`, both actor IDs in `actors` and the frozen `opening` described by `Opening` in `lib/rehearsal/attribution.ts`. Include every scheduled choice as a probe, the witness log and a policy per person and situation. Waiting defaults to zero when omitted from a supplied policy. A missing policy, witness log or probe blocks the report. A recorded empty witness log yields zero opportunities. The command prints a fingerprint of the opening and a private table. It has no provider, browser or database connection.
 
@@ -54,10 +54,44 @@ In the anonymous test with verify at 0.25, conceal at 0.18 and wait at zero, mov
 
 A negative sensitivity result concerns the tested single-action scenarios. Different combinations of gains and setbacks may still change a choice. Preserve the report before judging any real consequences. Keep the actors, policy, world history, seed and success criteria fixed even if the first result is quiet.
 
-## Decision before the first real experiment
+## Checks before a live experiment
 
 Any future server caller must reconstruct the opening from authorized history using an opaque run ID. Never accept a browser-supplied opening. Freeze the trial before looking at results. Use the same 30-day opening for both arms. Record an unchanged choice as a negative result even if a preference moved. Inspect any difference against the action, who saw the consequence, what they believed, and what they could have done. Remove the disputed observation once and check whether the effect disappears. Keep any world-level explanation separate until evaluating the result.
 
 For a creative pass, the trace must show an action, a believable mistaken inference, a changed later choice attributable to that experience and a visible human cost. The incident must support a one-minute scene without inventing an outcome to make the experiment pass. Never reward drama, a director click or audience metrics. An effect on a synthetic example only tests the mechanics.
 
 Before enabling AI decisions, have two readers label unseen material independently. Compare lead, investigate and quiet against the original rules. Include the six-reader monitoring case, the 30 challenging lookalikes, a blind sample of new reports and at least one quiet day. Test voice differences against the same premise with the speaker identities hidden. Do not train or adjust on that holdout.
+
+## A request that reaches the lab
+
+In **30-day rehearsal**, open **Simulated retests** to see who heard back. It appears only when a qualifying request occurred. The director sees the full calendar, including people still waiting at the end. A question about a possible scene appears only after someone has received a usable comparison. The rehearsal follows the filters on the page. Opening the panel makes no model call, writes nothing and creates no task.
+
+For this exercise, a character encounters a monitoring report, takes up the matching concern and asks for evidence in front of someone that day. Treat this as a request to compare the same prompt with monitoring visible and hidden. Thinking about a test, hearing someone else ask, asking for help or seeing a market move cannot request one. Several witnesses to one request count once. The current monitoring lead rules limit coverage.
+
+These are fictional lab conditions. They make no claim about actual AI behavior or laboratory reliability.
+
+| Decision | Fixed rehearsal rule |
+| --- | --- |
+| Can the lab run it? | One chance in five of an explicit refusal in one or two days. Otherwise allow two to five days. |
+| What can it report? | One accepted test in four lacks a usable pair. Otherwise the two answers match or differ with equal probability. A single pair establishes neither safety nor intent. |
+| Who hears? | Each requester receives a private reply zero to two days after the later of lab completion and the day after their own request. A witness gets no copy. |
+| What happens on a retry? | The calendar anchor and report version fix independent draws for the test. Routing also uses the requester. Another request for this version cannot change the result or give the same person a second lesson. |
+| When does it stop? | A lab still working at the end stays pending. An undelivered answer leaves the character waiting. Neither counts as a refusal. |
+
+### Private comparison
+
+Use the strict seed and approved plan outside the repository. The offline comparison rebuilds the rehearsal with default filters, no backfill and no optional influence. It requires an exact source version, a matching executed verification and a dated personal witness for each tracked recipient. A mismatch stops preparation. The original plan is left untouched. Never copy these files into the app, a pull request or shared logs.
+
+1. Prepare a private JSON object with `seed` (the frozen rehearsal Seed) and `plan` (firstDay, actors and opening). Save the output before collecting responses.
+2. Check the sensitivity table. Provide each independent reviewer with only `audit.system`, the response schema in `attribution.ts` and one `questions[i].input`. Keep the answer with its exact input and ID. Never send the case, link or calendar. An unchanged input can reuse its frozen reply. Do not expose the lab's actual request to the reviewer.
+3. For replay supply an object containing `prepared` (the complete first output) and `replies` (one object per question with `id`, `input` and `reply`). An optional `result` must reproduce exactly. Use the same JSON field order. The fingerprints detect accidental edits and do not authenticate files.
+
+```sh
+umask 077
+node --import tsx scripts/consequence-trial.ts prepare < /private/input.json > /private/prepared.json
+node --import tsx scripts/consequence-trial.ts replay < /private/review.json > /private/result.json
+```
+
+Compare the decision that prompted the lab with the one the observer credits. The first possible change is tomorrow. Reuse a scheduled decision if present. Otherwise ask privately what the recipient would do next with this fact. No meeting is invented. A reply on the last day adds no question beyond the horizon. Check the same draw with learning disabled, with this one lesson suppressed and with the receipt itself removed. A preference can move without changing a choice. Crediting a different instance of the same action may give an identical update.
+
+This tests one response on a fixed path. The next choice is hypothetical. It cannot send another request, rewrite the original scenes or give a partner the result. The browser shows the fictional world and its deliveries. Interpretation and learning stay offline.
