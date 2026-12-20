@@ -5,10 +5,11 @@ import { flushSync } from "react-dom";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { followRetests } from "@/lib/rehearsal/exchange";
+import type { Sharing } from "@/lib/rehearsal/sharing";
 import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
 import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
 import { JudgeControls } from "./judge-controls";
-import { RetestDay, RetestPreview } from "./retest-preview";
+import { RetestDay, RetestPreview, sharingKey } from "./retest-preview";
 import { SocietyControls } from "./society-controls";
 import { actions as tactics } from "@/lib/rehearsal/drama";
 
@@ -23,7 +24,7 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
           <>
             <h3 className="my-2 text-lg font-semibold">{goal.aim}</h3>
             <p className="font-medium">
-              {step.dispatch ? "Ongoing task" : "Next move"} · {goal.task}
+              {step.dispatch || step.answer ? "Ongoing task" : "Next move"} · {goal.task}
             </p>
             <p className="mt-1">{goal.why}</p>
             {goal.responseTo && (
@@ -122,7 +123,18 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
 export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pages?: ReviewPage[] }) {
   const [backfill, setBackfill] = useState(false);
   const [sources, setSources] = useState("both");
-  const inputs = useMemo(
+  const [learning, setLearning] = useState(true);
+  // Match only this actor, day and wording. No preference is saved to the film.
+  const [sharing, setSharing] = useState(new Map<string, Sharing>());
+  const changeSharing = (key: string, value?: Sharing) => {
+    setSharing((current) => {
+      const next = new Map(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    });
+  };
+  const filtered = useMemo(
     () =>
       sources === "both"
         ? seed
@@ -136,7 +148,23 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           },
     [sources, seed],
   );
-  const baseline = useMemo(() => followRetests(inputs, undefined, backfill), [inputs, backfill]);
+  const inputs = useMemo(() => {
+    if (!sharing.size) return filtered;
+    return {
+      ...filtered,
+      actors: filtered.actors.map((a) => ({
+        ...a,
+        concerns: a.concerns.map((c) => {
+          const value = sharing.get(sharingKey(filtered, a.id, c));
+          return value ? { ...c, sharing: value } : c;
+        }),
+      })),
+    };
+  }, [filtered, sharing]);
+  const baseline = useMemo(
+    () => followRetests(inputs, undefined, backfill, { learning }),
+    [inputs, backfill, learning],
+  );
   const first = baseline.scenes.find((s) => !s.repeat);
   const [day, setDay] = useState(first?.day ?? seed.day);
   const [focus, setFocus] = useState(first?.left ?? seed.actors[0].id);
@@ -149,8 +177,8 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
       : undefined;
   const active = plans.length > 0;
   const result = useMemo(
-    () => (plans.length ? followRetests(inputs, plans, backfill) : baseline),
-    [inputs, baseline, plans, backfill],
+    () => (plans.length ? followRetests(inputs, plans, backfill, { learning }) : baseline),
+    [inputs, baseline, plans, backfill, learning],
   );
   const { steps, scenes } = result;
   const choices = useMemo(() => storyChoices(result, seed.actors), [result, seed.actors]);
@@ -197,7 +225,9 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
       s.investigations?.length ||
       s.labReplies?.length ||
       s.inbox?.length ||
-      s.dispatch,
+      s.dispatch ||
+      s.answer ||
+      s.feedback?.length,
   );
   const pick = (rows: Step[], d: number, who = actor.id) => rows.find((s) => s.actor === who && s.day === d)!;
   const step = pick(arc, day);
@@ -339,7 +369,8 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
             const count = scenes.filter((s) => s.day === d).length;
             const risk = crossings.some((s) => s.day === d);
             const entry = pick(arc, d);
-            const source = entry.cue || entry.labReplies?.length || entry.inbox?.length;
+            const source =
+              entry.cue || entry.labReplies?.length || entry.inbox?.length || entry.feedback?.length;
             const label =
               "Day " +
               d +
@@ -536,6 +567,8 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
                     !!m.labReplies?.length && "Lab reply",
                     !!m.inbox?.length && "Message received",
                     m.dispatch && "Follow-up action",
+                    m.answer && "Response chosen",
+                    !!m.feedback?.length && "Reply received",
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -619,7 +652,15 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           {days}
         </div>
       </details>
-      <RetestPreview seed={inputs} result={result} follow={(actor, day) => explore({ actor, day })} />
+      <RetestPreview
+        seed={inputs}
+        result={result}
+        follow={(actor, day) => explore({ actor, day })}
+        learning={learning}
+        onLearning={setLearning}
+        sharing={sharing}
+        onSharing={changeSharing}
+      />
 
       <section
         id="story-choices"

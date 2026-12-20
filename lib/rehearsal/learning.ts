@@ -193,7 +193,7 @@ export function preferred(v: Values, tieOrder: Action[]) {
   return tieOrder.find((a) => v[a] === top)!;
 }
 
-function probe(p: Probe, seed: string, before: Values, trace: Lesson[]): Choice {
+export function probe(p: Probe, seed: string, before: Values, trace: Lesson[]): Choice {
   const after = { ...before };
   const lessons: string[] = [];
   for (const l of trace) {

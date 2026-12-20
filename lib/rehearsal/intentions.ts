@@ -180,6 +180,7 @@ export function decide(
     intensity: ranked[0].level,
     aim: c.title,
     test: c.test,
+    ...(c.sharing && {sharing: c.sharing}),
     kind: c.kind,
     commitment: c.commitment,
     stake: c.stake,

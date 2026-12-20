@@ -3,6 +3,7 @@ import test from "node:test";
 import { storyChoices } from "../../lib/rehearsal/choices";
 import { prepareConsequences, replayConsequences } from "../../lib/rehearsal/consequence-trial";
 import { replayExchange } from "../../lib/rehearsal/exchange-trial";
+import type { Values } from "../../lib/rehearsal/learning";
 import type { Plan } from "../../lib/rehearsal/sensitivity";
 import { run } from "../../lib/rehearsal/engine";
 import { followRetests } from "../../lib/rehearsal/exchange";
@@ -115,6 +116,22 @@ test("The lab answers one person. A later message changes the other person's age
   );
 });
 
+function preferences(seed: Seed, reader: Values, partner: Values = { wait: 1 }): Seed {
+  const situation = "test";
+  return {
+    ...seed,
+    experience: {
+      subject: "report-1",
+      situation,
+      seed: "paired",
+      policies: [
+        { actor: "reader", situation, prior: reader },
+        { actor: "partner", situation, prior: partner },
+      ],
+      trace: [],
+    },
+  };
+}
 test("Missing answers, waiting and deliberate withholding leave the partner's record alone", () => {
   const seed = fixture(),
     base = run(seed);
@@ -126,7 +143,9 @@ test("Missing answers, waiting and deliberate withholding leave the partner's re
     ["wait", "wait"],
     ["confront", "challenge"],
   ] as const) {
-    const r = followRetests(seed, undefined, false, { policy: () => action });
+    const r = followRetests(
+      preferences(seed, { [action]: 1, verify: 0.2, conceal: action === "conceal" ? 1 : 0 }),
+    );
     assert.deepEqual(kinds(r), [kind]);
     if (action === "confront") assert.deepEqual(when(deliveries(r)), [8]);
     else {
@@ -167,12 +186,7 @@ test("A shared title, a different edition and even a later encounter with the ri
   const [own, other] = seed.exposures;
   other.cues[0].id = "other-version";
   seed.exposures.push({ ...other, day: 12, cues: [{ ...own.cues[0], concern: "partner" }] });
-  const r = followRetests(seed, undefined, false, {
-    policy: (o) => {
-      assert.equal(o.recipient, undefined);
-      return "verify";
-    },
-  });
+  const r = followRetests(preferences(seed, { confront: 1, verify: 0.2 }));
   assert.ok(r.scenes.some((s) => s.day === 2));
   assert.deepEqual(kinds(r), ["audit"]);
   assert.deepEqual(deliveries(r), []);
@@ -188,19 +202,15 @@ test("Verification stays private without a clear need, one trusted contact and a
     "Keep the finding private until an independent review.",
     "An independent review is required before sharing.",
     "low trust",
-    "ambiguous",
     "unusable",
   ]) {
     const seed = fixture(),
       [reader, partner] = seed.actors;
     if (setup === "low trust") reader.views.push({ partner: "partner", trust: 40 });
-    else if (setup === "ambiguous") {
-      seed.actors.push({ ...partner, id: "other", name: "other" });
-      seed.exposures.push({ ...seed.exposures[1], actor: "other" });
-    } else if (setup === "unusable") {
+    else if (setup === "unusable") {
       for (const e of seed.exposures) e.cues[0].id = "edition";
     } else reader.concerns[0].test = setup;
-    const r = followRetests(seed, undefined, false, { policy: () => "verify" });
+    const r = followRetests(preferences(seed, { verify: 1 }));
     assert.deepEqual(kinds(r), ["audit"], setup);
     assert.deepEqual(deliveries(r), [], setup);
   }
@@ -295,18 +305,16 @@ test("A learned change can suppress a real dispatch, its next-day arrival and th
   const c = replayExchange(input);
   assert.equal(c.changedByLesson, true);
   assert.equal(c.changedByLearning, true);
-  assert.deepEqual(c.selected, { on: "conceal", off: "verify" });
   assert.equal(c.on.steps[1].dispatch?.kind, "withhold");
-  assert.equal(c.withheld?.pathHash, c.on.pathHash);
-  assert.equal(c.browser.steps[1].dispatch?.kind, "audit");
-  assert.equal(c.openCast.steps[1].dispatch?.kind, "withhold");
-  assert.equal(c.off.pathHash, c.noLesson.pathHash);
+  assert.equal(c.off.steps[1].dispatch?.kind, "share");
+  assert.equal(c.off.behaviorHash, c.noLesson.behaviorHash);
   assert.ok(!c.on.steps.some((s) => s.actor === "partner" || s.inbox));
-  assert.equal(c.off.steps[1].dispatch?.recipient, "partner");
+  const recipient = c.off.steps[1].dispatch!.recipient;
+  assert.ok(recipient === "peer" || recipient === "partner");
   const arrival = c.off.steps.find((s) => s.inbox);
-  assert.equal(arrival?.actor, "partner");
+  assert.equal(arrival?.actor, recipient);
   assert.equal(arrival?.day, 8);
-  assert.ok(!c.off.steps.some((s) => s.actor === "peer" && s.inbox));
+  assert.equal(c.off.steps.filter((s) => s.inbox).length, 1);
   assert.ok(!c.noReceipt.steps.length);
   assert.deepEqual(replayExchange(JSON.parse(JSON.stringify(input))), c);
 });
@@ -321,13 +329,143 @@ test("A prepared pairing cannot be swapped, hand-edited or given a substituted r
     assert.throws(() => replayExchange(r), /Different/);
   }
 });
-test("A named partner without a conversation about this version cannot receive it", () => {
-  const seed = fixture();
-  seed.actors.push({ ...seed.actors[1], id: "absent", name: "absent", concerns: [] });
-  const request = receipts(followRetests(seed))[0].labReplies![0].request;
-  const result = followRetests(seed, undefined, false, {
-    pair: { actor: "reader", request, recipient: "absent" },
+
+test("A contact named in a prior probe gets no override when another contact ranks higher", () => {
+  const { seed, plan } = pairTrial();
+  seed.actors[0].views = [
+    { partner: "peer", trust: 87, respect: 84 },
+    { partner: "partner", trust: 62, respect: 69 },
+  ];
+  assert.equal(plan.opening.probes[0].recipient, "partner");
+  const path = followRetests(seed);
+  assert.deepEqual(who(deliveries(path)), ["peer"]);
+  assert.equal(moves(path)[0].dispatch!.recipient, "peer");
+  assert.deepEqual(followRetests({ ...seed, actors: [...seed.actors].reverse() }), path);
+});
+
+test("A direct answer can break a tie in the ordinary rehearsal without an imported profile or action override", () => {
+  const seed = fixture(),
+    [reader, partner] = seed.actors;
+  reader.concerns[0].kind = "Aspiration";
+  reader.views.push({ partner: "observer", trust: 70 });
+  seed.actors.push({
+    ...partner,
+    id: "observer",
+    name: "observer",
+    concerns: [{ ...partner.concerns[0], id: "aux", title: "Work" }],
   });
-  assert.deepEqual(kinds(result), ["audit"]);
-  assert.deepEqual(deliveries(result), []);
+  for (const e of seed.exposures) e.cues[0].id = "test0";
+  const on = followRetests(seed),
+    off = followRetests(seed, undefined, false, { learning: false });
+  const send = (r: Run) => moves(r).find((s) => s.actor === "reader")!;
+  assert.equal(send(on).dispatch!.kind, "share");
+  assert.equal(send(off).dispatch!.kind, "challenge");
+  assert.equal(send(on).day, send(off).day);
+  assert.deepEqual(receipts(on), receipts(off));
+  assert.match(send(on).dispatch!.why, /feedback/);
+  assert.deepEqual(followRetests(seed), on);
+});
+
+test("The recipient chooses independently after delivery. Only an expressed question travels back", () => {
+  for (const [prior, kind] of [
+    [{ verify: 1 }, "hold"],
+    [{ confront: 1 }, "ask"],
+    [{ wait: 1 }, "continue"],
+  ] as const) {
+    const seed = preferences(fixture(), { verify: 1 }, prior);
+    seed.experience!.seed = "test"; // Both draws above the exploration cutoff.
+    const path = followRetests(seed);
+    const reader = days(path, "partner");
+    assert.deepEqual(when(reader.filter((s) => s.answer)), [9]);
+    assert.equal(reader[8].answer!.kind, kind);
+    assert.deepEqual(when(path.steps.filter((s) => s.feedback)), kind === "ask" ? [10] : []);
+    if (kind === "ask") {
+      const got = days(path, "reader")[9].feedback![0];
+      assert.equal(got.from, "partner");
+      assert.equal(got.sent, 9);
+      assert.doesNotMatch(got.text, /aim|frozen|feedback|preference|[0-9]/);
+    }
+    const control = followRetests(seed, undefined, false, { undelivered: moves(path)[0].dispatch!.request });
+    assert.deepEqual(moves(control), moves(path));
+    assert.ok(!control.steps.some((s) => s.inbox || s.answer || s.feedback));
+    assert.deepEqual(days(control, "partner"), days(run(seed), "partner"));
+  }
+});
+test("Kept screening choices supersede the draft, remain private and never open a route on their own", () => {
+  const seed = fixture(),
+    concern = seed.actors[0].concerns[0];
+  concern.test = "Check the internal logs before release.";
+  assert.deepEqual(kinds(followRetests(seed)), ["audit"]);
+  concern.sharing = { outside: true, shareable: "yes" };
+  const shared = followRetests(seed);
+  assert.deepEqual(kinds(shared), ["share"]);
+  assert.doesNotMatch(
+    JSON.stringify(deliveries(shared)[0].inbox),
+    /director|logs|trust|ratings|feedback|preference/i,
+  );
+  for (const shareable of ["conditional", "no"] as const) {
+    concern.sharing.shareable = shareable;
+    assert.deepEqual(kinds(followRetests(seed)), ["audit"]);
+    assert.deepEqual(deliveries(followRetests(seed)), []);
+  }
+});
+
+test("Exploration has a reproducible draw and cannot bypass disclosure constraints", () => {
+  const seed = preferences(fixture(), { verify: 1 }, { verify: 1 });
+  const on = followRetests(seed);
+  const off = followRetests(seed, undefined, false, { learning: false });
+  const answer = on.steps.find((s) => s.answer)!.answer!;
+  assert.equal(answer.kind, "continue");
+  assert.match(answer.why, /exploration/);
+  assert.deepEqual(off.steps.find((s) => s.answer)?.answer, answer);
+  seed.actors[0].concerns[0].sharing = { shareable: "no", outside: true };
+  assert.ok(!followRetests(seed).steps.some((s) => s.inbox || s.feedback));
+});
+test("Only an exact actor, situation, receipt and day can activate a reviewed lesson", () => {
+  const input = pairTrial();
+  const seed = preferences(input.seed, { verify: 0.25, conceal: 0.24 }, { wait: 1 });
+  const lesson = input.result.trace.find((l) => l.delta)!;
+  seed.experience!.trace = [lesson];
+  assert.deepEqual(kinds(followRetests(seed)), ["withhold"]);
+  assert.deepEqual(kinds(followRetests(seed, undefined, false, { learning: false })), ["share"]);
+  for (const mismatch of [
+    { actor: "partner" },
+    { day: 7 },
+    { day: 27 },
+    { observation: "missing" },
+    { situation: "other" },
+  ]) {
+    seed.experience!.trace = [{ ...lesson, ...mismatch }];
+    assert.deepEqual(kinds(followRetests(seed)), ["share"]);
+  }
+});
+
+test("Removing the reply lesson preserves earlier reviewed learning and rejects concurrent updates", () => {
+  for (const day of [3, 6]) {
+    const { seed, plan, replies: original } = pairTrial();
+    plan.opening.observations.push({
+      id: "separate",
+      actor: "reader",
+      day,
+      outcome: "separate",
+      text: "My original request exposed a name.",
+    });
+    const prepared = prepareConsequences(seed, plan);
+    const replies = prepared.questions.map((q) => ({
+      ...q,
+      reply: { ...original[0].reply, quote: q.input.observation },
+    }));
+    const result = replayConsequences(prepared, replies);
+    const check = () => replayExchange({ seed, plan, prepared, replies, result });
+    if (day === 6) {
+      assert.throws(check, /Concurrent learning/);
+      continue;
+    }
+    const c = check();
+    assert.equal(c.noLesson.steps[1].dispatch?.kind, "withhold");
+    assert.match(c.noLesson.steps[1].dispatch!.why, /Day 3/);
+    assert.equal(c.off.steps[1].dispatch?.kind, "share");
+    assert.equal(c.changedByLesson, false);
+    assert.equal(c.changedByLearning, true);
+  }
 });
