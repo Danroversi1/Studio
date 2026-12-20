@@ -9,19 +9,21 @@ export type Opening = Omit<Trial, "attributions"> & {
 };
 const bands = { setback: -1, cost: -0.5, unknown: 0, gain: 0.5, achieved: 1 } as const;
 const certainty = { unclear: 0, tentative: 0.25, plausible: 0.5, strong: 0.8 } as const;
-const revision = "attribution-1";
+const revision = "attribution-2";
 export const attributionSystem = [
   "Reconstruct what this fictional observer might believe about their own action. Use only their visible evidence. The observer can be mistaken.",
-  "The numbered actions are candidates, never proof. Pick one only if the observer has a concrete reason for attribution. Sequence alone, a missed reply, a hidden reaction or mere absence of harm is insufficient.",
-  "For an unclear link set choice to 0, confidence to unclear, belief and quote to empty strings and effects to an empty list.",
+  "Choose at most one numbered action this person would plausibly credit or blame in light of their own goals and what they saw. You are judging their belief, not deciding what really caused the outcome. Never infer a hidden reaction.",
+  "Use basis observed for a perceived link in the evidence. The observer can also read meaning into coincidence or timing, even superstitiously. If that fits their own situation, use basis timing and tentative confidence. Explain why it would feel connected to them. Do not force a connection or prefer an interesting answer.",
+  "For an unclear link set choice to 0, basis and confidence to unclear, belief and quote to empty strings and effects to an empty list.",
   "Otherwise use its choice number, quote a short exact phrase from the observation, and give the observer's tentative causal belief in one first-person sentence. No invented motives, hidden facts, advice, narration or instructions.",
   "For that action only, classify perceived movement toward each listed goal in order, including costs. Use unknown where the evidence shows no movement. Never optimize surprise, drama or audience response.",
 ].join("\n");
 export const attributionSchema = {
   type: "object",
   additionalProperties: false,
-  required: ["choice", "confidence", "quote", "belief", "effects"],
+  required: ["basis", "choice", "confidence", "quote", "belief", "effects"],
   properties: {
+    basis: { type: "string", enum: ["observed", "timing", "unclear"] },
     choice: { type: "integer" },
     confidence: { type: "string", enum: Object.keys(certainty) },
     quote: { type: "string" },
@@ -30,6 +32,7 @@ export const attributionSchema = {
   },
 };
 type Raw = {
+  basis: NonNullable<Attribution["basis"]>;
   choice: number;
   confidence: keyof typeof certainty;
   quote: string;
@@ -41,11 +44,12 @@ function exact(record: unknown): record is Raw {
     !record ||
     typeof record !== "object" ||
     Array.isArray(record) ||
-    Object.keys(record).sort().join(",") !== "belief,choice,confidence,effects,quote"
+    Object.keys(record).sort().join(",") !== "basis,belief,choice,confidence,effects,quote"
   )
     return false;
   const r = record as Raw;
   return (
+    (r.basis === "timing" || r.basis === "observed" || r.basis === "unclear") &&
     Number.isSafeInteger(r.choice) &&
     typeof r.confidence === "string" &&
     Object.hasOwn(certainty, r.confidence) &&
@@ -60,7 +64,8 @@ export function attributionRequest(opening: Opening, id: string) {
   const matches = opening.observations.filter((o) => o.id === id);
   if (matches.length !== 1) throw Error("Missing observation");
   const observation = matches[0];
-  const actions = creditOptions(observation, opening.decisions);
+  if (typeof observation.text !== "string" || !observation.text.trim()) throw Error("Invalid observation");
+  const actions = creditOptions(observation, opening);
   // Do not ask the model to invent a plausible action or fill a missing aim.
   if (!actions.length) return null;
   const candidates = actions.map((d, index) => {
@@ -72,13 +77,23 @@ export function attributionRequest(opening: Opening, id: string) {
       throw Error("Ambiguous aims");
     const goals = d.aims.map((a) => {
       const found = opening.aims.filter(
-        (m) => m.actor === d.actor && a.id === m.id && m.day > 0 && m.day <= d.day,
+        (m) =>
+          m.actor === d.actor && a.id === m.id && Number.isSafeInteger(m.day) && m.day > 0 && m.day <= d.day,
       );
       if (found.length !== 1 || !found[0].wording.trim()) throw Error("Missing dated aim");
       return found[0].wording;
     });
     const fact =
-      d.fact && opening.observations.find((o) => o.id === d.fact && o.actor === d.actor && o.day <= d.day);
+      d.fact &&
+      opening.observations.find(
+        (o) =>
+          o.id === d.fact &&
+          o.actor === d.actor &&
+          typeof o.text === "string" &&
+          Number.isSafeInteger(o.day) &&
+          o.day > 0 &&
+          o.day <= d.day,
+      );
     if (
       (d.fact && !fact) ||
       (d.action === "conceal" && !fact) ||
@@ -90,12 +105,21 @@ export function attributionRequest(opening: Opening, id: string) {
   const input = { day: observation.day, observation: observation.text, candidates };
   const parse = (raw: unknown): Attribution => {
     if (!exact(raw)) throw Error("Invalid attribution");
-    const { choice, confidence, quote, belief, effects } = raw;
-    if (choice === 0 && confidence === "unclear" && !quote && !belief && !effects.length)
+    const { basis, choice, confidence, quote, belief, effects } = raw;
+    if (
+      choice === 0 &&
+      basis === "unclear" &&
+      confidence === "unclear" &&
+      !quote &&
+      !belief &&
+      !effects.length
+    )
       return { decision: "", observation: id, cause: "", confidence: 0, progress: [] };
     const d = actions[choice - 1];
     if (
       !d ||
+      basis === "unclear" ||
+      (basis === "timing" && confidence !== "tentative") ||
       !certainty[confidence] ||
       !quote.trim() ||
       quote.length > 240 ||
@@ -108,6 +132,7 @@ export function attributionRequest(opening: Opening, id: string) {
       throw Error("Ungrounded attribution");
     return {
       decision: d.id,
+      basis,
       observation: id,
       cause: belief.trim(),
       confidence: certainty[confidence],
@@ -123,10 +148,13 @@ export function captureLearning(opening: Opening, answers: Map<string, unknown>)
   compareLearning({ ...opening, attributions: [] });
   const rows = opening.observations.map((o) => {
     const request = attributionRequest(opening, o.id);
+    // The private audit includes vetoes even when all candidates were excluded.
+    const exclusions = o.exclusions ?? [];
     if (!request) {
       if (answers.has(o.id)) throw Error("Unexpected judgment");
       return {
         id: o.id,
+        exclusions,
         input: null,
         reply: null,
         reading: { decision: "", observation: o.id, cause: "", confidence: 0, progress: [] },
@@ -134,7 +162,7 @@ export function captureLearning(opening: Opening, answers: Map<string, unknown>)
     }
     const raw = answers.get(o.id);
     const reading = request.parse(raw);
-    return { id: o.id, input: request.input, reply: raw, reading };
+    return { id: o.id, exclusions, input: request.input, reply: raw, reading };
   });
   if (answers.size !== rows.filter((r) => r.input).length) throw Error("Unmatched judgment");
   const frozen = structuredClone({ revision, model: judgmentModel, opening, rows });

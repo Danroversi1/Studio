@@ -3,22 +3,25 @@
 // asks what someone would do next and never supplies its own consequences.
 const actions = ["wait", "verify", "confront", "escalate", "conceal"] as const;
 export type Action = (typeof actions)[number];
-type Values = Partial<Record<Action, number>>;
+export type Values = Partial<Record<Action, number>>;
 type Context = { actor: string; situation: string };
 export type Policy = Context & { prior: Values };
 export type Probe = Context & { id: string; day: number; recipient?: string; fact?: string };
 export type Decision = Probe & { action: Action; aims: { id: string; weight: number }[] };
+// A receipt in the actor's own action log, independent of any later outcome.
+export type Witness = { actor: string; decision: string; day: number };
 export type Observation = {
   id: string; // this person's dated observation of one version
   actor: string;
   day: number; // receipt, even if the event happened earlier
   outcome: string; // stable across syndication, distinct for a subsequent correction
   text: string;
-  credits: string[]; // decisions this observer could plausibly link to this outcome
+  exclusions?: { decision: string; reason: string }[];
 };
 export type Attribution = {
   decision: string;
   observation: string;
+  basis?: "observed" | "timing" | "unclear";
   cause: string; // perceived cause, never the hidden world's explanation
   confidence: number;
   progress: { aim: string; value: number }[];
@@ -27,6 +30,7 @@ export type Trial = {
   seed: string;
   policies: Policy[];
   decisions: Decision[];
+  witnesses: Witness[];
   observations: Observation[];
   attributions: Attribution[];
   probes: Probe[];
@@ -54,6 +58,7 @@ export type Lesson = {
   decisionDay?: number;
   witnessed?: string;
   cause?: string;
+  basis?: Attribution["basis"];
   confidence?: number;
   components?: Component[];
   reward?: number;
@@ -64,6 +69,7 @@ export type Choice = Probe & {
   off: Action;
   on: Action;
   draw: number;
+  tieOrder: Action[];
   explore: boolean;
   before: Values;
   after: Values;
@@ -87,21 +93,41 @@ function index<T>(rows: T[], key: (row: T) => string) {
   return map;
 }
 
-// Shared with the judge's input builder. Credits come from dated witnesses,
-// never from a model guessing at another person's decision ID.
-export function creditOptions(observation: Observation, decisions: Decision[]) {
-  if (!valid(observation.actor) || !day(observation.day) || !Array.isArray(observation.credits)) return [];
-  return decisions.filter(
-    (d) =>
-      d.actor === observation.actor &&
-      d.fact !== observation.id &&
-      day(d.day) &&
-      d.day <= observation.day &&
-      observation.credits.includes(d.id),
+// Candidate membership is independent of the proposed explanation. At daily
+// resolution a same-day action and receipt have no defensible ordering.
+export function creditOptions(
+  o: Observation,
+  { decisions, witnesses, observations }: Pick<Trial, "decisions" | "witnesses" | "observations">,
+) {
+  if ("credits" in o || (o.exclusions !== undefined && !Array.isArray(o.exclusions)))
+    throw Error("Use only reasoned exclusions");
+  if (!valid(o.actor) || !day(o.day)) return [];
+  // A reprint cannot make an action taken after learning the news into its cause.
+  const first = observations.reduce(
+    (cutoff, earlier) =>
+      earlier.actor === o.actor && earlier.outcome === o.outcome ? Math.min(cutoff, earlier.day) : cutoff,
+    o.day,
   );
+  const own = witnesses.filter((w) => w.actor === o.actor && day(w.day) && w.day < first);
+  const possible = decisions.filter(
+    (d) =>
+      d.actor === o.actor &&
+      d.fact !== o.id &&
+      day(d.day) &&
+      d.day < first &&
+      own.some((w) => w.decision === d.id && w.day >= d.day),
+  );
+  if (possible.some((d) => !actions.includes(d.action))) throw Error("Unknown action");
+  const excluded = new Set<string>();
+  for (const e of o.exclusions ?? []) {
+    if (!e || !valid(e.reason) || excluded.has(e.decision) || !possible.some((d) => d.id === e.decision))
+      throw Error("Invalid action exclusion");
+    excluded.add(e.decision);
+  }
+  return possible.filter((d) => !excluded.has(d.id)).sort((a, b) => a.day - b.day || compare(a.id, b.id));
 }
 
-function feasible(p: Probe, prior: Values, seen: Map<string, Observation>) {
+export function feasible(p: Probe, prior: Values, seen: Map<string, Observation>) {
   const fact = p.fact && seen.get(p.fact);
   const values: Values = { wait: prior.wait ?? 0 };
   for (const action of actions) {
@@ -160,6 +186,13 @@ function sample(seed: string, p: Probe) {
   return (state >>> 0) / 4294967296;
 }
 
+// One stable seeded ranking per probe. Dropping a third tied option must
+// never swap two unchanged leaders. Exploration uses its own draw.
+export function preferred(v: Values, tieOrder: Action[]) {
+  const top = Math.max(...Object.values(v));
+  return tieOrder.find((a) => v[a] === top)!;
+}
+
 function probe(p: Probe, seed: string, before: Values, trace: Lesson[]): Choice {
   const after = { ...before };
   const lessons: string[] = [];
@@ -177,17 +210,25 @@ function probe(p: Probe, seed: string, before: Values, trace: Lesson[]): Choice 
     lessons.push(l.observation);
   }
   const draw = sample(seed, p);
+  const tieOrder = actions
+    .map((action) => ({ action, rank: sample("tie:" + action + ":" + seed, p) }))
+    .sort((a, b) => a.rank - b.rank)
+    .map((a) => a.action);
   const explore = draw < 0.05;
   const options = actions.filter((a) => before[a] !== undefined);
   const choose = (v: Values) =>
-    explore
-      ? options[Math.floor(draw * 20 * options.length)]
-      : options.reduce((best, a) => (v[a]! > v[best]! ? a : best));
-  return { ...p, on: choose(after), off: choose(before), draw, explore, before, after, lessons };
+    explore ? options[Math.floor(draw * 20 * options.length)] : preferred(v, tieOrder);
+  return { ...p, on: choose(after), off: choose(before), draw, tieOrder, explore, before, after, lessons };
+}
+
+// The 30-day sensitivity report uses exactly the scorer's recurrence.
+export function movement(before: number, reward: number, confidence: number, spent: number) {
+  if (!reward || spent >= 0.05) return before;
+  return round(cap(before + cap(0.1 * confidence * (reward - before), 0.05 - spent)));
 }
 
 export function compareLearning(trial: Trial): { trace: Lesson[]; choices: Choice[] } {
-  const { decisions, observations, probes, policies, seed } = trial;
+  const { decisions, witnesses, observations, probes, policies, seed } = trial;
   const acts = index(decisions, (d) => d.id),
     seen = index(observations, (o) => o.id),
     priors = index(policies, context);
@@ -196,16 +237,26 @@ export function compareLearning(trial: Trial): { trace: Lesson[]; choices: Choic
     !valid(seed) ||
     [...probes, ...decisions, ...observations].some((r) => !valid(r.actor) || !day(r.day)) ||
     [...probes, ...decisions].some((p) => !valid(p.situation)) ||
-    observations.some((o) => !valid(o.outcome) || !valid(o.text) || !Array.isArray(o.credits)) ||
+    observations.some((o) => !valid(o.outcome) || !valid(o.text)) ||
+    decisions.some((d) => !actions.includes(d.action)) ||
+    !Array.isArray(witnesses) ||
+    witnesses.some((w) => {
+      const d = acts.get(w.decision);
+      return !d || !valid(w.actor) || !day(w.day) || w.day < d.day;
+    }) ||
     policies.some(
       (p) =>
         !valid(p.actor) ||
         !valid(p.situation) ||
+        Object.keys(p.prior).some((k) => !actions.includes(k as Action)) ||
         Object.values(p.prior).some((v) => !Number.isFinite(v) || Math.abs(v) > 1),
     )
   )
     throw Error("Invalid rehearsal opening");
   const options = (p: Probe) => feasible(p, priors.get(context(p))?.prior ?? {}, seen);
+  const eligible = new Map(
+    observations.map((o) => [o.id, new Set(creditOptions(o, trial).map((d) => d.id))]),
+  );
   const preferences = new Map<string, number>();
   const spent = new Map<string, number>();
   const credited = new Set<string>();
@@ -214,9 +265,9 @@ export function compareLearning(trial: Trial): { trace: Lesson[]; choices: Choic
     const o = seen.get(a.observation),
       d = acts.get(a.decision);
     // A rejected cross-actor reference cannot invalidate an authorized reading.
-    if (!o || !d || !creditOptions(o, [d]).length) continue;
+    if (!o || !d || !eligible.get(o.id)!.has(d.id)) continue;
     const claims = judgements.get(a.observation) ?? new Set<string>();
-    claims.add(JSON.stringify([a.decision, a.cause, a.confidence, a.progress]));
+    claims.add(JSON.stringify([a.decision, a.cause, a.confidence, a.progress, a.basis]));
     judgements.set(a.observation, claims);
   }
   const received = (a: Attribution) => seen.get(a.observation)?.day ?? 0;
@@ -236,7 +287,7 @@ export function compareLearning(trial: Trial): { trace: Lesson[]; choices: Choic
     };
     if (o && a.decision === "" && a.confidence === 0)
       return { ...row, reason: "unclear", actor: o.actor, day: o.day, witnessed: o.text, confidence: 0 };
-    if (!o || !d || !creditOptions(o, [d]).length) return row;
+    if (!o || !d || !eligible.get(o.id)!.has(d.id)) return row;
     Object.assign(row, {
       actor: d.actor,
       day: o.day,
@@ -249,7 +300,14 @@ export function compareLearning(trial: Trial): { trace: Lesson[]; choices: Choic
     if (!priors.has(context(d)) || prior === undefined || !actions.includes(d.action))
       return { ...row, reason: "infeasible" };
     if (judgements.get(o.id)!.size !== 1) return { ...row, reason: "ambiguous" };
-    if (!Number.isFinite(a.confidence) || a.confidence < 0 || a.confidence > 1)
+    if (a.basis) row.basis = a.basis;
+    if (
+      a.basis === "unclear" ||
+      (a.basis === "timing" && a.confidence > 0.25) ||
+      !Number.isFinite(a.confidence) ||
+      a.confidence < 0 ||
+      a.confidence > 1
+    )
       return { ...row, reason: "unclear" };
     row.confidence = a.confidence;
     if (!valid(a.cause) || !a.confidence) return { ...row, reason: "unclear" };
@@ -262,13 +320,12 @@ export function compareLearning(trial: Trial): { trace: Lesson[]; choices: Choic
     const before = preferences.get(key) ?? prior;
     Object.assign(row, result, { before, after: before });
     if (credited.has(credit)) return { ...row, reason: "duplicate" };
-    credited.add(credit);
     if (!result.reward) return { ...row, reason: "neutral" };
     const used = spent.get(budget) ?? 0;
     if (used >= 0.05) return { ...row, reason: "limit" };
-    const adjustment = 0.1 * a.confidence * (result.reward - before);
-    const after = round(cap(before + cap(adjustment, 0.05 - used)));
+    const after = movement(before, result.reward, a.confidence, used);
     const delta = round(after - before);
+    if (delta) credited.add(credit);
     preferences.set(key, after);
     // Reversing direction also consumes the daily limit.
     spent.set(budget, round(used + Math.abs(delta)));

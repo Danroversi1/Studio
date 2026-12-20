@@ -38,7 +38,7 @@ value  = clamp(old value + delta, -1, 1)
 
 These numbers are test settings. Confidence runs from zero to one. Keep a five percent exploration budget spread across feasible actions, sampled with a recorded seed. No exploration can bypass access, identity or story-day constraints. Update once per distinct attributed outcome and cap total daily movement per preference at 0.05. A later correction can teach a second lesson only when it reaches that person. Log delayed credit against the originating decision. Unclear attribution yields no update.
 
-**Example only.** A researcher withholds a finding. Their colleague postpones a release for an unrelated reason. If the researcher has a reason to credit their silence, they may grow more secretive. The director can trace that change to the earlier decision, the evidence available then, the mistaken inference and the exact update. Discovering the true reason later may change tomorrow’s choice. The original mistake still happened.
+**Before judging a consequence**, preserve the [30-day sensitivity report](learning-pilot.md#can-a-choice-change-in-30-days) for the original preferences and dated opportunities. Generate the action witness log independently of the outcomes. Exclusions need private reasons. A person can misread the timing of an observed event. Limit that inference to tentative confidence and check plausibility after replay. Keep the actual cause hidden until evaluation. Do not specify a desired lesson, winner, ending or number of dramatic turns.
 
 ## Checks before a live pilot
 

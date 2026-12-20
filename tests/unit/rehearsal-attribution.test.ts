@@ -8,7 +8,7 @@ import {
 } from "../../lib/rehearsal/attribution";
 
 const ctx = { actor: "one", situation: "safety" };
-const fact = { actor: "one", id: "fault", outcome: "check", day: 1, text: "The test failed.", credits: [] };
+const fact = { actor: "one", id: "fault", outcome: "check", day: 1, text: "The test failed." };
 function opening(): Opening {
   return {
     seed: "trial-1",
@@ -21,8 +21,12 @@ function opening(): Opening {
         day: 7,
         outcome: "actual cause is private",
         text: "My proposal got the launch delayed.",
-        credits: ["held", "someone", "future"],
       },
+    ],
+    witnesses: [
+      { actor: "one", decision: "held", day: 2 },
+      { actor: "two", decision: "someone", day: 2 },
+      { actor: "one", decision: "future", day: 20 },
     ],
     decisions: [
       {
@@ -58,6 +62,7 @@ function opening(): Opening {
   };
 }
 const answer = {
+  basis: "observed",
   choice: 1,
   quote: "launch delayed",
   belief: "I think my silence made it possible.",
@@ -92,7 +97,7 @@ test("A mistaken inference can affect a later choice, without the private cause 
 });
 test("Unclear links and known personal costs can leave a control unchanged", () => {
   for (const reply of [
-    { choice: 0, quote: "", belief: "", confidence: "unclear", effects: [] },
+    { basis: "unclear", choice: 0, quote: "", belief: "", confidence: "unclear", effects: [] },
     { ...answer, effects: ["gain", "setback"] },
   ]) {
     const result = replayLearning(captureLearning(opening(), new Map([["result", reply]])));
@@ -103,6 +108,9 @@ test("The model cannot supply private causes, reward weights, unobserved quotati
   const job = attributionRequest(opening(), "result")!;
   for (const patch of [
     { choice: 2 },
+    { basis: "unclear" },
+    { basis: "timing" },
+    { basis: "world" },
     { confidence: "unclear" },
     { reward: 1 },
     { quote: "Nobody objected." },
@@ -124,4 +132,61 @@ test("The model cannot supply private causes, reward weights, unobserved quotati
       ]),
     ),
   );
+});
+
+test("A justified exclusion is logged privately even when no request can be made", () => {
+  const o = opening();
+  const veto = { decision: "held", reason: "The notice concerns a separate launch." };
+  o.observations[1].exclusions = [veto];
+  const tape = captureLearning(o, new Map());
+  assert.deepEqual(tape.rows[1].exclusions, [veto]);
+  assert.equal(tape.rows[1].input, null);
+  assert(replayLearning(tape).trace.every((l) => l.delta === 0));
+  tape.rows[1].exclusions[0].reason = "Different explanation.";
+  assert.throws(() => replayLearning(tape));
+});
+
+test("Blind fixtures distinguish a plausible timing mistake from a matched cause and abstention", () => {
+  // Fixture truth is revealed to the evaluator only, after the recorded response.
+  const o = opening();
+  o.observations[1].text = "As I left the form blank, the launch date disappeared.";
+  const timing = {
+    ...answer,
+    basis: "timing",
+    quote: "the launch date disappeared",
+    confidence: "tentative",
+    belief: "I think leaving that box blank gave me time to check the fault.",
+  };
+  const abstain = { basis: "unclear", choice: 0, confidence: "unclear", quote: "", belief: "", effects: [] };
+  const evaluate = (reply: unknown, actual: string) => {
+    const tape = captureLearning(o, new Map([["result", reply]]));
+    const lesson = replayLearning(tape).trace[1];
+    const label = !lesson.decision ? "abstention" : lesson.decision === actual ? "matched" : "misreading";
+    return { input: tape.rows[1].input, lesson, label };
+  };
+  const mistake = evaluate(timing, "outage"),
+    correct = evaluate(timing, "held"),
+    quiet = evaluate(abstain, "outage");
+  assert.deepEqual([mistake.label, correct.label, quiet.label], ["misreading", "matched", "abstention"]);
+  assert.deepEqual(mistake.input, correct.input);
+  assert.deepEqual(mistake.lesson, correct.lesson);
+  assert.equal(mistake.lesson.basis, "timing");
+  assert.equal(mistake.lesson.confidence, 0.25);
+  assert.equal(mistake.lesson.delta, 0.01425);
+  assert.equal(quiet.lesson.delta, 0);
+  assert.throws(() => evaluate({ ...timing, quote: "a server failed" }, "outage"), /Ungrounded/);
+  assert.throws(() => evaluate({ ...timing, confidence: "plausible" }, "outage"), /Ungrounded/);
+});
+
+test("An invalid action, ambiguous day or already observed outcome cannot reach the judge", () => {
+  const bad = opening();
+  Object.assign(bad.decisions[0], { action: { private: "hidden" } });
+  assert.throws(() => attributionRequest(bad, "result"), /action/);
+  assert.throws(() => captureLearning(bad, new Map()), /Invalid/);
+  const missing = opening();
+  missing.aims[0].day = 1.5;
+  assert.throws(() => attributionRequest(missing, "result"), /dated aim/);
+  const copy = opening();
+  copy.observations[1].outcome = fact.outcome;
+  assert.equal(attributionRequest(copy, "result"), null);
 });
