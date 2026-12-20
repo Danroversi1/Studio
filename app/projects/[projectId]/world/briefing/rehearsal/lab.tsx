@@ -4,11 +4,11 @@ import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
-import { run } from "@/lib/rehearsal/engine";
+import { followRetests } from "@/lib/rehearsal/exchange";
 import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
 import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
 import { JudgeControls } from "./judge-controls";
-import { RetestPreview } from "./retest-preview";
+import { RetestDay, RetestPreview } from "./retest-preview";
 import { SocietyControls } from "./society-controls";
 import { actions as tactics } from "@/lib/rehearsal/drama";
 
@@ -16,12 +16,15 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
   const { goal, cue, recalled } = step;
   return (
     <div className="grid content-start gap-4 text-sm">
+      <RetestDay step={step} name={name} />
       <div>
         <p className="eyebrow">{goal ? goal.kind + " behind the choice" : "Motivation"}</p>
         {goal ? (
           <>
             <h3 className="my-2 text-lg font-semibold">{goal.aim}</h3>
-            <p className="font-medium">Next move · {goal.task}</p>
+            <p className="font-medium">
+              {step.dispatch ? "Ongoing task" : "Next move"} · {goal.task}
+            </p>
             <p className="mt-1">{goal.why}</p>
             {goal.responseTo && (
               <p className="mt-2 text-soft">
@@ -133,7 +136,7 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           },
     [sources, seed],
   );
-  const baseline = useMemo(() => run(inputs, undefined, backfill), [inputs, backfill]);
+  const baseline = useMemo(() => followRetests(inputs, undefined, backfill), [inputs, backfill]);
   const first = baseline.scenes.find((s) => !s.repeat);
   const [day, setDay] = useState(first?.day ?? seed.day);
   const [focus, setFocus] = useState(first?.left ?? seed.actors[0].id);
@@ -146,7 +149,7 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
       : undefined;
   const active = plans.length > 0;
   const result = useMemo(
-    () => (plans.length ? run(inputs, plans, backfill) : baseline),
+    () => (plans.length ? followRetests(inputs, plans, backfill) : baseline),
     [inputs, baseline, plans, backfill],
   );
   const { steps, scenes } = result;
@@ -186,7 +189,15 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
   const lastDay = seed.day + DAYS - 1;
   const arc = steps.filter((s) => s.actor === actor.id);
   const moments = arc.filter(
-    (s) => s.changed || s.crossing || s.recalled || s.cue || s.investigations?.length,
+    (s) =>
+      s.changed ||
+      s.crossing ||
+      s.recalled ||
+      s.cue ||
+      s.investigations?.length ||
+      s.labReplies?.length ||
+      s.inbox?.length ||
+      s.dispatch,
   );
   const pick = (rows: Step[], d: number, who = actor.id) => rows.find((s) => s.actor === who && s.day === d)!;
   const step = pick(arc, day);
@@ -202,9 +213,9 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
   ] as const;
   const list = (items: typeof choices.shortlist) => (
     <ol className="divide-y divide-line">
-      {items.map((choice) => (
+      {items.map((choice, i) => (
         <li
-          key={choice.scene ? "scene-" + choice.scene.thread : choice.day + "-" + choice.actor}
+          key={choice.scene ? "scene-" + choice.scene.thread : choice.day + "-" + choice.actor + "-" + i}
           className="grid gap-2 py-5 break-words"
         >
           <p className="eyebrow">
@@ -327,7 +338,8 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           {timeline.map((d) => {
             const count = scenes.filter((s) => s.day === d).length;
             const risk = crossings.some((s) => s.day === d);
-            const source = arc.some((s) => s.day === d && s.cue);
+            const entry = pick(arc, d);
+            const source = entry.cue || entry.labReplies?.length || entry.inbox?.length;
             const label =
               "Day " +
               d +
@@ -356,8 +368,8 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           })}
         </div>
         <p className="text-xs text-muted">
-          ● Scene idea &nbsp; <span className="text-ember">◆</span> Breaking point crossing &nbsp; □ Source
-          for {actor.name} · Outside available dates, only internal pressures continue.
+          ● Scene idea &nbsp; <span className="text-ember">◆</span> Breaking point crossing &nbsp; □ Source or
+          reply for {actor.name} · Outside available dates, the rehearsal can still follow earlier events.
         </p>
       </section>
 
@@ -521,6 +533,9 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
                     m.recalled && "Recalled evidence",
                     m.cue?.type,
                     !!m.investigations?.length && "Worth investigating",
+                    !!m.labReplies?.length && "Lab reply",
+                    !!m.inbox?.length && "Message received",
+                    m.dispatch && "Follow-up action",
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -604,7 +619,7 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
           {days}
         </div>
       </details>
-      <RetestPreview seed={inputs} result={result} />
+      <RetestPreview seed={inputs} result={result} follow={(actor, day) => explore({ actor, day })} />
 
       <section
         id="story-choices"

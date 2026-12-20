@@ -7,7 +7,7 @@ export const retestCalendar = (seed: Seed) => JSON.stringify(["retest-calendar-v
 
 // In this exercise a witnessed request for evidence about a monitoring
 // report is a request for a matched test. A private intention is insufficient.
-export function rehearsalRetests(seed: Seed, result: Run) {
+export function witnessedRequests(seed: Seed, result: Run) {
   const requests: RetestRequest[] = [];
   const cast = new Set(seed.actors.map((a) => a.id));
   for (const { actor, day, through, cue, goal } of result.steps) {
@@ -54,5 +54,9 @@ export function rehearsalRetests(seed: Seed, result: Run) {
       requests.push({ id, actor, day, subject: cue.id });
     }
   }
-  return retests(retestCalendar(seed), seed.day, requests);
+  return requests;
+}
+
+export function rehearsalRetests(seed: Seed, result: Run) {
+  return retests(retestCalendar(seed), seed.day, witnessedRequests(seed, result));
 }

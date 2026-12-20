@@ -100,7 +100,18 @@ export type Goal = {
   responseTo?: { target: string; day: number; expected: Tactic; actual: Tactic };
 };
 export type Recall = import("./memory").Recall;
+export type Dispatch = {
+  request: string;
+  kind: "share" | "challenge" | "withhold" | "wait" | "audit";
+  recipient?: string;
+  text: string;
+  why: string;
+};
+export type Letter = { request: string; sender: string; sent: number; text: string; question: string };
 export type Step = {
+  labReplies?: { request: string; text: string }[];
+  dispatch?: Dispatch;
+  inbox?: Letter[];
   actor: string;
   day: number;
   through: string | null;

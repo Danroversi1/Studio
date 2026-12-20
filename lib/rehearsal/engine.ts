@@ -9,6 +9,7 @@ import {
   type Actor,
   type Cue,
   type Goal,
+  type Letter,
   type Experiment,
   type Exposure,
   type Run,
@@ -17,8 +18,9 @@ import {
 } from "./types";
 
 const clamp = (value: number, max: number) => Math.min(max, Math.max(-max, value));
+const attentionImpactForReport = 12;
 function attentionImpact(cue: Cue) {
-  if (cue.type === "Report") return 12;
+  if (cue.type === "Report") return attentionImpactForReport;
   if (cue.movement == null) return 8;
   return Number.isFinite(cue.movement) ? Math.min(8, Math.round(Math.abs(cue.movement) * 2)) : 0;
 }
@@ -28,6 +30,13 @@ function recover(value: number, target: number, rate: number) {
   return bound(value + Math.sign(gap) * Math.ceil((Math.abs(gap) * rate) / 100));
 }
 
+type Incoming = { concern: string; letter: Letter };
+// A rehearsal extension may queue private mail after the day's encounters.
+// The ordinary replay remains available as an exact control.
+export type DayFlow = {
+  mail: (actor: string, day: number) => Incoming[];
+  endDay: (day: number, path: Run) => void;
+};
 type State = {
   stress: number;
   happiness: number;
@@ -47,6 +56,7 @@ function advance(
   today: string,
   named: ReturnType<typeof namedCast>,
   trial?: Experiment,
+  mail?: Incoming[],
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -88,6 +98,13 @@ function advance(
     attentionBeforeCue = s.attention.get(key) ?? 0;
     s.attention.set(key, clamp(attentionBeforeCue + change, 15));
   }
+  // A named, delivered comparison can put the reader's own old question
+  // back in focus. One attention signal a day, no extra mood score.
+  const letter = !busy && !cue && mail?.find((m) => find(m.concern));
+  if (letter) {
+    const id = letter.concern;
+    s.attention.set(id, clamp((s.attention.get(id) ?? 0) + attentionImpactForReport, 15));
+  }
   const burden = Math.min(
     12,
     Math.round(
@@ -120,8 +137,12 @@ function advance(
       " points of unresolved fear in the stress target.";
   } else if (day > 1) response = "Recovery is set to zero.";
   if (cue && !scored) response += " The source affects attention only.";
+  if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
   const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue);
+  if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
+    turn.why = "A message about this concern arrived as it took priority.";
+  }
   s.goal = goal;
   return {
     day,
@@ -131,6 +152,9 @@ function advance(
     happiness: s.happiness,
     burden,
     goal,
+    ...(mail?.length && {
+      inbox: (letter ? [letter, ...mail.filter((m) => m !== letter)] : mail).map((m) => m.letter),
+    }),
     changed,
     turn,
     crossing,
@@ -144,7 +168,12 @@ function advance(
   };
 }
 
-export function run(seed: Seed, experiment?: Experiment | Experiment[], includeBackfill = false): Run {
+export function run(
+  seed: Seed,
+  experiment?: Experiment | Experiment[],
+  includeBackfill = false,
+  flow?: DayFlow,
+): Run {
   const result: Run = { steps: [], scenes: [] };
   const actors = [...seed.actors].sort((a, b) => a.id.localeCompare(b.id));
   const states = new Map(
@@ -200,6 +229,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         seed.today,
         namedCastMembers,
         trials.get(a.id),
+        flow?.mail(a.id, day),
       ),
     );
     result.steps.push(...steps);
@@ -284,6 +314,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
           ],
         });
       }
+    flow?.endDay(day, result);
     yesterday = steps;
   }
   return result;

@@ -64,7 +64,7 @@ Before enabling AI decisions, have two readers label unseen material independent
 
 ## A request that reaches the lab
 
-In **30-day rehearsal**, open **Simulated retests** to see who heard back. It appears only when a qualifying request occurred. The director sees the full calendar, including people still waiting at the end. A question about a possible scene appears only after someone has received a usable comparison. The rehearsal follows the filters on the page. Opening the panel makes no model call, writes nothing and creates no task.
+In **30-day rehearsal**, open **Simulated retests** to see who heard back. It appears only when a qualifying request occurred. The director sees the full calendar, including people still waiting at the end. A new solo scene can open after a character receives a message from someone who got a usable comparison. The rehearsal follows the filters on the page. Opening the panel makes no model call, writes nothing and creates no task.
 
 For this exercise, a character encounters a monitoring report, takes up the matching concern and asks for evidence in front of someone that day. Treat this as a request to compare the same prompt with monitoring visible and hidden. Thinking about a test, hearing someone else ask, asking for help or seeing a market move cannot request one. Several witnesses to one request count once. The current monitoring lead rules limit coverage.
 
@@ -94,4 +94,36 @@ node --import tsx scripts/consequence-trial.ts replay < /private/review.json > /
 
 Compare the decision that prompted the lab with the one the observer credits. The first possible change is tomorrow. Reuse a scheduled decision if present. Otherwise ask privately what the recipient would do next with this fact. No meeting is invented. A reply on the last day adds no question beyond the horizon. Check the same draw with learning disabled, with this one lesson suppressed and with the receipt itself removed. A preference can move without changing a choice. Crediting a different instance of the same action may give an identical update.
 
-This tests one response on a fixed path. The next choice is hypothetical. It cannot send another request, rewrite the original scenes or give a partner the result. The browser shows the fictional world and its deliveries. Interpretation and learning stay offline.
+This first command tests one response on a fixed path. Its follow-up choice is hypothetical. The next experiment can execute it. Interpretation and learning stay offline.
+
+## What happens after the reply
+
+The 30-day rehearsal now follows each private lab reply through the cast. Expand **Simulated retests**, then select a day to see the sender’s action or the recipient’s message. The director can leave it all alone. Nothing here runs outside rehearsal or becomes a fact in the film.
+
+1. A reply arrives at the end of a day. A character can act on the next free day while still pursuing the same concern. A fresh source, a competing aim, a pause, another message or an encounter can delay action beyond the end. Each reply supports at most one follow-up. This exercise does not reroll the test.
+2. The browser uses the existing agenda. A character seeking evidence or advice can check privately or request corroboration. Otherwise they wait. Only one possible contact from the original discussion qualifies. Both must have independently seen the same report version, the partner must have witnessed the request, and the partner cannot have held back in that exchange. An unrelated witness, another edition or a later encounter gives no route.
+3. For this pilot, verification can include sending a usable comparison to ask for an independent check. The sender’s own settlement condition must call for outside verification. A wording rule looks for an explicit review, check or similar phrase. Ambiguous recipients, low recorded trust, recognized restrictions and incomplete comparisons keep verification private. The wording rule can misinterpret prose. These are assumptions about fictional behavior. They never authorize real disclosure.
+4. A message goes to one person the following day. A final-day send stays in transit. The sender learns nothing from silence. The reader gets the comparison and the request, with no personal explanation or hidden lab state. A private check, deliberate withholding and waiting are distinct actions. None informs the other character.
+5. A delivered message can return attention to the recipient’s own earlier concern. One active concern can get the same 12 points of attention as a report that day. A new source takes precedence. Normal decay, priorities and tie rules still apply. There is no extra change to stress, happiness or trust. The recipient may stay on course. The shortlist can include the reader’s solo dilemma without staging an in-person meeting or telling the sender the reaction.
+
+### Replay a previously judged decision
+
+This is a stricter offline check for one tracked reply with an isolated next-day decision. Use a private object containing `seed` and `plan` from preparation plus the previous `prepared`, `replies` and `result`. An optional `comparison` must replay exactly. Keep field order. The script rebuilds the comparison, checks the prior history and refuses a stale review, an already diverged path or a missed policy date.
+
+```sh
+umask 077
+node --import tsx scripts/exchange-trial.ts < /private/exchange.json > /private/comparison.json
+```
+
+In a two-person plan, the single named recipient on the original request-day policy check may disambiguate the contact. The earlier conversation must still qualify independently. This is a separate assumption for a paired rehearsal. It cannot establish that the character had promised to share the result or that a new meeting occurred.
+
+| Output | What changes |
+| --- | --- |
+| `on` and `off` | Execute the original policy decision with and without learning. Keep the original draw, evidence and named contact. |
+| `noLesson` | Suppress only the reply’s lesson. |
+| `noReceipt` | Omit the reply from the requester’s day. The lab still exists. |
+| `withheld` | If feasible, force withholding once to check the partner’s knowledge. This is a diagnostic intervention. |
+| `openCast` | Keep the learned decision and remove the preferred contact. |
+| `browser` | Use only the ordinary rehearsal rules with no paired contact or injected decision. |
+
+The action can now change the next person’s evidence, priority and later opportunities. A new story choice alone does not demonstrate learning. Compare the actual paths and look for a visible cost before calling this an episode. The pilot keeps the original five action preferences. Private verification and seeking corroboration are two ways to execute the same preference. It does not learn separate values for these methods or judge any additional downstream actions.
