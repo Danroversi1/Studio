@@ -20,9 +20,9 @@ function Chip({ label, sub, onRemove, disabled }: { label: string; sub?: string;
   );
 }
 
-export function InterestsEditor({ projectId, characterId, name, canEdit, topics, avoid, attention, searched, followed, active }: {
+export function InterestsEditor({ projectId, characterId, name, canEdit, topics, avoid, attention, searched, followed, active, starters }: {
   projectId: string; characterId: string; name: string; canEdit: boolean; topics: string[]; avoid: string[]; attention: number;
-  searched: string[]; followed: { id: string; title: string; url: string | null; status: string; last_error: string | null }[]; active: boolean;
+  starters: string[]; searched: string[]; followed: { id: string; title: string; url: string | null; status: string; last_error: string | null }[]; active: boolean;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -33,6 +33,8 @@ export function InterestsEditor({ projectId, characterId, name, canEdit, topics,
   const [sug, setSug] = useState<Sug | null>(null);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [pickedAvoid, setPickedAvoid] = useState<Set<string>>(new Set());
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
+  const selected = starters.filter((label) => chosen.has(label));
   const [manual, setManual] = useState("");
   const [manualAvoid, setManualAvoid] = useState("");
   const [att, setAtt] = useState(attention);
@@ -90,6 +92,25 @@ export function InterestsEditor({ projectId, characterId, name, canEdit, topics,
 
       {canEdit && (
         <div className="flex flex-col gap-2 border border-line p-3">
+          {starters.length > 0 && (
+            <details className="border-b border-line pb-2 text-xs">
+              <summary className="cursor-pointer font-medium">Optional searches for AI and information integrity</summary>
+              <p className="my-2 text-muted">
+                Only directors see these ideas from current concerns and rules. Adding a search shares its terms with collaborators
+                and Google News. Shared World stories must then match an interest and compete for the same daily slots.
+              </p>
+              {starters.map((label) => (
+                <label key={label} className="flex items-center gap-2 py-1">
+                  <input type="checkbox" checked={chosen.has(label)} disabled={pending} onChange={() => toggle(chosen, label, setChosen)} />
+                  {label}
+                </label>
+              ))}
+              <button type="button" className="btn min-h-8 mt-2 text-xs" disabled={pending || !selected.length}
+                onClick={() => act(() => interestsAdd({ projectId, characterId, interests: selected }), () => setChosen(new Set()))}>
+                Add selected searches
+              </button>
+            </details>
+          )}
           <div className="flex flex-wrap gap-1" role="tablist" aria-label="Find what they're into">
             {([["prompt", "Describe them"], ["link", "From a link"], ["document", "From a document"]] as [Tab, string][]).map(([k, l]) => (
               <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setSug(null); setMsg(null); }}

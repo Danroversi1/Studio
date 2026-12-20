@@ -116,7 +116,7 @@ export function CharacterBubblePanel({ projectId, characterId, name, canEdit, b,
         </div>
       )}
       <InterestsEditor projectId={projectId} characterId={characterId} name={name} canEdit={canEdit} topics={b.topics} avoid={b.avoid} attention={b.attention}
-        searched={b.searched} followed={b.followed} active={b.active} key={`${b.topics.join("|")}/${b.avoid.join("|")}/${b.attention}/${b.followed.length}`} />
+        starters={b.starters} searched={b.searched} followed={b.followed} active={b.active} key={`${characterId}/${b.topics.join("|")}/${b.avoid.join("|")}/${b.attention}/${b.followed.length}`} />
       {line}
       {s ? (
         <div className="flex flex-col gap-2">

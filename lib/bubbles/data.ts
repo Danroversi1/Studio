@@ -1,4 +1,6 @@
 // Reads for the media-bubble screens (as the signed-in user; RLS applies).
+import { readConcerns } from "../characters/concern-data";
+import { watchIdeas } from "./watch-ideas";
 import { supabaseServer } from "../supabase/server";
 import { DAILY_UTC, DEFAULT_ATTENTION, DEFAULT_TZ, eligible, localTime, nextDaily, preferredSupported, type BubbleEntry } from "./select";
 
@@ -35,6 +37,26 @@ export async function getBubbleDesk(projectId: string) {
 }
 export type BubbleDesk = Awaited<ReturnType<typeof getBubbleDesk>>;
 
+// Signed-in reads only. Never send the director's evidence to the shared editor.
+async function starterSearches(db: Awaited<ReturnType<typeof supabaseServer>>, project: string, character: string, avoid: string[]) {
+  const caps = await db.rpc("my_project_capabilities", { p_project: project });
+  if (!caps.data?.can_approve_canonical || !caps.data?.can_edit) return [];
+  const [clock, person] = await Promise.all([
+    db.from("sim_settings").select("clock_day").eq("project_id", project).single(),
+    db.from("entities").select("id").eq("project_id", project).eq("id", character).eq("kind", "character")
+      .is("archived_at", null).neq("status", "archived").single(),
+  ]);
+  if (!clock.data || !person.data) return [];
+  const day = clock.data.clock_day + 1;
+  const [entries, rules] = await Promise.all([
+    readConcerns(db, { project, character }, day),
+    db.from("sim_rules").select("when_text").eq("project_id", project).eq("character_id", character)
+      .eq("family", "character").eq("enabled", true).is("archived_at", null).lte("effective_day", day),
+  ]);
+  if (!rules.data || rules.data.length >= 1000) return [];
+  return watchIdeas(day, entries, rules.data.map((r) => r.when_text), avoid);
+}
+
 export async function getCharacterBubble(projectId: string, characterId: string, role: string | null, day?: string) {
   if (!eligible(role)) {
     const sb = await supabaseServer();
@@ -42,14 +64,14 @@ export async function getCharacterBubble(projectId: string, characterId: string,
     return { eligible: false as const, history: count ?? 0 };
   }
   const sb = await supabaseServer();
-  const [{ data: b }, { data: dates }, { data: set }] = await Promise.all([
+  const [{ data: b, error: profileError }, { data: dates }, { data: set }] = await Promise.all([
     sb.from("character_bubbles").select("topics, avoid, attention, active, inactive_reason, version").eq("character_id", characterId).maybeSingle(),
     sb.from("bubble_snapshots").select("run_date").eq("character_id", characterId).order("run_date", { ascending: false }).limit(60),
     sb.from("bubble_settings").select("paused, timezone").eq("project_id", projectId).maybeSingle(),
   ]);
   const days = ((dates ?? []) as { run_date: string }[]).map((d) => d.run_date);
   // Their own sources: interest searches, and feeds they follow (their collection).
-  const [{ data: watches }, { data: coll }] = await Promise.all([
+  const [{ data: watches }, { data: coll, error: collectionError }] = await Promise.all([
     sb.from("knowledge_sources").select("id, watch_query, status, last_success_at").eq("watch_character", characterId).is("archived_at", null).is("disconnected_at", null),
     sb.from("knowledge_collections").select("id").eq("project_id", projectId).eq("character_id", characterId).is("archived_at", null).maybeSingle(),
   ]);
@@ -60,8 +82,13 @@ export async function getCharacterBubble(projectId: string, characterId: string,
   const searched = new Set(((watches ?? []) as { watch_query: string }[]).map((w) => w.watch_query.toLowerCase()));
   const pick = day && days.includes(day) ? day : days[0];
   const { data: snap } = pick ? await sb.from("bubble_snapshots").select("run_date, items, summary, updated_at, version").eq("character_id", characterId).eq("run_date", pick).maybeSingle() : { data: null };
+  // Do not mistake an incomplete source read or a historical view for an empty profile.
+  const starters = !day && !profileError && !collectionError && b?.active !== false && !b?.topics?.length &&
+    watches?.length === 0 && mem && mem.length < 1000 && feeds?.length === 0
+      ? await starterSearches(sb, projectId, characterId, b?.avoid ?? []).catch(() => [])
+      : [];
   return {
-    eligible: true as const,
+    eligible: true as const, starters,
     topics: (b?.topics ?? []) as string[], avoid: (b?.avoid ?? []) as string[], attention: b?.attention ?? DEFAULT_ATTENTION,
     active: b?.active ?? true, inactiveReason: (b?.inactive_reason ?? null) as "role" | "director" | null,
     filmPaused: !!set?.paused, timezone: set?.timezone ?? DEFAULT_TZ,

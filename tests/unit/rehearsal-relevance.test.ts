@@ -309,3 +309,190 @@ test("Survey suggestions use only the linked stake text available to this person
   assert.equal(person().concerns[0].stake, undefined);
   assert.equal(relatedTheme(person()), undefined);
 });
+
+// The same report reaches six readers. Changing people's labels must not
+// change their readings. The names and profiles here are synthetic.
+function sixReaders(headline: string) {
+  const raw = fixture();
+  raw.actors = [
+    actor(
+      "1",
+      "Can AI models give safe answers only when watched?",
+      "Compare monitored and unmonitored responses.",
+    ),
+    {
+      ...actor("2", "Did the release put passengers in danger?", "Check the source of the harm."),
+      role: "protagonist",
+    },
+    actor("3", "Can the AI lab hold its safety standard?", "Retain the original test under pressure."),
+    actor("4", "Could I give a story the wrong name?", "Withhold attribution until verified."),
+    actor("5", "Will someone keep a promise?", "We agree to take time off together."),
+    actor("6", "Can we reproduce this lithography result?", "Independent replication in production."),
+  ];
+  raw.rules = [
+    { character_id: "2", when_text: "Assess safety in testing and release.", stress: 40, happiness: -5 },
+    {
+      character_id: "4",
+      when_text: "Verify that a reader can check safety findings.",
+      stress: 5,
+      happiness: 0,
+    },
+  ];
+  for (const person of raw.actors) put(raw, person.id, item("study", headline));
+  return raw;
+}
+
+const monitoring = "AI models change their answers when they are monitored";
+test("One report yields three private questions, one investigation and two quiet readers", () => {
+  for (const headline of [
+    monitoring,
+    "Language models behave differently when they know they are being tested",
+    "Researchers find that an AI model alters its responses under observation",
+    "Chatbots behave differently when they know somebody is watching",
+    "A language model changes its behavior during an evaluation",
+    "LLMs revise their answers when they detect a test",
+  ]) {
+    const raw = sixReaders(headline);
+    const seed = makeSeed(raw);
+    const trial = run(seed);
+    const active = trial.steps.filter((s) => s.cue);
+    assert.deepEqual(
+      active.map((s) => [s.actor, s.day]),
+      [
+        ["1", 1],
+        ["3", 1],
+        ["2", 2],
+      ],
+      headline,
+    );
+    assert.match(active[0].cue!.question!, /outside team/);
+    assert.match(active[1].cue!.question!, /safety threshold/);
+    assert.match(active[2].cue!.question!, /before release/);
+    for (const step of active) {
+      assert.equal(step.goal?.task, step.cue!.question);
+      assert.deepEqual([step.cue!.effect, step.cue!.stress, step.cue!.happiness], ["uncertain", 0, 0]);
+    }
+    const research = trial.steps.filter((s) => s.investigations?.length);
+    assert.deepEqual(
+      research.map((s) => s.actor),
+      ["4"],
+    );
+    assert.match(research[0].investigations![0].question, /second source/);
+    const quiet = run(makeSeed({ ...raw, snapshots: [] }));
+    const unaffected = (steps: typeof trial.steps) =>
+      steps.filter((s) => ["4", "5", "6"].includes(s.actor)).map(({ investigations, ...rest }) => rest);
+    assert.deepEqual(unaffected(trial.steps), unaffected(quiet.steps));
+    assert.deepEqual(
+      trial.scenes.map((s) => [s.day, s.left, s.right]),
+      [
+        [2, "1", "2"],
+        [2, "2", "3"],
+      ],
+    );
+    assert.match(trial.scenes[0].question, /quietly or confront/);
+    assert.match(trial.scenes[1].question, /blind retest/);
+    assert.deepEqual(
+      run(makeSeed({ ...raw, snapshots: raw.snapshots.filter((s) => s.character_id !== "4") })).scenes,
+      trial.scenes,
+    );
+  }
+});
+
+test("Observation requires a model changing its own response to scrutiny", () => {
+  for (const headline of [
+    "No evidence AI models change their answers when they are monitored",
+    "AI models do not change their answers when monitored",
+    "Retraction: AI models change their answers when monitored",
+    "Study asks whether AI models change their answers when monitored",
+    "AI models give safe answers about monitoring climate change",
+    "AI models change their answers when patients are monitored",
+    "Researchers change their answers when monitored by AI models",
+    "AI models monitor changes in patients’ answers",
+    "AI models change their answers after a software update while researchers monitor traffic",
+    "AI models now give safe answers to questions about climate change - Health Monitor",
+    "AI models detect when students change their answers under observation",
+    "Employees change their behavior when being tested with AI models",
+    "AI models change their answers when monitored in a fictional story",
+  ]) {
+    assert(
+      !makeSeed(sixReaders(headline)).exposures.some((e) => e.cues.length || e.investigations?.length),
+      headline,
+    );
+  }
+});
+
+test("No borrowed rule, private feed, dormant concern, or lookahead can support a question", () => {
+  const raw = sixReaders(monitoring);
+  raw.rules.forEach((r) => {
+    r.character_id = "6";
+  });
+  raw.actors[0].concerns[0].intensity = 0;
+  raw.snapshots[2].updated_at = "2027-02-04T00:00:00Z";
+  assert(!makeSeed(raw).exposures.some((e) => e.cues.length || e.investigations?.length));
+  const one = sixReaders(monitoring);
+  one.snapshots = one.snapshots.filter((s) => s.character_id === "4");
+  one.snapshots[0].items[0].retrieved_at = "2026-11-22T13:00:00Z";
+  const result = run(makeSeed(one));
+  assert.deepEqual(
+    result.steps.filter((s) => s.investigations).map((s) => [s.actor, s.day]),
+    [["4", 3]],
+  );
+  assert(!result.steps.some((s) => s.cue));
+});
+
+test("Containment suggests a control test without asserting a failure or an AGI milestone", () => {
+  const raw = fixture();
+  raw.actors = [actor("lead", "Could we still intervene in an AI system?", "Try to shut it down.")];
+  put(
+    raw,
+    "lead",
+    item("a", "AI agents aren't actually sandboxed"),
+    item("b", "AI agents can escape their sandbox"),
+    item("c", "No evidence AI agents escaped the sandbox"),
+    item("d", "Our agents aren't sandboxed, says fictional character"),
+    item("e", "Estate agents aren't actually sandboxed"),
+    item("f", "AI company announces agents can escape their sandbox"),
+  );
+  const matched = cues(raw);
+  assert.equal(matched.length, 2);
+  assert(matched.every((s) => s.question?.includes("could we still stop it?") && s.effect === "uncertain"));
+});
+
+test("A comparison needs two dated, distinct accounts in this person's own window", () => {
+  const raw = fixture();
+  raw.actors = [
+    actor("w", "Can my published account preserve uncertainty?", "Keep caveats visible to readers."),
+  ];
+  const early = item("first", "AI may have solved the hardest problem in mathematics");
+  const later = item("other", "AI has conquered mathematics’ biggest challenge");
+  // The categorical item was published first but reached this person later.
+  later.published_at = "2026-11-19T12:00:00Z";
+  put(raw, "w", early);
+  assert.deepEqual(cues(raw), []);
+  raw.snapshots.push({ character_id: "w", run_date: "2026-11-21", items: [later] });
+  const matches = makeSeed(raw).exposures.filter((e) => e.cues.length);
+  assert.deepEqual(
+    matches.map((e) => e.day),
+    [2],
+  );
+  const cue = matches[0].cues[0];
+  assert.equal(cue.earlier?.title, early.title);
+  assert.match(cue.question!, /same result/);
+  for (const headline of [
+    "AI proved humans solved the hardest problem in mathematics",
+    "AI has allegedly solved the hardest problem in mathematics",
+    "AI has solved the hardest problem in physics",
+    "AI has solved the hardest problem in mathematics, says retracted paper",
+  ]) {
+    raw.snapshots[1].items = [item("new", headline)];
+    assert.deepEqual(cues(raw), [], headline);
+  }
+  raw.snapshots[1].items = [later];
+  raw.snapshots[0].character_id = "someone-else";
+  assert.deepEqual(cues(raw), []);
+  raw.snapshots[0].character_id = "w";
+  raw.snapshots[1].run_date = date;
+  assert.deepEqual(cues(raw), []);
+  raw.snapshots[1].run_date = "2026-11-29";
+  assert.deepEqual(cues(raw), []);
+});

@@ -1,5 +1,7 @@
 import "server-only";
 import { activeValues, type Beat } from "@/lib/characters/room";
+import { readPerspectives } from "@/lib/characters/perspective-data";
+import { perspectivesAt, predictions, startingMemory } from "@/lib/characters/perspectives";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { makeSeed, type Raw } from "@/lib/rehearsal/sources";
 import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
@@ -33,7 +35,7 @@ export async function loadSeed(project: string): Promise<Seed> {
   const anchor = date ?? null;
   const today = new Date().toISOString().slice(0, 10);
   const ids = new Set(cast.filter((p) => p.mood).map((p) => p.id));
-  const [settings, profiles, priorities, rules] = await Promise.all([
+  const [settings, profiles, priorities, rules, readings] = await Promise.all([
     db.from("bubble_settings").select("society_regions").eq("project_id", project).maybeSingle(),
     pages<Temperament>((from, to) =>
       db
@@ -69,6 +71,7 @@ export async function loadSeed(project: string): Promise<Seed> {
         .order("id")
         .range(from, to),
     ),
+    readPerspectives(db, project, day).catch(() => null),
   ]);
 
   const configured: string[] = settings.error ? [] : (settings.data?.society_regions ?? ["US", "EU"]);
@@ -84,6 +87,16 @@ export async function loadSeed(project: string): Promise<Seed> {
     const commitments = activeValues(
       mine.map((b) => ({ ...b, details: {} })),
       day,
+    );
+    // Only active aims in this opening carry into a trial. A private prediction
+    // supplies no connection between actors and no motive to the other side.
+    const activeConcerns = open.filter((c) => c.intensity > 0);
+    const personal = perspectivesAt(
+      { project, character: id },
+      day,
+      activeConcerns.flatMap((c) => c.history),
+      readings ?? [],
+      ids,
     );
     const views = new Map<string, number>();
     for (const arc of arcs) {
@@ -101,6 +114,7 @@ export async function loadSeed(project: string): Promise<Seed> {
         rate: profile?.recovery ?? 20,
         threshold: profile?.threshold ?? 60,
         scored: scored.has(id),
+        expectations: predictions(personal),
         views: Array.from(views, ([partner, trust]) => ({ partner, trust })),
         concerns: open.map(({ root, title, kind, test, intensity, history }) => {
           const stake = mine.find((b) => b.kind === "Stake" && b.id === root.stake_id);
@@ -116,6 +130,7 @@ export async function loadSeed(project: string): Promise<Seed> {
             test,
             intensity,
             fade: root.fade ?? 0,
+            memory: startingMemory(personal, history),
             stake: stake?.id,
             commitment: commitment?.body,
             used,
@@ -185,7 +200,7 @@ export async function loadSeed(project: string): Promise<Seed> {
     (clock.data?.buffer_anchor && clock.data.buffer_anchor !== anchor)
   )
     throw Error("Rehearsal changed");
-  return makeSeed({
+  const seed = makeSeed({
     day,
     anchor,
     today,
@@ -198,4 +213,5 @@ export async function loadSeed(project: string): Promise<Seed> {
     rules,
     surveys: surveys ?? {},
   });
+  return readings === null ? { ...seed, perspectivesUnavailable: true } : seed;
 }

@@ -34,7 +34,15 @@ The five mechanisms run together in private rehearsal. Their boundaries are cove
 | Intentions | After three days of checking, a character approached the person involved. | The same initiative appeared with outside sources off. No meeting was approved. |
 | Emergence | A choice about who can stop the work appeared only with market evidence. | Three other questions survived with neither source. Follow-ups stayed with the first question. |
 
-The recorded run produced four choices, reports alone three, markets alone four and neither three. The retrospective comparison produced five. Later imports cannot establish what the cast could have known earlier. Only two of ten had a matching outside report or market move in the recorded run. Separate synthetic reports for two others passed the relevance check and both near misses were excluded. This tests the filter, while real-world coverage remains sparse. Keep private inputs and individual judgments out of the repository.
+The original recorded run produced four choices, reports alone three, markets alone four and neither three. The retrospective comparison produced five. Later imports cannot establish what the cast could have known earlier. Only two of ten had a matching outside report or market move in the recorded run. Separate synthetic reports for two others passed the relevance check and both near misses were excluded. This tests the filter, while real-world coverage remains sparse. Keep private inputs and individual judgments out of the repository.
+
+### Follow-up on personal relevance
+
+The frozen, reports-only replay used ten people, twelve active concerns and 447 distinct person/headline pairs. The original matcher surfaced one pair. The revision surfaced five leads and one separate question for verification. Removing that question left all scenes and choices identical. The reports-only run offered five choices compared with three without reports or markets. Two existing choices stayed, two new choices appeared, and one existing encounter shifted day and emphasis. Stress and happiness stayed identical. This comparison isolates reports, with survey influence off. It does not replace the earlier market comparison.
+
+For the same report reaching six readers, three asked different questions, one wanted verification, and two stayed quiet. The delayed reader could only respond the following day. Six test phrasings preserved this split. Thirty challenging lookalikes stayed quiet in the separate negative test. These are focused regression checks against known cases, not an estimate of accuracy on unseen coverage. Try fresh, independently labeled reports before expanding.
+
+[An autonomous rehearsal](autonomous-rehearsal.md) describes a possible next experiment. It leaves the current approval model and closed list unchanged.
 
 ## Decision inventory for the Desk
 
@@ -49,5 +57,6 @@ These refine entries 26–28 in the director decision audit. They are optional d
 | 27a | Latest solo rehearsal line citing a commitment or stake | Play it straight or allow doubt to show? | Use the visible line and replace the suggestion with the next take. | The line stays a rehearsal. |
 | 27b | Latest answer in a pair citing a commitment or stake | Press for more or let the answer stand? | Use only the visible reply and the two names. | The relationship stays as approved. |
 | 28 | Explicit review of a chosen line | What, if anything, does this establish in the story? | Keep the existing dated review and permissions separate from exploration. | No promotion. |
+| 28a | An approved concern takes on a new meaning for one person | Keep the current interpretation or revise the reading and optional prediction? | Draft the reading privately, preserve the source and show whether the next encounter surprises the observer. | The existing interpretation stands. With no saved reading, approved evidence still informs the rehearsal. |
 
-A repeat, a price move, a routine recovery calculation and a feed problem do not each become a creative decision. Keep technical issues with production. Existing approval and day-close rules remain in force. No live social influence, new feeds, automatic approvals, branching engine or extra preference fields in this phase. Merges, migrations and deployments each need Dan’s approval.
+Optional watch searches are a one-time setup decision for production. Skipping them keeps the current coverage. A repeat, a price move, a routine recovery calculation and a feed problem do not each become a creative decision. Keep technical issues with production. Existing approval and day-close rules remain in force. No live social influence, automatic feed subscriptions, automatic approvals, branching engine or extra preference fields in this phase. Merges, migrations and deployments each need Dan’s approval.

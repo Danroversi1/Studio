@@ -6,7 +6,7 @@ import { realDateOf } from "../knowledge/timeline";
 import type { Region } from "../society/sources";
 import { reaction } from "../ticker/appraisal";
 import type { Contract, LinkRow, Stake } from "../ticker/market-stakes";
-import { reportMatcher } from "./relevance";
+import { reportReader } from "./report-leads";
 import { DAYS, type Actor, type Cue, type Exposure, type Seed, type Survey } from "./types";
 
 export type Raw = {
@@ -35,8 +35,9 @@ export function makeSeed(raw: Raw): Seed {
     const concerns = actor.concerns.map((c) => {
       const stake = desk.stakes.find((s) => s.id === c.stake && s.character_id === actor.id && s.day <= day);
       const history = (c.used ?? []).map((k) => ({ note: "[" + k + "] " }));
-      return { c, stake, match: reportMatcher(c, stake?.body, rules), history, approved: new Set<string>() };
+      return { c, stake, match: reportReader(c, stake?.body, rules), history, approved: new Set<string>() };
     });
+    const encountered = new Map<string, number>();
     const seen = new Set<string>();
     const signals = new Map<BubbleEntry, ReturnType<typeof reportSignal>>();
     for (let d = day; d < day + DAYS; d++) {
@@ -50,7 +51,8 @@ export function makeSeed(raw: Raw): Seed {
       const surveys = through
         ? (raw.surveys[through] ?? []).filter((s) => s.date <= through && regions.includes(s.region))
         : [];
-      exposures.push({ actor: actor.id, day: d, through, coverage, surveys, cues });
+      const exposure: Exposure = { actor: actor.id, day: d, through, coverage, surveys, cues };
+      exposures.push(exposure);
       if (!through) continue;
       const before = realDateOf(0, through);
       const points = raw.prices.filter((p) => p.day === through || p.day === before);
@@ -81,8 +83,22 @@ export function makeSeed(raw: Raw): Seed {
         const date = (item.published_at ?? item.retrieved_at).slice(0, 10);
         const signal = signals.get(item) ?? reportSignal(item, date, "");
         signals.set(item, signal);
-        return { item, signal, headline: storyKey(item) };
+        const key = signal.key + ":" + item.version;
+        const story = {
+          key,
+          date: signal.date,
+          title: signal.title,
+          item: item.item_id,
+          reached: encountered.get(key) ?? d,
+        };
+        return { item, signal, headline: storyKey(item), story };
       });
+      // A comparison needs two versions independently available to this reader.
+      // Do not infer order from the order of items on a single day.
+      const earlier = stories
+        .filter((s) => s.story.reached < d)
+        .map((s) => s.story)
+        .sort((a, b) => b.reached - a.reached || a.key.localeCompare(b.key));
       const fresh = new Set<string>();
       for (const { c, stake, match, history, approved } of concerns) {
         if (c.intensity - (d - day) * c.fade <= 0) continue;
@@ -145,15 +161,30 @@ export function makeSeed(raw: Raw): Seed {
           }
         }
         const offered = new Set(approved);
-        for (const { item, headline, signal } of stories) {
+        for (const { item, headline, signal, story } of stories) {
           if (seen.has(headline) || seen.has(item.item_id) || offered.has(headline)) continue;
-          const reason = match(item.title);
-          if (!reason) continue;
+          const lead = match(story, earlier);
+          if (!lead) continue;
           offered.add(headline);
           fresh.add(headline);
           fresh.add(item.item_id);
+          const { reason, question, earlier: prior } = lead;
+          if (lead.investigate && question) {
+            (exposure.investigations ??= []).push({
+              id: story.key,
+              title: story.title,
+              date: story.date,
+              question,
+              reason,
+              concern: c.id,
+            });
+            continue;
+          }
           cues.push({
-            id: signal.key + ":" + item.version,
+            id: story.key,
+            ...(question && { question }),
+            ...(lead.angle && { angle: lead.angle }),
+            ...(prior && { earlier: prior }),
             subject: "story:" + headline,
             type: "Report",
             date: signal.date,
@@ -166,6 +197,7 @@ export function makeSeed(raw: Raw): Seed {
           });
         }
       }
+      for (const { story } of stories) encountered.set(story.key, story.reached);
       for (const id of fresh) seen.add(id);
     }
   }

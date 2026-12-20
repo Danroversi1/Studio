@@ -13,7 +13,7 @@ const normalize = (s: string) =>
 
 // Names are resolved only against the cast. A name in somebody else's concern
 // cannot be used by this person to select a partner.
-export function namedCast(actors: Actor[]) {
+export function namedCast(actors: Pick<Actor, "id" | "name">[]) {
   const roster = actors.map((a) => ({ id: a.id, name: normalize(a.name) }));
   const unique = roster.filter(
     (a) =>
@@ -139,6 +139,7 @@ export function decide(
   } else if (relevant && cue.effect === "uncertain") {
     tactic = "verify";
     why = "Check the lead before relying on it.";
+    task = cue.question;
   } else if (mismatch && previous.tactic === "press" && !relevant) {
     tactic = "consult";
     why = "The last answer was unexpected. Find out what it would take to get agreement.";

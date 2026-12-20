@@ -3,7 +3,9 @@ import type { Cue, Pressure, Tactic } from "./types";
 // Story day is when the character encountered the source. Its calendar date
 // may be earlier. Copy only the evidence, never a mutable cue or a private rule.
 type Impression = Readonly<
-  Pick<Cue, "id" | "subject" | "type" | "title" | "date" | "recorded" | "effect"> & {
+  Pick<Cue, "id" | "subject" | "title" | "recorded" | "effect"> & {
+    type: Cue["type"] | "Concern";
+    date?: string;
     day: number;
     reading: string;
   }
@@ -26,11 +28,39 @@ export type Recall = {
 
 // One instance per character per trial. The timeline retains each emitted
 // revision. Only the first and last distinct interpretations feed the next one.
-export function createMemory() {
+// Retain story dates explicitly. A saved interpretation has no market date,
+// outcome, incoming cue or automatic effect on a score.
+export function createMemory(concerns: Pressure[] = [], opening = 0) {
+  const beliefs = new Map<string, { original: Impression; previous: Impression }>();
+  for (const c of concerns) {
+    const m = c.memory;
+    if (
+      !m ||
+      c.intensity <= 0 ||
+      !(
+        m.first.sourceDay > 0 &&
+        m.first.sourceDay <= m.first.day &&
+        m.latest.sourceDay > 0 &&
+        m.latest.sourceDay <= m.latest.day &&
+        m.first.day <= m.latest.day &&
+        m.latest.day <= opening
+      )
+    )
+      continue;
+    const impression = (read: typeof m.first): Impression =>
+      Object.freeze({
+        id: "concern/" + c.id + "/" + read.day,
+        subject: c.id,
+        type: "Concern",
+        title: "Concern entry from Day " + read.sourceDay,
+        ...read,
+      });
+    beliefs.set(c.id, { original: impression(m.first), previous: impression(m.latest) });
+  }
   return {
     lastDay: 0,
     seen: new Set<string>(),
-    beliefs: new Map<string, { original: Impression; previous: Impression }>(),
+    beliefs,
   };
 }
 export type Memory = ReturnType<typeof createMemory>;
@@ -47,6 +77,10 @@ function interpret(effect: Cue["effect"], fear: boolean) {
 }
 
 function reconsider(original: Impression, previous: Impression, current: Impression) {
+  if (previous.type === "Concern")
+    return current.type === "Report"
+      ? "This report is a reason to revisit the earlier concern. The claim still needs checking."
+      : "This move changes how urgent the concern feels. It cannot confirm a belief about another person.";
   if (current.type === "Report")
     return "The report gives a reason to question the earlier reading. Its claims still need checking.";
   if (previous.type === "Report")
@@ -74,7 +108,13 @@ export function remember(memory: Memory, day: number, cue: Cue, pressure: Pressu
   memory.lastDay = day;
   memory.seen.add(cue.id);
   const belief = memory.beliefs.get(pressure.id);
-  if (belief?.previous.effect === cue.effect) return;
+  // An authored reading carries no directional score. The first unverified
+  // report still needs its own interpretation, distinct from that private text.
+  if (
+    belief?.previous.effect === cue.effect &&
+    !(belief.previous.type === "Concern" && cue.effect === "uncertain")
+  )
+    return;
 
   const fear = pressure.kind === "Fear";
   const { id, subject, type, title, date, recorded, effect } = cue;

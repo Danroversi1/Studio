@@ -68,6 +68,13 @@ function advance(
             find(r.concern)!.level - find(l.concern)!.level ||
             l.id.localeCompare(r.id),
         )[0];
+  // A reporter can notice a question without changing attention, scoring,
+  // entering another person's scene or crowding out an actionable lead.
+  const investigations = busy
+    ? []
+    : ex?.investigations?.filter(
+        (i) => ex.through && ex.through <= today && i.date <= ex.through && find(i.concern),
+      );
   let recalled: Step["recalled"];
   let impression: string | undefined;
   let attentionBeforeCue: number | undefined;
@@ -75,7 +82,8 @@ function advance(
     const key = cue.concern;
     const impact = attentionImpact(cue);
     recalled = remember(s.memory, day, cue, find(key)!.c);
-    impression = s.memory.beliefs.get(key)?.previous.reading;
+    const reading = s.memory.beliefs.get(key)?.previous;
+    if (reading?.id === cue.id) impression = reading.reading;
     const change = cue.effect === "lower" ? -impact : impact;
     attentionBeforeCue = s.attention.get(key) ?? 0;
     s.attention.set(key, clamp(attentionBeforeCue + change, 15));
@@ -127,6 +135,7 @@ function advance(
     turn,
     crossing,
     cue,
+    ...(investigations?.length && { investigations }),
     recalled,
     impression,
     response,
@@ -146,10 +155,19 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         happiness: a.happiness,
         attention: new Map(),
         mind: createMind(),
-        memory: createMemory(),
+        memory: createMemory(a.concerns, seed.day),
       } as State,
     ]),
   );
+  const predictFor = (observer: Actor, target: string, goal: Goal, day: number) =>
+    predict(
+      states.get(observer.id)!.mind,
+      target,
+      goal.tactic,
+      observer.views.find((v) => v.partner === target)?.trust,
+      day,
+      { day: seed.day, expectations: observer.expectations },
+    );
   const exposures = new Map(
     seed.exposures.map((e) => [
       e.actor + "/" + e.day,
@@ -197,7 +215,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         if (!x || !y) continue;
         // A protagonist can receive yesterday's item a day later. Only
         // consider exact versions each side independently encountered.
-        const joint =
+        const joint: [Cue, Cue] | undefined =
           l.cue && l.cue.id === r.cue?.id
             ? [l.cue, r.cue]
             : l.cue && yesterday[j]?.cue?.id === l.cue.id
@@ -214,8 +232,8 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         if (!shared && day !== seed.day && !l.changed && !r.changed && !l.crossing && !r.crossing) continue;
         const ls = states.get(a.id)!,
           rs = states.get(b.id)!;
-        const left = predict(ls.mind, b.id, x.tactic, a.views.find((v) => v.partner === b.id)?.trust, day),
-          right = predict(rs.mind, a.id, y.tactic, b.views.find((v) => v.partner === a.id)?.trust, day);
+        const left = predictFor(a, b.id, x, day),
+          right = predictFor(b, a.id, y, day);
         const key = JSON.stringify([a.id, b.id, x.concern, y.concern, shared?.subject ?? "pair"]);
         const repeat = seen.has(key);
         // One staging per distinct combination of goals and visible actions.
@@ -237,7 +255,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
           : named
             ? "An open concern names the other person. The meeting is hypothetical."
             : "A recorded relationship connects two competing choices.";
-        const question = stage(a, x, b, y, left.expected, right.expected, repeat, shared?.title);
+        const question = stage(a, x, b, y, left.expected, right.expected, repeat, shared?.title, joint);
         result.scenes.push({
           thread,
           day,
