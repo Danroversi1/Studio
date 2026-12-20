@@ -74,6 +74,7 @@ export type Exposure = {
 };
 export type Seed = {
   emotionalFeedback?: boolean;
+  relationshipLearning?: boolean;
   // Reconstructed on the server for a paired, hypothetical reading only.
   afterSend?: { actor: string; request: string; day: number; stress: number };
   mistakeSeed?: string; // Offline sensitivity stream only. Never changes lab evidence.
@@ -109,21 +110,30 @@ export type Goal = {
 };
 export type Recall = import("./memory").Recall;
 export type Dispatch = {
+  inReplyTo?: string;
   request: string;
   kind: "share" | "challenge" | "withhold" | "wait" | "audit";
   recipient?: string;
   text: string;
   why: string;
 };
-export type Letter = { request: string; sender: string; sent: number; text: string; question: string };
+export type Letter = {
+  inReplyTo?: string;
+  request: string;
+  sender: string;
+  sent: number;
+  text: string;
+  question: string;
+};
 export type Step = {
+  viewChanges?: import("./exchange-memory").ViewChange[];
   mistake?: import("./lapse").Mistake;
   waitingStrain?: number;
   silence?: { before: number; rise: number; waitingDays: number; reading: string };
   relief?: { reason: "answer" | "good news" | "reassurance"; drop: number };
   observations?: import("./receipts").ExchangeReceipt[];
   nextMove?: { receipt: string; request: string; text: string; why: string; recipient?: string };
-  notices?: { request: string; from: string; sent: number; text: string }[];
+  notices?: { demand?: boolean; request: string; from: string; sent: number; text: string }[];
   labReplies?: { request: string; text: string }[];
   dispatch?: Dispatch;
   answer?: { request: string; sender: string; kind: "hold" | "ask" | "continue"; text: string; why: string };

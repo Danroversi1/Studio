@@ -21,6 +21,18 @@ export function answered(action: Step, step: Step) {
   const act = action.dispatch ?? action.answer;
   const other = action.answer?.sender ?? action.dispatch?.recipient;
   if (!act || !other || step.actor !== action.actor || step.day <= action.day) return false;
+  if (
+    action.answer?.kind === "ask" &&
+    step.inbox?.some(
+      (m) =>
+        m.inReplyTo === act.request &&
+        m.sender === other &&
+        m.request !== act.request &&
+        m.sent > action.day &&
+        m.sent < step.day,
+    )
+  )
+    return true;
   return !!(action.answer ? step.notices : step.feedback)?.some(
     (m) => m.from === other && m.request === act.request && m.sent > action.day && m.sent < step.day,
   );

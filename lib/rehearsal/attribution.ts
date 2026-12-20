@@ -7,7 +7,14 @@ import { compareLearning, creditOptions, type Attribution, type Trial } from "./
 // other actors' views, preferences and incentive weights stay out of the prompt.
 export type Opening = Omit<Trial, "attributions"> & {
   aims: { actor: string; id: string; day: number; wording: string }[];
-  perspective?: { actor: string; observation: string; day: number; silence?: boolean; self: SelfModel };
+  perspective?: {
+    actor: string;
+    observation: string;
+    day: number;
+    silence?: boolean;
+    remember?: boolean;
+    self: SelfModel;
+  };
 };
 const bands = { setback: -1, cost: -0.5, unknown: 0, gain: 0.5, achieved: 1 } as const;
 const certainty = { unclear: 0, tentative: 0.25, plausible: 0.5, strong: 0.8 } as const;
@@ -50,6 +57,15 @@ const personalSchema = {
   required: [...attributionSchema.required, "feeling"],
   properties: { ...attributionSchema.properties, feeling: { type: "string" } },
 };
+
+// Preserve the prompt and fingerprints of pre-memory personal rehearsals.
+export function observerInstructions(remember?: boolean) {
+  return remember
+    ? personalSystem +
+        "\n" +
+        "When correspondent.history is present it records only this person's earlier exchanges. Waiting means no reply yet after three days, prompt means an answer within three days, late means a later answer, and pressure counts demands received. These observations can shape expectations, never establish a motive or substitute for the current observation."
+    : personalSystem;
+}
 
 // A subjective reading can stand on its own. Keep it out of the learning
 // calculation, including when the observer makes no causal attribution.
@@ -156,7 +172,7 @@ export function attributionRequest(opening: Opening, id: string) {
     candidates,
     ...(perspective ? { self: perspective.self } : {}),
   };
-  const system = perspective ? personalSystem : attributionSystem;
+  const system = perspective ? observerInstructions(perspective.remember) : attributionSystem;
   const parse = (raw: unknown): Attribution => {
     // Existing offline evidence-only fixtures are valid without prose.
     if (perspective && raw && typeof raw === "object" && Object.hasOwn(raw, "feeling"))

@@ -1,5 +1,6 @@
 import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
 import { answered, waitingStress, type WaitingAlert } from "./silence";
+import { recordExchanges } from "./exchange-memory";
 import { followRetests } from "./exchange";
 import { exchangeReceipts, type ExchangeReceipt } from "./receipts";
 import type { Experiment, Run, Seed, Step } from "./types";
@@ -72,7 +73,15 @@ function journal(seed: Seed, options: Options) {
       else text = actor + " asks " + reader + " whether the independent check is still possible.";
       const address = key(partner, step.day + 1);
       const bag = mail.get(address) ?? [];
-      bag.push({ from: step.actor, request, sent: step.day, text });
+      bag.push({
+        from: step.actor,
+        request,
+        sent: step.day,
+        text,
+        ...(seed.relationshipLearning !== undefined &&
+          !asked &&
+          choice.action === "confront" && { demand: true }),
+      });
       mail.set(address, bag);
     }
     step.nextMove = { receipt: receipt.id, request, text, recipient, why: choice.why };
@@ -128,8 +137,8 @@ function journal(seed: Seed, options: Options) {
         if (!used.has(action.step)) pending.push(event);
       }
     }
-    if (pressure) {
-      for (const [step, events] of alerts) pressure.notice(step, events);
+    if (pressure || seed.relationshipLearning !== undefined) {
+      for (const [step, events] of alerts) pressure?.notice(step, events);
       // A late answer to an ask arrives as a notice. Cancel that reminder
       // while retaining the earlier silence and any already-earned lesson.
       for (let i = pending.length - 1; i >= 0; i--) {
@@ -162,6 +171,15 @@ function journal(seed: Seed, options: Options) {
       const [event] = pending.splice(i, 1);
       used.add(event.action.step);
       reconsider(path, step, event, book);
+    }
+    if (seed.relationshipLearning) {
+      for (const step of steps)
+        recordExchanges(
+          seed.actors.find((p) => p.id === step.actor)!,
+          path,
+          step,
+          options.without,
+        );
     }
   }
   return {

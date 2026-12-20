@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { enact } from "./aftermath";
 import type { ExchangeUpdate } from "./decision";
 import { compareLearning, type Lesson } from "./learning";
-import { attributionRequest, attributionSystem, personalSystem } from "./attribution";
+import { attributionRequest, attributionSystem, observerInstructions } from "./attribution";
 import { consequencePages, replayReading, exchangeOpening, type Perspective } from "./consequence-page";
 import { replayExchange, reviewedExchange, type ExchangeInput } from "./exchange-trial";
 import type { Run, Seed } from "./types";
@@ -32,6 +32,7 @@ function summarize(path: Run, emotional = false) {
           silence: _silence,
           relief: _relief,
           waitingStrain: _strain,
+          viewChanges: _views,
           ...s
         }) => ({
           ...s,
@@ -72,7 +73,7 @@ function prepare(parent: Parent, mode: Perspective) {
   const run = {
     parent: original.hash,
     snapshot,
-    system: mode === "neutral" ? attributionSystem : personalSystem,
+    system: mode === "neutral" ? attributionSystem : observerInstructions(seed.relationshipLearning),
     baseline,
     off,
     questions,
@@ -128,7 +129,7 @@ function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
   let chain = digest([
     "exchange-sequence-v1",
     seed,
-    mode === "personal" ? personalSystem : attributionSystem,
+    mode === "personal" ? observerInstructions(seed.relationshipLearning) : attributionSystem,
   ]);
   for (let i = 0; ; i++) {
     const event = run.observations.filter((o) => !o.concurrent)[i];

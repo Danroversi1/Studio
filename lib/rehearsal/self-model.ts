@@ -1,3 +1,4 @@
+import { viewBefore, type ExchangeHistory } from "./exchange-memory";
 import type { Observed } from "./aftermath";
 import type { Pressure, Run, Seed } from "./types";
 
@@ -10,7 +11,12 @@ export type SelfModel = {
   currentStress: number;
   currentHappiness: number;
   silence?: { before: number; rise: number; waitingDays: number };
-  correspondent: { name: string; trust: number | null; respect: number | null } | null;
+  correspondent: {
+    name: string;
+    trust: number | null;
+    respect: number | null;
+    history?: ExchangeHistory;
+  } | null;
   activeConcern: Concern | null;
   otherActiveConcerns: Concern[];
 };
@@ -50,7 +56,11 @@ export function selfModel(seed: Seed, path: Run, event: Observed): SelfModel {
     const other = seed.actors.find((a) => a.id === partner);
     if (!other || partner === actor) throw Error("Missing correspondent");
     const view = person.views.find((v) => v.partner === partner);
-    correspondent = { name: other.name, trust: view?.trust ?? null, respect: view?.respect ?? null };
+    const prior = seed.relationshipLearning && viewBefore(path, actor, partner, day);
+    if (prior) {
+      const { trust, respect, waiting, late, prompt, pressure } = prior.view;
+      correspondent = { name: other.name, trust, respect, history: { waiting, late, prompt, pressure } };
+    } else correspondent = { name: other.name, trust: view?.trust ?? null, respect: view?.respect ?? null };
   }
   // Use the same linear fade as the rehearsal engine. Keep the original
   // concern separate even when another concern has become more intense.

@@ -136,6 +136,7 @@ export function Lab({
   const [backfill, setBackfill] = useState(false);
   const [sources, setSources] = useState("both");
   const [learning, setLearning] = useState(true);
+  const [remember, setRemember] = useState(seed.relationshipLearning === true);
   // Match only this actor, day and wording. No preference is saved to the film.
   const [sharing, setSharing] = useState(new Map<string, Sharing>());
   const changeSharing = (key: string, value?: Sharing) => {
@@ -161,9 +162,11 @@ export function Lab({
     [sources, seed],
   );
   const inputs = useMemo(() => {
-    if (!sharing.size) return filtered;
+    const local =
+      remember === filtered.relationshipLearning ? filtered : { ...filtered, relationshipLearning: remember };
+    if (!sharing.size) return local;
     return {
-      ...filtered,
+      ...local,
       actors: filtered.actors.map((a) => ({
         ...a,
         concerns: a.concerns.map((c) => {
@@ -172,7 +175,7 @@ export function Lab({
         }),
       })),
     };
-  }, [filtered, sharing]);
+  }, [filtered, sharing, remember]);
   const baseline = useMemo(
     () => enact(inputs, { includeBackfill: backfill, learning }).path,
     [inputs, backfill, learning],
@@ -188,7 +191,7 @@ export function Lab({
       ? seed.actors.find((a) => a.id === s.actor)?.concerns.find((c) => c.id === s.cue?.concern)?.title
       : undefined;
   const active = plans.length > 0;
-  const original = !active && !backfill && learning && !sharing.size && sources === "both";
+  const original = !active && !backfill && learning && remember && !sharing.size && sources === "both";
   const result = useMemo(
     () =>
       plans.length
@@ -243,7 +246,8 @@ export function Lab({
       s.inbox?.length ||
       s.dispatch ||
       s.answer ||
-      s.feedback?.length,
+      s.feedback?.length ||
+      s.viewChanges?.length,
   );
   const pick = (rows: Step[], d: number, who = actor.id) => rows.find((s) => s.actor === who && s.day === d)!;
   const step = pick(arc, day);
@@ -585,6 +589,7 @@ export function Lab({
                     m.dispatch && "Follow-up action",
                     m.answer && "Response chosen",
                     !!m.feedback?.length && "Reply received",
+                    !!m.viewChanges?.length && "Relationship memory",
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -674,6 +679,7 @@ export function Lab({
         follow={(actor, day) => explore({ actor, day })}
         learning={learning}
         onLearning={setLearning}
+        onRemember={setRemember}
         sharing={sharing}
         onSharing={changeSharing}
       />
@@ -685,8 +691,8 @@ export function Lab({
           </div>
           {!original && (
             <p className="help">
-              Personal AI readings are available on the original rehearsal with both sources, lab learning on,
-              no backfill and no changes to sharing or society.
+              For personal AI readings, use both sources and recorded prices. Turn on lab learning and
+              Remember past exchanges, then reset any sharing or society changes.
             </p>
           )}
         </>

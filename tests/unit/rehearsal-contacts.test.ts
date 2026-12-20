@@ -172,3 +172,32 @@ test("Neither a bystander nor a different report version provides a route", () =
     assert.equal(pick(path), undefined, edit);
   }
 });
+
+test("Prior experience can displace the original first choice but cannot invent a new witness", () => {
+  const path = world();
+  const p = person("sender");
+  const original = selectContact(path, request, p, "seed")!;
+  const past = source("sender", 4);
+  past.viewChanges = [
+    {
+      day: 4,
+      partner: original.id,
+      kind: "waiting",
+      request: "earlier",
+      why: "No reply",
+      view: { waiting: 1, late: 0, pressure: 0, prompt: 0, trust: null, respect: null },
+    },
+  ];
+  path.steps.push(past);
+  assert.deepEqual(selectContact(path, request, p, "seed", 4), original);
+  const next = selectContact(path, request, p, "seed", 5)!;
+  assert.notEqual(next.id, original.id);
+  assert.match(next.why, /previous leader.*Day 4/);
+  const trusted = person("sender", [{ partner: original.id, trust: 50 }]);
+  past.viewChanges[0].view.trust = 50;
+  assert.equal(selectContact(path, request, trusted, "seed", 5)?.id, original.id);
+  past.viewChanges[0].view.trust = 48;
+  assert.equal(selectContact(path, request, trusted, "seed", 5)?.id, next.id);
+  path.scenes = path.scenes.filter((s) => s.right === original.id);
+  assert.equal(selectContact(path, request, trusted, "seed", 5)?.cautious, true);
+});

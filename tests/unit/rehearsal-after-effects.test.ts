@@ -1,10 +1,17 @@
+import { decisionBook } from "../../lib/rehearsal/decision";
+import { comparableReport } from "../../lib/rehearsal/relationship-trial";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { execFileSync } from "node:child_process";
 import { enact } from "../../lib/rehearsal/aftermath";
 import { attributionRequest, attributionSystem, personalSystem } from "../../lib/rehearsal/attribution";
 import { readSequence } from "../../lib/rehearsal/observation-trial";
-import { consequencePages, directorReadings, replayReading } from "../../lib/rehearsal/consequence-page";
+import {
+  consequencePages,
+  directorReadings,
+  replayReading,
+  exchangeOpening,
+} from "../../lib/rehearsal/consequence-page";
 import { waitingStress } from "../../lib/rehearsal/silence";
 import type { Actor, Exposure, Run, Seed, Step } from "../../lib/rehearsal/types";
 
@@ -527,4 +534,110 @@ test("Waiting compounds only its own capped strain. Good news, reassurance and a
   flow.notice(crossing, [notice(sent, crossing)]);
   assert.equal(crossing.stress, 64);
   assert.equal(crossing.silence?.rise, 0);
+});
+
+test("Memory on and off use identical letters and a concern cannot become a delivery receipt", () => {
+  const seed = { ...fixture(), relationshipLearning: true, emotionalFeedback: true };
+  const start = structuredClone(seed);
+  const on = enact(seed);
+  const off = enact({ ...seed, relationshipLearning: false });
+  const dispatch = on.path.steps.find((s) => s.dispatch)!;
+  const sent = dispatch.dispatch!;
+  assert.equal(sent.kind, "share");
+  assert.ok(!("recipientConcern" in sent));
+  assert.ok(!off.path.steps.some((s) => s.viewChanges));
+  assert.deepEqual(
+    on.path.steps.flatMap((s) => s.inbox ?? []),
+    off.path.steps.flatMap((s) => s.inbox ?? []),
+  );
+  const waits = on.path.steps.filter((s) => s.viewChanges);
+  assert.deepEqual(
+    waits.map((s) => [s.actor, s.day, s.viewChanges![0].kind]),
+    [["reader", dispatch.day + 3, "waiting"]],
+  );
+  const lost = enact(seed, { undelivered: sent.request });
+  assert.deepEqual(
+    lost.path.steps.filter((s) => s.actor === "reader").flatMap((s) => s.viewChanges ?? []),
+    waits[0].viewChanges,
+  );
+  assert.deepEqual(seed, start);
+});
+
+test("A close synthetic choice can change after the extra strain of waiting has passed", () => {
+  const seed = fixture();
+  seed.relationshipLearning = true;
+  seed.emotionalFeedback = true;
+  seed.actors[0].rate = 100;
+  const { path } = enact(seed);
+  const earlier = path.steps.find((s) => s.dispatch)!;
+  const known = path.steps.find((s) => s.actor === "reader" && s.day === earlier.day + 6)!;
+  assert.equal(known.waitingStrain, undefined);
+  const future = { ...known, day: known.day + 1 };
+  const fact = {
+    actor: "reader",
+    subject: "report-1",
+    concern: "reader",
+    id: "new-usable-evidence",
+    day: known.day,
+  };
+  function decide(enabled: boolean, outside: boolean) {
+    const book = decisionBook({ ...seed, relationshipLearning: enabled }, true);
+    book.receive(fact);
+    return book.decide(path, future, fact, "partner", false, outside);
+  }
+  const normal = decide(false, true),
+    withHistory = decide(true, true);
+  assert.equal(normal.action, "verify");
+  assert.equal(withHistory.action, "wait");
+  assert.deepEqual(withHistory.values, normal.values);
+  assert.equal(withHistory.context?.delta, -0.044); // The underlying fear still adds four stress points.
+  assert.equal(decide(true, false).action, "verify");
+  assert.equal(decide(true, false).context, undefined);
+});
+
+test("An independent comparison carries the original angles forward without old answers or scoring", () => {
+  const seed = fixture();
+  for (const e of seed.exposures.slice())
+    seed.exposures.push({ ...e, day: e.day + 20, through: "2026-01-21", cues: [] });
+  const before = structuredClone(seed);
+  const variation = comparableReport(seed, "report-1", 0);
+  assert.deepEqual(seed, before);
+  const reports = variation.exposures.filter((s) => s.day > 20).flatMap((s) => s.cues);
+  assert.equal(reports.length, 2);
+  assert.ok(
+    reports.every(
+      (r) =>
+        r.date === "2026-01-21" &&
+        r.subject === r.id &&
+        r.title.startsWith("Fictional") &&
+        r.stress === 0 &&
+        r.happiness === 0 &&
+        r.angle === "evaluation",
+    ),
+  );
+  assert.throws(() => comparableReport(variation, "report-1", 0));
+  seed.exposures.at(-1)!.through = "2026-01-20";
+  assert.throws(() => comparableReport(seed, "report-1", 2));
+});
+
+test("Personal readings can see prior directed history only, including neither today's entry nor another person's view", () => {
+  const seed = { ...fixture(), relationshipLearning: true, emotionalFeedback: true };
+  const { path, observations } = enact(seed);
+  const event = observations.find((o) => o.receipt.actor === "reader" && o.receipt.kind === "silence")!;
+  const before = () => attributionRequest(exchangeOpening(seed, path, event, "personal"), event.receipt.id)!;
+  const raw = before();
+  assert.match(raw.system, /correspondent.history/);
+  assert.equal(raw.input.self?.correspondent?.history, undefined);
+  const old = path.steps.find((s) => s.actor === "reader" && s.day === event.receipt.day - 1)!;
+  const waiting = path.steps.find((s) => s.actor === "reader" && s.viewChanges)!.viewChanges![0];
+  old.viewChanges = [{ ...waiting, day: old.day, request: "prior", why: "private labels stay private" }];
+  const known = before();
+  assert.equal(known.input.self?.correspondent?.history?.waiting, 1);
+  assert.ok(!JSON.stringify(known.input).includes("private labels"));
+  const peer = path.steps.find((s) => s.actor === "partner" && s.day === old.day)!;
+  peer.viewChanges = [{ ...waiting, partner: "reader", day: old.day, view: { ...waiting.view, trust: 0 } }];
+  peer.stress = 100;
+  const future = path.steps.find((s) => s.actor === "reader" && s.day === event.receipt.day + 1)!;
+  future.viewChanges = [{ ...waiting, day: future.day, view: { ...waiting.view, waiting: 0, late: 1 } }];
+  assert.deepEqual(before().input, known.input);
 });

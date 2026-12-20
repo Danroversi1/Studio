@@ -1,3 +1,4 @@
+import { exchangeCost, viewBefore, type ViewChange } from "./exchange-memory";
 import { stressMistake } from "./lapse";
 import {
   feasible,
@@ -5,13 +6,14 @@ import {
   preferred,
   probe,
   type Action,
+  type Choice,
   type Lesson,
   type Policy,
   type Values,
 } from "./learning";
 import { retestCalendar } from "./retest-schedule";
 import type { RetestCase, RetestRequest } from "./retests";
-import type { Run, Seed, Step } from "./types";
+import type { Actor, Run, Seed, Step } from "./types";
 
 // An offline review supplies dated inputs, never the action to perform.
 // Match these against the actual delivery before using any reviewed lesson.
@@ -37,7 +39,9 @@ type History = {
 const round = (n: number) => Math.round(n * 1e9) / 1e9;
 type Fact = { actor: string; concern: string; subject: string; id: string; day: number };
 export type Route = "outside" | "private" | "reader";
+export type ContextEffect = { day: number; delta: number; before: Action; after: Action };
 export type Pick = {
+  context?: ContextEffect;
   action: Action;
   why: string;
   values: Values;
@@ -74,6 +78,37 @@ function observed(path: Run, fact: Fact) {
       days.size +
       " earlier encounter day" +
       (days.size === 1 ? "." : "s."),
+  };
+}
+
+// One temporary cost per outward option. The isolated re-offer uses this
+// same comparison, including the original exploration and tie draws.
+export function rankExchange(
+  choice: Choice,
+  person: Actor,
+  step: Step,
+  prior: ViewChange | undefined,
+  route: Route,
+): { ranked: Choice; context?: ContextEffect } {
+  if (
+    !prior ||
+    choice.explore ||
+    choice.recipient !== prior.partner ||
+    choice.actor !== person.id ||
+    step.actor !== person.id ||
+    prior.day >= step.day
+  )
+    return { ranked: choice };
+  const delta = exchangeCost(person, step, prior, route === "reader");
+  const after = { ...choice.after };
+  if (!delta || (after.confront == null && (route !== "outside" || after.verify == null)))
+    return { ranked: choice };
+  if (after.confront != null) after.confront = round(after.confront + delta);
+  if (route === "outside" && after.verify != null) after.verify = round(after.verify + delta);
+  const on = preferred(after, choice.tieOrder);
+  return {
+    ranked: { ...choice, after, on },
+    context: { day: prior.day, delta, before: choice.on, after: on },
   };
 }
 
@@ -324,15 +359,26 @@ export function decisionBook(seed: Seed, learning: boolean) {
     const choice = probe(p, row.seed, values, lessons);
     // Only original exchange choices have a consequence trail. Do not
     // reroll a reminder or layer a slip on top of deliberate exploration.
-    const person =
-      seed.emotionalFeedback === true && !revisit ? seed.actors.find((a) => a.id === step.actor) : undefined;
-    const mistake =
-      person &&
-      stressMistake(choice, seed.mistakeSeed ?? row.seed, step.stress, person.restStress, person.threshold);
+    const person = !revisit ? seed.actors.find((a) => a.id === step.actor) : undefined;
+    const { ranked, context } =
+      person && recipient && seed.relationshipLearning
+        ? rankExchange(choice, person, step, viewBefore(path, step.actor, recipient, step.day), route)
+        : { ranked: choice, context: undefined };
+    const slip =
+      person && seed.emotionalFeedback === true
+        ? stressMistake(
+            ranked,
+            seed.mistakeSeed ?? row.seed,
+            step.stress,
+            person.restStress,
+            person.threshold,
+          )
+        : undefined;
+    const mistake = slip && (choice.after[slip.taken] ?? -1) >= 0 ? slip : undefined;
     if (mistake) step.mistake = mistake;
     // An unfinished exchange can make waiting costly. Re-rank only this
     // decision. The ordinary values remain the basis for future learning.
-    let action = mistake?.taken ?? choice.on;
+    let action = mistake?.taken ?? ranked.on;
     let pressure = "";
     const confront = choice.after.confront;
     if (
@@ -365,10 +411,21 @@ export function decisionBook(seed: Seed, learning: boolean) {
       details +
       "." +
       learned +
+      (context
+        ? ` This person’s exchange history through Day ${context.day} adjusted the appeal of asking them by ${context.delta.toFixed(3)} for this decision only.`
+        : "") +
       pressure +
       (choice.explore ? " A seeded exploration draw selected " + action + "." : "") +
       (mistake ? " " + mistake.why : "");
-    return { action, why, values: choice.after, route, situation: row.situation, seed: row.seed };
+    return {
+      action,
+      why,
+      ...(context && { context }),
+      values: choice.after,
+      route,
+      situation: row.situation,
+      seed: row.seed,
+    };
   }
   function atReceipt(path: Run, fact: DecisionFact, pick: Pick, day: number) {
     const { row } = history(path, fact);

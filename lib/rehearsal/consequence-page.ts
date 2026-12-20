@@ -5,7 +5,7 @@ import {
   attributionRequest,
   attributionSystem,
   personalReading,
-  personalSystem,
+  observerInstructions,
   type Opening,
 } from "./attribution";
 import { compareLearning } from "./learning";
@@ -91,6 +91,7 @@ export function exchangeOpening(seed: Seed, path: Run, event: Observed, perspect
         observation: receipt.id,
         day: receipt.day,
         silence: receipt.kind === "silence",
+        ...(seed.relationshipLearning && { remember: true }),
         self: selfModel(seed, path, event),
       },
     }),
@@ -125,7 +126,7 @@ export function consequencePages(project: string, seed: Seed, perspective: Persp
   const snapshot =
     perspective === "neutral"
       ? digest(["exchange-reading-v1", project, seed, attributionSystem, path])
-      : digest(["exchange-reading-v2", project, seed, personalSystem, path]);
+      : digest(["exchange-reading-v2", project, seed, observerInstructions(seed.relationshipLearning), path]);
   // Preserve the observation even when another credit spent part of the
   // action's cap that day. Do not offer an isolated rating in that case.
   const jobs = observations
