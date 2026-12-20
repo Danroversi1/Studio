@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { savePerspective } from "@/app/projects/[projectId]/perspective-actions";
 import { actions, type Concern, type Desk, type Target } from "@/lib/characters/concerns";
+import type { Draft } from "@/lib/characters/perspective-drafts";
 import { expectations, type Perspective } from "@/lib/characters/perspectives";
 
 type Props = {
@@ -36,9 +37,13 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
     .sort((a, b) => b.day - a.day || b.seq - a.seq);
   const active = new Set(rows.filter((r) => !r.withdrawn_at).map((r) => r.source_id));
   const source =
-    sources.find((e) => e.id === choice) ?? sources.find((e) => active.has(e.id)) ?? concern.last;
+    sources.find((e) => e.id === choice) ??
+    (editable && data.drafts?.some((d) => d.source === concern.last.id) ? concern.last : undefined) ??
+    sources.find((e) => active.has(e.id)) ??
+    concern.last;
   const versions = rows.filter((r) => r.source_id === source.id);
   const latest = versions.find((r) => !r.withdrawn_at);
+  const draft = editable && !latest ? data.drafts?.find((d) => d.source === source.id) : undefined;
   const first = versions.find((r) => !r.previous_id && !r.withdrawn_at);
   const history = versions.filter((r) => r !== latest && r !== first);
   const partnerName = (id: string) => data.partners.find((p) => p.id === id)?.name;
@@ -115,7 +120,9 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
           <p>{note(source.note)}</p>
         </div>
         {first && first !== latest && reading(first)}
-        {latest ? reading(latest) : <p className="text-muted">No interpretation through day {day}.</p>}
+        {latest
+          ? reading(latest)
+          : !draft && <p className="text-muted">No interpretation through day {day}.</p>}
         {history.length > 0 && (
           <details key={source.id}>
             <summary className="cursor-pointer">Earlier versions and corrections ({history.length})</summary>
@@ -124,7 +131,8 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
         )}
         {editable && (
           <Editor
-            key={source.id + ":" + (latest?.id ?? "")}
+            key={[source.id, latest?.id, draft?.view, draft?.partner].join(":")}
+            draft={draft}
             name={name}
             day={day}
             source={source.id}
@@ -143,14 +151,66 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
 type EditorProps = Pick<Props, "name" | "day"> & {
   source: string;
   latest?: Perspective;
+  draft?: Draft;
   partners: Props["data"]["partners"];
   save: (change: Parameters<typeof savePerspective>[2]) => void;
 };
 
-function Editor({ source, latest, name, day, partners, save }: EditorProps) {
-  const [partner, setPartner] = useState(latest?.partner_id ?? "");
+function Editor({ source, latest, draft, name, day, partners, save }: EditorProps) {
+  const initial = latest?.partner_id ?? draft?.partner ?? "";
+  const [partner, setPartner] = useState(initial);
+  const [dismissed, dismiss] = useState(false);
   const [mode, setMode] = useState<"record" | "withdraw" | null>(null);
   const unavailable = partner && !partners.some((p) => p.id === partner);
+  if (!mode && draft) {
+    if (dismissed)
+      return (
+        <button type="button" className="btn w-fit" onClick={() => dismiss(false)}>
+          Show draft again
+        </button>
+      );
+    return (
+      <div className="grid gap-2 rounded-lg bg-panel-2 p-3">
+        <p className="text-xs text-muted">Studio draft · Day {day} · Private and unsaved</p>
+        <p>{draft.interpretation}</p>
+        {draft.partner && (
+          <p>
+            {name} might expect {partners.find((p) => p.id === draft.partner)?.name} to {draft.expectation}.
+          </p>
+        )}
+        <details className="text-xs text-muted">
+          <summary className="cursor-pointer">Why this reading?</summary>
+          <p className="mt-1">
+            Studio uses the latest approved change and what would settle this concern.
+            {draft.partner && (
+              <>
+                {" "}
+                This concern names one person. From {name}’s Day {draft.viewDay} view,
+                {draft.expectation === "hold back"
+                  ? " low trust suggests caution."
+                  : " they may assume the other person shares their approach."}
+              </>
+            )}
+          </p>
+        </details>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn" onClick={() => save({ action: "keep", draft })}>
+            Keep privately
+          </button>
+          <button type="button" className="btn" onClick={() => setMode("record")}>
+            Revise draft
+          </button>
+          <button type="button" className="btn" onClick={() => dismiss(true)}>
+            Leave open
+          </button>
+        </div>
+        <p className="text-xs text-muted">
+          Leave it open and nothing is saved. Keeping a reading can shape the 30-day rehearsal. Use Revise
+          draft to opt into room exercises.
+        </p>
+      </div>
+    );
+  }
   if (!mode)
     return (
       <div className="flex flex-wrap gap-2">
@@ -203,7 +263,7 @@ function Editor({ source, latest, name, day, partners, save }: EditorProps) {
               name="interpretation"
               required
               maxLength={500}
-              defaultValue={latest?.interpretation}
+              defaultValue={latest?.interpretation ?? draft?.interpretation}
             />
           </label>
           {!latest && partners.length > 0 && (
@@ -228,7 +288,9 @@ function Editor({ source, latest, name, day, partners, save }: EditorProps) {
                   className="field"
                   name="expectation"
                   required
-                  defaultValue={latest?.expectation ?? ""}
+                  defaultValue={
+                    latest?.expectation ?? (partner === draft?.partner ? draft.expectation : "") ?? ""
+                  }
                 >
                   <option value="">Choose an action</option>
                   {expectations.map((action) => (
@@ -262,7 +324,7 @@ function Editor({ source, latest, name, day, partners, save }: EditorProps) {
           type="button"
           className="btn"
           onClick={() => {
-            setPartner(latest?.partner_id ?? "");
+            setPartner(initial);
             setMode(null);
           }}
         >

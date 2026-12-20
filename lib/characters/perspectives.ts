@@ -29,7 +29,11 @@ export type Perspective = {
   withdrawn_at: string | null;
   withdrawal_reason: string | null;
 };
-export type PerspectiveDesk = { rows: Perspective[]; partners: { id: string; name: string }[] };
+export type PerspectiveDesk = {
+  rows: Perspective[];
+  partners: { id: string; name: string }[];
+  drafts?: import("./perspective-drafts").Draft[];
+};
 
 // Reconstruct each chain separately. An unavailable link must not resurrect an
 // older opt-in or turn a withdrawn piece of evidence into a surviving memory.

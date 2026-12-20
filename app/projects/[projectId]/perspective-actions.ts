@@ -2,9 +2,12 @@
 
 import { supabaseServer } from "@/lib/supabase/server";
 import type { Target } from "@/lib/characters/concerns";
+import { openConcerns } from "./concern-actions";
+import { checkedDraft, type Draft } from "@/lib/characters/perspective-drafts";
 import { expectations } from "@/lib/characters/perspectives";
 
 type Change =
+  | { action: "keep"; draft: Draft }
   | {
       action: "record";
       source: string;
@@ -24,6 +27,13 @@ function validText(text: string, limit: number) {
 export async function savePerspective({ project, character }: Target, day: number, change: Change) {
   const db = await supabaseServer();
   const scope = { p_project: project, p_character: character, p_day: day };
+  if (change.action === "keep") {
+    const fresh = await openConcerns({ project, character });
+    if (fresh.day !== day) return "The story day changed. Reload concerns.";
+    const draft = checkedDraft(fresh.perspectives?.drafts ?? [], change.draft);
+    if (!draft) return "The draft changed. Reload concerns before keeping this reading.";
+    change = { ...draft, action: "record", previous: null, share: false };
+  }
   if (change.action === "record") {
     if (!validText(change.interpretation, 500)) return "Write an interpretation in 500 characters or fewer.";
     if (
