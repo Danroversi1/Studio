@@ -233,6 +233,8 @@ export async function advanceDay(input: { projectId: string; trigger: "manual" |
     const chars = await characterContext(db, input.projectId, window, reads);
     const mat = await material(db, input.projectId, chars, storyDate, tl);
     const past = await history(db, input.projectId);
+    // Keep this reference until sim_run_complete. The later proposalSociety call fills the survey label
+    // only when building a prompt. Early exits keep the initial skipped label.
     const inputs = { story_date: storyDate, since, item_ids: mat.material.map((m) => ({ id: m.id, version: m.version })), characters: chars.map((c) => c.id),
       rules: rules.map((r) => ({ id: r.id, version: r.version })), stale_sources: mat.stale, context_reads: reads };
     if (run.remaining <= 0 || !chars.length) {
@@ -279,6 +281,7 @@ export async function reassessEvent(input: { projectId: string; eventId: string;
   const db = supabaseService();
   let usage: Usage = {};
   let cost = 0;
+  let outputLimitHit = false;
   try {
     const [{ data: ver }, { data: s }, { data: ruleRows }, { data: ev }] = await Promise.all([
       db.from("sim_event_versions").select("data").eq("event_id", input.eventId).eq("version", input.version).single(),
@@ -301,29 +304,38 @@ export async function reassessEvent(input: { projectId: string; eventId: string;
     if (reads.personal_mood !== "loaded") console.info("[simulation_reassess] context_reads", reads);
     const mat = await material(db, input.projectId, chars, storyDate, tl, ids);
     const given = mat.material.filter((m) => ids.includes(m.id));
+    // checkEvent drops missing citations. An edit must not silently lose or
+    // replace one, even if access to the original item has since changed.
+    if (given.length !== ids.length || d.sources.some((src) => !given.some((m) => m.id === src.item_id && m.version === src.version))) {
+      return { ok: false, error: "A source changed or is unavailable for this story day. Check the event’s sources before reassessing. Nothing was changed." };
+    }
     const res = await anthropicClient().messages.create({
-      model: SIM_MODEL, max_tokens: 1200,
-      system: `${SYSTEM.replace("MAX", "1").replace("FLEX", FLEXIBILITY_PROMPT[settings.flexibility])}\nNow you only reassess ONE event the director edited: who is affected, how they might feel, what they might do. Return characters and rationale.`,
+      model: SIM_MODEL, max_tokens: 2500,
+      system: `${SYSTEM.replace("MAX", "1").replace("FLEX", FLEXIBILITY_PROMPT[settings.flexibility])}\nNow you only reassess ONE event the director edited: who is affected, how they might feel, what they might do. Return only affected characters (up to eight, with at most four rule_ids each) and a one-sentence rationale.`,
       messages: [{ role: "user", content: `<data>${JSON.stringify({ event: { title: d.title, description: d.description, basis: d.basis, sources: given.map((m) => ({ id: m.id, title: m.title, who_can_encounter: (mat.access[m.id] ?? []).map((id) => chars.find((c) => c.id === id)?.name) })) },
         why_reassess: input.why, characters: charsFor(chars, rules), rules: rulesFor(rules, chars), fictional_date: storyDate ?? "not set", knowledge_timeline: timelineFor(tl, chars) })}</data>` }],
       output_config: { format: { type: "json_schema", schema: REASSESS_SCHEMA as unknown as Record<string, unknown> } },
-    });
+    }, { maxRetries: 0 });
     usage = res.usage as Usage;
     cost = costUsd(SIM_MODEL, usage);
+    outputLimitHit = res.stop_reason === "max_tokens";
     const text = res.content.find((b) => b.type === "text");
     if (res.stop_reason !== "end_turn" || !text || text.type !== "text") throw new Error("Stopped early.");
     const out = JSON.parse(text.text) as { characters: RawEvent["characters"]; rationale: string };
+    if (!Array.isArray(out?.characters) || typeof out.rationale !== "string") throw new Error("Incomplete response.");
     const checked = checkEvent({ ref: "e", title: d.title, description: d.description, relevance: d.relevance, basis: d.basis, source_item_ids: ids,
-      depends_on_refs: [], characters: out.characters ?? [], rationale: out.rationale }, { characters: chars.map((c) => ({ id: c.id, name: c.name })),
+      depends_on_refs: [], characters: out.characters, rationale: out.rationale }, { characters: chars.map((c) => ({ id: c.id, name: c.name })),
       access: mat.access, material: mat.material, rules: rules.map((r) => ({ id: r.id, family: r.family, character_id: r.character_id })), intensity: settings.intensity, fictionalDate: storyDate,
       tracked: chars.filter((c) => isTracked(c.role)).map((c) => c.id) });
     if (!checked) throw new Error("Nothing usable came back.");
-    const { error } = await db.rpc("sim_event_reassessed", { p_event: input.eventId, p_version: input.version, p_data: { ...checked, relevance: d.relevance || checked.relevance }, p_clear_deps: input.clearDeps });
+    const { error } = await db.rpc("sim_event_reassessed", { p_event: input.eventId, p_version: input.version, p_data: { ...checked, title: d.title, description: d.description, relevance: d.relevance || checked.relevance }, p_clear_deps: input.clearDeps });
     await db.rpc("sim_charge", { p_project: input.projectId, p_uid: input.uid, p_task: "simulation_reassess", p_usage: usage, p_cost_usd: cost, p_model: SIM_MODEL, p_ok: !error });
     if (error) return { ok: false, error: error.message.includes("changed") ? "The event changed meanwhile. Reload and try again." : "That couldn't be saved." };
     return { ok: true };
   } catch {
     await db.rpc("sim_charge", { p_project: input.projectId, p_uid: input.uid, p_task: "simulation_reassess", p_usage: usage, p_cost_usd: cost, p_model: SIM_MODEL, p_ok: false });
-    return { ok: false, error: "Their reactions couldn't be worked out just now. Nothing was changed." };
+    return { ok: false, error: outputLimitHit
+      ? "The reply hit its length limit. Your edit is safe. You can adjust the reactions by hand."
+      : "Their reactions couldn't be worked out just now. Nothing was changed." };
   }
 }
