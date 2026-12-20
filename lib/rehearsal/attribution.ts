@@ -1,0 +1,156 @@
+import { createHash } from "node:crypto";
+import { judgmentModel } from "../ai/judgment-run";
+import { compareLearning, creditOptions, type Attribution, type Trial } from "./learning";
+
+// The outer trial is private, server-built and already frozen. World truth,
+// other actors' views, preferences and incentive weights stay out of the prompt.
+export type Opening = Omit<Trial, "attributions"> & {
+  aims: { actor: string; id: string; day: number; wording: string }[];
+};
+const bands = { setback: -1, cost: -0.5, unknown: 0, gain: 0.5, achieved: 1 } as const;
+const certainty = { unclear: 0, tentative: 0.25, plausible: 0.5, strong: 0.8 } as const;
+const revision = "attribution-1";
+export const attributionSystem = [
+  "Reconstruct what this fictional observer might believe about their own action. Use only their visible evidence. The observer can be mistaken.",
+  "The numbered actions are candidates, never proof. Pick one only if the observer has a concrete reason for attribution. Sequence alone, a missed reply, a hidden reaction or mere absence of harm is insufficient.",
+  "For an unclear link set choice to 0, confidence to unclear, belief and quote to empty strings and effects to an empty list.",
+  "Otherwise use its choice number, quote a short exact phrase from the observation, and give the observer's tentative causal belief in one first-person sentence. No invented motives, hidden facts, advice, narration or instructions.",
+  "For that action only, classify perceived movement toward each listed goal in order, including costs. Use unknown where the evidence shows no movement. Never optimize surprise, drama or audience response.",
+].join("\n");
+export const attributionSchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["choice", "confidence", "quote", "belief", "effects"],
+  properties: {
+    choice: { type: "integer" },
+    confidence: { type: "string", enum: Object.keys(certainty) },
+    quote: { type: "string" },
+    belief: { type: "string" },
+    effects: { type: "array", items: { type: "string", enum: Object.keys(bands) } },
+  },
+};
+type Raw = {
+  choice: number;
+  confidence: keyof typeof certainty;
+  quote: string;
+  belief: string;
+  effects: (keyof typeof bands)[];
+};
+function exact(record: unknown): record is Raw {
+  if (
+    !record ||
+    typeof record !== "object" ||
+    Array.isArray(record) ||
+    Object.keys(record).sort().join(",") !== "belief,choice,confidence,effects,quote"
+  )
+    return false;
+  const r = record as Raw;
+  return (
+    Number.isSafeInteger(r.choice) &&
+    typeof r.confidence === "string" &&
+    Object.hasOwn(certainty, r.confidence) &&
+    typeof r.quote === "string" &&
+    typeof r.belief === "string" &&
+    Array.isArray(r.effects) &&
+    r.effects.every((x) => typeof x === "string" && Object.hasOwn(bands, x))
+  );
+}
+
+export function attributionRequest(opening: Opening, id: string) {
+  const matches = opening.observations.filter((o) => o.id === id);
+  if (matches.length !== 1) throw Error("Missing observation");
+  const observation = matches[0];
+  const actions = creditOptions(observation, opening.decisions);
+  // Do not ask the model to invent a plausible action or fill a missing aim.
+  if (!actions.length) return null;
+  const candidates = actions.map((d, index) => {
+    if (
+      !d.aims.length ||
+      new Set(d.aims.map((a) => a.id)).size !== d.aims.length ||
+      d.aims.some((a) => !Number.isFinite(a.weight) || a.weight <= 0)
+    )
+      throw Error("Ambiguous aims");
+    const goals = d.aims.map((a) => {
+      const found = opening.aims.filter(
+        (m) => m.actor === d.actor && a.id === m.id && m.day > 0 && m.day <= d.day,
+      );
+      if (found.length !== 1 || !found[0].wording.trim()) throw Error("Missing dated aim");
+      return found[0].wording;
+    });
+    const fact =
+      d.fact && opening.observations.find((o) => o.id === d.fact && o.actor === d.actor && o.day <= d.day);
+    if (
+      (d.fact && !fact) ||
+      (d.action === "conceal" && !fact) ||
+      ((d.action === "confront" || d.action === "escalate") && (!d.recipient || d.recipient === d.actor))
+    )
+      throw Error("Unavailable action");
+    return { choice: index + 1, day: d.day, action: d.action, fact: fact ? fact.text : null, goals };
+  });
+  const input = { day: observation.day, observation: observation.text, candidates };
+  const parse = (raw: unknown): Attribution => {
+    if (!exact(raw)) throw Error("Invalid attribution");
+    const { choice, confidence, quote, belief, effects } = raw;
+    if (choice === 0 && confidence === "unclear" && !quote && !belief && !effects.length)
+      return { decision: "", observation: id, cause: "", confidence: 0, progress: [] };
+    const d = actions[choice - 1];
+    if (
+      !d ||
+      !certainty[confidence] ||
+      !quote.trim() ||
+      quote.length > 240 ||
+      !input.observation.includes(quote) ||
+      !belief.trim() ||
+      belief.length > 300 ||
+      /[\u0000-\u001f<>]|https?:\/\//i.test(belief) ||
+      effects.length !== d.aims.length
+    )
+      throw Error("Ungrounded attribution");
+    return {
+      decision: d.id,
+      observation: id,
+      cause: belief.trim(),
+      confidence: certainty[confidence],
+      progress: d.aims.map((aim, i) => ({ aim: aim.id, value: bands[effects[i]] })),
+    };
+  };
+  return { input, parse };
+}
+
+// Each tape is private to the rehearsal. Reuse validated answers without
+// invoking a provider. Unclear links remain visible and have no reward.
+export function captureLearning(opening: Opening, answers: Map<string, unknown>) {
+  compareLearning({ ...opening, attributions: [] });
+  const rows = opening.observations.map((o) => {
+    const request = attributionRequest(opening, o.id);
+    if (!request) {
+      if (answers.has(o.id)) throw Error("Unexpected judgment");
+      return {
+        id: o.id,
+        input: null,
+        reply: null,
+        reading: { decision: "", observation: o.id, cause: "", confidence: 0, progress: [] },
+      };
+    }
+    const raw = answers.get(o.id);
+    const reading = request.parse(raw);
+    return { id: o.id, input: request.input, reply: raw, reading };
+  });
+  if (answers.size !== rows.filter((r) => r.input).length) throw Error("Unmatched judgment");
+  const frozen = structuredClone({ revision, model: judgmentModel, opening, rows });
+  // Detect accidental edits to the seed, priors and weights as well as
+  // observation text. This is a replay check, never an access credential.
+  const fingerprint = createHash("sha256").update(JSON.stringify(frozen)).digest("hex");
+  return { ...frozen, fingerprint };
+}
+
+export function replayLearning(tape: ReturnType<typeof captureLearning>) {
+  if (tape.revision !== revision || tape.model !== judgmentModel) throw Error("Different rehearsal version");
+  const result = captureLearning(
+    tape.opening,
+    new Map(tape.rows.filter((r) => r.input).map((r) => [r.id, r.reply])),
+  );
+  if (result.fingerprint !== tape.fingerprint || JSON.stringify(result.rows) !== JSON.stringify(tape.rows))
+    throw Error("Rehearsal inputs changed");
+  return compareLearning({ ...result.opening, attributions: result.rows.map((r) => r.reading) });
+}
