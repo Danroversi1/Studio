@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
+import { consequencePages } from "@/lib/rehearsal/consequence-page";
 import { loadReview } from "./data";
 import { Lab } from "./lab";
 
@@ -19,8 +20,8 @@ export default async function Rehearsal({ params }: { params: Promise<{ projectI
         <h1 className="display text-4xl sm:text-5xl">30-day rehearsal</h1>
         <p className="max-w-2xl text-soft">
           Explore what the cast might do if they encountered the material available to them. Browsing and
-          replaying use no AI. An optional report comparison uses the film budget only when requested. The
-          film stays on its open day.
+          replaying use no AI. Optional report comparisons and personal readings use the film budget only when
+          requested. The film stays on its open day.
         </p>
       </header>
       {!review ? (
@@ -37,6 +38,7 @@ export default async function Rehearsal({ params }: { params: Promise<{ projectI
           seed={review.seed}
           project={projectId}
           pages={review.batches.map((b) => b.page)}
+          readings={consequencePages(projectId, review.seed).jobs.map((j) => j.page)}
         />
       )}
     </div>

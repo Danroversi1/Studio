@@ -17,7 +17,16 @@ export type Experience = {
 };
 type History = { prior: Values; trace: Lesson[]; origin: string; seed: string; situation: string };
 type Fact = { actor: string; concern: string; subject: string; id: string; day: number };
-type Pick = { action: Action; why: string };
+export type Route = "outside" | "private" | "reader";
+export type Pick = {
+  action: Action;
+  why: string;
+  values: Values;
+  route: Route;
+  situation: string;
+  seed: string;
+};
+export type ExchangeUpdate = { concern: string; route: Route; lesson: Lesson };
 
 // A local starting preference is the relative frequency of this person's
 // own *witnessed* tactics on the concern, with one unassigned observation.
@@ -52,6 +61,13 @@ function observed(path: Run, fact: Fact) {
 export function decisionBook(seed: Seed, learning: boolean) {
   const histories = new Map<string, History>();
   const seen = new Set<string>();
+  // A lesson about asking another person for verification must not reduce
+  // the value of checking privately. Keep it separate from task feedback.
+  let update: ExchangeUpdate | undefined;
+  function remember(next: ExchangeUpdate) {
+    if (update) throw Error("Expected one isolated reading");
+    update = next;
+  }
   function history(path: Run, fact: Fact) {
     const review = seed.experience;
     const policy =
@@ -136,7 +152,15 @@ export function decisionBook(seed: Seed, learning: boolean) {
       });
   }
 
-  function decide(path: Run, step: Step, fact: Fact, recipient?: string, answer = false): Pick {
+  function decide(
+    path: Run,
+    step: Step,
+    fact: Fact,
+    recipient?: string,
+    answer = false,
+    outside = false,
+    revisit = false,
+  ): Pick {
     if (step.day <= fact.day || step.actor !== fact.actor || !seen.has(fact.id))
       throw Error("Unseen exchange");
     const { row, review } = history(path, fact);
@@ -171,15 +195,32 @@ export function decisionBook(seed: Seed, learning: boolean) {
     // There is no proven route to a superior. A reader can request evidence,
     // stop to check it, or continue. They cannot hide a fact from its sender.
     delete values.escalate;
-    if (answer) delete values.conceal;
-    const choice = probe(p, row.seed, values, learning ? row.trace : []);
+    if (answer || revisit) delete values.conceal;
+    const route: Route = answer ? "reader" : outside ? "outside" : "private";
+    const lessons = learning ? [...row.trace] : [];
+    if (learning && update && update.concern === fact.concern) {
+      const l = update.lesson;
+      if (
+        l.actor === fact.actor &&
+        l.situation === row.situation &&
+        l.day < step.day &&
+        (l.action !== "verify" || route === update.route) &&
+        l.action &&
+        values[l.action] != null
+      ) {
+        // Apply just the earned difference on top of any newer lab evidence.
+        const current = probe(p, row.seed, values, lessons).after[l.action]!;
+        lessons.push({ ...l, after: Math.min(1, Math.max(-1, Math.round((current + l.delta) * 1e9) / 1e9)) });
+      }
+    }
+    const choice = probe(p, row.seed, values, lessons);
     const action = choice.on;
     const details = Object.entries(choice.after)
       .map(([k, v]) => k + " " + v.toFixed(3))
       .join(", ");
     const learned = choice.lessons.length
       ? " Includes feedback received on " +
-        row.trace
+        lessons
           .filter((l) => choice.lessons.includes(l.observation))
           .map((l) => "Day " + l.day)
           .join(", ") +
@@ -192,8 +233,20 @@ export function decisionBook(seed: Seed, learning: boolean) {
       "." +
       learned +
       (choice.explore ? " A seeded exploration draw selected " + action + "." : "");
-    return { action, why };
+    return { action, why, values: choice.after, route, situation: row.situation, seed: row.seed };
   }
-  return { learn, decide, receive: (fact: Fact) => seen.add(fact.id) };
+  function atReceipt(path: Run, fact: DecisionFact, pick: Pick, day: number) {
+    const { row } = history(path, fact);
+    const values = { ...pick.values };
+    let concurrent = false;
+    if (learning)
+      for (const l of row.trace) {
+        if (l.reason !== "updated" || !l.action || l.day > day || values[l.action] === undefined) continue;
+        values[l.action] = l.after;
+        if (l.action === pick.action && l.day === day) concurrent = true;
+      }
+    return { values, concurrent };
+  }
+  return { learn, decide, remember, atReceipt, receive: (fact: Fact) => seen.add(fact.id) };
 }
 export type DecisionFact = Fact;

@@ -7,7 +7,7 @@ export type Values = Partial<Record<Action, number>>;
 type Context = { actor: string; situation: string };
 export type Policy = Context & { prior: Values };
 export type Probe = Context & { id: string; day: number; recipient?: string; fact?: string };
-export type Decision = Probe & { action: Action; aims: { id: string; weight: number }[] };
+export type Decision = Probe & { action: Action; performed?: string; aims: { id: string; weight: number }[] };
 // A receipt in the actor's own action log, independent of any later outcome.
 export type Witness = { actor: string; decision: string; day: number };
 export type Observation = {

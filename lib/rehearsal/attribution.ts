@@ -100,7 +100,16 @@ export function attributionRequest(opening: Opening, id: string) {
       ((d.action === "confront" || d.action === "escalate") && (!d.recipient || d.recipient === d.actor))
     )
       throw Error("Unavailable action");
-    return { choice: index + 1, day: d.day, action: d.action, fact: fact ? fact.text : null, goals };
+    // An exchange can distinguish a request for verification from a private
+    // audit. Only the actor's own visible act belongs here, never its rationale.
+    return {
+      choice: index + 1,
+      day: d.day,
+      action: d.action,
+      ...(d.performed ? { performed: d.performed } : {}),
+      fact: fact ? fact.text : null,
+      goals,
+    };
   });
   const input = { day: observation.day, observation: observation.text, candidates };
   const parse = (raw: unknown): Attribution => {

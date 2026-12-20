@@ -3,6 +3,7 @@ import test from "node:test";
 import { storyChoices } from "../../lib/rehearsal/choices";
 import { prepareConsequences, replayConsequences } from "../../lib/rehearsal/consequence-trial";
 import { replayExchange } from "../../lib/rehearsal/exchange-trial";
+import { prepareObservations, replayObservations } from "../../lib/rehearsal/observation-trial";
 import type { Values } from "../../lib/rehearsal/learning";
 import type { Plan } from "../../lib/rehearsal/sensitivity";
 import { run } from "../../lib/rehearsal/engine";
@@ -468,4 +469,35 @@ test("Removing the reply lesson preserves earlier reviewed learning and rejects 
     assert.equal(c.changedByLesson, false);
     assert.equal(c.changedByLearning, true);
   }
+});
+
+test("Private observations replay exactly and reject stale controls or another observer's question", () => {
+  const trial = pairTrial();
+  trial.replies[0].reply.effects = ["gain"];
+  trial.result = replayConsequences(trial.prepared, trial.replies);
+  const parent = { ...trial, comparison: replayExchange(trial) };
+  const preflight = prepareObservations(parent);
+  const readings = preflight.questions.map(({ key, input }) => ({
+    key,
+    input,
+    reply: { choice: 0, basis: "unclear", confidence: "unclear", quote: "", belief: "", effects: [] },
+  }));
+  assert.ok(readings.length > 0);
+  const result = replayObservations(parent, preflight, readings);
+  assert.equal(
+    result.comparisons.every((c) => !c.changedByReading),
+    true,
+  );
+  assert.ok(result.comparisons.some((c) => c.changedByReceipt));
+  assert.deepEqual(replayObservations(JSON.parse(JSON.stringify(parent)), preflight, readings), result);
+  assert.throws(() => replayObservations(parent, preflight, []), /Incomplete/);
+  assert.throws(
+    () => replayObservations(parent, preflight, [{ ...readings[0], input: {} }, ...readings.slice(1)]),
+    /Different personal/,
+  );
+  const different = structuredClone(preflight);
+  different.off.pathHash = "changed";
+  assert.throws(() => replayObservations(parent, different, readings), /Different preflight/);
+  parent.comparison.actor = "other";
+  assert.throws(() => prepareObservations(parent), /Different parent/);
 });

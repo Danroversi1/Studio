@@ -16,9 +16,49 @@ const action = {
 
 const answerLabel = { hold: "Work on hold", ask: "Asked for another example", continue: "Work continues" };
 
+const observationLabel = {
+  silence: "No reply yet",
+  ask: "Another example requested",
+  discovery: "Another copy received",
+  checked: "Time spent checking",
+};
+
+// Only the recipient’s own message is visible on their day. A sender’s
+// decision and its private reasoning stay on the step where they acted.
+function followUps(step: Step, name: (id: string) => string) {
+  const items: { key: string; request: string; label: string; text: string; why?: string }[] = [];
+  for (const note of step.notices ?? [])
+    items.push({
+      key: JSON.stringify(["notice", note.request, note.from, note.sent]),
+      request: note.request,
+      label: "Follow-up from " + name(note.from) + " · Sent on Day " + note.sent,
+      text: note.text,
+    });
+  for (const receipt of step.observations ?? [])
+    if (receipt.actor === step.actor && receipt.day === step.day)
+      items.push({
+        key: receipt.id,
+        request: receipt.request,
+        label: observationLabel[receipt.kind] + " · About Day " + receipt.actionDay,
+        text: receipt.text,
+      });
+  const move = step.nextMove;
+  if (move)
+    items.push({
+      key: "move-" + move.receipt,
+      request: move.request,
+      label: move.recipient ? "Follow-up sent" : "Next decision",
+      text: move.text,
+      why: move.why,
+    });
+  return items;
+}
+
 export function RetestDay({ step, name }: { step: Step; name: (id: string) => string }) {
   const { labReplies, dispatch, inbox, answer, feedback } = step;
-  if (!labReplies?.length && !dispatch && !inbox?.length && !answer && !feedback?.length) return null;
+  const later = followUps(step, name);
+  if (!labReplies?.length && !dispatch && !inbox?.length && !answer && !feedback?.length && !later.length)
+    return null;
   return (
     <div className="grid gap-3 bg-accent-soft p-4">
       {labReplies?.map((reply) => (
@@ -64,6 +104,18 @@ export function RetestDay({ step, name }: { step: Step; name: (id: string) => st
           </details>
         </div>
       )}
+      {later.map(({ key, label, text, why }) => (
+        <div key={key}>
+          <p className="eyebrow">{label}</p>
+          <p className="mt-1">{text}</p>
+          {why && (
+            <details className="mt-1 text-soft">
+              <summary className="cursor-pointer">Why this decision?</summary>
+              <p>{why}</p>
+            </details>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
@@ -84,7 +136,10 @@ function timeline(record: RetestCase, steps: Step[], name: (id: string) => strin
   const requests = new Set(record.requests.map((r) => r.id));
   const waiting = new Set(record.requests.map((r) => r.actor));
   const pending = new Map<string, string>();
-  for (const { actor, day, labReplies, dispatch, inbox, answer, feedback } of steps) {
+  // A reply and a reminder on the same thread can cross in transit.
+  const message = (request: string, from: string, sent: number) => JSON.stringify([request, from, sent]);
+  for (const step of steps) {
+    const { actor, day, labReplies, dispatch, inbox, answer, feedback, nextMove } = step;
     for (const reply of labReplies ?? []) {
       if (!requests.has(reply.request)) continue;
       waiting.delete(actor);
@@ -99,11 +154,11 @@ function timeline(record: RetestCase, steps: Step[], name: (id: string) => strin
         text: dispatch.text,
       });
       if (dispatch.recipient && (dispatch.kind === "share" || dispatch.kind === "challenge"))
-        pending.set(dispatch.request, dispatch.recipient);
+        pending.set(message(dispatch.request, actor, day), dispatch.recipient);
     }
     for (const note of inbox ?? []) {
       if (!requests.has(note.request)) continue;
-      pending.delete(note.request);
+      pending.delete(message(note.request, note.sender, note.sent));
       events.push({ key: "inbox-" + note.request, day, actor, label: "Received", text: note.text });
     }
     if (answer && requests.has(answer.request)) {
@@ -114,11 +169,11 @@ function timeline(record: RetestCase, steps: Step[], name: (id: string) => strin
         label: answerLabel[answer.kind],
         text: answer.text,
       });
-      if (answer.kind === "ask") pending.set(answer.request, answer.sender);
+      if (answer.kind === "ask") pending.set(message(answer.request, actor, day), answer.sender);
     }
     for (const reply of feedback ?? []) {
       if (!requests.has(reply.request)) continue;
-      pending.delete(reply.request);
+      pending.delete(message(reply.request, reply.from, reply.sent));
       events.push({
         key: "feedback-" + reply.request,
         day,
@@ -127,11 +182,17 @@ function timeline(record: RetestCase, steps: Step[], name: (id: string) => strin
         text: reply.text,
       });
     }
+    for (const { key, request, label, text } of followUps(step, name))
+      if (requests.has(request)) events.push({ key, day, actor, label, text });
+    if (nextMove?.recipient && requests.has(nextMove.request))
+      pending.set(message(nextMove.request, actor, day), nextMove.recipient);
+    for (const note of step.notices ?? [])
+      if (requests.has(note.request)) pending.delete(message(note.request, note.from, note.sent));
   }
   return {
     events: events.sort((a, b) => a.day - b.day),
     waiting: [...waiting],
-    pending: [...pending.values()],
+    pending: [...new Set(pending.values())],
   };
 }
 
@@ -171,8 +232,8 @@ export function RetestPreview({ seed, result, follow, learning, onLearning, shar
         Simulated retests · Who heard back by Day {lastDay}?
       </summary>
       <p className="help">
-        The lab replies privately. The director can see both sides. Only a message that arrives can tell the
-        sender what the other person did.
+        The lab replies privately. The director can see both sides. After three days without an answer, the
+        sender can notice the silence. They still don’t know what the other person did.
       </p>
       <p className="help mt-1">
         These lab conditions are fictional. When both runs are usable, the answers have a 50/50 chance of

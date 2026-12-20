@@ -113,6 +113,9 @@ export type Dispatch = {
 };
 export type Letter = { request: string; sender: string; sent: number; text: string; question: string };
 export type Step = {
+  observations?: import("./receipts").ExchangeReceipt[];
+  nextMove?: { receipt: string; request: string; text: string; why: string; recipient?: string };
+  notices?: { request: string; from: string; sent: number; text: string }[];
   labReplies?: { request: string; text: string }[];
   dispatch?: Dispatch;
   answer?: { request: string; sender: string; kind: "hold" | "ask" | "continue"; text: string; why: string };
