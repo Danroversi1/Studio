@@ -20,6 +20,18 @@ type Options = {
 type Book = ReturnType<typeof decisionBook>;
 export type ExchangeLog = ReturnType<typeof journal>;
 
+// The sender knows what they sent, even if the letter never arrives.
+// Only a comparison explicitly linked to this request counts.
+export function suppliesExample({ receipt, action }: Observed, step: Step) {
+  return (
+    receipt.kind === "ask" &&
+    step.actor === receipt.actor &&
+    step.day > receipt.day &&
+    step.dispatch?.inReplyTo === receipt.request &&
+    step.dispatch.recipient === action.step.dispatch?.recipient
+  );
+}
+
 // No inferred reply from a hold. The original thread supports one more
 // voluntary action. A late answer may supersede an outstanding reminder.
 function journal(seed: Seed, options: Options) {
@@ -139,11 +151,15 @@ function journal(seed: Seed, options: Options) {
     }
     if (pressure || seed.relationshipLearning !== undefined) {
       for (const [step, events] of alerts) pressure?.notice(step, events);
-      // A late answer to an ask arrives as a notice. Cancel that reminder
-      // while retaining the earlier silence and any already-earned lesson.
+      // Retire the reader's reminder on receipt, and the sender's task
+      // on sending the linked example. Keep all earlier observations.
       for (let i = pending.length - 1; i >= 0; i--) {
         const prior = pending[i];
-        if (prior.receipt.kind === "silence" && steps.some((s) => answered(prior.action.step, s)))
+        if (
+          steps.some((s) =>
+            prior.receipt.kind === "silence" ? answered(prior.action.step, s) : suppliesExample(prior, s),
+          )
+        )
           pending.splice(i, 1);
       }
     }

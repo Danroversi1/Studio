@@ -641,3 +641,38 @@ test("Personal readings can see prior directed history only, including neither t
   future.viewChanges = [{ ...waiting, day: future.day, view: { ...waiting.view, waiting: 0, late: 1 } }];
   assert.deepEqual(before().input, known.input);
 });
+
+test("Sending a requested example retires the old follow-up even if the letter is lost", () => {
+  for (const relationshipLearning of [false, true]) {
+    const seed = { ...fixture(true), emotionalFeedback: true, relationshipLearning };
+    // The second lab reply and the request for an example arrive together.
+    // On the next free day the sender can supply the comparison immediately.
+    seed.exposures.push(
+      ...seed.exposures.map((e) => ({
+        ...e,
+        day: e.day + 2,
+        cues: e.cues.map((c) => ({ ...c, id: "report-3", subject: "second" })),
+      })),
+    );
+    const { path, jobs } = consequencePages("film", seed);
+    const ask = jobs.find((j) => j.page.kind === "ask" && j.page.actor === "reader")!;
+    const old = ask.event.receipt.request;
+    const reply = path.steps.find((s) => s.dispatch?.inReplyTo === old)!;
+    const next = reply.dispatch!;
+    assert.equal(reply.day, ask.page.day + 1);
+    assert.equal(next.recipient, "partner");
+    assert.ok(path.steps.some((s) => s.inbox?.some((m) => m.inReplyTo === old)));
+    const lost = enact(seed, { undelivered: next.request }).path;
+    assert.ok(!lost.steps.some((s) => s.inbox?.some((m) => m.inReplyTo === old)));
+    assert.deepEqual(through(lost, reply.day), through(path, reply.day));
+    for (const run of [path, lost]) {
+      assert.ok(!moves(run).some((s) => s.nextMove?.receipt === ask.event.receipt.id));
+      assert.ok(!notices(run).some((s) => s.notices?.some((m) => m.from === "reader" && m.request === old)));
+      assert.ok(moves(run).some((s) => s.nextMove?.request === next.request));
+    }
+    assert.deepEqual(ask.page.baseline, { day: reply.day, text: next.text });
+    // Without the new evidence the original task is still open.
+    const missing = enact(seed, { omit: next.request }).path;
+    assert.ok(moves(missing).some((s) => s.nextMove?.receipt === ask.event.receipt.id));
+  }
+});

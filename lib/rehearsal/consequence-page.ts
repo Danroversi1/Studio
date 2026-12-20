@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { enact, type Observed } from "./aftermath";
+import { enact, suppliesExample, type Observed } from "./aftermath";
 import { selfModel, type SelfModel } from "./self-model";
 import {
   attributionRequest,
@@ -45,6 +45,10 @@ function nextDecision(run: ReturnType<typeof enact>, event: Observed): Move | un
     (s) => s.actor === r.actor && s.day > r.day && s.nextMove?.receipt === r.id,
   );
   if (direct) return { day: direct.day, text: direct.nextMove!.text };
+  // A requested comparison may come from a new report with a different
+  // policy. Its explicit link is stronger than a shared situation.
+  const supplied = run.path.steps.find((s) => suppliesExample(event, s));
+  if (supplied) return { day: supplied.day, text: supplied.dispatch!.text };
   // A later inbox decision may be made while a different goal is on
   // the actor's agenda. Use the concern of the evidence actually acted on.
   const later = run.actions.find(
