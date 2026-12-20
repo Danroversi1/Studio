@@ -4,7 +4,7 @@ import { storyChoices } from "./choices";
 import { prepareConsequences, replayConsequences, type Review } from "./consequence-trial";
 import { run } from "./engine";
 import { followRetests } from "./exchange";
-import type { Action } from "./learning";
+import type { Experience } from "./decision";
 import type { Plan } from "./sensitivity";
 import type { Run, Seed } from "./types";
 
@@ -20,6 +20,7 @@ export type ExchangeInput = {
 export function replayExchange({ seed, plan, prepared, replies, result }: ExchangeInput) {
   // Reproduce the preflight and the exact review. Never import an executable
   // action, recipient, goal score or world calendar from a trial summary.
+  if (seed.experience) throw Error("Expected the original rehearsal");
   const baseline = prepareConsequences(seed, plan);
   if (digest(baseline) !== digest(prepared)) throw Error("Different preflight");
   const prior = replayConsequences(baseline, replies);
@@ -28,7 +29,7 @@ export function replayExchange({ seed, plan, prepared, replies, result }: Exchan
   if (links.length !== 1) throw Error("Expected one tracked retest reply");
   const [link] = links;
   const decision = plan.opening.decisions.find((a) => a.id === link.decision)!;
-  const { actor, day, situation, fact } = decision;
+  const { actor, day, situation } = decision;
   const opportunity = prior.choices.find((c) => c.id === link.probe);
   const receipt = baseline.audit.plan.opening.observations.find((o) => o.id === link.receipt)!;
   const control = prior.controls[0].choices.find((c) => c.id === link.probe);
@@ -42,28 +43,45 @@ export function replayExchange({ seed, plan, prepared, replies, result }: Exchan
   )
     throw Error("No isolated next-day policy check");
 
-  // A pair can disambiguate a callback only if it was named in the frozen
-  // request-day context. The engine still requires a matching conversation.
-  const initial = plan.opening.probes.filter(
-    (p) => p.actor === actor && p.situation === situation && p.day === day && p.fact === fact,
-  );
-  const recipient = initial.length === 1 ? initial[0].recipient : undefined;
   const request = link.request;
-  const pair =
-    recipient && plan.actors.length === 2 && plan.actors.includes(recipient) && recipient !== actor
-      ? { request, actor, recipient }
-      : undefined;
+  const record = baseline.audit.cases.find((r) => r.deliveries.some((d) => d.request === request))!;
+  // A second update on the same day could share the credit cap with
+  // the receipt. Dropping a row would then be an invalid intervention.
+  if (
+    prior.trace.some(
+      (l) =>
+        l.reason === "updated" &&
+        l.actor === actor &&
+        l.situation === situation &&
+        l.day === receipt.day &&
+        l.observation !== receipt.id,
+    )
+  )
+    throw Error("Concurrent learning on the reply day");
+  const experience: Experience = {
+    subject: record.subject,
+    situation,
+    seed: plan.opening.seed,
+    policies: plan.opening.policies,
+    prefix: prior.trace.filter((l) => l.day < receipt.day),
+    probe: { id: opportunity.id, fact: receipt.id, day: opportunity.day },
+    trace: prior.trace.filter((l) => l.observation === receipt.id),
+  };
+  // The check above certifies the history. Select actions again inside
+  // each run, after routing, with the options actually open at that point.
   const original = run(seed);
   function summarize(path: Run) {
     const steps = path.steps.flatMap((s, i) => {
       const old = original.steps[i];
       const changed = s.goal?.tactic !== old.goal?.tactic || s.goal?.concern !== old.goal?.concern;
-      return changed || s.dispatch || s.inbox || s.labReplies
+      return changed || s.dispatch || s.inbox || s.labReplies || s.answer || s.feedback
         ? [
             {
               actor: s.actor,
               day: s.day,
               dispatch: s.dispatch,
+              answer: s.answer,
+              feedback: s.feedback,
               inbox: s.inbox,
               replies: s.labReplies,
               changed,
@@ -77,63 +95,64 @@ export function replayExchange({ seed, plan, prepared, replies, result }: Exchan
     const { shortlist, more } = storyChoices(path, seed.actors);
     return {
       pathHash: digest(path),
+      // An explanation or score can change without a change in behavior.
+      behaviorHash: digest({
+        ...path,
+        steps: path.steps.map(({ dispatch, answer, ...step }) => ({
+          ...step,
+          dispatch: dispatch && { ...dispatch, why: undefined },
+          answer: answer && { ...answer, why: undefined },
+        })),
+      }),
       steps,
       scenes: path.scenes.length,
       shortlist: shortlist.map((c) => ({ day: c.day, question: c.question })),
       more: more.map((c) => ({ day: c.day, question: c.question })),
     };
   }
-  const trial = (action: Action, paired = true) => {
-    let used = false;
-    const path = followRetests(seed, undefined, false, {
-      pair: paired ? pair : undefined,
-      policy: (o) => {
-        if (o.request !== request) return;
-        if (used || o.actor !== actor || o.received !== receipt.day || o.day !== opportunity.day)
-          throw Error("Decision date changed");
-        used = true;
-        return action;
-      },
-    });
-    // This pilot must not borrow choices from a path that already branched.
+
+  function trial(history: Experience, options: { learning?: boolean; undelivered?: string } = {}) {
+    const path = followRetests({ ...seed, experience: history }, undefined, false, options);
+    const event = path.steps.find((s) => s.dispatch?.request === request);
     if (
-      !used ||
+      event?.day !== opportunity!.day ||
+      event.actor !== actor ||
       path.steps.some(
-        (s) => s.day <= opportunity.day && (s.inbox || (s.dispatch && s.dispatch.request !== request)),
+        (s) =>
+          s.day <= event.day &&
+          (s.inbox || s.answer || s.feedback || (s.dispatch && s.dispatch.request !== request)),
       )
     )
       throw Error("Different execution history");
     return summarize(path);
-  };
-  const on = trial(opportunity.on);
-  const off = trial(opportunity.off);
-  const noLesson = trial(control.withoutLesson);
-  const noReceipt = summarize(followRetests(seed, undefined, false, { omit: request }));
-  // First isolate the contact choice. Then also run the ordinary browser
-  // rules, with neither a named contact nor an injected policy decision.
-  const openCast = trial(opportunity.on, false);
+  }
+  const on = trial(experience);
+  const off = trial(experience, { learning: false });
+  const noLesson = trial({
+    ...experience,
+    trace: [],
+  });
+  const undelivered = trial(experience, { undelivered: request });
+  const noReceipt = summarize(followRetests({ ...seed, experience }, undefined, false, { omit: request }));
   const browser = summarize(followRetests(seed));
-  // A diagnostic, never an earned lesson or a second chance to pick a story.
-  const withheld = opportunity.before.conceal === undefined ? null : trial("conceal");
+  const browserOff = summarize(followRetests(seed, undefined, false, { learning: false }));
   const output = {
-    version: "personal-actions-1",
+    version: "personal-actions-2",
     parent: prior.replayHash,
     request,
     actor,
     requestDay: day,
-    pair: pair?.recipient,
     decisionDay: opportunity.day,
     draw: opportunity.draw,
-    selected: { on: opportunity.on, off: opportunity.off },
-    changedByLearning: on.pathHash !== off.pathHash,
-    changedByLesson: on.pathHash !== noLesson.pathHash,
+    changedByLearning: on.behaviorHash !== off.behaviorHash,
+    changedByLesson: on.behaviorHash !== noLesson.behaviorHash,
     on,
     off,
     noLesson,
+    undelivered,
     noReceipt,
-    withheld,
-    openCast,
     browser,
+    browserOff,
   };
   return { ...output, hash: digest(output) };
 }

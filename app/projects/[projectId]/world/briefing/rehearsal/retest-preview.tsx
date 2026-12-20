@@ -3,7 +3,8 @@
 import { useMemo } from "react";
 import { rehearsalRetests } from "@/lib/rehearsal/retest-schedule";
 import type { RetestCase } from "@/lib/rehearsal/retests";
-import { DAYS, type Run, type Seed, type Step } from "@/lib/rehearsal/types";
+import { sharingFor, type Sharing } from "@/lib/rehearsal/sharing";
+import { DAYS, type Pressure, type Run, type Seed, type Step } from "@/lib/rehearsal/types";
 
 const action = {
   share: "Sent for review",
@@ -13,9 +14,11 @@ const action = {
   audit: "Private check",
 };
 
+const answerLabel = { hold: "Work on hold", ask: "Asked for another example", continue: "Work continues" };
+
 export function RetestDay({ step, name }: { step: Step; name: (id: string) => string }) {
-  const { labReplies, dispatch, inbox } = step;
-  if (!labReplies?.length && !dispatch && !inbox?.length) return null;
+  const { labReplies, dispatch, inbox, answer, feedback } = step;
+  if (!labReplies?.length && !dispatch && !inbox?.length && !answer && !feedback?.length) return null;
   return (
     <div className="grid gap-3 bg-accent-soft p-4">
       {labReplies?.map((reply) => (
@@ -33,6 +36,24 @@ export function RetestDay({ step, name }: { step: Step; name: (id: string) => st
           <p className="mt-1 font-medium">{note.question}</p>
         </div>
       ))}
+      {feedback?.map((reply) => (
+        <div key={reply.request}>
+          <p className="eyebrow">
+            Reply from {name(reply.from)} · Sent on Day {reply.sent}
+          </p>
+          <p className="mt-1">{reply.text}</p>
+        </div>
+      ))}
+      {answer && (
+        <div>
+          <p className="eyebrow">{answerLabel[answer.kind]}</p>
+          <p className="mt-1 font-medium">{answer.text}</p>
+          <details className="mt-1 text-soft">
+            <summary className="cursor-pointer">Why this response?</summary>
+            <p>{answer.why}</p>
+          </details>
+        </div>
+      )}
       {dispatch && (
         <div>
           <p className="eyebrow">{action[dispatch.kind]}</p>
@@ -47,10 +68,11 @@ export function RetestDay({ step, name }: { step: Step; name: (id: string) => st
   );
 }
 
-type Event = { day: number; actor?: string; label: string; text: string };
+type Event = { key: string; day: number; actor?: string; label: string; text: string };
 
 function timeline(record: RetestCase, steps: Step[], name: (id: string) => string) {
   const events: Event[] = record.requests.map((r) => ({
+    key: "request-" + r.id,
     day: r.day,
     actor: r.actor,
     label: "Request",
@@ -58,25 +80,52 @@ function timeline(record: RetestCase, steps: Step[], name: (id: string) => strin
   }));
   // A completed test does not tell us who has read the result.
   if (record.resolvedDay !== null && !record.deliveries.some((d) => d.day === record.resolvedDay))
-    events.push({ day: record.resolvedDay, label: "Lab", text: "The lab prepared its reply." });
+    events.push({ key: "lab", day: record.resolvedDay, label: "Lab", text: "The lab prepared its reply." });
   const requests = new Set(record.requests.map((r) => r.id));
   const waiting = new Set(record.requests.map((r) => r.actor));
   const pending = new Map<string, string>();
-  for (const { actor, day, labReplies, dispatch, inbox } of steps) {
+  for (const { actor, day, labReplies, dispatch, inbox, answer, feedback } of steps) {
     for (const reply of labReplies ?? []) {
       if (!requests.has(reply.request)) continue;
       waiting.delete(actor);
-      events.push({ day, actor, label: "Private reply", text: reply.text });
+      events.push({ key: "reply-" + reply.request, day, actor, label: "Private reply", text: reply.text });
     }
     if (dispatch && requests.has(dispatch.request)) {
-      events.push({ day, actor, label: action[dispatch.kind], text: dispatch.text });
+      events.push({
+        key: "dispatch-" + dispatch.request,
+        day,
+        actor,
+        label: action[dispatch.kind],
+        text: dispatch.text,
+      });
       if (dispatch.recipient && (dispatch.kind === "share" || dispatch.kind === "challenge"))
         pending.set(dispatch.request, dispatch.recipient);
     }
     for (const note of inbox ?? []) {
       if (!requests.has(note.request)) continue;
       pending.delete(note.request);
-      events.push({ day, actor, label: "Received", text: note.text });
+      events.push({ key: "inbox-" + note.request, day, actor, label: "Received", text: note.text });
+    }
+    if (answer && requests.has(answer.request)) {
+      events.push({
+        key: "answer-" + answer.request,
+        day,
+        actor,
+        label: answerLabel[answer.kind],
+        text: answer.text,
+      });
+      if (answer.kind === "ask") pending.set(answer.request, answer.sender);
+    }
+    for (const reply of feedback ?? []) {
+      if (!requests.has(reply.request)) continue;
+      pending.delete(reply.request);
+      events.push({
+        key: "feedback-" + reply.request,
+        day,
+        actor,
+        label: "Reply received",
+        text: reply.text,
+      });
     }
   }
   return {
@@ -86,10 +135,33 @@ function timeline(record: RetestCase, steps: Step[], name: (id: string) => strin
   };
 }
 
-type Props = { seed: Seed; result: Run; follow: (actor: string, day: number) => void };
+export function sharingKey(seed: Seed, actor: string, c: Pressure) {
+  return JSON.stringify([seed.day, seed.anchor, actor, c.id, c.test]);
+}
 
-export function RetestPreview({ seed, result, follow }: Props) {
+type Props = {
+  seed: Seed;
+  result: Run;
+  follow: (actor: string, day: number) => void;
+  learning: boolean;
+  onLearning: (value: boolean) => void;
+  sharing: Map<string, Sharing>;
+  onSharing: (key: string, value?: Sharing) => void;
+};
+
+export function RetestPreview({ seed, result, follow, learning, onLearning, sharing, onSharing }: Props) {
   const cases = useMemo(() => rehearsalRetests(seed, result), [seed, result]);
+  const concerns = useMemo(() => {
+    const rows = new Map<string, { name: string; concern: Pressure }>();
+    for (const record of cases)
+      for (const r of record.requests) {
+        const actor = seed.actors.find((a) => a.id === r.actor);
+        const cue = result.steps.find((s) => s.actor === r.actor && s.day === r.day)?.cue;
+        const concern = actor?.concerns.find((c) => c.id === cue?.concern);
+        if (actor && concern) rows.set(sharingKey(seed, actor.id, concern), { name: actor.name, concern });
+      }
+    return rows;
+  }, [seed, result, cases]);
   if (!cases.length) return null;
   const lastDay = seed.day + DAYS - 1;
   const name = (id: string) => seed.actors.find((a) => a.id === id)?.name ?? "Unknown character";
@@ -99,13 +171,77 @@ export function RetestPreview({ seed, result, follow }: Props) {
         Simulated retests · Who heard back by Day {lastDay}?
       </summary>
       <p className="help">
-        The lab replies privately. Character rules guide what happens next in this rehearsal. Learning runs
-        offline. The film stays unchanged.
+        The lab replies privately. The director can see both sides. Only a message that arrives can tell the
+        sender what the other person did.
       </p>
       <p className="help mt-1">
         These lab conditions are fictional. When both runs are usable, the answers have a 50/50 chance of
         matching. A single comparison can’t establish safety or intent.
       </p>
+      <label className="mt-3 flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={learning}
+          onChange={(e) => onLearning(e.target.checked)}
+          className="size-5 shrink-0 accent-brand"
+        />
+        Learn from direct lab feedback
+      </label>
+      <p className="help mt-1">
+        Each character can learn from their own lab replies during this run. Switch off to replay without
+        those updates. The film stays unchanged.
+      </p>
+      <details className="mt-3">
+        <summary className="cursor-pointer font-medium">Sharing choices for this rehearsal</summary>
+        <p className="help mt-1">
+          Studio suggests how to handle each result. Changes apply immediately and disappear on reload.
+          Conditional results stay private.
+        </p>
+        {[...concerns].map(([key, { name, concern }]) => {
+          const { shareable, outside, why } = sharingFor(concern.test, concern.sharing);
+          const kept = sharing.has(key);
+          return (
+            <fieldset key={key} className="mt-3 grid min-w-0 gap-2 break-words border-t border-line py-2">
+              <legend className="font-medium">
+                {name} · {concern.title}
+              </legend>
+              <p className="help">{why}</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex flex-wrap items-center gap-2">
+                  Can share the result
+                  <select
+                    className="field w-auto max-w-full"
+                    value={shareable}
+                    onChange={(e) =>
+                      onSharing(key, { shareable: e.target.value as Sharing["shareable"], outside })
+                    }
+                  >
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="conditional">Conditional</option>
+                  </select>
+                </label>
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    className="size-5 shrink-0 accent-brand"
+                    checked={outside}
+                    onChange={(e) => onSharing(key, { shareable, outside: e.target.checked })}
+                  />
+                  Wants an outside check
+                </label>
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => onSharing(key, kept ? undefined : { shareable, outside })}
+                >
+                  {kept ? "Reset to draft" : "Keep draft"}
+                </button>
+              </div>
+            </fieldset>
+          );
+        })}
+      </details>
       {cases.map((record) => {
         const title = result.steps.find((s) => s.cue?.id === record.subject)?.cue?.title;
         const { events, waiting, pending } = timeline(record, result.steps, name);
@@ -113,8 +249,8 @@ export function RetestPreview({ seed, result, follow }: Props) {
           <section key={record.subject} className="mt-4 grid gap-3 break-words border-t border-line pt-4">
             <h3 className="text-lg font-semibold">{title ?? "Monitoring report"}</h3>
             <ol className="grid gap-3">
-              {events.map(({ day, actor, label, text }, i) => (
-                <li key={i} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4">
+              {events.map(({ key, day, actor, label, text }) => (
+                <li key={key} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4">
                   <div>
                     {actor ? (
                       <button

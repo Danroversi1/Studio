@@ -99,9 +99,10 @@ export async function loadSeed(project: string, inspect?: (pair: ReportPair) => 
       readings ?? [],
       ids,
     );
-    const views = new Map<string, number>();
+    const views = new Map<string, Actor["views"][number]>();
     for (const arc of arcs) {
-      if (arc.speaker === id && ids.has(arc.partner)) views.set(arc.partner, arc.trust);
+      if (arc.speaker === id && ids.has(arc.partner))
+        views.set(arc.partner, { partner: arc.partner, trust: arc.trust, respect: arc.respect });
     }
     return [
       {
@@ -116,7 +117,7 @@ export async function loadSeed(project: string, inspect?: (pair: ReportPair) => 
         threshold: profile?.threshold ?? 60,
         scored: scored.has(id),
         expectations: predictions(personal),
-        views: Array.from(views, ([partner, trust]) => ({ partner, trust })),
+        views: [...views.values()],
         concerns: open.map(({ root, title, kind, test, intensity, history }) => {
           const stake = mine.find((b) => b.kind === "Stake" && b.id === root.stake_id);
           const commitment = commitments.find((b) => b.id === stake?.parent_id);

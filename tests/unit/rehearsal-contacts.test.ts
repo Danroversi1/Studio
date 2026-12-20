@@ -1,0 +1,174 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { selectContact } from "../../lib/rehearsal/contacts";
+import type { Actor, Run, Scene, Step } from "../../lib/rehearsal/types";
+
+const request = { id: "ask", actor: "sender", day: 2, subject: "edition" };
+function person(id: string, views: Actor["views"] = []): Actor {
+  return {
+    id,
+    name: id,
+    role: "supporting",
+    stress: 0,
+    happiness: 0,
+    restStress: 0,
+    restHappiness: 0,
+    rate: 0,
+    threshold: 50,
+    scored: false,
+    views,
+    concerns: [],
+  };
+}
+function source(actor: string, day = 2): Step {
+  return {
+    actor,
+    day,
+    through: "2026-01-01",
+    stress: 0,
+    happiness: 0,
+    burden: 0,
+    response: "",
+    shift: 0,
+    changed: false,
+    crossing: false,
+    cue: {
+      id: "edition",
+      subject: "shared-topic",
+      title: "Report",
+      date: "2026-01-01",
+      reason: "",
+      type: "Report",
+      concern: "private-" + actor,
+      effect: "uncertain",
+      stress: 0,
+      happiness: 0,
+    },
+  };
+}
+function discussion(id: string): Scene {
+  const reading = {
+    expected: "verify",
+    nextExpected: "verify",
+    basis: "private prediction",
+    update: "private update",
+    sourceDay: 2,
+  } as const;
+  return {
+    day: 2,
+    thread: 0,
+    left: "sender",
+    right: id,
+    repeat: false,
+    cause: "",
+    question: "",
+    readings: [
+      { ...reading, observer: "sender", target: id, observed: "consult" },
+      { ...reading, observer: id, target: "sender", observed: "verify" },
+    ],
+  };
+}
+function world(): Run {
+  return { steps: ["sender", "one", "two"].map((id) => source(id)), scenes: ["one", "two"].map(discussion) };
+}
+const pick = (path: Run, views: Actor["views"] = [], seed = "world") =>
+  selectContact(path, request, person("sender", views), seed);
+
+test("Sender trust and respect choose the contact, with support for prior trust-only snapshots", () => {
+  const path = world();
+  const one = { partner: "one", trust: 70, respect: 55 },
+    two = { partner: "two", trust: 70, respect: 65 };
+  assert.equal(pick(path, [one, two])?.id, "two");
+  assert.equal(pick(path, [{ ...one, respect: 90 }, two])?.id, "one");
+  assert.equal(pick(path, [{ ...one, trust: 90 }, two])?.id, "one");
+  assert.equal(pick(path, [{ partner: "one", trust: 50 }])?.id, "one");
+  assert.equal(pick(path, [{ ...one, trust: 49, respect: 100 }])?.id, "two");
+  assert.equal(
+    pick(path, [
+      { ...one, trust: 49, respect: 100 },
+      { ...two, trust: 50, respect: 0 },
+    ])?.id,
+    "two",
+  );
+  assert.match(pick(path, [one, two])!.why, /trust 70 and respect 65/);
+});
+
+test("An observed request for evidence on this exact report wins an otherwise equal comparison", () => {
+  const path = world();
+  const index = pick(path)?.id === "one" ? 1 : 0;
+  const other = path.scenes[index];
+  const initial = pick(path);
+  other.readings[0].expected = "verify";
+  other.readings[1].sourceDay = 1;
+  path.steps.find((s) => s.actor === other.right)!.day = 1;
+  assert.deepEqual(pick(path), initial);
+  other.readings[0].observed = "verify";
+  const selected = pick(path)!;
+  assert.equal(selected.id, other.right);
+  assert.match(selected.why, /heard this person ask for evidence/);
+  assert.doesNotMatch(selected.why, /seeded/);
+  const altered = structuredClone(other);
+  altered.day = 3;
+  other.readings[0].observed = "consult";
+  path.scenes.push(altered);
+  assert.deepEqual(pick(path), initial);
+});
+
+test("A seeded tie is stable across reordered rows, unrelated participants and future sources", () => {
+  const path = world(),
+    original = structuredClone(path);
+  const selected = pick(path)!;
+  assert.deepEqual(path, original);
+  assert.match(selected.why, /seeded draw/);
+  assert.doesNotMatch(selected.why, /private/);
+  const unrelated = discussion("third");
+  unrelated.readings[0].sourceDay = undefined;
+  path.scenes.unshift(unrelated);
+  path.steps.push(source("third"), source("one", 3));
+  path.steps.reverse();
+  path.scenes.reverse();
+  for (const s of path.scenes) s.readings.reverse();
+  assert.deepEqual(pick(path), selected);
+  assert.equal(new Set(Array.from({ length: 40 }, (_, i) => pick(path, [], String(i))!.id)).size, 2);
+});
+
+test("The other person's private judgments and reverse view cannot select or reveal a contact", () => {
+  const path = world();
+  const selected = pick(path);
+  for (const s of path.scenes) {
+    s.readings[1].basis = "secret";
+    s.readings[1].expected = "pause";
+    s.readings[1].nextExpected = "press";
+    s.readings[1].update = "new private opinion";
+  }
+  assert.deepEqual(pick(path), selected);
+  const reverse = person("one", [{ partner: "sender", trust: 100, respect: 100 }]);
+  assert.equal(selectContact(path, request, reverse, "world"), undefined);
+});
+
+test("Neither a bystander nor a different report version provides a route", () => {
+  for (const edit of [
+    "other edition",
+    "market",
+    "future",
+    "unwitnessed",
+    "absent",
+    "pause",
+    "earlier day",
+    "missing source",
+  ]) {
+    const path = world();
+    for (const s of path.scenes) {
+      const step = path.steps.find((t) => t.actor === s.right)!;
+      if (edit === "other edition") step.cue!.id = "revision";
+      if (edit === "market") step.cue!.type = "Market";
+      if (edit === "future") step.day = s.readings[1].sourceDay = 3;
+      if (edit === "unwitnessed") s.readings[1].observed = "consult";
+      if (edit === "absent") s.right = "bystander";
+      if (edit === "pause") s.readings[0].observed = "pause";
+      if (edit === "earlier day") s.day = 1;
+      if (edit === "missing source") s.readings[0].sourceDay = undefined;
+    }
+    assert.equal(pick(path), undefined, edit);
+  }
+});

@@ -12,6 +12,7 @@ export type Pressure = {
   fade: number;
   stake?: string;
   commitment?: string;
+  sharing?: import("./sharing").Sharing;
   used?: string[];
   memory?: OpeningMemory;
 };
@@ -27,7 +28,7 @@ export type Actor = {
   threshold: number;
   scored: boolean;
   concerns: Pressure[];
-  views: { partner: string; trust: number }[];
+  views: { partner: string; trust: number; respect?: number }[];
   expectations?: { target: string; expected: Tactic; day: number }[];
 };
 export type Investigation = {
@@ -72,6 +73,8 @@ export type Exposure = {
   surveys: Survey[];
 };
 export type Seed = {
+  // Optional, local to a validated private replay. Never accepted by a server action.
+  experience?: import("./decision").Experience;
   perspectivesUnavailable?: boolean;
   day: number;
   anchor: string | null;
@@ -90,6 +93,7 @@ export type Goal = {
   kind: Pressure["kind"];
   commitment?: string;
   stake?: string;
+  sharing?: import("./sharing").Sharing;
   tactic: Tactic;
   why: string;
   since: number;
@@ -111,6 +115,8 @@ export type Letter = { request: string; sender: string; sent: number; text: stri
 export type Step = {
   labReplies?: { request: string; text: string }[];
   dispatch?: Dispatch;
+  answer?: { request: string; sender: string; kind: "hold" | "ask" | "continue"; text: string; why: string };
+  feedback?: { request: string; from: string; sent: number; text: string }[];
   inbox?: Letter[];
   actor: string;
   day: number;
