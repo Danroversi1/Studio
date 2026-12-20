@@ -1,6 +1,6 @@
 # 30-day cast rehearsal
 
-Open World & Time → Daily briefing → 30-day rehearsal as a director. This is a private what-if exercise. It never prepares a day, generates dialogue, posts, spends AI budget or records an approval. Closing the tab discards the exercise. Reload to start from the latest approved state.
+Open World & Time → Daily briefing → 30-day rehearsal as a director. This is a private what-if exercise. The replay never prepares a day, generates dialogue, posts or records an approval. Only an explicit AI comparison spends the film budget here. Closing the tab discards the exercise. Reload to start from the latest approved state.
 
 See the [five capabilities, exit test and decision inventory](intelligence-scope.md).
 
@@ -27,11 +27,11 @@ Open **How they remember this** in a character’s Concerns panel. For an active
 - In the 30-day rehearsal, the latest interpretation for each active concern supplies the original and revised readings of its source. If none is saved, earlier approved reinforcing or countering evidence can supply a change in urgency. The original note and correction reasons stay out of the trial. A new report is still a lead to check. Its wording cannot prove a private belief true.
 - The newest prediction per tracked partner from active concerns is available at their first simulated encounter. It cannot create the meeting. Observations take precedence afterward. Restarting the trial restores the opening expectations. No simulated observation is promoted automatically.
 - Room use starts off for each version and is independent of the concern’s subtext setting. Only the director’s solo or paired exercises can send up to three opted-in interpretations as acting direction. The model gets the day, interpretation and any named prediction. A pair uses only the speaker’s general readings and those about this partner. A superseded version stays out of past-day takes. Interpretations are excluded from numbered sources and run inputs. Logged lines can imply them.
-- Migration `20261219194000_character_perspectives.sql` adds a director-only ledger and two write functions. If unavailable, the editor and rehearsal show a notice, the trial can use ordinary history and the room omits these readings. Neither browsing nor recording a reading calls a model.
+- Migration `20261219194000_character_perspectives.sql` adds a director-only ledger and two write functions. If unavailable, the editor and rehearsal show a notice, the trial can use ordinary history and the room omits these readings. Browsing and saving are free of model calls. A separate in-voice draft costs one call on request.
 
 ## Scope and assumptions
 
-The experiment covers one path through 30 story days, beginning on the current open day. It runs deterministic rules in memory, without invented headlines or calls to a language model. The scenarios use the same approved starting conditions. No character or film has a built-in preference. All timing and weights below are experimental writing controls.
+The experiment covers one path through 30 story days, beginning on the current open day. It runs deterministic rules in memory without invented headlines. Optional model comparisons and in-voice edits are described in [the pilot](learning-pilot.md). They run only on request. The scenarios use the same approved starting conditions. No character or film has a built-in preference. All timing and weights below are experimental writing controls.
 
 - The director check happens before the signed-in read. The loader uses the briefing’s dated open concerns, score ledger, latest directed trust and associated stakes and commitments. It checks access and the open day again after reading. Private commitments, raw notes, audience knowledge, unselected source data and rehearsal history are excluded from the other character’s reasoning. The director can see both perspectives. Reads span several queries, so reload after a concurrent edit.
 - Approved character inputs are frozen at the open story day. The knowledge calendar starts from the explicit anchor or earliest film snapshot. Protagonists have the ordinary one-day delay. Ahead privileges are excluded. With no calendar, or beyond the current UTC date, only internal developments run. A snapshot can contain zero reports.
