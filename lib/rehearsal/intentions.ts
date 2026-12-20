@@ -139,6 +139,7 @@ export function decide(
   } else if (relevant && cue.effect === "uncertain") {
     tactic = "verify";
     why = "Check the lead before relying on it.";
+    task = cue.question;
   } else if (mismatch && previous.tactic === "press" && !relevant) {
     tactic = "consult";
     why = "The last answer was unexpected. Find out what it would take to get agreement.";

@@ -237,3 +237,14 @@ test("A workplace confidentiality promise cannot turn into a day together", () =
   a.concerns[0].title = "Make a decision about our future that Ben will keep even if work intervenes";
   assert.match(run(setup(a, b)).scenes[0].question, /a day together/);
 });
+
+test("A reporter still verifying a named source can choose to omit a name", () => {
+  const reporter = actor("The Host", "Am I naming the wrong person on Ben’s word?");
+  reporter.concerns[0].test = "Explain the limits of attribution to viewers.";
+  const source = actor("Ben", "Could my decision cause harm?");
+  const seed = setup(reporter, source);
+  expose(seed, source, 1, { type: "Report", effect: "uncertain" });
+  const scene = run(seed).scenes[0];
+  assert.equal(scene.day, 2);
+  assert.equal(scene.question, "Does the Host ask Ben for a second source or leave the name out of the story?");
+});

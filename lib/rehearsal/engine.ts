@@ -68,6 +68,13 @@ function advance(
             find(r.concern)!.level - find(l.concern)!.level ||
             l.id.localeCompare(r.id),
         )[0];
+  // A reporter can notice a question without changing attention, scoring,
+  // entering another person's scene or crowding out an actionable lead.
+  const investigations = busy
+    ? []
+    : ex?.investigations?.filter(
+        (i) => ex.through && ex.through <= today && i.date <= ex.through && find(i.concern),
+      );
   let recalled: Step["recalled"];
   let impression: string | undefined;
   let attentionBeforeCue: number | undefined;
@@ -128,6 +135,7 @@ function advance(
     turn,
     crossing,
     cue,
+    ...(investigations?.length && { investigations }),
     recalled,
     impression,
     response,
@@ -207,7 +215,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         if (!x || !y) continue;
         // A protagonist can receive yesterday's item a day later. Only
         // consider exact versions each side independently encountered.
-        const joint =
+        const joint: [Cue, Cue] | undefined =
           l.cue && l.cue.id === r.cue?.id
             ? [l.cue, r.cue]
             : l.cue && yesterday[j]?.cue?.id === l.cue.id
@@ -247,7 +255,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
           : named
             ? "An open concern names the other person. The meeting is hypothetical."
             : "A recorded relationship connects two competing choices.";
-        const question = stage(a, x, b, y, left.expected, right.expected, repeat, shared?.title);
+        const question = stage(a, x, b, y, left.expected, right.expected, repeat, shared?.title, joint);
         result.scenes.push({
           thread,
           day,

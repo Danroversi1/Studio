@@ -30,7 +30,18 @@ export type Actor = {
   views: { partner: string; trust: number }[];
   expectations?: { target: string; expected: Tactic; day: number }[];
 };
+export type Investigation = {
+  id: string;
+  date: string;
+  title: string;
+  question: string;
+  reason: string;
+  concern: string;
+};
 export type Cue = {
+  angle?: "evaluation" | "standard" | "release";
+  question?: string;
+  earlier?: { key: string; date: string; title: string; reached: number };
   id: string; // exact source identity, including version or market day
   subject: string; // same underlying subject over time
   title: string;
@@ -57,6 +68,7 @@ export type Exposure = {
   through: string | null;
   coverage: boolean;
   cues: Cue[];
+  investigations?: Investigation[];
   surveys: Survey[];
 };
 export type Seed = {
@@ -97,6 +109,7 @@ export type Step = {
   burden: number;
   response: string;
   cue?: Cue;
+  investigations?: Investigation[];
   survey?: Survey;
   shift: number;
   goal?: Goal;

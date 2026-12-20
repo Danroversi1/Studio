@@ -112,6 +112,10 @@ function compatible(wanted: ReturnType<typeof scope>, actual: ReturnType<typeof 
   return !wanted.limits.some((a) => actual.limits.some((b) => a.year === b.year && a.later !== b.later));
 }
 
+export function compatibleReport(c: Pick<Pressure, "title" | "test">, headline: string) {
+  return compatible(scope(c.title, c.test), scope(headline));
+}
+
 // A headline may direct attention, never settle a question or assign a feeling.
 // Try literal matches first. In the second pass, a single personal rule can
 // supply two more details, but only about a subject the headline and the

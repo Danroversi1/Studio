@@ -60,10 +60,28 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
             </p>
             <p className="font-medium">{cue.title}</p>
             {linked && <p>Relevant concern · {linked}</p>}
-            <p className="text-soft">{cue.reason}</p>
+            {cue.question && cue.question !== goal?.task && <p>{cue.question}</p>}
+            <details>
+              <summary className="cursor-pointer text-soft">Why this source?</summary>
+              <p>{cue.reason}</p>
+              {cue.earlier && (
+                <p>
+                  Also seen on Day {cue.earlier.reached} · published {cue.earlier.date} · {cue.earlier.title}
+                </p>
+              )}
+            </details>
             {step.impression && !recalled && <p className="mt-2">Interpretation · {step.impression}</p>}
           </div>
         )}
+        {step.investigations?.map((i) => (
+          <details key={i.id + i.concern} className="mt-3">
+            <summary className="cursor-pointer">Worth investigating · {i.question}</summary>
+            <p>
+              {i.date} · {i.title}
+            </p>
+            <p className="text-soft">{i.reason}. This question has no effect on the rehearsal.</p>
+          </details>
+        ))}
       </div>
       {recalled && (
         <div className="bg-accent-soft p-4">
@@ -104,7 +122,11 @@ export function Lab({ seed }: { seed: Seed }) {
         ? seed
         : {
             ...seed,
-            exposures: seed.exposures.map((e) => ({ ...e, cues: e.cues.filter((c) => c.type === sources) })),
+            exposures: seed.exposures.map((e) => ({
+              ...e,
+              investigations: sources === "Report" ? e.investigations : undefined,
+              cues: e.cues.filter((c) => c.type === sources),
+            })),
           },
     [sources, seed],
   );
@@ -160,7 +182,9 @@ export function Lab({ seed }: { seed: Seed }) {
   const timeline = Array.from({ length: DAYS }, (_, i) => seed.day + i);
   const lastDay = seed.day + DAYS - 1;
   const arc = steps.filter((s) => s.actor === actor.id);
-  const moments = arc.filter((s) => s.changed || s.crossing || s.recalled || s.cue);
+  const moments = arc.filter(
+    (s) => s.changed || s.crossing || s.recalled || s.cue || s.investigations?.length,
+  );
   const pick = (rows: Step[], d: number, who = actor.id) => rows.find((s) => s.actor === who && s.day === d)!;
   const step = pick(arc, day);
   const base = pick(baseline.steps, day);
@@ -184,7 +208,8 @@ export function Lab({ seed }: { seed: Seed }) {
             Day {choice.day} · {[...new Set(choice.stakes.map((s) => s.name))].join(" and ")}
           </p>
           <h3 className="text-xl font-semibold">{choice.question}</h3>
-          <div className="grid gap-1 text-sm text-soft">
+          <details className="text-sm text-soft">
+            <summary className="cursor-pointer">Why this choice?</summary>
             {choice.stakes.map((m, index) => (
               <p key={index}>
                 <span className="font-medium text-ink">
@@ -197,7 +222,7 @@ export function Lab({ seed }: { seed: Seed }) {
                 — {m.aim}
               </p>
             ))}
-          </div>
+          </details>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button className="btn" onClick={() => explore(choice)}>
               {choice.scene ? "Explore this scene" : "Explore this moment"}
@@ -482,6 +507,7 @@ export function Lab({ seed }: { seed: Seed }) {
                     m.changed && "Change of plan",
                     m.recalled && "Recalled evidence",
                     m.cue?.type,
+                    !!m.investigations?.length && "Worth investigating",
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -596,7 +622,7 @@ export function Lab({ seed }: { seed: Seed }) {
         )}
         <p className="help mt-2" aria-live="polite">
           {choices.shortlist.length
-            ? "Explore a possibility or leave it open. Each person’s reasons are private. Nothing here changes the film."
+            ? "Let it develop by default. Explore any scene that interests you. Nothing here changes the film."
             : "Nothing calls for a scene this time. You can leave the story as it is."}
         </p>
         {choices.shortlist.length > 0 && list(choices.shortlist)}
