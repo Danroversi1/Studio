@@ -1,0 +1,164 @@
+import { createHash } from "node:crypto";
+import { enact, type Observed } from "./aftermath";
+import { attributionRequest, attributionSystem, type Opening } from "./attribution";
+import { compareLearning } from "./learning";
+import type { Run, Seed } from "./types";
+
+type Move = { day: number; text: string };
+export type ConsequencePage = {
+  key: string;
+  actor: string;
+  day: number;
+  text: string;
+  action: string;
+  actionDay: number;
+  kind: string;
+  baseline?: Move;
+};
+export type ConsequenceResult =
+  | { error: string }
+  | {
+      belief: string;
+      reason: string;
+      before?: number;
+      after?: number;
+      next?: Move;
+      changed: boolean;
+      timing: boolean;
+    };
+
+const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
+function nextDecision(run: ReturnType<typeof enact>, event: Observed): Move | undefined {
+  const { receipt: r, action: a } = event;
+  const direct = run.path.steps.find(
+    (s) => s.actor === r.actor && s.day > r.day && s.nextMove?.receipt === r.id,
+  );
+  if (direct) return { day: direct.day, text: direct.nextMove!.text };
+  // A later inbox decision may be made while a different goal is on
+  // the actor's agenda. Use the concern of the evidence actually acted on.
+  const later = run.actions.find(
+    (x) =>
+      x.fact.actor === r.actor &&
+      x.step.day > r.day &&
+      x.fact.concern === a.fact.concern &&
+      x.pick.situation === a.pick.situation,
+  );
+  if (later) return { day: later.step.day, text: (later.step.dispatch ?? later.step.answer)!.text };
+}
+
+// One isolated exchange at a time. There is at most one primary action by
+// this person per request. A follow-up cannot be the cause of its own cue.
+// All context here is from the actor's side of the original exchange.
+function exchangeOpening(seed: Seed, path: Run, event: Observed): Opening {
+  const {
+    receipt,
+    action: { step, fact, request, pick },
+  } = event;
+  const { actor, day } = step;
+  const act = step.dispatch ?? step.answer;
+  const person = seed.actors.find((a) => a.id === actor);
+  const concern = person?.concerns.find((c) => c.id === fact.concern);
+  const seen = path.steps.find((s) => s.actor === actor && s.day === fact.day);
+  const known = step.dispatch
+    ? seen?.labReplies?.find((x) => x.request === request)
+    : seen?.inbox?.find((x) => x.request === request);
+  if (!act || !known || !concern || actor !== receipt.actor || day >= receipt.day || fact.day >= day)
+    throw Error("Missing personal evidence");
+  const recipient = step.dispatch?.recipient ?? step.answer?.sender;
+  const situation = pick.situation;
+  const id = JSON.stringify(["exchange-action", actor, request, day]);
+  const aim = JSON.stringify([actor, fact.concern]);
+  // An approved concern and its resolution test describe one objective.
+  // Keep the commitment in that wording, without counting it twice.
+  const wording = [concern.title, concern.test, concern.commitment].filter(Boolean).join(" ");
+  if (!wording.trim()) throw Error("No dated objective");
+  return {
+    seed: pick.seed,
+    policies: [{ actor, situation, prior: pick.values }],
+    decisions: [
+      {
+        actor,
+        day,
+        id,
+        situation,
+        recipient,
+        fact: fact.id,
+        action: pick.action,
+        performed: act.text,
+        aims: [{ id: aim, weight: 1 }],
+      },
+    ],
+    aims: [{ id: aim, actor, day: seed.day, wording }],
+    witnesses: [{ actor, day, decision: id }],
+    observations: [
+      { actor, id: fact.id, day: fact.day, outcome: fact.id, text: known.text },
+      { actor, id: receipt.id, day: receipt.day, outcome: receipt.id, text: receipt.text },
+    ],
+    probes: [],
+  };
+}
+
+export function consequencePages(project: string, seed: Seed) {
+  const run = enact(seed);
+  const { path, observations } = run;
+  const snapshot = digest(["exchange-reading-v1", project, seed, attributionSystem, path]);
+  // Preserve the observation even when another credit spent part of the
+  // action's cap that day. Do not offer an isolated rating in that case.
+  const jobs = observations
+    .filter((o) => !o.concurrent)
+    .map((event) => {
+      const { receipt: r, action: a } = event;
+      const opening = exchangeOpening(seed, path, event);
+      const question = attributionRequest(opening, r.id);
+      if (!question) throw Error("No witnessed action");
+      const page: ConsequencePage = {
+        key: digest([snapshot, opening, question.input]),
+        actor: seed.actors.find((p) => p.id === r.actor)!.name,
+        day: r.day,
+        text: r.text,
+        action: opening.decisions[0].performed!,
+        actionDay: r.actionDay,
+        kind: r.kind,
+        baseline: nextDecision(run, event),
+      };
+      return { event, opening, page, input: question.input };
+    });
+  return { snapshot, jobs, path, run };
+}
+
+// Rebuild before applying even a previously validated reply. A director
+// selects a server-generated key, never the actor, evidence, priors or score.
+export function replayReading(project: string, seed: Seed, key: string, raw: unknown) {
+  const { jobs, run } = consequencePages(project, seed);
+  const job = jobs.find((j) => j.page.key === key);
+  if (!job) throw Error("Rehearsal changed");
+  const { event, opening, page } = job;
+  const receipt = event.receipt;
+  const parsed = attributionRequest(opening, receipt.id)!.parse(raw);
+  const [lesson] = compareLearning({ ...opening, attributions: [parsed] }).trace;
+  const { fact, pick } = event.action;
+  const updated = lesson.reason === "updated";
+  const after = updated
+    ? enact(seed, { reading: { lesson, concern: fact.concern, route: pick.route } })
+    : run;
+  const next = nextDecision(after, event);
+  const changed = page.baseline?.day !== next?.day || page.baseline?.text !== next?.text;
+  const reason = updated
+    ? lesson.delta < 0
+      ? "Less inclined to repeat this action."
+      : "More inclined to repeat this action."
+    : lesson.reason === "neutral"
+      ? "No perceived progress or setback. Preferences stay unchanged."
+      : "No supported update. Preferences stay unchanged.";
+  const result: ConsequenceResult = {
+    belief: parsed.cause,
+    reason,
+    before: lesson.before,
+    after: lesson.after,
+    next,
+    changed,
+    timing: lesson.basis === "timing",
+  };
+  return { result, lesson, path: after.path };
+}

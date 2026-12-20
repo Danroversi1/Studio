@@ -135,3 +135,41 @@ node --import tsx scripts/exchange-trial.ts < /private/exchange.json > /private/
 | `browser` and `browserOff` | Use only observed history, with direct feedback enabled or disabled. |
 
 Compare `behaviorHash` to distinguish an actual change in the path from a change in private explanations. The full `pathHash` includes both. A change caused by delivery alone demonstrates a consequence. To claim learning changed the story, show a different decision with learning enabled, identify its lesson and show the cost on screen. A quiet result stands.
+
+## What can someone learn from a conversation?
+
+On the rehearsal timeline, a character can notice a missing answer, receive a concrete request, account for time they spent checking something or encounter a second copy independently. The simulation calculates those observations and the next action without calling a model.
+
+| Earlier action | What this person can notice |
+| --- | --- |
+| Send a comparison, challenge its interpretation or ask for an example | After three complete days, the sender can observe that no answer has arrived. A Day 8 send first qualifies at the end of Day 11. A reply arriving that day takes precedence. Missing days and unfinished waits stay quiet. |
+| Receive a request for a second example | The request itself is visible. The sender may welcome it or see it as extra work. No cost is assigned in advance. A late answer leaves the earlier silence intact. |
+| Check privately or hold work for a check | The next day the actor can account for the time spent. The other person receives no such observation. |
+| Withhold, wait or continue in silence | This alone produces no evidence. A later independent copy of the same report comparison can be observed. That does not establish that anyone discovered the withholding. |
+
+A missing answer and a request can each open a decision on a later free day with the same active concern. One follow-up is available per original action. A real reply supersedes an unsent reminder. A character may leave it open. A follow-up message takes a day and delivers only its text. A private search for another example never creates new lab evidence. The exercise stops at this handoff to avoid a self-sustaining loop of reminders.
+
+### Optional private reading
+
+Open **What did they learn?** on the original rehearsal with both sources, lab learning on, no backfill, and no sharing or society changes. Each requested reading uses **one film-budget call**. Browsing, changing filters and replaying the timeline make no call. The server requires director access, reconstructs the exercise, verifies the selected snapshot, and checks it again after the call. The existing usage ledger records the charge. No story history is written. The view keeps a result across filter changes until the rehearsal reloads or its snapshot changes.
+
+The judge gets one person's dated observation, their own action on that thread, what they knew when acting and the wording of their objective. The actor must have witnessed the earlier action. There is at most one originating action by that person on a thread. No decision scores, hidden laboratory state, delivery status or partner explanation enter the prompt. A guessed connection based on timing must stay tentative. A missing answer alone establishes neither rejection nor a setback. The judge can abstain. No update follows an unclear reading.
+
+A reading compares the actual path with and without that one interpretation. The personal action preference is updated with the existing rate and cap. Evidence about requesting outside verification does not penalize a private check. If the same action has already gained or lost credit that day, keep the observation and skip the isolated appraisal. Each reading starts from the same original rehearsal. The panel shows the next decision on that thread, or a later action on the same concern if the thread closes. It can report that there was no later decision. The original timeline stays available. A permanent policy and unattended paid appraisals are outside this exercise.
+
+### Offline comparison
+
+For a previously reviewed run, put the original private exchange input including its verified `comparison` under `parent`. Keep both the source and outputs private.
+
+```sh
+umask 077
+node --import tsx scripts/observation-trial.ts prepare < /private/parent.json > /private/preflight.json
+node --import tsx scripts/observation-trial.ts replay < /private/readings.json > /private/output.json
+```
+
+Freeze the first result. Show each independent reader only the original attribution instructions, response schema and that question's `input`. Never send the rest of the preflight. The second input contains `parent`, `preflight` and one `{key, input, reply}` entry in `readings` per question. Optional `output` must replay exactly. The script performs no network requests.
+
+* Compare the original rehearsal with learning off to check the earlier lab lesson.
+* Compare the same observation with and without its interpretation to isolate learning. Compare against removal of the observation itself to isolate new information.
+* The behavior comparison excludes observation-only records and private rationales. The complete path retains both. Examine actual later actions and deliveries. A new observation alone cannot count as a change of behavior.
+* Before judging, check the distance between the two leading feasible choices. One update of at most 0.05 cannot reverse a lead greater than 0.05 with the same alternatives and draw. Retain negative results.

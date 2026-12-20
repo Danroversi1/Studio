@@ -17,7 +17,7 @@ export type ExchangeInput = {
   result: ReturnType<typeof replayConsequences>;
 };
 
-export function replayExchange({ seed, plan, prepared, replies, result }: ExchangeInput) {
+export function reviewedExchange({ seed, plan, prepared, replies, result }: ExchangeInput) {
   // Reproduce the preflight and the exact review. Never import an executable
   // action, recipient, goal score or world calendar from a trial summary.
   if (seed.experience) throw Error("Expected the original rehearsal");
@@ -67,6 +67,11 @@ export function replayExchange({ seed, plan, prepared, replies, result }: Exchan
     probe: { id: opportunity.id, fact: receipt.id, day: opportunity.day },
     trace: prior.trace.filter((l) => l.observation === receipt.id),
   };
+  return { seed, experience, opportunity, actor, request, day, prior, receipt };
+}
+
+export function replayExchange(input: ExchangeInput) {
+  const { seed, experience, opportunity, actor, request, day, prior, receipt } = reviewedExchange(input);
   // The check above certifies the history. Select actions again inside
   // each run, after routing, with the options actually open at that point.
   const original = run(seed);

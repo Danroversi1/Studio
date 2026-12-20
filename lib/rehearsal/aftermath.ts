@@ -1,0 +1,155 @@
+import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
+import { followRetests } from "./exchange";
+import { exchangeReceipts, type ExchangeReceipt } from "./receipts";
+import type { Experiment, Run, Seed, Step } from "./types";
+
+type RecordedAction = { step: Step; fact: DecisionFact; request: string; pick: Pick };
+export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concurrent: boolean };
+type Options = {
+  experiment?: Experiment | Experiment[];
+  includeBackfill?: boolean;
+  learning?: boolean;
+  omit?: string;
+  undelivered?: string;
+  without?: string;
+  reading?: ExchangeUpdate;
+};
+type Book = ReturnType<typeof decisionBook>;
+export type ExchangeLog = ReturnType<typeof journal>;
+
+// No inferred reply from a hold. The original thread supports one more
+// voluntary action. A late answer may supersede an outstanding reminder.
+function journal(seed: Seed, options: Options) {
+  const names = new Map(seed.actors.map((a) => [a.id, a.name]));
+  const actions: RecordedAction[] = [],
+    observations: Observed[] = [],
+    pending: Observed[] = [];
+  const mail = new Map<string, NonNullable<Step["notices"]>>();
+  const key = (actor: string, day: number) => JSON.stringify([actor, day]);
+  const used = new Set<Step>();
+  let applied = false;
+
+  function record(step: Step, fact: DecisionFact, request: string, pick: Pick) {
+    actions.push({ step, fact, request, pick });
+  }
+  function deliver(steps: Step[], day: number) {
+    for (const step of steps) {
+      const messages = mail.get(key(step.actor, day));
+      if (messages) step.notices = messages;
+    }
+  }
+  function reconsider(path: Run, step: Step, event: Observed, book: Book) {
+    const { receipt, action } = event;
+    const { request, fact, pick } = action;
+    const partner = action.step.dispatch?.recipient ?? action.step.answer?.sender;
+    if (!partner) throw Error("No earlier correspondent");
+    const actor = names.get(step.actor),
+      reader = names.get(partner);
+    const asked = receipt.kind === "ask";
+    // Checking the records for an extra example is a private task. A lesson
+    // about getting an independent check must not penalize this option.
+    const choice = book.decide(path, step, fact, partner, pick.route === "reader", !asked, true);
+    let text: string;
+    let recipient: string | undefined;
+    if (choice.action === "wait") {
+      text = actor + " leaves the exchange open without writing again.";
+    } else if (asked && choice.action === "verify") {
+      text = actor + " checks the records for a second example to send " + reader + ".";
+    } else {
+      recipient = partner;
+      if (asked) text = actor + " asks " + reader + " to assess the first comparison on its own.";
+      else if (choice.action === "confront")
+        text = actor + " presses " + reader + " for a clear answer today.";
+      else if (action.step.answer) text = actor + " follows up with " + reader + " about the second example.";
+      else if (action.step.dispatch?.kind === "challenge")
+        text = actor + " asks " + reader + " whether they reviewed the comparison.";
+      else text = actor + " asks " + reader + " whether the independent check is still possible.";
+      const address = key(partner, step.day + 1);
+      const bag = mail.get(address) ?? [];
+      bag.push({ from: step.actor, request, sent: step.day, text });
+      mail.set(address, bag);
+    }
+    step.nextMove = { receipt: receipt.id, request, text, recipient, why: choice.why };
+  }
+  function close(path: Run, steps: Step[], day: number, book: Book) {
+    for (const receipt of exchangeReceipts(path, names, day)) {
+      if (receipt.id === options.without) continue;
+      const action = actions.find(
+        (a) =>
+          a.step.actor === receipt.actor && a.step.day === receipt.actionDay && a.request === receipt.request,
+      );
+      if (!action) throw Error("Unwitnessed exchange");
+      const step = steps.find((s) => s.actor === receipt.actor)!;
+      (step.observations ??= []).push(receipt);
+      const latest = book.atReceipt(path, action.fact, action.pick, day);
+      const event = {
+        action: { ...action, pick: { ...action.pick, values: latest.values } },
+        receipt,
+        concurrent: latest.concurrent,
+      };
+      observations.push(event);
+      if (options.reading?.lesson.observation === receipt.id) {
+        const { lesson, concern, route } = options.reading;
+        if (
+          applied ||
+          latest.concurrent ||
+          lesson.day !== day ||
+          lesson.actor !== receipt.actor ||
+          lesson.action !== action.pick.action ||
+          lesson.situation !== action.pick.situation ||
+          lesson.witnessed !== receipt.text ||
+          concern !== action.fact.concern ||
+          route !== action.pick.route
+        )
+          throw Error("Changed exchange");
+        book.remember(options.reading);
+        applied = true;
+      }
+      if (receipt.kind === "ask" || receipt.kind === "silence") {
+        const old = pending.findIndex((e) => e.action.step === action.step);
+        if (old >= 0) pending.splice(old, 1);
+        if (!used.has(action.step)) pending.push(event);
+      }
+    }
+    for (const step of steps) {
+      const { actor, goal } = step;
+      if (
+        !goal ||
+        goal.tactic === "pause" ||
+        step.crossing ||
+        step.cue ||
+        step.inbox ||
+        step.feedback ||
+        step.labReplies ||
+        step.observations ||
+        step.notices ||
+        step.dispatch ||
+        step.answer ||
+        path.scenes.some((s) => s.day === day && (s.left === actor || s.right === actor))
+      )
+        continue;
+      const i = pending.findIndex(
+        (e) => e.receipt.actor === actor && e.receipt.day < day && goal.concern === e.action.fact.concern,
+      );
+      if (i < 0) continue;
+      const [event] = pending.splice(i, 1);
+      used.add(event.action.step);
+      reconsider(path, step, event, book);
+    }
+  }
+  return { record, deliver, close, observations, actions, applied: () => applied };
+}
+
+// Keep the original exchange replay reproducible. Rehearsal and private
+// comparisons both run this chronological extension, with no provider here.
+export function enact(seed: Seed, options: Options = {}) {
+  const log = journal(seed, options);
+  const path = followRetests(seed, options.experiment, options.includeBackfill, {
+    log,
+    omit: options.omit,
+    undelivered: options.undelivered,
+    learning: options.learning,
+  });
+  if (options.reading && !log.applied()) throw Error("Missing exchange receipt");
+  return { path, observations: log.observations, actions: log.actions };
+}

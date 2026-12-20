@@ -1,3 +1,4 @@
+import type { ExchangeLog } from "./aftermath";
 import { selectContact, type Contact } from "./contacts";
 import { decisionBook, type DecisionFact } from "./decision";
 import { run, type DayFlow } from "./engine";
@@ -8,6 +9,7 @@ import { DAYS, type Dispatch, type Experiment, type Letter, type Run, type Seed,
 
 type Options = {
   learning?: boolean;
+  log?: ExchangeLog;
   // Offline controls can remove evidence, never prescribe an action or a recipient.
   omit?: string;
   undelivered?: string;
@@ -26,6 +28,7 @@ function execute(
   path: Run,
   step: Step,
   book: ReturnType<typeof decisionBook>,
+  log?: ExchangeLog,
 ): Dispatch {
   const { fact, contact } = job;
   const request = job.request.id;
@@ -38,7 +41,9 @@ function execute(
     usable && settings.shareable === "yes" && contact && !cautious
       ? seed.actors.find((a) => a.id === contact.id)
       : undefined;
-  const { action, why: choice } = book.decide(path, step, fact, target?.id);
+  const picked = book.decide(path, step, fact, target?.id, false, !!target && settings.outside);
+  log?.record(step, fact, request, picked);
+  const { action, why: choice } = picked;
   const why = [
     choice,
     settings.why,
@@ -117,11 +122,14 @@ function respond(
   step: Step,
   seed: Seed,
   book: ReturnType<typeof decisionBook>,
+  log?: ExchangeLog,
 ): NonNullable<Step["answer"]> {
   const { request, sender } = item.letter;
   const actor = seed.actors.find((a) => a.id === step.actor)!;
   const partner = seed.actors.find((a) => a.id === sender)!;
-  const { action, why } = book.decide(path, step, item.fact, sender, true);
+  const picked = book.decide(path, step, item.fact, sender, true);
+  log?.record(step, item.fact, request, picked);
+  const { action, why } = picked;
   if (action === "confront")
     return {
       request,
@@ -170,6 +178,7 @@ export function followRetests(
     endDay(day, path) {
       const steps = path.steps.slice(-seed.actors.length);
       const scenes = path.scenes.filter((s) => s.day === day);
+      options.log?.deliver(steps, day);
       const today = witnessedRequests(seed, { steps, scenes });
       if (today.length) {
         requests.push(...today);
@@ -222,13 +231,14 @@ export function followRetests(
           step.inbox?.length ||
           step.labReplies?.length ||
           step.feedback ||
+          step.notices ||
           scenes.some((s) => s.left === actor || s.right === actor)
         )
           continue;
         const reply = read.findIndex((i) => i.fact.actor === actor && i.fact.day < day);
         if (reply >= 0) {
           const [item] = read.splice(reply, 1);
-          const answer = respond(item, path, step, seed, book);
+          const answer = respond(item, path, step, seed, book, options.log);
           step.answer = answer;
           // Only an actual outgoing question crosses back. A hold or silence
           // gives the original sender no knowledge of the reader's decision.
@@ -245,7 +255,7 @@ export function followRetests(
         );
         if (index < 0) continue;
         const [job] = waiting.splice(index, 1);
-        const dispatch = execute(job, seed, path, step, book);
+        const dispatch = execute(job, seed, path, step, book, options.log);
         step.dispatch = dispatch;
         if (dispatch.recipient && dispatch.request !== options.undelivered && day < last) {
           const address = key(dispatch.recipient, day + 1);
@@ -255,6 +265,8 @@ export function followRetests(
           outgoing.set(address, bag);
         }
       }
+      // Account for arrivals first, including a reply on the timeout day.
+      options.log?.close(path, steps, day, book);
     },
   });
 }

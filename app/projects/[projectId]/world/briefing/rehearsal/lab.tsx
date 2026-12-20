@@ -4,7 +4,9 @@ import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
-import { followRetests } from "@/lib/rehearsal/exchange";
+import { enact } from "@/lib/rehearsal/aftermath";
+import type { ConsequencePage } from "@/lib/rehearsal/consequence-page";
+import { ConsequencePreview } from "./consequence-preview";
 import type { Sharing } from "@/lib/rehearsal/sharing";
 import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
 import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
@@ -120,7 +122,17 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
   );
 }
 
-export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pages?: ReviewPage[] }) {
+export function Lab({
+  seed,
+  project,
+  pages,
+  readings,
+}: {
+  seed: Seed;
+  project?: string;
+  pages?: ReviewPage[];
+  readings?: ConsequencePage[];
+}) {
   const [backfill, setBackfill] = useState(false);
   const [sources, setSources] = useState("both");
   const [learning, setLearning] = useState(true);
@@ -162,7 +174,7 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
     };
   }, [filtered, sharing]);
   const baseline = useMemo(
-    () => followRetests(inputs, undefined, backfill, { learning }),
+    () => enact(inputs, { includeBackfill: backfill, learning }).path,
     [inputs, backfill, learning],
   );
   const first = baseline.scenes.find((s) => !s.repeat);
@@ -176,8 +188,12 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
       ? seed.actors.find((a) => a.id === s.actor)?.concerns.find((c) => c.id === s.cue?.concern)?.title
       : undefined;
   const active = plans.length > 0;
+  const original = !active && !backfill && learning && !sharing.size && sources === "both";
   const result = useMemo(
-    () => (plans.length ? followRetests(inputs, plans, backfill, { learning }) : baseline),
+    () =>
+      plans.length
+        ? enact(inputs, { experiment: plans, includeBackfill: backfill, learning }).path
+        : baseline,
     [inputs, baseline, plans, backfill, learning],
   );
   const { steps, scenes } = result;
@@ -661,6 +677,20 @@ export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pa
         sharing={sharing}
         onSharing={changeSharing}
       />
+      {project && readings && readings.length > 0 && (
+        <>
+          {/* Keep a paid result and any pending call through settings changes. */}
+          <div hidden={!original}>
+            <ConsequencePreview project={project} pages={readings} />
+          </div>
+          {!original && (
+            <p className="help">
+              Personal AI readings are available on the original rehearsal with both sources, lab learning on,
+              no backfill and no changes to sharing or society.
+            </p>
+          )}
+        </>
+      )}
 
       <section
         id="story-choices"
