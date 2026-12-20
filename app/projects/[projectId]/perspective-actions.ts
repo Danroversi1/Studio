@@ -1,6 +1,8 @@
 "use server";
 
 import { supabaseServer } from "@/lib/supabase/server";
+import { privateJudgment } from "@/lib/ai/private-judgment";
+import { voiceContext, voicedReading, voiceSchema, voiceSystem } from "@/lib/characters/voiced-reading";
 import type { Target } from "@/lib/characters/concerns";
 import { openConcerns } from "./concern-actions";
 import { checkedDraft, type Draft } from "@/lib/characters/perspective-drafts";
@@ -16,11 +18,106 @@ type Change =
       partner: string | null;
       expectation: string | null;
       share: boolean;
+      voiced?: { draft: Draft; stamp: string };
     }
   | { action: "withdraw"; entry: string; reason: string };
 
 function validText(text: string, limit: number) {
   return typeof text === "string" && !!text.trim() && text.length <= limit;
+}
+
+// Never accept profile, priority, partner or concern text from the client.
+async function readVoice(target: Target, day: number, selected: Draft) {
+  const desk = await openConcerns(target);
+  const draft = checkedDraft(desk.perspectives?.drafts ?? [], selected);
+  if (desk.day !== day || !draft) throw Error("Stale");
+  const { project, character } = target,
+    db = await supabaseServer();
+  const [person, profile, beats, view] = await Promise.all([
+    db
+      .from("entities")
+      .select("name")
+      .eq("project_id", project)
+      .eq("id", character)
+      .eq("kind", "character")
+      .is("archived_at", null)
+      .neq("status", "archived")
+      .single(),
+    db
+      .from("character_profiles")
+      .select("confirmed")
+      .eq("project_id", project)
+      .eq("entity_id", character)
+      .maybeSingle(),
+    db
+      .from("character_beats")
+      .select("id,day,kind,body,parent_id,details,withdrawn_at")
+      .eq("project_id", project)
+      .eq("character_id", character)
+      .is("withdrawn_at", null)
+      .lte("day", day)
+      .in("kind", ["Expression", "Commitment", "Transformation", "Stake"])
+      .order("day")
+      .order("seq"),
+    draft.partner
+      ? db
+          .from("relationship_arcs")
+          .select("id,day,speaker,partner,trust,respect,affection,resentment")
+          .eq("project_id", project)
+          .eq("speaker", character)
+          .eq("partner", draft.partner)
+          .lte("day", day)
+          .order("day", { ascending: false })
+          .order("seq", { ascending: false })
+          .limit(1)
+          .single()
+      : null,
+  ]);
+  if (!person.data || profile.error || !beats.data || beats.data.length >= 1000 || view?.error)
+    throw Error("Unavailable");
+  return voiceContext({
+    target,
+    day,
+    desk,
+    selected: draft,
+    name: person.data.name,
+    profile: profile.data?.confirmed ?? {},
+    beats: beats.data,
+    view: view?.data,
+  });
+}
+
+const changed = "This reading is out of date or unavailable. Reload concerns to check the sources.";
+export async function draftInVoice(target: Target, day: number, draft: Draft) {
+  let context;
+  try {
+    context = await readVoice(target, day, draft);
+  } catch {
+    return { error: changed } as const;
+  }
+  if (!context)
+    return {
+      error:
+        "This needs a voice or approved expression and a commitment, linked stake or settlement condition. The original draft is still available. No AI call was made.",
+    } as const;
+  try {
+    const revision = await privateJudgment({
+      project: target.project,
+      day,
+      purpose: "voice",
+      system: voiceSystem,
+      schema: voiceSchema,
+      input: context.input,
+      maxTokens: 450,
+      parse: (raw) => voicedReading(raw, context),
+    });
+    return { revision } as const;
+  } catch {
+    return {
+      error:
+        "Studio couldn’t draft this reading. Check the film’s AI budget and setup. The original draft is still available.",
+    } as const;
+  }
 }
 
 // These RPCs check director access, the open day, source ownership and latest revision under lock.
@@ -42,6 +139,12 @@ export async function savePerspective({ project, character }: Target, day: numbe
         : !change.partner || !expectations.some((option) => option === change.expectation)
     )
       return "Choose a character and one of the listed actions, or leave both blank.";
+    if (change.voiced) {
+      const { draft, stamp } = change.voiced;
+      if (draft?.source !== change.source || change.previous !== null) return changed;
+      const current = await readVoice({ project, character }, day, draft).catch(() => null);
+      if (!current || current.stamp !== stamp) return changed;
+    }
   } else if (change.action !== "withdraw" || !validText(change.reason, 500)) {
     return "Give a reason for the correction in 500 characters or fewer.";
   }

@@ -3,6 +3,7 @@ import { activeValues, type Beat } from "@/lib/characters/room";
 import { readPerspectives } from "@/lib/characters/perspective-data";
 import { perspectivesAt, predictions, startingMemory } from "@/lib/characters/perspectives";
 import { realDateOf } from "@/lib/knowledge/timeline";
+import { reviewBatches, type ReportPair } from "@/lib/rehearsal/judge-batches";
 import { makeSeed, type Raw } from "@/lib/rehearsal/sources";
 import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
 import type { Region } from "@/lib/society/sources";
@@ -20,7 +21,7 @@ type Priority = Omit<Beat, "details"> & { character_id: string };
 
 // Read the same approved ledger as the Daily Briefing, through the open day only.
 // Only the dated outside coverage can advance during a rehearsal.
-export async function loadSeed(project: string): Promise<Seed> {
+export async function loadSeed(project: string, inspect?: (pair: ReportPair) => void): Promise<Seed> {
   const {
     db,
     desk,
@@ -200,18 +201,28 @@ export async function loadSeed(project: string): Promise<Seed> {
     (clock.data?.buffer_anchor && clock.data.buffer_anchor !== anchor)
   )
     throw Error("Rehearsal changed");
-  const seed = makeSeed({
-    day,
-    anchor,
-    today,
-    regions: surveys ? regions : [],
-    actors,
-    desk,
-    influences: active,
-    snapshots,
-    prices,
-    rules,
-    surveys: surveys ?? {},
-  });
+  const seed = makeSeed(
+    {
+      day,
+      anchor,
+      today,
+      regions: surveys ? regions : [],
+      actors,
+      desk,
+      influences: active,
+      snapshots,
+      prices,
+      rules,
+      surveys: surveys ?? {},
+    },
+    inspect,
+  );
   return readings === null ? { ...seed, perspectivesUnavailable: true } : seed;
+}
+
+// The page sends the browser counts and fingerprints, never this private input.
+export async function loadReview(project: string) {
+  const pairs: ReportPair[] = [];
+  const seed = await loadSeed(project, (pair) => pairs.push(pair));
+  return { seed, batches: reviewBatches(project, seed.day, pairs) };
 }

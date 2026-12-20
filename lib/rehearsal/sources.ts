@@ -6,6 +6,7 @@ import { realDateOf } from "../knowledge/timeline";
 import type { Region } from "../society/sources";
 import { reaction } from "../ticker/appraisal";
 import type { Contract, LinkRow, Stake } from "../ticker/market-stakes";
+import type { ReportPair } from "./judge-batches";
 import { reportReader } from "./report-leads";
 import { DAYS, type Actor, type Cue, type Exposure, type Seed, type Survey } from "./types";
 
@@ -25,7 +26,7 @@ export type Raw = {
 
 // This is the only conversion of raw, film-private rows to the director's sandbox.
 // The story is frozen at day. Only dated external observations move forward.
-export function makeSeed(raw: Raw): Seed {
+export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
   const { day, anchor, today, desk, regions } = raw;
   if (day !== desk.day) throw Error("Stale story day");
   const exposures: Exposure[] = [];
@@ -164,6 +165,25 @@ export function makeSeed(raw: Raw): Seed {
         for (const { item, headline, signal, story } of stories) {
           if (seen.has(headline) || seen.has(item.item_id) || offered.has(headline)) continue;
           const lead = match(story, earlier);
+          // Only the server-side comparison sees misses. Same availability,
+          // corrections and concern history as normal rehearsal. No new cue.
+          if (inspect && story.reached === d && !(d === day && actor.scored))
+            inspect({
+              actor: actor.id,
+              day: d,
+              through,
+              id: story.key,
+              headline,
+              concern: c.id,
+              title: story.title,
+              date: story.date,
+              aim: c.title,
+              test: c.test,
+              stake: stake?.body,
+              commitment: c.commitment,
+              rules,
+              baseline: lead ? (lead.investigate ? "investigate" : "lead") : "quiet",
+            });
           if (!lead) continue;
           offered.add(headline);
           fresh.add(headline);

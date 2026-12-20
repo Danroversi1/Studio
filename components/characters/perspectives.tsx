@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { savePerspective } from "@/app/projects/[projectId]/perspective-actions";
+import type { VoiceRevision } from "@/lib/characters/voiced-reading";
+import { draftInVoice, savePerspective } from "@/app/projects/[projectId]/perspective-actions";
 import { actions, type Concern, type Desk, type Target } from "@/lib/characters/concerns";
 import type { Draft } from "@/lib/characters/perspective-drafts";
 import { expectations, type Perspective } from "@/lib/characters/perspectives";
@@ -23,6 +24,7 @@ function note(text: string) {
 export function Perspectives({ target, name, data, concern, day, editable, refresh }: Props) {
   const [choice, choose] = useState("");
   const [busy, start] = useTransition();
+  const [drafting, setDrafting] = useState(false);
   const [error, setError] = useState("");
   const sources = concern.history.slice().reverse();
   const byId = new Map(sources.map((e) => [e.id, e]));
@@ -71,6 +73,22 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
         {row.withdrawn_at && editable && <p>Correction · {row.withdrawal_reason}</p>}
       </div>
     );
+  }
+
+  function voice(draft: Draft, edit: (result: VoiceRevision) => void) {
+    setError("");
+    setDrafting(true);
+    start(async () => {
+      try {
+        const result = await draftInVoice(target, day, draft);
+        if (result.revision) edit(result.revision);
+        else setError(result.error);
+      } catch {
+        setError("Studio couldn’t return the reading. Check the film’s AI budget before trying again.");
+      } finally {
+        setDrafting(false);
+      }
+    });
   }
 
   function save(change: Parameters<typeof savePerspective>[2]) {
@@ -131,7 +149,7 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
         )}
         {editable && (
           <Editor
-            key={[source.id, latest?.id, draft?.view, draft?.partner].join(":")}
+            key={[day, source.id, latest?.id, draft?.view, draft?.partner].join(":")}
             draft={draft}
             name={name}
             day={day}
@@ -139,9 +157,10 @@ export function Perspectives({ target, name, data, concern, day, editable, refre
             latest={latest}
             partners={data.partners}
             save={save}
+            voice={voice}
           />
         )}
-        {busy && <p role="status">Saving…</p>}
+        {busy && <p role="status">{drafting ? "Drafting in character…" : "Saving…"}</p>}
         {error && <p role="alert">{error}</p>}
       </fieldset>
     </details>
@@ -153,11 +172,13 @@ type EditorProps = Pick<Props, "name" | "day"> & {
   latest?: Perspective;
   draft?: Draft;
   partners: Props["data"]["partners"];
+  voice: (draft: Draft, edit: (result: VoiceRevision) => void) => void;
   save: (change: Parameters<typeof savePerspective>[2]) => void;
 };
 
-function Editor({ source, latest, draft, name, day, partners, save }: EditorProps) {
+function Editor({ source, latest, draft, name, day, partners, save, voice }: EditorProps) {
   const initial = latest?.partner_id ?? draft?.partner ?? "";
+  const [voiced, setVoiced] = useState<VoiceRevision>();
   const [partner, setPartner] = useState(initial);
   const [dismissed, dismiss] = useState(false);
   const [mode, setMode] = useState<"record" | "withdraw" | null>(null);
@@ -200,13 +221,28 @@ function Editor({ source, latest, draft, name, day, partners, save }: EditorProp
           <button type="button" className="btn" onClick={() => setMode("record")}>
             Revise draft
           </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() =>
+              voice(draft, (result) => {
+                setVoiced(result);
+                setPartner(result.expectation ? initial : "");
+                setMode("record");
+              })
+            }
+          >
+            Draft in {name}’s voice · 1 AI call
+          </button>
           <button type="button" className="btn" onClick={() => dismiss(true)}>
             Leave open
           </button>
         </div>
         <p className="text-xs text-muted">
-          Leave it open and nothing is saved. Keeping a reading can shape the 30-day rehearsal. Use Revise
-          draft to opt into room exercises.
+          An in-character draft sends the concern, voice, any commitments, linked stake and relevant
+          relationship ratings to the film’s AI model for a private edit. Without a commitment, Studio uses
+          the linked stake or what would settle this concern. Leaving it open saves no reading. A saved
+          reading can shape the 30-day rehearsal.
         </p>
       </div>
     );
@@ -243,6 +279,7 @@ function Editor({ source, latest, draft, name, day, partners, save }: EditorProp
           partner: partner || null,
           expectation: text("expectation") || null,
           share: data.has("share"),
+          ...(voiced && draft && { voiced: { draft, stamp: voiced.stamp } }),
         });
       }}
     >
@@ -256,6 +293,17 @@ function Editor({ source, latest, draft, name, day, partners, save }: EditorProp
         </>
       ) : (
         <>
+          {voiced && (
+            <div role="status">
+              <p className="text-sm">AI draft · Check the interpretation and any prediction before saving.</p>
+              <details className="text-xs text-muted">
+                <summary className="cursor-pointer">Which source shaped this?</summary>
+                <p>
+                  {voiced.citation.kind} · Day {voiced.citation.day} · {voiced.citation.wording}
+                </p>
+              </details>
+            </div>
+          )}
           <label>
             What does this mean to {name} now?
             <textarea
@@ -263,7 +311,7 @@ function Editor({ source, latest, draft, name, day, partners, save }: EditorProp
               name="interpretation"
               required
               maxLength={500}
-              defaultValue={latest?.interpretation ?? draft?.interpretation}
+              defaultValue={voiced?.interpretation ?? latest?.interpretation ?? draft?.interpretation}
             />
           </label>
           {!latest && partners.length > 0 && (
@@ -289,7 +337,9 @@ function Editor({ source, latest, draft, name, day, partners, save }: EditorProp
                   name="expectation"
                   required
                   defaultValue={
-                    latest?.expectation ?? (partner === draft?.partner ? draft.expectation : "") ?? ""
+                    latest?.expectation ??
+                    (partner === draft?.partner ? (voiced ? voiced.expectation : draft.expectation) : "") ??
+                    ""
                   }
                 >
                   <option value="">Choose an action</option>
@@ -324,6 +374,7 @@ function Editor({ source, latest, draft, name, day, partners, save }: EditorProp
           type="button"
           className="btn"
           onClick={() => {
+            setVoiced(undefined);
             setPartner(initial);
             setMode(null);
           }}
