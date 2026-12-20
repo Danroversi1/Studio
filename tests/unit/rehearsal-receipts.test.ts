@@ -193,3 +193,24 @@ test("One incoming copy cannot reward two earlier private acts on the same versi
   delete at("b", 8).dispatch;
   assert.equal(receipts(11, "b")[0].kind, "discovery");
 });
+
+test("A changing wait window fires once and an arrival always precedes an alert", () => {
+  const { path, at } = trial();
+  const window = (s: Step) => (s.stress >= 60 ? 1 : 3);
+  const alerts = (day: number) => exchangeReceipts(path, names, day, window).filter((r) => r.actor === "a");
+  at("a", 10).stress = 65;
+  assert.deepEqual(alerts(9), []);
+  assert.match(alerts(10)[0].text, /Two days after/);
+  assert.deepEqual(alerts(11), []);
+  at("a", 10).feedback = [{ ...ask, sent: 9 }];
+  assert.deepEqual(
+    alerts(10).map((r) => r.kind),
+    ["ask"],
+  );
+  at("a", 9).stress = 60;
+  assert.match(alerts(9)[0].text, /One day after/);
+  assert.deepEqual(
+    alerts(10).map((r) => r.kind),
+    ["ask"],
+  );
+});

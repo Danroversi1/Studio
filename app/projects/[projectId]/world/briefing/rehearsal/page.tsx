@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
-import { consequencePages } from "@/lib/rehearsal/consequence-page";
+import { directorReadings } from "@/lib/rehearsal/consequence-page";
 import { loadReview } from "./data";
 import { Lab } from "./lab";
 
@@ -38,7 +38,7 @@ export default async function Rehearsal({ params }: { params: Promise<{ projectI
           seed={review.seed}
           project={projectId}
           pages={review.batches.map((b) => b.page)}
-          readings={consequencePages(projectId, review.seed).jobs.map((j) => j.page)}
+          readings={directorReadings(projectId, review.seed).map((j) => j.page)}
         />
       )}
     </div>

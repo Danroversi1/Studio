@@ -1,7 +1,13 @@
 import { createHash } from "node:crypto";
 import { enact, type Observed } from "./aftermath";
 import { selfModel, type SelfModel } from "./self-model";
-import { attributionRequest, attributionSystem, personalSystem, type Opening } from "./attribution";
+import {
+  attributionRequest,
+  attributionSystem,
+  personalReading,
+  personalSystem,
+  type Opening,
+} from "./attribution";
 import { compareLearning } from "./learning";
 import type { Run, Seed } from "./types";
 
@@ -16,10 +22,12 @@ export type ConsequencePage = {
   kind: string;
   baseline?: Move;
   self?: SelfModel;
+  comparison?: { startingStress: number; originalStress: number };
 };
 export type ConsequenceResult =
   | { error: string }
   | {
+      feeling?: string;
       belief: string;
       reason: string;
       before?: number;
@@ -78,7 +86,13 @@ export function exchangeOpening(seed: Seed, path: Run, event: Observed, perspect
   if (!wording.trim()) throw Error("No dated objective");
   return {
     ...(perspective === "personal" && {
-      perspective: { actor, observation: receipt.id, day: receipt.day, self: selfModel(seed, path, event) },
+      perspective: {
+        actor,
+        observation: receipt.id,
+        day: receipt.day,
+        silence: receipt.kind === "silence",
+        self: selfModel(seed, path, event),
+      },
     }),
     seed: pick.seed,
     policies: [{ actor, situation, prior: pick.values }],
@@ -137,6 +151,42 @@ export function consequencePages(project: string, seed: Seed, perspective: Persp
   return { snapshot, jobs, path, run };
 }
 
+// A single optional comparison per sender. Keep the evidence, preferences,
+// calendar, partner and draw unchanged. No actor ID or stress from a client.
+export function directorReadings(project: string, seed: Seed) {
+  const { jobs } = consequencePages(project, seed);
+  const items = jobs.map((job) => ({ ...job, seed }));
+  if (!seed.emotionalFeedback || seed.afterSend) return items;
+  const compared = new Set<string>();
+  return items.flatMap((item) => {
+    const { receipt, action } = item.event;
+    if (
+      receipt.kind !== "silence" ||
+      action.step.silence ||
+      action.step.waitingStrain ||
+      compared.has(receipt.actor)
+    )
+      return [item];
+    compared.add(receipt.actor);
+    const person = seed.actors.find((p) => p.id === receipt.actor)!;
+    const low = person.restStress,
+      high = person.threshold - 1;
+    const current = action.step.stress;
+    if (high <= low || current >= person.threshold) return [item];
+    const stress = current < (high + low) / 2 ? high : low;
+    const alternative = {
+      ...seed,
+      afterSend: { actor: receipt.actor, request: receipt.request, day: receipt.actionDay, stress },
+    };
+    const paired = consequencePages(project, alternative).jobs.find((j) => j.event.receipt.id === receipt.id);
+    // A real reply can arrive before the hypothetical wait would expire.
+    // Do not invent a second silence or substitute an unrelated decision.
+    if (!paired || paired.page.action !== item.page.action) return [item];
+    const comparison = { startingStress: stress, originalStress: current };
+    return [item, { ...paired, page: { ...paired.page, comparison }, seed: alternative }];
+  });
+}
+
 // Rebuild before applying even a previously validated reply. A director
 // selects a server-generated key, never the actor, evidence, priors or score.
 export function replayReading(
@@ -168,6 +218,9 @@ export function replayReading(
       ? "No perceived progress or setback. Preferences stay unchanged."
       : "No supported update. Preferences stay unchanged.";
   const result: ConsequenceResult = {
+    ...(perspective === "personal" && raw && typeof raw === "object" && Object.hasOwn(raw, "feeling")
+      ? { feeling: personalReading(raw).feeling }
+      : {}),
     belief: parsed.cause,
     reason,
     before: lesson.before,

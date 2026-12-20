@@ -315,6 +315,25 @@ export function run(
         });
       }
     flow?.endDay(day, result);
+    // A matched rehearsal can change the sender's stress *after* the same
+    // visible act. Keep that day intact. Tomorrow still uses normal recovery.
+    const branch = seed.afterSend;
+    if (seed.emotionalFeedback && branch?.day === day) {
+      const sent = steps.find((s) => s.actor === branch.actor);
+      const message = sent?.dispatch?.recipient
+        ? sent.dispatch
+        : sent?.answer?.kind === "ask"
+          ? sent.answer
+          : null;
+      if (
+        !message ||
+        message.request !== branch.request ||
+        !Number.isSafeInteger(branch.stress) ||
+        Math.abs(branch.stress) > 100
+      )
+        throw Error("Changed pressure comparison");
+      states.get(branch.actor)!.stress = branch.stress;
+    }
     yesterday = steps;
   }
   return result;

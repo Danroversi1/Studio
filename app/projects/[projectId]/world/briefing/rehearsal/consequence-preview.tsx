@@ -45,8 +45,8 @@ function Readings({ project, pages }: Props) {
       <ul className="divide-y divide-line">
         {pages.map((p) => {
           const result = results[p.key];
-          return (
-            <li key={p.key} className="grid gap-2 break-words py-3">
+          const content = (
+            <div className="grid gap-2 break-words py-3">
               <p className="eyebrow">
                 {p.actor} · Day {p.day} · {p.kind === "silence" ? "No reply yet" : "Observation"}
               </p>
@@ -54,13 +54,27 @@ function Readings({ project, pages }: Props) {
                 Day {p.actionDay} · {p.action}
               </p>
               <p>{p.text}</p>
+              {p.self?.silence && (
+                <p className="text-soft">
+                  Stress {p.self.silence.before} → {p.self.currentStress}
+                  {p.baseline ? ` · Day ${p.baseline.day} · ${p.baseline.text}` : " · No later decision"}
+                </p>
+              )}
               {p.self && (
                 <details className="text-soft">
                   <summary className="cursor-pointer">What shapes {p.actor}’s reading?</summary>
                   <div className="mt-2 grid gap-1">
                     <p>
-                      Day {p.day} stress {p.self.currentStress} · Breaking point {p.self.breakingPoint}
+                      Day {p.day} stress {p.self.currentStress} · Happiness {p.self.currentHappiness} ·
+                      Breaking point {p.self.breakingPoint}
                     </p>
+                    {p.self.silence && (
+                      <p>
+                        Stress from waiting {p.self.silence.waitingDays}{" "}
+                        {p.self.silence.waitingDays === 1 ? "day" : "days"} · +{p.self.silence.rise} (included
+                        above)
+                      </p>
+                    )}
                     <p>
                       Resting stress {p.self.restStress} · Resting happiness {p.self.restHappiness} ·
                       Quiet-day recovery {p.self.recoveryPercent}%
@@ -79,6 +93,18 @@ function Readings({ project, pages }: Props) {
                       </p>
                     ) : (
                       <p>The original concern is no longer active.</p>
+                    )}
+                    {p.self.otherActiveConcerns.length > 0 && (
+                      <div className="mt-1">
+                        <p className="font-medium">Other active concerns</p>
+                        <ul className="list-disc pl-5">
+                          {p.self.otherActiveConcerns.map((concern, i) => (
+                            <li key={i}>
+                              {concern.kind} · {concern.title} · {concern.intensity}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 </details>
@@ -101,10 +127,13 @@ function Readings({ project, pages }: Props) {
                 ) : (
                   <>
                     <div className="grid gap-1 bg-accent-soft p-3">
+                      {result.feeling && <p className="mb-2 font-medium">“{result.feeling}”</p>}
                       <p className="eyebrow">
                         {result.timing ? "Tentative belief from timing alone" : "Possible belief"}
                       </p>
-                      <p>{result.belief ? `“${result.belief}”` : "No clear connection."}</p>
+                      <p>
+                        {result.belief ? `“${result.belief}”` : "No clear connection to the earlier action."}
+                      </p>
                       <p className="text-soft">{result.reason}</p>
                     </div>
                     {p.baseline || result.next ? (
@@ -140,6 +169,27 @@ function Readings({ project, pages }: Props) {
                   </>
                 )}
               </div>
+            </div>
+          );
+          return (
+            <li key={p.key}>
+              {p.comparison ? (
+                <details className="py-2">
+                  <summary className="cursor-pointer font-medium">
+                    What if {p.actor} felt{" "}
+                    {p.comparison.startingStress > p.comparison.originalStress ? "more" : "less"} pressure
+                    after sending?
+                  </summary>
+                  <p className="help mt-2">
+                    Hypothetical replay · Stress after sending changes from {p.comparison.originalStress} to{" "}
+                    {p.comparison.startingStress}. The same request went out. The usual recovery rate still
+                    applies.
+                  </p>
+                  {content}
+                </details>
+              ) : (
+                content
+              )}
             </li>
           );
         })}
