@@ -6,6 +6,8 @@ import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { run } from "@/lib/rehearsal/engine";
 import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
+import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
+import { JudgeControls } from "./judge-controls";
 import { SocietyControls } from "./society-controls";
 import { actions as tactics } from "@/lib/rehearsal/drama";
 
@@ -113,7 +115,7 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
   );
 }
 
-export function Lab({ seed }: { seed: Seed }) {
+export function Lab({ seed, project, pages }: { seed: Seed; project?: string; pages?: ReviewPage[] }) {
   const [backfill, setBackfill] = useState(false);
   const [sources, setSources] = useState("both");
   const inputs = useMemo(
@@ -488,6 +490,16 @@ export function Lab({ seed }: { seed: Seed }) {
             </p>
           </div>
         </div>
+        {project && pages && (
+          <JudgeControls
+            project={project}
+            pages={sources === "both" || sources === "Report" ? pages : []}
+            actor={actor.id}
+            name={actor.name}
+            day={day}
+            follow={setDay}
+          />
+        )}
         {moments.length > 0 && (
           <label className="grid gap-1 text-sm text-muted">
             Jump to a turning point for {actor.name}
