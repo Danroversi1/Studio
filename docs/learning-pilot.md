@@ -35,13 +35,22 @@ Use the offline command on a private JSON plan outside version control. Supply `
 node --import tsx scripts/learning-preflight.ts < /private/path/plan.json
 ```
 
-For each feasible action, isolate a setback to the leader or a gain for one alternative. A typical receipt uses a magnitude of 0.5 with confidence 0.5. A strong receipt uses 1 with confidence 0.8. Both are assumptions for sensitivity testing.
+For each feasible action, isolate a perceived setback to the leader or a gain for one alternative. A person can see an event accurately and misunderstand its cause. For example, a technician sees their access restored after filing a request and credits the request, even though a scheduled repair restored access. Hold perceived progress constant when comparing confidence. The first three columns test the same magnitude. The last is a separate upper bound for the chosen action.
 
-- **Needed** counts same-sign receipts required to change the preferred action, one per day, using the actual update curve and seeded tie decision. A null means the preference stops moving before the choice changes.
+| Hypothesis | Absolute progress | Confidence |
+| --- | ---: | ---: |
+| Timing alone | 0.5 | 0.25 |
+| Misreading an observed event, plausible | 0.5 | 0.50 |
+| Misreading an observed event, strong | 0.5 | 0.80 |
+| Full achievement or setback, strong | 1 | 0.80 |
+
+The observer never gets a hint about the hidden cause. An accurate reading with identical confidence and progress has exactly the same effect. Label a mistake after replay by checking the independent account of what happened. Unknown causes stay unclassified. These hypotheses measure how much an interpretation could move a choice, not how often a person will make that mistake.
+
+- **Each cell** gives the number of distinct receipts needed at one per day, followed by the action on the supplied calendar. The count uses the actual update curve and seeded tie decision. “Never” means the preference stops moving before the choice changes under this assumption.
 - **Distinct** counts eligible outcome versions before this probe. They are opportunities, with no guarantee of attribution.
-- **Off and on** show a second calculation. Apply the corresponding hypothetical reading to every eligible receipt for that action on its scheduled date. The real scorer handles duplicate credit, caps and exploration. Two receipts on a single date may be insufficient even when the count looks high enough.
+- **Off** gives the action without learning. Compare it with the action after the slash. The scorer applies the hypothetical reading to every eligible receipt for this action on its scheduled date, accounting for duplicate credit, caps and exploration. Two receipts on the same date may be insufficient even when the count looks high enough.
 
-Synthetic check only, with verify at 0.21, conceal at 0.18 and wait at zero. Two typical gains move conceal to 0.196 and then 0.2112. One typical setback moves verify to 0.1745. With verify at 0.26 instead, two strong gains for conceal on the same day stop at 0.23, while the same gains on separate days reach 0.28. These values are anonymous test inputs.
+In the anonymous test with verify at 0.25, conceal at 0.18 and wait at zero, moving conceal past verify takes 10 timing-only gains, 5 plausible observed gains or 3 strong observed gains. The full achievement control takes 2. A separate test starts verify at 0.26. Two full gains for conceal on the same day stop at 0.23, while the same gains on separate days reach 0.28. These examples test the math only.
 
 A negative sensitivity result concerns the tested single-action scenarios. Different combinations of gains and setbacks may still change a choice. Preserve the report before judging any real consequences. Keep the actors, policy, world history, seed and success criteria fixed even if the first result is quiet.
 

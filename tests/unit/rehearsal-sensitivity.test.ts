@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sensitivity, type Plan } from "../../lib/rehearsal/sensitivity";
+import { sensitivity, sensitivityTable, type Plan } from "../../lib/rehearsal/sensitivity";
 
 function synthetic(): Plan {
   const ctx = { actor: "A", situation: "inspection" };
@@ -44,7 +44,9 @@ test("Synthetic priors need two typical gains, one typical setback or one strong
   assert.deepEqual(
     gains.map((r) => [r.scenario, r.needed, r.distinct, r.flips]),
     [
+      ["timing", 4, 2, false],
       ["typical", 2, 2, true],
+      ["observedStrong", 2, 2, true],
       ["strong", 1, 2, true],
     ],
   );
@@ -58,8 +60,9 @@ test("Synthetic priors need two typical gains, one typical setback or one strong
   const changed = sensitivity(plan);
   assert.notEqual(changed.openingHash, result.openingHash);
   const slow = changed.rows.filter((r) => r.action === "conceal");
-  assert.equal(slow[0].needed, null);
-  assert(slow[1].needed! > slow[1].distinct);
+  assert(slow.filter((r) => r.scenario !== "strong").every((r) => r.needed === null));
+  const full = slow.find((r) => r.scenario === "strong")!;
+  assert(full.needed! > full.distinct);
   assert(changed.rows.every((r) => !r.flips));
 });
 
@@ -77,6 +80,8 @@ test("Count unique witnessed opportunities strictly before the probe and honor e
   assert.deepEqual(
     gains.map((r) => [r.distinct, r.flips]),
     [
+      [1, false],
+      [1, false],
       [1, false],
       [1, true],
     ],
@@ -115,4 +120,49 @@ test("Repeated news known before acting supplies no sensitivity opportunities", 
   assert(sensitivity(p).rows.every((r) => r.distinct === 0 && !r.flips));
   delete p.opening.policies[0].prior.verify;
   assert.throws(() => sensitivity(p), /prior/);
+});
+
+test("Timing and observed misreadings isolate confidence, with full progress reported separately", () => {
+  const plan = synthetic();
+  plan.opening.policies[0].prior.verify = 0.25;
+  const { rows } = sensitivity(plan);
+  const gains = rows.filter((r) => r.action === "conceal");
+  assert.deepEqual(
+    gains.map((r) => [r.basis, r.confidence, r.reward, r.needed]),
+    [
+      ["timing", 0.25, 0.5, 10],
+      ["observed", 0.5, 0.5, 5],
+      ["observed", 0.8, 0.5, 3],
+      ["observed", 0.8, 1, 2],
+    ],
+  );
+  assert.deepEqual(
+    rows.filter((r) => r.action === "verify").map((r) => r.reward),
+    [-0.5, -0.5, -0.5, -1],
+  );
+  const lines = sensitivityTable(rows);
+  assert.equal(lines.length, 3);
+  const line = lines.find((r) => r.action === "conceal")!;
+  assert.deepEqual(
+    [line["Timing .25"], line["Observed .50"], line["Observed .80"], line["Full ±1 .80"]],
+    ["10 / verify", "5 / verify", "3 / verify", "2 / conceal"],
+  );
+  assert.doesNotMatch(JSON.stringify(lines), /Private receipt|Sensor failed|Prevent a failure/);
+});
+
+test("An observed misreading can switch a choice that stays put under timing alone", () => {
+  const plan = synthetic();
+  plan.opening.policies[0].prior.verify = 0.22;
+  const options = sensitivity(plan).rows.filter((r) => r.action === "conceal");
+  assert.deepEqual(
+    options.map((r) => r.flips),
+    [false, false, true, true],
+  );
+  const receipts = plan.opening.observations;
+  for (let day = 9; day <= 12; day++) {
+    receipts.push({ ...receipts[1], day, id: "o" + day, outcome: "event" + day });
+  }
+  plan.opening.probes[0].day = 13;
+  const timing = sensitivity(plan).rows.find((r) => r.action === "conceal" && r.basis === "timing")!;
+  assert.deepEqual([timing.needed, timing.distinct, timing.flips], [6, 6, true]);
 });

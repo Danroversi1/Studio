@@ -14,6 +14,16 @@ import {
 // personal preferences or turn unobserved reports into learning opportunities.
 export type Plan = { firstDay: number; actors: string[]; opening: Opening };
 
+// A plausible misreading of something seen has the same learning effect as
+// an accurate reading at the same confidence. Truth belongs to evaluation.
+// Keep the old full gain/setback as a separate stress test.
+const scenarios = [
+  { scenario: "timing", basis: "timing", confidence: 0.25, magnitude: 0.5 },
+  { scenario: "typical", basis: "observed", confidence: 0.5, magnitude: 0.5 },
+  { scenario: "observedStrong", basis: "observed", confidence: 0.8, magnitude: 0.5 },
+  { scenario: "strong", basis: "observed", confidence: 0.8, magnitude: 1 },
+] as const;
+
 function threshold(c: Choice, action: Action, reward: number, confidence: number) {
   let value = c.before[action]!;
   const leader = preferred(c.before, c.tieOrder);
@@ -83,10 +93,8 @@ export function sensitivity({ firstDay, actors, opening }: Plan) {
           return d ? [{ o, d }] : [];
         });
         const distinct = new Set(opportunities.map(({ o }) => o.outcome)).size;
-        return (["typical", "strong"] as const).map((scenario) => {
-          const direction = action === leader ? -1 : 1;
-          const confidence = scenario === "strong" ? 0.8 : 0.5;
-          const reward = direction * (scenario === "strong" ? 1 : 0.5);
+        return scenarios.map(({ scenario, basis, confidence, magnitude }) => {
+          const reward = action === leader ? -magnitude : magnitude;
           // Let the real scorer handle ordering, retries, daily caps and the
           // shared draw. These favorable hypothetical effects never enter a tape.
           const {
@@ -97,6 +105,7 @@ export function sensitivity({ firstDay, actors, opening }: Plan) {
             attributions: opportunities.map(({ o, d }) => ({
               decision: d.id,
               observation: o.id,
+              basis,
               confidence,
               cause: "Sensitivity check",
               progress: d.aims.map((a) => ({ aim: a.id, value: reward })),
@@ -111,6 +120,7 @@ export function sensitivity({ firstDay, actors, opening }: Plan) {
             action,
             prior: c.before[action]!,
             scenario,
+            basis,
             reward,
             confidence,
             needed: threshold(c, action, reward, confidence),
@@ -124,4 +134,47 @@ export function sensitivity({ firstDay, actors, opening }: Plan) {
       });
     });
   return { openingHash: createHash("sha256").update(JSON.stringify(opening)).digest("hex"), rows };
+}
+
+// One line per feasible action. Probe IDs are unique across the frozen opening.
+export function sensitivityTable(rows: ReturnType<typeof sensitivity>["rows"]) {
+  const lines = new Map<string, Record<string, string | number | boolean>>();
+  const columns = {
+    timing: "Timing .25",
+    typical: "Observed .50",
+    observedStrong: "Observed .80",
+    strong: "Full ±1 .80",
+  };
+  for (const {
+    actor,
+    situation,
+    probe,
+    day,
+    leader,
+    action,
+    prior,
+    distinct,
+    exploring,
+    off,
+    scenario,
+    needed,
+    on,
+  } of rows) {
+    const key = JSON.stringify([probe, action]);
+    const line = lines.get(key) ?? {
+      actor,
+      situation,
+      probe,
+      day,
+      leader,
+      action,
+      prior,
+      distinct,
+      exploring,
+      off,
+    };
+    line[columns[scenario]] = `${needed ?? "never"} / ${on}`;
+    lines.set(key, line);
+  }
+  return [...lines.values()];
 }
