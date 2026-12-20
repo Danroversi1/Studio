@@ -211,6 +211,7 @@ export function followRetests(
         const { actor, goal } = step;
         const delivered = feedback.get(key(actor, day));
         if (delivered) step.feedback = delivered;
+        options.log?.beforeDecisions?.(step);
         for (const { letter, concern } of outgoing.get(key(actor, day)) ?? []) {
           const subject = requests.find((r) => r.id === letter.request)!.subject;
           const fact = {

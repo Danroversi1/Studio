@@ -13,7 +13,7 @@ const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(va
 const project = "offline-exchange-v1";
 type Parent = ExchangeInput & { comparison: ReturnType<typeof replayExchange> };
 
-function summarize(path: Run) {
+function summarize(path: Run, emotional = false) {
   const days = path.steps.flatMap(({ actor, day, observations, nextMove, notices }) =>
     observations || nextMove || notices ? [{ actor, day, observations, nextMove, notices }] : [],
   );
@@ -22,12 +22,25 @@ function summarize(path: Run) {
     // A missing observation by itself is not a behavioral difference.
     behaviorHash: digest({
       ...path,
-      steps: path.steps.map(({ nextMove, dispatch, answer, observations: _seen, ...s }) => ({
-        ...s,
-        nextMove: nextMove && { ...nextMove, why: undefined },
-        dispatch: dispatch && { ...dispatch, why: undefined },
-        answer: answer && { ...answer, why: undefined },
-      })),
+      steps: path.steps.map(
+        ({
+          nextMove,
+          dispatch,
+          answer,
+          observations: _seen,
+          mistake: _mistake,
+          silence: _silence,
+          relief: _relief,
+          waitingStrain: _strain,
+          ...s
+        }) => ({
+          ...s,
+          ...(emotional && { stress: undefined, happiness: undefined }),
+          nextMove: nextMove && { ...nextMove, why: undefined },
+          dispatch: dispatch && { ...dispatch, why: undefined },
+          answer: answer && { ...answer, why: undefined },
+        }),
+      ),
     }),
     days,
   };
@@ -44,8 +57,8 @@ function checkedSeed(parent: Parent) {
 function prepare(parent: Parent, mode: Perspective) {
   const { seed, original } = checkedSeed(parent);
   const { path, jobs, snapshot } = consequencePages(project, seed, mode);
-  const baseline = summarize(path);
-  const off = summarize(enact(seed, { learning: false }).path);
+  const baseline = summarize(path, seed.emotionalFeedback);
+  const off = summarize(enact(seed, { learning: false }).path, seed.emotionalFeedback);
   const questions = jobs.map(({ page, input, opening, event }) => ({
     key: page.key,
     input,
@@ -54,7 +67,7 @@ function prepare(parent: Parent, mode: Perspective) {
     baseline: page.baseline,
     preference: opening.policies[0].prior,
     action: event.action.pick.action,
-    without: summarize(enact(seed, { without: event.receipt.id }).path),
+    without: summarize(enact(seed, { without: event.receipt.id }).path, seed.emotionalFeedback),
   }));
   const run = {
     parent: original.hash,
@@ -91,7 +104,7 @@ export function replayObservations(
     const row = replies.find((r) => r.key === q.key);
     if (!row || digest(row.input) !== digest(q.input)) throw Error("Different personal evidence");
     const { lesson, path, result } = replayReading(project, seed, q.key, row.reply, mode);
-    const outcome = summarize(path);
+    const outcome = summarize(path, seed.emotionalFeedback);
     return {
       key: q.key,
       lesson,
@@ -126,8 +139,8 @@ function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
         next: null,
         fingerprint: chain,
         trace,
-        baseline: summarize(start.path),
-        outcome: summarize(run.path),
+        baseline: summarize(start.path, seed.emotionalFeedback),
+        outcome: summarize(run.path, seed.emotionalFeedback),
       };
     }
     const opening = exchangeOpening(seed, run.path, event, mode);
@@ -139,7 +152,7 @@ function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
       // the trace, the model's prior answers or a hypothetical later day.
       return {
         complete: false,
-        next: { key, system: job.system, input: job.input },
+        next: { key, system: job.system, schema: job.schema, input: job.input },
         fingerprint: chain,
         trace,
       };

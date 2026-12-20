@@ -73,6 +73,10 @@ export type Exposure = {
   surveys: Survey[];
 };
 export type Seed = {
+  emotionalFeedback?: boolean;
+  // Reconstructed on the server for a paired, hypothetical reading only.
+  afterSend?: { actor: string; request: string; day: number; stress: number };
+  mistakeSeed?: string; // Offline sensitivity stream only. Never changes lab evidence.
   // Optional, local to a validated private replay. Never accepted by a server action.
   experience?: import("./decision").Experience;
   perspectivesUnavailable?: boolean;
@@ -113,6 +117,10 @@ export type Dispatch = {
 };
 export type Letter = { request: string; sender: string; sent: number; text: string; question: string };
 export type Step = {
+  mistake?: import("./lapse").Mistake;
+  waitingStrain?: number;
+  silence?: { before: number; rise: number; waitingDays: number; reading: string };
+  relief?: { reason: "answer" | "good news" | "reassurance"; drop: number };
   observations?: import("./receipts").ExchangeReceipt[];
   nextMove?: { receipt: string; request: string; text: string; why: string; recipient?: string };
   notices?: { request: string; from: string; sent: number; text: string }[];

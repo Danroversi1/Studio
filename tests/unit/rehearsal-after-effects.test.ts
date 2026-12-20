@@ -4,8 +4,9 @@ import { execFileSync } from "node:child_process";
 import { enact } from "../../lib/rehearsal/aftermath";
 import { attributionRequest, attributionSystem, personalSystem } from "../../lib/rehearsal/attribution";
 import { readSequence } from "../../lib/rehearsal/observation-trial";
-import { consequencePages, replayReading } from "../../lib/rehearsal/consequence-page";
-import type { Actor, Exposure, Run, Seed } from "../../lib/rehearsal/types";
+import { consequencePages, directorReadings, replayReading } from "../../lib/rehearsal/consequence-page";
+import { waitingStress } from "../../lib/rehearsal/silence";
+import type { Actor, Exposure, Run, Seed, Step } from "../../lib/rehearsal/types";
 
 // Synthetic boundary case only. The two people are nearly indifferent between
 // two actions. No next action, outcome, message or recipient is injected.
@@ -220,6 +221,7 @@ test("The same unanswered message yields the same private prompt whether the rea
     { choice: 2 },
     { quote: "privately on hold" },
     { confidence: "strong" },
+    { basis: "observed", confidence: "strong" },
     { effects: [] },
   ]) {
     assert.throws(() => replayReading("film", seed, silence.page.key, { ...bad, ...change }), /attribution/);
@@ -288,6 +290,8 @@ test("A personal reading changes only observer context. The neutral control and 
     recoveryPercent: 15,
     breakingPoint: 88,
     currentStress: current.stress,
+    currentHappiness: current.happiness,
+    otherActiveConcerns: [],
     correspondent: { name: partner.name, trust: 72, respect: 0 },
     activeConcern: { title: "Missed warning", kind: "Fear", intensity: 60 },
   });
@@ -381,4 +385,146 @@ test("Two different reports can teach the same person twice. Earlier private fee
   const other = structuredClone(seed);
   other.actors[0].restStress++;
   assert.throws(() => readSequence(other, answers), /order/);
+});
+
+test("Two private views of the same silence can lead to different actions without learning or a new send", () => {
+  const seed = fixture();
+  seed.emotionalFeedback = true;
+  seed.actors[0].rate = 20;
+  seed.experience!.policies[0].prior = { verify: 0.25, confront: 0.15, wait: 0 };
+  const fixed = structuredClone(seed);
+  const pair = directorReadings("film", seed).filter(
+    (j) => j.page.kind === "silence" && j.page.actor === "reader",
+  );
+  assert.equal(pair.length, 2);
+  const [calm, anxious] = pair;
+  assert.deepEqual(seed, fixed);
+  assert.equal(anxious.page.comparison?.startingStress, 59);
+  assert.deepEqual(calm.input.candidates, anxious.input.candidates);
+  assert.deepEqual(calm.event.action.step, anxious.event.action.step);
+  assert.equal(calm.page.day, calm.page.actionDay + 3);
+  assert.equal(anxious.page.day, calm.page.actionDay + 1);
+  assert.notEqual(calm.page.key, anxious.page.key);
+  const a = enact(calm.seed).path,
+    b = enact(anxious.seed).path;
+  assert.deepEqual(through(a, calm.page.actionDay), through(b, calm.page.actionDay));
+  const response = (p: Run) => p.steps.find((s) => s.silence)!.silence!;
+  assert.ok(response(b).rise > response(a).rise);
+  assert.notEqual(response(a).reading, response(b).reading);
+  assert.match(calm.page.baseline!.text, /still possible/);
+  assert.match(anxious.page.baseline!.text, /presses/);
+  assert.ok(anxious.page.baseline!.day < calm.page.baseline!.day);
+  assert.equal(b.steps.filter((s) => s.silence).length, 1);
+  assert.ok(b.steps.every((s) => s.stress < 60 && !s.mistake));
+  assert.equal(b.steps.filter((s) => s.actor === "reader").at(-1)!.stress, 4);
+  assert.doesNotMatch(JSON.stringify(notices(b)[0].notices), /stress|pressure|feeling|threshold|0\.15/i);
+  assert.throws(() => replayReading("film", seed, anxious.page.key, unclear), /changed/);
+  const feeling = "I keep wondering whether I missed a warning.";
+  const result = replayReading("film", anxious.seed, anxious.page.key, { ...unclear, feeling });
+  assert.equal(result.result.feeling, feeling);
+  assert.equal(result.lesson.reason, "unclear");
+  assert.deepEqual(result.path, b);
+  for (const invalid of [3, "x".repeat(241), "<script>"]) {
+    assert.throws(
+      () => replayReading("film", anxious.seed, anxious.page.key, { ...unclear, feeling: invalid }),
+      /personal reading/,
+    );
+  }
+  const omitted = enact(anxious.seed, { without: anxious.event.receipt.id }).path;
+  assert.ok(!omitted.steps.some((s) => s.silence || s.nextMove));
+});
+
+test("A real reply closes the specific wait even if the sender has already worried", () => {
+  const seed = fixture(true);
+  seed.emotionalFeedback = true;
+  const row = directorReadings("film", seed).find((j) => j.page.kind === "ask")!;
+  const dispatch = row.event.action.step;
+  const high = {
+    ...seed,
+    afterSend: { actor: dispatch.actor, request: dispatch.dispatch!.request, day: dispatch.day, stress: 50 },
+  };
+  const path = enact(high).path;
+  const own = path.steps.filter((s) => s.actor === dispatch.actor);
+  const early = own.find((s) => s.silence)!;
+  const reply = own.find((s) => s.feedback)!;
+  assert.ok(early.day < reply.day);
+  assert.equal(reply.relief?.reason, "answer");
+  assert.equal(reply.relief?.drop, early.silence?.rise);
+  assert.equal(reply.stress, 50);
+  assert.ok(!own.some((s) => s.day >= reply.day && s.silence));
+});
+
+test("Waiting compounds only its own capped strain. Good news, reassurance and a matched answer ease it", () => {
+  const seed = fixture();
+  const person = seed.actors[0];
+  const step = (day: number): Step => ({
+    actor: person.id,
+    day,
+    through: null,
+    stress: 22,
+    happiness: 0,
+    burden: 0,
+    response: "",
+    shift: 0,
+    changed: false,
+    crossing: false,
+  });
+  const send = (day: number, request: string): Step => ({
+    ...step(day),
+    dispatch: { request, kind: "share", recipient: "partner", text: "Sent", why: "Private" },
+  });
+  const notice = (action: Step, today: Step, concern = person.id) => ({
+    step: action,
+    concern,
+    receipt: {
+      actor: person.id,
+      day: today.day,
+      actionDay: action.day,
+      kind: "silence" as const,
+      request: action.dispatch!.request,
+      id: "x",
+      text: "Still waiting.",
+    },
+  });
+  const sent = send(1, "first");
+  for (const reason of ["good news", "reassurance", "answer", "unrelated", "decline"] as const) {
+    const flow = waitingStress(seed);
+    const first = step(4);
+    flow.notice(first, [notice(sent, first)]);
+    const second = step(5);
+    flow.beforeDecisions(second);
+    assert.equal(flow.window(step(5)), 3);
+    assert.equal(flow.window(second), 2);
+    flow.notice(second, [notice(send(3, "second"), second)]);
+    assert.ok(second.silence!.rise > first.silence!.rise);
+    const next = step(6);
+    const cue = seed.exposures[0].cues[0];
+    if (reason === "good news") next.cue = { ...cue, concern: "other", happiness: 5 };
+    if (reason === "reassurance") next.cue = { ...cue, effect: "lower" };
+    if (reason === "decline") next.cue = { ...cue, effect: "lower", stress: 3 };
+    if (reason === "answer" || reason === "unrelated")
+      next.feedback = [
+        { request: "first", from: reason === "answer" ? "partner" : "other", sent: 5, text: "Question" },
+      ];
+    flow.beforeDecisions(next);
+    if (reason === "decline" || reason === "unrelated") {
+      assert.equal(next.relief, undefined);
+      assert.equal(next.stress, second.stress);
+    } else {
+      assert.equal(next.relief?.reason, reason);
+      assert.ok(next.stress < second.stress && next.stress >= 22);
+      if (reason === "answer") assert.equal(next.stress, 22 + second.silence!.rise);
+    }
+  }
+  const flow = waitingStress(seed);
+  assert.ok(flow.window({ ...step(5), happiness: 25 }) > flow.window({ ...step(5), happiness: -25 }));
+  const near = { ...step(3), stress: 58 };
+  flow.notice(near, [notice(sent, near), notice(send(2, "second"), near)]);
+  assert.equal(near.stress, 59);
+  assert.equal(near.silence?.rise, 1);
+  const crossing = { ...step(4), stress: 64 };
+  flow.beforeDecisions(crossing);
+  flow.notice(crossing, [notice(sent, crossing)]);
+  assert.equal(crossing.stress, 64);
+  assert.equal(crossing.silence?.rise, 0);
 });

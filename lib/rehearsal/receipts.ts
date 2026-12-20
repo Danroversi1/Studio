@@ -1,4 +1,5 @@
 import type { Run, Step } from "./types";
+import { answered } from "./silence";
 
 export type ExchangeReceipt = {
   id: string;
@@ -10,11 +11,26 @@ export type ExchangeReceipt = {
   text: string;
 };
 
-const waitDays = 3;
+// Test the first threshold crossing, even in the control which omits a
+// receipt. Changing stress tomorrow cannot generate the same alert twice.
+function firstAlert(rows: Step[], day: number, sent: number, wait: (s: Step) => number) {
+  if (day - sent > 3) return false;
+  for (let d = sent + 1; d <= day; d++) {
+    const s = rows.find((row) => row.day === d);
+    if (!s) return false;
+    if (d - sent >= wait(s)) return d === day;
+  }
+  return false;
+}
 
 // End of day, after deliveries. A sent request starts the clock. Whether
 // anyone else received it, read it or took action cannot affect that clock.
-export function exchangeReceipts(path: Run, names: Map<string, string>, day: number): ExchangeReceipt[] {
+export function exchangeReceipts(
+  path: Run,
+  names: Map<string, string>,
+  day: number,
+  wait: (step: Step) => number = () => 3,
+): ExchangeReceipt[] {
   const history = new Map<string, Step[]>();
   const reports = new Map<string, { actor: string; day: number; version: string }>();
   for (const step of path.steps) {
@@ -34,12 +50,12 @@ export function exchangeReceipts(path: Run, names: Map<string, string>, day: num
   const receipts = new Map<string, ExchangeReceipt>();
   for (const [actor, rows] of history) {
     if (!rows.some((s) => s.day === day)) continue;
-    const days = new Set(rows.map((s) => s.day));
     // One later copy can relate to several earlier private decisions. The
     // inbox retains the actual evidence. If the connection is ambiguous,
     // never turn that single arrival into multiple learning opportunities.
     const discoveries = new Map<string, string | null>();
-    for (const { day: actionDay, dispatch, answer } of rows) {
+    for (const row of rows) {
+      const { day: actionDay, dispatch, answer } = row;
       const action = dispatch ?? answer;
       if (!action?.request || actionDay >= day) continue;
       const { request, kind } = action;
@@ -65,21 +81,15 @@ export function exchangeReceipts(path: Run, names: Map<string, string>, day: num
         const other = asking ? answer?.sender : dispatch?.recipient;
         if (!other || other === actor) continue;
         const name = names.get(other) ?? "the other person";
-        const replies = rows.filter((s) => {
-          if (s.day <= actionDay) return false;
-          // A reminder already in transit cannot answer a later ask.
-          const incoming = asking ? s.notices : s.feedback;
-          return incoming?.some(
-            (m) => m.from === other && m.request === request && m.sent > actionDay && m.sent < s.day,
-          );
-        });
+        const replies = rows.filter((s) => answered(row, s));
         if (replies.length) {
           // A late reply is new evidence. Never revise the earlier receipt.
           if (!asking && replies.every((s) => s.day === day))
             add("ask", name + " asked me for a second example.");
-        } else if (day === actionDay + waitDays && days.has(day - 1) && days.has(day - 2)) {
+        } else if (firstAlert(rows, day, actionDay, wait)) {
           const act = asking ? "asking for a second example" : "sending the comparison";
-          add("silence", "Three days after " + act + ", I have received no answer from " + name + ".");
+          const elapsed = ["", "One day", "Two days", "Three days"][day - actionDay];
+          add("silence", elapsed + " after " + act + ", I have received no answer from " + name + ".");
         }
         continue;
       }

@@ -55,9 +55,19 @@ function followUps(step: Step, name: (id: string) => string) {
 }
 
 export function RetestDay({ step, name }: { step: Step; name: (id: string) => string }) {
-  const { labReplies, dispatch, inbox, answer, feedback } = step;
+  const { labReplies, dispatch, inbox, answer, feedback, silence, relief, mistake } = step;
   const later = followUps(step, name);
-  if (!labReplies?.length && !dispatch && !inbox?.length && !answer && !feedback?.length && !later.length)
+  if (
+    !labReplies?.length &&
+    !dispatch &&
+    !inbox?.length &&
+    !answer &&
+    !feedback?.length &&
+    !later.length &&
+    !silence &&
+    !relief &&
+    !mistake
+  )
     return null;
   return (
     <div className="grid gap-3 bg-accent-soft p-4">
@@ -116,6 +126,30 @@ export function RetestDay({ step, name }: { step: Step; name: (id: string) => st
           )}
         </div>
       ))}
+      {silence && (
+        <div>
+          <p className="eyebrow">Private reaction · Stress +{silence.rise}</p>
+          <p className="mt-1">{silence.reading}</p>
+        </div>
+      )}
+      {relief && (
+        <p className="eyebrow">
+          Relief · {relief.reason} · Stress −{relief.drop}
+        </p>
+      )}
+      {mistake && (
+        <details className="text-soft">
+          <summary className="cursor-pointer">A choice under pressure · Director only</summary>
+          <p className="mt-1">
+            Preferred {mistake.preferred} · Chose {mistake.taken} · Stress {mistake.stress} · Breaking point{" "}
+            {mistake.threshold}
+          </p>
+          <p className="help">
+            Chance {(mistake.chance * 100).toFixed(2)}% · Replay draw {(mistake.draw * 100).toFixed(2)}%. The
+            character’s preferences stayed the same.
+          </p>
+        </details>
+      )}
     </div>
   );
 }
@@ -232,8 +266,12 @@ export function RetestPreview({ seed, result, follow, learning, onLearning, shar
         Simulated retests · Who heard back by Day {lastDay}?
       </summary>
       <p className="help">
-        The lab replies privately. The director can see both sides. After three days without an answer, the
-        sender can notice the silence. They still don’t know what the other person did.
+        The lab replies privately. The director can see both sides.{" "}
+        {seed.emotionalFeedback
+          ? "Senders notice silence after one to three days. An anxious sender may notice sooner. Under stress, a character may occasionally act against their preference."
+          : "After three days without an answer, the sender can notice the silence."}{" "}
+        Silence leaves the other person’s actions unknown. Private reactions stay with the person who felt
+        them.
       </p>
       <p className="help mt-1">
         These lab conditions are fictional. When both runs are usable, the answers have a 50/50 chance of

@@ -120,8 +120,10 @@ test("Only the observer's dated state, specific concern and own view reach the p
     recoveryPercent: 17,
     breakingPoint: 65,
     currentStress: 66,
+    currentHappiness: 2,
     correspondent: { name: "Bo", trust: 0, respect: 80 },
     activeConcern: { title: "Keep a promise", kind: "Aspiration", intensity: 45 },
+    otherActiveConcerns: [{ title: "Other concern", kind: "Fear", intensity: 95 }],
   };
   assert.deepEqual(selfModel(seed, path, sent), expected);
   const receiver = selfModel(seed, path, read);
@@ -168,4 +170,52 @@ test("Missing or ambiguous dated evidence never falls back to an opening, a part
   sent.action.fact.actor = "A";
   path.steps = path.steps.filter((s) => s.day !== 12 || s.actor !== "A");
   assert.throws(check, /observer context/);
+});
+
+test("The reader sees the observer's own mood after waiting with only the numeric wait response", () => {
+  const { seed, path, sent, read } = fixture();
+  const me = path.steps.find((s) => s.actor === "A" && s.day === 12)!;
+  me.happiness = -34;
+  me.silence = { before: 63, rise: 3, waitingDays: 1, reading: "Private director description" };
+  const self = selfModel(seed, path, sent);
+  assert.deepEqual(self.silence, { before: 63, rise: 3, waitingDays: 3 });
+  assert.equal(self.currentStress, 66);
+  assert.equal(self.currentHappiness, -34);
+  assert.equal(selfModel(seed, path, read).silence, undefined);
+  const unrelated = structuredClone(sent);
+  unrelated.receipt.kind = "checked";
+  assert.equal(selfModel(seed, path, unrelated).silence, undefined);
+  me.happiness = NaN;
+  assert.throws(() => selfModel(seed, path, sent), /observer context/);
+});
+
+test("Other concerns fade independently and contribute only bounded titles, kind and intensity", () => {
+  const { seed, path, sent, observer } = fixture();
+  const more = observer.concerns[0];
+  observer.concerns.push(
+    { ...more, id: "faded", title: "Expired", intensity: 5, fade: 1 },
+    { ...more, id: "extra", title: "One\n two", intensity: 50, fade: 2, commitment: "Private" },
+    {
+      ...more,
+      id: "long",
+      title: "https://example.test/a\n<red>\u0000\u2066" + "🍊".repeat(200),
+      intensity: 66,
+      fade: 5,
+    },
+  );
+  const before = selfModel(seed, path, sent);
+  observer.concerns.reverse();
+  assert.deepEqual(selfModel(seed, path, sent), before);
+  assert.equal(before.activeConcern?.title, "Keep a promise");
+  assert.equal(before.otherActiveConcerns.length, 3);
+  assert.deepEqual(
+    before.otherActiveConcerns.map((c) => c.intensity),
+    [95, 41, 40],
+  );
+  assert.deepEqual(before.otherActiveConcerns[1], {
+    title: "red " + "🍊".repeat(156),
+    kind: "Fear",
+    intensity: 41,
+  });
+  assert.doesNotMatch(JSON.stringify(before), /Private|https|Expired|deadline|reason|commitment/);
 });

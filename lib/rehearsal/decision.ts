@@ -1,4 +1,14 @@
-import { feasible, movement, probe, type Action, type Lesson, type Policy, type Values } from "./learning";
+import { stressMistake } from "./lapse";
+import {
+  feasible,
+  movement,
+  preferred,
+  probe,
+  type Action,
+  type Lesson,
+  type Policy,
+  type Values,
+} from "./learning";
 import { retestCalendar } from "./retest-schedule";
 import type { RetestCase, RetestRequest } from "./retests";
 import type { Run, Seed, Step } from "./types";
@@ -272,6 +282,7 @@ export function decisionBook(seed: Seed, learning: boolean) {
     answer = false,
     outside = false,
     revisit = false,
+    urgency = 0,
   ): Pick {
     if (step.day <= fact.day || step.actor !== fact.actor || !seen.has(fact.id))
       throw Error("Unseen exchange");
@@ -311,7 +322,32 @@ export function decisionBook(seed: Seed, learning: boolean) {
     const route: Route = answer ? "reader" : outside ? "outside" : "private";
     const { lessons } = state(row, route, step.day - 1);
     const choice = probe(p, row.seed, values, lessons);
-    const action = choice.on;
+    // Only original exchange choices have a consequence trail. Do not
+    // reroll a reminder or layer a slip on top of deliberate exploration.
+    const person =
+      seed.emotionalFeedback === true && !revisit ? seed.actors.find((a) => a.id === step.actor) : undefined;
+    const mistake =
+      person &&
+      stressMistake(choice, seed.mistakeSeed ?? row.seed, step.stress, person.restStress, person.threshold);
+    if (mistake) step.mistake = mistake;
+    // An unfinished exchange can make waiting costly. Re-rank only this
+    // decision. The ordinary values remain the basis for future learning.
+    let action = mistake?.taken ?? choice.on;
+    let pressure = "";
+    const confront = choice.after.confront;
+    if (
+      revisit &&
+      seed.emotionalFeedback === true &&
+      !choice.explore &&
+      Number.isFinite(urgency) &&
+      urgency > 0.4 &&
+      confront != null &&
+      confront >= 0
+    ) {
+      const cost = Math.min(0.3, (urgency - 0.4) * 0.5);
+      action = preferred({ ...choice.after, confront: round(confront + cost) }, choice.tieOrder);
+      pressure = ` The cost of waiting temporarily added ${cost.toFixed(3)} to confronting for this follow-up. Preferences stayed unchanged.`;
+    }
     const details = Object.entries(choice.after)
       .map(([k, v]) => k + " " + v.toFixed(3))
       .join(", ");
@@ -329,7 +365,9 @@ export function decisionBook(seed: Seed, learning: boolean) {
       details +
       "." +
       learned +
-      (choice.explore ? " A seeded exploration draw selected " + action + "." : "");
+      pressure +
+      (choice.explore ? " A seeded exploration draw selected " + action + "." : "") +
+      (mistake ? " " + mistake.why : "");
     return { action, why, values: choice.after, route, situation: row.situation, seed: row.seed };
   }
   function atReceipt(path: Run, fact: DecisionFact, pick: Pick, day: number) {

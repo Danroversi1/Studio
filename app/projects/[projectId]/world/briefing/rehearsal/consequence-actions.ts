@@ -1,7 +1,7 @@
 "use server";
 
 import { judgeOutcome } from "@/lib/rehearsal/attribution-server";
-import { consequencePages, replayReading, type ConsequenceResult } from "@/lib/rehearsal/consequence-page";
+import { directorReadings, replayReading, type ConsequenceResult } from "@/lib/rehearsal/consequence-page";
 import { loadSeed } from "./data";
 
 // Browser sends an opaque selection only. The server alone supplies the
@@ -17,13 +17,14 @@ export async function readConsequence(project: string, key: string): Promise<Con
     return changed;
   try {
     const seed = await loadSeed(project);
-    const job = consequencePages(project, seed).jobs.find((j) => j.page.key === key);
+    const job = directorReadings(project, seed).find((j) => j.page.key === key);
     if (!job) return changed;
     const reply = await judgeOutcome(project, seed.day, job.opening, job.event.receipt.id);
     if (!reply) return changed;
     const fresh = await loadSeed(project);
-    if (!consequencePages(project, fresh).jobs.some((j) => j.page.key === key)) return changed;
-    return replayReading(project, fresh, key, reply).result;
+    const same = directorReadings(project, fresh).find((j) => j.page.key === key);
+    if (!same) return changed;
+    return replayReading(project, same.seed, key, reply).result;
   } catch {
     return { error: "No reading is available. Check the film budget and run history before trying again." };
   }

@@ -1,4 +1,5 @@
 import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
+import { answered, waitingStress, type WaitingAlert } from "./silence";
 import { followRetests } from "./exchange";
 import { exchangeReceipts, type ExchangeReceipt } from "./receipts";
 import type { Experiment, Run, Seed, Step } from "./types";
@@ -21,6 +22,7 @@ export type ExchangeLog = ReturnType<typeof journal>;
 // No inferred reply from a hold. The original thread supports one more
 // voluntary action. A late answer may supersede an outstanding reminder.
 function journal(seed: Seed, options: Options) {
+  const pressure = seed.emotionalFeedback === true ? waitingStress(seed) : undefined;
   const names = new Map(seed.actors.map((a) => [a.id, a.name]));
   const actions: RecordedAction[] = [],
     observations: Observed[] = [],
@@ -51,7 +53,8 @@ function journal(seed: Seed, options: Options) {
     const asked = receipt.kind === "ask";
     // Checking the records for an extra example is a private task. A lesson
     // about getting an independent check must not penalize this option.
-    const choice = book.decide(path, step, fact, partner, pick.route === "reader", !asked, true);
+    const urgency = receipt.kind === "silence" ? pressure?.urgency(step) : undefined;
+    const choice = book.decide(path, step, fact, partner, pick.route === "reader", !asked, true, urgency);
     let text: string;
     let recipient: string | undefined;
     if (choice.action === "wait") {
@@ -75,7 +78,8 @@ function journal(seed: Seed, options: Options) {
     step.nextMove = { receipt: receipt.id, request, text, recipient, why: choice.why };
   }
   function close(path: Run, steps: Step[], day: number, book: Book) {
-    for (const receipt of exchangeReceipts(path, names, day)) {
+    const alerts = new Map<Step, WaitingAlert[]>();
+    for (const receipt of exchangeReceipts(path, names, day, pressure?.window)) {
       if (receipt.id === options.without) continue;
       const action = actions.find(
         (a) =>
@@ -91,6 +95,11 @@ function journal(seed: Seed, options: Options) {
         concurrent: latest.concurrent,
       };
       observations.push(event);
+      if (pressure && receipt.kind === "silence") {
+        const group = alerts.get(step) ?? [];
+        group.push({ receipt, step: action.step, concern: action.fact.concern });
+        alerts.set(step, group);
+      }
       // Consume only a validated chronological prefix. A changed path must
       // never pick up an old lesson by day or actor alone.
       const update = updates[applied.length];
@@ -119,6 +128,16 @@ function journal(seed: Seed, options: Options) {
         if (!used.has(action.step)) pending.push(event);
       }
     }
+    if (pressure) {
+      for (const [step, events] of alerts) pressure.notice(step, events);
+      // A late answer to an ask arrives as a notice. Cancel that reminder
+      // while retaining the earlier silence and any already-earned lesson.
+      for (let i = pending.length - 1; i >= 0; i--) {
+        const prior = pending[i];
+        if (prior.receipt.kind === "silence" && steps.some((s) => answered(prior.action.step, s)))
+          pending.splice(i, 1);
+      }
+    }
     for (const step of steps) {
       const { actor, goal } = step;
       if (
@@ -145,7 +164,16 @@ function journal(seed: Seed, options: Options) {
       reconsider(path, step, event, book);
     }
   }
-  return { record, deliver, close, observations, actions, applied, expected: updates.length };
+  return {
+    record,
+    deliver,
+    close,
+    observations,
+    actions,
+    applied,
+    expected: updates.length,
+    beforeDecisions: pressure?.beforeDecisions,
+  };
 }
 
 // Keep the original exchange replay reproducible. Rehearsal and private

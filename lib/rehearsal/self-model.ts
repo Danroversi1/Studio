@@ -1,14 +1,18 @@
 import type { Observed } from "./aftermath";
 import type { Pressure, Run, Seed } from "./types";
 
+type Concern = { title: string; kind: Pressure["kind"]; intensity: number };
 export type SelfModel = {
   restStress: number;
   restHappiness: number;
   recoveryPercent: number;
   breakingPoint: number;
   currentStress: number;
+  currentHappiness: number;
+  silence?: { before: number; rise: number; waitingDays: number };
   correspondent: { name: string; trust: number | null; respect: number | null } | null;
-  activeConcern: { title: string; kind: Pressure["kind"]; intensity: number } | null;
+  activeConcern: Concern | null;
+  otherActiveConcerns: Concern[];
 };
 
 // Only the observer's own state on the date of the observation. A later
@@ -25,6 +29,7 @@ export function selfModel(seed: Seed, path: Run, event: Observed): SelfModel {
     !concern ||
     today.length !== 1 ||
     !Number.isFinite(today[0].stress) ||
+    !Number.isFinite(today[0].happiness) ||
     step.actor !== actor ||
     fact.actor !== actor ||
     step.day !== receipt.actionDay ||
@@ -47,16 +52,43 @@ export function selfModel(seed: Seed, path: Run, event: Observed): SelfModel {
     const view = person.views.find((v) => v.partner === partner);
     correspondent = { name: other.name, trust: view?.trust ?? null, respect: view?.respect ?? null };
   }
-  // Same starting day and linear fade as the rehearsal engine, before
-  // attention modifies priority. Never include a different active concern.
-  const intensity = concern.intensity - (day - seed.day) * concern.fade;
+  // Use the same linear fade as the rehearsal engine. Keep the original
+  // concern separate even when another concern has become more intense.
+  let activeConcern: Concern | null = null;
+  const otherActiveConcerns: Concern[] = [];
+  for (const c of person.concerns) {
+    const intensity = c.intensity - (day - seed.day) * c.fade;
+    if (!(intensity > 0)) continue;
+    const label = c.title
+      .replace(/https?:\/\/\S+/gi, " ")
+      .replace(/[\p{Cc}\p{Cf}<>]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const title = Array.from(label).slice(0, 160).join("");
+    const item = { title, kind: c.kind, intensity };
+    if (c.id === fact.concern) activeConcern = item;
+    else otherActiveConcerns.push(item);
+  }
+  const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+  otherActiveConcerns.sort(
+    (a, b) => b.intensity - a.intensity || compare(a.title, b.title) || compare(a.kind, b.kind),
+  );
+  const { stress, happiness, silence } = today[0];
+  if (silence && ![silence.before, silence.rise, silence.waitingDays].every(Number.isFinite))
+    throw Error("Missing observer context");
   return {
     restStress: person.restStress,
     restHappiness: person.restHappiness,
     recoveryPercent: person.rate,
     breakingPoint: person.threshold,
-    currentStress: today[0].stress,
+    currentStress: stress,
+    currentHappiness: happiness,
+    ...(receipt.kind === "silence" &&
+      silence && {
+        silence: { before: silence.before, rise: silence.rise, waitingDays: receipt.day - receipt.actionDay },
+      }),
     correspondent,
-    activeConcern: intensity > 0 ? { title: concern.title, kind: concern.kind, intensity } : null,
+    activeConcern,
+    otherActiveConcerns,
   };
 }

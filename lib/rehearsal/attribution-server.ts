@@ -1,6 +1,6 @@
 import "server-only";
 import { privateJudgment } from "../ai/private-judgment";
-import { attributionRequest, attributionSchema, type Opening } from "./attribution";
+import { attributionRequest, personalReading, type Opening } from "./attribution";
 import { compareLearning } from "./learning";
 
 // Internal adapter for the controlled trial. Never accept an opening from a
@@ -14,10 +14,11 @@ export async function judgeOutcome(project: string, openDay: number, opening: Op
     day: openDay,
     purpose: "attribution",
     system: job.system,
-    schema: attributionSchema,
+    schema: job.schema,
     input: job.input,
     maxTokens: 650,
     parse(raw) {
+      if (opening.perspective) personalReading(raw);
       job.parse(raw);
       return raw;
     },
