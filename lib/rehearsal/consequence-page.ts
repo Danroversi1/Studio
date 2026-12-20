@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { enact, type Observed } from "./aftermath";
-import { attributionRequest, attributionSystem, type Opening } from "./attribution";
+import { selfModel, type SelfModel } from "./self-model";
+import { attributionRequest, attributionSystem, personalSystem, type Opening } from "./attribution";
 import { compareLearning } from "./learning";
 import type { Run, Seed } from "./types";
 
@@ -14,6 +15,7 @@ export type ConsequencePage = {
   actionDay: number;
   kind: string;
   baseline?: Move;
+  self?: SelfModel;
 };
 export type ConsequenceResult =
   | { error: string }
@@ -50,7 +52,8 @@ function nextDecision(run: ReturnType<typeof enact>, event: Observed): Move | un
 // One isolated exchange at a time. There is at most one primary action by
 // this person per request. A follow-up cannot be the cause of its own cue.
 // All context here is from the actor's side of the original exchange.
-function exchangeOpening(seed: Seed, path: Run, event: Observed): Opening {
+export type Perspective = "personal" | "neutral";
+export function exchangeOpening(seed: Seed, path: Run, event: Observed, perspective: Perspective): Opening {
   const {
     receipt,
     action: { step, fact, request, pick },
@@ -74,6 +77,9 @@ function exchangeOpening(seed: Seed, path: Run, event: Observed): Opening {
   const wording = [concern.title, concern.test, concern.commitment].filter(Boolean).join(" ");
   if (!wording.trim()) throw Error("No dated objective");
   return {
+    ...(perspective === "personal" && {
+      perspective: { actor, observation: receipt.id, day: receipt.day, self: selfModel(seed, path, event) },
+    }),
     seed: pick.seed,
     policies: [{ actor, situation, prior: pick.values }],
     decisions: [
@@ -99,17 +105,20 @@ function exchangeOpening(seed: Seed, path: Run, event: Observed): Opening {
   };
 }
 
-export function consequencePages(project: string, seed: Seed) {
+export function consequencePages(project: string, seed: Seed, perspective: Perspective = "personal") {
   const run = enact(seed);
   const { path, observations } = run;
-  const snapshot = digest(["exchange-reading-v1", project, seed, attributionSystem, path]);
+  const snapshot =
+    perspective === "neutral"
+      ? digest(["exchange-reading-v1", project, seed, attributionSystem, path])
+      : digest(["exchange-reading-v2", project, seed, personalSystem, path]);
   // Preserve the observation even when another credit spent part of the
   // action's cap that day. Do not offer an isolated rating in that case.
   const jobs = observations
     .filter((o) => !o.concurrent)
     .map((event) => {
       const { receipt: r, action: a } = event;
-      const opening = exchangeOpening(seed, path, event);
+      const opening = exchangeOpening(seed, path, event, perspective);
       const question = attributionRequest(opening, r.id);
       if (!question) throw Error("No witnessed action");
       const page: ConsequencePage = {
@@ -120,6 +129,7 @@ export function consequencePages(project: string, seed: Seed) {
         action: opening.decisions[0].performed!,
         actionDay: r.actionDay,
         kind: r.kind,
+        self: opening.perspective?.self,
         baseline: nextDecision(run, event),
       };
       return { event, opening, page, input: question.input };
@@ -129,8 +139,14 @@ export function consequencePages(project: string, seed: Seed) {
 
 // Rebuild before applying even a previously validated reply. A director
 // selects a server-generated key, never the actor, evidence, priors or score.
-export function replayReading(project: string, seed: Seed, key: string, raw: unknown) {
-  const { jobs, run } = consequencePages(project, seed);
+export function replayReading(
+  project: string,
+  seed: Seed,
+  key: string,
+  raw: unknown,
+  perspective: Perspective = "personal",
+) {
+  const { jobs, run } = consequencePages(project, seed, perspective);
   const job = jobs.find((j) => j.page.key === key);
   if (!job) throw Error("Rehearsal changed");
   const { event, opening, page } = job;

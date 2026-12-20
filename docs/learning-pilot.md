@@ -153,9 +153,11 @@ A missing answer and a request can each open a decision on a later free day with
 
 Open **What did they learn?** on the original rehearsal with both sources, lab learning on, no backfill, and no sharing or society changes. Each requested reading uses **one film-budget call**. Browsing, changing filters and replaying the timeline make no call. The server requires director access, reconstructs the exercise, verifies the selected snapshot, and checks it again after the call. The existing usage ledger records the charge. No story history is written. The view keeps a result across filter changes until the rehearsal reloads or its snapshot changes.
 
-The judge gets one person's dated observation, their own action on that thread, what they knew when acting and the wording of their objective. The actor must have witnessed the earlier action. There is at most one originating action by that person on a thread. No decision scores, hidden laboratory state, delivery status or partner explanation enter the prompt. A guessed connection based on timing must stay tentative. A missing answer alone establishes neither rejection nor a setback. The judge can abstain. No update follows an unclear reading.
+Expand the question under the observation to see what shapes the character’s reading that day. This uses existing records and adds no authoring step. The observer's resting stress, resting happiness, quiet recovery rate and breaking point describe temperament. Current stress comes from the observer's step on the day the outcome reached them. Trust and respect are their own opening view of the actual correspondent. An unrated person stays unknown. A private act without a correspondent has no such view. The concern behind the exchange contributes its kind, title and remaining intensity after daily fading, if still active. The earlier goal remains dated to the action.
 
-A reading compares the actual path with and without that one interpretation. The personal action preference is updated with the existing rate and cap. Evidence about requesting outside verification does not penalize a private check. If the same action has already gained or lost credit that day, keep the observation and skip the isolated appraisal. Each reading starts from the same original rehearsal. The panel shows the next decision on that thread, or a later action on the same concern if the thread closes. It can report that there was no later decision. The original timeline stays available. A permanent policy and unattended paid appraisals are outside this exercise.
+The judge gets this perspective, one person's dated observation, their own action on that thread, what they knew when acting and the wording of their objective. The actor must have witnessed the earlier action. There is at most one originating action by that person on a thread. No decision scores, hidden laboratory state, delivery status or partner explanation enter the prompt. A guessed connection based on timing must stay tentative. Personality can shape a first-person doubt. It cannot substitute for the required quote from the observation, establish a hidden reaction or directly change the reward. Free-form director rationales and the other person's state and ratings stay out. A missing answer alone establishes neither rejection nor a setback. The judge can abstain. No update follows an unclear reading.
+
+A reading compares the actual path with and without that one interpretation. The personal action preference is updated with the existing rate and cap. Evidence about requesting outside verification does not penalize a private check. If the same action has already gained or lost credit that day, keep the observation and skip the isolated appraisal. Each individual reading in the web panel starts from the same original rehearsal. The offline sequence below can carry multiple lessons forward. The panel shows the next decision on that thread, or a later action on the same concern if the thread closes. It can report that there was no later decision. The original timeline stays available. A permanent policy and unattended paid appraisals are outside this exercise.
 
 ### Offline comparison
 
@@ -167,9 +169,30 @@ node --import tsx scripts/observation-trial.ts prepare < /private/parent.json > 
 node --import tsx scripts/observation-trial.ts replay < /private/readings.json > /private/output.json
 ```
 
-Freeze the first result. Show each independent reader only the original attribution instructions, response schema and that question's `input`. Never send the rest of the preflight. The second input contains `parent`, `preflight` and one `{key, input, reply}` entry in `readings` per question. Optional `output` must replay exactly. The script performs no network requests.
+Freeze the first result. New preparations include the personal context by default. Add `--neutral` to the prepare command to reproduce the earlier prompt and evidence alone. Replaying an archived preflight uses its original system and verifies its fingerprint. Show each independent reader only the recorded system instructions, response schema and that question's `input`. Never send the rest of the preflight. The second input contains `parent`, `preflight` and one `{key, input, reply}` entry in `readings` per question. Optional `output` must replay exactly. The script performs no network requests.
 
 * Compare the original rehearsal with learning off to check the earlier lab lesson.
 * Compare the same observation with and without its interpretation to isolate learning. Compare against removal of the observation itself to isolate new information.
 * The behavior comparison excludes observation-only records and private rationales. The complete path retains both. Examine actual later actions and deliveries. A new observation alone cannot count as a change of behavior.
 * Before judging, check the distance between the two leading feasible choices. One update of at most 0.05 cannot reverse a lead greater than 0.05 with the same alternatives and draw. Retain negative results.
+
+### Several lessons in one private rehearsal
+
+Use the local sequence exercise to see whether experience accumulates. It makes no model calls or database writes. It does not schedule any automatic reading or save preferences between runs.
+
+| Command | Input |
+| --- | --- |
+| `sequence` | The verified `parent` exchange, including its comparison. The earlier trial requires one reviewed lab reply. Its imported preferences stay scoped to the original report and situation. |
+| `fresh-sequence` | A private `seed` without imported `experience`. This supports multiple reports. The character’s own encounters and lab feedback supply the starting history. |
+
+```sh
+umask 077
+node --import tsx scripts/observation-trial.ts sequence < /private/parent.json > /private/step.json
+node --import tsx scripts/observation-trial.ts fresh-sequence < /private/cast.json > /private/step.json
+```
+
+Start with an empty `readings` array. When `complete` is false, use only `next.system`, the response schema and `next.input` for that observer. Keep the key and trace private. Append `{key, input, reply}` to the input array and run the same command again. An abstention counts as a reading. Keep the first answer. The next observation is rebuilt from the resulting path. Switching modes, editing a response or changing the opening invalidates incompatible later readings.
+
+When complete, compare `baseline` and `outcome`. The baseline keeps the direct lab evidence and suppresses the new interpersonal lessons. The trace records the effective change on each observation. The most a preference can move in one day is 0.05 in total, counting reversals. Separate verification routes share this budget. One observer can receive credit once for the same outcome. If the same incoming copy could explain multiple earlier private choices, leave it in the inbox without assigning credit. Today's readings can first change tomorrow's actions.
+
+For an initial provider check, keep the original rehearsal unchanged and request one reading per observer only after approval. Check that each prompt uses the correct perspective, the answer passes the existing schema, an abstention leaves the path unchanged and the billing record contains usage alone. A provider or parsing error is a failed check. Do not retry automatically.

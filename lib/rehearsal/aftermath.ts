@@ -13,6 +13,7 @@ type Options = {
   undelivered?: string;
   without?: string;
   reading?: ExchangeUpdate;
+  readings?: ExchangeUpdate[];
 };
 type Book = ReturnType<typeof decisionBook>;
 export type ExchangeLog = ReturnType<typeof journal>;
@@ -27,7 +28,9 @@ function journal(seed: Seed, options: Options) {
   const mail = new Map<string, NonNullable<Step["notices"]>>();
   const key = (actor: string, day: number) => JSON.stringify([actor, day]);
   const used = new Set<Step>();
-  let applied = false;
+  if (options.reading && options.readings) throw Error("Ambiguous exchange history");
+  const updates = options.readings ?? (options.reading ? [options.reading] : []);
+  const applied: ExchangeUpdate[] = [];
 
   function record(step: Step, fact: DecisionFact, request: string, pick: Pick) {
     actions.push({ step, fact, request, pick });
@@ -88,11 +91,17 @@ function journal(seed: Seed, options: Options) {
         concurrent: latest.concurrent,
       };
       observations.push(event);
-      if (options.reading?.lesson.observation === receipt.id) {
-        const { lesson, concern, route } = options.reading;
+      // Consume only a validated chronological prefix. A changed path must
+      // never pick up an old lesson by day or actor alone.
+      const update = updates[applied.length];
+      if (update?.lesson.observation === receipt.id) {
+        const { lesson, concern, route } = update;
         if (
-          applied ||
           latest.concurrent ||
+          lesson.reason !== "updated" ||
+          lesson.decisionDay !== action.step.day ||
+          lesson.decision !==
+            JSON.stringify(["exchange-action", receipt.actor, receipt.request, receipt.actionDay]) ||
           lesson.day !== day ||
           lesson.actor !== receipt.actor ||
           lesson.action !== action.pick.action ||
@@ -102,8 +111,7 @@ function journal(seed: Seed, options: Options) {
           route !== action.pick.route
         )
           throw Error("Changed exchange");
-        book.remember(options.reading);
-        applied = true;
+        applied.push({ concern, route, lesson: book.remember(update) });
       }
       if (receipt.kind === "ask" || receipt.kind === "silence") {
         const old = pending.findIndex((e) => e.action.step === action.step);
@@ -137,7 +145,7 @@ function journal(seed: Seed, options: Options) {
       reconsider(path, step, event, book);
     }
   }
-  return { record, deliver, close, observations, actions, applied: () => applied };
+  return { record, deliver, close, observations, actions, applied, expected: updates.length };
 }
 
 // Keep the original exchange replay reproducible. Rehearsal and private
@@ -150,6 +158,6 @@ export function enact(seed: Seed, options: Options = {}) {
     undelivered: options.undelivered,
     learning: options.learning,
   });
-  if (options.reading && !log.applied()) throw Error("Missing exchange receipt");
-  return { path, observations: log.observations, actions: log.actions };
+  if (log.expected !== log.applied.length) throw Error("Missing or out-of-order exchange receipt");
+  return { path, observations: log.observations, actions: log.actions, applied: log.applied };
 }

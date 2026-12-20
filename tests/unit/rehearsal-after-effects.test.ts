@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { execFileSync } from "node:child_process";
 import { enact } from "../../lib/rehearsal/aftermath";
+import { attributionRequest, attributionSystem, personalSystem } from "../../lib/rehearsal/attribution";
+import { readSequence } from "../../lib/rehearsal/observation-trial";
 import { consequencePages, replayReading } from "../../lib/rehearsal/consequence-page";
 import type { Actor, Exposure, Run, Seed } from "../../lib/rehearsal/types";
 
@@ -192,9 +195,10 @@ test("The same unanswered message yields the same private prompt whether the rea
   assert.deepEqual(silence.input, changed.input);
   const prompt = JSON.stringify(silence.input);
   assert.match(prompt, /independent check/);
+  assert.deepEqual(silence.input.self?.correspondent, { name: "partner", trust: null, respect: null });
   assert.doesNotMatch(
     prompt,
-    /preference|Private editorial|on hold|weight|situation|0\.25|continues|trust|behind/i,
+    /preference|Private editorial|on hold|weight|situation|0\.25|continues|behind/i,
   );
   assert.equal(silence.input.candidates.length, 1);
   assert.notEqual(silence.page.key, changed.page.key);
@@ -255,4 +259,126 @@ test("The actor can observe silence even when the first send was lost. Its recei
   assert.deepEqual(moves(lost.path), moves(full.path));
   assert.equal(notices(lost.path).length, 1);
   assert.doesNotMatch(notices(lost.path)[0].notices![0].text, /differed|timing|monitoring|learn/i);
+});
+
+test("A personal reading changes only observer context. The neutral control and prior action stay fixed", () => {
+  const seed = fixture();
+  const observer = seed.actors[0],
+    partner = seed.actors[1];
+  observer.stress = 70;
+  observer.threshold = 88;
+  observer.restStress = 12;
+  observer.restHappiness = 20;
+  observer.rate = 15;
+  observer.views = [{ partner: partner.id, trust: 72, respect: 0 }];
+  partner.views = [{ partner: observer.id, trust: 3, respect: 33 }];
+  const personal = consequencePages("film", seed);
+  const neutral = consequencePages("film", seed, "neutral");
+  assert.deepEqual(personal.path, neutral.path);
+  const sender = personal.jobs.find((j) => j.page.kind === "silence")!;
+  const control = neutral.jobs.find((j) => j.page.kind === "silence")!;
+  assert.ok(sender && control);
+  const { self, ...visible } = sender.input;
+  assert.deepEqual(visible, control.input);
+  const current = personal.path.steps.find((s) => s.actor === observer.id && s.day === sender.page.day)!;
+  assert.notEqual(current.stress, observer.stress);
+  assert.deepEqual(self, {
+    restStress: 12,
+    restHappiness: 20,
+    recoveryPercent: 15,
+    breakingPoint: 88,
+    currentStress: current.stress,
+    correspondent: { name: partner.name, trust: 72, respect: 0 },
+    activeConcern: { title: "Missed warning", kind: "Fear", intensity: 60 },
+  });
+  assert.equal(sender.page.self, self);
+  assert.notEqual(control.page.key, sender.page.key);
+  assert.equal(attributionRequest(control.opening, control.event.receipt.id)!.system, attributionSystem);
+  assert.equal(attributionRequest(sender.opening, sender.event.receipt.id)!.system, personalSystem);
+  assert.throws(() => replayReading("film", seed, control.page.key, unclear), /changed/);
+  for (const altered of [{ actor: partner.id }, { day: current.day + 1 }, { observation: "someone-else" }]) {
+    const copy = structuredClone(sender.opening);
+    Object.assign(copy.perspective!, altered);
+    assert.throws(() => attributionRequest(copy, sender.event.receipt.id), /observer context/);
+  }
+  // Profile and relationship text cannot serve as evidence of an outcome.
+  assert.throws(
+    () =>
+      replayReading("film", seed, sender.page.key, {
+        choice: 1,
+        basis: "observed",
+        confidence: "strong",
+        quote: "Missed warning",
+        effects: ["setback"],
+        belief: "I suspect a cost.",
+      }),
+    /Ungrounded/,
+  );
+  const other = structuredClone(seed);
+  other.actors[1].views[0].respect = 8;
+  other.actors[1].restStress = -50;
+  other.actors[1].concerns[0].title = "Hidden objective";
+  const fixed = consequencePages("film", other).jobs.find((j) => j.page.kind === "silence");
+  assert.deepEqual(fixed!.input, sender.input);
+});
+
+test("Two different reports can teach the same person twice. Earlier private feedback stays separate", () => {
+  const seed = fixture();
+  delete seed.experience;
+  seed.exposures.push(
+    ...seed.exposures.map((e) => ({
+      ...e,
+      day: e.day + 10,
+      cues: e.cues.map((c) => ({ ...c, id: "report-2", subject: "second" })),
+    })),
+  );
+  const answers: Parameters<typeof readSequence>[1] = [];
+  let walk = readSequence(seed, answers);
+  while (walk.next) {
+    const { key, input } = walk.next;
+    const reply = input.observation.includes("no answer")
+      ? {
+          choice: 1,
+          basis: "timing",
+          confidence: "tentative",
+          quote: input.observation,
+          belief: "I may be waiting in vain.",
+          effects: ["cost"],
+        }
+      : unclear;
+    answers.push({ key, input, reply });
+    walk = readSequence(seed, answers);
+  }
+  assert.equal(walk.complete, true);
+  assert.equal(walk.trace.length, 4);
+  const lessons = walk.trace.filter((l) => l.reason === "updated");
+  assert.deepEqual(
+    lessons.map((l) => l.day),
+    [10, 19],
+  );
+  assert.ok(lessons.every((l) => l.actor === "reader"));
+  assert.equal(lessons[0].before, 0.54);
+  assert.equal(lessons[0].after, 0.514);
+  // The second direct lab gain is independent of the earlier -0.026 for asking.
+  assert.equal(lessons[1].before, 0.5508);
+  assert.equal(lessons[1].after, 0.52453);
+  assert.match(walk.outcome!.days.filter((s) => s.nextMove).at(-1)!.nextMove!.why, /Day 10, Day 19/);
+  assert.deepEqual(readSequence(seed, structuredClone(answers)), walk);
+  assert.throws(() => readSequence(fixture(), []), /unreviewed/);
+  const cli = execFileSync(
+    process.execPath,
+    ["--import", "tsx", "scripts/observation-trial.ts", "fresh-sequence"],
+    { input: JSON.stringify({ seed, readings: answers, output: walk }), encoding: "utf8" },
+  );
+  assert.deepEqual(JSON.parse(cli), JSON.parse(JSON.stringify(walk)));
+  assert.throws(() => readSequence(seed, [answers[1]]), /order/);
+  assert.throws(() => readSequence(seed, [answers[0], answers[0]]), /order/);
+  assert.throws(() => readSequence(seed, [...answers, answers[0]]), /Unmatched/);
+  assert.throws(() => readSequence(seed, answers, "neutral"), /order/);
+  const revised = structuredClone(answers);
+  revised[1].reply = unclear;
+  assert.throws(() => readSequence(seed, revised), /order/);
+  const other = structuredClone(seed);
+  other.actors[0].restStress++;
+  assert.throws(() => readSequence(other, answers), /order/);
 });

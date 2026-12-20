@@ -35,6 +35,10 @@ export function exchangeReceipts(path: Run, names: Map<string, string>, day: num
   for (const [actor, rows] of history) {
     if (!rows.some((s) => s.day === day)) continue;
     const days = new Set(rows.map((s) => s.day));
+    // One later copy can relate to several earlier private decisions. The
+    // inbox retains the actual evidence. If the connection is ambiguous,
+    // never turn that single arrival into multiple learning opportunities.
+    const discoveries = new Map<string, string | null>();
     for (const { day: actionDay, dispatch, answer } of rows) {
       const action = dispatch ?? answer;
       if (!action?.request || actionDay >= day) continue;
@@ -42,6 +46,7 @@ export function exchangeReceipts(path: Run, names: Map<string, string>, day: num
       const add = (event: ExchangeReceipt["kind"], text: string) => {
         const id = JSON.stringify(["exchange", actor, request, actionDay, event]);
         receipts.set(id, { id, actor, request, day, actionDay, kind: event, text });
+        return id;
       };
 
       if (kind === "hold" || kind === "audit") {
@@ -83,21 +88,46 @@ export function exchangeReceipts(path: Run, names: Map<string, string>, day: num
       // copy establishes only that it reached this person through another route.
       const original = reports.get(request);
       if (!original || original.day >= actionDay || original.actor !== (answer?.sender ?? actor)) continue;
-      const copies = rows.filter((s) =>
-        s.inbox?.some((m) => {
-          const source = reports.get(m.request);
-          return (
-            source?.version === original.version &&
-            source.actor === m.sender &&
-            m.sender !== actor &&
-            m.sender !== original.actor &&
-            source.day < m.sent &&
-            m.sent < s.day
-          );
-        }),
+      // An earlier copy from a different source can predate this act.
+      // A retransmission of the very same letter is never new evidence.
+      const copies = rows.filter(
+        (s) =>
+          s.day > actionDay &&
+          s.inbox?.some((m) => {
+            const source = reports.get(m.request);
+            return (
+              source?.version === original.version &&
+              source.actor === m.sender &&
+              m.sender !== actor &&
+              m.sender !== original.actor &&
+              source.day < m.sent &&
+              m.sent < s.day &&
+              !rows.some(
+                (prior) =>
+                  prior.day < s.day &&
+                  prior.inbox?.some(
+                    (old) =>
+                      old.sender === m.sender &&
+                      old.request === m.request &&
+                      source.day < old.sent &&
+                      old.sent < prior.day,
+                  ),
+              )
+            );
+          }),
       );
-      if (copies.length && copies.every((s) => s.day === day))
-        add("discovery", "I received a separate copy of the comparison for the same report.");
+      if (copies.length && copies.every((s) => s.day === day)) {
+        const previous = discoveries.get(original.version);
+        if (previous !== undefined) {
+          if (previous) receipts.delete(previous);
+          discoveries.set(original.version, null);
+          continue;
+        }
+        discoveries.set(
+          original.version,
+          add("discovery", "I received a separate copy of the comparison for the same report."),
+        );
+      }
     }
   }
   return [...receipts.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
