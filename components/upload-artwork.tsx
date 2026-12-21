@@ -1,18 +1,11 @@
 "use client";
 // Three-step private upload: reserve (server makes the key) → PUT to a signed URL →
 // server verifies the stored bytes and marks the original ready.
+import { uploadImage } from "@/lib/storyboard/upload";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 type State = { phase: "idle" } | { phase: "working"; label: string } | { phase: "error"; message: string };
-
-async function readError(res: Response) {
-  try {
-    return ((await res.json()) as { error?: string }).error ?? `Upload failed (${res.status}).`;
-  } catch {
-    return `Upload failed (${res.status}).`;
-  }
-}
 
 export function UploadArtwork({ entityId }: { entityId: string }) {
   const router = useRouter();
@@ -21,26 +14,7 @@ export function UploadArtwork({ entityId }: { entityId: string }) {
 
   async function upload(file: File) {
     try {
-      setState({ phase: "working", label: "Preparing…" });
-      const reserve = await fetch("/api/assets", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ entityId, fileName: file.name, mimeType: file.type, byteSize: file.size }),
-      });
-      if (!reserve.ok) throw new Error(await readError(reserve));
-      const { assetId, upload: signed } = (await reserve.json()) as {
-        assetId: string;
-        upload: { url: string; method: string; headers: Record<string, string> };
-      };
-
-      setState({ phase: "working", label: "Uploading…" });
-      const put = await fetch(signed.url, { method: signed.method, headers: signed.headers, body: file });
-      if (!put.ok) throw new Error("The upload was interrupted. Please try again.");
-
-      setState({ phase: "working", label: "Checking the file…" });
-      const done = await fetch(`/api/assets/${assetId}/complete`, { method: "POST" });
-      if (!done.ok) throw new Error(await readError(done));
-
+      await uploadImage(entityId, file, file.name, (label) => setState({ phase: "working", label }));
       setState({ phase: "idle" });
       router.refresh();
     } catch (e) {

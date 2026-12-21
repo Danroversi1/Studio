@@ -3,6 +3,7 @@
 // happens in this browser tab: Google sign-in, the Picker, downloads. She then chooses which
 // images to keep and which item they belong to; each one is uploaded through STUDIO's
 // private upload path and becomes a credited reference on that item.
+import { finishImageUpload } from "@/lib/storyboard/upload";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MAX_ARTWORK_BYTES, sniffImageType } from "@/lib/assets/validate";
@@ -32,14 +33,6 @@ interface Candidate {
 type Phase = { kind: "idle" } | { kind: "busy"; label: string } | { kind: "error"; message: string };
 
 const KIND_LABEL = { story: "Story", character: "Character", location: "Location" } as const;
-
-async function readError(res: Response) {
-  try {
-    return ((await res.json()) as { error?: string }).error ?? `Request failed (${res.status}).`;
-  } catch {
-    return `Request failed (${res.status}).`;
-  }
-}
 
 export function DriveImport({ targets, defaultTargetId, treatment, startWithTreatment, defaultDepartment }: {
   targets: ImportTarget[];
@@ -137,15 +130,7 @@ export function DriveImport({ targets, defaultTargetId, treatment, startWithTrea
         department: department || null,
       }),
     });
-    if (!reserve.ok) throw new Error(await readError(reserve));
-    const { assetId, upload } = (await reserve.json()) as {
-      assetId: string; upload: { url: string; method: string; headers: Record<string, string> };
-    };
-    const put = await fetch(upload.url, { method: upload.method, headers: upload.headers, body: c.blob });
-    if (!put.ok) throw new Error("The upload was interrupted. Please try again.");
-    const fin = await fetch(`/api/assets/${assetId}/complete`, { method: "POST" });
-    if (!fin.ok) throw new Error(await readError(fin));
-    return assetId;
+    return finishImageUpload(reserve, c.blob);
   }
 
   async function attach() {

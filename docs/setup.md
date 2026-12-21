@@ -102,9 +102,9 @@ Imports also need R2 (below), because each picked image is stored privately in S
 ### Cloudflare R2 (private image storage)
 
 1. Cloudflare dashboard → **R2 Object Storage** → enable R2 (free tier: 10 GB). Create bucket `studio-media`, location Automatic. Leave public access **off**.
-2. Bucket → **Settings → CORS policy**:
+2. Bucket → **Settings → CORS policy**. Replace the example origin below with the exact app origin for each trusted production or preview URL. A different alias is a different origin. Keep the bucket private. The signed upload and canvas read need PUT and GET respectively. Studio can retry blocked uploads of PNG/JPEG images up to 4 MiB through its own server. Larger files need the direct path.
    ```json
-   [{"AllowedOrigins":["https://studio-one-omega-46.vercel.app"],"AllowedMethods":["PUT","GET"],"AllowedHeaders":["Content-Type","If-None-Match"],"MaxAgeSeconds":3600}]
+   [{"AllowedOrigins":["https://studio.example.com"],"AllowedMethods":["PUT","GET"],"AllowedHeaders":["Content-Type","If-None-Match"],"MaxAgeSeconds":3600}]
    ```
 3. R2 → **Manage API tokens → Create API token**: permission *Object Read & Write*, applied to `studio-media` only.
 4. In Vercel (Production, mark Sensitive): `R2_ACCOUNT_ID` (shown on the R2 overview page), `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`. Redeploy.

@@ -1,11 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cleanComposition, emptyComposition, laneOf, toBoxFraction, type Composition } from "../../lib/storyboard/compose";
+import { cleanShot, DURATION_INPUT } from "../../lib/storyboard/shot";
 import { buildSvg } from "../../lib/storyboard/svg-export";
 import { putTraces } from "../../lib/storyboard/trace-store";
 
 putTraces([{ id: "t1", treatment: "outline", width: 100, height: 50, settings: { ink: "#141414" }, source: [],
   paths: [{ d: "M0 0L10 10", s: "#141414", w: 2 }, { d: "M0 0L5 0L5 5Z", f: "#141414" }, { d: "M0 0\"/><script>", f: "#000000" }] }]);
+
+test("duration input and saved proposals accept whole seconds, halves and tenths", () => {
+  const { min, step } = DURATION_INPUT;
+  for (const durationS of [0.2, 1, 3.7, 4, 4.2, 4.5, 5, 600]) {
+    const steps = (durationS - min) / step;
+    assert.ok(Math.abs(steps - Math.round(steps)) < 1e-9, `${durationS}s must be a valid browser step`);
+    assert.equal(cleanShot({ durationS }).durationS, durationS);
+  }
+  for (const durationS of [undefined, 0.1, 601]) assert.equal(cleanShot({ durationS }).durationS, undefined);
+});
 
 function comp(): Composition {
   return cleanComposition({

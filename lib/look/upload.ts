@@ -1,7 +1,7 @@
 // BROWSER. Add an image to Look & Feel: the original plus a small browsing copy, both through
 // Studio's existing private upload flow. If the same picture is already in the film, it is
 // reused instead of stored again. No model is involved.
-import { uploadImage } from "../storyboard/upload";
+import { loadCanvasImage, uploadImage } from "../storyboard/upload";
 
 export async function sha256(file: Blob): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
@@ -60,7 +60,6 @@ export async function addLookImage(opts: {
 export function loadPixels(assetId: string, max = 320): Promise<{ data: Uint8ClampedArray; w: number; h: number }> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.crossOrigin = "anonymous";
     img.onload = () => {
       const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
       const c = document.createElement("canvas");
@@ -70,7 +69,6 @@ export function loadPixels(assetId: string, max = 320): Promise<{ data: Uint8Cla
       try { resolve({ data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }); }
       catch { reject(new Error("This image can't be read for colors.")); }
     };
-    img.onerror = () => reject(new Error("The image didn't load."));
-    img.src = `/api/assets/${assetId}`;
+    loadCanvasImage(img, assetId, () => reject(new Error("The image didn't load.")));
   });
 }

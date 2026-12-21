@@ -3,6 +3,9 @@
 // by the Shot Builder; approval and generation are tracked separately. Pure (unit-tested).
 import type { CameraSetup } from "./camera";
 
+// Number inputs step from min. Tenths include both whole seconds and existing half-second timings.
+export const DURATION_INPUT = { min: 0.2, max: 600, step: 0.1 } as const;
+
 export const SIZES = [
   ["extreme_wide", "Extreme wide"], ["wide", "Wide"], ["full", "Full"], ["medium_wide", "Medium wide"],
   ["medium", "Medium"], ["medium_close", "Medium close"], ["close", "Close"], ["extreme_close", "Extreme close"],
@@ -69,7 +72,7 @@ export function cleanShot(x: unknown): ShotContent {
   out.focus = o.focus === "deep" || o.focus === "shallow" ? o.focus : undefined;
   out.distanceM = num(o.distanceM, 0.1, 500);
   out.movement = clip(o.movement, 300) || undefined;
-  out.durationS = num(o.durationS, 0.2, 600);
+  out.durationS = num(o.durationS, DURATION_INPUT.min, DURATION_INPUT.max);
   if (Array.isArray(o.characters)) out.characters = o.characters.filter((c) => typeof c === "string").map((c) => c.slice(0, 80)).slice(0, 12);
   out.location = clip(o.location, 120) || undefined;
   if (cam) {
