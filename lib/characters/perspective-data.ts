@@ -19,13 +19,17 @@ export async function readPerspectives(db: Db, project: string, day: number, cha
     const result = await (character ? q.eq("character_id", character) : q)
       .order("seq")
       .range(rows.length, rows.length + 499);
+    // A held migration hides the editor. A failed or incomplete read must
+    // still warn the director, and must never substitute a partial history.
+    if (!rows.length && result.error && ["42P01", "PGRST205"].includes(result.error.code))
+      return undefined;
     if (result.error || !result.data) throw Error("Perspective history unavailable");
     rows.push(...result.data);
     if (result.data.length < 500) return rows;
   }
 }
 
-export async function perspectiveDesk(db: Db, target: Target, day: number): Promise<PerspectiveDesk | null> {
+export async function perspectiveDesk(db: Db, target: Target, day: number): Promise<PerspectiveDesk | null | undefined> {
   try {
     const [rows, cast] = await Promise.all([
       readPerspectives(db, target.project, day, target.character),
@@ -39,6 +43,7 @@ export async function perspectiveDesk(db: Db, target: Target, day: number): Prom
         .neq("status", "archived")
         .order("name"),
     ]);
+    if (rows === undefined) return undefined;
     if (cast.error || !cast.data || cast.data.length >= 1000) return null;
     return { rows, partners: cast.data };
   } catch {

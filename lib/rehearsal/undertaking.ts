@@ -8,6 +8,7 @@ export type Participant = Policy & { priorities: readonly Priority[] };
 export type Opportunity =
   | { kind: "ask" }
   | { kind: "offer" }
+  | { kind: "apologize" }
   | { kind: "advise"; promised: boolean; complete: boolean }
   | { kind: "tell" | "relay" };
 
@@ -16,6 +17,8 @@ function options(o: Opportunity): Options {
   switch (o.kind) {
     case "ask":
       return { wait: [], confront: ["timeliness"], verify: ["evidence"] };
+    case "apologize":
+      return { wait: ["timeliness"], verify: ["evidence"], confront: ["candor"] };
     case "offer":
       return { wait: ["timeliness"], verify: ["evidence", "candor"] };
     case "advise":

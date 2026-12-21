@@ -1,4 +1,6 @@
 import { communicationOpening, communicationHistory } from "../../lib/rehearsal/communication-trial";
+import { GradedSample } from "../../lib/rehearsal/graded-sample";
+import type { DemandStudy } from "../../lib/rehearsal/demand";
 import { chooseUpdate } from "../../lib/rehearsal/acknowledgment";
 import { checkBeforeDelivery } from "../../lib/rehearsal/acknowledgment-trial";
 import { bindWait } from "../../lib/rehearsal/self-model";
@@ -986,5 +988,63 @@ test("A communication study preserves the decision to help and never sends its p
   );
   for (const s of normal.steps.filter((s) => s.actor !== reader.actor)) {
     assert.doesNotMatch(JSON.stringify(s), /update_early|baseSlots|demandDay/);
+  }
+});
+
+test("A sender may address their own earlier demand without learning its reception", () => {
+  const seed = { ...fixture(), emotionalFeedback: true, relationshipLearning: true, interpretSilence: true };
+  seed.actors[0].rate = 20;
+  seed.experience!.policies[0].prior = { verify: 0.25, confront: 0.15, wait: 0 };
+  seed.exposures.push(...seed.exposures.map(e => ({
+    ...e, day: e.day + 10, cues: e.cues.map(c => ({ ...c, id: "report-2", subject: "second" })),
+  })));
+  const first = enact(seed).path.steps.find(s => s.dispatch)!;
+  const afterSend = { actor: first.actor, day: first.day, request: first.dispatch!.request, stress: 59 };
+  const priority = { actor: first.actor, day: 1, source: "private-priority", serves: "candor" as const, weight: 100 };
+  const run = (changes: Partial<DemandStudy> = {}) => {
+    const response: DemandStudy = {
+      personal: true, repair: true, fade: true,
+      repairRule: "repair-v1",
+      graded: new GradedSample(0, "partner", first.actor, "second", "third"),
+      apologyPriorities: [priority],
+      ...changes,
+    };
+    return enact({ ...seed, afterSend }, {
+      updates: { habits: new Map(), applyPressure: true, response },
+    }).path;
+  };
+  const original = run();
+  const [demand, followUp] = moves(original);
+  const letter = notices(original)[1].notices![0];
+  assert.equal(letter.gentle, true);
+  assert.deepEqual(letter.apologyFor, { request: first.dispatch!.request, sent: demand.day });
+  assert.match(letter.text, /apologizes/);
+  assert.doesNotMatch(JSON.stringify(letter), /private-priority|verify|stress|leaning|draw|accepted|candor/);
+  assert.deepEqual(moves(run({ repair: false })), moves(original));
+  const plain = run({ followUpControl: { omit: "apology", actor: first.actor, request: letter.request } });
+  assert.deepEqual(through(plain, followUp.day), through(original, followUp.day));
+  const question = notices(plain)[1].notices![0];
+  assert.equal(question.apologyFor, undefined);
+  assert.equal(question.gentle, true);
+  assert.ok(letter.text.endsWith(question.text));
+  assert.deepEqual(notices(plain), notices(run({ apologyPriorities: undefined })));
+  const lost = run({ followUpControl: { omit: "letter", actor: first.actor, request: letter.request } });
+  assert.deepEqual(through(lost, followUp.day), through(original, followUp.day));
+  assert.equal(notices(lost).length, 1);
+  assert.equal(lost.steps.some(s => s.receptions?.some(r => r.kind === "apology")), false);
+  // Losing the first demand does not tell the sender it was lost.
+  const unseen = run({ followUpControl: { omit: "letter", actor: first.actor, request: first.dispatch!.request } });
+  assert.deepEqual(notices(unseen)[0].notices![0], letter);
+  assert.ok(unseen.steps.every(s => !s.receptions));
+  for (const apologyPriorities of [
+    undefined, [], [{ ...priority, day: followUp.day }], [{ ...priority, actor: "partner" }],
+    [{ ...priority, weight: 1 }],
+  ]) {
+    const ordinary = run({ apologyPriorities });
+    const message = notices(ordinary)[1].notices![0];
+    assert.equal(message.request, letter.request);
+    assert.equal(message.gentle, true);
+    assert.equal(message.apologyFor, undefined);
+    assert.doesNotMatch(message.text, /apologizes/);
   }
 });

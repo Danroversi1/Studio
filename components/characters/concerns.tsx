@@ -408,7 +408,7 @@ export function Concerns({ project, character, name }: Target & { name: string }
           {!list.length && <p className="text-muted">No concerns recorded through this day.</p>}
           {list.length > 0 && desk.perspectives === null && (
             <p className="text-xs text-muted">
-              Private interpretations are unavailable. Check the database update.
+              Saved interpretations could not be loaded. You can still work with concerns.
             </p>
           )}
           {list.map((c) => {

@@ -70,3 +70,14 @@ export function interpretDraw(estimate: Estimate) {
     return { reading: "needed" as const, reason: "They may be counting on my help.", estimate };
   return { reading: "open" as const, reason: "I cannot tell what is behind the urgency.", estimate };
 }
+
+export type Overture = "ack" | "gentle" | "apology";
+const base = { ack: 0.3, gentle: 0.5, apology: 0.7 };
+
+// Fictional chances of letting the pressure go. No imputed trust rating.
+export function repairChance(kind: Overture, alert: number, trust: number | null) {
+  if (!Object.hasOwn(base, kind) || !Number.isFinite(alert) || alert < 0 || alert > 1 ||
+      (trust !== null && (!Number.isFinite(trust) || trust < 0 || trust > 100)))
+    throw Error("Invalid repair context");
+  return base[kind] + 0.15 * (1 - 2 * alert) + (trust === null ? 0 : 0.002 * (trust - 50));
+}

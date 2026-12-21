@@ -1,6 +1,7 @@
 import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
 import { answered, waitingStress, type WaitingAlert } from "./silence";
-import { recordDemand } from "./demand";
+import { apologyChoices } from "./apology";
+import { recordDemand, repairSample } from "./demand";
 import { recordExchanges } from "./exchange-memory";
 import { selfModel, bindWait } from "./self-model";
 import { estimateWait, type JudgedWait, type WaitReading } from "./silence-reading";
@@ -44,6 +45,11 @@ export function suppliesExample({ receipt, action }: Observed, step: Step) {
 function journal(seed: Seed, options: Options) {
   const pressure = seed.emotionalFeedback === true ? waitingStress(seed) : undefined;
   const response = typeof options.updates === "object" ? options.updates.response : undefined;
+  const gradedRepair = response && repairSample(response);
+  const control = gradedRepair && response?.followUpControl;
+  const addressPressure = gradedRepair && response?.apologyPriorities && seed.experience
+    ? apologyChoices(seed.experience, response.apologyPriorities)
+    : undefined;
   const names = new Map(seed.actors.map((a) => [a.id, a.name]));
   const actions: RecordedAction[] = [],
     observations: Observed[] = [],
@@ -82,6 +88,7 @@ function journal(seed: Seed, options: Options) {
     // about getting an independent check must not penalize this option.
     const urgency = receipt.kind === "silence" ? pressure?.urgency(step) : undefined;
     const choice = book.decide(path, step, fact, partner, pick.route === "reader", !asked, true, urgency);
+    let why = choice.why;
     let text: string;
     let recipient: string | undefined;
     if (choice.action === "wait") {
@@ -97,24 +104,44 @@ function journal(seed: Seed, options: Options) {
       else if (action.step.dispatch?.kind === "challenge")
         text = actor + " asks " + reader + " whether they reviewed the comparison.";
       else text = actor + " asks " + reader + " whether the independent check is still possible.";
-      const address = key(partner, step.day + 1);
-      const bag = mail.get(address) ?? [];
-      bag.push({
-        from: step.actor,
-        request,
-        sent: step.day,
-        text,
-        ...(response &&
-          !asked &&
-          choice.action !== "confront" &&
-          action.step.dispatch?.kind === "share" && { gentle: true }),
-        ...(seed.relationshipLearning !== undefined &&
-          !asked &&
-          choice.action === "confront" && { demand: true }),
-      });
-      mail.set(address, bag);
+      const demand = seed.relationshipLearning !== undefined && !asked && choice.action === "confront";
+      const gentle = !!response && !asked && choice.action !== "confront" && action.step.dispatch?.kind === "share";
+      const attempt = (demand || gentle) && addressPressure
+        ? addressPressure({
+            actor: step.actor, partner, request, kind: demand ? "demand" : "gentle",
+            concern: fact.concern, subject: fact.subject, dispatched: action.step.day, sent: step.day,
+          })
+        : undefined;
+      const ordinary = text;
+      const apologyFor = attempt?.decision.choice.on === "confront" ? attempt.earlier : undefined;
+      if (apologyFor)
+        text = actor + " apologizes for pressing for an immediate answer on Day " + apologyFor.sent + ". " + text;
+      if (attempt) {
+        const { on, explore } = attempt.decision.choice;
+        const wording = on === "confront" ? "apologize" : "stick to the question";
+        why += " After pressing for an answer on Day " + attempt.earlier.sent + ", the sender chose to " +
+          wording + (explore ? " through seeded exploration." : " based on their own priorities.");
+      }
+
+      // Change only what arrives. The sender retains the same decision
+      // and gets no indication of the control or the reader's response.
+      const omit = control?.actor === step.actor && control.request === request ? control.omit : undefined;
+      if (omit !== "letter") {
+        const address = key(partner, step.day + 1);
+        const bag = mail.get(address) ?? [];
+        bag.push({
+          from: step.actor,
+          request,
+          sent: step.day,
+          text: omit === "apology" ? ordinary : text,
+          ...(gentle && { gentle: true }),
+          ...(demand && { demand: true }),
+          ...(apologyFor && omit !== "apology" && { apologyFor }),
+        });
+        mail.set(address, bag);
+      }
     }
-    step.nextMove = { receipt: receipt.id, request, text, recipient, why: choice.why };
+    step.nextMove = { receipt: receipt.id, request, text, recipient, why };
   }
   function close(path: Run, steps: Step[], day: number, book: Book) {
     const alerts = new Map<Step, WaitingAlert[]>();

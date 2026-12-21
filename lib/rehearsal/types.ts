@@ -139,6 +139,7 @@ export type Step = {
   notices?: {
     demand?: boolean;
     gentle?: boolean;
+    apologyFor?: import("./apology").DemandLink;
     request: string;
     from: string;
     sent: number;

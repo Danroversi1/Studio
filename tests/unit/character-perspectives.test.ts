@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createClient } from "@supabase/supabase-js";
+import { perspectiveDesk, readPerspectives } from "../../lib/characters/perspective-data";
 import { performanceMemory } from "../../lib/characters/concern-data";
 import type { PerformanceEntry } from "../../lib/characters/concerns";
 import {
@@ -135,7 +136,7 @@ test("Only one guess per partner. The most recent opt-out also suppresses the ol
   });
 });
 
-function fakeRoom(rows: Perspective[] | null) {
+function fakeRoom(rows: Perspective[] | null, code = "42P01") {
   return createClient("https://db.invalid", "dummy", {
     global: {
       fetch: async (input) => {
@@ -148,7 +149,7 @@ function fakeRoom(rows: Perspective[] | null) {
           ]);
         assert.equal(q.get("character_id"), "eq.a");
         if (pathname.endsWith("character_perspectives"))
-          return rows ? Response.json(rows) : Response.json({ code: "42P01" }, { status: 404 });
+          return rows ? Response.json(rows) : Response.json({ code }, { status: 404 });
         assert.ok(!q.get("select")?.includes("note"));
         return Response.json([{ ...root, use_in_room: true }, source]);
       },
@@ -229,4 +230,16 @@ test("Approved reinforcement and counter-evidence carry separate source days wit
   assert.match(recall.previous.reading, /eased/);
   assert.equal(remember(state, 7, { ...cue, id: "another" }, c), undefined);
   assert.equal(createMemory([{ ...c, intensity: 0 }], 6).beliefs.size, 0);
+});
+
+test("Only a missing table hides the editor, while failed reads and empty history stay distinct", async () => {
+  for (const code of ["42P01", "PGRST205"]) {
+    const db = fakeRoom(null, code);
+    assert.equal(await readPerspectives(db, target.project, 2, target.character), undefined);
+    assert.equal(await perspectiveDesk(db, target, 2), undefined);
+  }
+  const failure = fakeRoom(null, "42501");
+  await assert.rejects(readPerspectives(failure, target.project, 2, target.character), /unavailable/);
+  assert.equal(await perspectiveDesk(failure, target, 2), null);
+  assert.deepEqual((await perspectiveDesk(fakeRoom([]), target, 2))?.rows, []);
 });

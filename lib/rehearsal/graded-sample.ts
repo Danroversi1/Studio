@@ -45,6 +45,15 @@ export class GradedSample {
     return createHash("sha256").update(key).digest().readUIntBE(0, 6) / 2 ** 48;
   }
 
+  // New independent channel. Preserve the archived three-key audit.
+  // Compare all message kinds for this opportunity against the same draw.
+  repair(reader: string, sender: string, original: string, request: string) {
+    if (reader === sender || original === request || [reader, sender, original, request].some(v => !v.trim()))
+      throw Error("Invalid repair address");
+    const key = JSON.stringify(["repair-v1", this.index, reader, sender, original, request]);
+    return createHash("sha256").update(key).digest().readUIntBE(0, 6) / 2 ** 48;
+  }
+
   reading(reader: string, sender: string, request: string) {
     return this.draw("reading", reader, sender, request);
   }
