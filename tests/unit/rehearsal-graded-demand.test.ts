@@ -117,3 +117,18 @@ test("Only the two later paired updates change streams, sharing draws across con
   for (const [request, sender] of [["one", "a"], ["other", "a"], ["two", "c"]])
     assert.equal(pick(request, false, study, sender).draw, pick(request, false, legacy.study, sender).draw);
 });
+
+test("The same relative strain has the same odds across temperaments and identifiers", () => {
+  function estimate(rest: number, threshold: number, stress: number, happiness = 10) {
+    const f = fixture();
+    Object.assign(f.reader, { restStress: rest, threshold, restHappiness: 10 });
+    return f.demand(4, "one", stress, happiness).estimate!;
+  }
+  assert.deepEqual(estimate(0, 80, 40), estimate(-20, 40, 10));
+  assert.deepEqual(estimate(0, 80, 40, 0), estimate(20, 60, 40, 0));
+  assert.ok(estimate(0, 80, 40).doubt < estimate(0, 50, 40).doubt);
+  const original = new GradedSample(0, "b", "a", "two", "three");
+  const different = new GradedSample(0, "y", "z", "other", "later");
+  assert.equal(different.update("b", "a", "two"), undefined);
+  assert.notEqual(different.reading("y", "z", "one"), original.reading("b", "a", "one"));
+});

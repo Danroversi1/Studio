@@ -2,6 +2,8 @@
 
 **Design for review.** No automatic day closing, learning, new feed, release or publishing permission follows from this document. Today the 30-day rehearsal is temporary and deterministic. The next experiment should prove one scene worth filming before we build more infrastructure.
 
+See the [learning roadmap](intelligence-scope.md#learning-roadmap) for the current experiment and the cast transfer test that follows it.
+
 ## The one-minute test
 
 Start from a frozen, authorized opening. Run one primary world for 30 days without asking the director to score, coach or supply a plot twist. Allow a quiet ending. Select at most five genuinely distinct choices after the run. Keep a trace of the situation before writing dialogue.

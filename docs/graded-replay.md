@@ -1,6 +1,6 @@
 # Offline review of the graded reading
 
-The design and thresholds are in [the frozen plan](graded-demand.md). This patch stops at a feasibility check. No new film outcomes, publication or database work are part of the check.
+The design and thresholds are in [the frozen plan](graded-demand.md). This command stops at a feasibility check. The [separate decision experiment](commitment-decisions.md) uses synthetic tests until its private inputs are frozen. No new film outcomes, publication or database work are part of the check.
 
 ## Reproduce
 
@@ -18,5 +18,5 @@ The report counts opportunities, never reports sample indices and never creates 
 
 - Only an explicitly supplied offline `DemandStudy.graded` opts into the new reading. Replay the full declared index range, including quiet paths. Use one `GradedSample` per index and the same keys in each control. The original communication stream remains in force outside the two reserved later updates. Prior trials keep their original readings when no sample is supplied.
 - An explicit `personal: false` retains the automatic penalty as a comparison. The new reading changes neither the director’s character records nor the prior eligibility rule for accepting a repair. Do not infer a motive or a general habit change from this score.
-- `promiseEvidence` is a standalone observer-side classifier. An upstream action log must establish authorship, authorization, the first recommendation and completed-check evidence. It cannot wire up a fictional deadline or convert a lab reply into a completed independent verification. Absence of a witnessed promise is not evidence that no promise was made.
+- `promiseEvidence` is a standalone observer-side classifier. An upstream action log must establish authorship, authorization, the first recommendation and completed-check evidence. The offline decision adapter binds the dated checks. An earlier lab reply is insufficient. Absence of a witnessed promise is not evidence that no promise was made.
 - Keep evidence of reliability distinct from any general trust gate. Always count safety verification, recipients and safeguards, and purely personal favors separately, including ineligible outcomes. Changes in one never stand in for changes in the others.
