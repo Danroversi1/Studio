@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Empty, Flash } from "@/components/flash";
 import { IconFrames } from "@/components/icons";
 import { CardThumb } from "@/components/storyboard/card-thumb";
+import { PasteShotList } from "@/components/storyboard/paste-shot-list";
 import { ASPECTS } from "@/lib/storyboard/camera";
 import { cleanComposition } from "@/lib/storyboard/compose";
 import { loadTraces } from "@/lib/storyboard/traces-data";
@@ -15,10 +16,10 @@ import { cleanShot, sequenceTiming } from "@/lib/storyboard/shot";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export default async function StoryboardsPage({ params, searchParams }: {
-  params: Promise<{ projectId: string }>; searchParams: Promise<{ error?: string; notice?: string; new?: string }>;
+  params: Promise<{ projectId: string }>; searchParams: Promise<{ error?: string; notice?: string; new?: string; paste?: string }>;
 }) {
   const { projectId } = await params;
-  const { error, notice, new: showNew } = await searchParams;
+  const { error, notice, new: showNew, paste } = await searchParams;
   const shell = await getProjectShell(projectId);
   if (!shell || !shell.caps.member) notFound();
   if (!shell.caps.can_review) return <Empty title="Storyboards are for the creative team">You can read the approved versions of this film.</Empty>;
@@ -38,7 +39,8 @@ export default async function StoryboardsPage({ params, searchParams }: {
   const body = String((sp as { versions?: { content: { body?: string } }[] } | null)?.versions?.[0]?.content?.body ?? "");
   const scenes = scriptScenes(body);
   const canEdit = !!shell.caps.can_edit;
-  const creating = canEdit && (showNew === "1" || !(seqs ?? []).length);
+  const importing = canEdit && paste === "1";
+  const creating = canEdit && !importing && (showNew === "1" || !(seqs ?? []).length);
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8">
@@ -48,9 +50,15 @@ export default async function StoryboardsPage({ params, searchParams }: {
           <h1 className="display text-4xl leading-none sm:text-5xl">STORYBOARDS</h1>
           <p className="max-w-2xl text-muted">Turn a moment into a shot. Arrange figures, sets and your own drawings, frame by frame.</p>
         </div>
-        {canEdit && !creating && <Link href={`/projects/${projectId}/storyboards?new=1`} className="btn-primary">New storyboard</Link>}
+        {canEdit && !importing && (
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/projects/${projectId}/storyboards?paste=1`} className="btn">Paste shot list</Link>
+            {!creating && <Link href={`/projects/${projectId}/storyboards?new=1`} className="btn-primary">New storyboard</Link>}
+          </div>
+        )}
       </header>
       <Flash error={error} notice={notice} />
+      {importing && <PasteShotList projectId={projectId} existing={(seqs ?? []).map(({ id, title }) => ({ id, title }))} />}
 
       {creating && (
         <form action={createStoryboard} className="panel flex flex-col gap-5 p-5" aria-labelledby="new-sb">

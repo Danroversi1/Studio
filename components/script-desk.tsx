@@ -1,7 +1,8 @@
 "use client";
 // Script writing desk: write in plain text, see formatted screenplay pages and the
 // three-act timeline update as you type. Saving creates a new revision.
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { appendEpisode } from "@/lib/episode-handoff";
 import { ActTimeline } from "./act-timeline";
 import { SubmitButton } from "./ui";
 import { type ScriptElement, pages, parseScript } from "@/lib/screenplay";
@@ -46,16 +47,23 @@ const INSERTS: { label: string; text: string; hint: string }[] = [
   { label: "Act break", text: "\n\n# ACT TWO\n\n", hint: "Marks an act on the timeline (not printed)" },
 ];
 
-export function ScriptDesk({ projectId, entityId, initial, parentVersionId, baseVersionId, canEdit, saveAction, target, lengthLabel }: {
-  projectId: string; entityId: string; initial: string; parentVersionId: string; baseVersionId: string;
+export function ScriptDesk({ handoff = false, projectId, entityId, initial, parentVersionId, baseVersionId, canEdit, saveAction, target, lengthLabel }: {
+  handoff?: boolean; projectId: string; entityId: string; initial: string; parentVersionId: string; baseVersionId: string;
   canEdit: boolean; saveAction: (fd: FormData) => void; target: number; lengthLabel: string | null;
 }) {
-  const [text, setText] = useState(initial);
+  const append = handoff && canEdit;
+  const [draft, setText] = useState(append ? "" : initial);
+  const preview = useMemo(() => append ? appendEpisode(initial, draft) : null, [append, initial, draft]);
+  const text = preview ? (preview.ok ? preview.body : initial) : draft;
   const [caret, setCaret] = useState<{ heading: string; nth: number } | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
   const parsed = useMemo(() => parseScript(text), [text]);
   const paged = useMemo(() => pages(parsed.elements), [parsed]);
-  const dirty = text !== initial;
+  const dirty = append ? !!draft : text !== initial;
+  const pageList = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (preview?.ok && pageList.current) pageList.current.scrollTop = pageList.current.scrollHeight;
+  }, [preview?.ok]);
 
   function insert(snippet: string) {
     const el = area.current;
@@ -84,16 +92,16 @@ export function ScriptDesk({ projectId, entityId, initial, parentVersionId, base
           <input type="hidden" name="parentVersionId" value={parentVersionId} />
           <input type="hidden" name="baseVersionId" value={baseVersionId} />
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="display text-[22px]">Write</h2>
+            <h2 className="display text-[22px]">{append ? "New episode" : handoff ? "Screenplay" : "Write"}</h2>
             <span className="flex flex-wrap items-center gap-2">
               {dirty && <span className="text-xs text-accent">Unsaved changes</span>}
-              {canEdit && caret && (
+              {!handoff && canEdit && caret && (
                 <button type="button" className="btn-primary min-h-8 px-2.5 text-[11px]" title={dirty ? "Save first so the draft starts from your latest text" : undefined}
                   onClick={() => openScene(caret.heading, caret.nth)}>Develop this scene: {caret.heading.slice(0, 40)} ↓</button>
               )}
             </span>
           </div>
-          {canEdit && (
+          {!handoff && canEdit && (
             <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label="Insert">
               {INSERTS.map((i) => (
                 <button key={i.label} type="button" title={i.hint} className="btn min-h-9 px-2.5 text-[11px]" onClick={() => insert(i.text)}>
@@ -102,17 +110,25 @@ export function ScriptDesk({ projectId, entityId, initial, parentVersionId, base
               ))}
             </div>
           )}
-          <label className="sr-only" htmlFor="script-body">Screenplay</label>
-          <textarea id="script-body" data-dirty={dirty ? "1" : "0"} ref={area} name="body" value={text} readOnly={!canEdit} maxLength={400000}
+          {append && (
+            <>
+              <input type="hidden" name="handoff" value="1" />
+              <p className="help">Paste only the Fountain block. Review the new ending in Pages, then choose Save revision to append it.</p>
+              {preview?.ok ? <p role="status" className="text-sm text-accent">{preview.heading} · Ready to append</p>
+                : draft && <p role="alert" className="text-sm text-danger">{preview?.error}</p>}
+            </>
+          )}
+          <label className="sr-only" htmlFor="script-body">{append ? "New Fountain episode" : "Screenplay"}</label>
+          <textarea id="script-body" data-dirty={dirty ? "1" : "0"} ref={area} name={append ? "episode" : "body"} value={draft} readOnly={!canEdit} maxLength={append ? undefined : 400000}
             onChange={(e) => setText(e.target.value)} spellCheck
-            onSelect={(e) => setCaret(sceneAt(text, e.currentTarget.selectionStart))}
+            onSelect={handoff ? undefined : (e) => setCaret(sceneAt(text, e.currentTarget.selectionStart))}
             className="field min-h-[60vh] resize-y font-mono text-[13px] leading-6"
-            placeholder={"# ACT ONE\n\nEXT. OCEAN CLIFF - NIGHT\n\nWaves hit the rocks. A light turns.\n\nMIRA\n(whispering)\nIs anyone up there?"} />
+            placeholder={append ? "# EPISODE 04 — TITLE\n\nINT. OFFICE - DAY\n\n" : "# ACT ONE\n\nEXT. OCEAN CLIFF - NIGHT\n\nWaves hit the rocks. A light turns.\n\nMIRA\n(whispering)\nIs anyone up there?"} />
           {canEdit && (
             <>
               <input name="changeSummary" maxLength={300} placeholder="What changed? (optional)" className="field" aria-label="What changed" />
               <div className="flex flex-wrap items-center gap-2">
-                <SubmitButton variant="primary" pendingText="Saving…">Save revision</SubmitButton>
+                <SubmitButton variant="primary" pendingText="Saving…" disabled={append && !preview?.ok}>Save revision</SubmitButton>
                 <p className="text-xs text-muted">Every save is kept in history. Only the Director approves.</p>
               </div>
             </>
@@ -121,18 +137,18 @@ export function ScriptDesk({ projectId, entityId, initial, parentVersionId, base
 
         <section className="flex flex-col gap-3" aria-label="Formatted pages">
           <h2 className="display text-[22px]">Pages</h2>
-          {paged.length > 0 && <p className="help -mt-2">Click a scene heading to develop that scene.</p>}
+          {!handoff && paged.length > 0 && <p className="help -mt-2">Click a scene heading to develop that scene.</p>}
           {paged.length === 0 ? (
             <p className="help">Your formatted pages appear here as you write.</p>
           ) : (
-            <div className="flex max-h-[80vh] flex-col gap-4 overflow-y-auto pr-1">
+            <div ref={pageList} className="flex max-h-[80vh] flex-col gap-4 overflow-y-auto pr-1">
               {(() => {
                 const seen = new Map<string, number>();
                 return paged.map((page, i) => (
                   <article key={i} className="relative bg-paper px-[9%] py-8 font-mono text-[11.5px] leading-[1.45] text-paper-ink shadow-sm">
                     <span className="absolute top-3 right-4 text-[10px] text-paper-ink/50">{i + 1}.</span>
                     {page.map((el, j) => {
-                      if (el.type !== "scene") return <p key={j} className={`whitespace-pre-wrap ${STYLE[el.type]} ${j === 0 ? "!mt-0" : ""}`}>{el.text}</p>;
+                      if (handoff || el.type !== "scene") return <p key={j} className={`whitespace-pre-wrap ${STYLE[el.type]} ${j === 0 ? "!mt-0" : ""}`}>{el.text}</p>;
                       const h = norm(el.text); const nth = seen.get(h) ?? 0; seen.set(h, nth + 1);
                       return (
                         <button key={j} type="button" onClick={() => openScene(h, nth)} title="Develop this scene (action and dialogue)"

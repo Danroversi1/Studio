@@ -73,6 +73,7 @@ export type Exposure = {
   surveys: Survey[];
 };
 export type Seed = {
+  directorBeats?: import("./director-beats").DirectorBeat[];
   emotionalFeedback?: boolean;
   relationshipLearning?: boolean;
   // Omitted by archived rehearsals with uniform waiting costs.
@@ -128,6 +129,7 @@ export type Letter = {
   question: string;
 };
 export type Step = {
+  directorBeats?: import("./director-beats").DirectorBeat[];
   receptions?: import("./demand").Reception[];
   viewChanges?: import("./exchange-memory").ViewChange[];
   mistake?: import("./lapse").Mistake;

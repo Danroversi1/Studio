@@ -3,6 +3,7 @@ import { createMind, observe, predict, type Mind } from "./mind";
 import { createMemory, remember, type Memory } from "./memory";
 import { decide, namedCast } from "./intentions";
 import { societyPlan, societyShift } from "./society";
+import { impact, validateBeats, type DirectorBeat } from "./director-beats";
 import { bound } from "../sim/rules";
 import { studyDays } from "./retests";
 import type { Actor, Cue, Goal, Letter, Experiment, Exposure, Run, Seed, Step } from "./types";
@@ -48,6 +49,7 @@ function advance(
   named: ReturnType<typeof namedCast>,
   trial?: Experiment,
   mail?: Incoming[],
+  director?: DirectorBeat,
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -56,7 +58,9 @@ function advance(
   const find = (id: string) => active.find((x) => x.c.id === id);
   for (const [id, v] of s.attention) s.attention.set(id, Math.trunc(v * 0.75));
   const focus = (c: Cue) => Math.abs(c.stress) + Math.abs(c.happiness) + (c.type === "Report" ? 2 : 1);
-  const cue = busy
+  // A director beat occupies the single scored slot, even on a future story day.
+  // It never becomes a report, market reading, memory receipt or earned lesson.
+  const cue = busy || director
     ? undefined
     : ex?.cues
         .filter(
@@ -109,11 +113,16 @@ function advance(
   );
   const before = s.stress;
   const scored = cue && (cue.stress || cue.happiness);
-  const quiet = !busy && !scored && day > 1 && a.rate > 0;
+  const quiet = !busy && !director && !scored && day > 1 && a.rate > 0;
   const { survey, shift } = societyShift(ex, trial, quiet, today);
   let response = "Opening scores held. Quiet recovery begins on Day 2.";
   if (busy) response = "An approved score already exists. No extra response.";
-  else if (cue && scored) {
+  else if (director) {
+    const change = impact(director.intensity);
+    s.stress = bound(s.stress + change.stress);
+    s.happiness = bound(s.happiness + change.happiness);
+    response = "Director beat · " + director.text + " · Replaces the day’s cue or quiet recovery.";
+  } else if (cue && scored) {
     s.stress = bound(s.stress + cue.stress);
     s.happiness = bound(s.happiness + cue.happiness);
     response = "Tried the existing stake reaction instead of recovery.";
@@ -139,6 +148,7 @@ function advance(
     day,
     actor: a.id,
     through: ex?.through ?? null,
+    ...(director && { directorBeats: [director] }),
     stress: s.stress,
     happiness: s.happiness,
     burden,
@@ -165,6 +175,9 @@ export function run(
   includeBackfill = false,
   flow?: DayFlow,
 ): Run {
+  const beats = seed.directorBeats ?? [];
+  const problem = validateBeats(seed, beats);
+  if (problem) throw Error(problem);
   const result: Run = { steps: [], scenes: [] };
   const actors = [...seed.actors].sort((a, b) => a.id.localeCompare(b.id));
   const states = new Map(
@@ -222,6 +235,7 @@ export function run(
         namedCastMembers,
         trials.get(a.id),
         flow?.mail(a.id, day),
+        beats.find(b => b.day === day && b.actors.includes(a.id)),
       ),
     );
     result.steps.push(...steps);

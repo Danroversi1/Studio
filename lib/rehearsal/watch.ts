@@ -1,0 +1,167 @@
+import { actions } from "./drama";
+import type { Inference, Run, Seed, Step } from "./types";
+
+const key = (day: number, actor: string) => JSON.stringify([day, actor]);
+
+// A private intention or a possible scene is not a performed action.
+function choice(step: Step, who: string, observed: boolean) {
+  const move = step.dispatch ?? step.answer ?? step.nextMove;
+  if (move) return move.text;
+  if (step.goal) return `${who} ${observed ? "chose" : "plans"} to ${actions[step.goal.tactic]}.`;
+  if (step.turn?.kind === "release") return `${who} lets go of the previous aim.`;
+  return `${who} has no active objective today.`;
+}
+
+function observations(path: Run) {
+  const witnessed = new Set<string>();
+  const byObserver = new Map<string, Inference[]>();
+  for (const scene of path.scenes) {
+    for (const reading of scene.readings) {
+      witnessed.add(key(scene.day, reading.target));
+      const id = key(scene.day, reading.observer);
+      const list = byObserver.get(id) ?? [];
+      list.push(reading);
+      byObserver.set(id, list);
+    }
+  }
+  return { witnessed, byObserver };
+}
+
+// Trust belongs to one observer. A missing rating stays unknown, including
+// when the other character has a rating in the opposite direction.
+function trackTrust(seed: Seed) {
+  const views = new Map(seed.actors.map(a => [
+    a.id, new Map<string, number | null>(a.views.map(v => [v.partner, v.trust])),
+  ]));
+  return (step: Step) => {
+    const own = views.get(step.actor)!;
+    return (step.viewChanges ?? []).flatMap(change => {
+      if (change.day !== step.day) return [];
+      const before = own.get(change.partner);
+      const after = change.view.trust;
+      own.set(change.partner, after);
+      if (before == null || after == null || before === after) return [];
+      return [{ partner: change.partner, before, after }];
+    });
+  };
+}
+
+function memory(step: Step, readings: Inference[], name: (id: string) => string) {
+  const lessons: string[] = [];
+  if (step.recalled) {
+    const { previous, now } = step.recalled;
+    lessons.push(`Day ${previous.day} · ${previous.reading} Today · ${now}`);
+  }
+  for (const r of readings) {
+    if (r.observed !== r.expected || r.nextExpected !== r.expected) {
+      lessons.push(`Expected ${name(r.target)} to ${actions[r.expected]}. Saw them ${actions[r.observed]}. ${r.update}`);
+    }
+  }
+  for (const c of step.viewChanges ?? []) {
+    if (c.day === step.day) lessons.push(`${name(c.partner)} · ${c.why}`);
+  }
+  return lessons;
+}
+
+function evidence(s: Step, name: (id: string) => string) {
+  return [
+    ...(s.cue ? [`${s.cue.type} · ${s.cue.title}`] : []),
+    ...(s.silence ? [`Waiting · ${s.silence.reading}`] : []),
+    ...(s.relief ? [`Relief from ${s.relief.reason} · ${s.relief.drop} points of waiting stress eased.`] : []),
+    ...(s.labReplies ?? []).map(r => "Lab · " + r.text),
+    ...(s.inbox ?? []).map(m => m.text),
+    ...(s.feedback ?? []).map(m => `Reply from ${name(m.from)} · ${m.text}`),
+    ...(s.notices ?? []).map(m => m.text),
+    ...(s.observations ?? []).filter(o => o.actor === s.actor && o.day === s.day).map(o => o.text),
+  ];
+}
+
+function project(seed: Seed, path: Run) {
+  const cast = new Map(seed.actors.map(a => [a.id, a]));
+  const name = (id: string) => cast.get(id)?.name ?? "Unknown character";
+  const trust = trackTrust(seed);
+  const previous = new Map(seed.actors.map(a => [a.id, a.stress]));
+  const { witnessed, byObserver } = observations(path);
+  const result = new Map<string, WatchMoment>();
+  for (const s of [...path.steps].sort((a, b) => a.day - b.day)) {
+    const person = cast.get(s.actor);
+    if (!person) continue;
+    const id = key(s.day, s.actor);
+    const readings = byObserver.get(id) ?? [];
+    const before = previous.get(s.actor)!;
+    previous.set(s.actor, s.stress);
+    const ratings = trust(s).map(v => ({ ...v, name: name(v.partner) }));
+    const events = (s.directorBeats ?? []).filter(b => b.day === s.day && b.actors.includes(s.actor));
+    const decision = s.dispatch ?? s.answer ?? s.nextMove;
+    const action = choice(s, person.name, witnessed.has(id));
+    const lessons = memory(s, readings, name);
+    const learned = evidence(s, name);
+    const important = !!(events.length || s.changed || s.crossing || decision || s.goal?.started === s.day ||
+      learned.length || lessons.length || readings.length || ratings.length || witnessed.has(id));
+    const reason = decision?.why ?? [s.turn?.why, s.goal?.why].filter((value, i, arr) =>
+      value && arr.indexOf(value) === i).join(" ");
+    result.set(id, {
+      day: s.day, actor: s.actor, name: person.name, action, reason, aim: s.goal?.aim,
+      task: decision ? undefined : s.goal?.task, before, stress: s.stress, happiness: s.happiness,
+      crossing: s.crossing, events, important, ratings, lessons, learned, differences: [],
+      encounters: readings.map(r => name(r.target)).sort(),
+    });
+  }
+  return result;
+}
+
+// Compare each participant only with their own control on the same story day.
+// Include later consequences even when the director event fell on an earlier day.
+function compare(row: WatchMoment, base: WatchMoment) {
+  const lines = row.differences;
+  if (row.action !== base.action) lines.push(base.action);
+  if (row.aim !== base.aim) lines.push(base.aim ? "Aim · " + base.aim : "No active aim.");
+  if (row.crossing !== base.crossing)
+    lines.push(base.crossing ? "Crossed the breaking point." : "No crossing.");
+  const contrast = (a: string[], b: string[], empty: string) => {
+    if (JSON.stringify(a) !== JSON.stringify(b)) lines.push(...(b.length ? b : [empty]));
+  };
+  const encounters = (r: WatchMoment) => r.encounters.map(n => "Encounter with " + n);
+  contrast(encounters(row), encounters(base), "No encounter.");
+  contrast(row.lessons, base.lessons, "No change of understanding.");
+  contrast(row.learned, base.learned, "No new information.");
+  const trust = (r: WatchMoment) => r.ratings.map(v => `Trust in ${v.name} · ${v.before} → ${v.after}`);
+  contrast(trust(row), trust(base), "No recorded trust change.");
+  if (lines.length) row.important = true;
+  if (row.stress !== base.stress) lines.push("Stress " + base.stress);
+  if (row.happiness !== base.happiness) lines.push("Happiness " + base.happiness);
+}
+
+export function watchTimeline(seed: Seed, path: Run, baseline: Run) {
+  const control = path === baseline ? undefined : project(seed, baseline);
+  const days = new Map<number, WatchMoment[]>();
+  for (const [id, row] of project(seed, path)) {
+    const base = control?.get(id);
+    if (base) compare(row, base);
+    const rows = days.get(row.day) ?? [];
+    rows.push(row);
+    days.set(row.day, rows);
+  }
+  return [...days].map(([day, rows]) => ({ day, rows }));
+}
+
+export type WatchMoment = {
+  day: number;
+  actor: string;
+  name: string;
+  action: string;
+  reason: string;
+  aim?: string;
+  task?: string;
+  before: number;
+  stress: number;
+  happiness: number;
+  crossing: boolean;
+  events: NonNullable<Step["directorBeats"]>;
+  important: boolean;
+  ratings: { partner: string; name: string; before: number; after: number }[];
+  lessons: string[];
+  learned: string[];
+  differences: string[];
+  encounters: string[];
+};

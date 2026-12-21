@@ -7,11 +7,30 @@ import { friendlyError, withMessage } from "@/lib/errors";
 import { cleanComposition, emptyComposition } from "@/lib/storyboard/compose";
 import { scriptScenes } from "@/lib/storyboard/review";
 import { cleanShot } from "@/lib/storyboard/shot";
+import { parseShotList } from "@/lib/storyboard/shot-list";
 import { supabaseServer } from "@/lib/supabase/server";
 
 type R = { ok: true; id?: string; n?: number } | { ok: false; error: string; conflict?: boolean };
 const fail = (e: { code?: string; message?: string } | null): R => ({ ok: false, error: friendlyError(e).message, conflict: e?.code === "PT409" });
 const path = (p: string, s?: string) => `/projects/${p}/storyboards${s ? `/${s}` : ""}`;
+
+/** Validate again on the server. The user-scoped RPC creates the entire board or nothing. */
+export async function importShotList(projectId: string, raw: string) {
+  const parsed = parseShotList(raw);
+  if (!parsed.ok) return parsed;
+  const sb = await supabaseServer();
+  const { data, error } = await sb.rpc("storyboard_import_shots", {
+    p_project: projectId, p_title: parsed.title, p_shots: parsed.shots,
+  });
+  if (error || !data) {
+    const failure = friendlyError(error);
+    return { ok: false as const, error: failure.kind === "unknown"
+      ? "Studio couldn’t confirm the import. Check your storyboards before trying again."
+      : failure.message };
+  }
+  revalidatePath(`/projects/${projectId}`, "layout");
+  return { ok: true as const, id: data as string };
+}
 
 /** Start a storyboard from text, script scenes and/or images (combinable). No AI. */
 export async function createStoryboard(fd: FormData) {

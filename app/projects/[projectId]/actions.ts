@@ -8,6 +8,7 @@ import { isPartnerId } from "@/lib/agents/partners";
 import { runPartnerTurn } from "@/lib/agents/run-partner-turn";
 import { aiConfigured, runStoryBreakdown } from "@/lib/agents/run-story-breakdown";
 import { friendlyError, withMessage } from "@/lib/errors";
+import { appendEpisode } from "@/lib/episode-handoff";
 import { parseCast } from "@/lib/cast";
 import { between, sortByOrder } from "@/lib/notebook-order";
 import { runScenePlan } from "@/lib/agents/run-scene-plan";
@@ -332,9 +333,26 @@ export async function saveScreenplay(fd: FormData) {
   const projectId = s(fd, "projectId");
   const sb = await supabaseServer();
   let entityId = s(fd, "entityId");
+  const handoff = s(fd, "handoff") === "1";
+  const back = scriptPath(projectId) + (handoff ? "?handoff=1" : "");
+  if (handoff) {
+    const check = appendEpisode("", s(fd, "episode"));
+    if (!check.ok) redirect(withMessage(back, "error", check.error));
+    // The database supplies the prefix and checks the previewed parent under the revision lock.
+    const { data, error } = await sb.rpc("screenplay_append_episode", {
+      p_project: projectId,
+      p_episode: check.body,
+      p_expected_parent: opt(fd, "parentVersionId"),
+      p_expected_base: opt(fd, "baseVersionId"),
+      p_change_summary: opt(fd, "changeSummary"),
+    });
+    if (error) redirect(withMessage(back, "error", friendlyError(error).message));
+    revalidatePath(`/projects/${projectId}`, "layout");
+    redirect(withMessage(`${back}&v=${data}`, "notice", "Episode saved as a new revision. Earlier revisions are unchanged."));
+  }
   if (!entityId) {
     const { data, error } = await sb.rpc("open_screenplay", { p_project: projectId });
-    if (error) redirect(withMessage(scriptPath(projectId), "error", friendlyError(error).message));
+    if (error) redirect(withMessage(back, "error", friendlyError(error).message));
     entityId = data as string;
   }
   const { data, error } = await sb.rpc("create_revision", {
@@ -346,7 +364,7 @@ export async function saveScreenplay(fd: FormData) {
     p_asset_ids: [],
     p_status: "submitted",
   });
-  if (error) redirect(withMessage(scriptPath(projectId), "error", friendlyError(error).message));
+  if (error) redirect(withMessage(back, "error", friendlyError(error).message));
   const newPlaces = await syncLocationsFromScript(sb, projectId, s(fd, "body"));
   const newPeople = await addScriptPeople(sb, projectId, speakers(s(fd, "body")));
   revalidatePath(`/projects/${projectId}`, "layout");
