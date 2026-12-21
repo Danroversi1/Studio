@@ -10,6 +10,7 @@ import type { Experiment, Run, Seed, Step } from "./types";
 type RecordedAction = { step: Step; fact: DecisionFact; request: string; pick: Pick };
 export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concurrent: boolean };
 type Options = {
+  updates?: import("./acknowledgment").UpdateExperiment;
   paired?: number; // Offline reserved second comparison only.
   experiment?: Experiment | Experiment[];
   includeBackfill?: boolean;
@@ -159,7 +160,7 @@ function journal(seed: Seed, options: Options) {
         if (!used.has(action.step)) pending.push(event);
       }
     }
-    if (pressure || seed.relationshipLearning !== undefined) {
+    if (pressure || seed.relationshipLearning !== undefined || options.updates) {
       for (const [step, events] of alerts) pressure?.notice(step, events);
       // Freeze the interpretation at the first alert. A prompt reply can
       // still prevent this from ever entering the relationship ledger.
@@ -251,6 +252,7 @@ export function enact(seed: Seed, options: Options = {}) {
   const path = followRetests(seed, options.experiment, options.includeBackfill, {
     log,
     paired: options.paired,
+    updates: options.updates,
     omit: options.omit,
     undelivered: options.undelivered,
     learning: options.learning,

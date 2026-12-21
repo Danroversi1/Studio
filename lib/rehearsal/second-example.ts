@@ -1,4 +1,5 @@
 import type { Actor, Run, Step } from "./types";
+import { feedbackKind } from "./silence";
 
 // Only an actual send can offer another example. execute() permits a share
 // or challenge only for a usable result. Bind each to its own dated report
@@ -49,11 +50,7 @@ export function secondExample(
     const version = report(prior);
     if (!version || version === current) continue;
     const request = prior.dispatch!.request;
-    const asked = earlier.some((s) =>
-      s.feedback?.some(
-        (f) => f.request === request && f.from === recipient && f.sent > prior.day && f.sent < s.day,
-      ),
-    );
+    const asked = earlier.some((s) => feedbackKind(prior, s) === "ask");
     // The sender knows they offered an example, even if the message was
     // lost. They do not get to consult the recipient's inbox.
     if (asked && !earlier.some((s) => sent(s) && s.dispatch!.inReplyTo === request)) candidates.add(request);

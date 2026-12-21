@@ -84,6 +84,7 @@ function acts(path: Run, before = Infinity) {
       s.dispatch?.request,
       s.answer?.kind,
       s.answer?.request,
+      ...(s.answer?.update?.send ? ["ack"] : []),
       s.nextMove?.text,
       s.nextMove?.recipient,
       s.inbox,
@@ -242,7 +243,7 @@ export function opportunity(
       pick.values,
       [],
     );
-  const match = hash([
+  const conditions = [
     lab,
     receipt,
     step.day,
@@ -255,6 +256,9 @@ export function opportunity(
     pick.seed,
     pick.situation,
     pick.values,
+  ];
+  const match = hash([
+    ...conditions,
     acts(path, step.day),
     ...(draw ? [pick.route, draw.draw, draw.tieOrder, path.scenes.filter((s) => s.day < step.day)] : []),
   ]);
@@ -269,6 +273,9 @@ export function opportunity(
     context: pick.context,
     ...(draw && {
       pairedDecision: {
+        // For the delivery control only, compare the actual opportunity
+        // while allowing the earlier messages to differ.
+        conditions: hash([...conditions, pick.route, draw.draw, draw.tieOrder]),
         draw: draw.draw,
         explore: draw.explore,
         request: req.id,

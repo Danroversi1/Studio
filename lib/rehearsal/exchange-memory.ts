@@ -1,4 +1,4 @@
-import { alertness, answered } from "./silence";
+import { alertness, answered, feedbackKind } from "./silence";
 import { impressions, type WaitReading } from "./silence-reading";
 import type { Actor, Run, Step } from "./types";
 
@@ -10,7 +10,7 @@ export type ExchangeHistory = {
   waitCost?: number;
 };
 export type PartnerView = ExchangeHistory & { trust: number | null; respect: number | null };
-type Outcome = "waiting" | "prompt" | "late" | "pressure" | "example";
+type Outcome = "waiting" | "prompt" | "late" | "pressure" | "example" | "ack";
 export type ViewChange = {
   day: number;
   partner: string;
@@ -122,6 +122,15 @@ export function recordExchanges(
           m.sent < today.day,
       );
     if (answered(s, today)) {
+      if (feedbackKind(s, today) === "ack") {
+        record(
+          partner,
+          name,
+          "ack",
+          "The " + source + " request was acknowledged. No findings came with the message.",
+        );
+        continue;
+      }
       if (s.dispatch && without === receipt("ask")) continue;
       record(
         partner,

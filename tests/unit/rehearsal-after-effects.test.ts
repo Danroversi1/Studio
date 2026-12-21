@@ -1,3 +1,5 @@
+import { chooseUpdate } from "../../lib/rehearsal/acknowledgment";
+import { checkBeforeDelivery } from "../../lib/rehearsal/acknowledgment-trial";
 import { bindWait } from "../../lib/rehearsal/self-model";
 import { decisionBook } from "../../lib/rehearsal/decision";
 import { comparableReport } from "../../lib/rehearsal/relationship-trial";
@@ -819,4 +821,97 @@ test("Sequential replay remembers each observer's own appraisal even with zero a
     ],
   );
   assert.deepEqual(readSequence(seed, structuredClone(rows)), walk);
+});
+
+test("The reader can check in or work quietly using only their own current and recent relevant tactics", () => {
+  const seed = fixture();
+  const path = enact(seed).path;
+  const reader = path.steps.find((s) => s.answer)!;
+  const concern = reader.goal!.concern;
+  const before = chooseUpdate(path, reader, concern);
+  assert.equal(before.send, true);
+  assert.equal(before.basis.length, 2);
+  assert.deepEqual(chooseUpdate(path, reader, "unknown"), { send: false, basis: [] });
+  const edited = structuredClone(path);
+  for (const s of edited.steps) {
+    if ((s.actor !== reader.actor || s.day > reader.day) && s.goal) {
+      s.goal.tactic = "pause";
+      s.stress = 100;
+    }
+  }
+  const duplicate = structuredClone(edited.scenes[0]);
+  duplicate.readings.forEach((r) => (r.observed = "pause"));
+  edited.scenes.unshift(duplicate);
+  assert.deepEqual(chooseUpdate(edited, reader, concern), before);
+  const privateCheck: Step = { ...reader, goal: { ...reader.goal!, tactic: "verify" } };
+  assert.equal(chooseUpdate(edited, privateCheck, concern).send, false);
+  assert.equal(chooseUpdate(edited, { ...reader, day: reader.day + 7 }, concern).basis.length, 1);
+});
+
+test("Only an actual update reaches the sender. It can preempt silence without creating an example request or reward", () => {
+  const seed = { ...fixture(), relationshipLearning: true, interpretSilence: true, emotionalFeedback: true };
+  const legacy = enact(seed);
+  const quiet = enact(seed, { updates: "lost" });
+  const sent = enact(seed, { updates: "voluntary" });
+  const reader = sent.path.steps.find((s) => s.answer)!;
+  const message = sent.path.steps.find((s) => s.feedback)!;
+  assert.equal(reader.answer!.kind, "hold");
+  assert.equal(reader.answer!.update?.send, true);
+  assert.deepEqual(reader.answer, quiet.path.steps.find((s) => s.answer)?.answer);
+  checkBeforeDelivery(sent.path, quiet.path);
+  const altered = structuredClone(quiet.path);
+  altered.steps.find((s) => s.answer)!.answer!.update!.send = false;
+  assert.throws(() => checkBeforeDelivery(sent.path, altered), /before delivery/);
+  assert.deepEqual(message.feedback, [
+    {
+      kind: "ack",
+      text: "I’m on it.",
+      sent: reader.day,
+      from: reader.actor,
+      request: reader.answer!.request,
+    },
+  ]);
+  assert.equal(message.day, reader.day + 1);
+  assert.equal(message.actor, reader.answer!.sender);
+  assert.equal(message.viewChanges?.[0].kind, "ack");
+  assert.deepEqual(message.viewChanges?.[0].view, {
+    trust: null,
+    respect: null,
+    waiting: 0,
+    late: 0,
+    prompt: 0,
+    pressure: 0,
+  });
+  assert.ok(sent.path.steps.every((s) => !s.silence && !s.nextMove));
+  assert.deepEqual(
+    sent.observations.map((o) => o.receipt.kind),
+    ["checked"],
+  );
+  assert.deepEqual(sent.applied, []);
+  assert.ok(quiet.path.steps.some((s) => s.silence));
+  assert.ok(quiet.path.steps.every((s) => !s.feedback));
+  for (const s of quiet.path.steps) if (s.answer) delete s.answer.update;
+  assert.deepEqual(quiet.path, legacy.path);
+});
+
+test("An acknowledgment leaves an earlier reaction intact and relieves only the strain of waiting", () => {
+  const seed = { ...fixture(), relationshipLearning: true, interpretSilence: true, emotionalFeedback: true };
+  const sent = enact(seed).path.steps.find((s) => s.dispatch)!;
+  const high = {
+    ...seed,
+    afterSend: { actor: sent.actor, request: sent.dispatch!.request, day: sent.day, stress: 50 },
+  };
+  const live = enact(high, { updates: "voluntary" }).path;
+  const lost = enact(high, { updates: "lost" }).path;
+  const reply = live.steps.find((s) => s.feedback)!;
+  assert.deepEqual(through(live, reply.day - 1), through(lost, reply.day - 1));
+  const alert = live.steps.find((s) => s.silence)!;
+  assert.equal(alert.day, sent.day + 1);
+  assert.equal(reply.relief?.drop, alert.silence?.rise);
+  assert.equal(reply.stress, 50);
+  assert.equal(reply.viewChanges?.[0].kind, "ack");
+  assert.ok(live.steps.some((s) => s.nextMove?.recipient && s.day < reply.day));
+  assert.ok(live.steps.some((s) => s.notices && s.day === reply.day));
+  assert.ok(live.steps.every((s) => !s.viewChanges?.some((c) => c.kind === "waiting")));
+  assert.ok(lost.steps.some((s) => s.viewChanges?.some((c) => c.kind === "waiting")));
 });

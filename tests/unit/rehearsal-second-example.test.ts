@@ -179,3 +179,12 @@ test("Ambiguous or already answered requests remain unlinked", () => {
   fulfilled.dispatch!.recipient = "c";
   assert.equal(link(), another.request);
 });
+
+test("A check-in never links a later independent finding as a requested example", () => {
+  const { first, feedback, link } = setup();
+  const question = feedback.feedback![0];
+  feedback.feedback = [{ ...question, kind: "ack", text: "I’m on it." }];
+  assert.equal(link(), undefined);
+  feedback.feedback.push(question);
+  assert.equal(link(), first.request);
+});

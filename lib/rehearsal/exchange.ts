@@ -1,4 +1,5 @@
 import type { ExchangeLog } from "./aftermath";
+import { chooseUpdate, type UpdateExperiment } from "./acknowledgment";
 import { secondExample } from "./second-example";
 import { selectContact } from "./contacts";
 import { decisionBook, type DecisionFact } from "./decision";
@@ -9,6 +10,7 @@ import { sharingFor } from "./sharing";
 import { DAYS, type Dispatch, type Experiment, type Letter, type Run, type Seed, type Step } from "./types";
 
 type Options = {
+  updates?: UpdateExperiment;
   paired?: number;
   learning?: boolean;
   log?: ExchangeLog;
@@ -253,12 +255,20 @@ export function followRetests(
           const [item] = read.splice(reply, 1);
           const answer = respond(item, path, step, seed, book, options.log);
           step.answer = answer;
-          // Only an actual outgoing question crosses back. A hold or silence
-          // gives the original sender no knowledge of the reader's decision.
-          if (answer.kind === "ask" && day < last) {
+          // Offline experiment only. A lost message changes delivery, never
+          // the reader's choice. No private rationale crosses the boundary.
+          if (options.updates && answer.kind === "hold")
+            answer.update = chooseUpdate(path, step, item.fact.concern);
+          const acknowledge = options.updates === "voluntary" && answer.update?.send;
+          if ((answer.kind === "ask" || acknowledge) && day < last) {
             const address = key(answer.sender, day + 1);
             const bag = feedback.get(address) ?? [];
-            bag.push({ request: answer.request, from: actor, sent: day, text: answer.text });
+            const envelope = { request: answer.request, from: actor, sent: day };
+            bag.push(
+              acknowledge
+                ? { ...envelope, kind: "ack", text: "I’m on it." }
+                : { ...envelope, text: answer.text },
+            );
             feedback.set(address, bag);
           }
           continue;

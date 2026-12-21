@@ -138,8 +138,16 @@ export type Step = {
   notices?: { demand?: boolean; request: string; from: string; sent: number; text: string }[];
   labReplies?: { request: string; text: string }[];
   dispatch?: Dispatch;
-  answer?: { request: string; sender: string; kind: "hold" | "ask" | "continue"; text: string; why: string };
-  feedback?: { request: string; from: string; sent: number; text: string }[];
+  answer?: {
+    request: string;
+    sender: string;
+    kind: "hold" | "ask" | "continue";
+    text: string;
+    why: string;
+    update?: import("./acknowledgment").UpdateDecision;
+  };
+  // Older feedback always asked for another example.
+  feedback?: { kind?: "ack"; request: string; from: string; sent: number; text: string }[];
   inbox?: Letter[];
   actor: string;
   day: number;

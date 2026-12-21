@@ -214,3 +214,21 @@ test("A changing wait window fires once and an arrival always precedes an alert"
     ["ask"],
   );
 });
+
+test("Updates are scoped to sender, request and timing. A later genuine question still counts once", () => {
+  const { at, receipts } = trial();
+  const ack = { ...ask, kind: "ack" as const, text: "I’m on it." };
+  at("a", 11).feedback = [
+    { ...ack, from: "c" },
+    { ...ack, request: "other" },
+    { ...ack, sent: 9 },
+    { ...ack, sent: 11 },
+  ];
+  assert.equal(receipts(11)[0]?.kind, "silence");
+  at("a", 11).feedback!.push(ack, ack);
+  assert.deepEqual(receipts(11), []);
+  at("a", 12).feedback = [{ ...ask, sent: 11 }];
+  assert.equal(receipts(12)[0]?.kind, "ask");
+  at("a", 13).feedback = [{ ...ask, sent: 12 }];
+  assert.deepEqual(receipts(13), []);
+});

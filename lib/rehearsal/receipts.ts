@@ -1,5 +1,5 @@
 import type { Run, Step } from "./types";
-import { answered } from "./silence";
+import { answered, feedbackKind } from "./silence";
 
 export type ExchangeReceipt = {
   id: string;
@@ -84,7 +84,8 @@ export function exchangeReceipts(
         const replies = rows.filter((s) => answered(row, s));
         if (replies.length) {
           // A late reply is new evidence. Never revise the earlier receipt.
-          if (!asking && replies.every((s) => s.day === day))
+          const requests = replies.filter((s) => feedbackKind(row, s) === "ask");
+          if (!asking && requests.length && requests.every((s) => s.day === day))
             add("ask", name + " asked me for a second example.");
         } else if (firstAlert(rows, day, actionDay, wait)) {
           const act = asking ? "asking for a second example" : "sending the comparison";

@@ -286,3 +286,39 @@ test("Only repeated doubts reduce known trust. Late evidence retires the correct
     assert.equal(before(6)?.view.trust, trust);
   }
 });
+
+test("A late acknowledgment closes its own wait without rewarding competence or erasing earlier days", () => {
+  const { day, before } = fixture();
+  day(1, { dispatch: sent("a") });
+  day(2, { dispatch: sent("b") });
+  day(3);
+  day(4);
+  day(5);
+  const ack = { ...message("a", 5), kind: "ack" as const };
+  day(6, { feedback: [ack, ack] });
+  assert.equal(before(6)!.view.trust, 60);
+  assert.deepEqual(before(7)!.view, { trust: 62, respect: 70, waiting: 1, late: 0, prompt: 0, pressure: 0 });
+  assert.equal(day(7, { feedback: [ack] }).viewChanges, undefined);
+});
+
+test("A synthetic ten-point lead survives one miss and ties after three independent fears of being overlooked", () => {
+  for (const impression of ["allow_time", "overlooked"] as const) {
+    const { day, before } = fixture([{ partner: "b", trust: 75 }]);
+    const readings = new Map<string, WaitReading>();
+    for (let i = 1; i <= 4; i++) {
+      const start = (i - 1) * 4 + 1;
+      day(start, { dispatch: sent("r" + i) });
+      readings.set(JSON.stringify(["exchange", "a", "r" + i, start, "silence"]), {
+        day: start + 1,
+        impression,
+        source: "judge",
+      });
+      day(start + 1);
+      day(start + 2);
+      day(start + 3, {}, undefined, readings);
+      const v = before(start + 4)!.view;
+      const lead = v.trust! + responseWeight(v) - 65;
+      assert.equal(lead, impression === "allow_time" ? 10 - i : [6, 2, 0, -2][i - 1]);
+    }
+  }
+});
