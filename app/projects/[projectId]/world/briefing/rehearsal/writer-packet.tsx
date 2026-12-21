@@ -1,14 +1,16 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import type { DailyResult } from "@/lib/rehearsal/daily";
 import { findings, writerPacket, type Path, type Rehearsal, type References } from "@/lib/rehearsal/writer-packet";
 import { loadWriterReferences } from "./writer-actions";
 
-export function WriterPacket({ projectId, path, rehearsal, beatVersion }: {
+export function WriterPacket({ projectId, path, rehearsal, beatVersion, saved }: {
   projectId: string;
   beatVersion: number;
   path?: Path;
   rehearsal: Rehearsal;
+  saved?: Pick<DailyResult, "id" | "day" | "runDate">;
 }) {
   const [direction, setDirection] = useState("");
   const [continuity, setContinuity] = useState("");
@@ -19,7 +21,10 @@ export function WriterPacket({ projectId, path, rehearsal, beatVersion }: {
   const [copied, setCopied] = useState("");
   const preview = useRef<HTMLTextAreaElement>(null);
   const refs = loaded && loaded.path === path ? loaded.refs : undefined;
-  const text = path && refs ? writerPacket(findings(rehearsal, path), refs, Number(number), direction, continuity) : "";
+  const source = saved
+    ? `Saved rehearsal · ${saved.runDate} UTC · through private day ${saved.day} · director events v${beatVersion}. Studio references are current.\n`
+    : "";
+  const text = path && refs ? writerPacket(source + findings(rehearsal, path), refs, Number(number), direction, continuity) : "";
 
   function prepare(choice: Path) {
     setFailure(undefined);
@@ -27,7 +32,7 @@ export function WriterPacket({ projectId, path, rehearsal, beatVersion }: {
     setCopied("");
     start(async () => {
       try {
-        const result = await loadWriterReferences(projectId, rehearsal.seed.day, beatVersion);
+        const result = await loadWriterReferences(projectId, saved?.day ?? rehearsal.seed.day, beatVersion, saved?.id);
         if ("error" in result) return setFailure({ path: choice, error: result.error });
         setNumber(String(result.refs.next));
         setLoaded({ path: choice, refs: result.refs });
@@ -51,7 +56,7 @@ export function WriterPacket({ projectId, path, rehearsal, beatVersion }: {
   return (
     <section id="writer-packet" tabIndex={-1} aria-labelledby="writer-title" className="panel grid min-w-0 scroll-mt-20 gap-4 p-5 sm:p-7">
       <h2 id="writer-title" className="display text-3xl">Writer’s packet</h2>
-      <p className="help">Private rehearsal. This reads Studio references and prepares text to copy. No model calls, saved changes or approvals.</p>
+      <p className="help">{saved ? "Saved rehearsal with current Studio references." : "Private rehearsal."} This prepares text to copy. No model calls, saved changes or approvals.</p>
       <p aria-live="polite" className="break-words">
         {path ? "Day " + path.day + " · " + path.question : "Choose a path under Story choices to prepare an episode."}
       </p>

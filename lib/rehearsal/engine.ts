@@ -25,6 +25,7 @@ type Incoming = { concern: string; letter: Letter };
 // A rehearsal extension may queue private mail after the day's encounters.
 // The ordinary replay remains available as an exact control.
 export type DayFlow = {
+  elapsedDays?: number;
   extension?: number;
   mail: (actor: string, day: number) => Incoming[];
   endDay: (day: number, path: Run) => void;
@@ -183,7 +184,8 @@ export function run(
   flow?: DayFlow,
 ): Run {
   const beats = seed.directorBeats ?? [];
-  const problem = validateBeats(seed, beats);
+  const days = studyDays(flow?.extension, flow?.elapsedDays);
+  const problem = validateBeats(seed, beats, flow?.elapsedDays);
   if (problem) throw Error(problem);
   const result: Run = { steps: [], scenes: [] };
   const actors = [...seed.actors].sort((a, b) => a.id.localeCompare(b.id));
@@ -229,7 +231,6 @@ export function run(
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
   const trials = societyPlan(seed, experiment);
-  const days = studyDays(flow?.extension);
   for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>
       advance(

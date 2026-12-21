@@ -9,10 +9,10 @@ type Props = {
   path: Run;
   baseline: Run;
   initialDay?: number;
-  onExplore: (day: number, actor: string) => void;
+  onExplore?: (day: number, actor: string) => void;
 };
 
-function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; inspect: () => void }) {
+function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; inspect?: () => void }) {
   return (
     <details open={first} className="border-t border-line py-3">
       <summary className="cursor-pointer">
@@ -52,7 +52,7 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
         )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p>Happiness {row.happiness}</p>
-          <button type="button" className="chip" onClick={inspect}>Explore {row.name}’s day →</button>
+          {inspect && <button type="button" className="chip" onClick={inspect}>Explore {row.name}’s day →</button>}
         </div>
       </div>
     </details>
@@ -61,10 +61,10 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
 
 export function Watch({ seed, path, baseline, initialDay, onExplore }: Props) {
   const [actor, setActor] = useState("");
-  const [filter, setFilter] = useState("key");
+  const [filter, setFilter] = useState(initialDay === undefined ? "key" : "all");
   const [selected, setSelected] = useState<number | undefined>(initialDay);
   const timeline = useMemo(() => watchTimeline(seed, path, baseline), [seed, path, baseline]);
-  const directed = timeline.some(d => d.rows.some(r => r.events.length));
+  const directed = path !== baseline && timeline.some(d => d.rows.some(r => r.events.length));
   const mode = !directed && filter === "changes" ? "key" : filter;
   const days = timeline.map(({ day, rows }) => ({
     day,
@@ -126,7 +126,7 @@ export function Watch({ seed, path, baseline, initialDay, onExplore }: Props) {
               </div>
             ))}
             {current.rows.map(row => <Moment key={row.actor} row={row} first={row === lead}
-              inspect={() => onExplore(current.day, row.actor)} />)}
+              inspect={onExplore && (() => onExplore(current.day, row.actor))} />)}
           </div>
         </>
       ) : (

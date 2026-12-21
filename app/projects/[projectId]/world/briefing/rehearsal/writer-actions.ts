@@ -2,20 +2,30 @@
 
 import { boardNumber, references, type Board, type References } from "@/lib/rehearsal/writer-packet";
 import { supabaseServer } from "@/lib/supabase/server";
+import { isDailyRunId } from "./daily-data";
 
 type Result = { refs: References } | { error: string };
 
 // The rehearsal is director-only. Resolve every entity and board here, under
 // the signed-in user's RLS policies. Never accept a caller's list of IDs.
-export async function loadWriterReferences(project: string, day: number, beatVersion: number): Promise<Result> {
-  const changed = { error: "Access, the open day or director events changed. Reload the rehearsal." };
+export async function loadWriterReferences(project: string, day: number, beatVersion: number, runId?: string): Promise<Result> {
+  const changed = { error: runId === undefined ? "Access, the open day or director events changed. Reload the rehearsal."
+    : "Couldn’t verify this saved rehearsal. Check access and reload." };
   if (typeof project !== "string" || !Number.isSafeInteger(day) || day < 1 ||
+      (runId !== undefined && !isDailyRunId(runId)) ||
       !Number.isSafeInteger(beatVersion) || beatVersion < 0) return changed;
   try {
     const db = await supabaseServer();
     async function current() {
       const { data, error } = await db.rpc("my_project_capabilities", { p_project: project });
       if (error || !data?.member || !data.can_review || !data.can_approve_canonical) return false;
+      if (runId !== undefined) {
+        // Historical packets use the completed run's day and event version.
+        // Do not require today's clock, schedule or event list to still match.
+        const saved = await db.from("rehearsal_runs").select("day,beat_version")
+          .eq("project_id", project).eq("id", runId).eq("status", "complete").maybeSingle();
+        return !saved.error && saved.data?.day === day && saved.data.beat_version === beatVersion;
+      }
       const [clock, beats] = await Promise.all([
         db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle(),
         db.from("rehearsal_beats").select("version").eq("project_id", project).eq("start_day", day).maybeSingle(),

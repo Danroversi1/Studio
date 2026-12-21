@@ -1,6 +1,6 @@
 import "server-only";
-import { marketDesk } from "../../market-actions";
-import { supabaseServer } from "@/lib/supabase/server";
+import { directorMarketDesk, scheduledMarketDesk } from "@/lib/ticker/market-desk";
+import { supabaseServer, type supabaseService } from "@/lib/supabase/server";
 import { livingCast, availableReports, encounters } from "@/lib/characters/living-cast";
 import { briefing, type Reaction } from "@/lib/characters/briefing";
 import { influenced, validInfluence, type Influence } from "@/lib/characters/influences";
@@ -24,16 +24,31 @@ export async function pages<T>(
   }
 }
 
-// Shared server-only inputs. marketDesk checks director access before any private reads.
+// Keep the user and worker entry points separate. The worker is handed its
+// scoped project by a claimed job and never uses a director's session.
 export async function loadBriefingInputs(project: string) {
-  const desk = await marketDesk(project, true);
   const db = await supabaseServer();
+  return readInputs(db, project, await directorMarketDesk(db, project, true));
+}
+
+export async function loadScheduledBriefingInputs(db: ReturnType<typeof supabaseService>, project: string, opening: number) {
+  const desk = await scheduledMarketDesk(db, project);
+  if (desk.day !== opening) throw Error("Rehearsal day changed");
+  return readInputs(db, project, desk);
+}
+
+async function readInputs(
+  db: Awaited<ReturnType<typeof supabaseServer>>,
+  project: string,
+  desk: Awaited<ReturnType<typeof directorMarketDesk>>,
+) {
   const { day } = desk;
   const [settings, first, people, entries, links, starts, changes, arcs] = await Promise.all([
     db.from("sim_settings").select("buffer_anchor").eq("project_id", project).maybeSingle(),
     db
       .from("bubble_snapshots")
       .select("run_date,entities!inner(project_id)")
+      .eq("project_id", project)
       .eq("entities.project_id", project)
       .order("run_date")
       .limit(1)
@@ -90,7 +105,7 @@ export async function loadBriefingInputs(project: string) {
   const influences = complete(links) as (Influence & { root_id: string })[];
   const initial = complete(starts);
   const cast = livingCast(complete(people), entries, initial, changes, day, anchor);
-  return { db, desk, day, anchor, cast, arcs, initial, changes, influences };
+  return { db, desk, day, anchor, storedAnchor: settings.data?.buffer_anchor, cast, arcs, initial, changes, influences };
 }
 
 export async function loadBriefing(project: string) {
