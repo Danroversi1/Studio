@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateDaily } from "./daily-actions";
 import { DAYS } from "@/lib/rehearsal/types";
+import { MorningBrief } from "./morning-brief";
 import type { DailyData } from "./daily-data";
 
 function Observations({ title, lines, empty }: { title: string; lines: string[]; empty: string }) {
@@ -17,10 +18,10 @@ function Observations({ title, lines, empty }: { title: string; lines: string[];
   );
 }
 
-export function LessonSummary({ day, summary }: NonNullable<DailyData["recap"]>) {
+export function LessonSummary({ day, summary }: Pick<NonNullable<DailyData["recap"]>, "day" | "summary">) {
   return (
     <>
-      {summary.note && <p className="text-warn">{summary.note}</p>}
+      {summary.note && !summary.morning && <p className="text-warn">{summary.note}</p>}
       <details>
         <summary className="cursor-pointer">Recent lessons carried in ({summary.carried.length}) · Learned on Day {day} ({summary.learned.length})</summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
@@ -60,82 +61,86 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
     });
   }
   return (
-    <section aria-labelledby="daily-title" aria-busy={pending}
-      className="panel grid min-w-0 gap-3 p-5 text-sm sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="display text-3xl" id="daily-title">Daily rehearsal</h2>
-          <p className="eyebrow">{enabled ? paused ? "Paused with the world" : "On · Learning enabled" : "Off"} · 10:17 UTC</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {enabled && !paused && !done && !active && (
-            <button type="button" className="btn-primary" disabled={pending} onClick={() => send("prepare")}>
-              {failed && latest?.run_date === today ? "Retry today" : "Prepare now"}
-            </button>
-          )}
-          <button type="button" className={enabled ? "btn" : "btn-primary"} disabled={pending}
-            onClick={() => send(enabled ? "disable" : "enable")}>
-            {enabled ? "Turn off" : "Turn on daily rehearsals"}
-          </button>
-        </div>
-      </div>
-      <p className="help">Studio prepares one private day each morning and carries each character’s lessons into the next run.
-        The film stays on its open day. No paid model calls or approvals.</p>
-      {enabled && opening && next && !active && (
-        <p className="help">Next private day · {next}. {next < opening + DAYS
-          ? "Add an event below for that day to include it. Earlier days stay as recorded."
-          : "This is beyond the event picker’s 30-day window. You can keep rehearsing or start fresh from the film’s open day."}</p>
-      )}
-      {enabled && paused && <p className="text-warn">Resume the world simulation to allow daily preparation.</p>}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className={failed ? "text-warn" : "text-soft"}>
-          {latest ? <>
-            {latest.run_date} · Day {latest.day} · {done ? "Prepared today" : active ? "Preparing…" :
-              expired ? "Preparation timed out" : latest.status === "failed" ? latest.error || "Preparation failed" : "Prepared"}
-          </> : enabled ? "Waiting for the first run." : "No current run."}
-        </p>
-        <button type="button" className="link-accent" disabled={pending}
-          onClick={() => { setMessage(undefined); start(() => router.refresh()); }}>Refresh status</button>
-      </div>
-      {message && ("error" in message ? <p className="text-danger" role="alert">{message.error}</p>
-        : <p className="text-accent" role="status">{message.notice}</p>)}
-      {recap && (
-        <div className="grid min-w-0 gap-2 border-t border-line pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-medium">Latest completed rehearsal · Day {recap.day}</p>
-            <a href={link(recap.id)} className="link-accent">Watch day {recap.day} →</a>
+    <>
+      {recap?.summary.morning && <MorningBrief brief={recap.summary.morning} day={recap.day} date={recap.date}
+        note={recap.summary.note} watch={link(recap.id)} />}
+      <section aria-labelledby="daily-title" aria-busy={pending}
+        className="panel grid min-w-0 gap-3 p-5 text-sm sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="display text-3xl" id="daily-title">Daily rehearsal</h2>
+            <p className="eyebrow">{enabled ? paused ? "Paused with the world" : "On · Learning enabled" : "Off"} · 10:17 UTC</p>
           </div>
-          <LessonSummary {...recap} />
+          <div className="flex flex-wrap gap-2">
+            {enabled && !paused && !done && !active && (
+              <button type="button" className="btn-primary" disabled={pending} onClick={() => send("prepare")}>
+                {failed && latest?.run_date === today ? "Retry today" : "Prepare now"}
+              </button>
+            )}
+            <button type="button" className={enabled ? "btn" : "btn-primary"} disabled={pending}
+              onClick={() => send(enabled ? "disable" : "enable")}>
+              {enabled ? "Turn off" : "Turn on daily rehearsals"}
+            </button>
+          </div>
         </div>
-      )}
-      {history.length > 0 && (
-        <div className="grid gap-2 border-t border-line pt-2">
-          <details>
-            <summary className="cursor-pointer">Recent run history ({history.length})</summary>
-            <ul className="mt-2 divide-y divide-line">
-              {history.map(run => (
-                <li key={run.id} className="flex min-h-11 flex-wrap items-center justify-between gap-2">
-                  <span>{run.run_date} · Day {run.day}{run.generation !== latest?.generation && " · Earlier rehearsal"}</span>
-                  {run.status === "complete" ? <a className="link-accent" href={link(run.id)}>Watch saved run →</a>
-                    : <span className="text-muted">{run.status === "failed" ? "Failed" : run.id === latest?.id && active ? "Preparing…" : "Incomplete"}</span>}
-                </li>
-              ))}
-            </ul>
-          </details>
-          {latest && (confirmation === version ? (
-            <div className="grid gap-2">
-              <p>Start again from the film’s open day? The next run will skip all prior rehearsal lessons.
-                You can still watch earlier runs.</p>
-              <div className="flex flex-wrap gap-2">
-                <button className="btn" type="button" onClick={() => setConfirmation(undefined)}>Cancel</button>
-                <button className="btn" type="button" onClick={() => send("reset")} disabled={pending}>Confirm fresh start</button>
+        <p className="help">Studio prepares one private day each morning and carries each character’s lessons into the next run.
+          The film stays on its open day. No paid model calls or approvals.</p>
+        {enabled && opening && next && !active && (
+          <p className="help">Next private day · {next}. {next < opening + DAYS
+            ? "Add an event below for that day to include it. Earlier days stay as recorded."
+            : "This is beyond the event picker’s 30-day window. You can keep rehearsing or start fresh from the film’s open day."}</p>
+        )}
+        {enabled && paused && <p className="text-warn">Resume the world simulation to allow daily preparation.</p>}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className={failed ? "text-warn" : "text-soft"}>
+            {latest ? <>
+              {latest.run_date} · Day {latest.day} · {done ? "Prepared today" : active ? "Preparing…" :
+                expired ? "Preparation timed out" : latest.status === "failed" ? latest.error || "Preparation failed" : "Prepared"}
+            </> : enabled ? "Waiting for the first run." : "No current run."}
+          </p>
+          <button type="button" className="link-accent" disabled={pending}
+            onClick={() => { setMessage(undefined); start(() => router.refresh()); }}>Refresh status</button>
+        </div>
+        {message && ("error" in message ? <p className="text-danger" role="alert">{message.error}</p>
+          : <p className="text-accent" role="status">{message.notice}</p>)}
+        {recap && (
+          <div className="grid min-w-0 gap-2 border-t border-line pt-2">
+            {!recap.summary.morning && <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-medium">Latest completed rehearsal · Day {recap.day}</p>
+              <a href={link(recap.id)} className="link-accent">Watch day {recap.day} →</a>
+            </div>}
+            <LessonSummary {...recap} />
+          </div>
+        )}
+        {history.length > 0 && (
+          <div className="grid gap-2 border-t border-line pt-2">
+            <details>
+              <summary className="cursor-pointer">Recent run history ({history.length})</summary>
+              <ul className="mt-2 divide-y divide-line">
+                {history.map(run => (
+                  <li key={run.id} className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+                    <span>{run.run_date} · Day {run.day}{run.generation !== latest?.generation && " · Earlier rehearsal"}</span>
+                    {run.status === "complete" ? <a className="link-accent" href={link(run.id)}>Watch saved run →</a>
+                      : <span className="text-muted">{run.status === "failed" ? "Failed" : run.id === latest?.id && active ? "Preparing…" : "Incomplete"}</span>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+            {latest && (confirmation === version ? (
+              <div className="grid gap-2">
+                <p>Start again from the film’s open day? The next run will skip all prior rehearsal lessons.
+                  You can still watch earlier runs.</p>
+                <div className="flex flex-wrap gap-2">
+                  <button className="btn" type="button" onClick={() => setConfirmation(undefined)}>Cancel</button>
+                  <button className="btn" type="button" onClick={() => send("reset")} disabled={pending}>Confirm fresh start</button>
+                </div>
               </div>
-            </div>
-          ) : <button type="button" className="link-accent w-fit" disabled={pending} onClick={() => setConfirmation(version)}>
-            Start fresh…
-          </button>)}
-        </div>
-      )}
-    </section>
+            ) : <button type="button" className="link-accent w-fit" disabled={pending} onClick={() => setConfirmation(version)}>
+              Start fresh…
+            </button>)}
+          </div>
+        )}
+      </section>
+    </>
   );
 }

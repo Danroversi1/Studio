@@ -28,6 +28,20 @@ In **World → Briefing → Rehearsal**, a director can turn on daily rehearsals
 - To influence the next run, save an event for the next private day shown on the panel. The existing picker covers 30 days from the film’s open day. The private timeline can continue beyond that range. Added events never rewrite completed days. When the film advances, earlier event sets remain in history. A future beat from an earlier opening must be chosen again in the new opening to play there.
 - Studio starts with fresh perspectives if the approved cast or their starting state changes, the story clock jumps past the next private day, the coverage anchor changes, or a previously played event is removed from the current opening. The recap explains the restart. Natural concern decay and a normal change of opening preserve compatible history.
 
+## Morning review
+
+Start with **What changed overnight** above the schedule controls or at the top of a saved run. Check who changed their approach and what each person learned. The director event column lists only the people who received each fictional beat that day. The first day is labelled **Opening rehearsal**. After a gap, the heading is **Since the last run**.
+
+Use **Watch day** to inspect the evidence. **Choose this scene** selects the highlighted encounter on the displayed day, even if the characters met before. A quiet day can offer a question for the director without inventing a conversation. Review the choice, then prepare the packet when ready.
+
+## Preview verification before enabling Emergence
+
+Use a preview of this branch with an isolated preview database and a test film. The authenticated rehearsal route processes every enabled film in its database. Confirm isolation before invoking it. Keep production off during verification.
+
+1. After Dan approves preview setup and enables the test film, record the film’s open day. Complete one private day with two characters whose expectations differ. Save a director event for the second private day.
+2. On the next UTC date, invoke the preview’s authenticated `GET /api/cron/rehearsal` with the preview scheduler credential. Record the deployment commit, date, status and counts. A second call should skip the completed slot. Keep credentials out of screenshots and logs.
+3. Open the signed-in rehearsal as director. Verify the morning changes against both days in Watch, check the event participants and select the scene for the packet. Confirm the approved day is unchanged and non-directors cannot load the run. Capture Watch for Dan.
+
 ## Rollout checklist
 
 - [x] Review the separate upload and duration fix.
@@ -40,7 +54,9 @@ In **World → Briefing → Rehearsal**, a director can turn on daily rehearsals
 - [x] Carry dated lessons and pending replies across mornings. Test withdrawal, observer isolation, source cutoffs, natural decay and the day 30 boundary.
 - [x] Show earlier event sets, suggest editable readings from event text and prepare a packet from a saved run.
 - [ ] After #43, Dan reviews and applies `20261221223000_daily_rehearsal.sql`, verifies `CRON_SECRET` and the server-side Supabase service role, and decides when to merge and deploy. The cron endpoint rejects requests without the configured secret.
-- [ ] Verify a director can enable one film, prepare it, reload and open Watch. Confirm a duplicate skips, a non-director cannot access it, and the next morning carries the first day’s evidence. The enabling director must retain approval rights. If that person loses access, a current director can switch preparation off and back on.
+- [x] Restore #43’s live market actions and isolate scheduled market reads. All 256 local comparisons match.
+- [x] Put the overnight changes, delivered events and one scene question first. Verify a local two-day rehearsal over HTTP with disposable PostgreSQL and review the Watch screen.
+- [ ] Verify a real preview cron invocation and capture the next morning’s Watch screen for Dan. The enabling director must retain approval rights. If that person loses access, a current director can switch preparation off and back on.
 - [ ] Enable Emergence when Dan is ready. Paid episode writing, model comparisons and artwork-to-video remain on hold.
 
 The cron reports only counts. Failed attempts can be retried, and an interrupted worker’s lease expires after ten minutes. Each saved snapshot includes elapsed history, so review storage and runtime as rehearsals grow.

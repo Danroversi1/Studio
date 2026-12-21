@@ -20,7 +20,7 @@ export type DailyData = {
   paused: boolean;
   latest?: Run;
   history: Run[];
-  recap?: { id: string; day: number; summary: Summary };
+  recap?: { id: string; day: number; date: string; summary: Summary };
   today: string;
   expired: boolean;
 };
@@ -72,7 +72,7 @@ export async function loadDaily(project: string): Promise<DailyData | null> {
       enabled, version, history, latest, paused: clock.data?.paused === true,
       today: now.toISOString().slice(0, 10),
       expired: !!latest && latest.status === "running" && now.getTime() - Date.parse(latest.started_at) >= 600_000,
-      recap: last?.summary ? { id: last.id, day: last.day, summary: last.summary } : undefined,
+      recap: last?.summary ? { id: last.id, day: last.day, date: last.run_date, summary: last.summary } : undefined,
     };
   } catch {
     return null;

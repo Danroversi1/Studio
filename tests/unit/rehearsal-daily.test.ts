@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { morningPath } from "../../lib/rehearsal/morning";
 import { rehearseDay, type DailyResult, type Slot } from "../../lib/rehearsal/daily";
 import { findings } from "../../lib/rehearsal/writer-packet";
 import { enact } from "../../lib/rehearsal/aftermath";
@@ -140,4 +141,53 @@ test("a saved-day packet takes the selected observer's prior lesson without a la
     { day: 2, actor: "Ari", question: "Follow Ari", followUps: [], stakes: [] });
   assert.match(packet, /Ari · Day 1 · Expected Joe/);
   assert.doesNotMatch(packet, /Joe · Day 1 · Expected Ari|Day 3|Beth/);
+});
+
+test("the morning brief links a changed choice to the right observer and a single return scene", () => {
+  const first = next(1, null);
+  assert.equal(first.summary.morning?.opening, true);
+  const second = next(2, first);
+  const brief = second.summary.morning!;
+  assert.equal(brief.previousDate, first.runDate);
+  assert.equal(brief.opening, false);
+  assert.match(brief.changes.find(c => c.name === "Ari")!.lines.join(" "), /Joe asked for evidence.*Ari asked for help/);
+  assert.match(brief.changes.find(c => c.name === "Joe")!.lines.join(" "), /Expected Ari to press.*asked for help/);
+  assert.ok(!brief.changes.some(c => c.name === "Beth"));
+  assert.equal(brief.question, "When Ari asks for help, does Joe insist on seeing the evidence first?");
+  assert.deepEqual(brief.events, []);
+  const path = morningPath(second.seed, second.run, 2)!;
+  assert.equal(path.day, 2);
+  assert.equal(path.scene?.day, 2);
+  assert.equal(path.question, brief.question);
+  const packet = findings({ seed: second.seed, run: second.run, learning: true, sources: "both", backfill: false,
+    plans: [], savedThrough: 2 }, path);
+  assert.ok(packet.includes("Chosen path · day 2 · " + brief.question));
+});
+
+test("only today's delivered director beats appear and the readings remain fictional", () => {
+  const dayTwo = { ...beat(2), text: "A test flight is diverted.", actors: ["Joe", "Beth"],
+    links: [{ actor: "Joe", concern: "Joe", reading: "responsibility" as const }] };
+  const beats = [beat(1), dayTwo, beat(3), { ...beat(2), id: "missing", actors: ["Gone"] }];
+  const first = next(1, null, fresh(1), beats);
+  const second = next(2, first, fresh(2), beats);
+  const brief = second.summary.morning!;
+  assert.equal(brief.events.length, 1);
+  assert.equal(brief.events[0].text, dayTwo.text);
+  assert.deepEqual(brief.events[0].participants.map(p => p.name + " · " + p.reading).sort(),
+    ["Beth · General pressure", "Joe · Personal responsibility"]);
+  assert.doesNotMatch(JSON.stringify(brief.changes), /responsibility|diverted/);
+  const withdrawn = next(3, second);
+  assert.equal(withdrawn.summary.morning?.opening, true);
+  assert.equal(withdrawn.summary.morning?.previousDate, undefined);
+});
+
+test("a quiet morning can offer direction without inventing a lesson or a performed scene", () => {
+  const seed = fresh(1);
+  seed.actors = [{ ...seed.actors[2], concerns: [] }];
+  const first = next(1, null, seed);
+  assert.deepEqual(first.summary.morning?.changes, []);
+  assert.deepEqual(first.summary.morning?.events, []);
+  assert.equal(morningPath(first.seed, first.run, 1), undefined);
+  assert.match(first.summary.morning!.question, /\?$/);
+  assert.equal(first.run.scenes.length, 0);
 });

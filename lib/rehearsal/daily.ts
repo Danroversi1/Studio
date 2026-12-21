@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { enact } from "./aftermath";
 import { playableBeats, type DirectorBeat, type SavedBeats } from "./director-beats";
 import type { Actor, Run, Seed } from "./types";
+import { morningBrief, type Morning } from "./morning";
 import { lessonTrail, watchTimeline } from "./watch";
 
 export type Slot = {
@@ -26,7 +27,7 @@ export type DailyResult = {
   appliedHere: string[];
   seed: Seed;
   run: Run;
-  summary: { actions: string[]; carried: string[]; learned: string[]; note?: string };
+  summary: { actions: string[]; carried: string[]; learned: string[]; morning?: Morning; note?: string };
 };
 
 // Supabase returns JSONB with different property ordering and no undefined fields.
@@ -75,11 +76,11 @@ function todayOnly(fresh: Seed) {
     });
 }
 
-function recap(seed: Seed, run: Run, day: number, note?: string): DailyResult["summary"] {
+function recap(seed: Seed, run: Run, day: number, note?: string, previousDate?: string): DailyResult["summary"] {
   const current = watchTimeline(seed, run, run).find(d => d.day === day);
   const actions = (current?.rows ?? []).map(row =>
     row.action.startsWith(row.name + " ") ? row.action : row.name + " · " + row.action);
-  return { actions, ...lessonTrail(seed, run, day), ...(note && { note }) };
+  return { actions, morning: morningBrief(seed, run, day, previousDate), ...lessonTrail(seed, run, day), ...(note && { note }) };
 }
 
 // Replay only the elapsed prefix of this one private history. This reconstructs
@@ -111,6 +112,6 @@ export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: 
   return {
     v: 1, project: slot.project, generation: slot.generation, id: slot.id,
     day: slot.day, opening: slot.opening, runDate: slot.run_date,
-    appliedHere, seed, run, summary: recap(seed, run, slot.day, note),
+    appliedHere, seed, run, summary: recap(seed, run, slot.day, note, parent?.runDate),
   };
 }

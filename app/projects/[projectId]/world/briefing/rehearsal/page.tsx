@@ -42,14 +42,17 @@ export default async function Rehearsal({ params, searchParams }: {
           ← Daily briefing
         </Link>
         <p className="eyebrow">{shell.project.name} · Director only · Outside canon</p>
-        <h1 className="display text-4xl sm:text-5xl">30-day rehearsal</h1>
+        <h1 className="display text-4xl sm:text-5xl">Rehearsal</h1>
+      </header>
+      <DailyPanel project={projectId} data={daily} opening={review?.seed.day} />
+      <div className="grid gap-2">
+        <h2 className="display text-3xl">Explore 30 days</h2>
         <p className="max-w-2xl text-soft">
           Explore what the cast might do if they encountered the material available to them. Browsing and
           replaying use no AI. Optional report comparisons and personal readings use the film budget only when
           requested. The film stays on its open day.
         </p>
-      </header>
-      <DailyPanel project={projectId} data={daily} opening={review?.seed.day} />
+      </div>
       {!review ? (
         <p role="alert" className="panel p-5">
           The rehearsal couldn’t load all its inputs. Reload to check the latest open day.
