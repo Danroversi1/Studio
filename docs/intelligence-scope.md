@@ -69,3 +69,7 @@ These refine entries 26–28 in the director decision audit. They are optional d
 | 28a | An approved concern takes on a new meaning for one person | Keep the current interpretation or revise the reading and optional prediction? | Draft the reading privately, preserve the source and show whether the next encounter surprises the observer. | The existing interpretation stands. With no saved reading, approved evidence still informs the rehearsal. |
 
 Optional watch searches are a one-time setup decision for production. Skipping them keeps the current coverage. A repeat, a price move, a routine recovery calculation and a feed problem do not each become a creative decision. Keep technical issues with production. Existing approval and day-close rules remain in force. No live social influence, automatic feed subscriptions, automatic approvals, branching engine or extra preference fields in this phase. Merges, migrations and deployments each need Dan’s approval.
+
+## Completion check for the offline learning experiment
+
+Use the [frozen criteria](trial-nine.md) and the [replay and viewing guide](trial-nine-replay.md). Record the outcome of the original index, matched effects, earlier-control overlap and the held-out pair separately. A communication rule can pass its development test even if no preference update changes an action. If a new subject cannot trigger an exchange, record failed transfer before proposing any extension. Archive private results outside version control. The director retains the decision to develop a path.

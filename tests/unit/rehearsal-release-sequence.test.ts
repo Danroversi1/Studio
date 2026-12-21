@@ -177,3 +177,30 @@ test("A prior recommendation prevents a later promise from being retroactively m
   setup.deadline.due = 6;
   assert.equal(at().request, undefined);
 });
+
+test("A witnessed promise can stand alone without inventing a deadline or report", () => {
+  const { path, setup } = example();
+  const { deadline, result, ...base } = setup;
+  const offer = releaseSequence(path, { ...base, routes: {
+    ask: false, advise: false, relay: false, tell: false,
+  } }, 17);
+  assert.equal(offer.requester.promised, true);
+  assert.equal(offer.request, undefined);
+  assert.equal(offer.recommendation, undefined);
+  assert.equal(offer.checker.reading.verdict, "unknown");
+  assert.equal(offer.checker.completed, undefined);
+  assert.deepEqual(offer.trace.map(s => s.kind), ["offer"]);
+});
+
+test("Only a lead's matching, dated hypothetical cue opens the choice to ask", () => {
+  const { setup, get, at } = example();
+  const lead = setup.lead;
+  delete get(lead, 4).cue;
+  setup.fictionalCue = { actor: setup.thread.requester, day: 4, source: "deadline" };
+  assert.equal(at().request, undefined);
+  setup.fictionalCue.actor = lead;
+  assert.equal(at(5).request, undefined);
+  assert.equal(at().request?.day, 5);
+  setup.fictionalCue.day = 6;
+  assert.equal(at().request, undefined);
+});

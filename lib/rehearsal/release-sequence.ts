@@ -25,6 +25,9 @@ export type ReleaseSetup = {
   situation: string;
   people: readonly Participant[];
   deadline: Timing & { origin: "actor" | "director" };
+  // A separate hypothetical exercise may give only the lead a dated cue.
+  // Keep this distinct from reports, and from a director-sent request.
+  fictionalCue?: { actor: string; day: number; source: string };
   // Availability is frozen independently of any recommendation or promise.
   routes: { ask: boolean; advise: boolean; tell: boolean; relay: boolean };
   lost?: readonly ("ask" | "advise" | "tell" | "relay")[];
@@ -36,12 +39,20 @@ const date = (n: number) => Number.isSafeInteger(n) && n > 0;
 
 // Call only on a chronological snapshot. The director can inspect the complete
 // return value. Only each actor's own projection is usable as later evidence.
-export function releaseSequence(path: Run, setup: ReleaseSetup, beforeDay: number) {
+type NoDeadline = Omit<ReleaseSetup, "deadline" | "routes"> & {
+  deadline?: undefined;
+  routes: { ask: false; advise: false; tell: false; relay: false };
+};
+
+export function releaseSequence(path: Run, setup: ReleaseSetup | NoDeadline, beforeDay: number) {
   const { lead, routes, deadline, result } = setup;
   const { requester, checker, request, release } = setup.thread;
   const thread = { requester, checker, request, release };
-  if (!date(beforeDay) || !date(deadline.day) || !date(deadline.due) || !deadline.source.trim() ||
-      !["actor", "director"].includes(deadline.origin) || deadline.day >= deadline.due ||
+  const invalidTiming = deadline
+    ? !date(deadline.day) || !date(deadline.due) || !deadline.source.trim() ||
+      !["actor", "director"].includes(deadline.origin) || deadline.day >= deadline.due
+    : Object.values(routes).some(Boolean);
+  if (!date(beforeDay) || invalidTiming ||
       new Set([requester, checker, lead]).size !== 3 ||
       ![requester, checker, lead, release, request].every(id => id && id.trim() === id))
     throw Error("Invalid release opening");
@@ -58,7 +69,7 @@ export function releaseSequence(path: Run, setup: ReleaseSetup, beforeDay: numbe
     if (!matches.length) return;
     // No private request identifier in the lead's draw. Their decision is
     // attached to their own dated deadline opportunity.
-    const id = JSON.stringify([release, actor === lead ? deadline.source : actor, day]);
+    const id = JSON.stringify([release, actor === lead ? deadline?.source : actor, day]);
     const decision = decideUndertaking({ ...opening, id }, matches[0], actor, recipient, day, offer);
     if (decision) trace.push(decision);
     return decision?.choice.on;
@@ -73,9 +84,11 @@ export function releaseSequence(path: Run, setup: ReleaseSetup, beforeDay: numbe
   // No access to the private request, the promise or the other actor's priorities.
   // An autonomous approach requires a cue the lead actually encountered.
   let askDay: number | undefined;
-  if (routes.ask && deadline.day < beforeDay) {
+  if (deadline && routes.ask && deadline.day < beforeDay) {
     if (deadline.origin === "director") askDay = deadline.day;
-    else if (leads.some(s => s.day === deadline.day && s.cue?.id === deadline.source)) {
+    else if (leads.some(s => s.day === deadline.day && (s.cue?.id === deadline.source ||
+        (idle(s) && setup.fictionalCue?.actor === lead && setup.fictionalCue.source === deadline.source &&
+         setup.fictionalCue.day === s.day)))) {
       const slot = leads.find(s => s.day > deadline.day && s.day + 2 <= deadline.due && idle(s));
       if (slot && decide(lead, requester, slot.day, { kind: "ask" }) === "confront") askDay = slot.day;
     }
@@ -117,7 +130,7 @@ export function releaseSequence(path: Run, setup: ReleaseSetup, beforeDay: numbe
         records.push({ ...thread, kind: "promise", day: s.day, delivered: letter.day, to: checker });
       continue;
     }
-    if (!pending || !asked || !routes.advise || s.day <= asked || s.day > deadline.due || !idle(s)) continue;
+    if (!pending || !asked || !deadline || !routes.advise || s.day <= asked || s.day > deadline.due || !idle(s)) continue;
     const complete = !!copy && copy.day < s.day;
     if (awaitingCheck && !complete) continue;
     const action = decide(requester, lead, s.day, { kind: "advise", promised: made, complete });
@@ -159,7 +172,7 @@ export function releaseSequence(path: Run, setup: ReleaseSetup, beforeDay: numbe
   records.sort((a,b) => a.day - b.day);
   return {
     trace,
-    request: askDay ? { day: askDay, origin: deadline.origin, source: deadline.source } : undefined,
+    request: askDay && deadline ? { day: askDay, origin: deadline.origin, source: deadline.source } : undefined,
     recommendation,
     eligibleAdvice: trace.some(t => t.kind === "advise"),
     requester: { asked, promised: !!made, copy },

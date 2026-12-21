@@ -10,7 +10,7 @@ The reading already uses each observer’s own rest-to-threshold span and happin
 
 Keep this an offline layer. Consume a dated exchange and one independent deadline opportunity. Use only the actor’s own frozen policy for this situation and the strongest relevant priority available before that day. Bind each priority to a dated commitment or stake in the private setup. No parsing character names, incident wording or sentiment. Preserve the approved ordering of commitments. A missing policy or applicable goal leaves a decision unavailable.
 
-Use the existing action scale, seeded tie order and exploration. Add up to 0.25 times the strongest relevant weight divided by 100 to each feasible tactic. This is an explicit simulation assumption for review. Do not sum similar goals or apply other actors’ concerns. Do not adjust the weights after seeing an outcome.
+Use the existing action scale, seeded tie order and exploration. Add up to 0.25 times the strongest relevant weight divided by 100 to each feasible tactic. This is a simulation assumption. Do not sum similar goals or apply other actors’ concerns. Do not adjust the weights after seeing an outcome.
 
 | Decision | Options |
 | --- | --- |
@@ -27,17 +27,17 @@ Keep the timing and visibility of a recommendation separate from evidence of a b
 
 The offline `releaseSequence` adapter evaluates an existing chronological path with an explicit deadline source. It requires the declaring actor's observed cue to support an autonomous request. Each person uses only their own matching, dated policy and priorities. The director-only trace is never a message. In the current design, issuing a recommendation is a choice about timing. Its substantive position remains open. The adapter requires a separately sourced completion and authorized distribution records. It does not decide whom the checker copies or how long independent work takes.
 
-Treat the 0.25 scale and the mapping from tactics to opportunities as proposed assumptions. Check each source and its role before a film rehearsal. Keep the original weights, the deadline source, and constraints on sharing in the private setup. Rehearse the later choices about safeguards, recipients and favors separately before making a claim about learned behavior. A synthetic fixture is a rules check, never a cast transfer or an episode.
+Treat the 0.25 scale and the mapping from tactics to opportunities as simulation assumptions. Check each source and its role before a film rehearsal. Keep the original weights, the deadline source, and constraints on sharing in the private setup. Rehearse the later choices about safeguards, recipients and favors separately before making a claim about learned behavior. A synthetic fixture is a rules check, never a cast transfer or an episode.
 
 ## Director approval before Trial 09
 
-These are proposals. Freeze the answers before inspecting a story outcome. Keep cast records, ratings, individual priorities and choices in the private opening.
+The director approved the design for an offline experiment. Freeze inputs before inspecting any story outcome. Keep cast records, ratings, individual priorities and choices in the private opening. See the [full control design](trial-nine.md).
 
-- [ ] Confirm the starting action preferences for each person and situation, along with the dated source and weight for each aim. Leave missing values unset.
-- [ ] Confirm the size of the boost. Use the strongest eligible priority for each action, add its weight divided by 400 and cap the total at 1. A weight of 60 adds 0.15. A weight of 100 adds 0.25. Only earlier days count. Keep the existing seeded ties and 5% exploration.
-- [ ] Confirm the proposed connections between motives and actions below. An empty cell means that action is unavailable. “No boost” keeps the original leaning. Where several aims fit, use only the strongest.
-- [ ] Confirm the deadline source, who may share with whom, the evidence of a completed check and what each recipient can actually see.
-- [ ] Confirm the repair assumptions below, including whether to enable an explicit apology. The sender can choose the words. Only the reader can let the pressure go.
+- [x] Use only sourced action preferences and earlier dated aims. Leave unverified values and unoffered actions unavailable.
+- [x] Apply the agreed boost. Use the strongest eligible priority for each action, add its weight divided by 400 and cap the total at 1. A weight of 60 adds 0.15. A weight of 100 adds 0.25. Only earlier days count. Keep the existing seeded ties and 5% exploration.
+- [x] Use the connections between motives and actions below. An empty cell means that action is unavailable. “No boost” keeps the original leaning. Where several aims fit, use only the strongest.
+- [x] Separate any fictional deadline or report schedule from the primary, including permissions, completion, delivery and visibility. Missing records cannot establish a breach or compliance.
+- [x] Enable the repair rule and voluntary apology for this experiment. The sender can choose the words. Only the reader can let the pressure go.
 
 | Decision | Wait | Verify | Confront | Escalate | Conceal |
 | --- | --- | --- | --- | --- | --- |
@@ -46,9 +46,11 @@ These are proposals. Freeze the answers before inspecting a story outcome. Keep 
 | Recommend before the check arrives | No boost | Evidence, plus candor as an alternative if promised | | Timeliness | |
 | Recommend after the check arrives | No boost | | | Timeliness, evidence or candor | |
 | Disclose or relay a recommendation | No boost | | Candor | | Timeliness |
-| Address a previous demand in an otherwise gentle follow-up | Timeliness | Evidence | Candor | | |
+| Ask another gentle question | No boost | Evidence | | | |
 
-In the last row, waiting leaves the earlier demand unmentioned. Verifying keeps the question about the check. Confronting one's own conduct adds a direct apology. This separate choice cannot make someone send a message. It requires a matching private policy with all three leanings, an earlier priority for candor and a demand this sender actually sent to this reader. The sender has one opportunity to add those words to a later question about the same concern. Only a demand from the original, policy-backed report qualifies. The sender never sees its reception.
+A third option in the last row adds an explicit apology to the same question. Its value is `candor weight / 400 + 0.15 × (1 − 2 × alertness)` using the sender's own state before waiting strain. Neither the confrontation leaning nor a timeliness boost enters this choice. Verification keeps its evidence boost. Waiting keeps its original value. Both leave the earlier demand unmentioned.
+
+Require a sent demand on the original policy-backed report and an earlier candor priority. After declining, the sender can reconsider on one later distinct follow-up to the same reader on that concern. An apology sent, even if lost, ends the opportunity. The sender receives no information about acceptance. A competing action valued above 0.40 can lose to apology only through seeded exploration.
 
 ## Proposed repair rule
 

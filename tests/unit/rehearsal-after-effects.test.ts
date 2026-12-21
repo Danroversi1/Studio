@@ -18,7 +18,7 @@ import {
   replayReading,
   exchangeOpening,
 } from "../../lib/rehearsal/consequence-page";
-import { waitingStress } from "../../lib/rehearsal/silence";
+import { alertness, waitingStress } from "../../lib/rehearsal/silence";
 import type { Actor, Exposure, Run, Seed, Step } from "../../lib/rehearsal/types";
 
 // Synthetic boundary case only. The two people are nearly indifferent between
@@ -1001,7 +1001,7 @@ test("A sender may address their own earlier demand without learning its recepti
   const first = enact(seed).path.steps.find(s => s.dispatch)!;
   const afterSend = { actor: first.actor, day: first.day, request: first.dispatch!.request, stress: 59 };
   const priority = { actor: first.actor, day: 1, source: "private-priority", serves: "candor" as const, weight: 100 };
-  const run = (changes: Partial<DemandStudy> = {}) => {
+  const simulate = (changes: Partial<DemandStudy> = {}) => {
     const response: DemandStudy = {
       personal: true, repair: true, fade: true,
       repairRule: "repair-v1",
@@ -1011,10 +1011,22 @@ test("A sender may address their own earlier demand without learning its recepti
     };
     return enact({ ...seed, afterSend }, {
       updates: { habits: new Map(), applyPressure: true, response },
-    }).path;
+    });
   };
-  const original = run();
+  const run = (changes: Partial<DemandStudy> = {}) => simulate(changes).path;
+  const { path: original, apologies } = simulate();
   const [demand, followUp] = moves(original);
+  assert.equal(apologies?.length, 1);
+  const attempt = apologies![0];
+  assert.equal(attempt.actor, first.actor);
+  assert.equal(attempt.source, priority.source);
+  assert.equal(attempt.alert, alertness(seed.actors[0], followUp.silence?.before ?? followUp.stress, followUp.happiness));
+  assert.equal(attempt.apologize, true);
+  assert.equal(simulate({ apologyPriorities: undefined }).apologies, undefined);
+  assert.doesNotMatch(JSON.stringify(original), /private-priority/);
+  assert.deepEqual(simulate({ repair: false }).apologies, apologies);
+  for (const omit of ["letter", "apology"] as const)
+    assert.deepEqual(simulate({ followUpControl: { omit, actor: first.actor, request: followUp.nextMove!.request } }).apologies, apologies);
   const letter = notices(original)[1].notices![0];
   assert.equal(letter.gentle, true);
   assert.deepEqual(letter.apologyFor, { request: first.dispatch!.request, sent: demand.day });

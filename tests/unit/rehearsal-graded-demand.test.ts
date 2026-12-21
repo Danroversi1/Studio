@@ -260,23 +260,113 @@ test("Suppressing acceptance preserves the reader's evidence, eligibility and dr
   assert.deepEqual(receive(false), { ...on, accepted: false, repair: { ...on.repair, suppressed: true } });
 });
 
-test("Only one later question on the same concern and directed pair can address a sent demand", () => {
-  const person = { actor: "a", situation: "s", prior: { wait: 0, verify: 0, confront: 0 } };
-  const opening = { seed: "test", subject: "initial", situation: "s", policies: [person] };
-  const priority = { actor: "a", source: "x", serves: "candor" as const, day: 1, weight: 60 };
+const sender = { actor: "a", situation: "s", prior: { wait: 0, verify: 0.22, confront: -1 } };
+const opening = { seed: "test", subject: "initial", situation: "s", policies: [sender] };
+const priority = { actor: "a", source: "x", serves: "candor" as const, day: 1, weight: 60 };
+const demand = {
+  actor: "a", partner: "b", request: "1", sent: 5, dispatched: 2,
+  kind: "demand" as const, concern: "topic", subject: "initial", alert: 1,
+};
+const later = { ...demand, request: "2", sent: 10, dispatched: 7, kind: "gentle" as const, subject: "new" };
+const another = { ...later, request: "3", dispatched: 11, sent: 13 };
+const last = { ...later, request: "4", dispatched: 14, sent: 16 };
+
+test("The same actor, partner and concern can revisit a declined apology on one later distinct question", () => {
   const decide = apologyChoices(opening, [priority]);
-  const demand = { actor: "a", partner: "b", request: "1", sent: 5, dispatched: 2,
-    kind: "demand" as const, concern: "topic", subject: "initial" };
-  const later = { ...demand, request: "2", sent: 10, dispatched: 7, kind: "gentle" as const, subject: "new" };
   assert.equal(decide(later), undefined);
   decide(demand);
   for (const change of [{ actor: "z" }, { partner: "c" }, { concern: "other" }, { request: "1" }, { dispatched: 5 }])
     assert.equal(decide({ ...later, ...change }), undefined);
   const attempt = decide(later);
   assert.deepEqual(attempt?.earlier, { request: "1", sent: 5 });
-  assert.deepEqual(attempt?.decision.choice.before, { wait: 0, verify: 0, confront: 0.15 });
-  assert.equal(decide({ ...later, request: "3", dispatched: 11, sent: 13 }), undefined);
-  const ambiguous = apologyChoices({ ...opening, policies: [person, person] }, [priority]);
+  assert.equal(attempt?.chosen, "verify");
+  assert.equal(attempt?.reconsidered, false);
+  assert.equal(decide({ ...later, sent: 11, alert: 0 }), undefined);
+  assert.equal(decide({ ...later, request: "other", alert: 0 }), undefined);
+  const reflection = decide({ ...another, alert: 0 });
+  assert.equal(reflection?.reconsidered, true);
+  assert.equal(reflection?.chosen, "apologize");
+  assert.equal(decide(last), undefined);
+
+  const stillStrained = apologyChoices(opening, [priority]);
+  stillStrained(demand);
+  assert.equal(stillStrained(later)?.apologize, false);
+  assert.equal(stillStrained(another)?.apologize, false);
+  assert.equal(stillStrained({ ...last, alert: 0 }), undefined);
+
+  const alreadySent = apologyChoices(opening, [priority]);
+  alreadySent(demand);
+  assert.equal(alreadySent({ ...later, alert: 0 })?.apologize, true);
+  assert.equal(alreadySent({ ...another, alert: 0 }), undefined);
+});
+
+test("Candor and the sender's own strain determine the apology score, independent of confrontation", () => {
+  function choose(alert: number, confront?: number) {
+    const person = { ...sender, prior: { ...sender.prior, confront } };
+    const decide = apologyChoices({ ...opening, policies: [person] }, [
+      priority,
+      { ...priority, source: "lower", weight: 40 },
+      { ...priority, source: "rush", serves: "timeliness", weight: 100 },
+      { ...priority, source: "reader", actor: "b", weight: 100 },
+      { ...priority, source: "too late", day: later.sent, weight: 100 },
+    ]);
+    decide(demand);
+    return decide({ ...later, alert })!;
+  }
+  const calm = choose(0);
+  assert.equal(calm.apologize, true);
+  assert.equal(calm.value, 0.3);
+  assert.equal(calm.source, "x");
+  assert.equal(calm.wait, 0);
+  assert.equal(calm.verify, 0.22);
+  for (const alert of [0, 0.25, 0.5, 0.75, 1]) {
+    const current = choose(alert);
+    assert.deepEqual(choose(alert, 1), current);
+    assert.deepEqual(choose(alert, -1), current);
+    assert.equal(current.draw, calm.draw);
+    assert.equal(current.value, 0.15 + 0.15 * (1 - 2 * alert));
+  }
+  assert.equal(choose(1).apologize, false);
+  assert.throws(() => choose(NaN), /Invalid apology/);
+  assert.throws(() => choose(1.01), /Invalid apology/);
+});
+
+test("Evidence favors verification, and incomplete or ambiguous inputs cannot invent candor", () => {
+  const evidence = { ...priority, serves: "evidence" as const, source: "check", weight: 80 };
+  const decide = apologyChoices(opening, [priority, evidence, { ...evidence, source: "earlier", weight: 20 }]);
+  decide(demand);
+  const attempt = decide({ ...later, alert: 0 })!;
+  assert.equal(attempt.evidence, "check");
+  assert.equal(attempt.verify, 0.22 + 80 / 400);
+  assert.equal(attempt.chosen, "verify");
+  const missing = apologyChoices(opening, [evidence, { ...priority, day: later.sent }]);
+  missing(demand);
+  assert.equal(missing(later), undefined);
+  const ambiguous = apologyChoices({ ...opening, policies: [sender, sender] }, [priority]);
   ambiguous(demand);
   assert.throws(() => ambiguous(later), /Ambiguous/);
+  const duplicate = apologyChoices(opening, [priority, priority]);
+  duplicate(demand);
+  assert.throws(() => duplicate(later), /Invalid priority/);
+});
+
+test("An apology tie uses its own reproducible stream with the existing exploration rate", () => {
+  const person = { ...sender, prior: { wait: 0.15, verify: 0.15 } };
+  const seen = new Set<string>();
+  let explored = 0;
+  for (let i = 0; i < 128; i++) {
+    function run() {
+      const decide = apologyChoices({ ...opening, seed: "tie-" + i, policies: [person] }, [priority]);
+      decide(demand);
+      return decide({ ...later, alert: 0.5 })!;
+    }
+    const choice = run();
+    assert.deepEqual(choice, run());
+    assert.equal(choice.explore, choice.draw < 0.05);
+    assert.equal(choice.apologize, choice.chosen === "apologize");
+    if (choice.explore) explored++;
+    else seen.add(choice.chosen);
+  }
+  assert.ok(explored > 0);
+  assert.deepEqual(seen, new Set(["apologize", "wait", "verify"]));
 });

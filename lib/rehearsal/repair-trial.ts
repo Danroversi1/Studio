@@ -87,7 +87,7 @@ function originalMonth(path: Run) {
 
 // A private interpretation or a different probability isn't an action.
 // Keep the draw and the actual send, except at the one delivery being isolated.
-function visible(path: Run, day: number, omit?: string) {
+export function visible(path: Run, day: number, omit?: string) {
   const { steps, scenes } = prefix(path, day);
   return hash([
     steps.map((s) => {
@@ -110,7 +110,7 @@ function visible(path: Run, day: number, omit?: string) {
   ]);
 }
 
-function opportunity(walk: Walk, seed: Seed, actor: string, subject: string, second: number, third: number) {
+export function opportunity(walk: Walk, seed: Seed, actor: string, subject: string, second: number, third: number) {
   const { path } = walk;
   const lab = rehearsalRetests(seed, path, second, third).find((c) => c.subject === subject);
   const request = lab?.requests.find((r) => r.actor === actor)?.id;

@@ -12,6 +12,8 @@ import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/typ
 import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
 import { JudgeControls } from "./judge-controls";
 import { RetestDay, RetestPreview, sharingKey } from "./retest-preview";
+import { CastTransfer } from "./cast-transfer";
+import { TrialPlayer } from "./trial-player";
 import { SocietyControls } from "./society-controls";
 import { actions as tactics } from "@/lib/rehearsal/drama";
 
@@ -683,6 +685,14 @@ export function Lab({
         sharing={sharing}
         onSharing={changeSharing}
       />
+      <CastTransfer seed={inputs} path={result} day={day} />
+      {project && (
+        <TrialPlayer
+          key={JSON.stringify([project, seed.actors.map(a => a.id)])}
+          project={project}
+          actors={seed.actors}
+        />
+      )}
       {project && readings && readings.length > 0 && (
         <>
           {/* Keep a paid result and any pending call through settings changes. */}

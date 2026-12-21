@@ -117,7 +117,7 @@ function schedule(input: Archive) {
   return { opening, rows };
 }
 
-export function gradedPreflight(input: Archive) {
+export function gradedPlan(input: Archive) {
   const { opening, rows } = schedule(input);
   const keys = new Set<string>();
   const tally = opening.scenarios.map(s => ({
@@ -146,10 +146,15 @@ export function gradedPreflight(input: Archive) {
     distinctSecond: s.second.size, distinctThird: s.third.size, ...availability(s.doubt),
     enough: hasCapacity(s.candidates, s.second.size, s.third.size, keys.size),
   }));
-  return {
+  const result = {
     protocol: GRADED_PROTOCOL, status: "preflight only", scheduleVerified: rows.length,
     archive: digest(input.repair), triples: GRADED_SIZE, distinctKeys: keys.size, overlap,
     secondWindow, thirdWindow, largestStep: opening.largestStep, adjacent: opening.adjacent,
     observed: scenarios[0], hypothetical: scenarios.slice(1), ready: scenarios[0].enough,
   };
+  return { rows, result };
+}
+
+export function gradedPreflight(input: Archive) {
+  return gradedPlan(input).result;
 }

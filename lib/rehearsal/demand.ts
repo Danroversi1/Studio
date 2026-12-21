@@ -13,6 +13,9 @@ export type DemandStudy = {
   fade: boolean;
   repair: boolean;
   graded?: GradedSample;
+  // Offline sensitivity only. Vary the interpretation of this receipt and
+  // leave actual mood, later acceptance and all other actors unchanged.
+  readingStress?: { reader: string; sender: string; request: string; stress: number };
   // Omit to reproduce either archived acceptance comparator.
   repairRule?: "repair-v1";
   apologyPriorities?: readonly import("./undertaking").Priority[];
@@ -142,7 +145,13 @@ export function recordDemand(person: Actor, path: Run, today: Step, study: Deman
     )
       continue;
     const entry = observation(from, request);
-    add({ ...entry, kind: "demand", ...interpret(path, actor, from, day, entry.trust, alert, request, study) });
+    const contrast = study.graded && study.readingStress;
+    if (contrast?.reader === actor && contrast.sender === from && contrast.request === request) {
+      if (!Number.isSafeInteger(contrast.stress) || Math.abs(contrast.stress) > 100)
+        throw Error("Invalid sensitivity score");
+      entry.alert = alertness(person, contrast.stress, today.happiness);
+    }
+    add({ ...entry, kind: "demand", ...interpret(path, actor, from, day, entry.trust, entry.alert, request, study) });
   }
   const sample = repairSample(study);
   if (!sample && !study.repair) return;
