@@ -2,9 +2,11 @@
 // Freeze the questions and the control paths before requesting any reading.
 import { createHash } from "node:crypto";
 import { enact } from "./aftermath";
+import { bindWait } from "./self-model";
+import type { JudgedWait } from "./silence-reading";
 import type { ExchangeUpdate } from "./decision";
 import { compareLearning, type Lesson } from "./learning";
-import { attributionRequest, attributionSystem, personalSystem } from "./attribution";
+import { attributionRequest, attributionSystem, observerInstructions } from "./attribution";
 import { consequencePages, replayReading, exchangeOpening, type Perspective } from "./consequence-page";
 import { replayExchange, reviewedExchange, type ExchangeInput } from "./exchange-trial";
 import type { Run, Seed } from "./types";
@@ -32,6 +34,7 @@ function summarize(path: Run, emotional = false) {
           silence: _silence,
           relief: _relief,
           waitingStrain: _strain,
+          viewChanges: _views,
           ...s
         }) => ({
           ...s,
@@ -60,6 +63,9 @@ function prepare(parent: Parent, mode: Perspective) {
   const baseline = summarize(path, seed.emotionalFeedback);
   const off = summarize(enact(seed, { learning: false }).path, seed.emotionalFeedback);
   const questions = jobs.map(({ page, input, opening, event }) => ({
+    ...(opening.perspective?.interpretSilence && {
+      system: attributionRequest(opening, event.receipt.id)!.system,
+    }),
     key: page.key,
     input,
     day: page.day,
@@ -72,7 +78,7 @@ function prepare(parent: Parent, mode: Perspective) {
   const run = {
     parent: original.hash,
     snapshot,
-    system: mode === "neutral" ? attributionSystem : personalSystem,
+    system: mode === "neutral" ? attributionSystem : observerInstructions(seed.relationshipLearning),
     baseline,
     off,
     questions,
@@ -122,13 +128,14 @@ export function replayObservations(
 function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
   if (!Array.isArray(rows)) throw Error("Missing reading history");
   const readings: ExchangeUpdate[] = [];
+  const judgedWaits: JudgedWait[] = [];
   const trace: Lesson[] = [];
   const start = enact(seed);
   let run = start;
   let chain = digest([
     "exchange-sequence-v1",
     seed,
-    mode === "personal" ? personalSystem : attributionSystem,
+    mode === "personal" ? observerInstructions(seed.relationshipLearning) : attributionSystem,
   ]);
   for (let i = 0; ; i++) {
     const event = run.observations.filter((o) => !o.concurrent)[i];
@@ -139,6 +146,11 @@ function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
         next: null,
         fingerprint: chain,
         trace,
+        ...(seed.interpretSilence && {
+          waits: run.path.steps.flatMap((s) =>
+            (s.viewChanges ?? []).filter((c) => c.reading).map((c) => ({ actor: s.actor, ...c })),
+          ),
+        }),
         baseline: summarize(start.path, seed.emotionalFeedback),
         outcome: summarize(run.path, seed.emotionalFeedback),
       };
@@ -146,7 +158,12 @@ function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
     const opening = exchangeOpening(seed, run.path, event, mode);
     const job = attributionRequest(opening, event.receipt.id);
     if (!job) throw Error("Missing witnessed exchange");
-    const key = digest([chain, opening, job.input]);
+    const key = digest([
+      chain,
+      opening,
+      job.input,
+      ...(opening.perspective?.interpretSilence ? [job.system, job.schema] : []),
+    ]);
     if (i === rows.length) {
       // The blind reader sees only system + input, never the private key,
       // the trace, the model's prior answers or a hypothetical later day.
@@ -161,13 +178,15 @@ function sequence(seed: Seed, rows: Reply[], mode: Perspective) {
     if (!row || row.key !== key || digest(row.input) !== digest(job.input))
       throw Error("Stale or out-of-order reading");
     const parsed = job.parse(row.reply);
+    const impression = job.expectation(row.reply);
+    if (impression) judgedWaits.push(bindWait(seed, run.path, event, impression));
     const [lesson] = compareLearning({ ...opening, attributions: [parsed] }).trace;
     if (lesson.reason === "updated") {
       const { pick, fact } = event.action;
       readings.push({ lesson, concern: fact.concern, route: pick.route });
-      run = enact(seed, { readings });
-      trace.push(run.applied.at(-1)!.lesson);
-    } else trace.push(lesson);
+    }
+    if (lesson.reason === "updated" || impression) run = enact(seed, { readings, judgedWaits });
+    trace.push(lesson.reason === "updated" ? run.applied.at(-1)!.lesson : lesson);
     chain = digest([key, row.reply, trace.at(-1)]);
   }
 }

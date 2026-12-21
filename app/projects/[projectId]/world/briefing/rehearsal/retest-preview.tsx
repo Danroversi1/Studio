@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import type { ExchangeHistory as History } from "@/lib/rehearsal/exchange-memory";
 import { rehearsalRetests } from "@/lib/rehearsal/retest-schedule";
 import type { RetestCase } from "@/lib/rehearsal/retests";
 import { sharingFor, type Sharing } from "@/lib/rehearsal/sharing";
@@ -54,6 +55,15 @@ function followUps(step: Step, name: (id: string) => string) {
   return items;
 }
 
+export function ExchangeHistory({ history }: { history: History }) {
+  return (
+    <p className="text-sm text-soft">
+      Replies within three days {history.prompt} · Later replies {history.late} · Still waiting{" "}
+      {history.waiting} · Demands received {history.pressure}
+    </p>
+  );
+}
+
 export function RetestDay({ step, name }: { step: Step; name: (id: string) => string }) {
   const { labReplies, dispatch, inbox, answer, feedback, silence, relief, mistake } = step;
   const later = followUps(step, name);
@@ -66,7 +76,8 @@ export function RetestDay({ step, name }: { step: Step; name: (id: string) => st
     !later.length &&
     !silence &&
     !relief &&
-    !mistake
+    !mistake &&
+    !step.viewChanges?.length
   )
     return null;
   return (
@@ -137,6 +148,18 @@ export function RetestDay({ step, name }: { step: Step; name: (id: string) => st
           Relief · {relief.reason} · Stress −{relief.drop}
         </p>
       )}
+      {step.viewChanges?.map(({ partner, view, why }, i) => (
+        <details key={partner + "-" + i} className="break-words text-soft">
+          <summary className="cursor-pointer font-medium">
+            Day {step.day} · {name(step.actor)}’s view of {name(partner)} · Director only
+          </summary>
+          <p className="mt-1">{why}</p>
+          <p className="mt-1">
+            Trust {view.trust ?? "unknown"} · Respect {view.respect ?? "unknown"}
+          </p>
+          <ExchangeHistory history={view} />
+        </details>
+      ))}
       {mistake && (
         <details className="text-soft">
           <summary className="cursor-pointer">A choice under pressure · Director only</summary>
@@ -240,11 +263,21 @@ type Props = {
   follow: (actor: string, day: number) => void;
   learning: boolean;
   onLearning: (value: boolean) => void;
+  onRemember: (value: boolean) => void;
   sharing: Map<string, Sharing>;
   onSharing: (key: string, value?: Sharing) => void;
 };
 
-export function RetestPreview({ seed, result, follow, learning, onLearning, sharing, onSharing }: Props) {
+export function RetestPreview({
+  seed,
+  result,
+  follow,
+  learning,
+  onLearning,
+  onRemember,
+  sharing,
+  onSharing,
+}: Props) {
   const cases = useMemo(() => rehearsalRetests(seed, result), [seed, result]);
   const concerns = useMemo(() => {
     const rows = new Map<string, { name: string; concern: Pressure }>();
@@ -289,6 +322,19 @@ export function RetestPreview({ seed, result, follow, learning, onLearning, shar
       <p className="help mt-1">
         Each character can learn from their own lab replies during this run. Switch off to replay without
         those updates. The film stays unchanged.
+      </p>
+      <label className="mt-3 flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={seed.relationshipLearning === true}
+          onChange={(e) => onRemember(e.target.checked)}
+          className="size-5 shrink-0 accent-brand"
+        />
+        Remember past exchanges
+      </label>
+      <p className="help mt-1">
+        Each person remembers their own exchanges during this rehearsal. Switch off to see how they act with
+        their original view of each other. Lab learning stays as set above.
       </p>
       <details className="mt-3">
         <summary className="cursor-pointer font-medium">Sharing choices for this rehearsal</summary>

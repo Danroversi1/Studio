@@ -218,7 +218,13 @@ export async function loadSeed(project: string, inspect?: (pair: ReportPair) => 
     },
     inspect,
   );
-  return { ...seed, emotionalFeedback: true, ...(readings === null && { perspectivesUnavailable: true }) };
+  return {
+    ...seed,
+    emotionalFeedback: true,
+    relationshipLearning: true,
+    interpretSilence: true,
+    ...(readings === null && { perspectivesUnavailable: true }),
+  };
 }
 
 // The page sends the browser counts and fingerprints, never this private input.

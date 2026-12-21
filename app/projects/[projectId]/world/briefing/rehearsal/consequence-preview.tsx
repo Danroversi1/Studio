@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { ConsequencePage, ConsequenceResult } from "@/lib/rehearsal/consequence-page";
 import { readConsequence } from "./consequence-actions";
+import { ExchangeHistory } from "./retest-preview";
 
 type Props = { project: string; pages: ConsequencePage[] };
 
@@ -86,6 +87,12 @@ function Readings({ project, pages }: Props) {
                         {p.self.correspondent.respect ?? "unknown"}
                       </p>
                     )}
+                    {p.self.correspondent?.history && (
+                      <div>
+                        <p className="font-medium">Through Day {p.day - 1}</p>
+                        <ExchangeHistory history={p.self.correspondent.history} />
+                      </div>
+                    )}
                     {p.self.activeConcern ? (
                       <p>
                         {p.self.activeConcern.kind} · {p.self.activeConcern.title} · Intensity{" "}
@@ -128,6 +135,9 @@ function Readings({ project, pages }: Props) {
                   <>
                     <div className="grid gap-1 bg-accent-soft p-3">
                       {result.feeling && <p className="mb-2 font-medium">“{result.feeling}”</p>}
+                      {result.expectation && (
+                        <p className="mb-2">Private expectation · {result.expectation}</p>
+                      )}
                       <p className="eyebrow">
                         {result.timing ? "Tentative belief from timing alone" : "Possible belief"}
                       </p>

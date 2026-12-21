@@ -172,3 +172,68 @@ test("Neither a bystander nor a different report version provides a route", () =
     assert.equal(pick(path), undefined, edit);
   }
 });
+
+test("Prior experience can displace the original first choice but cannot invent a new witness", () => {
+  const path = world();
+  const p = person("sender");
+  const original = selectContact(path, request, p, "seed")!;
+  const past = source("sender", 4);
+  past.viewChanges = [
+    {
+      day: 4,
+      partner: original.id,
+      kind: "waiting",
+      request: "earlier",
+      why: "No reply",
+      view: { waiting: 1, late: 0, pressure: 0, prompt: 0, trust: null, respect: null },
+    },
+  ];
+  path.steps.push(past);
+  assert.deepEqual(selectContact(path, request, p, "seed", 4), original);
+  const next = selectContact(path, request, p, "seed", 5)!;
+  assert.notEqual(next.id, original.id);
+  assert.match(next.why, /previous leader.*Day 4/);
+  const trusted = person("sender", [{ partner: original.id, trust: 50 }]);
+  past.viewChanges[0].view.trust = 50;
+  assert.equal(selectContact(path, request, trusted, "seed", 5)?.id, original.id);
+  past.viewChanges[0].view.trust = 48;
+  assert.equal(selectContact(path, request, trusted, "seed", 5)?.id, next.id);
+  path.scenes = path.scenes.filter((s) => s.right === original.id);
+  assert.equal(selectContact(path, request, trusted, "seed", 5)?.cautious, true);
+});
+
+test("Any outstanding cost breaks an unrated tie. The size matters across a known two-point gap", () => {
+  const path = world();
+  const lead = pick(path)!.id;
+  const other = lead === "one" ? "two" : "one";
+  const prior = source("sender", 4);
+  path.steps.push(prior);
+  function choice(gap: number | null, waitCost: number) {
+    const trust = gap == null ? null : 60 + gap;
+    const p = person(
+      "sender",
+      trust == null
+        ? []
+        : [
+            { partner: lead, trust },
+            { partner: other, trust: 60 },
+          ],
+    );
+    prior.viewChanges = [
+      {
+        day: 4,
+        partner: lead,
+        kind: "waiting",
+        request: "older",
+        why: "Private",
+        view: { waiting: 1, prompt: 0, late: 0, pressure: 0, respect: null, trust, waitCost },
+      },
+    ];
+    return selectContact(path, request, p, "world", 5)?.id;
+  }
+  assert.equal(choice(null, 0), lead);
+  for (const n of [1, 2, 4]) assert.equal(choice(null, n), other);
+  assert.equal(choice(2, 1), lead);
+  assert.equal(choice(2, 4), other);
+  assert.equal(choice(5, 4), lead);
+});

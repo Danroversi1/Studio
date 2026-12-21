@@ -1,5 +1,8 @@
 import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
 import { answered, waitingStress, type WaitingAlert } from "./silence";
+import { recordExchanges } from "./exchange-memory";
+import { selfModel, bindWait } from "./self-model";
+import { estimateWait, type JudgedWait, type WaitReading } from "./silence-reading";
 import { followRetests } from "./exchange";
 import { exchangeReceipts, type ExchangeReceipt } from "./receipts";
 import type { Experiment, Run, Seed, Step } from "./types";
@@ -7,6 +10,8 @@ import type { Experiment, Run, Seed, Step } from "./types";
 type RecordedAction = { step: Step; fact: DecisionFact; request: string; pick: Pick };
 export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concurrent: boolean };
 type Options = {
+  updates?: import("./acknowledgment").UpdateExperiment;
+  paired?: number; // Offline reserved second comparison only.
   experiment?: Experiment | Experiment[];
   includeBackfill?: boolean;
   learning?: boolean;
@@ -15,9 +20,22 @@ type Options = {
   without?: string;
   reading?: ExchangeUpdate;
   readings?: ExchangeUpdate[];
+  judgedWaits?: JudgedWait[];
 };
 type Book = ReturnType<typeof decisionBook>;
 export type ExchangeLog = ReturnType<typeof journal>;
+
+// The sender knows what they sent, even if the letter never arrives.
+// Only a comparison explicitly linked to this request counts.
+export function suppliesExample({ receipt, action }: Observed, step: Step) {
+  return (
+    receipt.kind === "ask" &&
+    step.actor === receipt.actor &&
+    step.day > receipt.day &&
+    step.dispatch?.inReplyTo === receipt.request &&
+    step.dispatch.recipient === action.step.dispatch?.recipient
+  );
+}
 
 // No inferred reply from a hold. The original thread supports one more
 // voluntary action. A late answer may supersede an outstanding reminder.
@@ -33,6 +51,12 @@ function journal(seed: Seed, options: Options) {
   if (options.reading && options.readings) throw Error("Ambiguous exchange history");
   const updates = options.readings ?? (options.reading ? [options.reading] : []);
   const applied: ExchangeUpdate[] = [];
+  const waits =
+    seed.interpretSilence && seed.relationshipLearning && pressure
+      ? new Map<string, WaitReading>()
+      : undefined;
+  const judged = options.judgedWaits ?? [];
+  let consumed = 0;
 
   function record(step: Step, fact: DecisionFact, request: string, pick: Pick) {
     actions.push({ step, fact, request, pick });
@@ -72,7 +96,15 @@ function journal(seed: Seed, options: Options) {
       else text = actor + " asks " + reader + " whether the independent check is still possible.";
       const address = key(partner, step.day + 1);
       const bag = mail.get(address) ?? [];
-      bag.push({ from: step.actor, request, sent: step.day, text });
+      bag.push({
+        from: step.actor,
+        request,
+        sent: step.day,
+        text,
+        ...(seed.relationshipLearning !== undefined &&
+          !asked &&
+          choice.action === "confront" && { demand: true }),
+      });
       mail.set(address, bag);
     }
     step.nextMove = { receipt: receipt.id, request, text, recipient, why: choice.why };
@@ -128,13 +160,37 @@ function journal(seed: Seed, options: Options) {
         if (!used.has(action.step)) pending.push(event);
       }
     }
-    if (pressure) {
-      for (const [step, events] of alerts) pressure.notice(step, events);
-      // A late answer to an ask arrives as a notice. Cancel that reminder
-      // while retaining the earlier silence and any already-earned lesson.
+    if (pressure || seed.relationshipLearning !== undefined || options.updates) {
+      for (const [step, events] of alerts) pressure?.notice(step, events);
+      // Freeze the interpretation at the first alert. A prompt reply can
+      // still prevent this from ever entering the relationship ledger.
+      if (waits) {
+        for (const event of observations) {
+          const { receipt } = event;
+          if (receipt.day !== day || receipt.kind !== "silence") continue;
+          const item = judged[consumed];
+          if (item?.receipt === receipt.id) {
+            const saved = bindWait(seed, path, event, item.impression);
+            if (saved.context !== item.context) throw Error("Changed silence context");
+            waits.set(receipt.id, { day, source: "judge", impression: saved.impression });
+            consumed++;
+          } else
+            waits.set(receipt.id, {
+              day,
+              source: "local",
+              impression: estimateWait(selfModel(seed, path, event)),
+            });
+        }
+      }
+      // Retire the reader's reminder on receipt, and the sender's task
+      // on sending the linked example. Keep all earlier observations.
       for (let i = pending.length - 1; i >= 0; i--) {
         const prior = pending[i];
-        if (prior.receipt.kind === "silence" && steps.some((s) => answered(prior.action.step, s)))
+        if (
+          steps.some((s) =>
+            prior.receipt.kind === "silence" ? answered(prior.action.step, s) : suppliesExample(prior, s),
+          )
+        )
           pending.splice(i, 1);
       }
     }
@@ -163,6 +219,16 @@ function journal(seed: Seed, options: Options) {
       used.add(event.action.step);
       reconsider(path, step, event, book);
     }
+    if (seed.relationshipLearning) {
+      for (const step of steps)
+        recordExchanges(
+          seed.actors.find((p) => p.id === step.actor)!,
+          path,
+          step,
+          options.without,
+          waits,
+        );
+    }
   }
   return {
     record,
@@ -172,6 +238,9 @@ function journal(seed: Seed, options: Options) {
     actions,
     applied,
     expected: updates.length,
+    checkWaits() {
+      if (consumed !== judged.length) throw Error("Missing or out-of-order silence reading");
+    },
     beforeDecisions: pressure?.beforeDecisions,
   };
 }
@@ -182,10 +251,13 @@ export function enact(seed: Seed, options: Options = {}) {
   const log = journal(seed, options);
   const path = followRetests(seed, options.experiment, options.includeBackfill, {
     log,
+    paired: options.paired,
+    updates: options.updates,
     omit: options.omit,
     undelivered: options.undelivered,
     learning: options.learning,
   });
   if (log.expected !== log.applied.length) throw Error("Missing or out-of-order exchange receipt");
+  log.checkWaits();
   return { path, observations: log.observations, actions: log.actions, applied: log.applied };
 }

@@ -1,5 +1,7 @@
 import type { ExchangeLog } from "./aftermath";
-import { selectContact, type Contact } from "./contacts";
+import { chooseUpdate, type UpdateExperiment } from "./acknowledgment";
+import { secondExample } from "./second-example";
+import { selectContact } from "./contacts";
 import { decisionBook, type DecisionFact } from "./decision";
 import { run, type DayFlow } from "./engine";
 import { retestCalendar, witnessedRequests } from "./retest-schedule";
@@ -8,6 +10,8 @@ import { sharingFor } from "./sharing";
 import { DAYS, type Dispatch, type Experiment, type Letter, type Run, type Seed, type Step } from "./types";
 
 type Options = {
+  updates?: UpdateExperiment;
+  paired?: number;
   learning?: boolean;
   log?: ExchangeLog;
   // Offline controls can remove evidence, never prescribe an action or a recipient.
@@ -18,7 +22,6 @@ type Job = {
   request: RetestRequest;
   fact: DecisionFact;
   status: RetestCase["status"];
-  contact?: Contact;
 };
 type Incoming = { letter: Letter; fact: DecisionFact };
 
@@ -29,14 +32,24 @@ function execute(
   step: Step,
   book: ReturnType<typeof decisionBook>,
   log?: ExchangeLog,
-): Dispatch {
-  const { fact, contact } = job;
+): Dispatch & { recipientConcern?: string } {
+  const { fact } = job;
   const request = job.request.id;
   const person = seed.actors.find((a) => a.id === step.actor)!;
+  // Re-rank the original witnesses at the moment of choice. Late mail
+  // can change a view while a lab result waits for a free day.
+  const contact = selectContact(
+    path,
+    job.request,
+    person,
+    retestCalendar(seed),
+    seed.relationshipLearning ? step.day : undefined,
+  );
   const who = person.name;
   const settings = sharingFor(step.goal!.test, step.goal!.sharing);
   const usable = job.status === "consistent" || job.status === "different";
-  const cautious = contact && person.views.some((v) => v.partner === contact.id && v.trust < 50);
+  const cautious =
+    contact && (contact.cautious || person.views.some((v) => v.partner === contact.id && v.trust < 50));
   const target =
     usable && settings.shareable === "yes" && contact && !cautious
       ? seed.actors.find((a) => a.id === contact.id)
@@ -63,6 +76,7 @@ function execute(
       request,
       kind: challenge ? "challenge" : "share",
       recipient: target.id,
+      recipientConcern: contact!.concern,
       text:
         who +
         " sends " +
@@ -86,11 +100,12 @@ function execute(
 
 // Forward the observed comparison and the visible ask only. No hidden lab
 // state, sender's beliefs, preferences, other witnesses or private wording.
-function addressed(job: Job, action: Dispatch, sender: string, reader: string, day: number) {
+function addressed(job: Job, action: Dispatch, sender: string, reader: string, day: number, concern: string) {
   const challenge = action.kind === "challenge";
   return {
-    concern: job.contact!.concern,
+    concern,
     letter: {
+      ...(action.inReplyTo && { inReplyTo: action.inReplyTo }),
       request: action.request,
       sender: job.request.actor,
       sent: day,
@@ -102,7 +117,8 @@ function addressed(job: Job, action: Dispatch, sender: string, reader: string, d
         (job.status === "consistent" ? "matched" : "differed") +
         " with monitoring visible and hidden. " +
         sender +
-        (challenge ? " challenged the earlier interpretation." : " asked for an independent check."),
+        (challenge ? " challenged the earlier interpretation." : " asked for an independent check.") +
+        (action.inReplyTo ? " This is another example in response to the earlier request." : ""),
       question: challenge
         ? "Does " + reader + " defend the earlier interpretation or ask " + sender + " to reopen the test?"
         : "Does " +
@@ -163,7 +179,7 @@ export function followRetests(
   includeBackfill = false,
   options: Options = {},
 ): Run {
-  const book = decisionBook(seed, options.learning !== false);
+  const book = decisionBook(seed, options.learning !== false, options.paired);
   const calendar = retestCalendar(seed);
   const requests: RetestRequest[] = [];
   let cases: RetestCase[] = [];
@@ -182,7 +198,7 @@ export function followRetests(
       const today = witnessedRequests(seed, { steps, scenes });
       if (today.length) {
         requests.push(...today);
-        cases = retests(calendar, seed.day, requests);
+        cases = retests(calendar, seed.day, requests, options.paired);
       }
       for (const record of cases)
         for (const d of record.deliveries) {
@@ -191,7 +207,6 @@ export function followRetests(
           const step = steps.find((s) => s.actor === d.actor)!;
           (step.labReplies ??= []).push({ request: d.request, text: d.text });
           const concern = path.steps.find((s) => s.actor === d.actor && s.day === request.day)!.cue!.concern;
-          const person = seed.actors.find((a) => a.id === d.actor)!;
           const fact = {
             actor: d.actor,
             concern,
@@ -204,7 +219,6 @@ export function followRetests(
             request,
             fact,
             status: record.status,
-            contact: selectContact(path, request, person, calendar),
           });
         }
       for (const step of steps) {
@@ -241,12 +255,20 @@ export function followRetests(
           const [item] = read.splice(reply, 1);
           const answer = respond(item, path, step, seed, book, options.log);
           step.answer = answer;
-          // Only an actual outgoing question crosses back. A hold or silence
-          // gives the original sender no knowledge of the reader's decision.
-          if (answer.kind === "ask" && day < last) {
+          // Offline experiment only. A lost message changes delivery, never
+          // the reader's choice. No private rationale crosses the boundary.
+          if (options.updates && answer.kind === "hold")
+            answer.update = chooseUpdate(path, step, item.fact.concern);
+          const acknowledge = options.updates === "voluntary" && answer.update?.send;
+          if ((answer.kind === "ask" || acknowledge) && day < last) {
             const address = key(answer.sender, day + 1);
             const bag = feedback.get(address) ?? [];
-            bag.push({ request: answer.request, from: actor, sent: day, text: answer.text });
+            const envelope = { request: answer.request, from: actor, sent: day };
+            bag.push(
+              acknowledge
+                ? { ...envelope, kind: "ack", text: "I’m on it." }
+                : { ...envelope, text: answer.text },
+            );
             feedback.set(address, bag);
           }
           continue;
@@ -256,13 +278,25 @@ export function followRetests(
         );
         if (index < 0) continue;
         const [job] = waiting.splice(index, 1);
-        const dispatch = execute(job, seed, path, step, book, options.log);
+        // The recipient's concern is routing metadata. Do not put it on
+        // the sender's day or in the letter.
+        const { recipientConcern, ...dispatch } = execute(job, seed, path, step, book, options.log);
         step.dispatch = dispatch;
+        if (dispatch.recipient && seed.relationshipLearning !== undefined) {
+          const id = secondExample(
+            path,
+            step,
+            seed.actors.find((p) => p.id === actor)!,
+            dispatch.recipient,
+            job.fact.concern,
+          );
+          if (id) dispatch.inReplyTo = id;
+        }
         if (dispatch.recipient && dispatch.request !== options.undelivered && day < last) {
           const address = key(dispatch.recipient, day + 1);
           const bag = outgoing.get(address) ?? [];
           const name = (id: string) => seed.actors.find((a) => a.id === id)!.name;
-          bag.push(addressed(job, dispatch, name(actor), name(dispatch.recipient), day));
+          bag.push(addressed(job, dispatch, name(actor), name(dispatch.recipient), day, recipientConcern!));
           outgoing.set(address, bag);
         }
       }

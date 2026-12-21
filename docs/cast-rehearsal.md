@@ -54,3 +54,17 @@ The separate proposal path now uses the knowledge calendar for survey context, p
 ## Evaluation before a director workflow
 
 Compare identical casts with and without outside sources, note which characters have no usable inputs, and read the early and late encounters side by side. Ask whether a changed tactic creates a new choice or merely repeats a setup. Keep live scoring, AI-driven improvisation, automatic promotion and daily task routing outside this pilot.
+
+## What one person remembers about another
+
+In the retest section, leave **Remember past exchanges** on for the first pass. Turn it off and replay to isolate its effect while keeping lab feedback fixed. Expand a day’s private view to see the observation, then check a later choice to see whether it mattered. A sender might worry tomorrow, but a reply needs three days to make the round trip. Nobody learns whether a silent reader opened the message. A later reply corrects the outstanding wait from that day forward.
+
+An unrated person stays unrated. The sender can still remember a wait and prefer a different eligible reader next time. Repeated unanswered requests can reduce an existing trust rating. Respect can rise when a requested second example arrives. An immediate demand is visible to its recipient, while its sender’s stress remains private. The changes belong to this rehearsal and disappear on reset. Only the original rehearsal settings offer the optional paid readings.
+
+For the offline controls see [the frozen protocol](relationship-trial.md). Run `node --import tsx scripts/relationship-trial.ts < private-input.json` locally with a verified exchange archive in `parent`. Supplying the earlier result as `output` also requires an exact replay. Keep both files outside the repository. The matched re-offer after Day 22 is a diagnostic only. A fictional report cannot establish what a model actually did.
+
+### How a wait is read
+
+For new rehearsals, a private estimate uses the same alert bands as the original waiting clock, before the alert adds any strain. It can be replaced in an isolated comparison or a sequential replay by a structured impression from the existing personal reading. This does not add any model requests. The reader can disagree with the local estimate, leave the impression open, or abstain from assigning blame while still worrying. An impression never supplies evidence of the correspondent’s intent or an action reward.
+
+The weight of one outstanding wait is zero for an open question, one for allowing time, two for unease and four for fearing the request was overlooked. Only repeated outstanding fears of being overlooked can lower known trust, by two per additional request, up to six. The response adjustment stays within six points. A prompt reply prevents the wait from entering memory. A later reply replaces its effect going forward. These are design assumptions. Older snapshots retain their uniform weights.

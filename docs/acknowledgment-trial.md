@@ -1,0 +1,17 @@
+# Acknowledging a request · offline follow-up
+
+## Fixed before the comparison
+
+Keep the original archive, paired study, cast and policy values unchanged. Never infer opening trust or respect from a later exchange. The pending proposal for the director stays outside this exercise.
+
+1. Reproduce the archived original and the previous ten paired editions. Keep their report versions, two pressure settings, reserved comparison, evidence and decision draws. Under each pressure setting, run each edition with relationship memory off and on. Direct lab learning stays enabled. No additional seeds, retries or missing-row replacements.
+2. Only after a reader voluntarily puts work on hold to investigate, choose whether to say “I’m on it.” The alternatives are giving an early update and waiting to speak until there is a result. Use the reader’s current tactic on this concern and up to two most recent distinct encounter days on it in the prior week. Consulting or pressing for a decision favors coordinating. Checking or pausing favors waiting for evidence. Use the majority and break a tie with the most recent tactic. With no relevant basis, stay quiet. These are explicit local assumptions about communication. No name, preferred ending, new trait, sender state or fresh random draw enters the decision.
+3. A sent acknowledgment can arrive the following day. It carries no findings, explanation, promises about timing, disclosure of private work or automatic read receipt. A received update relieves remaining waiting strain and closes the outstanding wait. It cannot reward the sender’s action, count as a request for evidence, raise trust or respect, or erase an earlier reaction. Keep already sent reminders. Treat a missing delivery as missing.
+4. Retain every matched second decision under the previous inclusion rules. Compare both with memory disabled and with the same arm of the prior study. Show whether a shift is attributable to the acknowledgment by repeating the run with only these messages lost. Require the lost-message path to match the earlier run after excluding the reader’s private communication choice. Record the first and second choice to send an update, its actual arrival, the follow-up and the reader’s cost. A contact switch alone says nothing about trust.
+5. A creative pass requires different voluntary responses, an observed change and an identifiable cost. A uniform choice, missing opportunity or unchanged outcome stays in the result. Do not change the policy after seeing it. The ten editions share one first encounter, so repeating it is not ten independent tests of that encounter.
+
+## Offline replay
+
+Run `node --import tsx scripts/acknowledgment-trial.ts < private-input.json` from the project root. Keep the input and output outside the repository. Combine the original archive’s `parent` and `output` with the prior study’s `paired` object. To verify an existing comparison, also include its `acknowledgment` object. The script recomputes both studies and checks exact replay, including the controls, before printing the comparison. Failure returns a nonzero status without printing the study.
+
+The first and second fields identify separate requests. A decision to send can occur without delivery. Relief is the total for that day across all requests. The verdict compares memory on and off. The separate `vsLost` comparison holds memory fixed and allows intervening messages to change. Both ask whether the same decision was available at the time of the second finding. An inconclusive case stays in the output.

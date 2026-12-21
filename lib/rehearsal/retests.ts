@@ -49,9 +49,22 @@ function draw(seed: string, subject: string, channel: string, bins: number, acto
 const key = (s: string) => typeof s === "string" && !!s.trim() && s.trim() === s;
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+// Offline control only. Neither its subject nor an outcome comes from
+// a client. Nothing is reserved merely by using an ID with this prefix.
+export function pairedEdition(index: number) {
+  if (!Number.isInteger(index) || index < 0 || index > 9) throw Error("Invalid paired edition");
+  return "fiction:paired-findings-v1:" + index;
+}
+
 // One fictional comparison per version. A second request can obtain a copy
 // but cannot reroll evidence. All rates are rehearsal settings.
-export function retests(seed: string, firstDay: number, requests: RetestRequest[]): RetestCase[] {
+export function retests(
+  seed: string,
+  firstDay: number,
+  requests: RetestRequest[],
+  paired?: number,
+): RetestCase[] {
+  const reserved = paired === undefined ? undefined : pairedEdition(paired);
   if (
     !key(seed) ||
     !Number.isSafeInteger(firstDay) ||
@@ -94,20 +107,22 @@ export function retests(seed: string, firstDay: number, requests: RetestRequest[
       deliveries: [],
     };
     cases.push(record);
-    const denied = draw(seed, subject, "capacity", 5) === 0;
-    const resolved =
-      requestedDay + (denied ? 1 + draw(seed, subject, "reply", 2) : 2 + draw(seed, subject, "lab", 4));
+    const booked = reserved === subject;
+    const denied = !booked && draw(seed, subject, "capacity", 5) === 0;
+    const resolved = booked
+      ? Math.max(firstDay + 22, requestedDay + 2)
+      : requestedDay + (denied ? 1 + draw(seed, subject, "reply", 2) : 2 + draw(seed, subject, "lab", 4));
     if (resolved > last) continue;
 
     record.resolvedDay = resolved;
     const differs = draw(seed, subject, "behavior", 2) === 1;
-    const incomplete = draw(seed, subject, "missing-run", 4) === 0;
+    const incomplete = !booked && draw(seed, subject, "missing-run", 4) === 0;
     record.status = denied ? "declined" : incomplete ? "inconclusive" : differs ? "different" : "consistent";
     const seen = new Set<string>();
     for (const r of list) {
       if (seen.has(r.actor)) continue;
       seen.add(r.actor);
-      const day = Math.max(resolved, r.day + 1) + draw(seed, subject, "delivery", 3, r.actor);
+      const day = Math.max(resolved, r.day + 1) + (booked ? 0 : draw(seed, subject, "delivery", 3, r.actor));
       if (day > last) continue;
       record.deliveries.push({
         actor: r.actor,

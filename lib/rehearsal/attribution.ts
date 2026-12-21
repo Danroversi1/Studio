@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { SelfModel } from "./self-model";
+import { asImpression, impressions } from "./silence-reading";
 import { judgmentModel } from "../ai/judgment-run";
 import { compareLearning, creditOptions, type Attribution, type Trial } from "./learning";
 
@@ -7,7 +8,15 @@ import { compareLearning, creditOptions, type Attribution, type Trial } from "./
 // other actors' views, preferences and incentive weights stay out of the prompt.
 export type Opening = Omit<Trial, "attributions"> & {
   aims: { actor: string; id: string; day: number; wording: string }[];
-  perspective?: { actor: string; observation: string; day: number; silence?: boolean; self: SelfModel };
+  perspective?: {
+    actor: string;
+    observation: string;
+    day: number;
+    silence?: boolean;
+    remember?: boolean;
+    interpretSilence?: boolean;
+    self: SelfModel;
+  };
 };
 const bands = { setback: -1, cost: -0.5, unknown: 0, gain: 0.5, achieved: 1 } as const;
 const certainty = { unclear: 0, tentative: 0.25, plausible: 0.5, strong: 0.8 } as const;
@@ -50,6 +59,28 @@ const personalSchema = {
   required: [...attributionSchema.required, "feeling"],
   properties: { ...attributionSchema.properties, feeling: { type: "string" } },
 };
+const silenceSchema = {
+  ...personalSchema,
+  required: [...personalSchema.required, "impression"],
+  properties: {
+    ...personalSchema.properties,
+    impression: { type: "string", enum: Object.keys(impressions) },
+  },
+};
+const silenceSystem = [
+  "Also classify my private expectation about hearing back, separately from whether I blame my own action. A choice of 0 is compatible with any impression.",
+  "Use open if I draw no conclusion, allow_time if I can give it longer, uneasy for a growing doubt, or overlooked if I fear my request may have been overlooked.",
+  "Consider only my observation, my circumstances and my prior experience. Pressure alone never requires a particular answer. Nobody knows from silence whether a message arrived, was read or was acted on.",
+].join("\n");
+
+// Preserve the prompt and fingerprints of pre-memory personal rehearsals.
+export function observerInstructions(remember?: boolean) {
+  return remember
+    ? personalSystem +
+        "\n" +
+        "When correspondent.history is present it records only this person's earlier exchanges. Waiting means no reply yet after three days, prompt means an answer within three days, late means a later answer, and pressure counts demands received. These observations can shape expectations, never establish a motive or substitute for the current observation."
+    : personalSystem;
+}
 
 // A subjective reading can stand on its own. Keep it out of the learning
 // calculation, including when the observer makes no causal attribution.
@@ -156,8 +187,31 @@ export function attributionRequest(opening: Opening, id: string) {
     candidates,
     ...(perspective ? { self: perspective.self } : {}),
   };
-  const system = perspective ? personalSystem : attributionSystem;
+  const interpret = perspective?.interpretSilence === true;
+  if (
+    interpret &&
+    (!perspective.remember ||
+      !perspective.silence ||
+      !perspective.self.silence ||
+      !perspective.self.correspondent)
+  )
+    throw Error("Missing silence context");
+  const system = perspective
+    ? observerInstructions(perspective.remember) + (interpret ? "\n" + silenceSystem : "")
+    : attributionSystem;
+  function expectation(raw: unknown) {
+    if (!interpret) return;
+    if (!raw || typeof raw !== "object" || !Object.hasOwn(raw, "impression"))
+      throw Error("Missing silence impression");
+    return asImpression((raw as Record<string, unknown>).impression);
+  }
   const parse = (raw: unknown): Attribution => {
+    if (interpret) {
+      expectation(raw);
+      if (!Object.hasOwn(raw as object, "feeling")) throw Error("Missing personal reading");
+      const { impression: _impression, ...rest } = raw as Record<string, unknown>;
+      raw = rest;
+    }
     // Existing offline evidence-only fixtures are valid without prose.
     if (perspective && raw && typeof raw === "object" && Object.hasOwn(raw, "feeling"))
       raw = personalReading(raw).evidence;
@@ -197,7 +251,13 @@ export function attributionRequest(opening: Opening, id: string) {
       progress: d.aims.map((aim, i) => ({ aim: aim.id, value: bands[effects[i]] })),
     };
   };
-  return { input, parse, system, schema: perspective ? personalSchema : attributionSchema };
+  return {
+    input,
+    parse,
+    expectation,
+    system,
+    schema: interpret ? silenceSchema : perspective ? personalSchema : attributionSchema,
+  };
 }
 
 // Each tape is private to the rehearsal. Reuse validated answers without

@@ -1,3 +1,5 @@
+import { asImpression, type Impression, type JudgedWait } from "./silence-reading";
+import { viewBefore, type ExchangeHistory } from "./exchange-memory";
 import type { Observed } from "./aftermath";
 import type { Pressure, Run, Seed } from "./types";
 
@@ -10,7 +12,12 @@ export type SelfModel = {
   currentStress: number;
   currentHappiness: number;
   silence?: { before: number; rise: number; waitingDays: number };
-  correspondent: { name: string; trust: number | null; respect: number | null } | null;
+  correspondent: {
+    name: string;
+    trust: number | null;
+    respect: number | null;
+    history?: ExchangeHistory;
+  } | null;
   activeConcern: Concern | null;
   otherActiveConcerns: Concern[];
 };
@@ -50,7 +57,11 @@ export function selfModel(seed: Seed, path: Run, event: Observed): SelfModel {
     const other = seed.actors.find((a) => a.id === partner);
     if (!other || partner === actor) throw Error("Missing correspondent");
     const view = person.views.find((v) => v.partner === partner);
-    correspondent = { name: other.name, trust: view?.trust ?? null, respect: view?.respect ?? null };
+    const prior = seed.relationshipLearning && viewBefore(path, actor, partner, day);
+    if (prior) {
+      const { trust, respect, waiting, late, prompt, pressure } = prior.view;
+      correspondent = { name: other.name, trust, respect, history: { waiting, late, prompt, pressure } };
+    } else correspondent = { name: other.name, trust: view?.trust ?? null, respect: view?.respect ?? null };
   }
   // Use the same linear fade as the rehearsal engine. Keep the original
   // concern separate even when another concern has become more intense.
@@ -91,4 +102,46 @@ export function selfModel(seed: Seed, path: Run, event: Observed): SelfModel {
     activeConcern,
     otherActiveConcerns,
   };
+}
+
+export function personalEvidence(seed: Seed, path: Run, event: Observed) {
+  const {
+    receipt,
+    action: { step, fact, request },
+  } = event;
+  const { actor, day } = step;
+  const act = step.dispatch ?? step.answer;
+  const person = seed.actors.find((a) => a.id === actor);
+  const concern = person?.concerns.find((c) => c.id === fact.concern);
+  const seen = path.steps.find((s) => s.actor === actor && s.day === fact.day);
+  const known = step.dispatch
+    ? seen?.labReplies?.find((x) => x.request === request)
+    : seen?.inbox?.find((x) => x.request === request);
+  if (!act || !known || !concern || actor !== receipt.actor || day >= receipt.day || fact.day >= day)
+    throw Error("Missing personal evidence");
+  // An approved concern and its resolution test describe one objective.
+  // Keep the commitment in that wording, without counting it twice.
+  const wording = [concern.title, concern.test, concern.commitment].filter(Boolean).join(" ");
+  if (!wording.trim()) throw Error("No dated objective");
+  return { act, known, wording };
+}
+
+// Private replay binding. An anxious day-one observation and a calm
+// day-three observation about the same send share a receipt ID.
+export function bindWait(seed: Seed, path: Run, event: Observed, impression: Impression): JudgedWait {
+  const { receipt, action } = event;
+  const self = selfModel(seed, path, event);
+  const { act, known, wording } = personalEvidence(seed, path, event);
+  if (receipt.kind !== "silence" || !self.correspondent || !self.silence)
+    throw Error("Missing silence context");
+  const context = JSON.stringify([
+    receipt,
+    act.text,
+    action.pick.action,
+    action.fact,
+    known.text,
+    wording,
+    self,
+  ]);
+  return { receipt: receipt.id, context, impression: asImpression(impression) };
 }

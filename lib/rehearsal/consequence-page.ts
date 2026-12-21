@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
-import { enact, type Observed } from "./aftermath";
-import { selfModel, type SelfModel } from "./self-model";
+import { enact, suppliesExample, type Observed } from "./aftermath";
+import { selfModel, bindWait, personalEvidence, type SelfModel } from "./self-model";
+import { impressions } from "./silence-reading";
 import {
   attributionRequest,
   attributionSystem,
   personalReading,
-  personalSystem,
+  observerInstructions,
   type Opening,
 } from "./attribution";
 import { compareLearning } from "./learning";
@@ -28,6 +29,7 @@ export type ConsequenceResult =
   | { error: string }
   | {
       feeling?: string;
+      expectation?: string;
       belief: string;
       reason: string;
       before?: number;
@@ -45,6 +47,10 @@ function nextDecision(run: ReturnType<typeof enact>, event: Observed): Move | un
     (s) => s.actor === r.actor && s.day > r.day && s.nextMove?.receipt === r.id,
   );
   if (direct) return { day: direct.day, text: direct.nextMove!.text };
+  // A requested comparison may come from a new report with a different
+  // policy. Its explicit link is stronger than a shared situation.
+  const supplied = run.path.steps.find((s) => suppliesExample(event, s));
+  if (supplied) return { day: supplied.day, text: supplied.dispatch!.text };
   // A later inbox decision may be made while a different goal is on
   // the actor's agenda. Use the concern of the evidence actually acted on.
   const later = run.actions.find(
@@ -67,23 +73,11 @@ export function exchangeOpening(seed: Seed, path: Run, event: Observed, perspect
     action: { step, fact, request, pick },
   } = event;
   const { actor, day } = step;
-  const act = step.dispatch ?? step.answer;
-  const person = seed.actors.find((a) => a.id === actor);
-  const concern = person?.concerns.find((c) => c.id === fact.concern);
-  const seen = path.steps.find((s) => s.actor === actor && s.day === fact.day);
-  const known = step.dispatch
-    ? seen?.labReplies?.find((x) => x.request === request)
-    : seen?.inbox?.find((x) => x.request === request);
-  if (!act || !known || !concern || actor !== receipt.actor || day >= receipt.day || fact.day >= day)
-    throw Error("Missing personal evidence");
+  const { act, known, wording } = personalEvidence(seed, path, event);
   const recipient = step.dispatch?.recipient ?? step.answer?.sender;
   const situation = pick.situation;
   const id = JSON.stringify(["exchange-action", actor, request, day]);
   const aim = JSON.stringify([actor, fact.concern]);
-  // An approved concern and its resolution test describe one objective.
-  // Keep the commitment in that wording, without counting it twice.
-  const wording = [concern.title, concern.test, concern.commitment].filter(Boolean).join(" ");
-  if (!wording.trim()) throw Error("No dated objective");
   return {
     ...(perspective === "personal" && {
       perspective: {
@@ -91,6 +85,11 @@ export function exchangeOpening(seed: Seed, path: Run, event: Observed, perspect
         observation: receipt.id,
         day: receipt.day,
         silence: receipt.kind === "silence",
+        ...(seed.relationshipLearning && { remember: true }),
+        ...(seed.relationshipLearning &&
+          seed.emotionalFeedback &&
+          seed.interpretSilence &&
+          receipt.kind === "silence" && { interpretSilence: true }),
         self: selfModel(seed, path, event),
       },
     }),
@@ -125,7 +124,7 @@ export function consequencePages(project: string, seed: Seed, perspective: Persp
   const snapshot =
     perspective === "neutral"
       ? digest(["exchange-reading-v1", project, seed, attributionSystem, path])
-      : digest(["exchange-reading-v2", project, seed, personalSystem, path]);
+      : digest(["exchange-reading-v2", project, seed, observerInstructions(seed.relationshipLearning), path]);
   // Preserve the observation even when another credit spent part of the
   // action's cap that day. Do not offer an isolated rating in that case.
   const jobs = observations
@@ -201,13 +200,27 @@ export function replayReading(
   if (!job) throw Error("Rehearsal changed");
   const { event, opening, page } = job;
   const receipt = event.receipt;
-  const parsed = attributionRequest(opening, receipt.id)!.parse(raw);
+  const jobRequest = attributionRequest(opening, receipt.id)!;
+  const parsed = jobRequest.parse(raw);
+  const impression = jobRequest.expectation(raw);
+  const judged = impression && bindWait(seed, run.path, event, impression);
   const [lesson] = compareLearning({ ...opening, attributions: [parsed] }).trace;
   const { fact, pick } = event.action;
   const updated = lesson.reason === "updated";
-  const after = updated
-    ? enact(seed, { reading: { lesson, concern: fact.concern, route: pick.route } })
-    : run;
+  const after =
+    updated || judged
+      ? enact(seed, {
+          ...(updated && { reading: { lesson, concern: fact.concern, route: pick.route } }),
+          ...(judged && { judgedWaits: [judged] }),
+        })
+      : run;
+  const recorded =
+    judged &&
+    after.path.steps.some(
+      (s) =>
+        s.actor === receipt.actor &&
+        s.viewChanges?.some((c) => c.request === receipt.request && c.reading?.source === "judge"),
+    );
   const next = nextDecision(after, event);
   const changed = page.baseline?.day !== next?.day || page.baseline?.text !== next?.text;
   const reason = updated
@@ -218,6 +231,13 @@ export function replayReading(
       ? "No perceived progress or setback. Preferences stay unchanged."
       : "No supported update. Preferences stay unchanged.";
   const result: ConsequenceResult = {
+    ...(impression && {
+      expectation:
+        impressions[impression].text +
+        (recorded
+          ? " This reading replaced the local estimate in this comparison."
+          : " No unanswered wait was recorded in this comparison."),
+    }),
     ...(perspective === "personal" && raw && typeof raw === "object" && Object.hasOwn(raw, "feeling")
       ? { feeling: personalReading(raw).feeling }
       : {}),

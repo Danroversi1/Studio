@@ -3,7 +3,11 @@ import type { ExchangeReceipt } from "./receipts";
 
 // Local dramatic assumptions, never a clinical measure or a reward. Fear
 // burden has already contributed to stress. Do not add the concerns again.
-export function alertness(person: Actor, stress: number, happiness: number) {
+export function alertness(
+  person: Pick<Actor, "threshold" | "restStress" | "restHappiness">,
+  stress: number,
+  happiness: number,
+) {
   const span = Math.max(1, person.threshold - person.restStress);
   const pressure = (stress - person.restStress) / span;
   const mood = Math.max(-0.2, Math.min(0.2, (person.restHappiness - happiness) / 100));
@@ -15,13 +19,53 @@ export function waitWindow(person: Actor, step: Step) {
   return value >= 0.75 ? 1 : value >= 0.4 ? 2 : 3;
 }
 
+// An update can only be sent after delivery and a separate decision day.
+// It ends the wait for contact without asking for another comparison.
+export function feedbackKind(action: Step, step: Step) {
+  const sent = action.dispatch;
+  if (
+    !sent?.recipient ||
+    (sent.kind !== "share" && sent.kind !== "challenge") ||
+    step.actor !== action.actor ||
+    step.day <= action.day
+  )
+    return;
+  let ack = false;
+  for (const reply of step.feedback ?? []) {
+    if (
+      reply.from !== sent.recipient ||
+      reply.request !== sent.request ||
+      !Number.isSafeInteger(reply.sent) ||
+      reply.sent <= action.day ||
+      reply.sent >= step.day
+    )
+      continue;
+    if (reply.kind === undefined) return "ask";
+    if (reply.kind === "ack" && reply.sent >= action.day + 2) ack = true;
+  }
+  return ack ? "ack" : undefined;
+}
+
 // A message in the observer's inbox, never a partner's private action.
 // A reminder already in transit cannot answer a later request.
 export function answered(action: Step, step: Step) {
   const act = action.dispatch ?? action.answer;
   const other = action.answer?.sender ?? action.dispatch?.recipient;
   if (!act || !other || step.actor !== action.actor || step.day <= action.day) return false;
-  return !!(action.answer ? step.notices : step.feedback)?.some(
+  if (
+    action.answer?.kind === "ask" &&
+    step.inbox?.some(
+      (m) =>
+        m.inReplyTo === act.request &&
+        m.sender === other &&
+        m.request !== act.request &&
+        m.sent > action.day &&
+        m.sent < step.day,
+    )
+  )
+    return true;
+  if (!action.answer) return !!feedbackKind(action, step);
+  return !!step.notices?.some(
     (m) => m.from === other && m.request === act.request && m.sent > action.day && m.sent < step.day,
   );
 }
