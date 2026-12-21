@@ -1,37 +1,26 @@
 import "server-only";
-import type { supabaseServer, supabaseService } from "@/lib/supabase/server";
+import type { supabaseService } from "@/lib/supabase/server";
 import { pageFor, isMarketSource } from "@/lib/ticker/sources";
 import { library, type Contract, type Stake, type LinkRow } from "@/lib/ticker/market-stakes";
 
-type Db = Awaited<ReturnType<typeof supabaseServer>>;
-export async function directs(db: Db, project: string) {
-  const caps = await db.rpc("my_project_capabilities", { p_project: project });
-  return !caps.error && caps.data?.can_approve_canonical === true;
-}
+type Db = ReturnType<typeof supabaseService>;
 
-export async function contracts(db: Db, project: string) {
-  const films = await db.from("projects").select("id,name").neq("status", "deleted").order("name");
-  if (films.error) throw Error("Films unavailable");
-  const rows = await Promise.all(
-    films.data.map(async (f) => {
-      if (!(await directs(db, f.id))) return [];
-      return filmContracts(db, project, f);
-    }),
-  );
-  return library(rows.flat());
-}
-
-async function filmContracts(db: Db, project: string, f: { id: string; name: string }) {
+// Only a schedule claim can select the project. This reader does not import
+// the live market actions, fetch public contracts or enumerate other films.
+async function localContracts(db: Db, project: string) {
+  const film = await db.from("projects").select("id,name").eq("id", project).neq("status", "deleted").maybeSingle();
+  if (film.error || !film.data || film.data.id !== project) throw Error("Film unavailable");
+  const filmName = film.data.name;
   const result = await db
     .from("ticker_series")
     .select("id,adapter,ref,label,meta,paused")
-    .eq("project_id", f.id)
+    .eq("project_id", project)
     .eq("kind", "market")
     .eq("unit", "%")
     .is("archived_at", null)
     .order("label");
   if (result.error || !result.data || result.data.length >= 1000) throw Error("Markets unavailable");
-  return result.data.flatMap((s): Contract[] => {
+  return library(result.data.flatMap((s): Contract[] => {
     if (!isMarketSource(s.adapter)) return [];
     const meta = s.meta ?? {};
     const slug = s.adapter === "kalshi" ? meta.series : meta.event_slug;
@@ -43,36 +32,17 @@ async function filmContracts(db: Db, project: string, f: { id: string; name: str
         question: String(meta.question ?? s.label),
         deadline: String(meta.ends ?? ""),
         url: pageFor(s.adapter, s.ref, typeof slug === "string" ? slug : null),
-        film: f.name,
-        local: project === f.id,
+        film: filmName,
+        local: true,
         paused: s.paused,
       },
     ];
-  });
+  }));
 }
 
-// Rehearsals use only the film's own contracts. Do not enumerate other projects
-// or rely on an implicit session filter when this is the worker's client.
-async function localContracts(db: Db, project: string) {
-  const film = await db.from("projects").select("id,name").eq("id", project).neq("status", "deleted").maybeSingle();
-  if (film.error || !film.data || film.data.id !== project) throw Error("Film unavailable");
-  return library(await filmContracts(db, project, film.data));
-}
-
-export async function directorMarketDesk(db: Db, project: string, localOnly: boolean) {
-  if (!(await directs(db, project))) throw Error("Director required");
-  return deskInputs(db, project, localOnly ? localContracts(db, project) : contracts(db, project));
-}
-
-// Trusted worker only. Its caller obtained the project from a schedule claim.
-// A service client is never accepted as an argument to a Next server action.
-export async function scheduledMarketDesk(db: ReturnType<typeof supabaseService>, project: string) {
-  return deskInputs(db, project, localContracts(db, project));
-}
-
-async function deskInputs(db: Db, project: string, reading: Promise<Contract[]>) {
+export async function scheduledMarketDesk(db: Db, project: string) {
   const [markets, clock, cast, beats, links] = await Promise.all([
-    reading,
+    localContracts(db, project),
     db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle(),
     db
       .from("entities")

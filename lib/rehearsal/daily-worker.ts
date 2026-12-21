@@ -1,5 +1,5 @@
 import "server-only";
-import { loadScheduledSeed } from "@/app/projects/[projectId]/world/briefing/rehearsal/data";
+import { loadScheduledSeed } from "@/app/projects/[projectId]/world/briefing/rehearsal/seed";
 import { supabaseService } from "@/lib/supabase/server";
 import { rehearseDay, restartReason, type DailyResult, type Slot } from "./daily";
 import type { SavedBeats } from "./director-beats";
