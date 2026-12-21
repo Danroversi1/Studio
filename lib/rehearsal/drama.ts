@@ -1,4 +1,4 @@
-import type { Actor, Goal, Tactic } from "./types";
+import type { Actor, Cue, Goal, Tactic } from "./types";
 
 export const actions: Record<Tactic, string> = {
   press: "press for a decision",
@@ -51,11 +51,13 @@ function request(lead: Actor, goal: Goal, partner: Actor) {
       return `Does ${b} promise ${a} a day together even if work calls, or ask for more time?`;
   }
   if (
-    goal.tactic === "consult" &&
+    (goal.tactic === "consult" || goal.tactic === "verify") &&
     /\b(attribution|wrong name|naming)\b/i.test(text) &&
     /\b(viewers|broadcast|story|newsroom)\b/i.test(text)
   )
-    return `Does ${a} name someone on ${b}’s word or hold the story for a second source?`;
+    return goal.tactic === "verify"
+      ? `Does ${a} ask ${b} for a second source or leave the name out of the story?`
+      : `Does ${a} name someone on ${b}’s word or hold the story for a second source?`;
 }
 
 export function stage(
@@ -67,6 +69,7 @@ export function stage(
   expectedByB: Tactic,
   repeat: boolean,
   sharedTitle?: string,
+  joint?: [Cue, Cue],
 ) {
   if (repeat && (expectedByA !== y.tactic || expectedByB !== x.tactic)) {
     const [observer, other, expected, actual] =
@@ -74,6 +77,36 @@ export function stage(
         ? ([a.name, b.name, expectedByA, y.tactic] as const)
         : ([b.name, a.name, expectedByB, x.tactic] as const);
     return `${observer} expected ${other} to ${actions[expected]}. When they ${actions[actual]} instead, should ${observer} change course or stand firm?`;
+  }
+  // Private staging only. Both people must have noticed the same report
+  // for the goals they are pursuing now. Their inner questions stay private.
+  if (joint && joint[0].concern === x.concern && joint[1].concern === y.concern) {
+    const [first, second] = joint;
+    const release =
+      first.angle === "release"
+        ? { owner: a, other: b, goal: x, partner: second }
+        : second.angle === "release"
+          ? { owner: b, other: a, goal: y, partner: first }
+          : undefined;
+    if (release && release.goal.tactic === "verify") {
+      const { owner, other, partner } = release;
+      if (partner.angle === "evaluation")
+        return (
+          "Does " +
+          owner.name +
+          " repeat the release checks quietly or confront " +
+          other.name +
+          " about what those checks could have missed?"
+        );
+      if (partner.angle === "standard")
+        return (
+          "Does " +
+          owner.name +
+          " bring " +
+          other.name +
+          " the old test results now or wait for a blind retest?"
+        );
+    }
   }
   if (
     sharedTitle &&

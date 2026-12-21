@@ -29,6 +29,7 @@ export type Entry = {
   withdrawal_reason: string | null;
 };
 export type Desk = {
+  perspectives?: import("./perspectives").PerspectiveDesk | null;
   day: number;
   entries: Entry[];
   stakes: { id: string; body: string }[];

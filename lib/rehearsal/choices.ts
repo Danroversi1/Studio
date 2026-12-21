@@ -82,6 +82,19 @@ export function storyChoices(run: Run, actors: Pick<Actor, "id" | "name">[]) {
       followUps: [],
     });
   }
+  // A message is a scene for its reader. The sender cannot witness a
+  // reaction through delivery. Keep the reader's real day and current aim.
+  for (const step of run.steps) {
+    if (!step.goal || !step.inbox?.length) continue;
+    const [letter] = step.inbox;
+    choices.push({
+      day: step.day,
+      actor: step.actor,
+      question: letter.question,
+      stakes: stakes(step),
+      followUps: [],
+    });
+  }
   choices.sort((a, b) => a.day - b.day);
   if (choices.length <= SHORTLIST) return { shortlist: choices, more: [] };
 

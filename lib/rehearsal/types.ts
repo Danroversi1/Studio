@@ -1,6 +1,8 @@
 import type { CastRole } from "../characters/roles";
 import type { Region, Theme } from "../society/sources";
 export const DAYS = 30;
+type Reading = { day: number; sourceDay: number; reading: string; effect: Cue["effect"] };
+export type OpeningMemory = { first: Reading; latest: Reading };
 export type Pressure = {
   id: string;
   title: string;
@@ -10,7 +12,9 @@ export type Pressure = {
   fade: number;
   stake?: string;
   commitment?: string;
+  sharing?: import("./sharing").Sharing;
   used?: string[];
+  memory?: OpeningMemory;
 };
 export type Actor = {
   id: string;
@@ -24,9 +28,21 @@ export type Actor = {
   threshold: number;
   scored: boolean;
   concerns: Pressure[];
-  views: { partner: string; trust: number }[];
+  views: { partner: string; trust: number; respect?: number }[];
+  expectations?: { target: string; expected: Tactic; day: number }[];
+};
+export type Investigation = {
+  id: string;
+  date: string;
+  title: string;
+  question: string;
+  reason: string;
+  concern: string;
 };
 export type Cue = {
+  angle?: "evaluation" | "standard" | "release";
+  question?: string;
+  earlier?: { key: string; date: string; title: string; reached: number };
   id: string; // exact source identity, including version or market day
   subject: string; // same underlying subject over time
   title: string;
@@ -53,9 +69,20 @@ export type Exposure = {
   through: string | null;
   coverage: boolean;
   cues: Cue[];
+  investigations?: Investigation[];
   surveys: Survey[];
 };
 export type Seed = {
+  emotionalFeedback?: boolean;
+  relationshipLearning?: boolean;
+  // Omitted by archived rehearsals with uniform waiting costs.
+  interpretSilence?: boolean;
+  // Reconstructed on the server for a paired, hypothetical reading only.
+  afterSend?: { actor: string; request: string; day: number; stress: number };
+  mistakeSeed?: string; // Offline sensitivity stream only. Never changes lab evidence.
+  // Optional, local to a validated private replay. Never accepted by a server action.
+  experience?: import("./decision").Experience;
+  perspectivesUnavailable?: boolean;
   day: number;
   anchor: string | null;
   today: string;
@@ -73,6 +100,7 @@ export type Goal = {
   kind: Pressure["kind"];
   commitment?: string;
   stake?: string;
+  sharing?: import("./sharing").Sharing;
   tactic: Tactic;
   why: string;
   since: number;
@@ -83,7 +111,44 @@ export type Goal = {
   responseTo?: { target: string; day: number; expected: Tactic; actual: Tactic };
 };
 export type Recall = import("./memory").Recall;
+export type Dispatch = {
+  inReplyTo?: string;
+  request: string;
+  kind: "share" | "challenge" | "withhold" | "wait" | "audit";
+  recipient?: string;
+  text: string;
+  why: string;
+};
+export type Letter = {
+  inReplyTo?: string;
+  request: string;
+  sender: string;
+  sent: number;
+  text: string;
+  question: string;
+};
 export type Step = {
+  viewChanges?: import("./exchange-memory").ViewChange[];
+  mistake?: import("./lapse").Mistake;
+  waitingStrain?: number;
+  silence?: { before: number; rise: number; waitingDays: number; reading: string };
+  relief?: { reason: "answer" | "good news" | "reassurance"; drop: number };
+  observations?: import("./receipts").ExchangeReceipt[];
+  nextMove?: { receipt: string; request: string; text: string; why: string; recipient?: string };
+  notices?: { demand?: boolean; request: string; from: string; sent: number; text: string }[];
+  labReplies?: { request: string; text: string }[];
+  dispatch?: Dispatch;
+  answer?: {
+    request: string;
+    sender: string;
+    kind: "hold" | "ask" | "continue";
+    text: string;
+    why: string;
+    update?: import("./acknowledgment").UpdateDecision;
+  };
+  // Older feedback always asked for another example.
+  feedback?: { kind?: "ack"; request: string; from: string; sent: number; text: string }[];
+  inbox?: Letter[];
   actor: string;
   day: number;
   through: string | null;
@@ -92,6 +157,7 @@ export type Step = {
   burden: number;
   response: string;
   cue?: Cue;
+  investigations?: Investigation[];
   survey?: Survey;
   shift: number;
   goal?: Goal;

@@ -1,6 +1,7 @@
 "use client";
 
 import { InfluencePanel } from "./influence-panel";
+import { Perspectives } from "./perspectives";
 import { suggestEvidence } from "@/app/projects/[projectId]/evidence-actions";
 import type { Signal } from "@/lib/characters/concern-evidence";
 import { useState, useTransition } from "react";
@@ -405,6 +406,11 @@ export function Concerns({ project, character, name }: Target & { name: string }
             <p>Past days are read-only.</p>
           )}
           {!list.length && <p className="text-muted">No concerns recorded through this day.</p>}
+          {list.length > 0 && desk.perspectives === null && (
+            <p className="text-xs text-muted">
+              Private interpretations are unavailable. Check the database update.
+            </p>
+          )}
           {list.map((c) => {
             const { root, history, intensity, resolved, last } = c;
             const fade = root.fade ?? 0;
@@ -440,6 +446,17 @@ export function Concerns({ project, character, name }: Target & { name: string }
                     <EntryLine key={e.id} entry={e} />
                   ))}
                 </ol>
+                {desk.perspectives && (
+                  <Perspectives
+                    target={target}
+                    name={name}
+                    data={desk.perspectives}
+                    concern={c}
+                    day={day}
+                    editable={editable}
+                    refresh={() => load()}
+                  />
+                )}
                 {editable && !resolved && (
                   <Evidence
                     key={desk.day + ":" + last.id}

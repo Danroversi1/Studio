@@ -1,4 +1,4 @@
-import type { Tactic } from "./types";
+import type { Actor, Tactic } from "./types";
 
 type Encounter = Readonly<{ target: string; day: number; expected: Tactic; actual: Tactic }>;
 
@@ -38,9 +38,28 @@ function pattern(mind: Mind, target: string, day: number) {
   return { expected, basis };
 }
 
-export function predict(mind: Mind, target: string, own: Tactic, trust: number | undefined, day: number) {
-  const prior = pattern(mind, target, day);
-  if (prior) return prior;
+export function predict(
+  mind: Mind,
+  target: string,
+  own: Tactic,
+  trust: number | undefined,
+  day: number,
+  opening?: { day: number; expectations: Actor["expectations"] },
+) {
+  const witnessed = pattern(mind, target, day);
+  if (witnessed) return witnessed;
+  // The observer's opening belief is not an observation. Even an expired
+  // encounter retires it. Later scenes must not affect a replay of the first.
+  const prior = opening?.expectations?.find(
+    (item) =>
+      item.target === target &&
+      Number.isSafeInteger(item.day) &&
+      item.day > 0 &&
+      item.day <= Math.min(opening.day, day) &&
+      Object.hasOwn(action, item.expected),
+  );
+  if (prior && ![...(mind.get(target)?.keys() ?? [])].some((d) => d < day))
+    return { expected: prior.expected, basis: "Observer’s prior on Day " + prior.day + "." };
   if (trust != null && trust < 50)
     return { expected: "pause" as const, basis: "No recent encounter. Low trust suggests caution." };
   return { expected: own, basis: "No recent encounter. Assumes the other person will do the same." };

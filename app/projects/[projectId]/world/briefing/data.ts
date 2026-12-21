@@ -77,7 +77,7 @@ export async function loadBriefingInputs(project: string) {
     pages((from, to) =>
       db
         .from("relationship_arcs")
-        .select("speaker,partner,day,seq,reason,trust")
+        .select("speaker,partner,day,seq,reason,trust,respect")
         .eq("project_id", project)
         .lte("day", day)
         .order("seq")
