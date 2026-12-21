@@ -11,8 +11,10 @@ import {
   type Policy,
   type Values,
 } from "./learning";
+import { demandEffect } from "./demand";
+import type { CommunicationStudy } from "./communication";
 import { retestCalendar } from "./retest-schedule";
-import { pairedEdition, type RetestCase, type RetestRequest } from "./retests";
+import { pairedEdition, thirdEdition, type RetestCase, type RetestRequest } from "./retests";
 import type { Actor, Run, Seed, Step } from "./types";
 
 // An offline review supplies dated inputs, never the action to perform.
@@ -112,8 +114,15 @@ export function rankExchange(
   };
 }
 
-export function decisionBook(seed: Seed, learning: boolean, paired?: number) {
+export function decisionBook(
+  seed: Seed,
+  learning: boolean,
+  paired?: number,
+  extension?: number,
+  study?: CommunicationStudy,
+) {
   const second = paired === undefined ? undefined : pairedEdition(paired);
+  const third = extension === undefined ? undefined : thirdEdition(extension);
   const histories = new Map<string, History>();
   const seen = new Set<string>();
   const updates: ExchangeUpdate[] = [];
@@ -357,17 +366,29 @@ export function decisionBook(seed: Seed, learning: boolean, paired?: number) {
     if (answer || revisit) delete values.conceal;
     const route: Route = answer ? "reader" : outside ? "outside" : "private";
     const { lessons } = state(row, route, step.day - 1);
-    // Pair the second decision's exploration, tie and lapse draws without
-    // reseeding the world, first incident or unrelated decisions.
-    const drawSeed =
-      second !== undefined && second === fact.subject ? JSON.stringify([row.seed, second]) : row.seed;
+    // Pair each reserved comparison's exploration, tie and lapse draws
+    // without reseeding the world, first incident or unrelated decisions.
+    const reserved = fact.subject === second || fact.subject === third;
+    const drawSeed = reserved ? JSON.stringify([row.seed, fact.subject]) : row.seed;
     const choice = probe(p, drawSeed, values, lessons);
     // Only original exchange choices have a consequence trail. Do not
     // reroll a reminder or layer a slip on top of deliberate exploration.
     const person = !revisit ? seed.actors.find((a) => a.id === step.actor) : undefined;
-    const { ranked, context } =
+    let prior =
       person && recipient && seed.relationshipLearning
-        ? rankExchange(choice, person, step, viewBefore(path, step.actor, recipient, step.day), route)
+        ? viewBefore(path, step.actor, recipient, step.day)
+        : undefined;
+    if (prior && route === "reader" && study?.response) {
+      // Keep the factual count. Only the outstanding doubt affects the
+      // current evidence request. A supportive reading earns no bonus here.
+      const effect = study.applyPressure
+        ? demandEffect(path, step.actor, prior.partner, step.day, study.response)
+        : 0;
+      prior = { ...prior, view: { ...prior.view, pressure: Math.max(0, -effect) } };
+    }
+    const { ranked, context } =
+      person && prior
+        ? rankExchange(choice, person, step, prior, route)
         : { ranked: choice, context: undefined };
     const slip =
       person && seed.emotionalFeedback === true

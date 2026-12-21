@@ -1,5 +1,6 @@
 import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
 import { answered, waitingStress, type WaitingAlert } from "./silence";
+import { recordDemand } from "./demand";
 import { recordExchanges } from "./exchange-memory";
 import { selfModel, bindWait } from "./self-model";
 import { estimateWait, type JudgedWait, type WaitReading } from "./silence-reading";
@@ -12,6 +13,7 @@ export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concu
 type Options = {
   updates?: import("./acknowledgment").UpdateExperiment;
   paired?: number; // Offline reserved second comparison only.
+  extension?: number; // Optional offline 50-day study and third comparison.
   experiment?: Experiment | Experiment[];
   includeBackfill?: boolean;
   learning?: boolean;
@@ -41,6 +43,7 @@ export function suppliesExample({ receipt, action }: Observed, step: Step) {
 // voluntary action. A late answer may supersede an outstanding reminder.
 function journal(seed: Seed, options: Options) {
   const pressure = seed.emotionalFeedback === true ? waitingStress(seed) : undefined;
+  const response = typeof options.updates === "object" ? options.updates.response : undefined;
   const names = new Map(seed.actors.map((a) => [a.id, a.name]));
   const actions: RecordedAction[] = [],
     observations: Observed[] = [],
@@ -101,6 +104,10 @@ function journal(seed: Seed, options: Options) {
         request,
         sent: step.day,
         text,
+        ...(response &&
+          !asked &&
+          choice.action !== "confront" &&
+          action.step.dispatch?.kind === "share" && { gentle: true }),
         ...(seed.relationshipLearning !== undefined &&
           !asked &&
           choice.action === "confront" && { demand: true }),
@@ -220,14 +227,11 @@ function journal(seed: Seed, options: Options) {
       reconsider(path, step, event, book);
     }
     if (seed.relationshipLearning) {
-      for (const step of steps)
-        recordExchanges(
-          seed.actors.find((p) => p.id === step.actor)!,
-          path,
-          step,
-          options.without,
-          waits,
-        );
+      for (const step of steps) {
+        const person = seed.actors.find((p) => p.id === step.actor)!;
+        recordExchanges(person, path, step, options.without, waits);
+        if (response) recordDemand(person, path, step, response);
+      }
     }
   }
   return {
@@ -252,6 +256,7 @@ export function enact(seed: Seed, options: Options = {}) {
   const path = followRetests(seed, options.experiment, options.includeBackfill, {
     log,
     paired: options.paired,
+    extension: options.extension,
     updates: options.updates,
     omit: options.omit,
     undelivered: options.undelivered,

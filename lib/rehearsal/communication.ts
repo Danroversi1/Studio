@@ -1,9 +1,11 @@
+import { demandEffect, type DemandStudy } from "./demand";
 import type { Run, Step } from "./types";
 
 export type Habit = "check_first" | "update_early";
 export type CommunicationStudy = {
   habits: ReadonlyMap<string, Habit>;
   applyPressure: boolean;
+  response?: DemandStudy;
   // Offline delivery control. This cannot create an outgoing message.
   lostRequest?: string;
 };
@@ -55,7 +57,10 @@ export function communicationDecision(path: Run, reader: Check, calendar: string
   const { sender, request } = answer;
   const demandDay = lastDemand(path, reader, sender, request);
   const baseSlots = habit === "check_first" ? 2 : 4;
-  const slots = baseSlots - Number(study.applyPressure && demandDay !== null);
+  const adjustment = study.response
+    ? demandEffect(path, actor, sender, reader.day, study.response, request)
+    : -Number(demandDay !== null);
+  const slots = baseSlots + (study.applyPressure ? adjustment : 0);
   const draw = fraction(calendar, request, sender, actor);
   const communication: CommunicationTrace = { habit, demandDay, baseSlots, slots, draw };
   // No urgency votes. Keep this trace on the reader's private decision.

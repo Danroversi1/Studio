@@ -4,18 +4,8 @@ import { createMemory, remember, type Memory } from "./memory";
 import { decide, namedCast } from "./intentions";
 import { societyPlan, societyShift } from "./society";
 import { bound } from "../sim/rules";
-import {
-  DAYS,
-  type Actor,
-  type Cue,
-  type Goal,
-  type Letter,
-  type Experiment,
-  type Exposure,
-  type Run,
-  type Seed,
-  type Step,
-} from "./types";
+import { studyDays } from "./retests";
+import type { Actor, Cue, Goal, Letter, Experiment, Exposure, Run, Seed, Step } from "./types";
 
 const clamp = (value: number, max: number) => Math.min(max, Math.max(-max, value));
 const attentionImpactForReport = 12;
@@ -34,6 +24,7 @@ type Incoming = { concern: string; letter: Letter };
 // A rehearsal extension may queue private mail after the day's encounters.
 // The ordinary replay remains available as an exact control.
 export type DayFlow = {
+  extension?: number;
   mail: (actor: string, day: number) => Incoming[];
   endDay: (day: number, path: Run) => void;
 };
@@ -218,7 +209,8 @@ export function run(
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
   const trials = societyPlan(seed, experiment);
-  for (let day = seed.day; day < seed.day + DAYS; day++) {
+  const days = studyDays(flow?.extension);
+  for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>
       advance(
         a,

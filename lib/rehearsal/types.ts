@@ -128,6 +128,7 @@ export type Letter = {
   question: string;
 };
 export type Step = {
+  receptions?: import("./demand").Reception[];
   viewChanges?: import("./exchange-memory").ViewChange[];
   mistake?: import("./lapse").Mistake;
   waitingStrain?: number;
@@ -135,7 +136,14 @@ export type Step = {
   relief?: { reason: "answer" | "good news" | "reassurance"; drop: number };
   observations?: import("./receipts").ExchangeReceipt[];
   nextMove?: { receipt: string; request: string; text: string; why: string; recipient?: string };
-  notices?: { demand?: boolean; request: string; from: string; sent: number; text: string }[];
+  notices?: {
+    demand?: boolean;
+    gentle?: boolean;
+    request: string;
+    from: string;
+    sent: number;
+    text: string;
+  }[];
   labReplies?: { request: string; text: string }[];
   dispatch?: Dispatch;
   answer?: {

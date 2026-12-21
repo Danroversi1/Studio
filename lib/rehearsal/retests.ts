@@ -56,6 +56,19 @@ export function pairedEdition(index: number) {
   return "fiction:paired-findings-v1:" + index;
 }
 
+// Explicit offline option only. Nothing on the stored seed or an incoming
+// report can opt a regular rehearsal into a longer calendar.
+export function thirdEdition(index: number) {
+  if (!Number.isInteger(index) || index < 0 || index > 9) throw Error("Invalid third edition");
+  return "fiction:repair-v1:" + index;
+}
+
+export function studyDays(extension?: number) {
+  if (extension === undefined) return DAYS;
+  thirdEdition(extension);
+  return 50;
+}
+
 // One fictional comparison per version. A second request can obtain a copy
 // but cannot reroll evidence. All rates are rehearsal settings.
 export function retests(
@@ -63,17 +76,20 @@ export function retests(
   firstDay: number,
   requests: RetestRequest[],
   paired?: number,
+  extension?: number,
 ): RetestCase[] {
-  const reserved = paired === undefined ? undefined : pairedEdition(paired);
+  const second = paired === undefined ? undefined : pairedEdition(paired);
+  const third = extension === undefined ? undefined : thirdEdition(extension);
+  const days = studyDays(extension);
   if (
     !key(seed) ||
     !Number.isSafeInteger(firstDay) ||
     firstDay < 1 ||
-    !Number.isSafeInteger(firstDay + (DAYS - 1)) ||
+    !Number.isSafeInteger(firstDay + (days - 1)) ||
     !Array.isArray(requests)
   )
     throw Error("Invalid retest opening");
-  const last = firstDay + (DAYS - 1);
+  const last = firstDay + (days - 1);
   const ids = new Set<string>();
   const groups = new Map<string, RetestRequest[]>();
   for (const r of requests) {
@@ -107,10 +123,10 @@ export function retests(
       deliveries: [],
     };
     cases.push(record);
-    const booked = reserved === subject;
+    const booked = subject === second || subject === third;
     const denied = !booked && draw(seed, subject, "capacity", 5) === 0;
     const resolved = booked
-      ? Math.max(firstDay + 22, requestedDay + 2)
+      ? Math.max(firstDay + (subject === third ? 42 : 22), requestedDay + 2)
       : requestedDay + (denied ? 1 + draw(seed, subject, "reply", 2) : 2 + draw(seed, subject, "lab", 4));
     if (resolved > last) continue;
 

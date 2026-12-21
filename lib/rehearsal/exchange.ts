@@ -6,13 +6,14 @@ import { selectContact } from "./contacts";
 import { decisionBook, type DecisionFact } from "./decision";
 import { run, type DayFlow } from "./engine";
 import { retestCalendar, witnessedRequests } from "./retest-schedule";
-import { retests, type RetestCase, type RetestRequest } from "./retests";
+import { retests, studyDays, type RetestCase, type RetestRequest } from "./retests";
 import { sharingFor } from "./sharing";
-import { DAYS, type Dispatch, type Experiment, type Letter, type Run, type Seed, type Step } from "./types";
+import type { Dispatch, Experiment, Letter, Run, Seed, Step } from "./types";
 
 type Options = {
   updates?: UpdateExperiment;
   paired?: number;
+  extension?: number;
   learning?: boolean;
   log?: ExchangeLog;
   // Offline controls can remove evidence, never prescribe an action or a recipient.
@@ -180,7 +181,13 @@ export function followRetests(
   includeBackfill = false,
   options: Options = {},
 ): Run {
-  const book = decisionBook(seed, options.learning !== false, options.paired);
+  const book = decisionBook(
+    seed,
+    options.learning !== false,
+    options.paired,
+    options.extension,
+    typeof options.updates === "object" ? options.updates : undefined,
+  );
   const calendar = retestCalendar(seed);
   const requests: RetestRequest[] = [];
   let cases: RetestCase[] = [];
@@ -189,17 +196,18 @@ export function followRetests(
   const outgoing = new Map<string, ReturnType<DayFlow["mail"]>>();
   const feedback = new Map<string, NonNullable<Step["feedback"]>>();
   const key = (actor: string, day: number) => JSON.stringify([actor, day]);
-  const last = seed.day + DAYS - 1;
+  const last = seed.day + studyDays(options.extension) - 1;
   return run(seed, experiment, includeBackfill, {
+    extension: options.extension,
     mail: (actor, day) => outgoing.get(key(actor, day)) ?? [],
     endDay(day, path) {
       const steps = path.steps.slice(-seed.actors.length);
       const scenes = path.scenes.filter((s) => s.day === day);
       options.log?.deliver(steps, day);
-      const today = witnessedRequests(seed, { steps, scenes });
+      const today = witnessedRequests(seed, { steps, scenes }, options.extension);
       if (today.length) {
         requests.push(...today);
-        cases = retests(calendar, seed.day, requests, options.paired);
+        cases = retests(calendar, seed.day, requests, options.paired, options.extension);
       }
       for (const record of cases)
         for (const d of record.deliveries) {
