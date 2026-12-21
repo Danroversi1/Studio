@@ -110,6 +110,37 @@ test("An expired question stays closed even when a personal copy arrives later",
   assert.throws(() => bind(o, { ...original, slips: [...original.slips, ...original.slips] }));
   assert.throws(() => bind(o, { ...original, acts: original.acts.slice(1) }));
 });
+test("Late feedback spends the daily budget at receipt and stacks with separate decay at recall", () => {
+  const o = opening();
+  o.requester.through = 4;
+  const history = bind(o, practice(o, 9, "neutral"));
+  // A deferred check and the next immediate check finish together. The
+  // first loss exhausts day 6, even though the second result is positive.
+  assert.deepEqual(
+    history.slips.filter((s) => s.role === "requester").map((s) => [s.file, s.day, s.usable]),
+    [
+      [2, 6, false],
+      [3, 6, true],
+      [4, 7, false],
+    ],
+  );
+  const late = history.lessons.filter((l) => l.late);
+  assert.deepEqual(
+    late.map((l) => [l.id, l.day, l.delta]),
+    [
+      ["requester/2", 6, -0.05],
+      ["requester/4", 7, -0.05],
+    ],
+  );
+  const next = intake(o, 9, history.lessons)[0];
+  assert.equal(next.day, 18);
+  // Recall starts at the original 0.6. Both losses retain their own age
+  // and the total recalled change can exceed a single day's budget.
+  const loss = 0.05 * (2 ** (-12 / 14) + 2 ** (-11 / 14));
+  assert.ok(loss > 0.05);
+  assert.equal(next.values.verify, Math.round((0.6 - loss) * 1e9) / 1e9);
+  assert.equal(recall({ verify: -0.98 }, late, next.context, next.day).verify, -1);
+});
 test("An intake is an actual decision. A wait creates no partner opportunity", () => {
   const o = opening();
   o.requester.prior = { wait: 1, verify: -1 };
