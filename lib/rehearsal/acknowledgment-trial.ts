@@ -26,7 +26,7 @@ function removeDecisions(path: Run) {
   return prior;
 }
 
-function thread(path: Run, actor: string, request: string) {
+export function thread(path: Run, actor: string, request: string) {
   const own = path.steps.filter((s) => s.actor === actor);
   const action = own.find((s) => s.dispatch?.request === request);
   const reply = path.steps.find(

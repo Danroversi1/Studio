@@ -1,7 +1,12 @@
+import type { CommunicationStudy, CommunicationTrace } from "./communication";
 import type { Run, Step, Tactic } from "./types";
 
-export type UpdateDecision = { send: boolean; basis: { day: number; tactic: Tactic }[] };
-export type UpdateExperiment = "voluntary" | "lost";
+export type UpdateDecision = {
+  send: boolean;
+  basis: { day: number; tactic: Tactic }[];
+  communication?: CommunicationTrace;
+};
+export type UpdateExperiment = "voluntary" | "lost" | CommunicationStudy;
 
 // The decision to investigate is already made. Consult only the reader's
 // own approach to this concern. One vote per encounter day, however many

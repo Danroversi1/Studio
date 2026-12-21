@@ -1,3 +1,4 @@
+import { communicationDecision, type Habit } from "../../lib/rehearsal/communication";
 import type { WaitReading } from "../../lib/rehearsal/silence-reading";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -320,5 +321,109 @@ test("A synthetic ten-point lead survives one miss and ties after three independ
       const lead = v.trust! + responseWeight(v) - 65;
       assert.equal(lead, impression === "allow_time" ? 10 - i : [6, 2, 0, -2][i - 1]);
     }
+  }
+});
+
+function priorDemand() {
+  const { path, day } = fixture();
+  day(1, { inbox: [letter("old", 0)] });
+  const notice = day(3, { notices: [{ ...message("old", 2), demand: true }] });
+  const reader = day(6, { answer: { ...ask("new")!, kind: "hold" } });
+  const decide = (habit: Habit, applyPressure = true) =>
+    communicationDecision(path, reader, "calendar", {
+      habits: new Map([["a", habit]]),
+      applyPressure,
+    })!;
+  return { path, reader, notice, decide, day };
+}
+
+test("Habit and a previous visible demand are separate inputs to the same draw", () => {
+  const { decide, day, reader } = priorDemand();
+  const quiet = decide("check_first");
+  const early = decide("update_early");
+  assert.equal(quiet.communication.draw, early.communication.draw);
+  assert.deepEqual([quiet.communication.slots, early.communication.slots], [1, 3]);
+  assert.equal(quiet.communication.demandDay, 3);
+  for (const habit of ["check_first", "update_early"] as const) {
+    const control = decide(habit, false).communication;
+    const active = decide(habit).communication;
+    assert.deepEqual(control, { ...active, slots: active.slots + 1 });
+    assert.equal(decide(habit).send, active.draw < active.slots / 6);
+  }
+  day(7, { inbox: [letter("other", 6)] });
+  day(9, { notices: [{ ...message("other", 8), demand: true }] });
+  assert.deepEqual(decide("check_first"), quiet);
+  reader.day = 10;
+  assert.deepEqual(decide("check_first").communication, { ...quiet.communication, demandDay: 9 });
+});
+
+test("A past demand must be about another request from the same sender and already received", () => {
+  for (const change of [
+    (s: Step, r: Step) => {
+      r.day = s.day;
+    },
+    (s: Step, r: Step) => {
+      r.answer!.request = "old";
+    },
+    (s: Step, r: Step) => {
+      r.answer!.sender = "another";
+    },
+    (s: Step) => {
+      s.actor = "someone else";
+    },
+    (s: Step) => {
+      s.notices = undefined;
+    },
+    (s: Step) => {
+      s.viewChanges = undefined;
+    },
+    (s: Step) => {
+      s.notices![0].demand = false;
+    },
+    (s: Step) => {
+      s.notices![0].sent = s.day;
+    },
+  ]) {
+    const { reader, notice, decide } = priorDemand();
+    change(notice, reader);
+    assert.equal(decide("check_first").communication.demandDay, null);
+    assert.deepEqual(decide("update_early"), decide("update_early", false));
+  }
+});
+
+test("Partner stress and private descriptions cannot change the reader's habit or decision", () => {
+  const { path, reader, notice, decide } = priorDemand();
+  const expected = decide("check_first");
+  path.steps.unshift({ ...reader, actor: "b", stress: 99, response: "PRIVATE" });
+  reader.stress = 90;
+  reader.answer!.why = "UNRELATED";
+  notice.viewChanges![0].why = "SECRET";
+  notice.notices![0].text = "New words";
+  assert.deepEqual(decide("check_first"), expected);
+  assert.equal(
+    communicationDecision(path, reader, "calendar", { habits: new Map(), applyPressure: true }),
+    undefined,
+  );
+  reader.answer!.kind = "ask";
+  assert.equal(decide("check_first"), undefined);
+  reader.answer!.kind = "continue";
+  assert.equal(decide("update_early"), undefined);
+});
+
+test("A single demand can alter the message only inside its fixed probability interval", () => {
+  const { reader, decide } = priorDemand();
+  for (const h of ["check_first", "update_early"] as const) {
+    const counts = { quiet: 0, sent: 0, changed: 0 };
+    for (let i = 0; i < 120; i++) {
+      reader.answer!.request = "synthetic-" + i;
+      const off = decide(h, false),
+        on = decide(h, true);
+      const { draw, slots, baseSlots } = on.communication;
+      assert.equal(draw, off.communication.draw);
+      assert.equal(on.send !== off.send, draw >= slots / 6 && draw < baseSlots / 6);
+      assert.ok(!on.send || off.send);
+      counts[on.send ? "sent" : off.send ? "changed" : "quiet"]++;
+    }
+    assert.ok(Object.values(counts).every((n) => n > 0));
   }
 });
