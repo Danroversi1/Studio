@@ -17,6 +17,7 @@ const FORBIDDEN = [
 const ROUTINE = [
   "lib/rehearsal/director-beats.ts", "lib/rehearsal/watch.ts", "lib/rehearsal/writer-packet.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/director-events.tsx",
+  "app/projects/[projectId]/world/briefing/rehearsal/beat-actions.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/watch.tsx",
   "app/projects/[projectId]/world/briefing/rehearsal/writer-actions.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/writer-packet.tsx",

@@ -3,7 +3,7 @@ import { createMind, observe, predict, type Mind } from "./mind";
 import { createMemory, remember, type Memory } from "./memory";
 import { decide, namedCast } from "./intentions";
 import { societyPlan, societyShift } from "./society";
-import { impact, validateBeats, type DirectorBeat } from "./director-beats";
+import { forParticipant, impact, validateBeats, type DirectorBeat } from "./director-beats";
 import { bound } from "../sim/rules";
 import { studyDays } from "./retests";
 import type { Actor, Cue, Goal, Letter, Experiment, Exposure, Run, Seed, Step } from "./types";
@@ -93,9 +93,16 @@ function advance(
     attentionBeforeCue = s.attention.get(key) ?? 0;
     s.attention.set(key, clamp(attentionBeforeCue + change, 15));
   }
+  const link = director?.links?.find(l => l.actor === a.id);
+  // Only the named concern gets attention. Use the existing decay on later
+  // days. Never put this interpretation in the source ledger or the mail.
+  if (director && link) {
+    const prior = s.attention.get(link.concern) ?? 0;
+    s.attention.set(link.concern, clamp(prior + 5 * director.intensity, 15));
+  }
   // A named, delivered comparison can put the reader's own old question
   // back in focus. One attention signal a day, no extra mood score.
-  const letter = !busy && !cue && mail?.find((m) => find(m.concern));
+  const letter = !busy && !cue && !link && mail?.find((m) => find(m.concern));
   if (letter) {
     const id = letter.concern;
     s.attention.set(id, clamp((s.attention.get(id) ?? 0) + attentionImpactForReport, 15));
@@ -118,7 +125,7 @@ function advance(
   let response = "Opening scores held. Quiet recovery begins on Day 2.";
   if (busy) response = "An approved score already exists. No extra response.";
   else if (director) {
-    const change = impact(director.intensity);
+    const change = impact(director.intensity, link?.reading);
     s.stress = bound(s.stress + change.stress);
     s.happiness = bound(s.happiness + change.happiness);
     response = "Director beat · " + director.text + " · Replaces the day’s cue or quiet recovery.";
@@ -139,7 +146,7 @@ function advance(
   if (cue && !scored) response += " The source affects attention only.";
   if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
-  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue);
+  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link);
   if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
     turn.why = "A message about this concern arrived as it took priority.";
   }
@@ -148,7 +155,7 @@ function advance(
     day,
     actor: a.id,
     through: ex?.through ?? null,
-    ...(director && { directorBeats: [director] }),
+    ...(director && { directorBeats: [forParticipant(director, a.id)] }),
     stress: s.stress,
     happiness: s.happiness,
     burden,

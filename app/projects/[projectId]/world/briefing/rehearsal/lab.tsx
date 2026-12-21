@@ -4,7 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DirectorEvents } from "./director-events";
 import { Watch } from "./watch";
-import { directedPaths, type DirectorBeat } from "@/lib/rehearsal/director-beats";
+import { directedPaths, playableBeats, privateReading, type BeatChange, type SavedBeats } from "@/lib/rehearsal/director-beats";
+import { changeBeat } from "./beat-actions";
 import { WriterPacket } from "./writer-packet";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
@@ -23,6 +24,7 @@ import { actions as tactics } from "@/lib/rehearsal/drama";
 
 function Perspective({ step, linked, name }: { step: Step; linked?: string; name: (id: string) => string }) {
   const { goal, cue, recalled } = step;
+  const [interpretation] = privateReading(step);
   return (
     <div className="grid content-start gap-4 text-sm">
       <RetestDay step={step} name={name} />
@@ -60,6 +62,7 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
           </p>
         )}
         <p className="my-2">{step.response}</p>
+        {interpretation && <p className="mb-2 break-words">{interpretation}</p>}
         {step.survey && (
           <p className="mb-2 text-soft">
             Survey · {step.survey.source} · {step.survey.date} ·{" "}
@@ -131,11 +134,13 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
 export function Lab({
   seed,
   project,
+  saved,
   pages,
   readings,
 }: {
   seed: Seed;
   project?: string;
+  saved?: SavedBeats | null;
   pages?: ReviewPage[];
   readings?: ConsequencePage[];
 }) {
@@ -182,11 +187,28 @@ export function Lab({
       })),
     };
   }, [filtered, sharing, remember]);
-  const [events, setEvents] = useState<DirectorBeat[]>([]);
+  const [confirmed, setConfirmed] = useState<SavedBeats>();
+  // A refresh can arrive before or after the save response. Never replay an
+  // older set over a newer one or treat an unavailable read as an empty list.
+  const current = saved && confirmed && confirmed.version > saved.version ? confirmed : saved;
+  const events = useMemo(() => playableBeats(seed, current?.beats ?? []), [seed, current]);
   const [eventDay, setEventDay] = useState<number>();
-  function changeEvents(next: DirectorBeat[]) {
-    setEventDay(next.find(b => !events.includes(b))?.day);
-    setEvents(next);
+  const [saving, setSaving] = useState(false);
+  async function changeEvents(change: BeatChange) {
+    if (!project || !current || saving) return "Reload to check the saved events.";
+    setEventDay("add" in change ? change.add.day : undefined);
+    setSaving(true);
+    try {
+      const result = await changeBeat(project, seed.day, current.version, change);
+      if ("error" in result) return result.error;
+      const beats = "add" in change
+        ? [...current.beats, change.add].sort((a, b) => a.day - b.day)
+        : current.beats.filter(b => b.id !== change.remove);
+      setConfirmed({ beats, version: result.version });
+      return "";
+    } finally {
+      setSaving(false);
+    }
   }
   const inputs = useMemo(() => events.length ? { ...setup, directorBeats: events } : setup, [setup, events]);
   // Society's existing comparison keeps the director beats fixed.
@@ -320,6 +342,7 @@ export function Lab({
               <button
                 type="button"
                 className="btn"
+                disabled={!current || saving}
                 aria-pressed={path === choice}
                 onClick={() => {
                   setSelected(choice);
@@ -687,7 +710,8 @@ export function Lab({
   );
   return (
     <>
-      <DirectorEvents seed={seed} events={events} onChange={changeEvents} />
+      <DirectorEvents seed={seed} events={current?.beats ?? []} onChange={changeEvents}
+        pending={saving} unavailable={!project || !current} />
       <Watch key={events.map(b => b.id).join("/")} initialDay={eventDay} seed={inputs} path={result} baseline={withoutEvents}
         onExplore={(day, actor) => explore({ day, actor })} />
       <nav aria-label="Rehearsal tools" className="flex flex-wrap gap-4 text-sm">
@@ -745,7 +769,7 @@ export function Lab({
           {!original && (
             <p className="help">
               For personal AI readings, use both sources and recorded prices. Turn on lab learning and
-              Remember past exchanges, then reset director events and any sharing or society changes.
+              Remember past exchanges, and use a rehearsal without director events or changes to sharing or society.
             </p>
           )}
         </>
@@ -798,7 +822,7 @@ export function Lab({
         )}
       </section>
       {project && (
-        <WriterPacket projectId={project} path={path}
+        <WriterPacket projectId={project} path={saving || !current ? undefined : path} beatVersion={current?.version ?? 0}
           rehearsal={{ seed: inputs, run: result, sources, backfill, plans, learning, withoutEvents }} />
       )}
     </>

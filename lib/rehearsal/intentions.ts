@@ -1,6 +1,7 @@
 import type { Actor, Cue, Goal, Pressure, Step, Tactic } from "./types";
 import { surprise, type Mind } from "./mind";
 import type { Recall } from "./memory";
+import type { BeatLink } from "./director-beats";
 
 const normalize = (s: string) =>
   " " +
@@ -86,6 +87,7 @@ export function decide(
   cue?: Cue,
   recalled?: Recall,
   attentionBeforeCue?: number,
+  link?: BeatLink,
 ): Pick<Step, "goal" | "changed" | "turn"> {
   const prior = state.goal;
   const rank = (beforeCue?: number) => {
@@ -110,7 +112,10 @@ export function decide(
           }
         : undefined,
     };
-  const { c } = ranked[0];
+  // The director can put a particular existing concern in play today.
+  // Tomorrow competition resumes with the usual fading attention.
+  const priority = (link && ranked.find(p => p.c.id === link.concern)) || ranked[0];
+  const { c } = priority;
   const previous = prior?.concern === c.id ? prior : undefined;
   const started = previous?.started ?? day;
   const pressure = state.attention.get(c.id) ?? 0;
@@ -132,6 +137,35 @@ export function decide(
   if (paused) {
     tactic = "pause";
     why = "The pressure has become too much to act today.";
+  } else if (link && link.concern === c.id) {
+    // The director supplies a reading, never a scripted outcome. Protect an
+    // ambition differently from investigating a fear. No keyword inference:
+    // private text must never select a partner or become a public allegation.
+    switch (link.reading) {
+      case "responsibility":
+        tactic = "verify";
+        why = "My own choice may have played a part. I need to check what followed from it.";
+        task = "Trace the decision back through the record, including my own part in it.";
+        break;
+      case "threat":
+        tactic = fear ? "consult" : "press";
+        why = fear ? "The danger feels closer. I need someone else to check my judgment."
+          : "I could lose what I have been working toward if I wait.";
+        task = fear ? "Get a second assessment of the danger before responding."
+          : "Secure a decision on the next step before the opportunity closes.";
+        break;
+      case "opportunity":
+        tactic = fear ? "verify" : "press";
+        why = fear ? "This could put the fear to rest if it holds up." : "There is a chance to make progress now.";
+        task = fear ? "Check whether this actually satisfies the test." : nextMove(c, tactic);
+        break;
+      case "doubt":
+        tactic = fear ? "verify" : "consult";
+        why = "The assumption behind my plan may be wrong.";
+        task = fear ? "Look for the evidence that would contradict my first interpretation."
+          : "Ask someone else to challenge the premise before moving ahead.";
+        break;
+    }
   } else if (review) {
     tactic = recalled.action;
     why = recalled.reason;
@@ -177,7 +211,7 @@ export function decide(
   const keep = previous?.tactic === tactic;
   const goal: Goal = {
     concern: c.id,
-    intensity: ranked[0].level,
+    intensity: priority.level,
     aim: c.title,
     test: c.test,
     ...(c.sharing && {sharing: c.sharing}),
@@ -207,9 +241,11 @@ export function decide(
         before: prior.aim,
         why: !stillActive
           ? "The previous concern faded."
-          : cueChangedAim
-            ? "The new information changed which aim came first."
-            : "The other concern now carries more weight after fading and changes in attention.",
+          : link
+            ? "The director’s event put this concern first today."
+            : cueChangedAim
+              ? "The new information changed which aim came first."
+              : "The other concern now carries more weight after fading and changes in attention.",
       }
     : changed
       ? { kind: review ? "reconsider" : responseTo ? "respond" : "adapt", before: prior!.aim, why }

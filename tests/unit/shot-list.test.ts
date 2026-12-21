@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseShotList, SHOT_LIST_EXAMPLE } from "../../lib/storyboard/shot-list";
+import { parseShotList, previewShotList, SHOT_LIST_EXAMPLE } from "../../lib/storyboard/shot-list";
 import { sequenceTiming } from "../../lib/storyboard/shot";
 
 const scene = {
@@ -55,6 +55,32 @@ test("bad timing never gets corrected silently", () => {
   reject({ end: 0.22 }, /decimal/);
   reject({ end: "4" }, /seconds/);
   assert.equal(parseShotList(JSON.stringify({ title: scene.title, shots: [scene.shots[0]] })).ok, false);
+});
+
+test("short and long drafts preview unchanged, with the exact correction needed before saving", () => {
+  for (const [end, correction] of [[58.5, "Add 1.5 s"], [59.9, "Add 0.1 s"], [60.1, "Trim 0.1 s"], [62, "Trim 2 s"]] as const) {
+    const raw = JSON.stringify({ ...scene, shots: [scene.shots[0], { ...scene.shots[1], end }] });
+    const result = previewShotList(raw);
+    assert.equal(result.ok, false);
+    assert.equal(result.error, `${end} s total. ${correction} to reach 60 s before saving.`);
+    assert.equal(result.preview?.shots.length, 2);
+    assert.equal(result.preview?.shots[1].content.durationS, Math.round((end - 4) * 10) / 10);
+    assert.deepEqual(parseShotList(raw), { ok: false, error: result.error });
+  }
+});
+
+test("draft previews require valid, continuous shots, including after the one-minute mark", () => {
+  const late = { ...scene.shots[0], end: 60.1 };
+  for (const start of [60, 60.2, 60.11]) {
+    const raw = JSON.stringify({ ...scene, shots: [late, { ...scene.shots[1], start, end: 62 }] });
+    const result = previewShotList(raw);
+    assert.equal(result.ok, false);
+    assert.equal(result.preview, undefined);
+    assert.equal(parseShotList(raw).ok, false);
+  }
+  const invalid = previewShotList("{");
+  assert.equal(invalid.ok, false);
+  assert.equal(invalid.preview, undefined);
 });
 
 test("rejects unknown fields, duplicate IDs, bad types, unsupported sizes and truncated details", () => {

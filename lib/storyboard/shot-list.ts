@@ -21,7 +21,8 @@ export const SHOT_LIST_EXAMPLE = JSON.stringify({
 }, null, 2);
 
 type Frame = { content: ShotContent; notes: string };
-type Result = { ok: true; title: string; shots: Frame[] } | { ok: false; error: string };
+type Cut = { title: string; shots: Frame[] };
+type Result = ({ ok: true } & Cut) | { ok: false; error: string; preview?: Cut };
 type Fields = Record<string, unknown>;
 const keys = ["shotNumber", "start", "end", "title", "action", "cameraNotes", "dialogue", "sound", "notice", "characters", "location", "size", "notes"];
 const stamp = (time: number) => String(Math.floor(time)).padStart(2, "0") + (time % 1 ? "." + Math.round(time * 10) % 10 : "");
@@ -43,12 +44,13 @@ function field(obj: Fields, key: string, limit: number, required = false): strin
 }
 
 function time(value: unknown): number {
-  if (typeof value !== "number" || !(value >= 0 && value <= 60) || Math.round(value * 10) / 10 !== value)
-    throw new Error("Use seconds from 0 to 60 with at most one decimal place.");
+  // Allow an overlong draft to be previewed. Only an exact minute can be saved.
+  if (typeof value !== "number" || !(value >= 0 && value <= 600) || Math.round(value * 10) / 10 !== value)
+    throw new Error("Use nonnegative seconds with at most one decimal place. Previews support up to 600 seconds.");
   return value;
 }
 
-export function parseShotList(raw: string): Result {
+export function previewShotList(raw: string): Result {
   if (typeof raw !== "string" || !raw.trim()) return { ok: false, error: "Paste a shot list first." };
   if (raw.length > 150_000) return { ok: false, error: "Keep the shot list under 150,000 characters." };
   const text = raw.trim();
@@ -89,10 +91,20 @@ export function parseShotList(raw: string): Result {
       });
       shots.push({ content, notes: field(s, "notes", 4000) });
     }
-    if (next !== 60) throw new Error(`The cut ends at ${next} seconds. End the last shot at 60.`);
+    if (next !== 60) {
+      const difference = Math.abs(600 - Math.round(next * 10)) / 10;
+      const error = `${next} s total. ${next < 60 ? "Add" : "Trim"} ${difference} s to reach 60 s before saving.`;
+      return { ok: false, error, preview: { title, shots } };
+    }
     return { ok: true, title, shots };
   } catch (error) {
     if (error instanceof SyntaxError) return { ok: false, error: "Paste just the JSON shot list. Check for missing quotes, commas or brackets." };
     return { ok: false, error: (row ? `Shot ${row} · ` : "") + (error instanceof Error ? error.message : "Check the shot list.") };
   }
+}
+
+// Keep the local draft out of the server action's failure response.
+export function parseShotList(raw: string) {
+  const result = previewShotList(raw);
+  return result.ok ? result : { ok: false as const, error: result.error };
 }

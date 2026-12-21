@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectShell } from "@/lib/data";
 import { directorReadings } from "@/lib/rehearsal/consequence-page";
+import { READINGS } from "@/lib/rehearsal/director-beats";
 import { loadReview } from "./data";
 import { Lab } from "./lab";
 
@@ -36,10 +37,33 @@ export default async function Rehearsal({ params }: { params: Promise<{ projectI
         <Lab
           key={projectId + "-" + review.seed.day}
           seed={review.seed}
+          saved={review.saved?.current ?? null}
           project={projectId}
           pages={review.batches.map((b) => b.page)}
           readings={directorReadings(projectId, review.seed).map((j) => j.page)}
         />
+      )}
+      {!!review?.saved?.past.length && (
+        <details className="panel grid min-w-0 gap-3 p-5 text-sm">
+          <summary className="cursor-pointer font-medium">Director events from earlier rehearsals</summary>
+          <p className="help">Fiction · Recent opening days. These events stay outside the current run.</p>
+          {review.saved.past.map(set => (
+            <details key={set.start_day}>
+              <summary className="cursor-pointer">Rehearsal starting on Day {set.start_day}</summary>
+              {set.beats.map(b => (
+                <div key={b.id} className="my-3 break-words border-l-2 border-brand pl-3">
+                  <p>Day {b.day} · {b.text}</p>
+                  {b.actors.map(id => {
+                    const link = b.links?.find(l => l.actor === id);
+                    const actor = review.seed.actors.find(a => a.id === id);
+                    return <p className="help" key={id}>{actor?.name ?? "Former cast member"} · {link
+                      ? [READINGS[link.reading], link.detail].filter(Boolean).join(" · ") : "General pressure"}</p>;
+                  })}
+                </div>
+              ))}
+            </details>
+          ))}
+        </details>
       )}
     </div>
   );

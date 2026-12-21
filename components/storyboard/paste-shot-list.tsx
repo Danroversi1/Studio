@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { importShotList } from "@/app/projects/[projectId]/storyboard-actions";
-import { parseShotList, SHOT_LIST_EXAMPLE } from "@/lib/storyboard/shot-list";
+import { previewShotList, SHOT_LIST_EXAMPLE } from "@/lib/storyboard/shot-list";
 
 export function PasteShotList({ projectId, existing }: {
   projectId: string; existing: { id: string; title: string }[];
@@ -13,7 +13,8 @@ export function PasteShotList({ projectId, existing }: {
   const [raw, setRaw] = useState("");
   const [error, setError] = useState("");
   const [busy, start] = useTransition();
-  const list = parseShotList(raw);
+  const list = previewShotList(raw);
+  const preview = list.ok ? list : list.preview;
   const base = `/projects/${projectId}/storyboards`;
   const duplicate = list.ok && existing.find((s) => s.title.trim().toLowerCase() === list.title.toLowerCase());
 
@@ -52,16 +53,17 @@ export function PasteShotList({ projectId, existing }: {
           spellCheck={false} readOnly={busy} value={raw} onChange={(e) => { setRaw(e.target.value); setError(""); }} />
       </label>
       <div aria-live="polite" className="text-sm">
-        {!list.ok && raw.trim() && <p className="text-danger">{list.error}</p>}
+        {!list.ok && raw.trim() && <p className={preview ? "text-ember" : "text-danger"}>{list.error}</p>}
+        {!list.ok && preview && <p className="font-semibold">{preview.title} · Preview only</p>}
         {list.ok && <p className="font-semibold">{list.title} · {list.shots.length} proposed {list.shots.length === 1 ? "shot" : "shots"} · 60 s</p>}
         {duplicate && <p className="mt-1 text-danger">
           That title is in use. <Link className="underline" href={`${base}/${duplicate.id}`}>Open the existing board</Link> or rename this cut in the JSON.
         </p>}
         {error && <p className="text-danger">{error}</p>}
       </div>
-      {list.ok && (
+      {preview && (
         <ol className="max-h-96 overflow-y-auto border-y border-line" aria-label="Proposed shots">
-          {list.shots.map(({ content: c, notes }) => (
+          {preview.shots.map(({ content: c, notes }) => (
             <li key={c.shotNumber} className="grid gap-2 border-b border-line py-3 text-sm break-words last:border-0 sm:grid-cols-[7rem_minmax(0,1fr)]">
               <p className="font-mono text-xs">{c.shotNumber} · {c.durationS} s</p>
               <div className="flex flex-col gap-1 whitespace-pre-wrap">

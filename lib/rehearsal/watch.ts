@@ -1,4 +1,5 @@
 import { actions } from "./drama";
+import { privateReading } from "./director-beats";
 import type { Inference, Run, Seed, Step } from "./types";
 
 const key = (day: number, actor: string) => JSON.stringify([day, actor]);
@@ -103,7 +104,7 @@ function project(seed: Seed, path: Run) {
     result.set(id, {
       day: s.day, actor: s.actor, name: person.name, action, reason, aim: s.goal?.aim,
       task: decision ? undefined : s.goal?.task, before, stress: s.stress, happiness: s.happiness,
-      crossing: s.crossing, events, important, ratings, lessons, learned, differences: [],
+      crossing: s.crossing, events, important, ratings, lessons, learned, reading: privateReading(s), differences: [],
       encounters: readings.map(r => name(r.target)).sort(),
     });
   }
@@ -115,6 +116,8 @@ function project(seed: Seed, path: Run) {
 function compare(row: WatchMoment, base: WatchMoment) {
   const lines = row.differences;
   if (row.action !== base.action) lines.push(base.action);
+  if (row.reading.length && row.task !== base.task && base.task) lines.push("Plan · " + base.task);
+  if (row.reading.length && row.reason !== base.reason && base.reason) lines.push("Why · " + base.reason);
   if (row.aim !== base.aim) lines.push(base.aim ? "Aim · " + base.aim : "No active aim.");
   if (row.crossing !== base.crossing)
     lines.push(base.crossing ? "Crossed the breaking point." : "No crossing.");
@@ -158,6 +161,7 @@ export type WatchMoment = {
   happiness: number;
   crossing: boolean;
   events: NonNullable<Step["directorBeats"]>;
+  reading: string[];
   important: boolean;
   ratings: { partner: string; name: string; before: number; after: number }[];
   lessons: string[];

@@ -5,6 +5,8 @@ import { perspectivesAt, predictions, startingMemory } from "@/lib/characters/pe
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { reviewBatches, type ReportPair } from "@/lib/rehearsal/judge-batches";
 import { makeSeed, type Raw } from "@/lib/rehearsal/sources";
+import type { SavedBeats } from "@/lib/rehearsal/director-beats";
+import { supabaseServer } from "@/lib/supabase/server";
 import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
 import type { Region } from "@/lib/society/sources";
 import { loadBriefingInputs, pages } from "../data";
@@ -227,9 +229,23 @@ export async function loadSeed(project: string, inspect?: (pair: ReportPair) => 
   };
 }
 
-// The page sends the browser counts and fingerprints, never this private input.
+// Never attach hypothetical inputs to the seed used by other features or by
+// the comparison run. Only the director rehearsal page loads this collection.
+async function savedBeats(project: string, day: number) {
+  const db = await supabaseServer();
+  const { data, error } = await db.from("rehearsal_beats").select("start_day,version,beats")
+    .eq("project_id", project).lte("start_day", day).order("start_day", { ascending: false }).limit(11);
+  if (error || !data) throw Error("Rehearsal events unavailable");
+  const sets = data as (SavedBeats & { start_day: number })[];
+  return {
+    current: sets.find(s => s.start_day === day) ?? { version: 0, beats: [] },
+    past: sets.filter(s => s.start_day < day && s.beats.length).slice(0, 10),
+  };
+}
+
 export async function loadReview(project: string) {
   const pairs: ReportPair[] = [];
   const seed = await loadSeed(project, (pair) => pairs.push(pair));
-  return { seed, batches: reviewBatches(project, seed.day, pairs) };
+  const saved = await savedBeats(project, seed.day).catch(() => null);
+  return { seed, saved, batches: reviewBatches(project, seed.day, pairs) };
 }

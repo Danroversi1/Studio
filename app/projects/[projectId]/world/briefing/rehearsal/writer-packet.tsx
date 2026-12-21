@@ -4,8 +4,9 @@ import { useRef, useState, useTransition } from "react";
 import { findings, writerPacket, type Path, type Rehearsal, type References } from "@/lib/rehearsal/writer-packet";
 import { loadWriterReferences } from "./writer-actions";
 
-export function WriterPacket({ projectId, path, rehearsal }: {
+export function WriterPacket({ projectId, path, rehearsal, beatVersion }: {
   projectId: string;
+  beatVersion: number;
   path?: Path;
   rehearsal: Rehearsal;
 }) {
@@ -26,7 +27,7 @@ export function WriterPacket({ projectId, path, rehearsal }: {
     setCopied("");
     start(async () => {
       try {
-        const result = await loadWriterReferences(projectId, rehearsal.seed.day);
+        const result = await loadWriterReferences(projectId, rehearsal.seed.day, beatVersion);
         if ("error" in result) return setFailure({ path: choice, error: result.error });
         setNumber(String(result.refs.next));
         setLoaded({ path: choice, refs: result.refs });

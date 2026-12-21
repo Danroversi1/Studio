@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { enact } from "../../lib/rehearsal/aftermath";
-import { directedPaths, impact, validateBeats, type DirectorBeat } from "../../lib/rehearsal/director-beats";
+import { directedPaths, impact, playableBeats, validateBeats, type DirectorBeat, type BeatLink } from "../../lib/rehearsal/director-beats";
 import type { Actor, Seed } from "../../lib/rehearsal/types";
 import { watchTimeline } from "../../lib/rehearsal/watch";
 import { findings } from "../../lib/rehearsal/writer-packet";
@@ -99,4 +99,84 @@ test("A reaction in an existing relationship carries only the observer’s actua
   assert.match(packet, /Lee expected Sam/);
   assert.doesNotMatch(packet, /Sam expected Lee|Sam · private perspective|Max/);
   assert.equal(packet.match(/Lee · private perspective/g)?.length, 1);
+});
+
+test("Same event and impact, two private readings, different decisions and no invented evidence", () => {
+  const seed = sample();
+  for (const actor of seed.actors) actor.threshold = 65;
+  Object.assign(seed.actors[0].concerns[0], { stake: "I missed a fault.", commitment: "Report errors, even my own." });
+  Object.assign(seed.actors[1].concerns[0], { kind: "Aspiration", title: "Deliver before the competitor",
+    stake: "The contract", commitment: "Finish the job on time." });
+  const control = rehearse(seed);
+  const input: DirectorBeat = {
+    ...beat, actors: ["Lee", "Sam"], links: [
+      { actor: "Lee", concern: "Lee", reading: "responsibility", detail: "I signed the checklist." },
+      { actor: "Sam", concern: "Sam", reading: "threat", detail: "The client will walk." },
+    ],
+  };
+  const saved = structuredClone(input);
+  seed.directorBeats = [input];
+  const run = rehearse(seed);
+  const [lee, sam] = ["Lee", "Sam"].map(id => run.steps.find(s => s.day === 2 && s.actor === id)!);
+  assert.equal(lee.goal?.tactic, "verify");
+  assert.equal(sam.goal?.tactic, "press");
+  assert.notEqual(lee.happiness, sam.happiness);
+  assert.match(lee.response, /tower goes dark/);
+  assert.doesNotMatch(JSON.stringify(lee), /The client will walk|The contract/);
+  assert.doesNotMatch(JSON.stringify(sam), /I signed the checklist|I missed a fault/);
+  for (const step of [lee, sam]) {
+    assert.equal(step.cue, undefined);
+    assert.equal(step.recalled, undefined);
+    assert.equal(step.inbox, undefined);
+  }
+  const rows = watchTimeline(seed, run, control)[1].rows;
+  assert.match(rows.find(r => r.actor === "Lee")!.reading.join(" "), /Personal responsibility.*signed the checklist.*I missed a fault.*Report errors/);
+  assert.match(rows.find(r => r.actor === "Sam")!.reading.join(" "), /Threat.*The client will walk.*The contract/);
+  assert.deepEqual(rows.find(r => r.actor === "Max")!.reading, []);
+  const packet = findings({ seed, run, withoutEvents: control, sources: "both", plans: [],
+    learning: true, backfill: false }, directedPaths(run, seed)[0]);
+  assert.match(packet, /Personal responsibility.*I signed the checklist/);
+  assert.match(packet, /Threat.*The client will walk/);
+  assert.match(packet, /Commitment · Report errors, even my own/);
+  assert.doesNotMatch(packet, /Max|Report ·/);
+  assert.deepEqual(input, saved);
+  assert.deepEqual(rehearse({ ...seed, directorBeats: JSON.parse(JSON.stringify([input])) }), run);
+});
+
+test("The director places one stake in focus on its day. Next day uses ordinary competition and fading attention.", () => {
+  const seed = sample(), sam = seed.actors[1];
+  sam.concerns.push({ ...sam.concerns[0], kind: "Aspiration", title: "Win the client", id: "contract", intensity: 75 });
+  const base = rehearse(seed);
+  const result = (reading: BeatLink["reading"]) => rehearse({ ...seed, directorBeats: [
+    { ...beat, actors: ["Sam"], links: [{ actor: "Sam", concern: "contract", reading }] },
+  ] });
+  const threat = result("threat");
+  const goals = (path: typeof threat) => path.steps.filter(s => s.actor === "Sam").map(s => s.goal!);
+  assert.deepEqual(goals(threat)[0], goals(base)[0]);
+  assert.equal(goals(base)[1].concern, "Sam");
+  assert.equal(goals(threat)[1].concern, "contract");
+  assert.equal(goals(threat)[1].tactic, "press");
+  assert.equal(goals(result("doubt"))[1].tactic, "consult");
+  assert.equal(goals(result("responsibility"))[1].tactic, "verify");
+  assert.equal(goals(threat)[2].concern, "contract");
+  assert.equal(goals(threat)[15].concern, "Sam");
+  assert.ok(result("opportunity").steps.find(s => s.day === 2 && s.actor === "Sam")!.happiness > 0);
+  sam.threshold = 20;
+  assert.equal(goals(result("threat"))[1].tactic, "pause");
+});
+
+test("A removed, unavailable, faded or mismatched tag cannot silently turn into general pressure", () => {
+  const seed = sample();
+  const link: BeatLink = { actor: "Lee", concern: "Lee", reading: "threat" };
+  for (const links of [[{ ...link, actor: "Sam" }], [{ ...link, concern: "Max" }], [link, link],
+    [{ ...link, reading: "toString" }], [{ ...link, detail: " ".repeat(2) }], [{ ...link, detail: "x".repeat(161) }]]) {
+    assert.throws(() => rehearse({ ...seed, directorBeats: [{ ...beat, links: links as BeatLink[] }] }));
+  }
+  seed.actors[0].concerns[0].fade = 10;
+  const saved = [{ ...beat, day: 9, links: [link] }, { ...beat, id: "other", actors: ["Sam"] }];
+  const copy = structuredClone(saved);
+  assert.deepEqual(playableBeats(seed, saved), [saved[1]]);
+  seed.actors[0].concerns = [];
+  assert.deepEqual(playableBeats(seed, saved), [saved[1]]);
+  assert.deepEqual(saved, copy);
 });

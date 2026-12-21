@@ -7,16 +7,21 @@ type Result = { refs: References } | { error: string };
 
 // The rehearsal is director-only. Resolve every entity and board here, under
 // the signed-in user's RLS policies. Never accept a caller's list of IDs.
-export async function loadWriterReferences(project: string, day: number): Promise<Result> {
-  const changed = { error: "Access or the open day changed. Reload the rehearsal." };
-  if (typeof project !== "string" || !Number.isSafeInteger(day) || day < 1) return changed;
+export async function loadWriterReferences(project: string, day: number, beatVersion: number): Promise<Result> {
+  const changed = { error: "Access, the open day or director events changed. Reload the rehearsal." };
+  if (typeof project !== "string" || !Number.isSafeInteger(day) || day < 1 ||
+      !Number.isSafeInteger(beatVersion) || beatVersion < 0) return changed;
   try {
     const db = await supabaseServer();
     async function current() {
       const { data, error } = await db.rpc("my_project_capabilities", { p_project: project });
       if (error || !data?.member || !data.can_review || !data.can_approve_canonical) return false;
-      const clock = await db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle();
-      return !clock.error && (clock.data?.clock_day ?? 0) + 1 === day;
+      const [clock, beats] = await Promise.all([
+        db.from("sim_settings").select("clock_day").eq("project_id", project).maybeSingle(),
+        db.from("rehearsal_beats").select("version").eq("project_id", project).eq("start_day", day).maybeSingle(),
+      ]);
+      return !clock.error && (clock.data?.clock_day ?? 0) + 1 === day &&
+        !beats.error && (beats.data?.version ?? 0) === beatVersion;
     }
     if (!(await current())) return changed;
     async function latest(kind: "story" | "screenplay") {

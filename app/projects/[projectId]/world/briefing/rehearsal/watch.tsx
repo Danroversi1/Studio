@@ -23,7 +23,12 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
         </span>
       </summary>
       <div className="mt-2 grid gap-2 pl-4 text-sm text-soft">
-        {row.aim && <p><strong>At stake</strong> · {row.aim}</p>}
+        {row.reading.length > 0 ? (
+          <div className="grid gap-1 border-l-2 border-brand pl-3">
+            <p className="eyebrow">{row.name} · private interpretation</p>
+            {row.reading.map((line, i) => <p key={i}>{line}</p>)}
+          </div>
+        ) : row.aim && <p><strong>At stake</strong> · {row.aim}</p>}
         {row.task && <p>{row.task}</p>}
         {row.reason && <p><strong>Why</strong> · {row.reason}</p>}
         {row.encounters.length > 0 && <p>Encounter with {row.encounters.join(", ")}</p>}

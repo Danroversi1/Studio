@@ -3,6 +3,7 @@ import { cleanShot } from "../storyboard/shot";
 import type { storyChoices } from "./choices";
 import { INTENSITY_LABEL } from "../sim/rules";
 import { actions } from "./drama";
+import { privateReading } from "./director-beats";
 import { witnessedRequests } from "./retest-schedule";
 import type { Experiment, Inference, Run, Seed, Step } from "./types";
 
@@ -70,6 +71,7 @@ function state(step: Step, name: string) {
   const { goal, recalled, cue, turn, survey } = step;
   return [
     name + " · private perspective · stress " + step.stress + " · happiness " + step.happiness,
+    ...privateReading(step),
     step.through && "Evidence through " + step.through,
     ...[step.dispatch, step.answer, step.nextMove].flatMap(m => m ? [m.text + " " + m.why] : []),
     goal && [goal.kind, goal.aim, goal.task, goal.why, "Next move · " + actions[goal.tactic]].join(" · "),
@@ -89,7 +91,7 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
   const described = new Set<string>();
   const lines: (string | false | undefined)[] = [
     "Chosen path · day " + path.day + " · " + path.question,
-    "Temporary rehearsal from day " + seed.day + " · sources " + sources,
+    "Rehearsal starting on day " + seed.day + " · sources " + sources,
     "Direct lab learning " + (learning ? "on" : "off") + " · exchange memory " + (seed.relationshipLearning ? "on" : "off"),
     backfill && ["both", "Market"].includes(sources) && "Hindsight on. Later market imports are hypothetical.",
     ...path.stakes.map((s) => s.name + " · " + s.kind + " · " + s.aim),
@@ -103,7 +105,8 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
   };
   if (seed.directorBeats?.length) {
     lines.push("\nDirector beats · fictional. Only the named people experience each event on its stated day.",
-      "Pressure is assigned by the director. Treat a later event as future direction until its day.");
+      "The director supplies the impact and each private reading. Treat those readings as hypotheses. " +
+      "Keep them separate from evidence and earned lessons. A later event is future direction until its day.");
     for (const beat of seed.directorBeats) {
       lines.push("Day " + beat.day + " · " + INTENSITY_LABEL[beat.intensity] + " · " + beat.text);
       for (const actor of beat.actors) {
