@@ -1,10 +1,12 @@
 // Offline, local estimates. Keep observations and interpretations separate.
 // No text or private state from a correspondent is used to infer their motive.
+import type { GradedSample } from "./graded-sample";
+import { interpretDraw, priorPressure, readingOdds, supportBefore, type Estimate } from "./graded-demand";
 import { viewBefore } from "./exchange-memory";
 import { alertness } from "./silence";
 import type { Actor, Run, Step } from "./types";
 
-export type DemandStudy = { personal: boolean; fade: boolean; repair: boolean };
+export type DemandStudy = { personal: boolean; fade: boolean; repair: boolean; graded?: GradedSample };
 type Reading = "doubted" | "needed" | "open" | "uniform";
 export type Reception = {
   day: number;
@@ -13,7 +15,7 @@ export type Reception = {
   alert: number;
   trust: number | null;
 } & (
-  | { kind: "demand"; reading: Reading; reason: string }
+  | { kind: "demand"; reading: Reading; reason: string; estimate?: Estimate }
   | { kind: "gentle" | "ack"; originalDay: number; accepted: boolean }
 );
 
@@ -56,9 +58,16 @@ function interpret(
   day: number,
   trust: number | null,
   alert: number,
+  request: string,
   study: DemandStudy,
-): { reading: Reading; reason: string } {
+): { reading: Reading; reason: string; estimate?: Estimate } {
   if (!study.personal) return { reading: "uniform", reason: "Uniform pressure control." };
+  if (study.graded) {
+    const { example, asked } = supportBefore(path, reader, partner, day);
+    const repeated = priorPressure(path, reader, partner, day, study.fade);
+    const odds = readingOdds(alert, repeated, trust, example || asked.size >= 2);
+    return interpretDraw({ ...odds, draw: study.graded.reading(reader, partner, request) });
+  }
   if (alert >= 0.75)
     return { reading: "doubted", reason: "At this level of strain the demand feels like doubt." };
   if (trust !== null && trust < 50)
@@ -66,21 +75,7 @@ function interpret(
   if (demandEffect(path, reader, partner, day, study) < 0)
     return { reading: "doubted", reason: "An earlier demand still weighs on me." };
   if (alert < 0.4) {
-    const asked = new Set(
-      path.scenes
-        .filter(
-          (s) =>
-            s.day < day &&
-            s.readings.some((r) => r.observer === reader && r.target === partner && r.observed === "consult"),
-        )
-        .map((s) => s.day),
-    );
-    const example = path.steps.some(
-      (s) =>
-        s.actor === reader &&
-        s.day < day &&
-        s.viewChanges?.some((c) => c.kind === "example" && c.partner === partner && c.day === s.day),
-    );
+    const { example, asked } = supportBefore(path, reader, partner, day);
     if ((trust !== null && trust >= 60) || example || asked.size >= 2)
       return {
         reading: "needed",
@@ -125,7 +120,7 @@ export function recordDemand(person: Actor, path: Run, today: Step, study: Deman
     )
       continue;
     const entry = observation(from, request);
-    add({ ...entry, kind: "demand", ...interpret(path, actor, from, day, entry.trust, alert, study) });
+    add({ ...entry, kind: "demand", ...interpret(path, actor, from, day, entry.trust, alert, request, study) });
   }
   if (!study.repair) return;
   for (const item of [...(today.notices ?? []), ...(today.feedback ?? [])]) {

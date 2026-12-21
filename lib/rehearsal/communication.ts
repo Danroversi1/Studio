@@ -61,7 +61,8 @@ export function communicationDecision(path: Run, reader: Check, calendar: string
     ? demandEffect(path, actor, sender, reader.day, study.response, request)
     : -Number(demandDay !== null);
   const slots = baseSlots + (study.applyPressure ? adjustment : 0);
-  const draw = fraction(calendar, request, sender, actor);
+  const draw =
+    study.response?.graded?.update(actor, sender, request) ?? fraction(calendar, request, sender, actor);
   const communication: CommunicationTrace = { habit, demandDay, baseSlots, slots, draw };
   // No urgency votes. Keep this trace on the reader's private decision.
   return { send: draw < slots / 6, basis: [], communication };
