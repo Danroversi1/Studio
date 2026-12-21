@@ -1,5 +1,6 @@
 import type { ExchangeLog } from "./aftermath";
 import { chooseUpdate, type UpdateExperiment } from "./acknowledgment";
+import { communicationDecision } from "./communication";
 import { secondExample } from "./second-example";
 import { selectContact } from "./contacts";
 import { decisionBook, type DecisionFact } from "./decision";
@@ -257,9 +258,17 @@ export function followRetests(
           step.answer = answer;
           // Offline experiment only. A lost message changes delivery, never
           // the reader's choice. No private rationale crosses the boundary.
-          if (options.updates && answer.kind === "hold")
-            answer.update = chooseUpdate(path, step, item.fact.concern);
-          const acknowledge = options.updates === "voluntary" && answer.update?.send;
+          const study = options.updates;
+          if (study && answer.kind === "hold") {
+            const choice =
+              typeof study === "object"
+                ? communicationDecision(path, step, calendar, study)
+                : chooseUpdate(path, step, item.fact.concern);
+            if (choice) answer.update = choice;
+          }
+          const lost =
+            study === "lost" || (typeof study === "object" && study.lostRequest === answer.request);
+          const acknowledge = answer.update?.send && !lost;
           if ((answer.kind === "ask" || acknowledge) && day < last) {
             const address = key(answer.sender, day + 1);
             const bag = feedback.get(address) ?? [];

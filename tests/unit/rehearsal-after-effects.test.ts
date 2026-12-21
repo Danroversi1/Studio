@@ -1,3 +1,4 @@
+import { communicationOpening, communicationHistory } from "../../lib/rehearsal/communication-trial";
 import { chooseUpdate } from "../../lib/rehearsal/acknowledgment";
 import { checkBeforeDelivery } from "../../lib/rehearsal/acknowledgment-trial";
 import { bindWait } from "../../lib/rehearsal/self-model";
@@ -914,4 +915,76 @@ test("An acknowledgment leaves an earlier reaction intact and relieves only the 
   assert.ok(live.steps.some((s) => s.notices && s.day === reply.day));
   assert.ok(live.steps.every((s) => !s.viewChanges?.some((c) => c.kind === "waiting")));
   assert.ok(lost.steps.some((s) => s.viewChanges?.some((c) => c.kind === "waiting")));
+});
+
+test("Trial trust is a one-way copy, without respect or a rewrite of existing views", () => {
+  const seed = fixture();
+  seed.actors.push({ ...structuredClone(seed.actors[1]), id: "third" });
+  const setup = {
+    sender: 0,
+    contacts: [
+      { person: 1, trust: 81, habit: "check_first" as const },
+      { person: 2, trust: 66, habit: "update_early" as const },
+    ],
+  };
+  const { rated, habits } = communicationOpening(seed, "reader", setup);
+  assert.deepEqual(rated.actors[0].views, [
+    { partner: "partner", trust: 81 },
+    { partner: "third", trust: 66 },
+  ]);
+  assert.deepEqual(rated.actors.slice(1), seed.actors.slice(1));
+  assert.equal(habits.get("third"), "update_early");
+  assert.deepEqual(seed.actors[0].views, []);
+  assert.throws(() => communicationOpening(rated, "reader", setup));
+  assert.throws(() => communicationOpening(seed, "third", setup));
+  for (const bad of [
+    { person: 0 },
+    { person: 1 },
+    { person: 3 },
+    { trust: -1 },
+    { trust: 101 },
+    { trust: 0.5 },
+  ]) {
+    const edited = structuredClone(setup);
+    Object.assign(edited.contacts[1], bad);
+    assert.throws(() => communicationOpening(seed, "reader", edited));
+  }
+});
+
+test("A communication study preserves the decision to help and never sends its private trace", () => {
+  const seed = { ...fixture(), relationshipLearning: true, emotionalFeedback: true, interpretSilence: true };
+  const original = enact(seed).path;
+  const reader = original.steps.find((s) => s.answer)!;
+  const request = reader.answer!.request;
+  const unknown = enact(seed, { updates: { habits: new Map(), applyPressure: true } });
+  assert.deepEqual(unknown.path, original);
+  const updates = { habits: new Map([[reader.actor, "update_early" as const]]), applyPressure: true };
+  const normal = enact(seed, { updates }).path;
+  const lost = enact(seed, { updates: { ...updates, lostRequest: request } }).path;
+  const answer = normal.steps.find((s) => s.answer)!.answer!;
+  assert.ok(answer.update?.communication);
+  assert.equal(answer.kind, "hold");
+  assert.deepEqual(answer, lost.steps.find((s) => s.answer)?.answer);
+  assert.equal(
+    communicationHistory(original, reader.actor, request),
+    communicationHistory(lost, reader.actor, request),
+  );
+  assert.equal(
+    communicationHistory(original, reader.actor, request, reader.day),
+    communicationHistory(normal, reader.actor, request, reader.day),
+  );
+  assert.equal(
+    normal.steps.some((s) => s.feedback),
+    answer.update.send,
+  );
+  assert.ok(!lost.steps.some((s) => s.feedback));
+  const other = structuredClone(lost);
+  other.steps.find((s) => s.answer)!.answer!.text = "Changed decision";
+  assert.notEqual(
+    communicationHistory(lost, reader.actor, request),
+    communicationHistory(other, reader.actor, request),
+  );
+  for (const s of normal.steps.filter((s) => s.actor !== reader.actor)) {
+    assert.doesNotMatch(JSON.stringify(s), /update_early|baseSlots|demandDay/);
+  }
 });
