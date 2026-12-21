@@ -69,3 +69,12 @@ test("Reject unordered or fabricated days, hidden settings, active markup and un
   assert.throws(() => parseTrialPlayback(JSON.stringify(sample).replace('{"format"', '{"__proto__":{},"format"'),
     "film", actors));
 });
+
+test("A 30-day rehearsal preserves its own cutoff in every path", () => {
+  const short = { ...primary, lines: [line, { ...end, day: 30 }] };
+  const file = { ...sample, days: 30, stories: [short] };
+  assert.deepEqual(parse(file), file);
+  for (const days of [29, 31, 49, "30"]) reject({ ...file, days });
+  reject({ days: 30 });
+  reject({ ...file, stories: [short, { ...short, kind: "control", lines: [{ ...end, day: 31 }] }] });
+});

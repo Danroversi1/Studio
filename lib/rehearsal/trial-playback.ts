@@ -11,7 +11,7 @@ export type TrialPlayback = {
   format: "studio-playback-v1";
   project?: string;
   title: string;
-  days: 50;
+  days: 30 | 50;
   stories: PlaybackStory[];
   metrics?: { label: string; value: number }[];
 };
@@ -50,7 +50,9 @@ export function parseTrialPlayback(
     throw Error("Choose a valid JSON playback file.");
   }
   fields(input, ["format", "project", "days", "title", "stories", "metrics"]);
-  requireShape(input.format === "studio-playback-v1" && input.days === 50 && project.trim());
+  const days = input.days;
+  requireShape(input.format === "studio-playback-v1" && project.trim());
+  requireShape(days === 30 || days === 50);
   requireShape(input.project === undefined || input.project === project);
   const cast = new Set(actors.map(a => a.id));
   const seen = new Set<string>();
@@ -66,7 +68,7 @@ export function parseTrialPlayback(
       requireShape(cast.has(actor));
       seen.add(actor);
       const day = line.day;
-      requireShape(typeof day === "number" && Number.isSafeInteger(day) && day >= previous && day <= 50);
+      requireShape(typeof day === "number" && Number.isSafeInteger(day) && day >= previous && day <= days);
       previous = day;
       return {
         actor, day, title: plain(line.title), text: plain(line.text, 800),
@@ -84,7 +86,7 @@ export function parseTrialPlayback(
     return { label: plain(row.label), value };
   });
   return {
-    format: input.format, days: input.days, title: plain(input.title), stories,
+    format: input.format, days, title: plain(input.title), stories,
     ...(input.project === undefined ? {} : { project }),
     ...(metrics ? { metrics } : {}),
   };
