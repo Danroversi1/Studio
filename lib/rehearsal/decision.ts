@@ -12,7 +12,7 @@ import {
   type Values,
 } from "./learning";
 import { retestCalendar } from "./retest-schedule";
-import type { RetestCase, RetestRequest } from "./retests";
+import { pairedEdition, type RetestCase, type RetestRequest } from "./retests";
 import type { Actor, Run, Seed, Step } from "./types";
 
 // An offline review supplies dated inputs, never the action to perform.
@@ -112,7 +112,8 @@ export function rankExchange(
   };
 }
 
-export function decisionBook(seed: Seed, learning: boolean) {
+export function decisionBook(seed: Seed, learning: boolean, paired?: number) {
+  const second = paired === undefined ? undefined : pairedEdition(paired);
   const histories = new Map<string, History>();
   const seen = new Set<string>();
   const updates: ExchangeUpdate[] = [];
@@ -356,7 +357,11 @@ export function decisionBook(seed: Seed, learning: boolean) {
     if (answer || revisit) delete values.conceal;
     const route: Route = answer ? "reader" : outside ? "outside" : "private";
     const { lessons } = state(row, route, step.day - 1);
-    const choice = probe(p, row.seed, values, lessons);
+    // Pair the second decision's exploration, tie and lapse draws without
+    // reseeding the world, first incident or unrelated decisions.
+    const drawSeed =
+      second !== undefined && second === fact.subject ? JSON.stringify([row.seed, second]) : row.seed;
+    const choice = probe(p, drawSeed, values, lessons);
     // Only original exchange choices have a consequence trail. Do not
     // reroll a reminder or layer a slip on top of deliberate exploration.
     const person = !revisit ? seed.actors.find((a) => a.id === step.actor) : undefined;
@@ -368,7 +373,7 @@ export function decisionBook(seed: Seed, learning: boolean) {
       person && seed.emotionalFeedback === true
         ? stressMistake(
             ranked,
-            seed.mistakeSeed ?? row.seed,
+            seed.mistakeSeed ?? drawSeed,
             step.stress,
             person.restStress,
             person.threshold,
@@ -424,7 +429,7 @@ export function decisionBook(seed: Seed, learning: boolean) {
       values: choice.after,
       route,
       situation: row.situation,
-      seed: row.seed,
+      seed: drawSeed,
     };
   }
   function atReceipt(path: Run, fact: DecisionFact, pick: Pick, day: number) {

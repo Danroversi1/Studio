@@ -135,6 +135,9 @@ function Readings({ project, pages }: Props) {
                   <>
                     <div className="grid gap-1 bg-accent-soft p-3">
                       {result.feeling && <p className="mb-2 font-medium">“{result.feeling}”</p>}
+                      {result.expectation && (
+                        <p className="mb-2">Private expectation · {result.expectation}</p>
+                      )}
                       <p className="eyebrow">
                         {result.timing ? "Tentative belief from timing alone" : "Possible belief"}
                       </p>

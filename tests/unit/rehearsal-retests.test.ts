@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { retests, type RetestRequest } from "../../lib/rehearsal/retests";
+import { pairedVerdict } from "../../lib/rehearsal/paired-findings";
+import { retests, pairedEdition, type RetestRequest } from "../../lib/rehearsal/retests";
 
 const request: RetestRequest = { id: "first", actor: "A", subject: "s0", day: 1 };
 
@@ -106,4 +107,53 @@ test("Request identities and the rehearsal window must be unambiguous", () => {
     assert.throws(() => retests("example", start, []));
   assert.throws(() => retests("", 1, []));
   assert.throws(() => retests("example", 1, null!));
+});
+
+test("A reserved second pair changes only its logistics. The evidence draw and request boundary survive", () => {
+  for (const n of [-1, 10, 1.5, NaN]) assert.throws(() => pairedEdition(n));
+  const results = new Set<string>();
+  for (let i = 0; i < 10; i++) {
+    const second = { ...request, subject: pairedEdition(i), day: 22, id: "later" };
+    const late = { ...second, actor: "B", id: "last", day: 30 };
+    assert.deepEqual(retests("world", 1, [], i), []);
+    assert.deepEqual(retests("world", 1, [request], i), retests("world", 1, [request]));
+    const [original, booked] = retests("world", 1, [second, late, request], i);
+    const [normal, natural] = retests("world", 1, [second, late, request]);
+    assert.deepEqual(original, normal);
+    if (["consistent", "different"].includes(natural.status)) assert.equal(booked.status, natural.status);
+    results.add(booked.status);
+    assert.equal(booked.resolvedDay, 24);
+    assert.deepEqual(
+      booked.deliveries.map((x) => [x.actor, x.day]),
+      [["A", 24]],
+    );
+    assert.equal(retests("world", 1, [{ ...second, day: 29 }], i)[0].status, "pending");
+    assert.equal(retests("world", 1, [{ ...second, day: 1 }], i)[0].resolvedDay, 23);
+  }
+  assert.deepEqual(results, new Set(["consistent", "different"]));
+});
+
+test("A different private score never counts as a switch and missing opportunities stay inconclusive", () => {
+  const baseline = {
+    status: "consistent",
+    match: "same",
+    day: 25,
+    kind: "share",
+    recipient: "a",
+    delivered: 26,
+    response: "hold",
+    context: undefined,
+  } as const;
+  assert.equal(pairedVerdict(baseline, { ...baseline, recipient: "b" }), "changed recipient");
+  assert.equal(pairedVerdict(baseline, { ...baseline, kind: "wait", recipient: null }), "wait");
+  assert.equal(pairedVerdict(baseline, { ...baseline, kind: "withhold", recipient: null }), "changed action");
+  assert.equal(
+    pairedVerdict(baseline, {
+      ...baseline,
+      context: { day: 10, delta: -0.04, before: "verify", after: "verify" },
+    }),
+    "unchanged",
+  );
+  assert.equal(pairedVerdict(baseline, { ...baseline, match: "mismatch", recipient: "b" }), "inconclusive");
+  assert.equal(pairedVerdict({ status: "pending", reason: "no delivery" }, baseline), "inconclusive");
 });

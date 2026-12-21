@@ -201,3 +201,39 @@ test("Prior experience can displace the original first choice but cannot invent 
   path.scenes = path.scenes.filter((s) => s.right === original.id);
   assert.equal(selectContact(path, request, trusted, "seed", 5)?.cautious, true);
 });
+
+test("Any outstanding cost breaks an unrated tie. The size matters across a known two-point gap", () => {
+  const path = world();
+  const lead = pick(path)!.id;
+  const other = lead === "one" ? "two" : "one";
+  const prior = source("sender", 4);
+  path.steps.push(prior);
+  function choice(gap: number | null, waitCost: number) {
+    const trust = gap == null ? null : 60 + gap;
+    const p = person(
+      "sender",
+      trust == null
+        ? []
+        : [
+            { partner: lead, trust },
+            { partner: other, trust: 60 },
+          ],
+    );
+    prior.viewChanges = [
+      {
+        day: 4,
+        partner: lead,
+        kind: "waiting",
+        request: "older",
+        why: "Private",
+        view: { waiting: 1, prompt: 0, late: 0, pressure: 0, respect: null, trust, waitCost },
+      },
+    ];
+    return selectContact(path, request, p, "world", 5)?.id;
+  }
+  assert.equal(choice(null, 0), lead);
+  for (const n of [1, 2, 4]) assert.equal(choice(null, n), other);
+  assert.equal(choice(2, 1), lead);
+  assert.equal(choice(2, 4), other);
+  assert.equal(choice(5, 4), lead);
+});

@@ -8,6 +8,7 @@ import { viewBefore } from "./exchange-memory";
 import { replayExchange, reviewedExchange, type ExchangeInput } from "./exchange-trial";
 import { probe } from "./learning";
 import { rehearsalRetests, retestCalendar, witnessedRequests } from "./retest-schedule";
+import { pairedEdition } from "./retests";
 import type { Seed, Step, Run } from "./types";
 
 type Parent = ExchangeInput & { comparison: ReturnType<typeof replayExchange> };
@@ -18,9 +19,14 @@ const cutoff = 22;
 
 // Add exactly one comparable report to the original readers' dated
 // exposures. Copy no story question, prior lab result or emotional points.
-export function comparableReport(seed: Seed, original: string, i: number): Seed {
+export function comparableReport(
+  seed: Seed,
+  original: string,
+  i: number,
+  mode: "ordinary" | "paired" = "ordinary",
+): Seed {
   if (!Number.isInteger(i) || i < 0 || i > 9) throw Error("Invalid edition");
-  const id = edition(i);
+  const id = mode === "paired" ? pairedEdition(i) : edition(i);
   const copy = structuredClone(seed);
   const seen = new Set<string>();
   for (const e of seed.exposures)
@@ -184,9 +190,15 @@ function reoffer(seed: Seed, walk: Walk, actor: string, request: string) {
   };
 }
 
-function opportunity(seed: Seed, walk: Walk, actor: string, id: string) {
+export function opportunity(
+  seed: Seed,
+  walk: Walk,
+  actor: string,
+  id: string,
+  control?: { paired: number; original: string },
+) {
   const { path } = walk;
-  const lab = rehearsalRetests(seed, path).find(
+  const lab = rehearsalRetests(seed, path, control?.paired).find(
     (c) => c.subject === id && c.requests.some((r) => r.actor === actor),
   );
   const status = lab?.status ?? "no request";
@@ -200,10 +212,36 @@ function opportunity(seed: Seed, walk: Walk, actor: string, id: string) {
   const { candidates, asked } = witnesses(path, req);
   if (!candidates.size || pick.route !== "outside")
     return { status, reason: "no independent check available" };
-  const first = walk.actions.find((a) => a.fact.actor === actor && a.step.dispatch?.recipient);
+  const first = walk.actions.find(
+    (a) =>
+      a.fact.actor === actor && a.step.dispatch?.recipient && (!control || a.request === control.original),
+  );
   if (!first || step.day <= cutoff || step.waitingStrain || hash(mood(first.step)) !== hash(mood(step)))
     return { status, reason: "unrecovered or different mood" };
   const dispatch = step.dispatch!;
+  if (
+    control &&
+    (pairedEdition(control.paired) !== id ||
+      receipt.day <= cutoff ||
+      !current(path, actor, receipt.day).labReplies?.some(
+        (r) => r.request === req.id && r.text === receipt.text,
+      ))
+  )
+    return { status, reason: "unmatched lab receipt" };
+  const draw =
+    control &&
+    probe(
+      {
+        id: JSON.stringify(["follow-up", actor, pick.situation, step.day]),
+        actor,
+        day: step.day,
+        fact: act.fact.id,
+        situation: pick.situation,
+      },
+      pick.seed,
+      pick.values,
+      [],
+    );
   const match = hash([
     lab,
     receipt,
@@ -218,6 +256,7 @@ function opportunity(seed: Seed, walk: Walk, actor: string, id: string) {
     pick.situation,
     pick.values,
     acts(path, step.day),
+    ...(draw ? [pick.route, draw.draw, draw.tieOrder, path.scenes.filter((s) => s.day < step.day)] : []),
   ]);
   return {
     status,
@@ -228,6 +267,16 @@ function opportunity(seed: Seed, walk: Walk, actor: string, id: string) {
     delivered: path.steps.find((s) => s.inbox?.some((m) => m.request === req.id))?.day ?? null,
     response: path.steps.find((s) => s.answer?.request === req.id)?.answer?.kind ?? null,
     context: pick.context,
+    ...(draw && {
+      pairedDecision: {
+        draw: draw.draw,
+        explore: draw.explore,
+        request: req.id,
+        witnesses: candidates.size,
+        received: receipt.day,
+        responseDay: path.steps.find((s) => s.answer?.request === req.id)?.day ?? null,
+      },
+    }),
   };
 }
 
@@ -262,7 +311,7 @@ export function relationshipTrial(parent: Parent) {
       const x = opportunity(scenario, a, actor, id),
         y = opportunity(scenario, b, actor, id);
       const verdict =
-        x.reason || y.reason || !x.match || x.match !== y.match
+        !("match" in x) || !("match" in y) || !x.match || x.match !== y.match
           ? "inconclusive"
           : x.kind !== y.kind
             ? y.kind === "wait"

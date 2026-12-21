@@ -3,7 +3,11 @@ import type { ExchangeReceipt } from "./receipts";
 
 // Local dramatic assumptions, never a clinical measure or a reward. Fear
 // burden has already contributed to stress. Do not add the concerns again.
-export function alertness(person: Actor, stress: number, happiness: number) {
+export function alertness(
+  person: Pick<Actor, "threshold" | "restStress" | "restHappiness">,
+  stress: number,
+  happiness: number,
+) {
   const span = Math.max(1, person.threshold - person.restStress);
   const pressure = (stress - person.restStress) / span;
   const mood = Math.max(-0.2, Math.min(0.2, (person.restHappiness - happiness) / 100));

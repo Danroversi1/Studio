@@ -9,6 +9,7 @@ import { sharingFor } from "./sharing";
 import { DAYS, type Dispatch, type Experiment, type Letter, type Run, type Seed, type Step } from "./types";
 
 type Options = {
+  paired?: number;
   learning?: boolean;
   log?: ExchangeLog;
   // Offline controls can remove evidence, never prescribe an action or a recipient.
@@ -176,7 +177,7 @@ export function followRetests(
   includeBackfill = false,
   options: Options = {},
 ): Run {
-  const book = decisionBook(seed, options.learning !== false);
+  const book = decisionBook(seed, options.learning !== false, options.paired);
   const calendar = retestCalendar(seed);
   const requests: RetestRequest[] = [];
   let cases: RetestCase[] = [];
@@ -195,7 +196,7 @@ export function followRetests(
       const today = witnessedRequests(seed, { steps, scenes });
       if (today.length) {
         requests.push(...today);
-        cases = retests(calendar, seed.day, requests);
+        cases = retests(calendar, seed.day, requests, options.paired);
       }
       for (const record of cases)
         for (const d of record.deliveries) {

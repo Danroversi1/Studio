@@ -1,7 +1,14 @@
 import { alertness, answered } from "./silence";
+import { impressions, type WaitReading } from "./silence-reading";
 import type { Actor, Run, Step } from "./types";
 
-export type ExchangeHistory = { waiting: number; prompt: number; late: number; pressure: number };
+export type ExchangeHistory = {
+  waiting: number;
+  prompt: number;
+  late: number;
+  pressure: number;
+  waitCost?: number;
+};
 export type PartnerView = ExchangeHistory & { trust: number | null; respect: number | null };
 type Outcome = "waiting" | "prompt" | "late" | "pressure" | "example";
 export type ViewChange = {
@@ -9,6 +16,7 @@ export type ViewChange = {
   partner: string;
   request: string;
   kind: Outcome;
+  reading?: WaitReading;
   view: PartnerView;
   why: string;
 };
@@ -27,39 +35,59 @@ export function viewBefore(path: Run, actor: string, partner: string, day: numbe
 function snapshot(
   person: Actor,
   partner: string,
-  changes: Pick<ViewChange, "request" | "partner" | "kind">[],
+  changes: Pick<ViewChange, "request" | "partner" | "kind" | "reading">[],
 ): PartnerView {
-  const outcomes = new Map<string, Outcome>();
+  const outcomes = new Map<string, (typeof changes)[number]>();
   const demands = new Set<string>(),
     examples = new Set<string>();
   for (const c of changes) {
     if (c.partner !== partner) continue;
     if (c.kind === "pressure") demands.add(c.request);
     else if (c.kind === "example") examples.add(c.request);
-    else outcomes.set(c.request, c.kind);
+    else outcomes.set(c.request, c);
   }
   const list = [...outcomes.values()];
-  const count = (which: Outcome) => list.filter((k) => k === which).length;
-  const waiting = count("waiting");
+  const count = (which: Outcome) => list.filter((c) => c.kind === which).length;
+  const unresolved = list.filter((c) => c.kind === "waiting");
+  const waiting = unresolved.length;
+  const doubts = unresolved.filter((c) => !c.reading || c.reading.impression === "overlooked").length;
+  const waitCost = unresolved.reduce(
+    (sum, c) => sum + (c.reading ? impressions[c.reading.impression].cost : 4),
+    0,
+  );
   const opening = person.views.find((v) => v.partner === partner);
   // Unknown ratings stay unknown. Only repeated independent misses affect
   // trust. Correcting one miss can restore trust without a second reward.
   const trust =
-    opening == null ? null : Math.max(0, opening.trust - Math.min(6, 2 * Math.max(0, waiting - 1)));
+    opening == null ? null : Math.max(0, opening.trust - Math.min(6, 2 * Math.max(0, doubts - 1)));
   const respect =
     opening?.respect == null ? null : Math.min(100, opening.respect + Math.min(6, 2 * examples.size));
-  return { trust, respect, waiting, late: count("late"), prompt: count("prompt"), pressure: demands.size };
+  return {
+    trust,
+    respect,
+    waiting,
+    late: count("late"),
+    prompt: count("prompt"),
+    pressure: demands.size,
+    ...(unresolved.some((c) => c.reading) && { waitCost }),
+  };
 }
 
 // Close after deliveries. An anxious sender may worry immediately, but
 // outbound mail, a subsequent action, and a return each take one story day.
-export function recordExchanges(person: Actor, path: Run, today: Step, without?: string) {
+export function recordExchanges(
+  person: Actor,
+  path: Run,
+  today: Step,
+  without?: string,
+  readings?: ReadonlyMap<string, WaitReading>,
+) {
   if (today.actor !== person.id) throw Error("Wrong observer");
   const own = path.steps
     .filter((s) => s.actor === person.id && s.day < today.day)
     .sort((a, b) => a.day - b.day);
   const past = [...own.flatMap((s) => s.viewChanges ?? []), ...(today.viewChanges ?? [])];
-  function record(partner: string, request: string, kind: Outcome, why: string) {
+  function record(partner: string, request: string, kind: Outcome, why: string, reading?: WaitReading) {
     if (!partner || partner === today.actor || !request) return;
     const prior = past.filter((c) => c.request === request && c.partner === partner);
     if (prior.some((c) => c.kind === kind)) return;
@@ -69,7 +97,7 @@ export function recordExchanges(person: Actor, path: Run, today: Step, without?:
       prior.some((c) => c.kind === "prompt" || c.kind === "late")
     )
       return;
-    const detail = { day: today.day, partner, request, kind, why };
+    const detail = { day: today.day, partner, request, kind, why, ...(reading && { reading }) };
     const entry: ViewChange = { ...detail, view: snapshot(person, partner, [...past, detail]) };
     past.push(entry);
     (today.viewChanges ??= []).push(entry);
@@ -82,8 +110,7 @@ export function recordExchanges(person: Actor, path: Run, today: Step, without?:
     if (age < 3 || ![1, 2].every((i) => own.some((r) => r.day === s.day + i))) continue;
     const source = "Day " + s.day;
     const name = act.request;
-    const removed = (kind: "silence" | "ask") =>
-      without === JSON.stringify(["exchange", today.actor, name, s.day, kind]);
+    const receipt = (kind: "silence" | "ask") => JSON.stringify(["exchange", today.actor, name, s.day, kind]);
     const example =
       act.kind === "ask" &&
       today.inbox?.some(
@@ -95,7 +122,7 @@ export function recordExchanges(person: Actor, path: Run, today: Step, without?:
           m.sent < today.day,
       );
     if (answered(s, today)) {
-      if (s.dispatch && removed("ask")) continue;
+      if (s.dispatch && without === receipt("ask")) continue;
       record(
         partner,
         name,
@@ -108,12 +135,24 @@ export function recordExchanges(person: Actor, path: Run, today: Step, without?:
               age +
               " days. The earlier wait is closed.",
       );
-    } else if (age === 3 && !removed("silence")) {
+    } else if (age === 3 && without !== receipt("silence")) {
+      const reading = readings?.get(receipt("silence"));
+      if (readings && !reading) throw Error("Missing dated reading");
+      const note = reading
+        ? " " +
+          (reading.source === "judge" ? "Personal reading" : "Local estimate") +
+          " on Day " +
+          reading.day +
+          ". “" +
+          impressions[reading.impression].text +
+          "”"
+        : "";
       record(
         partner,
         name,
         "waiting",
-        "No answer yet to the " + source + " request. Whether it was read is unknown.",
+        "No answer yet to the " + source + " request. Whether it was read is unknown." + note,
+        reading,
       );
     }
     if (example)
@@ -151,7 +190,7 @@ export function recordExchanges(person: Actor, path: Run, today: Step, without?:
 // Bounded, directional estimate. Negative values make relying on someone
 // less appealing. No assumed probability or default trust score.
 export function responseWeight(v: ExchangeHistory) {
-  return Math.max(-6, Math.min(6, 2 * v.prompt - v.late - 4 * v.waiting));
+  return Math.max(-6, Math.min(6, 2 * v.prompt - v.late - (v.waitCost ?? 4 * v.waiting)));
 }
 
 export function exchangeCost(person: Actor, step: Step, change: ViewChange, answer: boolean) {

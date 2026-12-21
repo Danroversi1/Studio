@@ -1,3 +1,4 @@
+import { bindWait } from "../../lib/rehearsal/self-model";
 import { decisionBook } from "../../lib/rehearsal/decision";
 import { comparableReport } from "../../lib/rehearsal/relationship-trial";
 import assert from "node:assert/strict";
@@ -675,4 +676,147 @@ test("Sending a requested example retires the old follow-up even if the letter i
     const missing = enact(seed, { omit: next.request }).path;
     assert.ok(moves(missing).some((s) => s.nextMove?.receipt === ask.event.receipt.id));
   }
+});
+
+test("Private readings can disagree with the local estimate without attributing anything to the action", () => {
+  const seed = { ...fixture(), emotionalFeedback: true, relationshipLearning: true, interpretSilence: true };
+  seed.actors[0].rate = 20;
+  const [calm, anxious] = directorReadings("film", seed).filter(
+    (j) => j.page.kind === "silence" && j.page.actor === "reader",
+  );
+  const entry = (p: Run) => p.steps.find((s) => s.actor === "reader" && s.viewChanges)?.viewChanges?.[0];
+  for (const [job, local, expected] of [
+    [calm, "allow_time", 1],
+    [anxious, "overlooked", 4],
+  ] as const) {
+    const { page, event, opening } = job;
+    const req = attributionRequest(opening, event.receipt.id)!;
+    assert.ok(req.schema.required.includes("impression"));
+    assert.match(req.system, /overlooked/);
+    const path = enact(job.seed).path;
+    assert.deepEqual(entry(path)?.reading, { source: "local", impression: local, day: page.day });
+    assert.equal(entry(path)?.day, page.actionDay + 3);
+    assert.equal(entry(path)?.view.waitCost, expected);
+    assert.equal(entry(path)?.view.trust, null);
+    const hidden = enact(job.seed, { undelivered: event.receipt.request }).path;
+    assert.deepEqual(entry(hidden), entry(path));
+    const noReceipt = enact(job.seed, { without: event.receipt.id }).path;
+    assert.equal(entry(noReceipt), undefined);
+    assert.equal(entry(enact({ ...job.seed, relationshipLearning: false }).path), undefined);
+    for (const [impression, cost] of [
+      ["allow_time", 1],
+      ["uneasy", 2],
+      ["overlooked", 4],
+      ["open", 0],
+    ] as const) {
+      const raw = { ...unclear, feeling: "", impression };
+      const { lesson, path: replay, result } = replayReading("film", job.seed, page.key, raw);
+      assert.equal(lesson.reason, "unclear");
+      assert.ok(result.expectation);
+      assert.equal(entry(replay)?.view.waitCost, cost);
+      assert.deepEqual(entry(replay)?.reading, { source: "judge", impression, day: page.day });
+      assert.deepEqual(
+        replay.steps.filter((s) => s.actor === "partner"),
+        path.steps.filter((s) => s.actor === "partner"),
+      );
+      assert.deepEqual(
+        replay.steps.map((s) => s.stress),
+        path.steps.map((s) => s.stress),
+      );
+    }
+    for (const invalid of [undefined, "ignored me", 4, "constructor", { cost: 4 }])
+      assert.throws(() => req.parse({ ...unclear, feeling: "", impression: invalid }), /silence impression/);
+    assert.throws(() => req.parse({ ...unclear, feeling: "", impression: "open", cost: 6 }), /attribution/);
+    assert.throws(() => req.parse({ ...unclear, impression: "open" }), /personal reading/);
+  }
+});
+
+test("A prompt reply supersedes an early reading. A changed observer cannot reuse it", () => {
+  const seed = {
+    ...fixture(true),
+    emotionalFeedback: true,
+    relationshipLearning: true,
+    interpretSilence: true,
+  };
+  const send = enact(seed).path.steps.find((s) => s.dispatch)!;
+  const high = {
+    ...seed,
+    afterSend: { actor: send.actor, request: send.dispatch!.request, day: send.day, stress: 50 },
+  };
+  const anxious = {
+    ...consequencePages("film", high).jobs.find(
+      (j) => j.page.actor === send.actor && j.page.kind === "silence",
+    )!,
+    seed: high,
+  };
+  const { event, page } = anxious;
+  const raw = { ...unclear, feeling: "", impression: "overlooked" };
+  const replay = replayReading("film", anxious.seed, page.key, raw);
+  const change = replay.path.steps.find((s) => s.actor === page.actor && s.viewChanges)!.viewChanges![0];
+  assert.equal(change.kind, "prompt");
+  assert.equal(change.reading, undefined);
+  assert.equal(change.view.waitCost, undefined);
+  const original = enact(anxious.seed).path;
+  const item = bindWait(anxious.seed, original, event, "overlooked");
+  const observed = structuredClone(original);
+  observed.steps.find((s) => s.actor === page.actor && s.day === event.action.fact.day)!.labReplies![0].text =
+    "Different comparison";
+  const stale = bindWait(anxious.seed, observed, event, "overlooked");
+  assert.throws(() => enact(anxious.seed, { judgedWaits: [stale] }), /silence context/);
+  const reworded = structuredClone(anxious.seed);
+  reworded.actors[0].concerns[0].commitment = "I need a reply before the deadline.";
+  assert.throws(() => enact(reworded, { judgedWaits: [item] }), /silence context/);
+  assert.throws(() => enact(seed, { judgedWaits: [item] }), /silence reading/);
+  const changed = structuredClone(anxious.seed);
+  changed.actors[0].concerns[0].title = "Revised pressure";
+  assert.throws(() => enact(changed, { judgedWaits: [item] }), /silence context/);
+  assert.throws(() => enact(anxious.seed, { judgedWaits: [item, item] }), /silence reading/);
+  assert.throws(
+    () => enact(anxious.seed, { judgedWaits: [item], without: event.receipt.id }),
+    /silence reading/,
+  );
+});
+
+test("Sequential replay remembers each observer's own appraisal even with zero action credit", () => {
+  const seed: Seed = {
+    ...fixture(),
+    emotionalFeedback: true,
+    relationshipLearning: true,
+    interpretSilence: true,
+  };
+  delete seed.experience;
+  seed.exposures.push(
+    ...seed.exposures.map((e) => ({
+      ...e,
+      day: e.day + 10,
+      cues: e.cues.map((c) => ({ ...c, id: "report-2", subject: "second" })),
+    })),
+  );
+  const rows: Parameters<typeof readSequence>[1] = [];
+  let walk = readSequence(seed, rows);
+  let seen = 0;
+  while (walk.next) {
+    const { input, key, schema } = walk.next;
+    let reply: unknown = unclear;
+    if (schema.required.includes("impression")) {
+      assert.ok(input.self?.silence);
+      if (seen) {
+        assert.equal(input.self?.correspondent?.history?.waiting, 1);
+        assert.doesNotMatch(JSON.stringify(input), /overlooked|waitCost|private labels/);
+      }
+      reply = { ...unclear, feeling: "", impression: seen++ ? "allow_time" : "overlooked" };
+    }
+    rows.push({ key, input, reply });
+    walk = readSequence(seed, rows);
+  }
+  assert.equal(seen, 2);
+  assert.ok(walk.trace.every((l) => l.delta === 0));
+  assert.deepEqual(
+    walk.waits?.map((w) => [w.reading?.source, w.reading?.impression, w.view.waitCost]),
+    [
+      ["judge", "overlooked", 4],
+      ["judge", "allow_time", 5],
+    ],
+  );
+  assert.deepEqual(readSequence(seed, structuredClone(rows)), walk);
 });

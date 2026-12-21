@@ -1,3 +1,4 @@
+import type { WaitReading } from "../../lib/rehearsal/silence-reading";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -48,7 +49,12 @@ function fixture(views: Actor["views"] = [{ partner: "b", trust: 62, respect: 70
     views,
   };
   const path: Run = { steps: [], scenes: [] };
-  function day(day: number, data: Partial<Step> = {}, without?: string) {
+  function day(
+    day: number,
+    data: Partial<Step> = {},
+    without?: string,
+    readings?: ReadonlyMap<string, WaitReading>,
+  ) {
     const s: Step = {
       day,
       actor: "a",
@@ -63,7 +69,7 @@ function fixture(views: Actor["views"] = [{ partner: "b", trust: 62, respect: 70
       ...data,
     };
     path.steps.push(s);
-    recordExchanges(person, path, s, without);
+    recordExchanges(person, path, s, without, readings);
     return s;
   }
   return { day, person, path, before: (date: number) => viewBefore(path, "a", "b", date) };
@@ -247,5 +253,36 @@ test("Omitting a specific silence or reply for replay cannot manufacture a partn
       JSON.stringify(["exchange", "a", "r", 1, kind]),
     );
     assert.equal(before(5), undefined);
+  }
+});
+
+test("Only repeated doubts reduce known trust. Late evidence retires the correct weight and restores trust", () => {
+  for (const [impression, trust, weight] of [
+    ["overlooked", 60, -6],
+    ["allow_time", 62, -2],
+    ["open", 62, 0],
+  ] as const) {
+    const { day, before } = fixture();
+    const readings = new Map<string, WaitReading>();
+    for (let i = 1; i <= 2; i++) {
+      day(i, { dispatch: sent("r" + i) });
+      readings.set(JSON.stringify(["exchange", "a", "r" + i, i, "silence"]), {
+        source: "judge",
+        impression,
+        day: i + 1,
+      });
+    }
+    day(3);
+    day(4, {}, undefined, readings);
+    assert.equal(before(5)?.view.trust, 62);
+    day(5, {}, undefined, readings);
+    assert.equal(before(6)?.view.trust, trust);
+    assert.equal(before(6)?.view.respect, 70);
+    assert.equal(responseWeight(before(6)!.view), weight);
+    day(6, { feedback: [message("r1", 5)] }, undefined, readings);
+    assert.equal(before(7)?.view.trust, 62);
+    assert.equal(before(7)?.view.waiting, 1);
+    assert.equal(before(7)?.view.late, 1);
+    assert.equal(before(6)?.view.trust, trust);
   }
 });

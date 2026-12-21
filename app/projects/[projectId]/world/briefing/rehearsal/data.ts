@@ -222,6 +222,7 @@ export async function loadSeed(project: string, inspect?: (pair: ReportPair) => 
     ...seed,
     emotionalFeedback: true,
     relationshipLearning: true,
+    interpretSilence: true,
     ...(readings === null && { perspectivesUnavailable: true }),
   };
 }

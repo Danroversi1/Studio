@@ -75,6 +75,8 @@ export type Exposure = {
 export type Seed = {
   emotionalFeedback?: boolean;
   relationshipLearning?: boolean;
+  // Omitted by archived rehearsals with uniform waiting costs.
+  interpretSilence?: boolean;
   // Reconstructed on the server for a paired, hypothetical reading only.
   afterSend?: { actor: string; request: string; day: number; stress: number };
   mistakeSeed?: string; // Offline sensitivity stream only. Never changes lab evidence.

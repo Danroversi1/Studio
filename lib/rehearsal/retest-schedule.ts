@@ -57,6 +57,6 @@ export function witnessedRequests(seed: Seed, result: Run) {
   return requests;
 }
 
-export function rehearsalRetests(seed: Seed, result: Run) {
-  return retests(retestCalendar(seed), seed.day, witnessedRequests(seed, result));
+export function rehearsalRetests(seed: Seed, result: Run, paired?: number) {
+  return retests(retestCalendar(seed), seed.day, witnessedRequests(seed, result), paired);
 }

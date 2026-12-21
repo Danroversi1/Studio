@@ -1,6 +1,8 @@
 import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
 import { answered, waitingStress, type WaitingAlert } from "./silence";
 import { recordExchanges } from "./exchange-memory";
+import { selfModel, bindWait } from "./self-model";
+import { estimateWait, type JudgedWait, type WaitReading } from "./silence-reading";
 import { followRetests } from "./exchange";
 import { exchangeReceipts, type ExchangeReceipt } from "./receipts";
 import type { Experiment, Run, Seed, Step } from "./types";
@@ -8,6 +10,7 @@ import type { Experiment, Run, Seed, Step } from "./types";
 type RecordedAction = { step: Step; fact: DecisionFact; request: string; pick: Pick };
 export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concurrent: boolean };
 type Options = {
+  paired?: number; // Offline reserved second comparison only.
   experiment?: Experiment | Experiment[];
   includeBackfill?: boolean;
   learning?: boolean;
@@ -16,6 +19,7 @@ type Options = {
   without?: string;
   reading?: ExchangeUpdate;
   readings?: ExchangeUpdate[];
+  judgedWaits?: JudgedWait[];
 };
 type Book = ReturnType<typeof decisionBook>;
 export type ExchangeLog = ReturnType<typeof journal>;
@@ -46,6 +50,12 @@ function journal(seed: Seed, options: Options) {
   if (options.reading && options.readings) throw Error("Ambiguous exchange history");
   const updates = options.readings ?? (options.reading ? [options.reading] : []);
   const applied: ExchangeUpdate[] = [];
+  const waits =
+    seed.interpretSilence && seed.relationshipLearning && pressure
+      ? new Map<string, WaitReading>()
+      : undefined;
+  const judged = options.judgedWaits ?? [];
+  let consumed = 0;
 
   function record(step: Step, fact: DecisionFact, request: string, pick: Pick) {
     actions.push({ step, fact, request, pick });
@@ -151,6 +161,26 @@ function journal(seed: Seed, options: Options) {
     }
     if (pressure || seed.relationshipLearning !== undefined) {
       for (const [step, events] of alerts) pressure?.notice(step, events);
+      // Freeze the interpretation at the first alert. A prompt reply can
+      // still prevent this from ever entering the relationship ledger.
+      if (waits) {
+        for (const event of observations) {
+          const { receipt } = event;
+          if (receipt.day !== day || receipt.kind !== "silence") continue;
+          const item = judged[consumed];
+          if (item?.receipt === receipt.id) {
+            const saved = bindWait(seed, path, event, item.impression);
+            if (saved.context !== item.context) throw Error("Changed silence context");
+            waits.set(receipt.id, { day, source: "judge", impression: saved.impression });
+            consumed++;
+          } else
+            waits.set(receipt.id, {
+              day,
+              source: "local",
+              impression: estimateWait(selfModel(seed, path, event)),
+            });
+        }
+      }
       // Retire the reader's reminder on receipt, and the sender's task
       // on sending the linked example. Keep all earlier observations.
       for (let i = pending.length - 1; i >= 0; i--) {
@@ -195,6 +225,7 @@ function journal(seed: Seed, options: Options) {
           path,
           step,
           options.without,
+          waits,
         );
     }
   }
@@ -206,6 +237,9 @@ function journal(seed: Seed, options: Options) {
     actions,
     applied,
     expected: updates.length,
+    checkWaits() {
+      if (consumed !== judged.length) throw Error("Missing or out-of-order silence reading");
+    },
     beforeDecisions: pressure?.beforeDecisions,
   };
 }
@@ -216,10 +250,12 @@ export function enact(seed: Seed, options: Options = {}) {
   const log = journal(seed, options);
   const path = followRetests(seed, options.experiment, options.includeBackfill, {
     log,
+    paired: options.paired,
     omit: options.omit,
     undelivered: options.undelivered,
     learning: options.learning,
   });
   if (log.expected !== log.applied.length) throw Error("Missing or out-of-order exchange receipt");
+  log.checkWaits();
   return { path, observations: log.observations, actions: log.actions, applied: log.applied };
 }
