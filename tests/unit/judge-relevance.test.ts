@@ -288,3 +288,23 @@ test("Never shorten a headline to fit a model request", () => {
   assert.equal(pages[1].page.oversized, false);
   assert.equal(pages[1].input.pairs[0].headline, "A second, valid headline");
 });
+
+test("Standing watch replays six distinct judgments and 30 quiet lookalikes without using the lexical verdict", async () => {
+  const { captureBubble, replayWatch, watchPages } = await import("../../lib/rehearsal/concern-watch");
+  for (const title of [monitoring, ...decoys]) {
+    const raw = fixture(title);
+    for (const row of raw.snapshots) row.updated_at = date + "T08:00:00Z";
+    const world = { project: "film", raw, reports: captureBubble("film", raw) };
+    for (const [i, actor] of raw.actors.entries()) {
+      const [page] = watchPages(world, actor.id);
+      assert.ok(page);
+      const verdict = title !== monitoring || i > 3 ? "quiet" : i === 3 ? "investigate" : "lead";
+      // These are hand labels testing transport and isolation, not a model benchmark.
+      const quote = verdict === "quiet" ? "" : "their answers";
+      const question = verdict === "quiet" ? "" : "Should I check this result?";
+      const tape = new Map([[page.key, { rows: [{ number: 1, verdict, quote, question }] }]]);
+      assert.deepEqual(replayWatch(world, actor.id, tape).attention.map(a => a.verdict), verdict === "quiet" ? [] : [verdict]);
+      assert.equal(replayWatch(world, actor.id, new Map()).attention.length, 0);
+    }
+  }
+});
