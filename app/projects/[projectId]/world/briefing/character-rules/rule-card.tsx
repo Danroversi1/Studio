@@ -88,8 +88,8 @@ export function RuleCard({ name, row, day, profileVersion, concerns, onClose }: 
         <Link href={item} target="_blank" className="link-accent ml-auto text-xs">Open profile v{profileVersion} ↗</Link>
       </header>
       {state === "outdated" && <p className="mb-4 text-sm text-warn">
-        The profile, story day or active concerns have changed since this copy. Opening moves will return to Auto.
-        Review the current concerns and save a fresh draft for Day {day} before approving.
+        The profile, story day or active concerns have changed. A fresh draft starts with Auto.
+        Review the current concerns and save a draft for Day {day} before approving.
       </p>}
       <div className="grid gap-7 md:grid-cols-2">
         <section>
@@ -130,9 +130,9 @@ export function RuleCard({ name, row, day, profileVersion, concerns, onClose }: 
       <section className="mt-6 grid gap-3 border-t border-line pt-4 text-sm">
         <h3 className="eyebrow">Opening moves · Day {day}</h3>
         {!concerns.length ? <p className="text-muted">No active concerns.</p> : <>
-          <p className="text-muted">Auto uses the goal and what would settle it. Asking what would change someone’s mind,
-            asking for a shared commitment or pressing for a decision requires exactly one person named in the goal or
-            its condition. Otherwise the character holds back.</p>
+          <p className="text-muted">Auto looks for English phrases in the goal and its condition. Rewording either can change
+            the move. To ask what would change someone’s mind, seek a shared commitment or press for a decision,
+            the character needs exactly one other participant named in the goal or condition.</p>
           {concerns.map(c => {
             const move = content.moves[c.id];
             return (
@@ -153,6 +153,10 @@ export function RuleCard({ name, row, day, profileVersion, concerns, onClose }: 
         </>}
       </section>
       <footer className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-4 text-sm">
+        {state === "draft" && <p className="w-full text-soft">
+          Rules and knowledge stay private. Only opening moves can guide new rehearsals on Day {day}.
+          When the story day or profile changes, new rehearsals use Auto until you approve moves again.
+        </p>}
         {edit ? <>
           <button className="btn" disabled={pending} onClick={() => {onClose?.(); setEdit(null); setError("");}}>{fresh ? "Cancel draft" : "Cancel edits"}</button>
           <button className="btn" disabled={blocked} onClick={() => save(false)}>Save draft</button>
