@@ -1,4 +1,5 @@
-import type { Actor, Cue, Goal, Pressure, Step, Tactic } from "./types";
+import type { Actor, Cue, Goal, Pressure, Seed, Step, Tactic } from "./types";
+import { openingMove } from "./opening-moves";
 import { surprise, type Mind } from "./mind";
 import type { Recall } from "./memory";
 import type { BeatLink } from "./director-beats";
@@ -44,6 +45,8 @@ export function namedCast(actors: Pick<Actor, "id" | "name">[]) {
 type Agenda = { mind: Mind; goal?: Goal; attention: Map<string, number>; stress: number };
 type Priority = { c: Pressure; level: number };
 const tasks: Record<Tactic, string> = {
+  probe: "Offer one result that would change your own mind, then ask what would change theirs.",
+  plan: "Propose a concrete time or next step both people can protect.",
   pause: "Decide what would make it safe to return to this.",
   verify: "Find evidence that could overturn the first explanation.",
   press: "Secure one commitment that can be checked later.",
@@ -88,6 +91,7 @@ export function decide(
   recalled?: Recall,
   attentionBeforeCue?: number,
   link?: BeatLink,
+  policy?: Seed["intentPolicy"],
 ): Pick<Step, "goal" | "changed" | "turn"> {
   const prior = state.goal;
   const rank = (beforeCue?: number) => {
@@ -127,16 +131,22 @@ export function decide(
   const relevant = cue?.concern === c.id;
   const paused = state.stress >= person.threshold;
   const review = !paused && recalled?.concern === c.id;
-  let tactic: Tactic = fear ? "verify" : "press";
-  let why = fear
+  // Untagged historical seeds keep their original defaults, including under pressure.
+  const initial = policy && openingMove(c, partners,
+    policy.moves.find(m => m.actor === person.id && m.concern === c.id)?.tactic);
+  let tactic: Tactic = initial?.tactic ?? (fear ? "verify" : "press");
+  let why = initial?.why ?? (fear
     ? "Test the strongest unresolved fear before acting."
-    : "Turn the strongest aspiration into a concrete step.";
+    : "Turn the strongest aspiration into a concrete step.");
   let task: string | undefined;
   let initiative = false;
   let responseTo: Goal["responseTo"];
   if (paused) {
     tactic = "pause";
     why = "The pressure has become too much to act today.";
+  } else if (initial && link?.concern === c.id && (link.reading === "opportunity" || link.reading === "threat")) {
+    // Urgency can move an aim to the front without creating decision rights.
+    why = (link.reading === "threat" ? "The risk feels closer. " : "There is an opening now. ") + initial.why;
   } else if (link && link.concern === c.id) {
     // The director supplies a reading, never a scripted outcome. Protect an
     // ambition differently from investigating a fear. No keyword inference:
@@ -174,7 +184,8 @@ export function decide(
     tactic = "verify";
     why = "Check the lead before relying on it.";
     task = cue.question;
-  } else if (mismatch && previous.tactic === "press" && !relevant) {
+  } else if (mismatch && previous.tactic === "press" && !relevant &&
+      (!initial || partners.includes(mismatch.target))) {
     tactic = "consult";
     why = "The last answer was unexpected. Find out what it would take to get agreement.";
     task = "Ask what would change the other person’s mind before pressing again.";
@@ -183,6 +194,8 @@ export function decide(
   } else if (pressure <= -5) {
     tactic = "pause";
     why = "Recent signals make waiting less costly.";
+  } else if (pressure >= 5 && initial) {
+    why = "The concern feels more urgent. " + initial.why;
   } else if (pressure >= 5) {
     tactic = fear ? "consult" : "press";
     why = fear
@@ -194,7 +207,7 @@ export function decide(
     task = previous.task;
     initiative = true;
     why = "Keep the revised approach until there is a reason to change it.";
-  } else if (previous && !relevant && fear && previous.tactic === "verify" && day - previous.since >= delay) {
+  } else if (previous && !relevant && (initial ? initial.tactic === "verify" : fear) && previous.tactic === "verify" && day - previous.since >= delay) {
     tactic = "consult";
     initiative = true;
     why = delay + " days of checking have left this open. Seek another perspective.";
@@ -202,7 +215,7 @@ export function decide(
       partners.length === 1
         ? "Ask the person involved to give their account before drawing a conclusion."
         : "Seek an independent account and compare it with the first explanation.";
-  } else if (previous && !relevant && !fear && previous.tactic === "press" && day - previous.since >= 7) {
+  } else if (previous && !relevant && (initial ? initial.tactic === "press" : !fear) && previous.tactic === "press" && day - previous.since >= 7) {
     tactic = "verify";
     initiative = true;
     why = "A week has passed without a decision. Try a smaller demonstration.";

@@ -5,9 +5,11 @@ import type { Run, Seed, Step, Tactic } from "./types";
 import type { Path } from "./writer-packet";
 
 const past: Record<Tactic, string> = {
+  probe: "asked what evidence would change the other person’s mind", plan: "asked for a shared commitment",
   press: "pressed for a decision", verify: "asked for evidence", consult: "asked for help", pause: "held back",
 };
 const acting: Record<Tactic, string> = {
+  probe: "asking what evidence would change the other person’s mind", plan: "asking for a shared commitment",
   press: "pressing for a decision", verify: "asking for evidence",
   consult: "asking for help", pause: "holding back",
 };

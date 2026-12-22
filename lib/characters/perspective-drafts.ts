@@ -1,3 +1,4 @@
+import { openingMove } from "../rehearsal/opening-moves";
 import { namedCast } from "../rehearsal/intentions";
 import { concernsAt, type Entry, type Target } from "./concerns";
 import type { PerspectiveDesk, expectations } from "./perspectives";
@@ -83,19 +84,19 @@ export function draftReadings(
             .filter((v) => v.speaker === target.character && v.partner === names[0] && v.day <= day)
             .sort((a, b) => b.day - a.day || b.seq - a.seq)[0]
         : undefined;
+    // A concern's category says nothing about the other person's authority.
+    // Suggest only an existing, compatible prediction. Otherwise leave it open.
+    const approach = openingMove({ title: root.title, test: root.settle_when ?? "" }, names).tactic;
+    const expectation = !view ? null : view.trust < 50 ? "hold back"
+      : approach === "verify" ? "ask for evidence"
+      : approach === "consult" ? "ask for help" : null;
     drafts.push({
       source: last.id,
       interpretation: reading(root, last),
-      partner: view?.partner ?? null,
-      view: view?.id ?? null,
-      viewDay: view?.day ?? null,
-      expectation: !view
-        ? null
-        : view.trust < 50
-          ? "hold back"
-          : root.kind === "Fear"
-            ? "ask for evidence"
-            : "press for a decision",
+      partner: expectation && view ? view.partner : null,
+      view: expectation && view ? view.id : null,
+      viewDay: expectation && view ? view.day : null,
+      expectation,
     });
   }
   return drafts;

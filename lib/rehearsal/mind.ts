@@ -1,17 +1,11 @@
 import type { Actor, Tactic } from "./types";
+import { actions as action } from "./drama";
 
 type Encounter = Readonly<{ target: string; day: number; expected: Tactic; actual: Tactic }>;
 
 // One observer per rehearsal. A partner's plans, traits and sources never enter this record.
 export type Mind = Map<string, Map<number, Encounter>>;
 export const createMind = (): Mind => new Map();
-
-const action: Record<Tactic, string> = {
-  verify: "ask for evidence",
-  press: "press for a decision",
-  consult: "ask for help",
-  pause: "hold back",
-};
 
 // Use the last three encounters within one story week. Two matching choices
 // outweigh a single exception. Break a tie in favor of the latest observation.

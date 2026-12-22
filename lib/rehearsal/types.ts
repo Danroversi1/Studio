@@ -85,6 +85,8 @@ export type ReportReach = {
   }[];
 };
 export type Seed = {
+  // Missing on archived runs, whose original decisions must replay exactly.
+  intentPolicy?: { version: 1; moves: { actor: string; concern: string; tactic: Tactic }[] };
   reportReach?: ReportReach;
   directorBeats?: import("./director-beats").DirectorBeat[];
   emotionalFeedback?: boolean;
@@ -105,7 +107,7 @@ export type Seed = {
   regions: Region[];
 };
 export type Experiment = { actor: string; region: Region; theme: Theme; strength: 1 | 2 | 3 };
-export type Tactic = "verify" | "press" | "pause" | "consult";
+export type Tactic = "probe" | "plan" | "verify" | "press" | "pause" | "consult";
 export type Goal = {
   concern: string;
   intensity: number;

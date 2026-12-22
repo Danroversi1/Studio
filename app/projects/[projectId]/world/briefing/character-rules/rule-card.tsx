@@ -1,10 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { checkContent, lenses, reviewState, type FirstDraft, type RuleVersion } from "@/lib/characters/rule-review";
+import {
+  checkContent, chooseMove, knowledgeText, lenses, moveLabels, reviewState,
+  type FirstDraft, type Moves, type OpenConcern, type RuleVersion,
+} from "@/lib/characters/rule-review";
 import { saveRuleReview } from "./actions";
 
-type Source = { row: RuleVersion; day: number; profileVersion: number };
+type Source = { row: RuleVersion; day: number; profileVersion: number; concerns: OpenConcern[] };
 type Props = Source & { name: string; onClose?: () => void };
 
 export function StartReview({ options }: { options: FirstDraft[] }) {
@@ -33,28 +36,29 @@ export function StartReview({ options }: { options: FirstDraft[] }) {
             {cues.map(cue => <li key={cue.label}><strong>{cue.label}</strong> · {cue.text}</li>)}
           </ul>
         </details>}
-        <RuleCard key={selected} name={name} row={row} day={row.day} profileVersion={row.profile_version}
+        <RuleCard key={selected} name={name} row={row} day={row.day} profileVersion={row.profile_version} concerns={choice.concerns}
           onClose={() => setSelected("")} />
       </>}
     </div>
   );
 }
 
-export function RuleCard({ name, row, day, profileVersion, onClose }: Props) {
+export function RuleCard({ name, row, day, profileVersion, concerns, onClose }: Props) {
   // A background refresh must not attach older edits to a newer revision.
   const fresh = row.revision === 0;
-  const [edit, setEdit] = useState<(Source & { lines: string; knowledge: RuleVersion["knowledge"] }) | null>(
-    fresh ? { row, day, profileVersion, lines: "", knowledge: row.knowledge } : null
+  const [edit, setEdit] = useState<(Source & { lines: string; knowledge: RuleVersion["knowledge"]; moves: Moves }) | null>(
+    fresh ? { row, day, profileVersion, concerns, lines: "", knowledge: row.knowledge, moves: {} } : null
   );
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const changedElsewhere = edit && (edit.row.project_id !== row.project_id || edit.row.character_id !== row.character_id || edit.row.revision !== row.revision ||
-    edit.day !== day || edit.profileVersion !== profileVersion);
-  const state = fresh ? "new" : reviewState(row, profileVersion, day);
+    edit.day !== day || edit.profileVersion !== profileVersion ||
+    edit.concerns.length !== concerns.length || edit.concerns.some(c => !concerns.some(other => other.id === c.id)));
+  const state = fresh ? "new" : reviewState(row, profileVersion, day, concerns);
   const content = edit ? {
     rules: edit.lines.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
-    knowledge: edit.knowledge,
-  } : { rules: row.rules, knowledge: row.knowledge };
+    knowledge: edit.knowledge, moves: edit.moves,
+  } : { rules: row.rules, knowledge: row.knowledge, moves: row.moves };
   const problem = checkContent(content);
   const showProblem = problem && (!fresh || content.rules.length >= 5);
   const item = "/projects/" + row.project_id + "/items/" + row.character_id;
@@ -84,8 +88,8 @@ export function RuleCard({ name, row, day, profileVersion, onClose }: Props) {
         <Link href={item} target="_blank" className="link-accent ml-auto text-xs">Open profile v{profileVersion} ↗</Link>
       </header>
       {state === "outdated" && <p className="mb-4 text-sm text-warn">
-        This copy used profile v{row.profile_version} on Day {row.day}. Check the current profile and private knowledge,
-        then save a fresh draft for Day {day} before approving.
+        The profile, story day or active concerns have changed since this copy. Opening moves will return to Auto.
+        Review the current concerns and save a fresh draft for Day {day} before approving.
       </p>}
       <div className="grid gap-7 md:grid-cols-2">
         <section>
@@ -104,34 +108,61 @@ export function RuleCard({ name, row, day, profileVersion, onClose }: Props) {
         </section>
         <section>
           <h3 className="eyebrow mb-4">Private knowledge · Day {edit ? day : row.day}</h3>
+          {edit && <p className="mb-3 text-xs text-muted">Leave a field blank if it’s unknown.</p>}
           <div className="grid gap-3 text-sm">
             {lenses.map(([key, label, hint]) => edit ? (
               <label key={key} className="grid gap-1">
                 <span>{label}</span>
                 <span className="text-xs text-muted">{hint}</span>
-                <textarea className="field text-sm" value={edit.knowledge[key]} maxLength={1000}
+                <textarea className="field text-sm" value={edit.knowledge[key]} maxLength={1000} placeholder="Unknown"
                   rows={3} readOnly={pending}
                   onChange={e => setEdit({ ...edit, knowledge: { ...edit.knowledge, [key]: e.target.value } })} />
               </label>
             ) : (
               <div key={key}>
                 <h4 className="font-medium">{label}</h4>
-                <p className="whitespace-pre-wrap text-soft">{row.knowledge[key].trim() || "Nothing established."}</p>
+                <p className="whitespace-pre-wrap text-soft">{knowledgeText(row.knowledge[key])}</p>
               </div>
             ))}
           </div>
         </section>
       </div>
+      <section className="mt-6 grid gap-3 border-t border-line pt-4 text-sm">
+        <h3 className="eyebrow">Opening moves · Day {day}</h3>
+        {!concerns.length ? <p className="text-muted">No active concerns.</p> : <>
+          <p className="text-muted">Auto uses the goal and what would settle it. Asking what would change someone’s mind,
+            asking for a shared commitment or pressing for a decision requires exactly one person named in the goal or
+            its condition. Otherwise the character holds back.</p>
+          {concerns.map(c => {
+            const move = content.moves[c.id];
+            return (
+              <div key={c.id} className="grid items-center gap-2 md:grid-cols-2 md:gap-7">
+                <div>
+                  <p className="font-medium">{c.title}</p>
+                  {c.condition && <p className="text-xs text-muted">{c.condition}</p>}
+                </div>
+                {edit ? <select className="field w-full min-w-0" aria-label={name + " · " + c.title}
+                  disabled={pending || !!changedElsewhere} value={move ?? "auto"}
+                  onChange={e => setEdit({ ...edit, moves: chooseMove(edit.moves, c.id, e.target.value as Moves[string] | "auto") })}>
+                  <option value="auto">Auto</option>
+                  {Object.entries(moveLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select> : <p className="text-soft">{state === "outdated" ? "Review again" : move ? moveLabels[move] : "Auto"}</p>}
+              </div>
+            );
+          })}
+        </>}
+      </section>
       <footer className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-4 text-sm">
         {edit ? <>
           <button className="btn" disabled={pending} onClick={() => {onClose?.(); setEdit(null); setError("");}}>{fresh ? "Cancel draft" : "Cancel edits"}</button>
           <button className="btn" disabled={blocked} onClick={() => save(false)}>Save draft</button>
         </> : <button className="btn" disabled={pending}
-          onClick={() => {setError(""); setEdit({ row, day, profileVersion, lines: row.rules.join("\n"), knowledge: row.knowledge });}}>
+          onClick={() => {setError(""); setEdit({ row, day, profileVersion, concerns, lines: row.rules.join("\n"),
+            knowledge: row.knowledge, moves: state === "outdated" ? {} : row.moves });}}>
           {state === "draft" ? "Edit draft" : "Prepare revision"}
         </button>}
         {state === "draft" && <button className="btn-primary ml-auto" disabled={blocked} onClick={() => save(true)}>
-          Approve {name}’s rules and knowledge
+          Approve {name}’s rules, knowledge and moves
         </button>}
         {pending && <span role="status">Saving…</span>}
         {(changedElsewhere || showProblem || error) && <p className="w-full text-danger" role="alert">

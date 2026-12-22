@@ -15,7 +15,7 @@ export async function saveRuleReview(input: RuleInput) {
   const { error } = await db.rpc("character_rules_save", {
     p_project: input.project, p_character: input.character, p_revision: input.revision,
     p_profile_version: input.profileVersion, p_day: input.day, p_rules: input.rules,
-    p_knowledge: input.knowledge, p_approve: input.approve,
+    p_knowledge: input.knowledge, p_moves: input.moves, p_approve: input.approve,
   });
   if (error) return { error: friendlyError(error).message };
   revalidatePath("/projects/" + input.project + "/world/briefing/character-rules");

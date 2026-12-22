@@ -1,6 +1,8 @@
 import type { Actor, Cue, Goal, Tactic } from "./types";
 
 export const actions: Record<Tactic, string> = {
+  probe: "ask what evidence would change the other person’s mind",
+  plan: "ask for a shared commitment",
   press: "press for a decision",
   verify: "ask for evidence",
   consult: "ask for help",
@@ -9,11 +11,13 @@ export const actions: Record<Tactic, string> = {
 
 // Propose a piece of staging. Concern wording stays in the director's
 // separate context and is never put into either character's mouth.
-const order: Tactic[] = ["press", "verify", "consult", "pause"];
+const order: Tactic[] = ["probe", "plan", "press", "verify", "consult", "pause"];
 function encounter(a: string, x: Goal, b: string, y: Goal) {
   if (x.tactic === y.tactic)
     return `Do ${a} and ${b} agree on what would change their minds, or part ways here?`;
   if (order.indexOf(x.tactic) > order.indexOf(y.tactic)) return encounter(b, y, a, x);
+  if (x.tactic === "probe") return `Does ${a} offer a counterexample or ask ${b} for one first?`;
+  if (x.tactic === "plan") return `Can ${a} and ${b} agree on one commitment they can both keep?`;
   if (x.tactic === "press") {
     if (y.tactic === "verify")
       return `Does ${b} give ${a} an answer now or insist on seeing the evidence first?`;
@@ -77,6 +81,14 @@ export function stage(
         ? ([a.name, b.name, expectedByA, y.tactic] as const)
         : ([b.name, a.name, expectedByB, x.tactic] as const);
     return `${observer} expected ${other} to ${actions[expected]}. When they ${actions[actual]} instead, should ${observer} change course or stand firm?`;
+  }
+  // A personal request stays addressed to its intended partner even if both saw a report.
+  for (const [lead, goal, peer] of [[a, x, b], [b, y, a]] as const) {
+    if (!goal.partners.includes(peer.id)) continue;
+    if (goal.tactic === "probe")
+      return `Does ${lead.name} offer a result that would change their own mind first, or ask ${peer.name} to go first?`;
+    if (goal.tactic === "plan")
+      return `Does ${peer.name} offer ${lead.name} a date they can both keep, or ask for more time?`;
   }
   // Private staging only. Both people must have noticed the same report
   // for the goals they are pursuing now. Their inner questions stay private.

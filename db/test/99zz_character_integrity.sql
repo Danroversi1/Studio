@@ -4,7 +4,8 @@ reset role;
 begin;
 delete from tests.results;
 select tests.ok(not has_table_privilege('anon','public.character_rule_versions','select')
-  and not has_function_privilege('anon','public.character_rules_save(uuid,uuid,int,int,int,jsonb,jsonb,boolean)','execute'),
+  and not has_table_privilege('anon','public.approved_character_moves','select')
+  and not has_function_privilege('anon','public.character_rules_save(uuid,uuid,int,int,int,jsonb,jsonb,boolean,jsonb)','execute'),
   'no anonymous access to rules or private knowledge');
 select tests.ok(not has_table_privilege('authenticated','public.character_rule_versions','insert,update,delete,truncate'),
   'even a director cannot write history directly');
@@ -71,8 +72,7 @@ begin
       'malformed rules rejected: '||coalesce(left(bad::text,120),'SQL null'));
   end loop;
   foreach bad in array array[
-    null::jsonb, 'null', '[]', facts-'misbeliefs', facts||'{"extra":""}', facts||'{"knows":" "}',
-    facts||'{"unknown":""}', facts||'{"suspects":null}', facts||'{"conceals":true}',
+    null::jsonb, 'null', '[]', facts-'misbeliefs', facts||'{"extra":""}', facts-'knows', facts-'unknown', facts||'{"suspects":null}', facts||'{"conceals":true}',
     facts||jsonb_build_object('misbeliefs',repeat('a',1001))
   ] loop
     perform tests.throws(format(cmd,film,person,0,3,1,choices,bad,false),'22023',
@@ -81,6 +81,8 @@ begin
   perform tests.ok(not exists(select from public.character_rule_versions where project_id=film),
     'rejections create no drafts or approvals');
   perform tests.ok(public.character_rules_save(film,person,0,3,1,choices,facts,false)=1,'first draft saved');
+  perform tests.ok((select moves='{}'::jsonb from public.current_character_rules where character_id=person),
+    'implicit empty moves persist');
   perform tests.ok((select status='draft' and profile_version=3 and day=1 and saved_by=tests.v('dir')
       and rules=choices and knowledge=facts from public.character_rule_versions
       where project_id=film and character_id=person and revision=1),'director can reload the complete draft');
@@ -132,6 +134,85 @@ begin
       from public.character_rule_versions where character_id=person),
     'later drafts preserve the approved revision');
 end $$;
+-- Day two. No prose should be required to invent a hidden fact.
+do $$
+declare
+  film uuid := tests.v('ci-film');
+  person uuid := tests.v('ci-person');
+  mate uuid := public.create_entity(film,'character','Scout','{"summary":"A scout"}');
+  choices jsonb := '["Checks the log.","Watches the tide.","Requests a second reading.","Consults the crew.","Keeps a written record."]';
+  blank jsonb := '{"knows":"","suspects":"","misbeliefs":"","conceals":"","unknown":""}';
+  bad jsonb;
+  root uuid; other_root uuid; foreign_root uuid; removed uuid; resolved uuid; reopened uuid; fading uuid;
+  cmd text := 'select public.character_rules_save(%L,%L,%L,4,%L,%L,%L,%L,%L)';
+  selected jsonb;
+begin
+  perform public.set_character_role(mate,'supporting');
+  root := public.concern_approve(film,person,2,'open','Watch',60,p_kind=>'Fear',
+    p_title=>'Missing the ship',p_settle_when=>'Check the log',p_fade=>0);
+  perform tests.put('ci-root',root);
+  other_root := public.concern_approve(film,mate,2,'open','Fog',60,p_kind=>'Fear',
+    p_title=>'Fog',p_settle_when=>'See clearly',p_fade=>0);
+  foreign_root := public.concern_approve(tests.v('ci-other'),tests.v('ci-away'),1,'open','Weather',60,p_kind=>'Fear',
+    p_title=>'Storm',p_settle_when=>'See clear sky',p_fade=>0);
+  fading := public.concern_approve(film,person,2,'open','Lamp',5,p_kind=>'Fear',
+    p_title=>'No light',p_settle_when=>'Lamp lit',p_fade=>5);
+  removed := public.concern_approve(film,person,2,'open','Crew',30,p_kind=>'Fear',
+    p_title=>'No crew',p_settle_when=>'Crew arrives',p_fade=>0);
+  perform public.concern_approve(film,person,2,'withdraw','Updated',0,removed,removed);
+
+  foreach bad in array array[
+    null::jsonb, 'null','[]','{"invalid-key":"plan"}',jsonb_build_object(root,'other'),
+    jsonb_build_object(root,1),jsonb_build_object(root,null),jsonb_build_object(root,'["plan"]'::jsonb),
+    (select jsonb_object_agg(gen_random_uuid(),'plan') from generate_series(1,51))
+  ] loop
+    perform tests.throws(format(cmd,film,person,4,2,choices,blank,false,bad),'22023','invalid opening moves');
+  end loop;
+  foreach bad in array array[jsonb_build_object(other_root,'plan'),jsonb_build_object(foreign_root,'plan'),
+    jsonb_build_object(removed,'press'),jsonb_build_object(root,'verify',removed,'pause')] loop
+    perform tests.throws(format(cmd,film,person,4,2,choices,blank,false,bad),'PT409',
+      'all selected roots must be active and belong to this character and film');
+  end loop;
+
+  selected := jsonb_build_object(root,'probe',fading,'plan');
+  perform tests.ok(public.character_rules_save(film,person,4,4,2,choices,blank,false,selected)=5,
+    'blank knowledge fields and multiple active concerns are valid');
+  perform tests.ok((select moves=selected and knowledge=blank from public.current_character_rules where character_id=person)
+    and not exists(select from public.approved_character_moves where character_id=person),
+    'draft visible only in director review, previous profile approval excluded');
+  resolved := public.concern_approve(film,person,2,'resolve','Ship arrives',0,root,root);
+  perform tests.throws(format(cmd,film,person,5,2,choices,blank,true,selected),'PT409',
+    'resolution between draft and approval blocks the stale move');
+  reopened := public.concern_approve(film,person,2,'reopen','Ship gone again',35,root,resolved);
+  perform tests.throws(format(cmd,film,person,5,2,choices,blank,true,jsonb_build_object(reopened,'pause')),'PT409',
+    'a later ledger entry is not the opening root');
+  perform tests.ok(public.character_rules_save(film,person,5,4,2,choices,blank,true,selected)=6,
+    'reopening restores eligibility of the root');
+  perform tests.ok((select moves=selected and day=2 from public.approved_character_moves where character_id=person),
+    'approval projects the correct moves and day');
+  perform tests.ok(public.character_rules_save(film,person,6,4,2,choices,blank,false,jsonb_build_object(root,'verify'))=7
+    ,'a newer draft uses a different opening');
+  perform tests.ok((select moves=selected from public.approved_character_moves where character_id=person),
+    'a newer draft leaves approved choices intact');
+  perform tests.claims('committer');
+  perform tests.ok(not exists(select from public.approved_character_moves where project_id=film),
+    'a non-director cannot read approved moves');
+  perform tests.claims('dir');
+  perform public.sim_day_close(film,2);
+  perform tests.throws(format(cmd,film,person,7,3,choices,blank,false,selected),'PT409',
+    'faded to exactly zero on day three');
+  perform tests.ok(public.character_rules_save(film,person,7,4,3,choices,blank,false,jsonb_build_object(root,'consult'))=8,
+    'can remove faded root from draft');
+  perform tests.ok(public.character_rules_save(film,person,8,4,3,choices,blank,true,jsonb_build_object(root,'pause'))=9,
+    'approve a different move on a new day');
+end $$;
+reset role;
+set local role service_role;
+select tests.ok((select count(*)=1 and bool_and(day=3 and moves=jsonb_build_object(tests.v('ci-root'),'pause')
+    and to_jsonb(a)-array['project_id','character_id','day','moves']='{}'::jsonb)
+    from public.approved_character_moves a where character_id=tests.v('ci-person')),
+  'scheduled reads get the latest approved moves without private rule or knowledge prose');
+select tests.throws('select knowledge from public.character_rule_versions','42501','scheduled reads cannot fetch private knowledge');
 reset role;
 select n, passed, label, detail from tests.results order by n;
 do $$ begin

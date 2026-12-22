@@ -100,6 +100,8 @@ export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: 
   const seed: Seed = snapshot({
     day: prior?.day ?? slot.day, anchor: fresh.anchor, today: slot.run_date, regions: fresh.regions,
     actors: prior?.actors ?? fresh.actors,
+    // Pin the full opening policy. An untagged parent predates per-concern moves.
+    intentPolicy: prior ? prior.intentPolicy : fresh.intentPolicy,
     exposures: [...prior?.exposures ?? [], ...todayOnly(fresh)],
     directorBeats: [...prior?.directorBeats ?? [], ...beats],
     emotionalFeedback: true, relationshipLearning: true, interpretSilence: true,

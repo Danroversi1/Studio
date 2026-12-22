@@ -63,7 +63,7 @@ function observed(path: Run, fact: Fact) {
     if (scene.day > fact.day || days.has(scene.day)) continue;
     const seen = scene.readings.find((r) => r.target === fact.actor && r.observer !== fact.actor);
     if (
-      !seen ||
+      !seen || seen.observed === "plan" ||
       path.steps.find((s) => s.actor === fact.actor && s.day === scene.day)?.goal?.concern !== fact.concern
     )
       continue;

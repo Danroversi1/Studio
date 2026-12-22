@@ -27,7 +27,7 @@ export function chooseUpdate(path: Run, step: Step, concern: string): UpdateDeci
     basis.push({ day: d, tactic: goal.tactic });
     if (++past === 2) break;
   }
-  const votes = basis.map((b) => b.tactic === "consult" || b.tactic === "press");
+  const votes = basis.map((b) => ["consult", "press", "probe", "plan"].includes(b.tactic));
   const balance = votes.reduce((n, yes) => n + (yes ? 1 : -1), 0);
   return { send: balance === 0 ? (votes[0] ?? false) : balance > 0, basis };
 }
