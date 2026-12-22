@@ -25,14 +25,15 @@ export default async function ScriptPage({
   searchParams,
 }: {
   params: Promise<{ projectId: string }>;
-  searchParams: Promise<{ v?: string; error?: string; notice?: string }>;
+  searchParams: Promise<{ handoff?: string; v?: string; error?: string; notice?: string }>;
 }) {
   const { projectId } = await params;
-  const { v, error, notice } = await searchParams;
+  const { v, error, notice, handoff: mode } = await searchParams;
+  const handoff = mode === "1";
   const [shell, sp, cast, originals, notebook] = await Promise.all([
     getProjectShell(projectId), getScreenplay(projectId), getCast(projectId), getCastOriginals(projectId), getNotebook(projectId),
   ]);
-  const [world, desk] = await Promise.all([getWorld(projectId), getDialogueDesk(projectId)]);
+  const [world, desk] = await Promise.all([getWorld(projectId), handoff ? null : getDialogueDesk(projectId)]);
   if (!shell || !shell.caps.member) notFound();
   const { caps } = shell;
   const runtime = (shell.project as { runtime?: string | null }).runtime ?? null;
@@ -45,7 +46,7 @@ export default async function ScriptPage({
   const latestBody = String(versions[0]?.content.body ?? "");
   const beats = notebook.filter((n) => (PARTS as string[]).includes(n.kind) && n.status !== "archived")
     .map((n) => ({ id: n.id, part: n.kind as Part, text: n.body }));
-  const pendingBeats = caps.can_edit && aiConfigured() && (!v || v === versions[0]?.id) ? uncoveredBeats(latestBody, beats).length : 0;
+  const pendingBeats = !handoff && caps.can_edit && aiConfigured() && (!v || v === versions[0]?.id) ? uncoveredBeats(latestBody, beats).length : 0;
   const canApprove = !!(caps.can_approve_canonical && selected && selected.id !== canonical?.id && selected.status !== "working");
 
   return (
@@ -55,23 +56,29 @@ export default async function ScriptPage({
           <p className="eyebrow">Script writing desk</p>
           <h1 className="display text-4xl leading-none sm:text-5xl">Screenplay</h1>
           <p className="max-w-2xl text-muted">
-            Write in plain text; STUDIO formats it as screenplay pages. One page is about one minute of screen time.
+            {handoff ? "Add one Fountain episode from ChatGPT. Automatic scene planning, cast scans and dialogue drafts are off here."
+              : "STUDIO formats plain text as screenplay pages. One page is about one minute of screen time."}
           </p>
           <WorldLine projectId={projectId} world={world} />
-          {caps.can_edit && (
+          {!handoff && caps.can_edit && (
             <Link href={`/projects/${projectId}/partners/dialogue`} className="text-sm text-accent">Find your characters&apos; voices with the Dialogue partner →</Link>
           )}
         </div>
-        <p className="text-xs text-muted">
-          {canonical ? `Approved: revision ${canonical.version_number}` : "No approved version yet"}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs text-muted">
+            {canonical ? `Approved · revision ${canonical.version_number}` : "No approved version yet"}
+          </p>
+          {!handoff && caps.can_edit && (
+            <Link href={`/projects/${projectId}/script?handoff=1`} className="btn">Add Fountain episode</Link>
+          )}
+        </div>
       </header>
       <Flash error={error} notice={notice} />
 
-      <ScenePlanAuto projectId={projectId} pending={pendingBeats} />
-      {caps.can_edit && latestBody.trim() && <CastScanAuto key={versions[0]?.id} projectId={projectId} />}
+      {!handoff && <ScenePlanAuto projectId={projectId} pending={pendingBeats} />}
+      {!handoff && caps.can_edit && latestBody.trim() && <CastScanAuto key={versions[0]?.id} projectId={projectId} />}
 
-      <details className="panel p-4" open>
+      <details className="panel p-4" open={!handoff}>
         <summary className="cursor-pointer list-none font-semibold">Cast ({cast.length}) <span className="text-xs font-normal text-muted">: who they are, while you write</span></summary>
         <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {cast.map((c) => (
@@ -87,32 +94,35 @@ export default async function ScriptPage({
         </div>
       </details>
 
-      {selected && selected.id !== versions[0]?.id && (
+      {!handoff && selected && selected.id !== versions[0]?.id && (
         <p className="panel px-4 py-3 text-sm">You&apos;re looking at revision {selected.version_number}. Saving creates a new revision starting from it.</p>
       )}
 
-      <ScriptDesk key={selected?.id ?? "new"} projectId={projectId} entityId={sp?.entity.id ?? ""}
+      {handoff && selected && selected.id !== versions[0]?.id && (
+        <Link href={`/projects/${projectId}/script?handoff=1`} className="text-accent">Viewing revision {selected.version_number} · Return to the latest revision to add an episode</Link>
+      )}
+      <ScriptDesk handoff={handoff} key={(handoff ? "append-" : "") + (selected?.id ?? "new")} projectId={projectId} entityId={sp?.entity.id ?? ""}
         initial={selected?.content.body ?? ""} parentVersionId={selected?.id ?? ""}
-        baseVersionId={sp?.entity.current_version_id ?? ""} canEdit={!!caps.can_edit} saveAction={saveScreenplay}
+        baseVersionId={sp?.entity.current_version_id ?? ""} canEdit={!!caps.can_edit && (!handoff || selected?.id === versions[0]?.id)} saveAction={saveScreenplay}
         target={targetPages(runtime)} lengthLabel={runtimeInfo(runtime)?.label ?? null} />
 
-      {(!v || v === versions[0]?.id) && (
+      {desk && (!v || v === versions[0]?.id) && (
         <DialogueDesk projectId={projectId} canEdit={!!caps.can_edit} aiReady={aiConfigured()}
           provider={`${DIALOGUE_PROVIDER.provider} ${DIALOGUE_PROVIDER.model} (${DIALOGUE_PROVIDER.location.toLowerCase()})`}
           scenes={desk.scenes} contexts={desk.contexts} proposals={desk.proposals} settings={desk.settings} characters={desk.characters}
           scriptVersionId={desk.scriptVersionId} />
       )}
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_24rem]">
+      {!handoff && <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_24rem]">
         <BreakdownPanel body={selected?.content.body ?? ""} />
         <CastBox projectId={projectId} back={`/projects/${projectId}/script`} cast={cast} canEdit={!!caps.can_edit} originals={originals} />
-      </div>
+      </div>}
 
       {versions.length > 0 && (
         <section className="panel flex flex-col gap-3 p-4" aria-labelledby="hist-h">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="hist-h" className="display text-[22px]">Revision history</h2>
-            {canApprove && selected && (
+            {!handoff && canApprove && selected && (
               <form action={approveScreenplay}>
                 <input type="hidden" name="projectId" value={projectId} />
                 <input type="hidden" name="versionId" value={selected.id} />
@@ -124,7 +134,7 @@ export default async function ScriptPage({
           <ul className="flex flex-col">
             {versions.map((r) => (
               <li key={r.id} className={`flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-2 text-sm ${r.id === selected?.id ? "font-medium" : ""}`}>
-                <Link href={`/projects/${projectId}/script?v=${r.id}`} className="hover:text-accent">
+                <Link href={`/projects/${projectId}/script?v=${r.id}${handoff ? "&handoff=1" : ""}`} className="hover:text-accent">
                   Revision {r.version_number}{r.change_summary ? ` · ${r.change_summary}` : ""}
                 </Link>
                 <span className="text-xs text-muted">

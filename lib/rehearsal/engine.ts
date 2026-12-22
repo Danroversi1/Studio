@@ -3,6 +3,7 @@ import { createMind, observe, predict, type Mind } from "./mind";
 import { createMemory, remember, type Memory } from "./memory";
 import { decide, namedCast } from "./intentions";
 import { societyPlan, societyShift } from "./society";
+import { forParticipant, impact, validateBeats, type DirectorBeat } from "./director-beats";
 import { bound } from "../sim/rules";
 import { studyDays } from "./retests";
 import type { Actor, Cue, Goal, Letter, Experiment, Exposure, Run, Seed, Step } from "./types";
@@ -48,6 +49,7 @@ function advance(
   named: ReturnType<typeof namedCast>,
   trial?: Experiment,
   mail?: Incoming[],
+  director?: DirectorBeat,
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -56,7 +58,9 @@ function advance(
   const find = (id: string) => active.find((x) => x.c.id === id);
   for (const [id, v] of s.attention) s.attention.set(id, Math.trunc(v * 0.75));
   const focus = (c: Cue) => Math.abs(c.stress) + Math.abs(c.happiness) + (c.type === "Report" ? 2 : 1);
-  const cue = busy
+  // A director beat occupies the single scored slot, even on a future story day.
+  // It never becomes a report, market reading, memory receipt or earned lesson.
+  const cue = busy || director
     ? undefined
     : ex?.cues
         .filter(
@@ -89,9 +93,16 @@ function advance(
     attentionBeforeCue = s.attention.get(key) ?? 0;
     s.attention.set(key, clamp(attentionBeforeCue + change, 15));
   }
+  const link = director?.links?.find(l => l.actor === a.id);
+  // Only the named concern gets attention. Use the existing decay on later
+  // days. Never put this interpretation in the source ledger or the mail.
+  if (director && link) {
+    const prior = s.attention.get(link.concern) ?? 0;
+    s.attention.set(link.concern, clamp(prior + 5 * director.intensity, 15));
+  }
   // A named, delivered comparison can put the reader's own old question
   // back in focus. One attention signal a day, no extra mood score.
-  const letter = !busy && !cue && mail?.find((m) => find(m.concern));
+  const letter = !busy && !cue && !link && mail?.find((m) => find(m.concern));
   if (letter) {
     const id = letter.concern;
     s.attention.set(id, clamp((s.attention.get(id) ?? 0) + attentionImpactForReport, 15));
@@ -109,11 +120,16 @@ function advance(
   );
   const before = s.stress;
   const scored = cue && (cue.stress || cue.happiness);
-  const quiet = !busy && !scored && day > 1 && a.rate > 0;
+  const quiet = !busy && !director && !scored && day > 1 && a.rate > 0;
   const { survey, shift } = societyShift(ex, trial, quiet, today);
   let response = "Opening scores held. Quiet recovery begins on Day 2.";
   if (busy) response = "An approved score already exists. No extra response.";
-  else if (cue && scored) {
+  else if (director) {
+    const change = impact(director.intensity, link?.reading);
+    s.stress = bound(s.stress + change.stress);
+    s.happiness = bound(s.happiness + change.happiness);
+    response = "Director beat · " + director.text + " · Replaces the day’s cue or quiet recovery.";
+  } else if (cue && scored) {
     s.stress = bound(s.stress + cue.stress);
     s.happiness = bound(s.happiness + cue.happiness);
     response = "Tried the existing stake reaction instead of recovery.";
@@ -130,7 +146,7 @@ function advance(
   if (cue && !scored) response += " The source affects attention only.";
   if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
-  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue);
+  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link);
   if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
     turn.why = "A message about this concern arrived as it took priority.";
   }
@@ -139,6 +155,7 @@ function advance(
     day,
     actor: a.id,
     through: ex?.through ?? null,
+    ...(director && { directorBeats: [forParticipant(director, a.id)] }),
     stress: s.stress,
     happiness: s.happiness,
     burden,
@@ -165,6 +182,9 @@ export function run(
   includeBackfill = false,
   flow?: DayFlow,
 ): Run {
+  const beats = seed.directorBeats ?? [];
+  const problem = validateBeats(seed, beats);
+  if (problem) throw Error(problem);
   const result: Run = { steps: [], scenes: [] };
   const actors = [...seed.actors].sort((a, b) => a.id.localeCompare(b.id));
   const states = new Map(
@@ -222,6 +242,7 @@ export function run(
         namedCastMembers,
         trials.get(a.id),
         flow?.mail(a.id, day),
+        beats.find(b => b.day === day && b.actors.includes(a.id)),
       ),
     );
     result.steps.push(...steps);

@@ -2,6 +2,11 @@
 
 import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { DirectorEvents } from "./director-events";
+import { Watch } from "./watch";
+import { directedPaths, playableBeats, privateReading, type BeatChange, type SavedBeats } from "@/lib/rehearsal/director-beats";
+import { changeBeat } from "./beat-actions";
+import { WriterPacket } from "./writer-packet";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import { enact } from "@/lib/rehearsal/aftermath";
@@ -19,6 +24,7 @@ import { actions as tactics } from "@/lib/rehearsal/drama";
 
 function Perspective({ step, linked, name }: { step: Step; linked?: string; name: (id: string) => string }) {
   const { goal, cue, recalled } = step;
+  const [interpretation] = privateReading(step);
   return (
     <div className="grid content-start gap-4 text-sm">
       <RetestDay step={step} name={name} />
@@ -56,6 +62,7 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
           </p>
         )}
         <p className="my-2">{step.response}</p>
+        {interpretation && <p className="mb-2 break-words">{interpretation}</p>}
         {step.survey && (
           <p className="mb-2 text-soft">
             Survey · {step.survey.source} · {step.survey.date} ·{" "}
@@ -127,11 +134,13 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
 export function Lab({
   seed,
   project,
+  saved,
   pages,
   readings,
 }: {
   seed: Seed;
   project?: string;
+  saved?: SavedBeats | null;
   pages?: ReviewPage[];
   readings?: ConsequencePage[];
 }) {
@@ -163,7 +172,7 @@ export function Lab({
           },
     [sources, seed],
   );
-  const inputs = useMemo(() => {
+  const setup = useMemo(() => {
     const local =
       remember === filtered.relationshipLearning ? filtered : { ...filtered, relationshipLearning: remember };
     if (!sharing.size) return local;
@@ -178,6 +187,31 @@ export function Lab({
       })),
     };
   }, [filtered, sharing, remember]);
+  const [confirmed, setConfirmed] = useState<SavedBeats>();
+  // A refresh can arrive before or after the save response. Never replay an
+  // older set over a newer one or treat an unavailable read as an empty list.
+  const current = saved && confirmed && confirmed.version > saved.version ? confirmed : saved;
+  const events = useMemo(() => playableBeats(seed, current?.beats ?? []), [seed, current]);
+  const [eventDay, setEventDay] = useState<number>();
+  const [saving, setSaving] = useState(false);
+  async function changeEvents(change: BeatChange) {
+    if (!project || !current || saving) return "Reload to check the saved events.";
+    setEventDay("add" in change ? change.add.day : undefined);
+    setSaving(true);
+    try {
+      const result = await changeBeat(project, seed.day, current.version, change);
+      if ("error" in result) return result.error;
+      const beats = "add" in change
+        ? [...current.beats, change.add].sort((a, b) => a.day - b.day)
+        : current.beats.filter(b => b.id !== change.remove);
+      setConfirmed({ beats, version: result.version });
+      return "";
+    } finally {
+      setSaving(false);
+    }
+  }
+  const inputs = useMemo(() => events.length ? { ...setup, directorBeats: events } : setup, [setup, events]);
+  // Society's existing comparison keeps the director beats fixed.
   const baseline = useMemo(
     () => enact(inputs, { includeBackfill: backfill, learning }).path,
     [inputs, backfill, learning],
@@ -193,7 +227,7 @@ export function Lab({
       ? seed.actors.find((a) => a.id === s.actor)?.concerns.find((c) => c.id === s.cue?.concern)?.title
       : undefined;
   const active = plans.length > 0;
-  const original = !active && !backfill && learning && remember && !sharing.size && sources === "both";
+  const original = !events.length && !active && !backfill && learning && remember && !sharing.size && sources === "both";
   const result = useMemo(
     () =>
       plans.length
@@ -201,8 +235,16 @@ export function Lab({
         : baseline,
     [inputs, baseline, plans, backfill, learning],
   );
+  // Watch compares the exact same settings with only the director beats removed.
+  const withoutEvents = useMemo(() => events.length
+    ? enact(setup, { experiment: plans.length ? plans : undefined, includeBackfill: backfill, learning }).path
+    : result, [setup, result, events, plans, backfill, learning]);
   const { steps, scenes } = result;
+  const directed = useMemo(() => directedPaths(result, inputs), [result, inputs]);
   const choices = useMemo(() => storyChoices(result, seed.actors), [result, seed.actors]);
+  const [selected, setSelected] = useState<(typeof choices.shortlist)[number]>();
+  // Choice objects belong to one exact rehearsal. Changing its inputs clears the path.
+  const path = selected && (choices.shortlist.includes(selected) || choices.more.includes(selected) || directed.includes(selected)) ? selected : undefined;
   const comparison = useMemo(() => {
     if (!active) return;
     const original = storyChoices(baseline, seed.actors);
@@ -239,6 +281,7 @@ export function Lab({
   const arc = steps.filter((s) => s.actor === actor.id);
   const moments = arc.filter(
     (s) =>
+      s.directorBeats?.length ||
       s.changed ||
       s.crossing ||
       s.recalled ||
@@ -271,15 +314,17 @@ export function Lab({
           className="grid gap-2 py-5 break-words"
         >
           <p className="eyebrow">
-            Day {choice.day} · {[...new Set(choice.stakes.map((s) => s.name))].join(" and ")}
+            Day {choice.day} · {directed.includes(choice)
+              ? [choice, ...choice.followUps].map(m => name(m.actor)).join(" and ")
+              : [...new Set(choice.stakes.map((s) => s.name))].join(" and ")}
           </p>
           <h3 className="text-xl font-semibold">{choice.question}</h3>
-          <details className="text-sm text-soft">
+          {choice.stakes.length > 0 && <details className="text-sm text-soft">
             <summary className="cursor-pointer">Why this choice?</summary>
             {choice.stakes.map((m, index) => (
               <p key={index}>
                 <span className="font-medium text-ink">
-                  {!choice.scene && choice.stakes.length === 2
+                  {!choice.scene && !directed.includes(choice) && choice.stakes.length === 2
                     ? index === 0
                       ? "Original aim"
                       : "Competing aim"
@@ -288,12 +333,26 @@ export function Lab({
                 — {m.aim}
               </p>
             ))}
-          </details>
+          </details>}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button className="btn" onClick={() => explore(choice)}>
               {choice.scene ? "Explore this scene" : "Explore this moment"}
             </button>
-            {choice.followUps.length > 0 && (
+            {project && (
+              <button
+                type="button"
+                className="btn"
+                disabled={!current || saving}
+                aria-pressed={path === choice}
+                onClick={() => {
+                  setSelected(choice);
+                  document.getElementById("writer-packet")?.focus();
+                }}
+              >
+                {path === choice ? "Selected for writing" : "Choose this path"}
+              </button>
+            )}
+            {!directed.includes(choice) && choice.followUps.length > 0 && (
               <details>
                 <summary className="cursor-pointer text-sm">See how it plays out</summary>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -556,7 +615,7 @@ export function Lab({
             </p>
           </div>
         </div>
-        {project && pages && (
+        {project && pages && !events.length && (
           <JudgeControls
             project={project}
             pages={sources === "both" || sources === "Report" ? pages : []}
@@ -651,6 +710,14 @@ export function Lab({
   );
   return (
     <>
+      <DirectorEvents seed={seed} events={current?.beats ?? []} onChange={changeEvents}
+        pending={saving} unavailable={!project || !current} />
+      <Watch key={events.map(b => b.id).join("/")} initialDay={eventDay} seed={inputs} path={result} baseline={withoutEvents}
+        onExplore={(day, actor) => explore({ day, actor })} />
+      <nav aria-label="Rehearsal tools" className="flex flex-wrap gap-4 text-sm">
+        <a href="#story-choices" className="link-accent">Choose a story path ↓</a>
+        {project && <a href="#writer-packet" className="link-accent">Writer’s packet ↓</a>}
+      </nav>
       {settings}
       <details ref={replay}>
         <summary className="cursor-pointer py-2 text-sm font-medium">
@@ -702,7 +769,7 @@ export function Lab({
           {!original && (
             <p className="help">
               For personal AI readings, use both sources and recorded prices. Turn on lab learning and
-              Remember past exchanges, then reset any sharing or society changes.
+              Remember past exchanges, and use a rehearsal without director events or changes to sharing or society.
             </p>
           )}
         </>
@@ -737,10 +804,11 @@ export function Lab({
           </p>
         )}
         <p className="help mt-2" aria-live="polite">
-          {choices.shortlist.length
+          {choices.shortlist.length || directed.length
             ? "Let it develop by default. Explore any scene that interests you. Nothing here changes the film."
             : "Nothing calls for a scene this time. You can leave the story as it is."}
         </p>
+        {directed.length > 0 && list(directed)}
         {choices.shortlist.length > 0 && list(choices.shortlist)}
         {choices.more.length > 0 && (
           <details className="border-t border-line pt-4">
@@ -753,6 +821,10 @@ export function Lab({
           </details>
         )}
       </section>
+      {project && (
+        <WriterPacket projectId={project} path={saving || !current ? undefined : path} beatVersion={current?.version ?? 0}
+          rehearsal={{ seed: inputs, run: result, sources, backfill, plans, learning, withoutEvents }} />
+      )}
     </>
   );
 }
