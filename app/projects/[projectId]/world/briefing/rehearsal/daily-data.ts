@@ -1,5 +1,6 @@
 import "server-only";
 import type { DailyResult } from "@/lib/rehearsal/daily";
+import { dailySetupIssue, type SetupIssue } from "@/lib/rehearsal/daily-setup";
 import { supabaseServer } from "@/lib/supabase/server";
 
 type Schedule = { enabled: boolean; version: number; generation: string | null };
@@ -15,6 +16,7 @@ type Run = {
 };
 
 export type DailyData = {
+  setupIssue: SetupIssue;
   enabled: boolean;
   version: number;
   paused: boolean;
@@ -69,6 +71,7 @@ export async function loadDaily(project: string): Promise<DailyData | null> {
     const last = rows.find(r => r.generation === generation && r.status === "complete");
     const now = new Date();
     return {
+      setupIssue: dailySetupIssue(process.env),
       enabled, version, history, latest, paused: clock.data?.paused === true,
       today: now.toISOString().slice(0, 10),
       expired: !!latest && latest.status === "running" && now.getTime() - Date.parse(latest.started_at) >= 600_000,

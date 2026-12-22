@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 import { prepareDaily } from "@/lib/rehearsal/daily-worker";
+import { dailySetupIssue, setupWarning } from "@/lib/rehearsal/daily-setup";
 
 type Command = "enable" | "disable" | "reset" | "prepare";
 
@@ -22,6 +23,11 @@ export async function updateDaily(project: string, version: number, command: Com
     if (schedule.error || (schedule.data?.version ?? 0) !== version) return stale;
     const enabled = schedule.data?.enabled === true;
     const path = `/projects/${project}/world/briefing/rehearsal`;
+    // Recheck on submit, including after a redeploy with a stale tab.
+    if (command === "enable" || command === "prepare") {
+      const error = setupWarning(dailySetupIssue(process.env), command);
+      if (error) return { error };
+    }
     if (command === "prepare") {
       const generation = schedule.data?.generation;
       if (!enabled || !generation) return stale;

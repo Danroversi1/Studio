@@ -36,24 +36,30 @@ Use **Watch day** to inspect the evidence. **Choose this scene** selects the hig
 
 ## Preview verification before enabling Emergence
 
-Use a preview of this branch with an isolated preview database and a test film. The authenticated rehearsal route processes every enabled film in its database. Confirm isolation before invoking it. Keep production off during verification.
+Use a preview with its own migrated database and one test film. Keep production rehearsals off. The route processes every enabled film in the connected database. Verify the preview project reference before enabling the test film. Never copy production database credentials into a preview.
 
-1. After Dan approves preview setup and enables the test film, record the film’s open day. Complete one private day with two characters whose expectations differ. Save a director event for the second private day.
-2. On the next UTC date, invoke the preview’s authenticated `GET /api/cron/rehearsal` with the preview scheduler credential. Record the deployment commit, date, status and counts. A second call should skip the completed slot. Keep credentials out of screenshots and logs.
-3. Open the signed-in rehearsal as director. Verify the morning changes against both days in Watch, check the event participants and select the scene for the packet. Confirm the approved day is unchanged and non-directors cannot load the run. Capture Watch for Dan.
+**Setup needed** means this deployment is missing the scheduler credential or the database configuration for the worker. The director can still turn off an existing schedule. Manual preparation on an already enabled film can work without the scheduler credential. The panel checks for required settings only. It cannot verify their validity or prove a job has run.
+
+1. Configure the preview's Supabase URL, publishable key and server-only service role. Set a separate random `CRON_SECRET` for this deployment. Redeploy and refresh the panel. Keep credentials out of messages, screenshots and logs.
+2. After Dan approves the isolated test, record the open story day. Enable only the test film. Use **Prepare now** with two characters whose expectations differ. Save a fictional director event for private day two. Record the baseline run ID and its UTC date.
+3. On a later UTC date, send an authenticated `GET /api/cron/rehearsal` to the preview using its scheduler credential. Record the commit, UTC time, HTTP status and counts. Expect one completion and no failures. Repeat once and expect one skip with no new completion. A successful response with zero completions on the first call does not demonstrate an overnight run.
+4. As director, confirm the new run links to the baseline and Watch shows the carried lesson and the participants who received the event. Choose the scene and check the packet. Verify the approved day is unchanged and a non-director cannot open the run. Turn the test film off and show Dan the saved Watch view.
 
 ## Rollout checklist
 
 - [x] Review the separate upload and duration fix.
-- [ ] Confirm direct storage access and the small-image fallback on the deployed origin.
-- [ ] Integrate the rehearsal engine from #41. Review the separate character perspectives migration from #31 if needed for that feature.
+- [x] Verify the small-image relay on 14 original illustrations and a direct 5,284,116-byte PNG upload. All stored checksums matched.
+- [x] Integrate the rehearsal engine from #41. The separate character perspectives migration from #31 remains outside this release.
 - [x] Build Watch, saved director events, per-character readings and packet preparation.
 - [x] Build Fountain append, shot preview, timing guidance and proposal-only storyboard imports.
-- [ ] After #41, review and apply the three #43 migrations before rollout. In timestamp order these add storyboard import, screenplay append and rehearsal beats. Only directors can read or change rehearsal events. The two return forms retain existing editor permissions. Test the signed-in workflow on a preview database.
+- [x] Apply the three #43 migrations for storyboard import, screenplay append and rehearsal beats.
+- [x] Verify the signed-in Script desk and three 60-second boards. Confirm the 14 illustrations render in the Episode 03 print view.
+- [ ] Test new episode and storyboard submissions on an isolated preview database.
 - [x] Build private daily scheduling with learning on, saved runs, duplicate protection, failure status, retry and reset.
 - [x] Carry dated lessons and pending replies across mornings. Test withdrawal, observer isolation, source cutoffs, natural decay and the day 30 boundary.
 - [x] Show earlier event sets, suggest editable readings from event text and prepare a packet from a saved run.
-- [ ] After #43, Dan reviews and applies `20261221223000_daily_rehearsal.sql`, verifies `CRON_SECRET` and the server-side Supabase service role, and decides when to merge and deploy. The cron endpoint rejects requests without the configured secret.
+- [x] Merge #42, #41, #43 and #44 in order. Apply `20261221223000_daily_rehearsal.sql` and publish the combined build. Verify zero enabled schedules at rollout.
+- [ ] Verify the scheduler credential and service role on the target deployment before activation. The rehearsal route rejects requests without its configured secret.
 - [x] Restore #43’s live market actions and isolate scheduled market reads. All 256 local comparisons match.
 - [x] Put the overnight changes, delivered events and one scene question first. Verify a local two-day rehearsal over HTTP with disposable PostgreSQL and review the Watch screen.
 - [ ] Verify a real preview cron invocation and capture the next morning’s Watch screen for Dan. The enabling director must retain approval rights. If that person loses access, a current director can switch preparation off and back on.

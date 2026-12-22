@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateDaily } from "./daily-actions";
 import { DAYS } from "@/lib/rehearsal/types";
+import { setupWarning } from "@/lib/rehearsal/daily-setup";
 import { MorningBrief } from "./morning-brief";
 import type { DailyData } from "./daily-data";
 
@@ -43,6 +44,9 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
   const [message, setMessage] = useState<Awaited<ReturnType<typeof updateDaily>>>();
   if (!data) return <p className="help">Daily preparation is unavailable. You can still explore the rehearsal.</p>;
   const { enabled, version, paused, latest, recap, history, expired, today } = data;
+  const warning = setupWarning(data.setupIssue, "enable");
+  const canPrepare = !setupWarning(data.setupIssue, "prepare");
+  const state = !enabled ? "Off" : paused ? "Paused with the world" : warning ? "On" : "On · Learning enabled";
   const done = latest?.run_date === today && latest.status === "complete";
   const active = latest?.status === "running" && !expired;
   const failed = latest?.status === "failed" || expired;
@@ -69,22 +73,35 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="display text-3xl" id="daily-title">Daily rehearsal</h2>
-            <p className="eyebrow">{enabled ? paused ? "Paused with the world" : "On · Learning enabled" : "Off"} · 10:17 UTC</p>
+            <p className="eyebrow">{state} · {warning ? "Setup needed" : "10:17 UTC"}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {enabled && !paused && !done && !active && (
+            {enabled && canPrepare && !paused && !done && !active && (
               <button type="button" className="btn-primary" disabled={pending} onClick={() => send("prepare")}>
                 {failed && latest?.run_date === today ? "Retry today" : "Prepare now"}
               </button>
             )}
-            <button type="button" className={enabled ? "btn" : "btn-primary"} disabled={pending}
+            <button type="button" className={enabled ? "btn" : "btn-primary"} disabled={pending || (!enabled && !!warning)}
+              aria-describedby={warning ? "daily-setup" : undefined}
               onClick={() => send(enabled ? "disable" : "enable")}>
               {enabled ? "Turn off" : "Turn on daily rehearsals"}
             </button>
           </div>
         </div>
-        <p className="help">Studio prepares one private day each morning and carries each character’s lessons into the next run.
-          The film stays on its open day. No paid model calls or approvals.</p>
+        {warning ? (
+          <div className="grid gap-2">
+            <p id="daily-setup" className="text-warn" role="status">{warning}</p>
+            <details className="help">
+              <summary className="cursor-pointer">Deployment settings</summary>
+              <p className="mt-1 break-words">Check {data.setupIssue === "worker"
+                ? "NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY"
+                : "CRON_SECRET"} in the server environment. Redeploy after changes, then refresh the status.</p>
+            </details>
+          </div>
+        ) : (
+          <p className="help">Studio prepares one private day each morning and carries each character’s lessons into the next run.
+            The film stays on its open day. No paid model calls or approvals.</p>
+        )}
         {enabled && opening && next && !active && (
           <p className="help">Next private day · {next}. {next < opening + DAYS
             ? "Add an event below for that day to include it. Earlier days stay as recorded."
@@ -96,7 +113,7 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
             {latest ? <>
               {latest.run_date} · Day {latest.day} · {done ? "Prepared today" : active ? "Preparing…" :
                 expired ? "Preparation timed out" : latest.status === "failed" ? latest.error || "Preparation failed" : "Prepared"}
-            </> : enabled ? "Waiting for the first run." : "No current run."}
+            </> : enabled && !warning ? "Waiting for the first run." : "No current run."}
           </p>
           <button type="button" className="link-accent" disabled={pending}
             onClick={() => { setMessage(undefined); start(() => router.refresh()); }}>Refresh status</button>
