@@ -2,6 +2,8 @@
 import { suggestEvidence } from "./evidence-actions";
 import { checkedEvidence } from "@/lib/characters/concern-evidence";
 import { supabaseServer } from "@/lib/supabase/server";
+import { draftReadings } from "@/lib/characters/perspective-drafts";
+import { perspectiveDesk } from "@/lib/characters/perspective-data";
 import { readConcerns } from "@/lib/characters/concern-data";
 import { concernError, type Decision, type Desk, type Target } from "@/lib/characters/concerns";
 
@@ -12,7 +14,7 @@ export async function openConcerns(target: Target): Promise<Desk> {
     db.rpc("my_project_capabilities", { p_project: project }),
     db
       .from("entities")
-      .select("id")
+      .select("id,name")
       .eq("project_id", project)
       .eq("id", character)
       .eq("kind", "character")
@@ -23,7 +25,7 @@ export async function openConcerns(target: Target): Promise<Desk> {
   ]);
   if (!caps.data?.can_approve_canonical || !person.data || clock.error) throw Error("Director required");
   const day = (clock.data?.clock_day ?? 0) + 1;
-  const [entries, stakes, changes] = await Promise.all([
+  const [entries, stakes, changes, perspectives, views] = await Promise.all([
     readConcerns(db, target, day),
     db
       .from("character_beats")
@@ -44,6 +46,15 @@ export async function openConcerns(target: Target): Promise<Desk> {
       .order("day", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(100),
+    perspectiveDesk(db, target, day),
+    db
+      .from("relationship_arcs")
+      .select("id,speaker,partner,trust,day,seq")
+      .eq("project_id", project)
+      .eq("speaker", character)
+      .lte("day", day)
+      .order("day", { ascending: false })
+      .order("seq", { ascending: false }),
   ]);
   if (stakes.error || changes.error) throw Error("Sources unavailable");
   const events: Desk["events"] = [];
@@ -71,7 +82,11 @@ export async function openConcerns(target: Target): Promise<Desk> {
         events.push({ id: e.id, day: e.day, title: String(v.title ?? "Approved event") });
     }
   }
-  return { day, entries, stakes: stakes.data, events };
+  if (perspectives) {
+    // If the relationship read fails, still offer the personal reading.
+    perspectives.drafts = draftReadings(target, person.data.name, day, entries, perspectives, views.data ?? []);
+  }
+  return { day, entries, stakes: stakes.data, events, perspectives };
 }
 
 export async function approveConcern({ project, character }: Target, d: Decision) {

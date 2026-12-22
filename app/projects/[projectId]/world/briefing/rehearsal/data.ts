@@ -1,6 +1,9 @@
 import "server-only";
 import { activeValues, type Beat } from "@/lib/characters/room";
+import { readPerspectives } from "@/lib/characters/perspective-data";
+import { perspectivesAt, predictions, startingMemory } from "@/lib/characters/perspectives";
 import { realDateOf } from "@/lib/knowledge/timeline";
+import { reviewBatches, type ReportPair } from "@/lib/rehearsal/judge-batches";
 import { makeSeed, type Raw } from "@/lib/rehearsal/sources";
 import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
 import type { Region } from "@/lib/society/sources";
@@ -18,7 +21,7 @@ type Priority = Omit<Beat, "details"> & { character_id: string };
 
 // Read the same approved ledger as the Daily Briefing, through the open day only.
 // Only the dated outside coverage can advance during a rehearsal.
-export async function loadSeed(project: string): Promise<Seed> {
+export async function loadSeed(project: string, inspect?: (pair: ReportPair) => void): Promise<Seed> {
   const {
     db,
     desk,
@@ -33,7 +36,7 @@ export async function loadSeed(project: string): Promise<Seed> {
   const anchor = date ?? null;
   const today = new Date().toISOString().slice(0, 10);
   const ids = new Set(cast.filter((p) => p.mood).map((p) => p.id));
-  const [settings, profiles, priorities, rules] = await Promise.all([
+  const [settings, profiles, priorities, rules, readings] = await Promise.all([
     db.from("bubble_settings").select("society_regions").eq("project_id", project).maybeSingle(),
     pages<Temperament>((from, to) =>
       db
@@ -69,6 +72,7 @@ export async function loadSeed(project: string): Promise<Seed> {
         .order("id")
         .range(from, to),
     ),
+    readPerspectives(db, project, day).catch(() => null),
   ]);
 
   const configured: string[] = settings.error ? [] : (settings.data?.society_regions ?? ["US", "EU"]);
@@ -85,9 +89,20 @@ export async function loadSeed(project: string): Promise<Seed> {
       mine.map((b) => ({ ...b, details: {} })),
       day,
     );
-    const views = new Map<string, number>();
+    // Only active aims in this opening carry into a trial. A private prediction
+    // supplies no connection between actors and no motive to the other side.
+    const activeConcerns = open.filter((c) => c.intensity > 0);
+    const personal = perspectivesAt(
+      { project, character: id },
+      day,
+      activeConcerns.flatMap((c) => c.history),
+      readings ?? [],
+      ids,
+    );
+    const views = new Map<string, Actor["views"][number]>();
     for (const arc of arcs) {
-      if (arc.speaker === id && ids.has(arc.partner)) views.set(arc.partner, arc.trust);
+      if (arc.speaker === id && ids.has(arc.partner))
+        views.set(arc.partner, { partner: arc.partner, trust: arc.trust, respect: arc.respect });
     }
     return [
       {
@@ -101,7 +116,8 @@ export async function loadSeed(project: string): Promise<Seed> {
         rate: profile?.recovery ?? 20,
         threshold: profile?.threshold ?? 60,
         scored: scored.has(id),
-        views: Array.from(views, ([partner, trust]) => ({ partner, trust })),
+        expectations: predictions(personal),
+        views: [...views.values()],
         concerns: open.map(({ root, title, kind, test, intensity, history }) => {
           const stake = mine.find((b) => b.kind === "Stake" && b.id === root.stake_id);
           const commitment = commitments.find((b) => b.id === stake?.parent_id);
@@ -116,6 +132,7 @@ export async function loadSeed(project: string): Promise<Seed> {
             test,
             intensity,
             fade: root.fade ?? 0,
+            memory: startingMemory(personal, history),
             stake: stake?.id,
             commitment: commitment?.body,
             used,
@@ -185,17 +202,34 @@ export async function loadSeed(project: string): Promise<Seed> {
     (clock.data?.buffer_anchor && clock.data.buffer_anchor !== anchor)
   )
     throw Error("Rehearsal changed");
-  return makeSeed({
-    day,
-    anchor,
-    today,
-    regions: surveys ? regions : [],
-    actors,
-    desk,
-    influences: active,
-    snapshots,
-    prices,
-    rules,
-    surveys: surveys ?? {},
-  });
+  const seed = makeSeed(
+    {
+      day,
+      anchor,
+      today,
+      regions: surveys ? regions : [],
+      actors,
+      desk,
+      influences: active,
+      snapshots,
+      prices,
+      rules,
+      surveys: surveys ?? {},
+    },
+    inspect,
+  );
+  return {
+    ...seed,
+    emotionalFeedback: true,
+    relationshipLearning: true,
+    interpretSilence: true,
+    ...(readings === null && { perspectivesUnavailable: true }),
+  };
+}
+
+// The page sends the browser counts and fingerprints, never this private input.
+export async function loadReview(project: string) {
+  const pairs: ReportPair[] = [];
+  const seed = await loadSeed(project, (pair) => pairs.push(pair));
+  return { seed, batches: reviewBatches(project, seed.day, pairs) };
 }

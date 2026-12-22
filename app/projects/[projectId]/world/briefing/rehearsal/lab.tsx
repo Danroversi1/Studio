@@ -4,8 +4,16 @@ import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { storyChoices, type Moment } from "@/lib/rehearsal/choices";
 import { realDateOf } from "@/lib/knowledge/timeline";
-import { run } from "@/lib/rehearsal/engine";
+import { enact } from "@/lib/rehearsal/aftermath";
+import type { ConsequencePage } from "@/lib/rehearsal/consequence-page";
+import { ConsequencePreview } from "./consequence-preview";
+import type { Sharing } from "@/lib/rehearsal/sharing";
 import { DAYS, type Experiment, type Seed, type Step } from "@/lib/rehearsal/types";
+import type { ReviewPage } from "@/lib/rehearsal/judge-batches";
+import { JudgeControls } from "./judge-controls";
+import { RetestDay, RetestPreview, sharingKey } from "./retest-preview";
+import { CastTransfer } from "./cast-transfer";
+import { TrialPlayer } from "./trial-player";
 import { SocietyControls } from "./society-controls";
 import { actions as tactics } from "@/lib/rehearsal/drama";
 
@@ -13,12 +21,15 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
   const { goal, cue, recalled } = step;
   return (
     <div className="grid content-start gap-4 text-sm">
+      <RetestDay step={step} name={name} />
       <div>
         <p className="eyebrow">{goal ? goal.kind + " behind the choice" : "Motivation"}</p>
         {goal ? (
           <>
             <h3 className="my-2 text-lg font-semibold">{goal.aim}</h3>
-            <p className="font-medium">Next move · {goal.task}</p>
+            <p className="font-medium">
+              {step.dispatch || step.answer ? "Ongoing task" : "Next move"} · {goal.task}
+            </p>
             <p className="mt-1">{goal.why}</p>
             {goal.responseTo && (
               <p className="mt-2 text-soft">
@@ -60,20 +71,40 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
             </p>
             <p className="font-medium">{cue.title}</p>
             {linked && <p>Relevant concern · {linked}</p>}
-            <p className="text-soft">{cue.reason}</p>
+            {cue.question && cue.question !== goal?.task && <p>{cue.question}</p>}
+            <details>
+              <summary className="cursor-pointer text-soft">Why this source?</summary>
+              <p>{cue.reason}</p>
+              {cue.earlier && (
+                <p>
+                  Also seen on Day {cue.earlier.reached} · published {cue.earlier.date} · {cue.earlier.title}
+                </p>
+              )}
+            </details>
             {step.impression && !recalled && <p className="mt-2">Interpretation · {step.impression}</p>}
           </div>
         )}
+        {step.investigations?.map((i) => (
+          <details key={i.id + i.concern} className="mt-3">
+            <summary className="cursor-pointer">Worth investigating · {i.question}</summary>
+            <p>
+              {i.date} · {i.title}
+            </p>
+            <p className="text-soft">{i.reason}. This question has no effect on the rehearsal.</p>
+          </details>
+        ))}
       </div>
       {recalled && (
         <div className="bg-accent-soft p-4">
           <p className="eyebrow">Reconsidering Day {recalled.day}</p>
           <p className="my-1 font-medium">{recalled.aim}</p>
           <p>
-            {recalled.title} · {recalled.original.date}
+            {recalled.title}
+            {recalled.original.date && " · " + recalled.original.date}
           </p>
           <p>First impression · {recalled.first}</p>
-          {recalled.previous.day !== recalled.original.day && (
+          {(recalled.previous.day !== recalled.original.day ||
+            recalled.previous.reading !== recalled.original.reading) && (
             <p>
               Day {recalled.previous.day} · {recalled.previous.title} · {recalled.previous.reading}
             </p>
@@ -93,20 +124,64 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
   );
 }
 
-export function Lab({ seed }: { seed: Seed }) {
+export function Lab({
+  seed,
+  project,
+  pages,
+  readings,
+}: {
+  seed: Seed;
+  project?: string;
+  pages?: ReviewPage[];
+  readings?: ConsequencePage[];
+}) {
   const [backfill, setBackfill] = useState(false);
   const [sources, setSources] = useState("both");
-  const inputs = useMemo(
+  const [learning, setLearning] = useState(true);
+  const [remember, setRemember] = useState(seed.relationshipLearning === true);
+  // Match only this actor, day and wording. No preference is saved to the film.
+  const [sharing, setSharing] = useState(new Map<string, Sharing>());
+  const changeSharing = (key: string, value?: Sharing) => {
+    setSharing((current) => {
+      const next = new Map(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    });
+  };
+  const filtered = useMemo(
     () =>
       sources === "both"
         ? seed
         : {
             ...seed,
-            exposures: seed.exposures.map((e) => ({ ...e, cues: e.cues.filter((c) => c.type === sources) })),
+            exposures: seed.exposures.map((e) => ({
+              ...e,
+              investigations: sources === "Report" ? e.investigations : undefined,
+              cues: e.cues.filter((c) => c.type === sources),
+            })),
           },
     [sources, seed],
   );
-  const baseline = useMemo(() => run(inputs, undefined, backfill), [inputs, backfill]);
+  const inputs = useMemo(() => {
+    const local =
+      remember === filtered.relationshipLearning ? filtered : { ...filtered, relationshipLearning: remember };
+    if (!sharing.size) return local;
+    return {
+      ...local,
+      actors: filtered.actors.map((a) => ({
+        ...a,
+        concerns: a.concerns.map((c) => {
+          const value = sharing.get(sharingKey(filtered, a.id, c));
+          return value ? { ...c, sharing: value } : c;
+        }),
+      })),
+    };
+  }, [filtered, sharing, remember]);
+  const baseline = useMemo(
+    () => enact(inputs, { includeBackfill: backfill, learning }).path,
+    [inputs, backfill, learning],
+  );
   const first = baseline.scenes.find((s) => !s.repeat);
   const [day, setDay] = useState(first?.day ?? seed.day);
   const [focus, setFocus] = useState(first?.left ?? seed.actors[0].id);
@@ -118,9 +193,13 @@ export function Lab({ seed }: { seed: Seed }) {
       ? seed.actors.find((a) => a.id === s.actor)?.concerns.find((c) => c.id === s.cue?.concern)?.title
       : undefined;
   const active = plans.length > 0;
+  const original = !active && !backfill && learning && remember && !sharing.size && sources === "both";
   const result = useMemo(
-    () => (plans.length ? run(inputs, plans, backfill) : baseline),
-    [inputs, baseline, plans, backfill],
+    () =>
+      plans.length
+        ? enact(inputs, { experiment: plans, includeBackfill: backfill, learning }).path
+        : baseline,
+    [inputs, baseline, plans, backfill, learning],
   );
   const { steps, scenes } = result;
   const choices = useMemo(() => storyChoices(result, seed.actors), [result, seed.actors]);
@@ -158,7 +237,20 @@ export function Lab({ seed }: { seed: Seed }) {
   const timeline = Array.from({ length: DAYS }, (_, i) => seed.day + i);
   const lastDay = seed.day + DAYS - 1;
   const arc = steps.filter((s) => s.actor === actor.id);
-  const moments = arc.filter((s) => s.changed || s.crossing || s.recalled || s.cue);
+  const moments = arc.filter(
+    (s) =>
+      s.changed ||
+      s.crossing ||
+      s.recalled ||
+      s.cue ||
+      s.investigations?.length ||
+      s.labReplies?.length ||
+      s.inbox?.length ||
+      s.dispatch ||
+      s.answer ||
+      s.feedback?.length ||
+      s.viewChanges?.length,
+  );
   const pick = (rows: Step[], d: number, who = actor.id) => rows.find((s) => s.actor === who && s.day === d)!;
   const step = pick(arc, day);
   const base = pick(baseline.steps, day);
@@ -173,16 +265,17 @@ export function Lab({ seed }: { seed: Seed }) {
   ] as const;
   const list = (items: typeof choices.shortlist) => (
     <ol className="divide-y divide-line">
-      {items.map((choice) => (
+      {items.map((choice, i) => (
         <li
-          key={choice.scene ? "scene-" + choice.scene.thread : choice.day + "-" + choice.actor}
+          key={choice.scene ? "scene-" + choice.scene.thread : choice.day + "-" + choice.actor + "-" + i}
           className="grid gap-2 py-5 break-words"
         >
           <p className="eyebrow">
             Day {choice.day} · {[...new Set(choice.stakes.map((s) => s.name))].join(" and ")}
           </p>
           <h3 className="text-xl font-semibold">{choice.question}</h3>
-          <div className="grid gap-1 text-sm text-soft">
+          <details className="text-sm text-soft">
+            <summary className="cursor-pointer">Why this choice?</summary>
             {choice.stakes.map((m, index) => (
               <p key={index}>
                 <span className="font-medium text-ink">
@@ -195,7 +288,7 @@ export function Lab({ seed }: { seed: Seed }) {
                 — {m.aim}
               </p>
             ))}
-          </div>
+          </details>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button className="btn" onClick={() => explore(choice)}>
               {choice.scene ? "Explore this scene" : "Explore this moment"}
@@ -232,6 +325,11 @@ export function Lab({ seed }: { seed: Seed }) {
             : "No knowledge calendar · Internal pressures only"}
         </p>
       </div>
+      {seed.perspectivesUnavailable && (
+        <p className="help">
+          Saved interpretations are unavailable. This run uses the concern history and observed actions.
+        </p>
+      )}
       <label className="flex flex-wrap items-center gap-2 text-sm">
         Outside sources
         <select
@@ -292,7 +390,9 @@ export function Lab({ seed }: { seed: Seed }) {
           {timeline.map((d) => {
             const count = scenes.filter((s) => s.day === d).length;
             const risk = crossings.some((s) => s.day === d);
-            const source = arc.some((s) => s.day === d && s.cue);
+            const entry = pick(arc, d);
+            const source =
+              entry.cue || entry.labReplies?.length || entry.inbox?.length || entry.feedback?.length;
             const label =
               "Day " +
               d +
@@ -321,8 +421,8 @@ export function Lab({ seed }: { seed: Seed }) {
           })}
         </div>
         <p className="text-xs text-muted">
-          ● Scene idea &nbsp; <span className="text-ember">◆</span> Breaking point crossing &nbsp; □ Source
-          for {actor.name} · Outside available dates, only internal pressures continue.
+          ● Scene idea &nbsp; <span className="text-ember">◆</span> Breaking point crossing &nbsp; □ Source or
+          reply for {actor.name} · Outside available dates, the rehearsal can still follow earlier events.
         </p>
       </section>
 
@@ -456,6 +556,16 @@ export function Lab({ seed }: { seed: Seed }) {
             </p>
           </div>
         </div>
+        {project && pages && (
+          <JudgeControls
+            project={project}
+            pages={sources === "both" || sources === "Report" ? pages : []}
+            actor={actor.id}
+            name={actor.name}
+            day={day}
+            follow={setDay}
+          />
+        )}
         {moments.length > 0 && (
           <label className="grid gap-1 text-sm text-muted">
             Jump to a turning point for {actor.name}
@@ -475,6 +585,13 @@ export function Lab({ seed }: { seed: Seed }) {
                     m.changed && "Change of plan",
                     m.recalled && "Recalled evidence",
                     m.cue?.type,
+                    !!m.investigations?.length && "Worth investigating",
+                    !!m.labReplies?.length && "Lab reply",
+                    !!m.inbox?.length && "Message received",
+                    m.dispatch && "Follow-up action",
+                    m.answer && "Response chosen",
+                    !!m.feedback?.length && "Reply received",
+                    !!m.viewChanges?.length && "Relationship memory",
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -519,7 +636,7 @@ export function Lab({ seed }: { seed: Seed }) {
           </div>
           <div className="border-t border-line pt-4">
             <Perspective step={step} linked={linkedConcern(step)} name={name} />
-            {step.recalled && (
+            {step.recalled && step.recalled.original.type !== "Concern" && (
               <button
                 className="btn mt-3"
                 onClick={() => explore({ day: step.recalled!.day, actor: step.actor })}
@@ -558,6 +675,38 @@ export function Lab({ seed }: { seed: Seed }) {
           {days}
         </div>
       </details>
+      <RetestPreview
+        seed={inputs}
+        result={result}
+        follow={(actor, day) => explore({ actor, day })}
+        learning={learning}
+        onLearning={setLearning}
+        onRemember={setRemember}
+        sharing={sharing}
+        onSharing={changeSharing}
+      />
+      <CastTransfer seed={inputs} path={result} day={day} />
+      {project && (
+        <TrialPlayer
+          key={JSON.stringify([project, seed.actors.map(a => a.id)])}
+          project={project}
+          actors={seed.actors}
+        />
+      )}
+      {project && readings && readings.length > 0 && (
+        <>
+          {/* Keep a paid result and any pending call through settings changes. */}
+          <div hidden={!original}>
+            <ConsequencePreview project={project} pages={readings} />
+          </div>
+          {!original && (
+            <p className="help">
+              For personal AI readings, use both sources and recorded prices. Turn on lab learning and
+              Remember past exchanges, then reset any sharing or society changes.
+            </p>
+          )}
+        </>
+      )}
 
       <section
         id="story-choices"
@@ -589,7 +738,7 @@ export function Lab({ seed }: { seed: Seed }) {
         )}
         <p className="help mt-2" aria-live="polite">
           {choices.shortlist.length
-            ? "Explore a possibility or leave it open. Each person’s reasons are private. Nothing here changes the film."
+            ? "Let it develop by default. Explore any scene that interests you. Nothing here changes the film."
             : "Nothing calls for a scene this time. You can leave the story as it is."}
         </p>
         {choices.shortlist.length > 0 && list(choices.shortlist)}

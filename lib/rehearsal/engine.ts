@@ -4,21 +4,13 @@ import { createMemory, remember, type Memory } from "./memory";
 import { decide, namedCast } from "./intentions";
 import { societyPlan, societyShift } from "./society";
 import { bound } from "../sim/rules";
-import {
-  DAYS,
-  type Actor,
-  type Cue,
-  type Goal,
-  type Experiment,
-  type Exposure,
-  type Run,
-  type Seed,
-  type Step,
-} from "./types";
+import { studyDays } from "./retests";
+import type { Actor, Cue, Goal, Letter, Experiment, Exposure, Run, Seed, Step } from "./types";
 
 const clamp = (value: number, max: number) => Math.min(max, Math.max(-max, value));
+const attentionImpactForReport = 12;
 function attentionImpact(cue: Cue) {
-  if (cue.type === "Report") return 12;
+  if (cue.type === "Report") return attentionImpactForReport;
   if (cue.movement == null) return 8;
   return Number.isFinite(cue.movement) ? Math.min(8, Math.round(Math.abs(cue.movement) * 2)) : 0;
 }
@@ -28,6 +20,14 @@ function recover(value: number, target: number, rate: number) {
   return bound(value + Math.sign(gap) * Math.ceil((Math.abs(gap) * rate) / 100));
 }
 
+type Incoming = { concern: string; letter: Letter };
+// A rehearsal extension may queue private mail after the day's encounters.
+// The ordinary replay remains available as an exact control.
+export type DayFlow = {
+  extension?: number;
+  mail: (actor: string, day: number) => Incoming[];
+  endDay: (day: number, path: Run) => void;
+};
 type State = {
   stress: number;
   happiness: number;
@@ -47,6 +47,7 @@ function advance(
   today: string,
   named: ReturnType<typeof namedCast>,
   trial?: Experiment,
+  mail?: Incoming[],
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -68,6 +69,13 @@ function advance(
             find(r.concern)!.level - find(l.concern)!.level ||
             l.id.localeCompare(r.id),
         )[0];
+  // A reporter can notice a question without changing attention, scoring,
+  // entering another person's scene or crowding out an actionable lead.
+  const investigations = busy
+    ? []
+    : ex?.investigations?.filter(
+        (i) => ex.through && ex.through <= today && i.date <= ex.through && find(i.concern),
+      );
   let recalled: Step["recalled"];
   let impression: string | undefined;
   let attentionBeforeCue: number | undefined;
@@ -75,10 +83,18 @@ function advance(
     const key = cue.concern;
     const impact = attentionImpact(cue);
     recalled = remember(s.memory, day, cue, find(key)!.c);
-    impression = s.memory.beliefs.get(key)?.previous.reading;
+    const reading = s.memory.beliefs.get(key)?.previous;
+    if (reading?.id === cue.id) impression = reading.reading;
     const change = cue.effect === "lower" ? -impact : impact;
     attentionBeforeCue = s.attention.get(key) ?? 0;
     s.attention.set(key, clamp(attentionBeforeCue + change, 15));
+  }
+  // A named, delivered comparison can put the reader's own old question
+  // back in focus. One attention signal a day, no extra mood score.
+  const letter = !busy && !cue && mail?.find((m) => find(m.concern));
+  if (letter) {
+    const id = letter.concern;
+    s.attention.set(id, clamp((s.attention.get(id) ?? 0) + attentionImpactForReport, 15));
   }
   const burden = Math.min(
     12,
@@ -112,8 +128,12 @@ function advance(
       " points of unresolved fear in the stress target.";
   } else if (day > 1) response = "Recovery is set to zero.";
   if (cue && !scored) response += " The source affects attention only.";
+  if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
   const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue);
+  if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
+    turn.why = "A message about this concern arrived as it took priority.";
+  }
   s.goal = goal;
   return {
     day,
@@ -123,10 +143,14 @@ function advance(
     happiness: s.happiness,
     burden,
     goal,
+    ...(mail?.length && {
+      inbox: (letter ? [letter, ...mail.filter((m) => m !== letter)] : mail).map((m) => m.letter),
+    }),
     changed,
     turn,
     crossing,
     cue,
+    ...(investigations?.length && { investigations }),
     recalled,
     impression,
     response,
@@ -135,7 +159,12 @@ function advance(
   };
 }
 
-export function run(seed: Seed, experiment?: Experiment | Experiment[], includeBackfill = false): Run {
+export function run(
+  seed: Seed,
+  experiment?: Experiment | Experiment[],
+  includeBackfill = false,
+  flow?: DayFlow,
+): Run {
   const result: Run = { steps: [], scenes: [] };
   const actors = [...seed.actors].sort((a, b) => a.id.localeCompare(b.id));
   const states = new Map(
@@ -146,10 +175,19 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         happiness: a.happiness,
         attention: new Map(),
         mind: createMind(),
-        memory: createMemory(),
+        memory: createMemory(a.concerns, seed.day),
       } as State,
     ]),
   );
+  const predictFor = (observer: Actor, target: string, goal: Goal, day: number) =>
+    predict(
+      states.get(observer.id)!.mind,
+      target,
+      goal.tactic,
+      observer.views.find((v) => v.partner === target)?.trust,
+      day,
+      { day: seed.day, expectations: observer.expectations },
+    );
   const exposures = new Map(
     seed.exposures.map((e) => [
       e.actor + "/" + e.day,
@@ -171,7 +209,8 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
   const trials = societyPlan(seed, experiment);
-  for (let day = seed.day; day < seed.day + DAYS; day++) {
+  const days = studyDays(flow?.extension);
+  for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>
       advance(
         a,
@@ -182,6 +221,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         seed.today,
         namedCastMembers,
         trials.get(a.id),
+        flow?.mail(a.id, day),
       ),
     );
     result.steps.push(...steps);
@@ -197,7 +237,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         if (!x || !y) continue;
         // A protagonist can receive yesterday's item a day later. Only
         // consider exact versions each side independently encountered.
-        const joint =
+        const joint: [Cue, Cue] | undefined =
           l.cue && l.cue.id === r.cue?.id
             ? [l.cue, r.cue]
             : l.cue && yesterday[j]?.cue?.id === l.cue.id
@@ -214,8 +254,8 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
         if (!shared && day !== seed.day && !l.changed && !r.changed && !l.crossing && !r.crossing) continue;
         const ls = states.get(a.id)!,
           rs = states.get(b.id)!;
-        const left = predict(ls.mind, b.id, x.tactic, a.views.find((v) => v.partner === b.id)?.trust, day),
-          right = predict(rs.mind, a.id, y.tactic, b.views.find((v) => v.partner === a.id)?.trust, day);
+        const left = predictFor(a, b.id, x, day),
+          right = predictFor(b, a.id, y, day);
         const key = JSON.stringify([a.id, b.id, x.concern, y.concern, shared?.subject ?? "pair"]);
         const repeat = seen.has(key);
         // One staging per distinct combination of goals and visible actions.
@@ -237,7 +277,7 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
           : named
             ? "An open concern names the other person. The meeting is hypothetical."
             : "A recorded relationship connects two competing choices.";
-        const question = stage(a, x, b, y, left.expected, right.expected, repeat, shared?.title);
+        const question = stage(a, x, b, y, left.expected, right.expected, repeat, shared?.title, joint);
         result.scenes.push({
           thread,
           day,
@@ -266,6 +306,26 @@ export function run(seed: Seed, experiment?: Experiment | Experiment[], includeB
           ],
         });
       }
+    flow?.endDay(day, result);
+    // A matched rehearsal can change the sender's stress *after* the same
+    // visible act. Keep that day intact. Tomorrow still uses normal recovery.
+    const branch = seed.afterSend;
+    if (seed.emotionalFeedback && branch?.day === day) {
+      const sent = steps.find((s) => s.actor === branch.actor);
+      const message = sent?.dispatch?.recipient
+        ? sent.dispatch
+        : sent?.answer?.kind === "ask"
+          ? sent.answer
+          : null;
+      if (
+        !message ||
+        message.request !== branch.request ||
+        !Number.isSafeInteger(branch.stress) ||
+        Math.abs(branch.stress) > 100
+      )
+        throw Error("Changed pressure comparison");
+      states.get(branch.actor)!.stress = branch.stress;
+    }
     yesterday = steps;
   }
   return result;
