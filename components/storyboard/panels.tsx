@@ -13,7 +13,7 @@ import {
 import { lensFromLink } from "@/lib/storyboard/lens-link";
 import { LOOK_PRESETS } from "@/lib/storyboard/look";
 import { SHAPES, type BuiltinShape } from "@/lib/storyboard/shapes";
-import { ANGLES, SIZES, labelOf, type ShotContent } from "@/lib/storyboard/shot";
+import { ANGLES, DURATION_INPUT, SIZES, labelOf, type ShotContent } from "@/lib/storyboard/shot";
 import { imageSize, uploadImage } from "@/lib/storyboard/upload";
 import { KIND_LABELS, LENS_ADDICTION_URL, PURPOSES, type FilmItem, type FrameRow, type LensPick, type LibItem, type StockRef } from "./types";
 
@@ -491,7 +491,7 @@ export function FramePanel({ frame, number, canEdit, onSave, onNotes, onState, o
         <label className="flex flex-col gap-1 text-xs"><span className="label">Location</span>
           <input className="field py-1.5 text-sm" value={c.location ?? ""} onChange={(e) => setC({ ...c, location: e.target.value || undefined })} readOnly={ro} maxLength={120} /></label>
         <label className="flex flex-col gap-1 text-xs"><span className="label">Proposed duration (seconds)</span>
-          <input type="number" min={0.2} step={0.5} className="field py-1.5 text-sm" value={c.durationS ?? ""} onChange={(e) => setC({ ...c, durationS: e.target.value ? Number(e.target.value) : undefined })} readOnly={ro} /></label>
+          <input type="number" {...DURATION_INPUT} className="field py-1.5 text-sm" value={c.durationS ?? ""} onChange={(e) => setC({ ...c, durationS: e.target.value ? Number(e.target.value) : undefined })} readOnly={ro} /></label>
         {c.source?.excerpt && <p className="text-xs text-muted">From {c.source.kind === "script" ? `the script (${c.source.heading})` : "your description"}: “{c.source.excerpt.slice(0, 200)}{c.source.excerpt.length > 200 ? "…" : ""}”</p>}
         {!ro && <button type="submit" className="btn self-start" disabled={!dirty}>Save details</button>}
       </form>

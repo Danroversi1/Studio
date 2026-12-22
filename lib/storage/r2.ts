@@ -39,6 +39,19 @@ export class R2Storage implements StorageAdapter {
     };
   }
 
+  async writeOnce(key: string, body: Uint8Array, contentType: string): Promise<"written" | "exists"> {
+    assertStorageKey(key);
+    try {
+      await this.s3.send(new PutObjectCommand({
+        Bucket: this.bucket, Key: key, Body: body, ContentType: contentType, ContentLength: body.byteLength, IfNoneMatch: "*",
+      }));
+      return "written";
+    } catch (e) {
+      if ((e as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode === 412) return "exists";
+      throw e;
+    }
+  }
+
   async signDownload(key: string, ttlSeconds: number) {
     assertStorageKey(key);
     const url = await getSignedUrl(this.s3, new GetObjectCommand({ Bucket: this.bucket, Key: key }), {

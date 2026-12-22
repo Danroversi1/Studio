@@ -15,6 +15,8 @@ export interface StorageAdapter {
   readonly driver: StorageDriver;
   /** Short-lived URL that allows exactly one object key to be written, with a fixed type. */
   signUpload(key: string, contentType: string, byteSize: number, ttlSeconds: number): Promise<SignedRequest>;
+  /** Server-side retry for a reserved image. Never replace the original. */
+  writeOnce(key: string, body: Uint8Array, contentType: string): Promise<"written" | "exists">;
   /** Short-lived URL to read one object. */
   signDownload(key: string, ttlSeconds: number): Promise<SignedRequest>;
   /** Facts about the stored object, or null if it does not exist. */

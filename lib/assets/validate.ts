@@ -1,6 +1,8 @@
 // Deterministic artwork validation. No framework imports, so it is unit-testable.
 
 export const MAX_ARTWORK_BYTES = 50 * 1024 * 1024; // keep in sync with begin_asset_upload()
+// Keep the raw body below Vercel's default 4.5 MB request limit. Direct PUTs keep the full limit above.
+export const MAX_IMAGE_RELAY_BYTES = 4 * 1024 * 1024;
 export const ALLOWED_ARTWORK_TYPES = ["image/png", "image/jpeg"] as const;
 // Research documents: accepted by the database only for the Knowledge Base (begin_asset_upload).
 export const DOCUMENT_TYPES = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain", "text/markdown"] as const;

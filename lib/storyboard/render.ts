@@ -5,6 +5,7 @@
 import { bounds, FRAME_W, frameH, framingMatrix, type Composition, type Layer } from "./compose";
 import { applyLook, isNeutral } from "./look";
 import { shapeById } from "./shapes";
+import { loadCanvasImage } from "./upload";
 import { getTrace, pathsOf } from "./trace-store";
 
 export type ImageState = { img: HTMLImageElement; ok: true } | { ok: false; error: string };
@@ -16,11 +17,9 @@ export function loadAsset(assetId: string): Promise<ImageState> {
   if (!p) {
     p = new Promise<ImageState>((resolve) => {
       const img = new Image();
-      img.crossOrigin = "anonymous";
       img.decoding = "async";
       img.onload = () => resolve({ img, ok: true });
-      img.onerror = () => resolve({ ok: false, error: "couldn't be loaded" });
-      img.src = `/api/assets/${assetId}`;
+      loadCanvasImage(img, assetId, () => resolve({ ok: false, error: "couldn't be loaded" }));
     });
     cache.set(assetId, p);
     p.then((s) => { if (!s.ok) setTimeout(() => cache.delete(assetId), 30_000); });
