@@ -68,7 +68,7 @@ export function playableBeats(seed: Seed, beats: DirectorBeat[]) {
   return beats.filter(b => !validateBeats(seed, [b]));
 }
 
-export function validateBeats(seed: Seed, beats: DirectorBeat[]) {
+export function validateBeats(seed: Seed, beats: DirectorBeat[], days = DAYS) {
   const ids = new Set<string>();
   const recipients = new Set<string>();
   for (const b of beats) {
@@ -76,7 +76,7 @@ export function validateBeats(seed: Seed, beats: DirectorBeat[]) {
       return "Each event must be a distinct fictional director beat.";
     ids.add(b.id);
     if (typeof b.text !== "string" || !b.text.trim() || b.text.length > 600) return "Describe the event in 1–600 characters.";
-    if (!Number.isSafeInteger(b.day) || b.day < seed.day || b.day >= seed.day + DAYS)
+    if (!Number.isSafeInteger(b.day) || b.day < seed.day || b.day >= seed.day + days)
       return "Choose a day inside this rehearsal.";
     if (![1, 2, 3].includes(b.intensity)) return "Choose an impact.";
     if (!Array.isArray(b.actors) || !b.actors.length) return "Choose at least one character.";

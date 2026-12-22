@@ -64,15 +64,40 @@ function memory(step: Step, readings: Inference[], name: (id: string) => string)
   return lessons;
 }
 
+function received(s: Step, name: (id: string) => string) {
+  return [
+    ...(s.labReplies ?? []).map(r => "Lab · " + r.text),
+    ...(s.inbox ?? []).map(m => m.text),
+    ...(s.feedback ?? []).map(m => `Reply from ${name(m.from)} · ${m.text}`),
+    ...(s.notices ?? []).map(m => m.text),
+  ];
+}
+
+// The recap and a saved episode packet can show a short, attributed trail.
+// The engine retains the full history. A director's premise alone is never
+// a lesson, and undelivered replies don't appear here.
+export function lessonTrail(seed: Seed, path: Run, through: number, actors?: Set<string>) {
+  const names = new Map(seed.actors.map(a => [a.id, a.name]));
+  const name = (id: string) => names.get(id) ?? "Unknown character";
+  const { byObserver } = observations(path);
+  const history = new Map<string, string[]>(), learned: string[] = [];
+  for (const s of path.steps) {
+    if (s.day > through || (actors && !actors.has(s.actor))) continue;
+    const readings = byObserver.get(key(s.day, s.actor)) ?? [];
+    const entries = [...memory(s, readings, name), ...received(s, name)]
+      .map(line => name(s.actor) + " · Day " + s.day + " · " + line);
+    if (s.day === through) learned.push(...entries);
+    else if (entries.length) history.set(s.actor, [...history.get(s.actor) ?? [], ...entries].slice(-3));
+  }
+  return { carried: [...history.values()].flat(), learned };
+}
+
 function evidence(s: Step, name: (id: string) => string) {
   return [
     ...(s.cue ? [`${s.cue.type} · ${s.cue.title}`] : []),
     ...(s.silence ? [`Waiting · ${s.silence.reading}`] : []),
     ...(s.relief ? [`Relief from ${s.relief.reason} · ${s.relief.drop} points of waiting stress eased.`] : []),
-    ...(s.labReplies ?? []).map(r => "Lab · " + r.text),
-    ...(s.inbox ?? []).map(m => m.text),
-    ...(s.feedback ?? []).map(m => `Reply from ${name(m.from)} · ${m.text}`),
-    ...(s.notices ?? []).map(m => m.text),
+    ...received(s, name),
     ...(s.observations ?? []).filter(o => o.actor === s.actor && o.day === s.day).map(o => o.text),
   ];
 }

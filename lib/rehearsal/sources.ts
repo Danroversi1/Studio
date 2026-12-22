@@ -8,9 +8,10 @@ import { reaction } from "../ticker/appraisal";
 import type { Contract, LinkRow, Stake } from "../ticker/market-stakes";
 import type { ReportPair } from "./judge-batches";
 import { reportReader } from "./report-leads";
-import { DAYS, type Actor, type Cue, type Exposure, type Seed, type Survey } from "./types";
+import { DAYS, type Actor, type Cue, type Exposure, type ReportReach, type Seed, type Survey } from "./types";
 
 export type Raw = {
+  schedule?: { prior?: ReportReach };
   day: number;
   anchor: string | null;
   today: string;
@@ -29,19 +30,27 @@ export type Raw = {
 export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
   const { day, anchor, today, desk, regions } = raw;
   if (day !== desk.day) throw Error("Stale story day");
+  // Reuse only what was actually available to this reader on prior days.
+  // Rebuilding those days from today's snapshots would backdate corrections.
+  const prior = raw.schedule?.prior?.day === day - 1 ? raw.schedule.prior : undefined;
+  const reportReach: ReportReach | undefined = raw.schedule
+    ? { start: prior?.start ?? day, day, people: [] }
+    : undefined;
   const exposures: Exposure[] = [];
   for (const actor of raw.actors) {
+    const reached = prior?.people.find((p) => p.actor === actor.id);
+    const approvals = new Map(reached?.approved);
     const snapshots = raw.snapshots.filter((x) => x.character_id === actor.id);
     const rules = raw.rules.filter((r) => r.character_id === actor.id).map((r) => r.when_text);
     const concerns = actor.concerns.map((c) => {
       const stake = desk.stakes.find((s) => s.id === c.stake && s.character_id === actor.id && s.day <= day);
       const history = (c.used ?? []).map((k) => ({ note: "[" + k + "] " }));
-      return { c, stake, match: reportReader(c, stake?.body, rules), history, approved: new Set<string>() };
+      return { c, stake, match: reportReader(c, stake?.body, rules), history, approved: new Set(approvals.get(c.id)) };
     });
-    const encountered = new Map<string, number>();
-    const seen = new Set<string>();
+    const encountered = new Map(reached?.encountered);
+    const seen = new Set(reached?.seen);
     const signals = new Map<BubbleEntry, ReturnType<typeof reportSignal>>();
-    for (let d = day; d < day + DAYS; d++) {
+    for (let d = day; d < day + (reportReach ? 1 : DAYS); d++) {
       const date = anchor && sharedThrough(anchor, d, actor.role, actor.role);
       const through = date && date <= today ? date : null;
       const cues: Cue[] = [];
@@ -220,6 +229,12 @@ export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
       for (const { story } of stories) encountered.set(story.key, story.reached);
       for (const id of fresh) seen.add(id);
     }
+    reportReach?.people.push({
+      actor: actor.id,
+      seen: [...seen],
+      encountered: [...encountered],
+      approved: concerns.filter(({ approved }) => approved.size).map(({ c, approved }) => [c.id, [...approved]]),
+    });
   }
   const actors = raw.actors.map((a) => ({
     ...a,
@@ -229,5 +244,5 @@ export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
       stake: desk.stakes.find((s) => s.id === c.stake && s.character_id === a.id && s.day <= day)?.body,
     })),
   }));
-  return { day, anchor, today, actors, exposures, regions };
+  return { day, anchor, today, actors, exposures, regions, ...(reportReach && { reportReach }) };
 }

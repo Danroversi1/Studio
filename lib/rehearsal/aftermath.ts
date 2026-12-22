@@ -14,6 +14,7 @@ export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concu
 type Options = {
   updates?: import("./acknowledgment").UpdateExperiment;
   paired?: number; // Offline reserved second comparison only.
+  elapsedDays?: number;
   extension?: number; // Optional offline 50-day study and third comparison.
   experiment?: Experiment | Experiment[];
   includeBackfill?: boolean;
@@ -289,6 +290,7 @@ export function enact(seed: Seed, options: Options = {}) {
     log,
     paired: options.paired,
     extension: options.extension,
+    elapsedDays: options.elapsedDays,
     updates: options.updates,
     omit: options.omit,
     undelivered: options.undelivered,

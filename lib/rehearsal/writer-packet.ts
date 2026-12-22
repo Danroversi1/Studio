@@ -4,6 +4,7 @@ import type { storyChoices } from "./choices";
 import { INTENSITY_LABEL } from "../sim/rules";
 import { actions } from "./drama";
 import { privateReading } from "./director-beats";
+import { lessonTrail } from "./watch";
 import { witnessedRequests } from "./retest-schedule";
 import type { Experiment, Inference, Run, Seed, Step } from "./types";
 
@@ -16,6 +17,7 @@ export type Rehearsal = {
   plans: Experiment[];
   learning: boolean;
   withoutEvents?: Run;
+  savedThrough?: number;
 };
 
 type Revision = { body: string; number: number; approved: boolean };
@@ -86,7 +88,7 @@ function state(step: Step, name: string) {
 
 // Follow the selected thread only. No raw seed, private profiles, unrelated
 // encounters or alternative paths should travel with the director's selection.
-export function findings({ seed, run, sources, backfill, plans, learning, withoutEvents }: Rehearsal, path: Path) {
+export function findings({ seed, run, sources, backfill, plans, learning, withoutEvents, savedThrough }: Rehearsal, path: Path) {
   const name = (id: string) => seed.actors.find((a) => a.id === id)?.name ?? "Unknown character";
   const described = new Set<string>();
   const lines: (string | false | undefined)[] = [
@@ -96,6 +98,13 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
     backfill && ["both", "Market"].includes(sources) && "Hindsight on. Later market imports are hypothetical.",
     ...path.stakes.map((s) => s.name + " · " + s.kind + " · " + s.aim),
   ];
+  const elapsed = savedThrough === undefined ? undefined : savedThrough - seed.day + 1;
+  if (elapsed !== undefined) {
+    const people = new Set(path.scene ? [path.scene.left, path.scene.right] : [path.actor]);
+    const { carried, learned } = lessonTrail(seed, run, path.day, people);
+    if (carried.length) lines.push("\nRecent observations before this choice · private to each observer", ...carried);
+    if (!path.scene && learned.length) lines.push("What reached this person on the chosen day", ...learned);
+  }
   const seen = new Set<Inference>();
   const lesson = (r: Inference) => {
     if (seen.has(r)) return;
@@ -137,7 +146,7 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
       lines.push("\nDay " + day, scene?.cause, scene?.repeat && scene.question);
     if (scene) {
       const steps = run.steps.filter((s) => s.day === day && (s.actor === scene.left || s.actor === scene.right));
-      for (const r of witnessedRequests(seed, { steps, scenes: [scene] })) requests.add(r.id);
+      for (const r of witnessedRequests(seed, { steps, scenes: [scene] }, undefined, elapsed)) requests.add(r.id);
     }
     for (const id of scene ? [scene.left, scene.right] : [actor]) {
       cast.add(id);

@@ -15,6 +15,9 @@ const FORBIDDEN = [
   "lib/mood/cloud.ts", "lib/posts/run.ts", "lib/posts/duet-run.ts", "lib/ticker/run.ts", "lib/ai/openai.ts",                        // the cloud mood judge (Workers AI): never from the refresh or routine paths
 ];
 const ROUTINE = [
+  "lib/rehearsal/suggest-reading.ts", "lib/rehearsal/daily.ts", "lib/rehearsal/daily-worker.ts",
+  "app/api/cron/rehearsal/route.ts", "app/projects/[projectId]/world/briefing/rehearsal/daily-actions.ts",
+  "app/projects/[projectId]/world/briefing/rehearsal/daily-review.tsx", "app/projects/[projectId]/world/briefing/rehearsal/daily-panel.tsx",
   "lib/rehearsal/director-beats.ts", "lib/rehearsal/watch.ts", "lib/rehearsal/writer-packet.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/director-events.tsx",
   "app/projects/[projectId]/world/briefing/rehearsal/beat-actions.ts",

@@ -13,6 +13,7 @@ import type { Dispatch, Experiment, Letter, Run, Seed, Step } from "./types";
 type Options = {
   updates?: UpdateExperiment;
   paired?: number;
+  elapsedDays?: number;
   extension?: number;
   learning?: boolean;
   log?: ExchangeLog;
@@ -196,18 +197,19 @@ export function followRetests(
   const outgoing = new Map<string, ReturnType<DayFlow["mail"]>>();
   const feedback = new Map<string, NonNullable<Step["feedback"]>>();
   const key = (actor: string, day: number) => JSON.stringify([actor, day]);
-  const last = seed.day + studyDays(options.extension) - 1;
+  const last = seed.day + studyDays(options.extension, options.elapsedDays) - 1;
   return run(seed, experiment, includeBackfill, {
     extension: options.extension,
+    elapsedDays: options.elapsedDays,
     mail: (actor, day) => outgoing.get(key(actor, day)) ?? [],
     endDay(day, path) {
       const steps = path.steps.slice(-seed.actors.length);
       const scenes = path.scenes.filter((s) => s.day === day);
       options.log?.deliver(steps, day);
-      const today = witnessedRequests(seed, { steps, scenes }, options.extension);
+      const today = witnessedRequests(seed, { steps, scenes }, options.extension, options.elapsedDays);
       if (today.length) {
         requests.push(...today);
-        cases = retests(calendar, seed.day, requests, options.paired, options.extension);
+        cases = retests(calendar, seed.day, requests, options.paired, options.extension, options.elapsedDays);
       }
       for (const record of cases)
         for (const d of record.deliveries) {

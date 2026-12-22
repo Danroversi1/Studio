@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { INTENSITY_LABEL } from "@/lib/sim/rules";
 import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
+import { suggestReading } from "@/lib/rehearsal/suggest-reading";
 import {
   impact, playableBeats, READINGS, validateBeats, type BeatChange, type BeatLink, type DirectorBeat,
 } from "@/lib/rehearsal/director-beats";
 
 type Strength = DirectorBeat["intensity"];
+type Picked = { concern: string; reading: BeatLink["reading"] | ""; detail: string };
 
 function pressure(strength: Strength, reading?: BeatLink["reading"]) {
   const { stress, happiness } = impact(strength, reading);
@@ -15,18 +17,38 @@ function pressure(strength: Strength, reading?: BeatLink["reading"]) {
   return "Stress " + sign(stress) + " · Happiness " + sign(happiness);
 }
 
-function StakePicker({ actor, offset, strength }: { actor: Actor; offset: number; strength: Strength }) {
-  const [concern, setConcern] = useState("");
-  const [reading, setReading] = useState<BeatLink["reading"] | "">("");
+function StakePicker({ actor, offset, strength, event, picked, choose }: {
+  actor: Actor; offset: number; strength: Strength; event: string;
+  picked?: Picked; choose: (next: Picked) => void;
+}) {
+  const suggestion = useMemo(() => suggestReading(event, actor, offset), [event, actor, offset]);
+  const concern = picked?.concern ?? suggestion?.concern ?? "";
+  const reading = picked?.reading ?? suggestion?.reading ?? "";
+  const detail = picked?.detail ?? "";
   const active = actor.concerns.filter(c => c.intensity - offset * c.fade > 0);
   const selected = active.find(c => c.id === concern);
+  const proposed = active.find(c => c.id === suggestion?.concern);
+  const matches = suggestion && concern === suggestion.concern && reading === suggestion.reading;
   return (
     <fieldset className="grid min-w-0 gap-2 border-t border-line pt-2">
       <legend className="pr-2 font-medium">{actor.name}</legend>
+      {suggestion && proposed ? (
+        <div className="grid min-w-0 gap-1 border-l-2 border-brand pl-3">
+          <p className="font-medium break-words">Studio suggests {READINGS[suggestion.reading]} · {proposed.title}</p>
+          <p className="help break-words">{suggestion.reason}</p>
+          {picked && matches ? <p className="help">Your choice matches this suggestion.</p> : (
+            <button type="button" className="btn w-fit" onClick={() => choose({
+              concern: suggestion.concern, reading: suggestion.reading, detail,
+            })}>{picked ? "Use suggestion" : "Keep suggestion"}</button>
+          )}
+        </div>
+      ) : event.trim() && active.length > 0 && !picked ? (
+        <p className="help">No clear match. Keep general pressure or choose a concern below.</p>
+      ) : null}
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <label className="grid min-w-0 gap-1">What’s at stake for {actor.name}?
           <select className="field min-w-0" name={"concern-" + actor.id} value={concern}
-            onChange={e => { setConcern(e.target.value); setReading(""); }}>
+            onChange={e => choose({ concern: e.target.value, reading: "", detail })}>
             <option value="">General pressure</option>
             {concern && !selected && <option value={concern}>Inactive on this day · choose again</option>}
             {active.map(c => <option value={c.id} key={c.id}>{c.title}</option>)}
@@ -35,7 +57,7 @@ function StakePicker({ actor, offset, strength }: { actor: Actor; offset: number
         {concern && (
           <label className="grid min-w-0 gap-1">How does {actor.name} read it?
             <select name={"reading-" + actor.id} className="field min-w-0" required value={reading}
-              onChange={e => setReading(e.target.value as BeatLink["reading"])}>
+              onChange={e => choose({ concern, reading: e.target.value as BeatLink["reading"], detail })}>
               <option value="">Choose a reading</option>
               {Object.entries(READINGS).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
             </select>
@@ -47,7 +69,8 @@ function StakePicker({ actor, offset, strength }: { actor: Actor; offset: number
       {selected?.commitment && <p className="help">Commitment · {selected.commitment}</p>}
       {concern && (
         <label className="grid min-w-0 gap-1">What connects this to {actor.name}? (optional)
-          <input className="field min-w-0" name={"detail-" + actor.id} maxLength={160}
+          <input className="field min-w-0" name={"detail-" + actor.id} maxLength={160} value={detail}
+            onChange={e => choose({ concern, reading, detail: e.target.value })}
             placeholder="The team relied on my reassurance." />
         </label>
       )}
@@ -69,6 +92,10 @@ export function DirectorEvents({ seed, events, onChange, unavailable, pending }:
   const [strength, setStrength] = useState<Strength>(2);
   const [day, setDay] = useState(first);
   const [people, setPeople] = useState<string[]>([]);
+  const [event, setEvent] = useState("");
+  // Untouched picks follow the description and day. Keep explicit choices,
+  // even General pressure, across edits and temporary deselection.
+  const [picks, setPicks] = useState<Record<string, Picked>>({});
   const disabled = pending || unavailable;
 
   async function save(change: BeatChange) {
@@ -109,7 +136,7 @@ export function DirectorEvents({ seed, events, onChange, unavailable, pending }:
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="display text-3xl" id="director-events">Director events</h2>
         <button type="button" className="btn-primary" disabled={disabled} aria-expanded={open} onClick={() => {
-          setError(""); setPeople([]); setDay(first); setStrength(2); setOpen(!open);
+          setError(""); setPeople([]); setPicks({}); setEvent(""); setDay(first); setStrength(2); setOpen(!open);
         }}>
           {open ? "Cancel" : "Add event"}
         </button>
@@ -123,7 +150,8 @@ export function DirectorEvents({ seed, events, onChange, unavailable, pending }:
           <fieldset className="grid min-w-0 gap-4" disabled={disabled}>
             <label className="grid min-w-0 gap-1">
               What happens?
-              <textarea name="event" className="field" rows={2} maxLength={600} required
+              <textarea name="event" className="field" rows={2} maxLength={600} required value={event}
+                onChange={e => setEvent(e.target.value)}
                 placeholder="A plane disappears from the tower’s radar." />
             </label>
             <div className="flex flex-wrap gap-4">
@@ -149,10 +177,12 @@ export function DirectorEvents({ seed, events, onChange, unavailable, pending }:
                 ))}
               </div>
             </fieldset>
-            <p className="help">Choose a concern to shape each person’s response, or leave general pressure on.
-              This replaces their usual cue or recovery for the day.</p>
+            <p className="help">Studio suggests readings from the event and each person’s active concerns.
+              Review the filled choices before saving. You can edit them or choose general pressure.
+              The event replaces their usual cue or recovery for the day.</p>
             {seed.actors.filter(a => people.includes(a.id)).map(a => (
-              <StakePicker key={a.id} actor={a} offset={day - seed.day} strength={strength} />
+              <StakePicker key={a.id} actor={a} offset={day - seed.day} strength={strength} event={event}
+                picked={picks[a.id]} choose={value => setPicks(current => ({ ...current, [a.id]: value }))} />
             ))}
             <button className="btn-primary w-fit" type="submit">{pending ? "Saving…" : "Save and rehearse"}</button>
           </fieldset>

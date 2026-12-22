@@ -63,7 +63,14 @@ export function thirdEdition(index: number) {
   return "fiction:repair-v1:" + index;
 }
 
-export function studyDays(extension?: number) {
+// A scheduled job replays its completed days and one new day. This value
+// is derived from the claimed private clock, never read from a seed.
+export function studyDays(extension?: number, elapsedDays?: number) {
+  if (elapsedDays !== undefined) {
+    if (extension !== undefined || !Number.isSafeInteger(elapsedDays) || elapsedDays < 1)
+      throw Error("Invalid rehearsal duration");
+    return elapsedDays;
+  }
   if (extension === undefined) return DAYS;
   thirdEdition(extension);
   return 50;
@@ -77,10 +84,11 @@ export function retests(
   requests: RetestRequest[],
   paired?: number,
   extension?: number,
+  elapsedDays?: number,
 ): RetestCase[] {
   const second = paired === undefined ? undefined : pairedEdition(paired);
   const third = extension === undefined ? undefined : thirdEdition(extension);
-  const days = studyDays(extension);
+  const days = studyDays(extension, elapsedDays);
   if (
     !key(seed) ||
     !Number.isSafeInteger(firstDay) ||

@@ -72,7 +72,20 @@ export type Exposure = {
   investigations?: Investigation[];
   surveys: Survey[];
 };
+// Private cursor for matching reports across scheduled days. "Encountered"
+// means available in this person's feed, not that they acted on the report.
+export type ReportReach = {
+  start: number;
+  day: number;
+  people: {
+    actor: string;
+    seen: string[];
+    encountered: [string, number][];
+    approved: [string, string[]][];
+  }[];
+};
 export type Seed = {
+  reportReach?: ReportReach;
   directorBeats?: import("./director-beats").DirectorBeat[];
   emotionalFeedback?: boolean;
   relationshipLearning?: boolean;
