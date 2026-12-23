@@ -94,16 +94,16 @@ export function decide(
   link?: BeatLink,
   policy?: Seed["intentPolicy"],
   relationships?: Seed["relationships"],
+  goals?: import("./goal-policy").GoalPolicy,
 ): Pick<Step, "goal" | "changed" | "turn"> {
   const prior = state.goal;
+  const score = ({ c, level }: Priority, beforeCue?: number) => {
+    const attention = beforeCue !== undefined && c.id === cue?.concern ? beforeCue : (state.attention.get(c.id) ?? 0);
+    return level + attention + (prior?.concern === c.id ? 2 : 0);
+  };
   const rank = (beforeCue?: number) => {
-    const score = ({ c, level }: Priority) => {
-      const attention =
-        beforeCue !== undefined && c.id === cue?.concern ? beforeCue : (state.attention.get(c.id) ?? 0);
-      return level + attention + (prior?.concern === c.id ? 2 : 0);
-    };
     return [...active].sort(
-      (a, b) => score(b) - score(a) || b.level - a.level || a.c.id.localeCompare(b.c.id),
+      (a, b) => score(b, beforeCue) - score(a, beforeCue) || b.level - a.level || a.c.id.localeCompare(b.c.id),
     );
   };
   const ranked = rank();
@@ -120,7 +120,11 @@ export function decide(
     };
   // The director can put a particular existing concern in play today.
   // Tomorrow competition resumes with the usual fading attention.
-  const priority = (link && ranked.find(p => p.c.id === link.concern)) || ranked[0];
+  const preference = goals && !link && state.stress < person.threshold && ranked.length > 1
+    ? goals.priorities(person, day, ranked.map(p => [p.c.id, score(p)]))
+    : undefined;
+  const priority = (link && ranked.find(p => p.c.id === link.concern)) ||
+    (preference && ranked.find(p => p.c.id === preference)) || ranked[0];
   const { c } = priority;
   const previous = prior?.concern === c.id ? prior : undefined;
   const started = previous?.started ?? day;

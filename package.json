@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "benchmark:goals": "node --import tsx scripts/goal-benchmark.ts",
     "benchmark:learning": "node --import tsx scripts/learning-benchmark.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
     "test:db": "scripts/db-test.sh",

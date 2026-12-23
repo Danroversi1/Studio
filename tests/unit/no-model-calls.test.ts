@@ -188,8 +188,8 @@ test("the trace worker and pipeline make no network or model calls", () => {
   assert.deepEqual(scripts.sort(), ["imagetracer/imagetracer.js", "opencv/opencv.js", "trace/trace-pipeline.js"]);
 });
 
-test("the learning benchmark reaches the real engine without a provider, server or network", () => {
-  const files = graph("scripts/learning-benchmark.ts");
+for (const name of ["learning", "goal"]) test("the " + name + " benchmark reaches the real engine without a provider, server or network", () => {
+  const files = graph("scripts/" + name + "-benchmark.ts");
   assert.ok(files.has(join(ROOT, "lib/rehearsal/aftermath.ts")), "Expected the full rehearsal path");
   const allowed = new Set(["node:assert/strict", "node:crypto", "node:util"]);
   for (const [file, path] of files) {

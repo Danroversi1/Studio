@@ -184,6 +184,9 @@ export function followRetests(
   includeBackfill = false,
   options: Options = {},
 ): Run {
+  if (options.audit?.goals && (options.audit.goals.enabled !== (options.learning !== false) ||
+      seed.experience || options.updates || options.extension != null || options.paired != null))
+    throw Error("Goal review requires an isolated 30-day policy");
   const book = decisionBook(
     seed,
     options.learning !== false,
@@ -205,6 +208,7 @@ export function followRetests(
     extension: options.extension,
     elapsedDays: options.elapsedDays,
     recordEncounter: options.recordEncounter,
+    goals: options.audit?.goals,
     mail: (actor, day) => outgoing.get(key(actor, day)) ?? [],
     endDay(day, path) {
       const steps = path.steps.slice(-seed.actors.length);
@@ -325,6 +329,8 @@ export function followRetests(
       }
       // Account for arrivals first, including a reply on the timeout day.
       options.log?.close(path, steps, day, book);
+      const audit = options.audit;
+      if (audit?.goals) for (const step of steps) audit.goals.exchange(step, audit.decisions, path.steps);
     },
   });
 }
