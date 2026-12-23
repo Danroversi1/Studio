@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { updateDaily } from "./daily-actions";
+import { saveRouteSetting } from "./route-actions";
 import { DAYS } from "@/lib/rehearsal/types";
 import { setupWarning } from "@/lib/rehearsal/daily-setup";
 import { MorningBrief } from "./morning-brief";
@@ -43,10 +44,10 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
   const [confirmation, setConfirmation] = useState<number>();
   const [message, setMessage] = useState<Awaited<ReturnType<typeof updateDaily>>>();
   if (!data) return <p className="help">Daily preparation is unavailable. You can still explore the rehearsal.</p>;
-  const { enabled, version, paused, latest, recap, history, expired, today } = data;
+  const { enabled, version, routes, paused, latest, recap, history, expired, today } = data;
   const warning = setupWarning(data.setupIssue, "enable");
   const canPrepare = !setupWarning(data.setupIssue, "prepare");
-  const state = !enabled ? "Off" : paused ? "Paused with the world" : warning ? "On" : "On · Learning enabled";
+  const state = !enabled ? "Off" : paused ? "Paused with the world" : warning ? "On" : "On · Daily lessons";
   const done = latest?.run_date === today && latest.status === "complete";
   const active = latest?.status === "running" && !expired;
   const failed = latest?.status === "failed" || expired;
@@ -119,6 +120,31 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
           <button type="button" className="link-accent" disabled={pending}
             onClick={() => { setMessage(undefined); start(() => router.refresh()); }}>Refresh status</button>
         </div>
+        {routes ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+            <div className="grid max-w-xl gap-1">
+              <h3 className="font-medium">Route learning · {version ? `Now ${routes.current ? "on" : "off"} · ` : ""}
+                Next fresh rehearsal {routes.next ? "on" : "off"}</h3>
+              <p id="route-help" className="help">With approved relationships and character readings, past outcomes can
+                shape how someone approaches the same partner. Changes apply only to a fresh rehearsal.
+                History, scheduling and spending permissions stay unchanged.</p>
+            </div>
+            <button className="btn" type="button" disabled={pending} aria-describedby="route-help"
+              aria-label={`${routes.next ? "Disable" : "Enable"} route learning for fresh rehearsals`} onClick={() => {
+              setConfirmation(undefined);
+              setMessage(undefined);
+              start(async () => {
+                try {
+                  setMessage(await saveRouteSetting(project, routes.version, version, !routes.next));
+                } catch {
+                  setMessage({ error: "Connection lost. Refresh to check route learning." });
+                }
+              });
+            }}>
+              {routes.next ? "Disable" : "Enable"} for fresh rehearsals
+            </button>
+          </div>
+        ) : <p className="help">Route learning settings are unavailable.</p>}
         {message && ("error" in message ? <p className="text-danger" role="alert">{message.error}</p>
           : <p className="text-accent" role="status">{message.notice}</p>)}
         {recap && (

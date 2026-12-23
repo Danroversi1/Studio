@@ -12,6 +12,7 @@ import type { Experiment, Run, Seed, Step } from "./types";
 type RecordedAction = { step: Step; fact: DecisionFact; request: string; pick: Pick };
 export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concurrent: boolean };
 type Options = {
+  playAppointment?: (path: Run, steps: Step[]) => void;
   audit?: DecisionAudit;
   updates?: import("./acknowledgment").UpdateExperiment;
   paired?: number; // Offline reserved second comparison only.
@@ -267,6 +268,7 @@ function journal(seed: Seed, options: Options) {
         if (response) recordDemand(person, path, step, response);
       }
     }
+    options.playAppointment?.(path, steps);
   }
   return {
     record,

@@ -1,3 +1,4 @@
+import { takeRoutes, type RouteSession } from "./route-decisions";
 import { allowedMoves } from "../characters/reasoning-pairs";
 import type { ProposedMove } from "../characters/reasoning-types";
 import type { Goal, Scene, Step, Tactic } from "./types";
@@ -15,20 +16,24 @@ const plans: Record<Exclude<ProposedMove, "decide">, [Tactic, string]> = {
   pause: ["pause", "Hold back from this conversation"],
 };
 
-type Candidate = { day: number; side: PairSide; kind: FrameKind; concern: string };
+type Candidate = { role?: "initiator" | "responder"; day: number; side: PairSide; kind: FrameKind; concern: string };
 
 // One goal per actor. Yesterday's reading competes only within the concern
 // that won today's normal ranking. Prefer a changed personal reading, then
 // the most recent meeting. Only the director can see the two-sided gap.
 export function readingGoals() {
   let pending: Candidate[] = [];
+  let routes: RouteSession | undefined;
   return {
     remember(scene: Scene, steps: Map<string, Step>) {
       const pair = scene.perspective;
       if (!pair) return;
+      routes = takeRoutes(pair);
+      routes?.witnessed(pair, steps);
       for (const side of pair.sides) {
         const concern = steps.get(side.actor)?.goal?.concern;
-        if (side.proposal && concern) pending.push({ day: scene.day, side, kind: pair.kind, concern });
+        const role = routes ? side === pair.sides[0] ? "initiator" : "responder" : undefined;
+        if (side.proposal && concern) pending.push({ day: scene.day, side, kind: pair.kind, concern, role });
       }
     },
     adopt(steps: Step[], canAct: (step: Step, goal: Goal) => boolean) {
@@ -42,10 +47,13 @@ export function readingGoals() {
             step.recalled || step.inbox?.length || step.turn?.kind === "respond") continue;
         const pick = choices.find(c => c.day === step.day - 1 && c.side.actor === step.actor &&
           c.concern === goal.concern);
-        const move = pick?.side.proposal?.nextMove;
-        if (!pick || !move || move === "decide" ||
-            !allowedMoves(pick.kind === "research" ? "peer" : "shared").includes(move)) continue;
+        const proposed = pick?.side.proposal?.nextMove;
+        if (!pick || !proposed || proposed === "decide" ||
+            !allowedMoves(pick.kind === "research" ? "peer" : "shared").includes(proposed)) continue;
         const partner = pick.side.partner;
+        const move = routes && pick.role ? routes.choose(step, {
+          actor: step.actor, partner, role: pick.role, concern: goal.concern, kind: pick.kind,
+        }, proposed) : proposed;
         const [tactic, task] = plans[move];
         const why = "Yesterday’s exchange shaped the next step on this concern.";
         const next: Goal = {
