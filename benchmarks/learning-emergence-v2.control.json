@@ -1,0 +1,134 @@
+{
+  "fixture": "learning-emergence-v2",
+  "mode": "control-only",
+  "calendars": 8,
+  "histories": 8,
+  "datedThreads": 4,
+  "sequences": 3,
+  "totalsAcrossCalendars": {
+    "allStarts": {
+      "total": 32,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 32,
+      "under40": 32,
+      "under60": 32
+    },
+    "allAnswers": {
+      "total": 20,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 20,
+      "under40": 20,
+      "under60": 20
+    },
+    "starts": {
+      "total": 16,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 8,
+      "under40": 16,
+      "under60": 16
+    },
+    "answers": {
+      "total": 0,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 0,
+      "under40": 0,
+      "under60": 0
+    }
+  },
+  "rows": [
+    {
+      "report": 0,
+      "research": 0,
+      "home": 0,
+      "group": 1,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 0,
+      "research": 0,
+      "home": 1,
+      "group": 2,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 0,
+      "research": 1,
+      "home": 0,
+      "group": 3,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 0,
+      "research": 1,
+      "home": 1,
+      "group": 4,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 1,
+      "research": 0,
+      "home": 0,
+      "group": 1,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 1,
+      "research": 0,
+      "home": 1,
+      "group": 2,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 1,
+      "research": 1,
+      "home": 0,
+      "group": 3,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    },
+    {
+      "report": 1,
+      "research": 1,
+      "home": 1,
+      "group": 4,
+      "starts": 2,
+      "answers": 0,
+      "under25": 1,
+      "under40": 2,
+      "under60": 2
+    }
+  ],
+  "eligible": true,
+  "controls": "7f4fa2cd3244fb746481a097ade32e07f73b4ae77428bd5e12648f13ae82987d"
+}

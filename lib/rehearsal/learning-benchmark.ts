@@ -12,7 +12,7 @@ export const required = 7;
 const days = 30;
 const calendarDays = Array.from({ length: days }, (_, i) => i + 1);
 const digest = (input: unknown) => createHash("sha256").update(JSON.stringify(input)).digest("hex");
-type Control = Pick<DecisionAudit, "omitLesson" | "ignorePreferencesAt">;
+type Control = Pick<DecisionAudit, "omitLesson" | "ignorePreferencesAt" | "goals">;
 type Decision = DecisionAudit["decisions"][number];
 type Act = { request: string; verb: string; partner?: string };
 type Opportunity = Decision & { act: Act; stress: number; goal?: string; trigger?: string };
@@ -69,7 +69,7 @@ function play(opening: Seed, learning: boolean, control: Control = {}) {
   const deliveries = cases.flatMap(c => c.deliveries.map(r => ({
     ...r, status: c.status, observation: JSON.stringify(["receipt", r.actor, r.outcome]),
   })));
-  return { moves, evenings, deliveries, requests: cases.flatMap(c => c.requests), lessons: audit.lessons };
+  return { path, moves, evenings, deliveries, requests: cases.flatMap(c => c.requests), lessons: audit.lessons };
 }
 type Arm = ReturnType<typeof play>;
 
@@ -201,3 +201,8 @@ export function benchmark() {
   }));
   return { fingerprint, rows, ...verdict(rows), diagnostic };
 }
+
+
+// Reuse the same execution, opportunity matching and replay checks in the
+// offline goal experiment. The original score and its diagnostics stay separate.
+export const comparison = { play, matched, restores, priorActs, digest };

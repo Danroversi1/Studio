@@ -138,6 +138,7 @@ export function Watch({ seed, path, baseline, initialDay, onExplore, notes = [] 
         <div>
           <h2 className="display text-3xl">Watch</h2>
           <p className="help">Follow the rehearsal one story day at a time.</p>
+          {seed.routeLearning === true && <p className="help">Route learning on · Only witnessed moves count.</p>}
         </div>
         <div className="flex min-w-0 flex-wrap gap-3">
           <label className="grid min-w-0 max-w-full gap-1 text-sm text-muted">

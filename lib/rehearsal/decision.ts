@@ -56,6 +56,7 @@ export type ExchangeUpdate = { concern: string; route: Route; lesson: Lesson };
 // Optional, local replay instrumentation. Never part of Seed, Run or a
 // character's memory. Controls can withhold credit, never prescribe an act.
 export type DecisionAudit = {
+  goals?: import("./goal-policy").GoalPolicy;
   omitLesson?: string;
   ignorePreferencesAt?: { actor: string; day: number };
   lessons: Lesson[];
@@ -68,6 +69,7 @@ export type DecisionAudit = {
     lapse: boolean;
     contextDelta: number;
     urgency: number;
+    ranked: Values;
   }[];
 };
 
@@ -316,6 +318,10 @@ export function decisionBook(
       )
     )
       return;
+    if (audit?.goals) {
+      audit.goals.lab(request, fact, status);
+      return;
+    }
     const reward = status === "different" || status === "consistent" ? 1 : status === "declined" ? -0.5 : 0;
     if (!reward || audit?.omitLesson === fact.id) return;
     const before = row.trace.at(-1)?.after ?? row.prior.verify!;
@@ -389,7 +395,9 @@ export function decisionBook(
     const route: Route = answer ? "reader" : outside ? "outside" : "private";
     const ignore = audit?.ignorePreferencesAt;
     const lessons = ignore?.actor === step.actor && ignore.day === step.day
-      ? [] : state(row, route, step.day - 1).lessons;
+      ? [] : audit?.goals
+        ? audit.goals.lessons(step.actor, row.concern, route, step.day, values)
+        : state(row, route, step.day - 1).lessons;
     // Pair each reserved comparison's exploration, tie and lapse draws
     // without reseeding the world, first incident or unrelated decisions.
     const reserved = fact.subject === second || fact.subject === third;
@@ -429,6 +437,7 @@ export function decisionBook(
     // An unfinished exchange can make waiting costly. Re-rank only this
     // decision. The ordinary values remain the basis for future learning.
     let action = mistake?.taken ?? ranked.on;
+    let effective = ranked.after;
     let pressure = "";
     const confront = choice.after.confront;
     if (
@@ -441,12 +450,13 @@ export function decisionBook(
       confront >= 0
     ) {
       const cost = Math.min(0.3, (urgency - 0.4) * 0.5);
-      action = preferred({ ...choice.after, confront: round(confront + cost) }, choice.tieOrder);
+      effective = { ...choice.after, confront: round(confront + cost) };
+      action = preferred(effective, choice.tieOrder);
       pressure = ` The cost of waiting temporarily added ${cost.toFixed(3)} to confronting for this follow-up. Preferences stayed unchanged.`;
     }
     audit?.decisions.push({
       choice, fact: { ...fact }, action, route, kind: revisit ? "nextMove" : answer ? "answer" : "dispatch",
-      lapse: !!mistake, contextDelta: context?.delta ?? 0, urgency,
+      lapse: !!mistake, contextDelta: context?.delta ?? 0, urgency, ranked: effective,
     });
     const details = Object.entries(choice.after)
       .map(([k, v]) => k + " " + v.toFixed(3))

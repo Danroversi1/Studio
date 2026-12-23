@@ -1,3 +1,4 @@
+import { attachRoutes, type RouteSession } from "./route-decisions";
 import { allowedMoves } from "../characters/reasoning-pairs";
 import { readProposal } from "../characters/reasoning";
 import { evidenceLabels, type EvidenceKey, type Outlook, type Proposal } from "../characters/reasoning-types";
@@ -37,11 +38,13 @@ function apply({ scene, observations }: PendingReading, replies: (Proposal | nul
 // Only the worker supplies this ephemeral callback. Historical observations
 // are reconstructed in chronological order. Only today's meetings enter the
 // queue, and no approval, draft prompt or key is written to Seed.
-export function encounterReadings(project: string, day: number, previous: Scene[], pending: PendingReading[]) {
+export function encounterReadings(project: string, day: number, previous: Scene[], pending: PendingReading[],
+  routes?: RouteSession) {
   const saved = new Map(previous.filter(s => s.day < day && s.perspective?.sides.some(p => p.proposal))
     .map(s => [JSON.stringify([s.day, s.perspective!.kind, s.left, s.right]), s.perspective!]));
   const memories = new Map<string, string>();
   const record: RecordEncounter = (scene, frame, witnesses) => {
+    if (routes) attachRoutes(scene.perspective, routes);
     const sides = scene.perspective.sides;
     const observe = (index: 0 | 1): EncounterObservation => {
       const side = sides[index], witness = witnesses[index], other = witnesses[index === 0 ? 1 : 0];

@@ -1,4 +1,5 @@
 import { actions } from "./drama";
+import { routeProjection } from "./route-watch";
 import { privateReading } from "./director-beats";
 import { changedPerspectives, type PairSide } from "./frames";
 import type { Inference, Run, Seed, Step } from "./types";
@@ -125,7 +126,8 @@ export function lessonTrail(seed: Seed, path: Run, through: number, actors?: Set
     const outlooks = (played.get(key(s.day, s.actor)) ?? []).flatMap(side =>
       side.before !== side.after && (!actors || actors.size === 1 || actors.has(side.partner))
         ? [perspectiveLesson(side, name)] : []);
-    const entries = [...memory(s, readings, name), ...received(s, name), ...outlooks]
+    const routes = routeProjection(seed, s, name, actors);
+    const entries = [...memory(s, readings, name), ...received(s, name), ...outlooks, ...routes.lessons]
       .map(line => name(s.actor) + " · Day " + s.day + " · " + line);
     if (s.day === through) learned.push(...entries);
     else if (entries.length) history.set(s.actor, [...history.get(s.actor) ?? [], ...entries].slice(-3));
@@ -162,26 +164,29 @@ function project(seed: Seed, path: Run) {
     const decision = s.dispatch ?? s.answer ?? s.nextMove;
     const sides = played.get(id) ?? [];
     const outlooks = sides.filter(side => side.before !== side.after).map(side => perspectiveLesson(side, name));
-    const adopted = readingPlan(s, name);
+    const routes = routeProjection(seed, s, name);
+    const adopted = routes.plan ?? readingPlan(s, name);
     const planned = !adopted && sides.length && s.goal && !decision && !witnessed.has(id);
     const original = choice(s, person.name, witnessed.has(id));
-    const acts = sides.map(side => side.action);
+    const acts = [...sides.map(side => side.action), ...routes.actions];
     if (decision || (!adopted && witnessed.has(id))) acts.push(original);
     const action = acts.length ? acts.join(" ") : adopted ? person.name + " · " + adopted : original;
     const task = adopted ? (acts.length ? adopted : undefined) : decision ? undefined : s.goal?.task;
-    const lessons = memory(s, readings, name);
+    const lessons = [...memory(s, readings, name), ...routes.lessons];
     const learned = evidence(s, name);
-    const important = !!(events.length || s.changed || s.crossing || decision || s.goal?.started === s.day ||
+    const important = !!(routes.actions.length || events.length || s.changed || s.crossing || decision || s.goal?.started === s.day ||
       learned.length || lessons.length || readings.length || ratings.length || witnessed.has(id) || sides.length || adopted);
     const reason = decision?.why ?? [s.turn?.why, s.goal?.why].filter((value, i, arr) =>
       value && arr.indexOf(value) === i).join(" ");
+    const encounters = [...readings.map(r => name(r.target)), ...sides.map(side => name(side.partner))];
+    for (const met of routes.met) if (!encounters.includes(met)) encounters.push(met);
     result.set(id, {
       day: s.day, actor: s.actor, name: person.name, action, reason, aim: s.goal?.aim,
       task, before, stress: s.stress, happiness: s.happiness,
       crossing: s.crossing, events, important, ratings, lessons, learned, reading: privateReading(s), differences: [],
       ...(sides.length && { outlooks }),
       ...(planned && { plan: original }),
-      encounters: [...readings.map(r => name(r.target)), ...sides.map(side => name(side.partner))].sort(),
+      encounters: encounters.sort(),
     });
   }
   return result;

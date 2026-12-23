@@ -41,7 +41,7 @@ function wary(p: Person) {
 }
 
 type Response = { visible?: string; action: string; reading: Reading; why: string };
-type Meeting = { other: Response; hub: Response; pending: boolean; cause: string; question: string };
+type Meeting = { result?: import("./goal-policy").MeetingResult; other: Response; hub: Response; pending: boolean; cause: string; question: string };
 function respond(p: Person, action: string, outlook: Outlook, line: string, why: string): Response {
   return { action: p.actor.name + " " + action, reading: { outlook, line }, why };
 }
@@ -93,6 +93,7 @@ function research(other: Person, hub: Person, returning: boolean): Meeting {
           pressure ? "My own doubts made a question about method feel personal."
             : "I could answer the question without defending a conclusion.");
   return {
+    result: pause ? "deferred" : "test-offered",
     other: observer, hub: recipient, pending: pause && !returning,
     cause: returning ? "Morning · An unanswered question brings the researchers back together."
       : "Morning · One researcher asks another for a second opinion.",
@@ -159,7 +160,7 @@ function home(other: Person, hub: Person, returning: boolean, carry: boolean): M
   if (!returning && !proceed && (deadline || other.rule.knowledge === "conceals"))
     partner.visible = a + " asked for a firm time.";
   if (!wait && !returning && distracted) self.visible = b + " offered a time they could protect.";
-  return { other: partner, hub: self, pending: wait && !returning && !proceed,
+  return { result: wait ? "deferred" : "time-offered", other: partner, hub: self, pending: wait && !returning && !proceed,
     cause: returning ? "Evening · A time left unsettled comes up again."
       : "Evening · Two people need to agree on time together.",
     question: proceed ? "Does " + b + " ask to be included in " + a + "’s plans or let the evening go?"
@@ -235,7 +236,8 @@ export function frameIntention(frame: RelationshipFrame, hold: boolean): Pick<Go
       ? "A fellow researcher can challenge the method." : "Each person has a say in their shared time." };
 }
 
-export function encounters(policy: RelationshipPolicy, actors: Actor[], withoutCarry = false, record?: RecordEncounter) {
+export function encounters(policy: RelationshipPolicy, actors: Actor[], withoutCarry = false, record?: RecordEncounter,
+  policyAudit?: import("./goal-policy").GoalPolicy) {
   const goals = readingGoals();
   const cast = new Map(actors.map(a => [a.id,a]));
   const previous = new Map<string,History>();
@@ -277,6 +279,7 @@ export function encounters(policy: RelationshipPolicy, actors: Actor[], withoutC
           question: meeting.question, readings: [], perspective: { kind, gap,
             sides: [side(visitor, meeting.other), side(host, meeting.hub)] } };
         scenes.push(scene);
+        if (meeting.result) policyAudit?.meeting(frame, lead, meeting.result);
         if (record) {
           const witness = (p: Person, response: Response) => ({
             name: p.actor.name, stress: p.step.stress, aim: p.step.goal!.aim,

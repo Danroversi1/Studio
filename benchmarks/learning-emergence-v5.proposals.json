@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "research", "role": "initiator", "offset": 1,
+    "reading": {
+      "interpretation": "I want to know where the reasoning fails.",
+      "why": "The exchange left my own result open to question.",
+      "nextMove": "challenge", "question": "Which assumption should I challenge?",
+      "rule": 1, "evidence": ["witnessed", "aim"]
+    }
+  },
+  {
+    "kind": "research", "role": "responder", "offset": 1,
+    "reading": {
+      "interpretation": "I need a clearer picture of the method.",
+      "why": "I need enough detail to check the result myself.",
+      "nextMove": "ask", "question": "Which detail do I ask for first?",
+      "rule": 1, "evidence": ["witnessed", "aim"]
+    }
+  },
+  {
+    "kind": "home", "role": "initiator", "offset": 1,
+    "reading": {
+      "interpretation": "I still want time together.",
+      "why": "I can name an evening that works for me.",
+      "nextMove": "plan", "question": "Which evening do I propose?",
+      "rule": 1, "evidence": ["witnessed", "aim"]
+    }
+  },
+  {
+    "kind": "home", "role": "responder", "offset": 1,
+    "reading": {
+      "interpretation": "I think there is room to rearrange things.",
+      "why": "I want to help make time for us.",
+      "nextMove": "offer", "question": "What do I offer to move?",
+      "rule": 1, "evidence": ["witnessed", "aim"]
+    }
+  }
+]

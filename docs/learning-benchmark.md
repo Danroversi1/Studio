@@ -53,3 +53,5 @@ No traced change credited the wrong request. Seed 6 raised one warning. Noor req
 In five primary seeds, Noor's message reached Ari on the day of a booking deadline. The deadline took precedence. After seeing the baseline, we repeated all ten pairs with only that day-10 deadline removed from both arms. In seeds 1, 2, 7, 8 and 10 the same home exchange shifted from day 13 with learning off to day 14 with learning on. Seed 8 also gained a linked meeting on day 26. Seed 1's extra day-24 meeting failed the replay check.
 
 Those runs are reported separately and cannot enter the primary score. The result shows that a deadline can mask an effect on timing in this fixture. Even a passing score would establish that learning changes behaviour. Whether a change helps a character achieve a goal needs its own test.
+
+The [goal learning experiment](goal-learning.md) reuses these exact inputs and reports a second score requiring a strict reversal of preference.
