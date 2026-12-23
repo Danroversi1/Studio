@@ -74,7 +74,7 @@ export default async function SuggestionsPage({
         )}
         {pending.length === 0 ? (
           <Empty title={inProgress ? "Suggestions will appear here in a moment" : "No suggestions waiting"}>
-            {!inProgress && "Ask the Story Lead to break down your synopsis or treatment, or talk with your Story and Design partners."}
+            {!inProgress && "Ask the Story Lead to break down your synopsis or treatment, or talk with your Storybuilder."}
           </Empty>
         ) : (
           pending.map((p) => {

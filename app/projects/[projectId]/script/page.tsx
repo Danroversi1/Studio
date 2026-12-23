@@ -16,6 +16,7 @@ export const maxDuration = 300;
 import { CastBox } from "@/components/cast-box";
 import { runtimeInfo, targetPages } from "@/lib/runtime";
 import { approveScreenplay, saveScreenplay } from "../actions";
+import { isPartnerVisible } from "@/lib/agents/visible-partners";
 import { DialogueDesk } from "@/components/dialogue/dialogue-desk";
 import { getDialogueDesk } from "@/lib/dialogue/data";
 import { DIALOGUE_PROVIDER } from "@/lib/dialogue/run";
@@ -60,7 +61,7 @@ export default async function ScriptPage({
               : "STUDIO formats plain text as screenplay pages. One page is about one minute of screen time."}
           </p>
           <WorldLine projectId={projectId} world={world} />
-          {!handoff && caps.can_edit && (
+          {!handoff && caps.can_edit && isPartnerVisible("dialogue") && (
             <Link href={`/projects/${projectId}/partners/dialogue`} className="text-sm text-accent">Find your characters&apos; voices with the Dialogue partner →</Link>
           )}
         </div>

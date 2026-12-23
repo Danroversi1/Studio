@@ -7,6 +7,7 @@ import { StoryNotebook } from "@/components/story-notebook";
 import { IconPlus } from "@/components/icons";
 import { PartnerChat } from "@/components/partner-chat";
 import { PARTNERS, isPartnerId, openingFor } from "@/lib/agents/partners";
+import { visiblePartners } from "@/lib/agents/visible-partners";
 import { aiConfigured } from "@/lib/agents/run-story-breakdown";
 import { getAiBudget, getLatestVersions, getNotebook, getPartnerThreads, getProjectShell, getScreenplay, getThreadMessages } from "@/lib/data";
 import { parseScript } from "@/lib/screenplay";
@@ -49,12 +50,12 @@ export default async function PartnerPage({
           <p className="eyebrow">Your creative partners</p>
           <h1 className="display text-4xl leading-none sm:text-5xl">{partner.name}</h1>
           <p className="max-w-2xl text-muted">{partner.blurb} You&apos;re the director: your partner offers possibilities, and you decide.</p>
-          <nav aria-label="Partners" className="mt-1 flex flex-wrap gap-2">
-            {(["story", "world", "dialogue", "shots", "design"] as const).map((p) => (
+          {visiblePartners().length > 1 && <nav aria-label="Partners" className="mt-1 flex flex-wrap gap-2">
+            {visiblePartners().map(({ id: p, name }) => (
               <Link key={p} href={`/projects/${projectId}/partners/${p}`} aria-current={p === agent ? "page" : undefined}
-                className={`btn ${p === agent ? "btn-primary" : ""}`}>{PARTNERS[p].name}</Link>
+                className={`btn ${p === agent ? "btn-primary" : ""}`}>{name}</Link>
             ))}
-          </nav>
+          </nav>}
         </header>
         <Flash error={error} notice={notice} />
         <PartnerChat key={current?.id ?? "new"} projectId={projectId} agent={agent} partnerName={partner.name}

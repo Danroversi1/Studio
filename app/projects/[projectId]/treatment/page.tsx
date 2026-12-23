@@ -9,6 +9,7 @@ import { TreatmentBreakdown } from "@/components/treatment-breakdown";
 import { TreatmentReader } from "@/components/treatment-reader";
 import { SubmitButton } from "@/components/ui";
 import { addReference, addTreatmentLink } from "../actions";
+import { isPartnerVisible } from "@/lib/agents/visible-partners";
 import { aiConfigured } from "@/lib/ai/configured";
 import { getAiBudget, getProjectShell, getScreenplay, getStoryReferences } from "@/lib/data";
 import { getFilmEntities, getFilmPictures, getLook } from "@/lib/look/data";
@@ -117,7 +118,7 @@ export default async function TreatmentPage({
           entities={lookEntities} pictures={pictures} scenes={lookScenes}
           deck={deckRef?.link ? { fileId: deckRef.link.id, slides: Array.isArray(deckRef.meta?.slides) ? (deckRef.meta!.slides as SlideInfo[]) : null } : null}
           doc={docRef?.link ? { fileId: docRef.link.id, title: docRef.title } : null}
-          designPartnerHref={shell.caps.can_edit && aiConfigured() ? `${base}/partners/design` : null} />
+          designPartnerHref={isPartnerVisible("design") && shell.caps.can_edit && aiConfigured() ? `${base}/partners/design` : null} />
       )}
 
       {story && shell.caps.can_edit && (
