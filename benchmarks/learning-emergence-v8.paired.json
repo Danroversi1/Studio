@@ -1,0 +1,554 @@
+{
+  "fixture": "learning-emergence-v8",
+  "mode": "paired",
+  "controls": "7eba179dbf09e67fa2e7dce143f87b416ae99a19a914188db5c878cefe2e641e",
+  "n": 4,
+  "passed": 0,
+  "needed": 3,
+  "pass": false,
+  "groups": [
+    {
+      "group": 1,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    }
+  ],
+  "cells": [
+    {
+      "group": 1,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 7,
+        "pending": 0,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 15,
+          "kind": "home",
+          "lessonDay": 8,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 6,
+        "pending": 1,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 16,
+          "kind": "home",
+          "lessonDay": 9,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 7,
+        "pending": 0,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 15,
+          "kind": "home",
+          "lessonDay": 8,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 6,
+        "pending": 1,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 16,
+          "kind": "home",
+          "lessonDay": 9,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 1,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 7,
+        "pending": 0,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 15,
+          "kind": "home",
+          "lessonDay": 8,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 6,
+        "pending": 1,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 16,
+          "kind": "home",
+          "lessonDay": 9,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 7,
+        "pending": 0,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 15,
+          "kind": "home",
+          "lessonDay": 8,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "activityOn": {
+        "research1": 2,
+        "research2": 1,
+        "home1": 4,
+        "home2": 4,
+        "openings": 2,
+        "initiated": 9,
+        "avoidedDays": 9,
+        "held": 0,
+        "blockedCrossings": 0,
+        "datesKept": 0,
+        "timeProposals": 8,
+        "accepted": 7,
+        "deferred": 0,
+        "mutual": 0,
+        "cancelled": 0,
+        "unknown": 6,
+        "pending": 1,
+        "formed": 4,
+        "used": 2,
+        "expired": 2,
+        "resolved": 0,
+        "inactive": 0
+      },
+      "delays": [
+        {
+          "day": 16,
+          "kind": "home",
+          "lessonDay": 9,
+          "outcome": "vague"
+        }
+      ],
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 0,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.417
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 2,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 5,
+      "changed": true,
+      "attendanceChanged": true,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    }
+  ],
+  "digest": "000e2ad59ec312c8165c8225fcc981403814e4097c0d6669a7ff66813c7fe477"
+}
