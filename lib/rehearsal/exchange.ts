@@ -3,7 +3,7 @@ import { chooseUpdate, type UpdateExperiment } from "./acknowledgment";
 import { communicationDecision } from "./communication";
 import { secondExample } from "./second-example";
 import { selectContact } from "./contacts";
-import { decisionBook, type DecisionFact } from "./decision";
+import { decisionBook, type DecisionAudit, type DecisionFact } from "./decision";
 import { run, type DayFlow } from "./engine";
 import { retestCalendar, witnessedRequests } from "./retest-schedule";
 import { retests, studyDays, type RetestCase, type RetestRequest } from "./retests";
@@ -11,6 +11,7 @@ import { sharingFor } from "./sharing";
 import type { Dispatch, Experiment, Letter, Run, Seed, Step } from "./types";
 
 type Options = {
+  audit?: DecisionAudit;
   updates?: UpdateExperiment;
   paired?: number;
   recordEncounter?: import("./encounter-readings").RecordEncounter;
@@ -183,12 +184,16 @@ export function followRetests(
   includeBackfill = false,
   options: Options = {},
 ): Run {
+  if (options.audit?.goals && (options.audit.goals.enabled !== (options.learning !== false) ||
+      seed.experience || options.updates || options.extension != null || options.paired != null))
+    throw Error("Goal review requires an isolated 30-day policy");
   const book = decisionBook(
     seed,
     options.learning !== false,
     options.paired,
     options.extension,
     typeof options.updates === "object" ? options.updates : undefined,
+    options.audit,
   );
   const calendar = retestCalendar(seed);
   const requests: RetestRequest[] = [];
@@ -203,6 +208,7 @@ export function followRetests(
     extension: options.extension,
     elapsedDays: options.elapsedDays,
     recordEncounter: options.recordEncounter,
+    goals: options.audit?.goals,
     mail: (actor, day) => outgoing.get(key(actor, day)) ?? [],
     endDay(day, path) {
       const steps = path.steps.slice(-seed.actors.length);
@@ -323,6 +329,8 @@ export function followRetests(
       }
       // Account for arrivals first, including a reply on the timeout day.
       options.log?.close(path, steps, day, book);
+      const audit = options.audit;
+      if (audit?.goals) for (const step of steps) audit.goals.exchange(step, audit.decisions, path.steps);
     },
   });
 }

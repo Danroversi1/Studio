@@ -1,4 +1,5 @@
 import "server-only";
+import { readRoutePolicy, routeSetting, type RouteSetting } from "./route-setting";
 import type { DailyResult } from "@/lib/rehearsal/daily";
 import { dailySetupIssue, type SetupIssue } from "@/lib/rehearsal/daily-setup";
 import { aiConfigured } from "@/lib/ai/configured";
@@ -19,6 +20,7 @@ type Run = {
 
 export type DailyData = {
   setupIssue: SetupIssue;
+  routes: RouteSetting | null;
   readingStatus: string;
   trialDates: string | null | undefined;
   enabled: boolean;
@@ -73,19 +75,21 @@ async function readingCheck(db: Awaited<ReturnType<typeof supabaseServer>>, proj
 export async function loadDaily(project: string): Promise<DailyData | null> {
   try {
     const db = await supabaseServer();
-    const [schedule, clock, runs, readings, window] = await Promise.all([
+    const [schedule, clock, routes, runs, readings, window] = await Promise.all([
       db.from("rehearsal_schedules").select("enabled,version,generation").eq("project_id", project).maybeSingle(),
       db.from("sim_settings").select("paused").eq("project_id", project).maybeSingle(),
+      readRoutePolicy(() => db.from("rehearsal_route_policy").select("current_enabled,enabled,version,schedule_version")
+        .eq("project_id", project).maybeSingle()),
       db.from("rehearsal_runs").select(
-        "id,day,run_date,status,started_at,generation,error,summary:result->summary,seedDay:result->seed->day,frameVersion:result->seed->relationships->version")
+        "id,day,run_date,status,started_at,generation,error,summary:result->summary,route_on:result->seed->routeLearning,seedDay:result->seed->day,frameVersion:result->seed->relationships->version")
         .eq("project_id", project).order("run_date", { ascending: false }).order("started_at", { ascending: false }).limit(12),
       readingCheck(db, project, "rehearsal_reading_status"),
       readingCheck(db, project, "rehearsal_reading_window"),
     ]);
     if (schedule.error || clock.error || runs.error || !runs.data) return null;
     const { enabled, version, generation } = (schedule.data as Schedule | null) ?? { enabled: false, version: 0, generation: null };
-    const rows = runs.data as (Run & { summary: Summary | null; seedDay: number | null; frameVersion: number | null })[];
-    const history = rows.map(({ summary, seedDay, frameVersion, ...row }) => row);
+    const rows = runs.data as (Run & { summary: Summary | null; route_on: boolean | null; seedDay: number | null; frameVersion: number | null })[];
+    const history = rows.map(({ summary, route_on, seedDay, frameVersion, ...row }) => row);
     const latest = history.find(r => r.generation === generation);
     const last = rows.find(r => r.generation === generation && r.status === "complete");
     // Older unframed runs could not have asked for readings. For older framed
@@ -99,6 +103,7 @@ export async function loadDaily(project: string): Promise<DailyData | null> {
     const dates = trialDates(window, version);
     return {
       setupIssue,
+      routes: routeSetting(routes, version, last ? last.route_on === true : undefined),
       trialDates: dates === null && hasTrial ? undefined : dates,
       readingStatus: readingReadiness(!enabled ? "schedule_off" : clock.data?.paused ? "paused" : readings,
         !setupIssue, aiConfigured()),

@@ -27,6 +27,7 @@ type Incoming = { concern: string; letter: Letter };
 // A rehearsal extension may queue private mail after the day's encounters.
 // The ordinary replay remains available as an exact control.
 export type DayFlow = {
+  goals?: import("./goal-policy").GoalPolicy;
   recordEncounter?: import("./encounter-readings").RecordEncounter;
   elapsedDays?: number;
   extension?: number;
@@ -56,6 +57,7 @@ function advance(
   director?: DirectorBeat,
   policy?: Seed["intentPolicy"],
   relationships?: Seed["relationships"],
+  goals?: DayFlow["goals"],
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -152,7 +154,7 @@ function advance(
   if (cue && !scored) response += " The source affects attention only.";
   if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
-  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link, policy, relationships);
+  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link, policy, relationships, goals);
   if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
     turn.why = "A message about this concern arrived as it took priority.";
   }
@@ -235,7 +237,7 @@ export function run(
   let yesterday: Step[] = [];
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
-  const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry, flow?.recordEncounter);
+  const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry, flow?.recordEncounter, flow?.goals);
   const trials = societyPlan(seed, experiment);
   for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>
@@ -252,6 +254,7 @@ export function run(
         beats.find(b => b.day === day && b.actors.includes(a.id)),
         seed.intentPolicy,
         seed.relationships,
+        flow?.goals,
       ),
     );
     pairs?.adopt(steps, (step, goal) => {

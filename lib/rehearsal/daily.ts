@@ -1,3 +1,4 @@
+import { routeDecisions } from "./route-decisions";
 import { encounterReadings, interpretToday, type PendingReading } from "./encounter-readings";
 import type { ReadingHistory, ReadingIssue } from "./reading-status";
 import type { EncounterReader } from "./reading-types";
@@ -109,6 +110,9 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
     day: prior?.day ?? slot.day, anchor: fresh.anchor, today: slot.run_date, regions: fresh.regions,
     actors: prior?.actors ?? fresh.actors,
     // Pin the full opening policy. An untagged parent predates per-concern moves.
+    // This switch is pinned for the whole generation, even if a profile
+    // edit makes us discard that generation's previous simulation state.
+    routeLearning: (parent ? parent.seed.routeLearning : fresh.routeLearning) === true ? true : undefined,
     intentPolicy: prior ? prior.intentPolicy : fresh.intentPolicy,
     relationships: prior ? prior.relationships : fresh.relationships,
     exposures: [...prior?.exposures ?? [], ...todayOnly(fresh)],
@@ -117,9 +121,11 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
     perspectivesUnavailable: fresh.perspectivesUnavailable, reportReach: fresh.reportReach,
   });
   const pending: PendingReading[] = [];
+  const routes = seed.routeLearning === true && seed.relationships ? routeDecisions(seed) : undefined;
   const recordEncounter = seed.relationships && encounterReadings(slot.project, slot.day,
-    prior && parent ? parent.run.scenes : [], pending);
-  const { path: run } = enact(seed, { learning: true, elapsedDays: slot.day - seed.day + 1, recordEncounter });
+    prior && parent ? parent.run.scenes : [], pending, routes);
+  const { path: run } = enact(seed, { learning: true, elapsedDays: slot.day - seed.day + 1,
+    recordEncounter, playAppointment: routes?.attend });
   const skipped = saved.beats.some(b => b.day <= slot.day && !appliedHere.includes(b.id));
   const note = [reset, skipped && "Some events were added after their day or are no longer playable. Review them in the 30-day rehearsal."]
     .filter(Boolean).join(" ");

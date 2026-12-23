@@ -1,5 +1,6 @@
 import { dayReadings, type ReadingIssue } from "./reading-status";
 import { actions } from "./drama";
+import { routeProjection } from "./route-watch";
 import { READINGS, type DirectorBeat } from "./director-beats";
 import { storyChoices } from "./choices";
 import { changedPerspectives } from "./frames";
@@ -56,6 +57,15 @@ export function morningPath(seed: Seed, run: Run, day: number): Path | undefined
   const { shortlist, more } = storyChoices(run, seed.actors);
   const opening = [...shortlist, ...more].find(p => p.day === day);
   if (opening) return opening;
+  // Do not ask whether an appointment will happen after it has been settled.
+  for (const step of seed.routeLearning === true ? today : []) {
+    const event = step.routeNotes?.find(n => n.day === day && n.type === "attendance" && name(n.partner));
+    if (event?.type !== "attendance") continue;
+    const question = event.act === "together"
+      ? `Does ${name(step.actor)} ask for another evening together or wait for ${name(event.partner)} to ask?`
+      : `After the cancellation, does ${name(step.actor)} suggest another date or make separate plans?`;
+    return { actor: step.actor, day, question, stakes: stakes(step), followUps: [] };
+  }
   const focus = today.find(s => impacted.has(s.actor)) ?? today.find(s => s.goal?.readingMove?.day === day - 1) ??
     today.find(s => s.turn) ?? today.find(s => s.goal);
   if (!focus) return;
@@ -96,7 +106,9 @@ export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: s
         : `${name(s.actor)} now expects ${name(r.target)} to ${actions[r.nextExpected]}.`;
       lines.push(saw + " " + outlook);
     }
-    const adopted = readingPlan(s, name);
+    const routes = routeProjection(seed, s, name);
+    lines.push(...routes.actions, ...routes.lessons);
+    const adopted = routes.plan ?? readingPlan(s, name);
     if (adopted) {
       // Even with no shift in outlook the meeting can have a visible act.
       // Report only the exact pair's staged action, never infer it from a plan.
