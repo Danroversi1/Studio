@@ -8,10 +8,10 @@ import type { DailyResult } from "@/lib/rehearsal/daily";
 import { directedPaths } from "@/lib/rehearsal/director-beats";
 import type { Path } from "@/lib/rehearsal/writer-packet";
 import { LessonSummary } from "./daily-panel";
-import { Watch } from "./watch";
+import { Watch, type OpeningNote } from "./watch";
 import { WriterPacket } from "./writer-packet";
 
-export function DailyReview({ result, beatVersion }: { result: DailyResult; beatVersion: number }) {
+export function DailyReview({ result, beatVersion, notes }: { result: DailyResult; beatVersion: number; notes?: OpeningNote[] }) {
   const { seed, run, day, id, runDate, project } = result;
   const brief = useMemo(() => result.summary.morning ?? morningBrief(seed, run, day), [result, seed, run, day]);
   const suggested = useMemo(() => morningPath(seed, run, day), [seed, run, day]);
@@ -46,7 +46,7 @@ export function DailyReview({ result, beatVersion }: { result: DailyResult; beat
           Later edits to the cast and director events leave this rehearsal unchanged.</p>
         <LessonSummary day={day} summary={result.summary} />
       </div>
-      <Watch initialDay={day} seed={seed} path={run} baseline={run} />
+      <Watch notes={notes} initialDay={day} seed={seed} path={run} baseline={run} />
       <section id="story-choices" className="panel grid min-w-0 scroll-mt-20 gap-3 p-5 sm:p-7" aria-labelledby="choices-title">
         <h2 className="display text-3xl" id="choices-title">Story choices</h2>
         <label className="grid min-w-0 gap-1 text-sm">

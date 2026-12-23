@@ -154,8 +154,8 @@ export function RuleCard({ name, row, day, profileVersion, concerns, onClose }: 
       </section>
       <footer className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-4 text-sm">
         {state === "draft" && <p className="w-full text-soft">
-          Rules and knowledge stay private. Only opening moves can guide new rehearsals on Day {day}.
-          When the story day or profile changes, new rehearsals use Auto until you approve moves again.
+          The text stays private. These opening moves apply on Day {day} unless a relationship sets the approach.
+          When the story day or profile changes, these moves expire. Unassigned concerns return to Auto.
         </p>}
         {edit ? <>
           <button className="btn" disabled={pending} onClick={() => {onClose?.(); setEdit(null); setError("");}}>{fresh ? "Cancel draft" : "Cancel edits"}</button>

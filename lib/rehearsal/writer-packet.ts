@@ -95,6 +95,7 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
     "Chosen path · day " + path.day + " · " + path.question,
     "Rehearsal starting on day " + seed.day + " · sources " + sources,
     "Direct lab learning " + (learning ? "on" : "off") + " · exchange memory " + (seed.relationshipLearning ? "on" : "off"),
+    seed.relationships && (seed.withoutCarry ? "Pair comparison · meetings kept separate." : "Approved relationship perspectives."),
     backfill && ["both", "Market"].includes(sources) && "Hindsight on. Later market imports are hypothetical.",
     ...path.stakes.map((s) => s.name + " · " + s.kind + " · " + s.aim),
   ];
@@ -112,13 +113,21 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
     lines.push(name(r.observer) + " expected " + name(r.target) + " to " + actions[r.expected] +
       " and observed them " + actions[r.observed] + ". " + r.update + " Next expectation · " + actions[r.nextExpected]);
   };
-  if (seed.directorBeats?.length) {
+  // Only beats received by the selected pair within this thread can travel
+  // with their actions. A private event elsewhere can affect a participant's
+  // demeanor without turning its account into material for this scene.
+  const participants = path.scene?.perspective ? new Set([path.scene.left, path.scene.right]) : undefined;
+  const sceneDays = new Set([path.day, ...path.followUps.map(f => f.day)]);
+  const relevantBeats = (seed.directorBeats ?? []).filter(beat => !participants ||
+    (sceneDays.has(beat.day) && beat.actors.some(id => participants.has(id))));
+  if (relevantBeats.length) {
     lines.push("\nDirector beats · fictional. Only the named people experience each event on its stated day.",
       "The director supplies the impact and each private reading. Treat those readings as hypotheses. " +
       "Keep them separate from evidence and earned lessons. A later event is future direction until its day.");
-    for (const beat of seed.directorBeats) {
+    for (const beat of relevantBeats) {
       lines.push("Day " + beat.day + " · " + INTENSITY_LABEL[beat.intensity] + " · " + beat.text);
       for (const actor of beat.actors) {
+        if (participants && !participants.has(actor)) continue;
         const match = (s: Step) => s.day === beat.day && s.actor === actor;
         const step = run.steps.find(match), before = withoutEvents?.steps.find(match);
         if (!step?.directorBeats?.some(b => b.id === beat.id)) continue;
@@ -127,7 +136,7 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
         // Include what this person actually saw as the beat played out, even
         // if the director picked the event directly instead of a pair scene.
         for (const scene of run.scenes) {
-          if (scene.day !== beat.day) continue;
+          if (scene.day !== beat.day || (participants && scene.thread !== path.scene?.thread)) continue;
           for (const r of scene.readings) if (r.observer === actor) lesson(r);
         }
         for (const change of step.viewChanges ?? []) {
@@ -144,6 +153,12 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
   for (const { day, actor, scene } of [path, ...path.followUps]) {
     if (scene || !described.has(day + "/" + actor))
       lines.push("\nDay " + day, scene?.cause, scene?.repeat && scene.question);
+    if (scene?.perspective) {
+      lines.push("Observed actions in this encounter", ...scene.perspective.sides.map(side => side.action));
+      for (const side of scene.perspective.sides)
+        if (side.before !== side.after)
+          lines.push(name(side.actor) + " alone · “" + side.before + "” → “" + side.after + "” " + side.why);
+    }
     if (scene) {
       const steps = run.steps.filter((s) => s.day === day && (s.actor === scene.left || s.actor === scene.right));
       for (const r of witnessedRequests(seed, { steps, scenes: [scene] }, undefined, elapsed)) requests.add(r.id);

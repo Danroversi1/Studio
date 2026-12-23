@@ -1,3 +1,4 @@
+import { encounters } from "./pair-encounters";
 import { directed } from "./opening-moves";
 import { stage } from "./drama";
 import { createMind, observe, predict, type Mind } from "./mind";
@@ -53,6 +54,7 @@ function advance(
   mail?: Incoming[],
   director?: DirectorBeat,
   policy?: Seed["intentPolicy"],
+  relationships?: Seed["relationships"],
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -149,7 +151,7 @@ function advance(
   if (cue && !scored) response += " The source affects attention only.";
   if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
-  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link, policy);
+  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link, policy, relationships);
   if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
     turn.why = "A message about this concern arrived as it took priority.";
   }
@@ -232,6 +234,7 @@ export function run(
   let yesterday: Step[] = [];
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
+  const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry);
   const trials = societyPlan(seed, experiment);
   for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>
@@ -247,9 +250,11 @@ export function run(
         flow?.mail(a.id, day),
         beats.find(b => b.day === day && b.actors.includes(a.id)),
         seed.intentPolicy,
+        seed.relationships,
       ),
     );
     result.steps.push(...steps);
+    pairs?.play(steps, result.scenes);
     // Only a named connection, an approved directed view, or two independent
     // encounters with the exact same source can bring two characters together.
     for (const [i, a] of actors.entries())
@@ -259,7 +264,9 @@ export function run(
           r = steps[j],
           x = l.goal,
           y = r.goal;
-        if (!x || !y) continue;
+        // Even on quiet days, a headline cannot give these partners an
+        // unrelated second encounter or turn a held question into an action.
+        if (!x || !y || pairs?.paired(a.id, b.id)) continue;
         // Seeing the same report cannot redirect a personal request to a bystander.
         if (seed.intentPolicy && ((directed(x.tactic) && !x.partners.includes(b.id)) ||
             (directed(y.tactic) && !y.partners.includes(a.id)))) continue;

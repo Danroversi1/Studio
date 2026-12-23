@@ -32,3 +32,25 @@ export async function loadReview(project: string) {
   const saved = await savedBeats(project, seed.day).catch(() => null);
   return { seed, saved, batches: reviewBatches(project, seed.day, pairs) };
 }
+
+// The director can refer back to the exact opening they approved. Never
+// substitute today's revision for an older one, or put these notes in Seed.
+// A missing note must not prevent the director from reading a saved run.
+export async function openingNotes(project: string, seed?: Seed) {
+  if (!seed?.relationships) return [];
+  const db = await supabaseServer();
+  const frames = seed.relationships.frames;
+  const {data, error} = await db.from("relationship_frame_versions")
+    .select("kind,revision,hub_id,other_id,hubReading:facts->>hubReading,otherReading:facts->>otherReading")
+    .eq("project_id", project).eq("status", "approved").in("revision", frames.map(f => f.revision));
+  if (error || !data) return [];
+  return frames.flatMap(f => {
+    const row = data.find(r => r.kind === f.kind && r.revision === f.revision &&
+      r.hub_id === f.hub && r.other_id === f.other);
+    if (!row || typeof row.hubReading !== "string" || typeof row.otherReading !== "string") return [];
+    return [
+      { actor: f.hub, partner: f.other, text: row.hubReading },
+      { actor: f.other, partner: f.hub, text: row.otherReading },
+    ];
+  });
+}

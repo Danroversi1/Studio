@@ -2,15 +2,60 @@
 
 import { useMemo, useState } from "react";
 import type { Run, Seed } from "@/lib/rehearsal/types";
-import { watchTimeline, type WatchMoment } from "@/lib/rehearsal/watch";
+import { relationshipCards, watchTimeline, type WatchMoment } from "@/lib/rehearsal/watch";
+
+export type OpeningNote = { actor: string; partner: string; text: string };
 
 type Props = {
   seed: Seed;
+  notes?: OpeningNote[];
   path: Run;
   baseline: Run;
   initialDay?: number;
   onExplore?: (day: number, actor: string) => void;
 };
+
+function Relationship({ card, name, notes }: {
+  notes: OpeningNote[];
+  card: ReturnType<typeof relationshipCards>[number];
+  name: (id: string) => string;
+}) {
+  const [first, second] = card.sides;
+  const originals = card.sides.map(side => notes.find(n => n.actor === side.actor && n.partner === side.partner));
+  return (
+    <article className="mb-4 min-w-0 border border-line bg-panel-2 p-4">
+      <header className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="display text-2xl">{name(first.actor)} &amp; {name(second.actor)}</h3>
+        <span className="eyebrow">{card.morning ? "Morning" : "Evening"} · Private readings</span>
+      </header>
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+        {card.sides.map(side => (
+          <div className="grid min-w-0 content-start gap-2 text-sm" key={side.actor}>
+            <h4 className="font-medium">{name(side.actor)}</h4>
+            <p>{side.action}</p>
+            {side.before !== side.after ? <>
+              <p className="text-muted">Before · “{side.before}”</p>
+              <p className="text-accent">Now · “{side.after}”</p>
+            </> : <p className="text-soft">Unchanged · “{side.after}”</p>}
+            <p className="text-soft"><strong>Why</strong> · {side.why}</p>
+          </div>
+        ))}
+      </div>
+      {originals.every(n => n) && <details className="mt-3 text-sm text-muted">
+        <summary className="cursor-pointer">Approved starting readings</summary>
+        <div className="mt-2 grid gap-4 sm:grid-cols-2 sm:gap-6">
+          {originals.map(note => note && <p key={note.actor} className="whitespace-pre-line">
+            <strong>{name(note.actor)}</strong> · {note.text}
+          </p>)}
+        </div>
+      </details>}
+      {card.question && <div className="mt-4 border-t border-line pt-3">
+        <p className="eyebrow">Director’s question</p>
+        <p className="display mt-1 text-2xl leading-tight">{card.question}</p>
+      </div>}
+    </article>
+  );
+}
 
 function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; inspect?: () => void }) {
   return (
@@ -29,6 +74,7 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
             {row.reading.map((line, i) => <p key={i}>{line}</p>)}
           </div>
         ) : row.aim && <p><strong>At stake</strong> · {row.aim}</p>}
+        {row.plan && <p><strong>Original plan</strong> · {row.plan}</p>}
         {row.task && <p>{row.task}</p>}
         {row.reason && <p><strong>Why</strong> · {row.reason}</p>}
         {row.encounters.length > 0 && <p>Encounter with {row.encounters.join(", ")}</p>}
@@ -59,7 +105,7 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
   );
 }
 
-export function Watch({ seed, path, baseline, initialDay, onExplore }: Props) {
+export function Watch({ seed, path, baseline, initialDay, onExplore, notes = [] }: Props) {
   const [actor, setActor] = useState("");
   const [filter, setFilter] = useState(initialDay === undefined ? "key" : "all");
   const [selected, setSelected] = useState<number | undefined>(initialDay);
@@ -72,6 +118,7 @@ export function Watch({ seed, path, baseline, initialDay, onExplore }: Props) {
       (mode === "all" || (mode === "changes" ? r.differences.length > 0 : r.important))),
   })).filter(d => d.rows.length);
   const current = days.find(d => d.day === selected) ?? days.find(d => d.rows.some(r => r.events.length)) ?? days[0];
+  const cards = current ? relationshipCards(path, current.day, new Set(current.rows.map(row => row.actor))) : [];
   const index = days.indexOf(current);
   const lead = current?.rows.find(r => r.events.length) ?? current?.rows[0];
   const events = new Map(current?.rows.flatMap(r => r.events.map(b => [b.id, b] as const)));
@@ -109,7 +156,8 @@ export function Watch({ seed, path, baseline, initialDay, onExplore }: Props) {
             <select className="field order-first min-w-0 flex-1 basis-full sm:order-none sm:basis-48" aria-label="Watch story day"
               value={current.day} onChange={e => setSelected(Number(e.target.value))}>
               {days.map(d => <option key={d.day} value={d.day}>
-                Day {d.day} · {d.rows.find(r => r.events.length)?.events[0].text ?? d.rows[0].action}
+                Day {d.day} · {d.rows.find(r => r.events.length)?.events[0].text ??
+                  (d.rows.some(r => r.outlooks?.length) ? "Changed readings" : d.rows[0].action)}
               </option>)}
             </select>
             <button type="button" className="btn" disabled={index === days.length - 1}
@@ -125,6 +173,7 @@ export function Watch({ seed, path, baseline, initialDay, onExplore }: Props) {
                 <p className="mt-1 whitespace-pre-line">{event.text}</p>
               </div>
             ))}
+            {cards.map(card => <Relationship key={card.id} card={card} name={name} notes={notes} />)}
             {current.rows.map(row => <Moment key={row.actor} row={row} first={row === lead}
               inspect={onExplore && (() => onExplore(current.day, row.actor))} />)}
           </div>

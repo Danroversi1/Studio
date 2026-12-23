@@ -1,8 +1,28 @@
 import { actions } from "./drama";
 import { privateReading } from "./director-beats";
+import { changedPerspectives, type PairSide } from "./frames";
 import type { Inference, Run, Seed, Step } from "./types";
 
 const key = (day: number, actor: string) => JSON.stringify([day, actor]);
+
+// The director sees both readings together. Keep these cards off individual
+// rows, which must never acquire the other person's private interpretation.
+export function relationshipCards(path: Run, day: number, visible: ReadonlySet<string>) {
+  const seen = new Set<string>();
+  const cards = changedPerspectives(path, day).flatMap(({ left, right, perspective, question }) => {
+    const id = JSON.stringify([left, right].sort());
+    if (seen.has(id) || (!visible.has(left) && !visible.has(right))) return [];
+    seen.add(id);
+    // The source is ordered by gap. Only the widest visible one gets a question.
+    return [{ id, morning: perspective.kind === "research", sides: perspective.sides,
+      question: seen.size === 1 ? question : undefined }];
+  });
+  return cards.sort((a, b) => Number(b.morning) - Number(a.morning));
+}
+
+export function perspectiveLesson(side: PairSide, name: (id: string) => string) {
+  return `With ${name(side.partner)} · “${side.before}” → “${side.after}” ${side.why}`;
+}
 
 // A private intention or a possible scene is not a performed action.
 function choice(step: Step, who: string, observed: boolean) {
@@ -15,8 +35,18 @@ function choice(step: Step, who: string, observed: boolean) {
 
 function observations(path: Run) {
   const witnessed = new Set<string>();
+  const played = new Map<string, PairSide[]>();
   const byObserver = new Map<string, Inference[]>();
   for (const scene of path.scenes) {
+    if (scene.perspective) {
+      for (const side of scene.perspective.sides) {
+        const id = key(scene.day, side.actor);
+        const sides = played.get(id) ?? [];
+        if (!sides.some(s => s.partner === side.partner)) sides.push(side);
+        played.set(id, sides);
+      }
+      continue;
+    }
     for (const reading of scene.readings) {
       witnessed.add(key(scene.day, reading.target));
       const id = key(scene.day, reading.observer);
@@ -25,7 +55,7 @@ function observations(path: Run) {
       byObserver.set(id, list);
     }
   }
-  return { witnessed, byObserver };
+  return { witnessed, byObserver, played };
 }
 
 // Trust belongs to one observer. A missing rating stays unknown, including
@@ -79,12 +109,15 @@ function received(s: Step, name: (id: string) => string) {
 export function lessonTrail(seed: Seed, path: Run, through: number, actors?: Set<string>) {
   const names = new Map(seed.actors.map(a => [a.id, a.name]));
   const name = (id: string) => names.get(id) ?? "Unknown character";
-  const { byObserver } = observations(path);
+  const { byObserver, played } = observations(path);
   const history = new Map<string, string[]>(), learned: string[] = [];
   for (const s of path.steps) {
     if (s.day > through || (actors && !actors.has(s.actor))) continue;
     const readings = byObserver.get(key(s.day, s.actor)) ?? [];
-    const entries = [...memory(s, readings, name), ...received(s, name)]
+    const outlooks = (played.get(key(s.day, s.actor)) ?? []).flatMap(side =>
+      side.before !== side.after && (!actors || actors.size === 1 || actors.has(side.partner))
+        ? [perspectiveLesson(side, name)] : []);
+    const entries = [...memory(s, readings, name), ...received(s, name), ...outlooks]
       .map(line => name(s.actor) + " · Day " + s.day + " · " + line);
     if (s.day === through) learned.push(...entries);
     else if (entries.length) history.set(s.actor, [...history.get(s.actor) ?? [], ...entries].slice(-3));
@@ -107,7 +140,7 @@ function project(seed: Seed, path: Run) {
   const name = (id: string) => cast.get(id)?.name ?? "Unknown character";
   const trust = trackTrust(seed);
   const previous = new Map(seed.actors.map(a => [a.id, a.stress]));
-  const { witnessed, byObserver } = observations(path);
+  const { witnessed, byObserver, played } = observations(path);
   const result = new Map<string, WatchMoment>();
   for (const s of [...path.steps].sort((a, b) => a.day - b.day)) {
     const person = cast.get(s.actor);
@@ -119,18 +152,26 @@ function project(seed: Seed, path: Run) {
     const ratings = trust(s).map(v => ({ ...v, name: name(v.partner) }));
     const events = (s.directorBeats ?? []).filter(b => b.day === s.day && b.actors.includes(s.actor));
     const decision = s.dispatch ?? s.answer ?? s.nextMove;
-    const action = choice(s, person.name, witnessed.has(id));
+    const sides = played.get(id) ?? [];
+    const outlooks = sides.filter(side => side.before !== side.after).map(side => perspectiveLesson(side, name));
+    const planned = sides.length && s.goal && !decision && !witnessed.has(id);
+    const original = choice(s, person.name, witnessed.has(id));
+    const action = sides.length
+      ? [...sides.map(side => side.action), ...(decision || witnessed.has(id) ? [original] : [])].join(" ")
+      : original;
     const lessons = memory(s, readings, name);
     const learned = evidence(s, name);
     const important = !!(events.length || s.changed || s.crossing || decision || s.goal?.started === s.day ||
-      learned.length || lessons.length || readings.length || ratings.length || witnessed.has(id));
+      learned.length || lessons.length || readings.length || ratings.length || witnessed.has(id) || sides.length);
     const reason = decision?.why ?? [s.turn?.why, s.goal?.why].filter((value, i, arr) =>
       value && arr.indexOf(value) === i).join(" ");
     result.set(id, {
       day: s.day, actor: s.actor, name: person.name, action, reason, aim: s.goal?.aim,
       task: decision ? undefined : s.goal?.task, before, stress: s.stress, happiness: s.happiness,
       crossing: s.crossing, events, important, ratings, lessons, learned, reading: privateReading(s), differences: [],
-      encounters: readings.map(r => name(r.target)).sort(),
+      ...(sides.length && { outlooks }),
+      ...(planned && { plan: original }),
+      encounters: [...readings.map(r => name(r.target)), ...sides.map(side => name(side.partner))].sort(),
     });
   }
   return result;
@@ -152,6 +193,7 @@ function compare(row: WatchMoment, base: WatchMoment) {
   const encounters = (r: WatchMoment) => r.encounters.map(n => "Encounter with " + n);
   contrast(encounters(row), encounters(base), "No encounter.");
   contrast(row.lessons, base.lessons, "No change of understanding.");
+  contrast(row.outlooks ?? [], base.outlooks ?? [], "No change in this person’s reading of the relationship.");
   contrast(row.learned, base.learned, "No new information.");
   const trust = (r: WatchMoment) => r.ratings.map(v => `Trust in ${v.name} · ${v.before} → ${v.after}`);
   contrast(trust(row), trust(base), "No recorded trust change.");
@@ -178,6 +220,8 @@ export type WatchMoment = {
   actor: string;
   name: string;
   action: string;
+  plan?: string;
+  outlooks?: string[];
   reason: string;
   aim?: string;
   task?: string;

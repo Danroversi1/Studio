@@ -85,6 +85,10 @@ export type ReportReach = {
   }[];
 };
 export type Seed = {
+  // Approved, finite choices only. Free-form rules and relationship notes stay in review.
+  relationships?: import("./frames").RelationshipPolicy;
+  // Local counterfactual only. Keep both meetings but remove the carry between them.
+  withoutCarry?: boolean;
   // Missing on archived runs, whose original decisions must replay exactly.
   intentPolicy?: { version: 1; moves: { actor: string; concern: string; tactic: Tactic }[] };
   reportReach?: ReportReach;
@@ -144,6 +148,8 @@ export type Letter = {
   question: string;
 };
 export type Step = {
+  // Belongs to this actor alone. Never copied into a partner's step or sources.
+  afterMeeting?: "distracted" | "present";
   directorBeats?: import("./director-beats").DirectorBeat[];
   receptions?: import("./demand").Reception[];
   viewChanges?: import("./exchange-memory").ViewChange[];
@@ -209,6 +215,7 @@ export type Inference = {
   update: string;
 };
 export type Scene = {
+  perspective?: import("./frames").PairPerspective;
   thread: number; // index of the first encounter in this run, never a persistent ID
   day: number;
   left: string;
