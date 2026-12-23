@@ -1,13 +1,17 @@
 import "server-only";
 import { loadScheduledSeed } from "@/app/projects/[projectId]/world/briefing/rehearsal/seed";
 import { supabaseService } from "@/lib/supabase/server";
-import { rehearseDay, restartReason, type DailyResult, type Slot } from "./daily";
+import type { EncounterReader } from "./reading-types";
+import { rehearseDay, rehearseWithReadings, restartReason, type DailyResult, type Slot } from "./daily";
 import type { SavedBeats } from "./director-beats";
 
 type Claim = Omit<Slot, "project" | "generation"> & { lease: string };
 type Outcome = "complete" | "failed" | "skipped";
 
-export async function prepareDaily(project: string, generation: string): Promise<Outcome> {
+// A reader can only be supplied by the scheduler entry point. Manual
+// preparation, history and Watch cannot import a provider through this worker.
+type ReaderFactory = (db: ReturnType<typeof supabaseService>, slot: Slot, lease: string) => EncounterReader;
+export async function prepareDaily(project: string, generation: string, reader?: ReaderFactory): Promise<Outcome> {
   // Only the database can choose the slot, the parent and the lease. This
   // gate is shared by the cron and the director's Prepare now button.
   const db = supabaseService();
@@ -38,7 +42,9 @@ export async function prepareDaily(project: string, generation: string): Promise
     // If a branch is invalidated, rebuild the input without the previous
     // report index as well. No inherited headline can suppress a new cue.
     if (parent?.seed.reportReach && restartReason(slot, fresh, parent, saved.beats)) fresh = await read();
-    const result = rehearseDay(slot, fresh, saved, parent);
+    const result = reader
+      ? await rehearseWithReadings(slot, fresh, saved, parent, reader(db, slot, lease))
+      : rehearseDay(slot, fresh, saved, parent);
     const stored = await finish(result);
     if (stored.error) throw Error("Could not confirm rehearsal");
     return stored.data === true ? "complete" : "failed";

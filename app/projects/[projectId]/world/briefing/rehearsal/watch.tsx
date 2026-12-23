@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { evidenceLabels, moveNames } from "@/lib/characters/reasoning-types";
 import type { Run, Seed } from "@/lib/rehearsal/types";
 import { relationshipCards, watchTimeline, type WatchMoment } from "@/lib/rehearsal/watch";
 
@@ -21,6 +22,7 @@ function Relationship({ card, name, notes }: {
   name: (id: string) => string;
 }) {
   const [first, second] = card.sides;
+  const hasModelReading = card.sides.some(side => side.proposal);
   const originals = card.sides.map(side => notes.find(n => n.actor === side.actor && n.partner === side.partner));
   return (
     <article className="mb-4 min-w-0 border border-line bg-panel-2 p-4">
@@ -38,6 +40,13 @@ function Relationship({ card, name, notes }: {
               <p className="text-accent">Now · “{side.after}”</p>
             </> : <p className="text-soft">Unchanged · “{side.after}”</p>}
             <p className="text-soft"><strong>Why</strong> · {side.why}</p>
+            {side.proposal ? <>
+              <p><strong>Possible next move</strong> · {moveNames[side.proposal.nextMove]}</p>
+              <details className="text-xs text-muted">
+                <summary className="cursor-pointer">Model reading · Rule {side.proposal.rule}</summary>
+                <p className="mt-1">{side.proposal.evidence.map(source => evidenceLabels[source]).join(" · ")}</p>
+              </details>
+            </> : hasModelReading && <p className="text-xs text-muted">Built-in reading</p>}
           </div>
         ))}
       </div>

@@ -13,6 +13,7 @@ import type { Dispatch, Experiment, Letter, Run, Seed, Step } from "./types";
 type Options = {
   updates?: UpdateExperiment;
   paired?: number;
+  recordEncounter?: import("./encounter-readings").RecordEncounter;
   elapsedDays?: number;
   extension?: number;
   learning?: boolean;
@@ -201,6 +202,7 @@ export function followRetests(
   return run(seed, experiment, includeBackfill, {
     extension: options.extension,
     elapsedDays: options.elapsedDays,
+    recordEncounter: options.recordEncounter,
     mail: (actor, day) => outgoing.get(key(actor, day)) ?? [],
     endDay(day, path) {
       const steps = path.steps.slice(-seed.actors.length);

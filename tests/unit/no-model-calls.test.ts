@@ -16,7 +16,8 @@ const FORBIDDEN = [
 ];
 const ROUTINE = [
   "lib/rehearsal/suggest-reading.ts", "lib/rehearsal/daily.ts", "lib/rehearsal/daily-worker.ts",
-  "app/api/cron/rehearsal/route.ts", "app/projects/[projectId]/world/briefing/rehearsal/daily-actions.ts",
+  "lib/rehearsal/reading-goals.ts", "lib/rehearsal/encounter-readings.ts", "lib/rehearsal/reading-job.ts",
+  "lib/rehearsal/pair-encounters.ts", "app/projects/[projectId]/world/briefing/rehearsal/daily-actions.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/daily-review.tsx", "app/projects/[projectId]/world/briefing/rehearsal/daily-panel.tsx",
   "lib/rehearsal/director-beats.ts", "lib/rehearsal/watch.ts", "lib/rehearsal/writer-packet.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/director-events.tsx",
@@ -84,13 +85,14 @@ function resolveImport(from: string, spec: string): string | null {
   for (const c of [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts")]) if (existsSync(c) && !c.endsWith("/")) { try { readFileSync(c); return c; } catch { /* dir */ } }
   return null;
 }
-function graph(entry: string): Map<string, string[]> {
+function graph(entry: string, boundary?: string): Map<string, string[]> {
   const seen = new Map<string, string[]>();
   const stack: [string, string[]][] = [[join(ROOT, entry), [entry]]];
   while (stack.length) {
     const [file, path] = stack.pop()!;
     if (seen.has(file)) continue;
     seen.set(file, path);
+    if (boundary && file === join(ROOT, boundary)) continue;
     const src = readFileSync(file, "utf8");
     for (const m of src.matchAll(/^\s*import\s+(type\s+)?[^;]*?from\s+["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/gm)) {
       if (m[1]) continue; // type-only imports never run
@@ -111,6 +113,25 @@ for (const entry of ROUTINE) {
     }
   });
 }
+
+test("only the scheduled rehearsal entry can supply the reserved, per-observer adapter", () => {
+  const entry = "app/api/cron/rehearsal/route.ts";
+  const adapter = "lib/ai/rehearsal-reading.ts";
+  const ordinary = graph(entry, adapter);
+  assert.ok(ordinary.has(join(ROOT, adapter)));
+  for (const [file, path] of ordinary) {
+    const rel = file.replace(`${ROOT}/`, "");
+    assert.ok(!FORBIDDEN.includes(rel), `Schedule bypasses its adapter via ${path.join(" → ")}`);
+    assert.doesNotMatch(readFileSync(file, "utf8"), /^\s*import\s+(?!type)[^;]*from\s+["']@anthropic-ai\/sdk["']/m);
+  }
+  const scheduled = graph(entry);
+  assert.deepEqual(FORBIDDEN.filter(rel => scheduled.has(join(ROOT, rel))), ["lib/ai/client.ts"]);
+  assert.ok(scheduled.has(join(ROOT, "lib/rehearsal/reading-job.ts")));
+  for (const file of ["lib/rehearsal/daily-worker.ts", "lib/rehearsal/daily.ts",
+    "app/projects/[projectId]/world/briefing/rehearsal/daily-actions.ts"]) {
+    assert.ok(!graph(file).has(join(ROOT, adapter)));
+  }
+});
 
 test("the optional AI routes are the only storyboard entry points that can call a model", () => {
   const ai = graph("app/api/storyboards/[sequenceId]/ai/route.ts");
