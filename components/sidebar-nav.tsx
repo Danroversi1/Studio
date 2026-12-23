@@ -2,6 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconBook, IconCamera, IconFrames, IconGlobe, IconLink, IconCharacter, IconChat, IconImage, IconPalette, IconScript, IconLibrary, IconLocation, IconOverview, IconSettings, IconSparkle, IconStory, IconPulse } from "./icons";
+import { visiblePartners } from "@/lib/agents/visible-partners";
+
+const PARTNER_ICONS = { story: IconChat, world: IconGlobe, dialogue: IconScript, shots: IconCamera, design: IconPalette };
 
 export interface NavEntity { id: string; name: string; approved: boolean }
 
@@ -76,11 +79,10 @@ export function SidebarNav({ projectId, storyId, characters, locations, pendingS
       {showAgents && (
         <div className="flex flex-col gap-1">
           <p className="eyebrow mb-2 px-3.5">Your partners</p>
-          <Item href={`${base}/partners/story`} active={path === `${base}/partners/story`} icon={<IconChat />}>Storybuilder</Item>
-          <Item href={`${base}/partners/world`} active={path === `${base}/partners/world`} icon={<IconGlobe />}>World Builder</Item>
-          <Item href={`${base}/partners/dialogue`} active={path === `${base}/partners/dialogue`} icon={<IconScript />}>Dialogue partner</Item>
-          <Item href={`${base}/partners/shots`} active={path === `${base}/partners/shots`} icon={<IconCamera />}>Shot Builder</Item>
-          <Item href={`${base}/partners/design`} active={path === `${base}/partners/design`} icon={<IconPalette />}>Design partner</Item>
+          {visiblePartners().map((p) => {
+            const Icon = PARTNER_ICONS[p.id];
+            return <Item key={p.id} href={`${base}/partners/${p.id}`} active={path === `${base}/partners/${p.id}`} icon={<Icon />}>{p.name}</Item>;
+          })}
         </div>
       )}
       <div className="flex flex-col gap-1">

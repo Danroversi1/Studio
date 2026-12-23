@@ -6,6 +6,7 @@ import { DESIGN_PARTNER_SPEC } from "./specs/design-partner";
 import { DIALOGUE_PARTNER_SPEC } from "./specs/dialogue-partner";
 import { STORY_PARTNER_SPEC } from "./specs/story-partner";
 import { STORY_PROCESS_SPEC } from "./specs/story-process";
+import { hiddenPartners, isPartnerVisible } from "./visible-partners";
 import { runtimeInfo } from "../runtime";
 import { parseScript } from "../screenplay";
 import { normalizeForMatch } from "./story-breakdown";
@@ -219,7 +220,11 @@ ${SHARED_FACTS}
 `;
 
 export function systemPrompt(p: PartnerId): string {
-  return PARTNERS[p].spec + STUDIO_FACTS(p);
+  const hidden = hiddenPartners().map((h) => h.name);
+  // A visible partner shouldn't send her to a chat she can't open.
+  const note = isPartnerVisible(p) && hidden.length
+    ? `\n- These partner chats are currently hidden in STUDIO: ${hidden.join(", ")}. Don't send her to them or write handoff notes for them; help with the question here instead.\n` : "";
+  return PARTNERS[p].spec + STUDIO_FACTS(p) + note;
 }
 
 export const NOTE_KINDS = ["decision", "idea", "question", "for_later", "beginning", "middle", "ending", "next_action"] as const;

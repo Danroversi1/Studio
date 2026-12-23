@@ -22,6 +22,7 @@ import { getSociety } from "@/lib/society/data";
 import { supabaseServer } from "@/lib/supabase/server";
 import { getSimulation } from "@/lib/sim/data";
 import { PARTNERS, openingFor } from "@/lib/agents/partners";
+import { isPartnerVisible } from "@/lib/agents/visible-partners";
 import { aiConfigured } from "@/lib/agents/run-story-breakdown";
 import { getAiBudget, getAllReferences, getLatestVersions, getNotebook, getPartnerThreads, getProjectShell, getThreadMessages, getWorld, getWorldSentenceVersions } from "@/lib/data";
 import { runtimeInfo } from "@/lib/runtime";
@@ -42,8 +43,9 @@ export default async function WorldPage({ params, searchParams }: {
   const caps = shell.caps;
   const base = `/projects/${projectId}/world`;
 
+  const showBuilder = isPartnerVisible("world");
   const [world, threads, budget, notebook, refs, latest, kb, sentenceVersions, sim, society, tl] = await Promise.all([
-    getWorld(projectId), getPartnerThreads(projectId, "world"), getAiBudget(projectId), getNotebook(projectId),
+    getWorld(projectId), showBuilder ? getPartnerThreads(projectId, "world") : Promise.resolve([]), getAiBudget(projectId), getNotebook(projectId),
     getAllReferences(projectId), getLatestVersions(projectId), getKnowledge(projectId), getWorldSentenceVersions(projectId), getSimulation(projectId), supabaseServer().then((sb) => getSociety(sb, projectId)),
     supabaseServer().then((sb) => loadTimeline(sb, projectId)),
   ]);
@@ -65,7 +67,7 @@ export default async function WorldPage({ params, searchParams }: {
   const autoRead = caps.can_edit && !unavailable && isEmptyWorld(world) && !!(storyText.trim() || shell.project.description);
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
+    <div className={`mx-auto grid max-w-7xl grid-cols-1 gap-8 ${showBuilder ? "xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]" : ""}`}>
       <div className="flex min-w-0 flex-col gap-5">
         <header className="flex flex-col gap-2">
           <p className="eyebrow">{shell.project.name}</p>
@@ -82,7 +84,7 @@ export default async function WorldPage({ params, searchParams }: {
           </p>
         ) : caps.can_edit ? (
           <div className="max-w-xl">
-            <LengthPicker projectId={projectId} back={base} runtime={null} canEdit helpHref={`${base}#builder`} />
+            <LengthPicker projectId={projectId} back={base} runtime={null} canEdit helpHref={showBuilder ? `${base}#builder` : `/projects/${projectId}/partners/story`} />
           </div>
         ) : null}
 
@@ -186,7 +188,7 @@ export default async function WorldPage({ params, searchParams }: {
         </details>
       </div>
 
-      <aside id="builder" className="flex flex-col gap-4 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:self-start xl:overflow-y-auto" aria-label="World Builder">
+      {showBuilder && <aside id="builder" className="flex flex-col gap-4 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:self-start xl:overflow-y-auto" aria-label="World Builder">
         <header className="flex flex-col gap-1 border-b border-line pb-3">
           <p className="eyebrow">Your partner</p>
           <h2 className="display text-3xl">{PARTNERS.world.name}</h2>
@@ -201,7 +203,7 @@ export default async function WorldPage({ params, searchParams }: {
           threadId={current?.id ?? null}
           initial={messages.map((m) => ({ id: m.id, role: m.role, content: m.content }))}
           canTalk={!!caps.can_edit} unavailable={caps.can_edit ? unavailable : null} />
-      </aside>
+      </aside>}
     </div>
   );
 }

@@ -3,6 +3,7 @@
 // button; each action says what it sends, where, and what it costs when that's known.
 import { useState } from "react";
 import { PartnerChat, type ChatMessage } from "@/components/partner-chat";
+import { isPartnerVisible } from "@/lib/agents/visible-partners";
 import type { Composition } from "@/lib/storyboard/compose";
 import { exportPng } from "@/lib/storyboard/render";
 import type { ShotContent } from "@/lib/storyboard/shot";
@@ -33,7 +34,7 @@ export function AiMenu({ projectId, sequenceId, entityId, frame, comp, film, sce
           <button type="button" className="btn justify-start" disabled={!textOk} onClick={() => setOpen("suggest")}>Suggest Shots…</button>
           <button type="button" className="btn justify-start" disabled={!imageOk} onClick={() => setOpen("asset")}>Create Missing Asset…</button>
           <button type="button" className="btn justify-start" disabled={!imageOk || !frame} onClick={() => setOpen("illustrate")}>Illustrate This Frame…</button>
-          <button type="button" className="btn justify-start" disabled={!textOk} onClick={() => setOpen("builder")}>Talk with the Shot Builder</button>
+          {isPartnerVisible("shots") && <button type="button" className="btn justify-start" disabled={!textOk} onClick={() => setOpen("builder")}>Talk with the Shot Builder</button>}
           {!imageOk && <p className="px-1 text-xs text-muted">Images: {ai.imageMissing}</p>}
           {!textOk && <p className="px-1 text-xs text-muted">Text: {ai.textAvailable}</p>}
         </div>
