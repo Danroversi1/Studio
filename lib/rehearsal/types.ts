@@ -85,6 +85,7 @@ export type ReportReach = {
   }[];
 };
 export type Seed = {
+  routeLearning?: true;
   // Approved, finite choices only. Free-form rules and relationship notes stay in review.
   relationships?: import("./frames").RelationshipPolicy;
   // Local counterfactual only. Keep both meetings but remove the carry between them.
@@ -149,6 +150,7 @@ export type Letter = {
   question: string;
 };
 export type Step = {
+  routeNotes?: import("./route-watch").RouteNote[];
   // Belongs to this actor alone. Never copied into a partner's step or sources.
   afterMeeting?: "distracted" | "present";
   directorBeats?: import("./director-beats").DirectorBeat[];
@@ -216,6 +218,7 @@ export type Inference = {
   update: string;
 };
 export type Scene = {
+  appointment?: { agreed: number; actions: import("./route-experience").Attendance[] };
   perspective?: import("./frames").PairPerspective;
   thread: number; // index of the first encounter in this run, never a persistent ID
   day: number;

@@ -1,4 +1,5 @@
 import "server-only";
+import { readRoutePolicy, routeSetting, type RouteSetting } from "./route-setting";
 import type { DailyResult } from "@/lib/rehearsal/daily";
 import { dailySetupIssue, type SetupIssue } from "@/lib/rehearsal/daily-setup";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -17,6 +18,7 @@ type Run = {
 
 export type DailyData = {
   setupIssue: SetupIssue;
+  routes: RouteSetting | null;
   enabled: boolean;
   version: number;
   paused: boolean;
@@ -53,25 +55,28 @@ export async function loadSavedDaily(project: string, id: unknown) {
   }
 }
 
-// Director RLS applies to both reads. History needs no replay payload or worker lease.
+// Director RLS applies to these reads. History needs no replay payload or worker lease.
 export async function loadDaily(project: string): Promise<DailyData | null> {
   try {
     const db = await supabaseServer();
-    const [schedule, clock, runs] = await Promise.all([
+    const [schedule, clock, routes, runs] = await Promise.all([
       db.from("rehearsal_schedules").select("enabled,version,generation").eq("project_id", project).maybeSingle(),
       db.from("sim_settings").select("paused").eq("project_id", project).maybeSingle(),
-      db.from("rehearsal_runs").select("id,day,run_date,status,started_at,generation,error,summary:result->summary")
+      readRoutePolicy(() => db.from("rehearsal_route_policy").select("current_enabled,enabled,version,schedule_version")
+        .eq("project_id", project).maybeSingle()),
+      db.from("rehearsal_runs").select("id,day,run_date,status,started_at,generation,error,summary:result->summary,route_on:result->seed->routeLearning")
         .eq("project_id", project).order("run_date", { ascending: false }).order("started_at", { ascending: false }).limit(12),
     ]);
     if (schedule.error || clock.error || runs.error || !runs.data) return null;
     const { enabled, version, generation } = (schedule.data as Schedule | null) ?? { enabled: false, version: 0, generation: null };
-    const rows = runs.data as (Run & { summary: Summary | null })[];
-    const history = rows.map(({ summary, ...row }) => row);
+    const rows = runs.data as (Run & { summary: Summary | null; route_on: boolean | null })[];
+    const history = rows.map(({ summary, route_on, ...row }) => row);
     const latest = history.find(r => r.generation === generation);
     const last = rows.find(r => r.generation === generation && r.status === "complete");
     const now = new Date();
     return {
       setupIssue: dailySetupIssue(process.env),
+      routes: routeSetting(routes, version, last ? last.route_on === true : undefined),
       enabled, version, history, latest, paused: clock.data?.paused === true,
       today: now.toISOString().slice(0, 10),
       expired: !!latest && latest.status === "running" && now.getTime() - Date.parse(latest.started_at) >= 600_000,

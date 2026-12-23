@@ -1,0 +1,386 @@
+{
+  "fixture": "learning-emergence-v2",
+  "mode": "paired",
+  "controls": "7f4fa2cd3244fb746481a097ade32e07f73b4ae77428bd5e12648f13ae82987d",
+  "n": 4,
+  "passed": 0,
+  "needed": 3,
+  "pass": false,
+  "groups": [
+    {
+      "group": 1,
+      "calendars": 2,
+      "split": false,
+      "initiator": true,
+      "responder": false,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "calendars": 2,
+      "split": false,
+      "initiator": true,
+      "responder": false,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "calendars": 2,
+      "split": false,
+      "initiator": true,
+      "responder": false,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "calendars": 2,
+      "split": false,
+      "initiator": true,
+      "responder": false,
+      "strict": true,
+      "pass": false
+    }
+  ],
+  "cells": [
+    {
+      "group": 1,
+      "traces": [
+        {
+          "day": 2,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 1,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        },
+        {
+          "day": 2,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 1,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "traces": [
+        {
+          "day": 2,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 1,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        },
+        {
+          "day": 3,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 2,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "traces": [
+        {
+          "day": 2,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 1,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        },
+        {
+          "day": 3,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 2,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "traces": [
+        {
+          "day": 3,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 2,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        },
+        {
+          "day": 3,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 2,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 1,
+      "traces": [
+        {
+          "day": 2,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 1,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        },
+        {
+          "day": 2,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 1,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "traces": [
+        {
+          "day": 2,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 1,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        },
+        {
+          "day": 3,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 2,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "traces": [
+        {
+          "day": 2,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 1,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        },
+        {
+          "day": 3,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 2,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "traces": [
+        {
+          "day": 3,
+          "kind": "research",
+          "role": "initiator",
+          "from": "test",
+          "to": "offer",
+          "receiptDay": 2,
+          "signal": "test",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "outcome": "unknown"
+        },
+        {
+          "day": 3,
+          "kind": "home",
+          "role": "initiator",
+          "from": "plan",
+          "to": "ask",
+          "receiptDay": 2,
+          "signal": "plan",
+          "risk": false,
+          "strict": true,
+          "evening": false,
+          "contact": true,
+          "outcome": "unknown"
+        }
+      ],
+      "changed": true,
+      "lessons": 8,
+      "initiator": true,
+      "responder": false,
+      "ties": true,
+      "risk": false,
+      "contact": true,
+      "strict": true,
+      "pass": false
+    }
+  ],
+  "digest": "4347ffa412a37fb7b6400ab47b28f6a790fbfdb670cbfa12faeb7d57704fc027"
+}
