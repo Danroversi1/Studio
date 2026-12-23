@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DirectorEvents } from "./director-events";
-import { Watch } from "./watch";
+import { Watch, type OpeningNote } from "./watch";
 import { directedPaths, playableBeats, privateReading, type BeatChange, type SavedBeats } from "@/lib/rehearsal/director-beats";
 import { changeBeat } from "./beat-actions";
 import { WriterPacket } from "./writer-packet";
@@ -133,17 +134,20 @@ function Perspective({ step, linked, name }: { step: Step; linked?: string; name
 
 export function Lab({
   seed,
+  notes,
   project,
   saved,
   pages,
   readings,
 }: {
   seed: Seed;
+  notes?: OpeningNote[];
   project?: string;
   saved?: SavedBeats | null;
   pages?: ReviewPage[];
   readings?: ConsequencePage[];
 }) {
+  const [relationshipMode, setRelationshipMode] = useState("full");
   const [backfill, setBackfill] = useState(false);
   const [sources, setSources] = useState("both");
   const [learning, setLearning] = useState(true);
@@ -173,8 +177,11 @@ export function Lab({
     [sources, seed],
   );
   const setup = useMemo(() => {
+    const selected = !filtered.relationships || relationshipMode === "full" ? filtered
+      : relationshipMode === "isolated" ? { ...filtered, withoutCarry: true }
+      : { ...filtered, relationships: undefined };
     const local =
-      remember === filtered.relationshipLearning ? filtered : { ...filtered, relationshipLearning: remember };
+      remember === selected.relationshipLearning ? selected : { ...selected, relationshipLearning: remember };
     if (!sharing.size) return local;
     return {
       ...local,
@@ -186,7 +193,7 @@ export function Lab({
         }),
       })),
     };
-  }, [filtered, sharing, remember]);
+  }, [filtered, sharing, remember, relationshipMode]);
   const [confirmed, setConfirmed] = useState<SavedBeats>();
   // A refresh can arrive before or after the save response. Never replay an
   // older set over a newer one or treat an unavailable read as an empty list.
@@ -227,7 +234,7 @@ export function Lab({
       ? seed.actors.find((a) => a.id === s.actor)?.concerns.find((c) => c.id === s.cue?.concern)?.title
       : undefined;
   const active = plans.length > 0;
-  const original = !events.length && !active && !backfill && learning && remember && !sharing.size && sources === "both";
+  const original = relationshipMode === "full" && !events.length && !active && !backfill && learning && remember && !sharing.size && sources === "both";
   const result = useMemo(
     () =>
       plans.length
@@ -513,6 +520,7 @@ export function Lab({
                 Back to story choices ↓
               </a>
               <p>{scene.cause}</p>
+              {scene.perspective?.sides.map(side => <p key={side.actor}>{side.action}</p>)}
               <p className="help">
                 Each prediction is a hypothesis. Characters can observe actions in rehearsal. They cannot see
                 each other’s private motives.
@@ -712,7 +720,35 @@ export function Lab({
     <>
       <DirectorEvents seed={seed} events={current?.beats ?? []} onChange={changeEvents}
         pending={saving} unavailable={!project || !current} />
-      <Watch key={events.map(b => b.id).join("/")} initialDay={eventDay} seed={inputs} path={result} baseline={withoutEvents}
+      {(project || seed.relationships) && (
+        <section className="grid gap-2 border-y border-line py-4 text-sm" aria-label="Relationship perspectives">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-medium">Relationship perspectives</h2>
+            {project && <Link className="link-accent" prefetch={false}
+              href={"/projects/" + project + "/world/briefing/relationship-frames"}>Review the pairs →</Link>}
+          </div>
+          {seed.relationships ? <>
+            <p>{seed.relationships.frames.map(f => (f.kind === "research" ? "Morning" : "Evening")
+              + " · " + name(f.other) + " and " + name(f.hub)).join(" / ")}</p>
+            <label className="flex flex-wrap items-center gap-3">
+              Compare in Watch
+              <select className="field w-auto max-w-full" value={relationshipMode}
+                onChange={e => setRelationshipMode(e.target.value)}>
+                <option value="full">Approved relationships</option>
+                {seed.relationships.frames.length === 2 && <option value="isolated">Keep the meetings separate</option>}
+                <option value="off">Relationships off</option>
+              </select>
+            </label>
+            <p className="help" aria-live="polite">
+              {relationshipMode === "off" ? "Using the earlier opening moves without pair readings."
+                : relationshipMode === "isolated" ? "The evening starts without the morning’s effect on attention."
+                : "Follow what each person noticed and how their interpretation changed."}
+              {" "}This comparison stays on this page. Saved runs and the schedule stay unchanged.
+            </p>
+          </> : <p className="help">Approve a pair with an active concern to follow both sides of a conversation.</p>}
+        </section>
+      )}
+      <Watch notes={notes} key={events.map(b => b.id).join("/")} initialDay={eventDay} seed={inputs} path={result} baseline={withoutEvents}
         onExplore={(day, actor) => explore({ day, actor })} />
       <nav aria-label="Rehearsal tools" className="flex flex-wrap gap-4 text-sm">
         <a href="#story-choices" className="link-accent">Choose a story path ↓</a>
@@ -769,7 +805,7 @@ export function Lab({
           {!original && (
             <p className="help">
               For personal AI readings, use both sources and recorded prices. Turn on lab learning and
-              Remember past exchanges, and use a rehearsal without director events or changes to sharing or society.
+              Remember past exchanges, use the default relationship setting and a rehearsal without director events or changes to sharing or society.
             </p>
           )}
         </>

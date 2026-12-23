@@ -5,6 +5,7 @@ import { readPerspectives } from "@/lib/characters/perspective-data";
 import { perspectivesAt, predictions, startingMemory } from "@/lib/characters/perspectives";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import type { ReportPair } from "@/lib/rehearsal/judge-batches";
+import { relationshipPolicy, type FrameRow } from "@/lib/rehearsal/frames";
 import { openingPolicy, type MoveRow } from "@/lib/rehearsal/opening-moves";
 import { makeSeed, type Raw } from "@/lib/rehearsal/sources";
 import type { supabaseService } from "@/lib/supabase/server";
@@ -58,7 +59,7 @@ export async function readSeed(
   const startDay = scheduled ? options.prior?.start ?? cursor : day;
   const today = scheduled ? options.today : new Date().toISOString().slice(0, 10);
   const ids = new Set(cast.filter((p) => p.mood).map((p) => p.id));
-  const [settings, profiles, priorities, rules, readings, directions] = await Promise.all([
+  const [settings, profiles, priorities, rules, readings, directions, frames] = await Promise.all([
     db.from("bubble_settings").select("society_regions").eq("project_id", project).maybeSingle(),
     pages<Temperament>((from, to) =>
       db
@@ -99,6 +100,9 @@ export async function readSeed(
     // never enter the replay, another character's context or the saved seed.
     db.from("approved_character_moves").select("project_id,character_id,day,moves")
       .eq("project_id", project).eq("day", day).limit(1000),
+    db.from("approved_relationship_frames")
+      .select("project_id,kind,revision,hub_id,other_id,hub_revision,other_revision,concern_id,policy")
+      .eq("project_id", project).limit(3),
   ]);
 
   // A partial interactive review can warn its director. A scheduled job must
@@ -107,6 +111,11 @@ export async function readSeed(
   const unavailable = directions.error && ["42P01", "PGRST205"].includes(directions.error.code);
   if (!unavailable && (directions.error || !directions.data || directions.data.length >= 1000))
     throw Error("Incomplete opening moves");
+  // A pre-migration installation can keep running the old policy. A failed
+  // read on a configured installation must not silently erase a relationship.
+  const missingFrames = frames.error && ["42P01", "PGRST205"].includes(frames.error.code);
+  if (!missingFrames && (frames.error || !frames.data || frames.data.length > 2))
+    throw Error("Incomplete relationship frames");
   const configured: string[] = settings.error ? [] : (settings.data?.society_regions ?? ["US", "EU"]);
   const regions = (["US", "EU"] as Region[]).filter((r) => configured.includes(r));
   const scored = new Set(changes.filter((c) => c.day === day).map((c) => c.character_id));
@@ -253,8 +262,10 @@ export async function readSeed(
     },
     scheduled ? undefined : options.inspect,
   );
+  const relationships = relationshipPolicy(project, seed.actors, (frames.data ?? []) as FrameRow[]);
   return {
     ...seed,
+    ...(relationships && { relationships }),
     intentPolicy: openingPolicy(project, day, seed.actors, (directions.data ?? []) as MoveRow[]),
     emotionalFeedback: true,
     relationshipLearning: true,

@@ -1,4 +1,5 @@
 import type { Actor, Cue, Goal, Pressure, Seed, Step, Tactic } from "./types";
+import { frameIntention } from "./pair-encounters";
 import { openingMove } from "./opening-moves";
 import { surprise, type Mind } from "./mind";
 import type { Recall } from "./memory";
@@ -92,6 +93,7 @@ export function decide(
   attentionBeforeCue?: number,
   link?: BeatLink,
   policy?: Seed["intentPolicy"],
+  relationships?: Seed["relationships"],
 ): Pick<Step, "goal" | "changed" | "turn"> {
   const prior = state.goal;
   const rank = (beforeCue?: number) => {
@@ -124,7 +126,10 @@ export function decide(
   const started = previous?.started ?? day;
   const pressure = state.attention.get(c.id) ?? 0;
   const fear = c.kind === "Fear";
-  const partners = named(person.id, c.title, c.test);
+  const frame = relationships?.frames.find(f => f.other === person.id && f.concern === c.id);
+  const choice = policy?.moves.find(m => m.actor === person.id && m.concern === c.id)?.tactic;
+  const address = frame && frameIntention(frame, choice === "pause");
+  const partners = address?.partners ?? named(person.id, c.title, c.test);
   // A named person can be approached sooner than an independent reviewer.
   const delay = partners.length === 1 ? 3 : 7;
   const mismatch = previous && surprise(state.mind, day);
@@ -132,8 +137,7 @@ export function decide(
   const paused = state.stress >= person.threshold;
   const review = !paused && recalled?.concern === c.id;
   // Untagged historical seeds keep their original defaults, including under pressure.
-  const initial = policy && openingMove(c, partners,
-    policy.moves.find(m => m.actor === person.id && m.concern === c.id)?.tactic);
+  const initial = address ?? (policy && openingMove(c, partners, choice));
   let tactic: Tactic = initial?.tactic ?? (fear ? "verify" : "press");
   let why = initial?.why ?? (fear
     ? "Test the strongest unresolved fear before acting."
@@ -144,6 +148,10 @@ export function decide(
   if (paused) {
     tactic = "pause";
     why = "The pressure has become too much to act today.";
+  } else if (address) {
+    // The partner and standing have already been approved for this aim.
+    // A cue can raise its priority but cannot add authority over the partner.
+    task = address.task;
   } else if (initial && link?.concern === c.id && (link.reading === "opportunity" || link.reading === "threat")) {
     // Urgency can move an aim to the front without creating decision rights.
     why = (link.reading === "threat" ? "The risk feels closer. " : "There is an opening now. ") + initial.why;

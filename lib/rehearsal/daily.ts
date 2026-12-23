@@ -55,6 +55,10 @@ export function restartReason(slot: Slot, fresh: Seed, parent: DailyResult, beat
   const before = profiles(parent.seed.actors, slot.day - parent.seed.day);
   if (!isDeepStrictEqual(before, profiles(fresh.actors, 0)))
     return "The approved cast or their starting state changed. This day starts with their current perspectives.";
+  // Older baselines remain on the opening policy they actually used. If a run
+  // already used frames, never replay withdrawn or superseded private choices.
+  if (parent.seed.relationships && !isDeepStrictEqual(parent.seed.relationships, fresh.relationships))
+    return "The approved relationships changed. This day starts without the previous readings.";
   if (slot.opening === parent.opening && parent.appliedHere.some(id =>
     !beats.some(b => b.id === id && isDeepStrictEqual(b, parent.seed.directorBeats?.find(old => old.id === id)))))
     return "An earlier director event was removed or changed. This day starts without the previous run’s effects.";
@@ -102,6 +106,7 @@ export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: 
     actors: prior?.actors ?? fresh.actors,
     // Pin the full opening policy. An untagged parent predates per-concern moves.
     intentPolicy: prior ? prior.intentPolicy : fresh.intentPolicy,
+    relationships: prior ? prior.relationships : fresh.relationships,
     exposures: [...prior?.exposures ?? [], ...todayOnly(fresh)],
     directorBeats: [...prior?.directorBeats ?? [], ...beats],
     emotionalFeedback: true, relationshipLearning: true, interpretSilence: true,

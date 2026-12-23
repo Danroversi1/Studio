@@ -4,7 +4,7 @@ import { getProjectShell } from "@/lib/data";
 import { directorReadings } from "@/lib/rehearsal/consequence-page";
 import { INTENSITY_LABEL } from "@/lib/sim/rules";
 import { READINGS } from "@/lib/rehearsal/director-beats";
-import { loadReview } from "./data";
+import { loadReview, openingNotes } from "./data";
 import { Lab } from "./lab";
 import { loadDaily, loadSavedDaily } from "./daily-data";
 import { DailyPanel } from "./daily-panel";
@@ -20,6 +20,7 @@ export default async function Rehearsal({ params, searchParams }: {
   const { run } = await searchParams;
   if (run !== undefined) {
     const saved = await loadSavedDaily(projectId, run);
+    const notes = await openingNotes(projectId, saved?.result.seed).catch(() => []);
     return (
       <div className="mx-auto grid max-w-5xl gap-5">
         <Link href={"/projects/" + projectId + "/world/briefing/rehearsal"} className="link-accent w-fit">
@@ -29,12 +30,13 @@ export default async function Rehearsal({ params, searchParams }: {
           <p className="eyebrow">{shell.project.name} · Director only · Outside canon</p>
           <h1 className="display text-4xl sm:text-5xl">Saved rehearsal{saved && " · Day " + saved.result.day}</h1>
         </header>
-        {saved ? <DailyReview key={saved.result.id} {...saved} /> :
+        {saved ? <DailyReview key={saved.result.id} {...saved} notes={notes} /> :
           <p className="panel p-5" role="alert">This completed rehearsal is unavailable. Check the run history.</p>}
       </div>
     );
   }
   const [review, daily] = await Promise.all([loadReview(projectId).catch(() => null), loadDaily(projectId)]);
+  const notes = await openingNotes(projectId, review?.seed).catch(() => []);
   return (
     <div className="mx-auto grid max-w-5xl gap-5">
       <header className="grid gap-2">
@@ -65,6 +67,7 @@ export default async function Rehearsal({ params, searchParams }: {
         <Lab
           key={projectId + "-" + review.seed.day}
           seed={review.seed}
+          notes={notes}
           saved={review.saved?.current ?? null}
           project={projectId}
           pages={review.batches.map((b) => b.page)}

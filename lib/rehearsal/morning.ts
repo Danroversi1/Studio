@@ -1,6 +1,8 @@
 import { actions } from "./drama";
 import { READINGS, type DirectorBeat } from "./director-beats";
 import { storyChoices } from "./choices";
+import { changedPerspectives } from "./frames";
+import { perspectiveLesson } from "./watch";
 import type { Run, Seed, Step, Tactic } from "./types";
 import type { Path } from "./writer-packet";
 
@@ -36,7 +38,7 @@ export function morningPath(seed: Seed, run: Run, day: number): Path | undefined
   const today = run.steps.filter(s => s.day === day);
   const impacted = new Set(landed(today, day).flatMap(e => [...e.people.keys()]));
   const scenes = run.scenes.filter(s => s.day === day);
-  const scene = scenes.find(s => impacted.has(s.left) || impacted.has(s.right))
+  const scene = changedPerspectives(run, day)[0] ?? scenes.find(s => impacted.has(s.left) || impacted.has(s.right))
     ?? scenes.find(s => s.readings.some(r => r.expected !== r.observed)) ?? scenes[0];
   const name = (id: string) => seed.actors.find(a => a.id === id)?.name;
   const stakes = (s: Step) => s.goal ? [{ name: name(s.actor)!, aim: s.goal.aim, kind: s.goal.kind }] : [];
@@ -70,11 +72,14 @@ export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: s
   const events = landed(today, day).map(({ beat, people }) => ({
     text: beat.text, participants: [...people].map(([actor, reading]) => ({ name: name(actor), reading })),
   }));
-  const readings = run.scenes.filter(s => s.day === day).flatMap(s => s.readings);
+  const readings = run.scenes.filter(s => s.day === day && !s.perspective).flatMap(s => s.readings);
+  const changesOfView = changedPerspectives(run, day).flatMap(scene =>
+    scene.perspective.sides.filter(side => side.before !== side.after));
   const changes = today.flatMap(s => {
     const before = yesterday.get(s.actor)?.goal?.tactic;
     const after = s.goal?.tactic;
-    const lines: string[] = [];
+    const lines = changesOfView.filter(side => side.actor === s.actor)
+      .map(side => side.action + " " + perspectiveLesson(side, name));
     const r = readings.find(r => r.observer === s.actor && r.expected !== r.observed);
     if (r) {
       const saw = `Expected ${name(r.target)} to ${actions[r.expected]}. ${name(r.target)} ${past[r.observed]} instead.`;

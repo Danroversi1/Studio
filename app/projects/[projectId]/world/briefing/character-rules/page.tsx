@@ -47,8 +47,12 @@ export default async function CharacterRules({ params }: { params: Promise<{ pro
         <Link href={base + "/world/briefing"} className="link-accent w-fit">← Daily briefing</Link>
         <p className="eyebrow">{shell.project.name} · Director only</p>
         <h1 className="display text-4xl sm:text-5xl">Character rules</h1>
-        <p className="max-w-2xl text-soft">Review behavior, private knowledge and opening moves. Only approved move
-          choices reach new rehearsals on the same story day with the same profile. The text stays private.</p>
+        <p className="max-w-2xl text-soft">Keep behavior and knowledge private. Opening moves apply to new rehearsals
+          on the same story day with the same profile. To give a rule a role in a specific relationship,
+          choose how it plays out in Relationship perspectives.</p>
+        <Link prefetch={false} className="link-accent w-fit text-sm" href={base + "/world/briefing/relationship-frames"}>
+          Connect approved rules to relationship perspectives →
+        </Link>
         <p className="max-w-2xl text-sm text-muted">Saving a draft keeps the previous approval in effect. Ongoing rehearsals
           and saved scenes stay unchanged.</p>
       </header>

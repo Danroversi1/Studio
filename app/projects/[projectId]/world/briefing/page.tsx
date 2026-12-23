@@ -33,6 +33,7 @@ export default async function DailyBriefing({ params }: { params: Promise<{ proj
           <nav aria-label="Briefing sections" className="flex flex-wrap gap-3 text-sm text-accent">
             <a href="#cast">Living cast</a>
             <Link prefetch={false} href={base + "/world/briefing/character-rules"}>Character rules →</Link>
+            <Link prefetch={false} href={base + "/world/briefing/relationship-frames"}>Relationship perspectives →</Link>
             <Link prefetch={false} href={base + "/world/briefing/rehearsal"}>30-day rehearsal →</Link>
             <Link prefetch={false} href={base + "/world/briefing/dynamics/cast"}>Daily cast review →</Link>
             <Link prefetch={false} href={base + "/world/briefing/dynamics"}>Emotional dynamics →</Link>
