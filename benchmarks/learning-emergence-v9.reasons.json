@@ -1,0 +1,1654 @@
+{
+  "rows": [
+    {
+      "calendar": 1,
+      "control": 1,
+      "learning": 1
+    },
+    {
+      "calendar": 2,
+      "control": 2,
+      "learning": 2
+    },
+    {
+      "calendar": 3,
+      "control": 3,
+      "learning": 3
+    },
+    {
+      "calendar": 4,
+      "control": 4,
+      "learning": 4
+    },
+    {
+      "calendar": 5,
+      "control": 5,
+      "learning": 5
+    },
+    {
+      "calendar": 6,
+      "control": 6,
+      "learning": 6
+    },
+    {
+      "calendar": 7,
+      "control": 7,
+      "learning": 7
+    },
+    {
+      "calendar": 8,
+      "control": 8,
+      "learning": 8
+    }
+  ],
+  "traces": [
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 1,
+          "original": 2,
+          "due": 3,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 2,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "a conflicting obligation"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 2,
+                  "act": "proposed",
+                  "next": 3,
+                  "reason": "a conflicting obligation"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 1,
+                  "day": 2,
+                  "next": 3,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 3,
+                  "act": "cancelled",
+                  "reason": "another priority"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 2,
+          "original": 3,
+          "due": 4,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 3,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 3,
+                  "act": "proposed",
+                  "next": 4,
+                  "reason": "another priority"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 2,
+                  "day": 3,
+                  "next": 4,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 4,
+                  "act": "cancelled",
+                  "reason": "another priority"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 1,
+          "original": 2,
+          "due": 3,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 2,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "a conflicting obligation"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 2,
+                  "act": "proposed",
+                  "next": 3,
+                  "reason": "a conflicting obligation"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 1,
+                  "day": 2,
+                  "next": 3,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 3,
+                  "act": "cancelled",
+                  "reason": "another priority"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 2,
+          "original": 3,
+          "due": 4,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 3,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 3,
+                  "act": "proposed",
+                  "next": 4,
+                  "reason": "another priority"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 2,
+                  "day": 3,
+                  "next": 4,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 4,
+                  "act": "cancelled",
+                  "reason": "another priority"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 1,
+          "original": 2,
+          "due": 3,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 2,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 2,
+                  "act": "proposed",
+                  "next": 3,
+                  "reason": "another priority"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 1,
+                  "day": 2,
+                  "next": 3,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "a conflicting obligation"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 3,
+                  "act": "cancelled",
+                  "reason": "a conflicting obligation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 2,
+          "original": 3,
+          "due": 4,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 3,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "a conflicting obligation"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 3,
+                  "act": "proposed",
+                  "next": 4,
+                  "reason": "a conflicting obligation"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 2,
+                  "day": 3,
+                  "next": 4,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 4,
+                  "act": "cancelled",
+                  "reason": "another priority"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 3,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 1,
+          "original": 2,
+          "due": 3,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 2,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 2,
+                  "act": "proposed",
+                  "next": 3,
+                  "reason": "another priority"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 1,
+                  "day": 2,
+                  "next": 3,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "a conflicting obligation"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 1,
+                  "day": 3,
+                  "act": "cancelled",
+                  "reason": "a conflicting obligation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 3,
+          "booked": 1,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 4,
+          "event": "resolved",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 0,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "booked": 2,
+          "original": 3,
+          "due": 4,
+          "moved": true,
+          "outcome": "broken",
+          "agreement": "accepted",
+          "attempts": [
+            {
+              "day": 3,
+              "outcome": "moved",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "renegotiate",
+                  "reason": "a conflicting obligation"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 3,
+                  "act": "proposed",
+                  "next": 4,
+                  "reason": "a conflicting obligation"
+                },
+                {
+                  "from": "visitor",
+                  "to": "hub",
+                  "booked": 2,
+                  "day": 3,
+                  "next": 4,
+                  "act": "agreed"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "outcome": "broken",
+              "decisions": [
+                {
+                  "side": "visitor",
+                  "choice": "protect",
+                  "reason": "time takes priority"
+                },
+                {
+                  "side": "hub",
+                  "choice": "cancel",
+                  "reason": "another priority"
+                }
+              ],
+              "notices": [
+                {
+                  "from": "hub",
+                  "to": "visitor",
+                  "booked": 2,
+                  "day": 4,
+                  "act": "cancelled",
+                  "reason": "another priority"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "visitor",
+          "source": "ask",
+          "outcome": "broken"
+        },
+        {
+          "day": 4,
+          "booked": 2,
+          "observer": "hub",
+          "source": "plan",
+          "outcome": "broken"
+        }
+      ],
+      "decisions": [
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    }
+  ]
+}

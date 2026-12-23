@@ -1,0 +1,15 @@
+{
+  "fixture": "learning-emergence-v9",
+  "days": 60,
+  "parent": "065bdecd5f63ad5327d47bef173bf934e578984283f860772e11794b1eca7a73",
+  "v4Controls": "f5ac4ad47311ca84b560e915b3093d864901558b64cd359efee53c4f072495a5",
+  "v5Controls": "f449c675d06d643a7813df57e9f32e5021db304e0188b75599019f589d1cae22",
+  "v6Controls": "f449c675d06d643a7813df57e9f32e5021db304e0188b75599019f589d1cae22",
+  "v7Controls": "560395f0c895f868cc23884371e23cee08d710415bd6dac6e2fc7e3093165238",
+  "v8Controls": "7eba179dbf09e67fa2e7dce143f87b416ae99a19a914188db5c878cefe2e641e",
+  "agendas": "f4eb30f63a6b6c54a91f54c74ccdebef274c1476c48b37e1d69df13ecec705ba",
+  "intentionDays": 14,
+  "replacement": "one mutually agreed next evening",
+  "source": "9f67d6763be838fd1ef6e0c8e326b2b922dc145334fc4dcd0bcc1854a1b81013",
+  "sha256": "8c8134cf2bd61ad38a0f47e03611358202cc689cc9906543c7e5f02649de266e"
+}
