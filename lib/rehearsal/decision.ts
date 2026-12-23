@@ -53,6 +53,24 @@ export type Pick = {
 };
 export type ExchangeUpdate = { concern: string; route: Route; lesson: Lesson };
 
+// Optional, local replay instrumentation. Never part of Seed, Run or a
+// character's memory. Controls can withhold credit, never prescribe an act.
+export type DecisionAudit = {
+  omitLesson?: string;
+  ignorePreferencesAt?: { actor: string; day: number };
+  lessons: Lesson[];
+  decisions: {
+    choice: Choice;
+    fact: DecisionFact;
+    action: Action;
+    kind: "dispatch" | "answer" | "nextMove";
+    route: Route;
+    lapse: boolean;
+    contextDelta: number;
+    urgency: number;
+  }[];
+};
+
 // A local starting preference is the relative frequency of this person's
 // own *witnessed* tactics on the concern, with one unassigned observation.
 // A crowd cannot multiply the evidence for an action on the same day.
@@ -120,6 +138,7 @@ export function decisionBook(
   paired?: number,
   extension?: number,
   study?: CommunicationStudy,
+  audit?: DecisionAudit,
 ) {
   const second = paired === undefined ? undefined : pairedEdition(paired);
   const third = extension === undefined ? undefined : thirdEdition(extension);
@@ -298,12 +317,12 @@ export function decisionBook(
     )
       return;
     const reward = status === "different" || status === "consistent" ? 1 : status === "declined" ? -0.5 : 0;
-    if (!reward) return;
+    if (!reward || audit?.omitLesson === fact.id) return;
     const before = row.trace.at(-1)?.after ?? row.prior.verify!;
     const spent = row.trace.filter((l) => l.day === fact.day).reduce((n, l) => n + Math.abs(l.delta), 0);
     const after = movement(before, reward, 0.8, spent);
-    if (before !== after)
-      row.trace.push({
+    if (before !== after) {
+      const lesson: Lesson = {
         decision: request.id,
         observation: fact.id,
         actor: fact.actor,
@@ -316,7 +335,10 @@ export function decisionBook(
         reward,
         before,
         after,
-      });
+      };
+      row.trace.push(lesson);
+      if (learning) audit?.lessons.push({ ...lesson, decisionDay: request.day });
+    }
   }
 
   function decide(
@@ -365,7 +387,9 @@ export function decisionBook(
     delete values.escalate;
     if (answer || revisit) delete values.conceal;
     const route: Route = answer ? "reader" : outside ? "outside" : "private";
-    const { lessons } = state(row, route, step.day - 1);
+    const ignore = audit?.ignorePreferencesAt;
+    const lessons = ignore?.actor === step.actor && ignore.day === step.day
+      ? [] : state(row, route, step.day - 1).lessons;
     // Pair each reserved comparison's exploration, tie and lapse draws
     // without reseeding the world, first incident or unrelated decisions.
     const reserved = fact.subject === second || fact.subject === third;
@@ -420,6 +444,10 @@ export function decisionBook(
       action = preferred({ ...choice.after, confront: round(confront + cost) }, choice.tieOrder);
       pressure = ` The cost of waiting temporarily added ${cost.toFixed(3)} to confronting for this follow-up. Preferences stayed unchanged.`;
     }
+    audit?.decisions.push({
+      choice, fact: { ...fact }, action, route, kind: revisit ? "nextMove" : answer ? "answer" : "dispatch",
+      lapse: !!mistake, contextDelta: context?.delta ?? 0, urgency,
+    });
     const details = Object.entries(choice.after)
       .map(([k, v]) => k + " " + v.toFixed(3))
       .join(", ");

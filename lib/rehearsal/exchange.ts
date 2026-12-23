@@ -3,7 +3,7 @@ import { chooseUpdate, type UpdateExperiment } from "./acknowledgment";
 import { communicationDecision } from "./communication";
 import { secondExample } from "./second-example";
 import { selectContact } from "./contacts";
-import { decisionBook, type DecisionFact } from "./decision";
+import { decisionBook, type DecisionAudit, type DecisionFact } from "./decision";
 import { run, type DayFlow } from "./engine";
 import { retestCalendar, witnessedRequests } from "./retest-schedule";
 import { retests, studyDays, type RetestCase, type RetestRequest } from "./retests";
@@ -11,6 +11,7 @@ import { sharingFor } from "./sharing";
 import type { Dispatch, Experiment, Letter, Run, Seed, Step } from "./types";
 
 type Options = {
+  audit?: DecisionAudit;
   updates?: UpdateExperiment;
   paired?: number;
   recordEncounter?: import("./encounter-readings").RecordEncounter;
@@ -189,6 +190,7 @@ export function followRetests(
     options.paired,
     options.extension,
     typeof options.updates === "object" ? options.updates : undefined,
+    options.audit,
   );
   const calendar = retestCalendar(seed);
   const requests: RetestRequest[] = [];

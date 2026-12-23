@@ -11,6 +11,7 @@ A cloud-hosted creative workspace for developing animated films: WRITE, DEVELOP,
 | [docs/permissions.md](docs/permissions.md) | Permission matrix and enforcement |
 | [docs/schema-review.md](docs/schema-review.md) | Verified review of the supplied 0001 schema |
 | [docs/setup.md](docs/setup.md) | Local setup, migrations, verification, unverified integrations |
+| [docs/learning-benchmark.md](docs/learning-benchmark.md) | Offline 30-day learning benchmark and baseline |
 
 ```
 supabase/migrations/   baseline (supplied 0001, unchanged) + hardening

@@ -187,3 +187,21 @@ test("the trace worker and pipeline make no network or model calls", () => {
   const scripts = [...worker.matchAll(/base \+ "([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(scripts.sort(), ["imagetracer/imagetracer.js", "opencv/opencv.js", "trace/trace-pipeline.js"]);
 });
+
+test("the learning benchmark reaches the real engine without a provider, server or network", () => {
+  const files = graph("scripts/learning-benchmark.ts");
+  assert.ok(files.has(join(ROOT, "lib/rehearsal/aftermath.ts")), "Expected the full rehearsal path");
+  const allowed = new Set(["node:assert/strict", "node:crypto", "node:util"]);
+  for (const [file, path] of files) {
+    const rel = path.at(-1)!;
+    const via = path.join(" → ");
+    assert.ok(!FORBIDDEN.includes(rel) && !/^(?:app\/|lib\/(?:ai|supabase)\/)/.test(rel), via);
+    const src = readFileSync(file, "utf8");
+    assert.doesNotMatch(src, /\b(?:fetch|XMLHttpRequest|WebSocket|WebTransport|sendBeacon)\b|\b(?:EventSource|require)\s*\(|\bimport\s*\((?!\s*["'])/, via);
+    // The shared graph follows local imports only. Check packages, side effects and re-exports too.
+    for (const m of src.matchAll(/^\s*(?:import|export)\s+(?!type\b)(?:[^;]*?\bfrom\s+)?["']([^"']+)["']|\bimport\s*\(\s*["']([^"']+)["']/gm)) {
+      const spec = m[1] ?? m[2];
+      assert.ok(allowed.has(spec) || files.has(resolveImport(file, spec) ?? ""), `${via} → ${spec}`);
+    }
+  }
+});

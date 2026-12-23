@@ -1,4 +1,4 @@
-import type { decisionBook, DecisionFact, ExchangeUpdate, Pick } from "./decision";
+import type { decisionBook, DecisionAudit, DecisionFact, ExchangeUpdate, Pick } from "./decision";
 import { alertness, answered, waitingStress, type WaitingAlert } from "./silence";
 import { apologyChoices, type ApologyDecision } from "./apology";
 import { recordDemand, repairSample } from "./demand";
@@ -12,6 +12,7 @@ import type { Experiment, Run, Seed, Step } from "./types";
 type RecordedAction = { step: Step; fact: DecisionFact; request: string; pick: Pick };
 export type Observed = { receipt: ExchangeReceipt; action: RecordedAction; concurrent: boolean };
 type Options = {
+  audit?: DecisionAudit;
   updates?: import("./acknowledgment").UpdateExperiment;
   paired?: number; // Offline reserved second comparison only.
   recordEncounter?: import("./encounter-readings").RecordEncounter;
@@ -288,6 +289,7 @@ function journal(seed: Seed, options: Options) {
 export function enact(seed: Seed, options: Options = {}) {
   const log = journal(seed, options);
   const path = followRetests(seed, options.experiment, options.includeBackfill, {
+    audit: options.audit,
     log,
     paired: options.paired,
     extension: options.extension,
