@@ -1,3 +1,5 @@
+import { encounterReadings, interpretToday, type PendingReading } from "./encounter-readings";
+import type { EncounterReader } from "./reading-types";
 import { isDeepStrictEqual } from "node:util";
 import { enact } from "./aftermath";
 import { playableBeats, type DirectorBeat, type SavedBeats } from "./director-beats";
@@ -90,7 +92,7 @@ function recap(seed: Seed, run: Run, day: number, note?: string, previousDate?: 
 // Replay only the elapsed prefix of this one private history. This reconstructs
 // the engine's per-observer memory, promises, trust and pending deliveries.
 // Never feed a summary, experimental branch, or a 30-day forecast back in.
-export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyResult | null): DailyResult {
+function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyResult | null) {
   if (!fresh.actors.length || fresh.day !== slot.day || fresh.today !== slot.run_date ||
       saved.version !== slot.beat_version || Boolean(slot.parent_id) !== Boolean(parent) ||
       (!parent && slot.day !== slot.opening)) throw Error("Incomplete rehearsal inputs");
@@ -112,13 +114,31 @@ export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: 
     emotionalFeedback: true, relationshipLearning: true, interpretSilence: true,
     perspectivesUnavailable: fresh.perspectivesUnavailable, reportReach: fresh.reportReach,
   });
-  const { path: run } = enact(seed, { learning: true, elapsedDays: slot.day - seed.day + 1 });
+  const pending: PendingReading[] = [];
+  const recordEncounter = seed.relationships && encounterReadings(slot.project, slot.day,
+    prior && parent ? parent.run.scenes : [], pending);
+  const { path: run } = enact(seed, { learning: true, elapsedDays: slot.day - seed.day + 1, recordEncounter });
   const skipped = saved.beats.some(b => b.day <= slot.day && !appliedHere.includes(b.id));
   const note = [reset, skipped && "Some events were added after their day or are no longer playable. Review them in the 30-day rehearsal."]
     .filter(Boolean).join(" ");
-  return {
+  const finish = (): DailyResult => ({
     v: 1, project: slot.project, generation: slot.generation, id: slot.id,
     day: slot.day, opening: slot.opening, runDate: slot.run_date,
     appliedHere, seed, run, summary: recap(seed, run, slot.day, note, parent?.runDate),
-  };
+  });
+  return { pending, finish };
+}
+
+// The manual path can replay saved decisions but never requests a reading.
+export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyResult | null): DailyResult {
+  return prepareDay(slot, fresh, saved, parent).finish();
+}
+
+// The scheduled path observes today's actual meetings after the deterministic
+// work. Replies affect tomorrow's choices, never the act that elicited them.
+export async function rehearseWithReadings(slot: Slot, fresh: Seed, saved: SavedBeats,
+  parent: DailyResult | null, reader: EncounterReader): Promise<DailyResult> {
+  const { pending, finish } = prepareDay(slot, fresh, saved, parent);
+  await interpretToday(pending, reader);
+  return finish();
 }

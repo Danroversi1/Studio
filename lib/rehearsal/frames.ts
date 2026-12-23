@@ -17,6 +17,7 @@ export type FrameRow = {
   hub_revision: number; other_revision: number; concern_id: string; policy: FramePolicy;
 };
 export type PairSide = {
+  proposal?: import("../characters/reasoning-types").Proposal;
   actor: string; partner: string; action: string; before: string; after: string; why: string;
 };
 export type PairPerspective = {

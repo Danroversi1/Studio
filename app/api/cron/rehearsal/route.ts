@@ -1,3 +1,4 @@
+import { scheduledReader } from "@/lib/ai/rehearsal-reading";
 import { prepareDaily } from "@/lib/rehearsal/daily-worker";
 import { supabaseService } from "@/lib/supabase/server";
 
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
       if (page.error || !page.data) throw Error("Schedule read failed");
       if (!page.data.length) break;
       await Promise.all(page.data.map(async ({ project_id, generation }) => {
-        const outcome = await prepareDaily(project_id, generation).catch(() => "failed" as const);
+        const outcome = await prepareDaily(project_id, generation, scheduledReader).catch(() => "failed" as const);
         counts[outcome]++;
       }));
       cursor = page.data[page.data.length - 1].project_id;

@@ -2,7 +2,7 @@ import { actions } from "./drama";
 import { READINGS, type DirectorBeat } from "./director-beats";
 import { storyChoices } from "./choices";
 import { changedPerspectives } from "./frames";
-import { perspectiveLesson } from "./watch";
+import { perspectiveLesson, readingPlan } from "./watch";
 import type { Run, Seed, Step, Tactic } from "./types";
 import type { Path } from "./writer-packet";
 
@@ -55,11 +55,14 @@ export function morningPath(seed: Seed, run: Run, day: number): Path | undefined
   const { shortlist, more } = storyChoices(run, seed.actors);
   const opening = [...shortlist, ...more].find(p => p.day === day);
   if (opening) return opening;
-  const focus = today.find(s => impacted.has(s.actor)) ?? today.find(s => s.turn) ?? today.find(s => s.goal);
+  const focus = today.find(s => impacted.has(s.actor)) ?? today.find(s => s.goal?.readingMove?.day === day - 1) ??
+    today.find(s => s.turn) ?? today.find(s => s.goal);
   if (!focus) return;
-  const question = focus.goal
-    ? `Does ${name(focus.actor)} ${actions[focus.goal.tactic]} now or wait for someone else to move first?`
-    : `What would bring ${name(focus.actor)} back into the conversation?`;
+  const question = focus.goal?.readingMove?.day === day - 1
+    ? `Does ${name(focus.actor)} keep yesterday’s plan or change course?`
+    : focus.goal
+      ? `Does ${name(focus.actor)} ${actions[focus.goal.tactic]} now or wait for someone else to move first?`
+      : `What would bring ${name(focus.actor)} back into the conversation?`;
   return { day, actor: focus.actor, question, stakes: stakes(focus), followUps: [] };
 }
 
@@ -72,11 +75,14 @@ export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: s
   const events = landed(today, day).map(({ beat, people }) => ({
     text: beat.text, participants: [...people].map(([actor, reading]) => ({ name: name(actor), reading })),
   }));
-  const readings = run.scenes.filter(s => s.day === day && !s.perspective).flatMap(s => s.readings);
+  const scenes = run.scenes.filter(s => s.day === day);
+  const readings = scenes.filter(s => !s.perspective).flatMap(s => s.readings);
+  const played = scenes.flatMap(scene => scene.perspective?.sides ?? []);
   const changesOfView = changedPerspectives(run, day).flatMap(scene =>
     scene.perspective.sides.filter(side => side.before !== side.after));
   const changes = today.flatMap(s => {
-    const before = yesterday.get(s.actor)?.goal?.tactic;
+    const prior = yesterday.get(s.actor)?.goal;
+    const before = prior?.tactic;
     const after = s.goal?.tactic;
     const lines = changesOfView.filter(side => side.actor === s.actor)
       .map(side => side.action + " " + perspectiveLesson(side, name));
@@ -88,12 +94,19 @@ export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: s
         : `${name(s.actor)} now expects ${name(r.target)} to ${actions[r.nextExpected]}.`;
       lines.push(saw + " " + outlook);
     }
-    if (before && after && before !== after) {
+    const adopted = readingPlan(s, name);
+    if (adopted) {
+      // Even with no shift in outlook the meeting can have a visible act.
+      // Report only the exact pair's staged action, never infer it from a plan.
+      const side = played.find(view => view.actor === s.actor && view.partner === s.goal?.readingMove?.partner);
+      if (side && side.before === side.after) lines.push(side.action);
+      lines.push(adopted);
+    } else if (before && after && before !== after) {
       const response = s.goal?.responseTo;
       const why = response?.day === day - 1 ? `After ${name(response.target)} ${past[response.actual]}, ` : "";
       const witnessed = readings.some(r => r.target === s.actor && r.observed === after);
       const move = witnessed ? past[after] : "plans to " + actions[after];
-      lines.push(`${why}${name(s.actor)} ${move} instead of ${acting[before]}.`);
+      lines.push(`${why}${name(s.actor)} ${move}${prior.readingMove ? "" : " instead of " + acting[before]}.`);
     }
     const view = s.viewChanges?.find(v => v.day === day);
     if (view) lines.push(`View of ${name(view.partner)} · ${view.why}`);

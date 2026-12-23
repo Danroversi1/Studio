@@ -27,6 +27,7 @@ type Incoming = { concern: string; letter: Letter };
 // A rehearsal extension may queue private mail after the day's encounters.
 // The ordinary replay remains available as an exact control.
 export type DayFlow = {
+  recordEncounter?: import("./encounter-readings").RecordEncounter;
   elapsedDays?: number;
   extension?: number;
   mail: (actor: string, day: number) => Incoming[];
@@ -234,7 +235,7 @@ export function run(
   let yesterday: Step[] = [];
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
-  const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry);
+  const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry, flow?.recordEncounter);
   const trials = societyPlan(seed, experiment);
   for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>
@@ -253,6 +254,16 @@ export function run(
         seed.relationships,
       ),
     );
+    pairs?.adopt(steps, (step, goal) => {
+      // A generic default pause with no named addressee can yield to an
+      // actual exchange. Never override a hold, strain or a receding concern.
+      const actor = actors.find(a => a.id === step.actor)!;
+      const direction = seed.intentPolicy?.moves.find(m => m.actor === step.actor && m.concern === goal.concern);
+      return step.stress < actor.threshold && direction?.tactic !== "pause" &&
+        (states.get(step.actor)!.attention.get(goal.concern) ?? 0) > -5 &&
+        !(goal.tactic === "pause" && direction !== undefined);
+    });
+    for (const step of steps) if (step.goal?.readingMove) states.get(step.actor)!.goal = step.goal;
     result.steps.push(...steps);
     pairs?.play(steps, result.scenes);
     // Only a named connection, an approved directed view, or two independent
@@ -267,6 +278,8 @@ export function run(
         // Even on quiet days, a headline cannot give these partners an
         // unrelated second encounter or turn a held question into an action.
         if (!x || !y || pairs?.paired(a.id, b.id)) continue;
+        // A private follow-up for one approved relationship never addresses a bystander.
+        if (x.readingMove || y.readingMove) continue;
         // Seeing the same report cannot redirect a personal request to a bystander.
         if (seed.intentPolicy && ((directed(x.tactic) && !x.partners.includes(b.id)) ||
             (directed(y.tactic) && !y.partners.includes(a.id)))) continue;

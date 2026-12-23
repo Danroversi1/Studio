@@ -24,6 +24,14 @@ export function perspectiveLesson(side: PairSide, name: (id: string) => string) 
   return `With ${name(side.partner)} · “${side.before}” → “${side.after}” ${side.why}`;
 }
 
+// A reading can supply a goal without a meeting ever taking place. Its broad
+// tactic is only a routing code. The approved task describes the actual plan.
+export function readingPlan(step: Step, name: (id: string) => string) {
+  const goal = step.goal;
+  if (goal?.readingMove?.day !== step.day - 1) return;
+  return `Plan after meeting ${name(goal.readingMove.partner)} on Day ${goal.readingMove.day} · ${goal.task}`;
+}
+
 // A private intention or a possible scene is not a performed action.
 function choice(step: Step, who: string, observed: boolean) {
   const move = step.dispatch ?? step.answer ?? step.nextMove;
@@ -154,20 +162,22 @@ function project(seed: Seed, path: Run) {
     const decision = s.dispatch ?? s.answer ?? s.nextMove;
     const sides = played.get(id) ?? [];
     const outlooks = sides.filter(side => side.before !== side.after).map(side => perspectiveLesson(side, name));
-    const planned = sides.length && s.goal && !decision && !witnessed.has(id);
+    const adopted = readingPlan(s, name);
+    const planned = !adopted && sides.length && s.goal && !decision && !witnessed.has(id);
     const original = choice(s, person.name, witnessed.has(id));
-    const action = sides.length
-      ? [...sides.map(side => side.action), ...(decision || witnessed.has(id) ? [original] : [])].join(" ")
-      : original;
+    const acts = sides.map(side => side.action);
+    if (decision || (!adopted && witnessed.has(id))) acts.push(original);
+    const action = acts.length ? acts.join(" ") : adopted ? person.name + " · " + adopted : original;
+    const task = adopted ? (acts.length ? adopted : undefined) : decision ? undefined : s.goal?.task;
     const lessons = memory(s, readings, name);
     const learned = evidence(s, name);
     const important = !!(events.length || s.changed || s.crossing || decision || s.goal?.started === s.day ||
-      learned.length || lessons.length || readings.length || ratings.length || witnessed.has(id) || sides.length);
+      learned.length || lessons.length || readings.length || ratings.length || witnessed.has(id) || sides.length || adopted);
     const reason = decision?.why ?? [s.turn?.why, s.goal?.why].filter((value, i, arr) =>
       value && arr.indexOf(value) === i).join(" ");
     result.set(id, {
       day: s.day, actor: s.actor, name: person.name, action, reason, aim: s.goal?.aim,
-      task: decision ? undefined : s.goal?.task, before, stress: s.stress, happiness: s.happiness,
+      task, before, stress: s.stress, happiness: s.happiness,
       crossing: s.crossing, events, important, ratings, lessons, learned, reading: privateReading(s), differences: [],
       ...(sides.length && { outlooks }),
       ...(planned && { plan: original }),

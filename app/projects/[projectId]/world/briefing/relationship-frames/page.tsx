@@ -72,8 +72,10 @@ export default async function RelationshipFrames({ params }: { params: Promise<{
               <p>Check that both partners have an active concern on their character pages.</p>}
             <p>Approval makes a scene possible in a new rehearsal. An active <strong>Hold back</strong> choice in
               Character rules (9.1) takes priority over that partner’s opening.</p>
-            <p className="text-muted">Your prose and character notes stay private. Rehearsal uses the selected pair,
-              concern, rule numbers, behaviors, knowledge categories and starting outlooks. Neither partner gains access to the other conversation.</p>
+            <p className="text-muted">Your pair notes stay private. The built-in rehearsal uses the selected pair,
+              concern, rule numbers, behaviors, knowledge categories and starting outlooks. Only a separately authorized,
+              funded schedule can send an observer’s approved rules, known facts, suspicions and personal context to
+              Anthropic. Neither partner gains access to the other conversation.</p>
           </section>
           {kinds.map(kind => <FrameCard key={projectId + kind} project={projectId} kind={kind} people={data.people}
             latest={data.versions.find(row => row.kind === kind)}

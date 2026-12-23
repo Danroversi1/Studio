@@ -1,6 +1,6 @@
 # Character reasoning · 9.3
 
-The director can hold one scene still and change what one person brings to it. The experiment lives under **Daily briefing → Character reasoning**. It has no connection to the rehearsal scheduler. It never opens a run, reads old lessons, saves a scene or changes a character.
+The director can hold one scene still and change what one person brings to it. The experiment lives under **Daily briefing → Character reasoning**. The desk never opens a run, reads old lessons, saves a scene or changes a character. [Scheduled readings](scheduled-readings.md) use the same prompt under separate permission.
 
 ## Try the comparison
 
@@ -34,4 +34,4 @@ The migration adds no allowance rows. Missing settings, zero allowance, exhauste
 
 A funded request would require a deliberate click for a single observer. The private judge checks director access, story day and monthly film budget again. The database reserves one cent of the film’s daily allowance under a row lock, by New York date. Every admitted attempt consumes its reservation even after a failure. This is an admission allowance. The existing usage ledger records the actual charge separately. Receipts contain no scene text. The client discards stale replies, and there are no automatic retries. A failed request can still consume its allowance.
 
-The 9.2 rehearsal remains deterministic. Integrating a private reading into Watch, saving new relationship types and carrying approved interpretations into later scenes are separate changes.
+The local 9.2 comparison remains deterministic. Separately authorized scheduled runs can show readings in Watch and carry them into the following day. Saving new relationship types remains separate.

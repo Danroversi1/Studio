@@ -1,3 +1,5 @@
+import type { RecordEncounter } from "./encounter-readings";
+import { readingGoals } from "./reading-goals";
 import type { Actor, Goal, Scene, Step, Tactic } from "./types";
 import type { FrameSide, PairSide, RelationshipFrame, RelationshipPolicy } from "./frames";
 
@@ -6,7 +8,7 @@ import type { FrameSide, PairSide, RelationshipFrame, RelationshipPolicy } from 
 type Outlook = FrameSide["outlook"];
 type Reading = { outlook: Outlook; line: string };
 type History = {
-  hub: Reading; other: Reading; thread: number; day: number; pending: boolean;
+  hub: Reading; other: Reading; thread: number; day: number; pending: boolean; followedPlan: boolean;
 };
 // These are rehearsal assumptions, local to the two relationship frames.
 const distance = { open: 0, guarded: 1, strained: 2 };
@@ -38,7 +40,7 @@ function wary(p: Person) {
     (p.actor.views.find(v => v.partner === p.partner)?.trust ?? 50) < lowTrust;
 }
 
-type Response = { action: string; reading: Reading; why: string };
+type Response = { visible?: string; action: string; reading: Reading; why: string };
 type Meeting = { other: Response; hub: Response; pending: boolean; cause: string; question: string };
 function respond(p: Person, action: string, outlook: Outlook, line: string, why: string): Response {
   return { action: p.actor.name + " " + action, reading: { outlook, line }, why };
@@ -152,12 +154,68 @@ function home(other: Person, hub: Person, returning: boolean, carry: boolean): M
       : respond(hub, act, "open", "We can make plans that leave room for both of us.",
           returning ? "Their question gave me another chance to make good on the delay."
             : "A specific request made it possible to offer time I could protect.");
+  // A director may see an unstated stake or the effort of putting a
+  // distraction aside. A witness only sees the request or offer itself.
+  if (!returning && !proceed && (deadline || other.rule.knowledge === "conceals"))
+    partner.visible = a + " asked for a firm time.";
+  if (!wait && !returning && distracted) self.visible = b + " offered a time they could protect.";
   return { other: partner, hub: self, pending: wait && !returning && !proceed,
     cause: returning ? "Evening · A time left unsettled comes up again."
       : "Evening · Two people need to agree on time together.",
     question: proceed ? "Does " + b + " ask to be included in " + a + "’s plans or let the evening go?"
       : wait ? "Does " + a + " say what the delay costs, or make a plan without " + b + "?"
       : "Does " + a + " trust the offer or ask what happens if work calls?" };
+}
+
+// A proposed move becomes an observed act only if the original concern is
+// live and an encounter actually occurs. A hold never creates a new meeting.
+function followUp(frame: RelationshipFrame, visitor: Person, host: Person): Meeting | undefined {
+  const peer = frame.kind === "research";
+  const planned = (p: Person) => {
+    const next = p.step.goal?.readingMove;
+    return next?.partner === p.partner ? next.move : undefined;
+  };
+  const lead = planned(visitor), reply = planned(host);
+  if (!lead && !reply) return;
+  const act = (move: typeof lead) => {
+    switch (move) {
+      case "test": return "proposed checking the result against another example.";
+      case "challenge": return "asked what finding would disprove the claim.";
+      case "ask": return peer ? "asked which part of the method was still in doubt." : "asked what time was still possible.";
+      case "offer": return peer ? "offered to check the method together." : "offered to rearrange their own plans.";
+      case "plan": return "proposed setting aside a specific time for them both.";
+      case "pursue": return "said they would make separate plans.";
+      case "pause": return "let the question sit without answering.";
+    }
+  };
+  const a = visitor.actor.name, b = host.actor.name;
+  const delayed = reply === "pause" || (!reply && (host.step.stress >= host.actor.threshold ||
+    (!peer && host.step.afterMeeting === "distracted" && host.rule.behavior === "defer")));
+  const apart = lead === "pursue" || reply === "pursue";
+  const start = act(lead) ?? (peer ? "asked which check would help." : "asked when they could make time together.");
+  const answer = act(reply) ?? (delayed ? "asked for more time to consider the question."
+    : apart ? "acknowledged the change of plans." : peer ? "suggested another check of the method."
+    : "offered a specific time to be together.");
+  if (peer) host.step.afterMeeting = delayed ? "distracted" : "present";
+  const other = delayed
+    ? respond(visitor, start, wary(visitor) ? "strained" : "guarded",
+        "I still don’t know where " + b + " stands.", "I was waiting for an answer and didn’t get one.")
+    : apart
+      ? respond(visitor, start, "guarded", "I can’t assume we’re making plans together.",
+          "We spoke about making separate plans.")
+      : respond(visitor, start, "open", "I think we can keep talking.", "I got a response I could work with.");
+  const hub = delayed
+    ? respond(host, answer, "guarded", "I’m unsure how much time I have.", "I left the exchange unsettled.")
+    : apart
+      ? respond(host, answer, "guarded", "I should check before I count on time together.",
+          "Separate plans came up in the conversation.")
+      : respond(host, answer, "open", "I think we can take another step together.",
+          "I could offer something concrete this time.");
+  return { other, hub, pending: false,
+    cause: (peer ? "Morning" : "Evening") + " · Yesterday’s reading leads to another exchange.",
+    question: delayed ? "Does " + a + " wait for an answer from " + b + "?"
+      : peer ? "Does " + a + " ask " + b + " to try the check together?"
+      : "Does " + a + " leave room for " + b + " in the next plan?" };
 }
 
 function side(person: Person, response: Response): PairSide {
@@ -177,11 +235,13 @@ export function frameIntention(frame: RelationshipFrame, hold: boolean): Pick<Go
       ? "A fellow researcher can challenge the method." : "Each person has a say in their shared time." };
 }
 
-export function encounters(policy: RelationshipPolicy, actors: Actor[], withoutCarry = false) {
+export function encounters(policy: RelationshipPolicy, actors: Actor[], withoutCarry = false, record?: RecordEncounter) {
+  const goals = readingGoals();
   const cast = new Map(actors.map(a => [a.id,a]));
   const previous = new Map<string,History>();
   const frames = [...policy.frames].sort((a,b) => Number(a.kind === "home") - Number(b.kind === "home"));
   return {
+    adopt: goals.adopt,
     paired: (a: string, b: string) => frames.some(f =>
       (f.hub === a && f.other === b) || (f.hub === b && f.other === a)),
     play(steps: Step[], scenes: Scene[]) {
@@ -194,19 +254,41 @@ export function encounters(policy: RelationshipPolicy, actors: Actor[], withoutC
         const returning = !!last?.pending && day === last.day + 1;
         // Silence, a calendar tick or a new rendering alone is not evidence.
         const invited = lead.directorBeats?.some(b => b.links?.some(l => l.actor === other && l.concern === concern));
-        if (last && !returning && !lead.changed && !lead.crossing && !reply.crossing &&
+        // A proposal can prompt a follow-up. The follow-up cannot keep
+        // manufacturing a meeting every morning on its own. A fresh cue,
+        // director link or threshold crossing can reopen this conversation.
+        if (last?.followedPlan && !invited && !lead.crossing && !reply.crossing &&
+            lead.cue?.concern !== concern && !reply.cue && !reply.directorBeats?.length) continue;
+        const response = reply.goal.readingMove;
+        const reachingOut = response?.partner === other && response.move !== "pause";
+        if (last && !returning && !reachingOut && !lead.changed && !lead.crossing && !reply.crossing &&
             lead.cue?.concern !== concern && !invited) continue;
         const visitor = { partner: hub, actor: cast.get(other)!, step: lead, rule: frame.policy.other,
           prior: last?.other ?? opening(frame, "other", cast.get(hub)!.name) };
         const host = { partner: other, actor: cast.get(hub)!, step: reply, rule: frame.policy.hub,
           prior: last?.hub ?? opening(frame, "hub", cast.get(other)!.name) };
-        const meeting = kind === "research" ? research(visitor, host, returning) : home(visitor, host, returning, !withoutCarry);
+        const follow = followUp(frame, visitor, host);
+        const meeting = follow ??
+          (kind === "research" ? research(visitor, host, returning) : home(visitor, host, returning, !withoutCarry));
         const thread = last?.thread ?? scenes.length;
         const gap = Math.abs(distance[meeting.other.reading.outlook] - distance[meeting.hub.reading.outlook]);
-        scenes.push({ day, left: other, right: hub, thread, repeat: !!last, cause: meeting.cause,
+        const scene: Scene & { perspective: NonNullable<Scene["perspective"]> } = {
+          day, left: other, right: hub, thread, repeat: !!last, cause: meeting.cause,
           question: meeting.question, readings: [], perspective: { kind, gap,
-            sides: [side(visitor, meeting.other), side(host, meeting.hub)] } });
-        previous.set(kind, { day, thread, other: meeting.other.reading, hub: meeting.hub.reading, pending: meeting.pending });
+            sides: [side(visitor, meeting.other), side(host, meeting.hub)] } };
+        scenes.push(scene);
+        if (record) {
+          const witness = (p: Person, response: Response) => ({
+            name: p.actor.name, stress: p.step.stress, aim: p.step.goal!.aim,
+            visible: response.visible ?? response.action, outlook: p.prior.outlook, nextOutlook: response.reading.outlook,
+            distracted: !withoutCarry && kind === "home" && p.step.afterMeeting === "distracted",
+          });
+          record(scene, frame, [witness(visitor, meeting.other), witness(host, meeting.hub)]);
+          goals.remember(scene, today);
+        }
+        const [left, right] = scene.perspective.sides;
+        previous.set(kind, { day, thread, pending: meeting.pending, followedPlan: !!follow,
+          other: { ...meeting.other.reading, line: left.after }, hub: { ...meeting.hub.reading, line: right.after } });
       }
     },
   };

@@ -47,9 +47,12 @@ export default async function CharacterRules({ params }: { params: Promise<{ pro
         <Link href={base + "/world/briefing"} className="link-accent w-fit">← Daily briefing</Link>
         <p className="eyebrow">{shell.project.name} · Director only</p>
         <h1 className="display text-4xl sm:text-5xl">Character rules</h1>
-        <p className="max-w-2xl text-soft">Keep behavior and knowledge private. Opening moves apply to new rehearsals
+        <p className="max-w-2xl text-soft">Review behavior and knowledge here. Opening moves apply to new rehearsals
           on the same story day with the same profile. To give a rule a role in a specific relationship,
           choose how it plays out in Relationship perspectives.</p>
+        <p className="max-w-2xl text-sm text-muted">With separate authorization and funding, a scheduled reading can
+          send this character’s approved rules, known facts and suspicions to Anthropic. Keep hidden information
+          and corrections in their dedicated fields.</p>
         <Link prefetch={false} className="link-accent w-fit text-sm" href={base + "/world/briefing/relationship-frames"}>
           Connect approved rules to relationship perspectives →
         </Link>

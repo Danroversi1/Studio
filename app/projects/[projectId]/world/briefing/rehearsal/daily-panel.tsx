@@ -100,7 +100,8 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
           </div>
         ) : (
           <p className="help">Studio prepares one private day each morning and carries each character’s lessons into the next run.
-            The film stays on its open day. No paid model calls or approvals.</p>
+            The film stays on its open day. Nothing is approved. Only scheduled runs can request paid readings,
+            with separate authorization for this schedule and a daily allowance. Manual runs use built-in readings.</p>
         )}
         {enabled && opening && next && !active && (
           <p className="help">Next private day · {next}. {next < opening + DAYS

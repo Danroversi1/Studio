@@ -69,18 +69,21 @@ export function references(
   return { text: parts.join("\n\n"), next: last + 1, warnings };
 }
 
-function state(step: Step, name: string) {
+function state(step: Step, name: string, participants?: Set<string>) {
   const { goal, recalled, cue, turn, survey } = step;
+  const otherPair = goal?.readingMove && participants && !participants.has(goal.readingMove.partner);
   return [
     name + " · private perspective · stress " + step.stress + " · happiness " + step.happiness,
     ...privateReading(step),
     step.through && "Evidence through " + step.through,
     ...[step.dispatch, step.answer, step.nextMove].flatMap(m => m ? [m.text + " " + m.why] : []),
-    goal && [goal.kind, goal.aim, goal.task, goal.why, "Next move · " + actions[goal.tactic]].join(" · "),
+    goal && !otherPair && (goal.readingMove
+      ? [goal.kind, goal.aim, "Plan from Day " + goal.readingMove.day, goal.task, goal.why].join(" · ")
+      : [goal.kind, goal.aim, goal.task, goal.why, "Next move · " + actions[goal.tactic]].join(" · ")),
     step.crossing && "Crossed a breaking point.",
     cue && [cue.type, cue.date, cue.title, cue.reason, step.impression].filter(Boolean).join(" · "),
     survey && [survey.source, survey.date, survey.theme, survey.trend].join(" · "),
-    turn && "Changed course from " + turn.before + " · " + turn.why,
+    turn && !otherPair && "Changed course from " + turn.before + " · " + turn.why,
     recalled && "Reconsidered a day " + recalled.day + " reading of “" + recalled.title + "” · " +
       [recalled.first, recalled.now, recalled.reason, recalled.next].join(" "),
   ].filter(Boolean).join("\n");
@@ -131,7 +134,7 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
         const match = (s: Step) => s.day === beat.day && s.actor === actor;
         const step = run.steps.find(match), before = withoutEvents?.steps.find(match);
         if (!step?.directorBeats?.some(b => b.id === beat.id)) continue;
-        lines.push(state(step, name(actor)));
+        lines.push(state(step, name(actor), participants));
         described.add(step.day + "/" + step.actor);
         // Include what this person actually saw as the beat played out, even
         // if the director picked the event directly instead of a pair scene.
@@ -166,7 +169,7 @@ export function findings({ seed, run, sources, backfill, plans, learning, withou
     for (const id of scene ? [scene.left, scene.right] : [actor]) {
       cast.add(id);
       const step = run.steps.find((s) => s.actor === id && s.day === day);
-      if (step && !described.has(day + "/" + id)) lines.push(state(step, name(id)));
+      if (step && !described.has(day + "/" + id)) lines.push(state(step, name(id), participants));
       const letter = step?.inbox?.[0];
       if (!scene && letter && letter.question === path.question) {
         requests.add(letter.request);

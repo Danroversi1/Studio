@@ -113,6 +113,7 @@ export type Seed = {
 export type Experiment = { actor: string; region: Region; theme: Theme; strength: 1 | 2 | 3 };
 export type Tactic = "probe" | "plan" | "verify" | "press" | "pause" | "consult";
 export type Goal = {
+  readingMove?: import("./reading-types").ReadingMove;
   concern: string;
   intensity: number;
   aim: string;
