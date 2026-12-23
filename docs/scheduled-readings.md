@@ -25,8 +25,20 @@ A suggested move is a bounded code. The engine decides if and how it becomes vis
 - The schedule requires separate authorization tied to film, generation, schedule version and authorizing director. A schedule change invalidates it. There is no funding or permission control in this change.
 - Only the scheduled entry point supplies a model adapter. Manual preparation and viewing a saved run cannot draw new readings. The director’s separate experiment retains its own explicit per-request controls.
 - The database verifies the active lease, membership, story clock, approvals, initiating concern and budgets. Only a successful reservation releases the observer's approved rules, known facts and suspicions for that request. The worker has no general read access to the rule or frame notes.
-- Each attempted side reserves one cent against the same New York daily allowance as the desk. A reservation is distinct from the actual usage charge. Each of the two current meetings has at most two requests. A renewed lease cannot repeat one. A failed attempt retains its reservation. A missing billing receipt stops further requests in that run.
+- On an ordinary schedule, each attempted side reserves one cent against the same New York daily allowance as the desk. A reservation is distinct from the actual usage charge. Each of the two current meetings has at most two requests. A renewed lease cannot repeat one. A failed attempt retains its reservation. A missing billing receipt stops further requests in that run.
 - The run stores the reading on its director-only timeline. It does not store the prompt, raw provider response, full rules or knowledge fields. Private readings can appear in director summaries and in a selected scene’s writing materials.
+
+## Seven scheduled mornings
+
+The optional trial uses a fresh history. A director first reviews the three character rulesets, then approves both the research and home relationships. The two partners need active concerns. The earlier schedule must already be off with a completed run and no work in progress. Its lessons and readings stay in the original history.
+
+Deploy the status migration and both trial migrations in order before deploying the worker. The old worker can still prepare ordinary days but cannot take trial slots. Installing these definitions does not start the experiment. Only the database owner should run `provision_reading_trial` after checking the director's authorization, prior generation and version, participants and approved frame revisions. The migration revokes execution from `PUBLIC`, `anon`, `authenticated` and `service_role`. Keep those revocations in place. Never grant this function to the worker or application. Confirm the saved dates and version in Daily rehearsal. An existing allowance or permission blocks setup.
+
+The window spans seven consecutive New York calendar dates starting the morning after setup. The regular worker runs at 10:17 UTC. Trial claims and reservations require a matching local morning from 4 a.m. up to noon. A quiet, missed, paused or failed morning still counts. Changing either approved frame blocks new trial claims. The usual lease, story day, active concern and monthly budget checks still apply.
+
+One reservation costs one cent of the trial allowance. Two meetings with two sides each allow at most four reservations per morning and 28 across the seven dates. The manual comparison desk has no access to this allowance. There is no manual preparation, retry or fresh start during an active trial. These limits apply to the trial's reading requests. Actual usage is recorded separately.
+
+The first success or failure on the last date closes the unchanged trial. If there is no final result, the window still expires at noon. The next scheduled check closes the unchanged schedule once any active lease ends. It cannot add an eighth morning. **Turn off** ends a trial early. Both paths remove the matching allowance and permission and retain the dates, saved runs and attempt history. A closed trial cannot resume. Use **Start fresh** before enabling a new ordinary schedule.
 
 ## How to read the status
 

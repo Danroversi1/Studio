@@ -13,9 +13,10 @@ type Outcome = "complete" | "failed" | "skipped";
 type ReaderFactory = (db: ReturnType<typeof supabaseService>, slot: Slot, lease: string) => EncounterReader;
 export async function prepareDaily(project: string, generation: string, reader?: ReaderFactory): Promise<Outcome> {
   // Only the database can choose the slot, the parent and the lease. This
-  // gate is shared by the cron and the director's Prepare now button.
+  // scheduled entry point also admits time-limited trials. The manual path
+  // cannot consume a slot in one of these trials.
   const db = supabaseService();
-  const claimed = await db.rpc("rehearsal_claim", { p_project: project, p_generation: generation });
+  const claimed = await db.rpc(reader ? "rehearsal_claim_scheduled" : "rehearsal_claim", { p_project: project, p_generation: generation });
   if (claimed.error) return "failed";
   const claim: Claim | null = claimed.data;
   if (!claim) return "skipped";

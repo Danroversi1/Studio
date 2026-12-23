@@ -2,7 +2,7 @@ import "server-only";
 import type { DailyResult } from "@/lib/rehearsal/daily";
 import { dailySetupIssue, type SetupIssue } from "@/lib/rehearsal/daily-setup";
 import { aiConfigured } from "@/lib/ai/configured";
-import { readingReadiness } from "@/lib/rehearsal/reading-status";
+import { readingReadiness, trialDates } from "@/lib/rehearsal/reading-status";
 import { supabaseServer } from "@/lib/supabase/server";
 
 type Schedule = { enabled: boolean; version: number; generation: string | null };
@@ -20,6 +20,7 @@ type Run = {
 export type DailyData = {
   setupIssue: SetupIssue;
   readingStatus: string;
+  trialDates: string | null | undefined;
   enabled: boolean;
   version: number;
   paused: boolean;
@@ -57,13 +58,14 @@ export async function loadSavedDaily(project: string, id: unknown) {
 }
 
 // A missing or slow status RPC cannot hide the saved rehearsal or history.
-async function readiness(db: Awaited<ReturnType<typeof supabaseServer>>, project: string) {
+async function readingCheck(db: Awaited<ReturnType<typeof supabaseServer>>, project: string,
+  name: "rehearsal_reading_status" | "rehearsal_reading_window"): Promise<unknown> {
   try {
-    const { data, error } = await db.rpc("rehearsal_reading_status", { p_project: project })
+    const { data, error } = await db.rpc(name, { p_project: project })
       .abortSignal(AbortSignal.timeout(2_000)).retry(false);
-    return error ? null : data;
+    return error ? undefined : data;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -71,13 +73,14 @@ async function readiness(db: Awaited<ReturnType<typeof supabaseServer>>, project
 export async function loadDaily(project: string): Promise<DailyData | null> {
   try {
     const db = await supabaseServer();
-    const [schedule, clock, runs, readings] = await Promise.all([
+    const [schedule, clock, runs, readings, window] = await Promise.all([
       db.from("rehearsal_schedules").select("enabled,version,generation").eq("project_id", project).maybeSingle(),
       db.from("sim_settings").select("paused").eq("project_id", project).maybeSingle(),
       db.from("rehearsal_runs").select(
         "id,day,run_date,status,started_at,generation,error,summary:result->summary,seedDay:result->seed->day,frameVersion:result->seed->relationships->version")
         .eq("project_id", project).order("run_date", { ascending: false }).order("started_at", { ascending: false }).limit(12),
-      readiness(db, project),
+      readingCheck(db, project, "rehearsal_reading_status"),
+      readingCheck(db, project, "rehearsal_reading_window"),
     ]);
     if (schedule.error || clock.error || runs.error || !runs.data) return null;
     const { enabled, version, generation } = (schedule.data as Schedule | null) ?? { enabled: false, version: 0, generation: null };
@@ -92,8 +95,11 @@ export async function loadDaily(project: string): Promise<DailyData | null> {
       morning.characterReadings = { model: 0, builtIn: 0, reasons: ["unframed"] };
     const now = new Date();
     const setupIssue = dailySetupIssue(process.env);
+    const hasTrial = readings === "trial_pending" || readings === "trial_expired";
+    const dates = trialDates(window, version);
     return {
       setupIssue,
+      trialDates: dates === null && hasTrial ? undefined : dates,
       readingStatus: readingReadiness(!enabled ? "schedule_off" : clock.data?.paused ? "paused" : readings,
         !setupIssue, aiConfigured()),
       enabled, version, history, latest, paused: clock.data?.paused === true,
