@@ -1,0 +1,22 @@
+{
+  "fixture": "learning-emergence-v11",
+  "days": 60,
+  "parent": "527ec576b9a072323ff9f166adc7be3f10e65dc2820c2d666628b32e4db5ea5a",
+  "v4Controls": "f5ac4ad47311ca84b560e915b3093d864901558b64cd359efee53c4f072495a5",
+  "v5Controls": "f449c675d06d643a7813df57e9f32e5021db304e0188b75599019f589d1cae22",
+  "v6Controls": "f449c675d06d643a7813df57e9f32e5021db304e0188b75599019f589d1cae22",
+  "v7Controls": "560395f0c895f868cc23884371e23cee08d710415bd6dac6e2fc7e3093165238",
+  "v8Controls": "7eba179dbf09e67fa2e7dce143f87b416ae99a19a914188db5c878cefe2e641e",
+  "v9Controls": "02073f71c332b18310665096c330f5db672554dc2f4c6f2a163be8d52fd0705d",
+  "v10Controls": "ca25c9ee141a0d284742614f77dce9502235e43304c49927483fae6715d52756",
+  "agendas": "f4eb30f63a6b6c54a91f54c74ccdebef274c1476c48b37e1d69df13ecec705ba",
+  "conditions": [
+    "seeded",
+    "conclusive",
+    "inconclusive",
+    "no-reply"
+  ],
+  "primary": "seeded",
+  "source": "5b918530c9d588b6dee0b590326a2d9b610033b426862385ffbd470ee57eb9f6",
+  "sha256": "fac7ca8c8dfb1e5d1f52bc00e16dd047fc72d6e2b41e73abd7a923fbcc3c07ce"
+}
