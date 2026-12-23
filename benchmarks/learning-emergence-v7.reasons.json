@@ -1,0 +1,381 @@
+{
+  "arm": "learning",
+  "rows": [
+    {
+      "calendar": 1,
+      "decisions": [
+        {
+          "day": 13,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 2,
+      "decisions": [
+        {
+          "day": 14,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 3,
+      "decisions": [
+        {
+          "day": 13,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 4,
+      "decisions": [
+        {
+          "day": 14,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 5,
+      "decisions": [
+        {
+          "day": 13,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 6,
+      "decisions": [
+        {
+          "day": 14,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 7,
+      "decisions": [
+        {
+          "day": 13,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 49,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        }
+      ]
+    },
+    {
+      "calendar": 8,
+      "decisions": [
+        {
+          "day": 14,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "12 days since contact, previous concrete answer"
+        }
+      ]
+    }
+  ]
+}

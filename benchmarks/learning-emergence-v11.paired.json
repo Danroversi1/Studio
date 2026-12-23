@@ -1,0 +1,5603 @@
+{
+  "fixture": "learning-emergence-v11",
+  "mode": "score",
+  "primary": "seeded",
+  "results": [
+    {
+      "fixture": "learning-emergence-v11",
+      "condition": "seeded",
+      "mode": "paired",
+      "controls": "a9e7b5736935787723f9523138de8212a99c0b035ad0c8d8e00545675cc37c73",
+      "n": 8,
+      "passed": 0,
+      "needed": 6,
+      "pass": false,
+      "groups": [
+        {
+          "group": 1,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "cells": [
+        {
+          "group": 1,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 38,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 38,
+                  "booked": 37,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "activityOn": {
+            "research1": 1,
+            "research2": 0,
+            "home1": 3,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 11,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 4,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 1,
+            "resolved": 2,
+            "inactive": 1,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 0
+          },
+          "replay": {
+            "firstAttendance": 25,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 25,
+                "booked": 24,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 15,
+            "withoutFirst": {
+              "firstAttendance": 25,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 25,
+                  "booked": 24,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 53,
+            "homeGoal": 53,
+            "after": {
+              "day": 25,
+              "booked": 24,
+              "role": "responder",
+              "evidence": [
+                15
+              ],
+              "actual": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "without": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "firstAttendanceWithout": 25,
+              "removed": [
+                {
+                  "receipt": 15,
+                  "decision": {
+                    "move": "protect",
+                    "reason": "time takes priority",
+                    "outcome": "together"
+                  }
+                }
+              ],
+              "finding": "protected without cost"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 24
+            }
+          ],
+          "protection": [],
+          "diagnostics": {
+            "reinforced": 0,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 0,
+            "closestAfter": null
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "activityOn": {
+            "research1": 1,
+            "research2": 0,
+            "home1": 3,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 11,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 4,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 1,
+            "resolved": 2,
+            "inactive": 1,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 0
+          },
+          "replay": {
+            "firstAttendance": 26,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 26,
+                "booked": 25,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 16,
+            "withoutFirst": {
+              "firstAttendance": 26,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 26,
+                  "booked": 25,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 53,
+            "homeGoal": 53,
+            "after": {
+              "day": 26,
+              "booked": 25,
+              "role": "responder",
+              "evidence": [
+                16
+              ],
+              "actual": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "without": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "firstAttendanceWithout": 26,
+              "removed": [
+                {
+                  "receipt": 16,
+                  "decision": {
+                    "move": "protect",
+                    "reason": "time takes priority",
+                    "outcome": "together"
+                  }
+                }
+              ],
+              "finding": "protected without cost"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 25
+            }
+          ],
+          "protection": [],
+          "diagnostics": {
+            "reinforced": 0,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 0,
+            "closestAfter": null
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 38,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 38,
+                  "booked": 37,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 29,
+            "homeGoal": 29,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 29,
+            "homeGoal": 29,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "digest": "15e738e76b5d21210f1f624bee2d778b94130cb4abaa4c96f8ac62b8684aaa9d"
+    },
+    {
+      "fixture": "learning-emergence-v11",
+      "condition": "conclusive",
+      "mode": "paired",
+      "controls": "a9e7b5736935787723f9523138de8212a99c0b035ad0c8d8e00545675cc37c73",
+      "n": 8,
+      "passed": 0,
+      "needed": 6,
+      "pass": false,
+      "groups": [
+        {
+          "group": 1,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "cells": [
+        {
+          "group": 1,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 38,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 38,
+                  "booked": 37,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "activityOn": {
+            "research1": 1,
+            "research2": 0,
+            "home1": 3,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 11,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 4,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 1,
+            "resolved": 2,
+            "inactive": 1,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 0
+          },
+          "replay": {
+            "firstAttendance": 25,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 25,
+                "booked": 24,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 15,
+            "withoutFirst": {
+              "firstAttendance": 25,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 25,
+                  "booked": 24,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 53,
+            "homeGoal": 53,
+            "after": {
+              "day": 25,
+              "booked": 24,
+              "role": "responder",
+              "evidence": [
+                15
+              ],
+              "actual": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "without": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "firstAttendanceWithout": 25,
+              "removed": [
+                {
+                  "receipt": 15,
+                  "decision": {
+                    "move": "protect",
+                    "reason": "time takes priority",
+                    "outcome": "together"
+                  }
+                }
+              ],
+              "finding": "protected without cost"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 24
+            }
+          ],
+          "protection": [],
+          "diagnostics": {
+            "reinforced": 0,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 0,
+            "closestAfter": null
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "activityOn": {
+            "research1": 1,
+            "research2": 0,
+            "home1": 3,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 11,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 4,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 1,
+            "resolved": 2,
+            "inactive": 1,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 0
+          },
+          "replay": {
+            "firstAttendance": 26,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 26,
+                "booked": 25,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 16,
+            "withoutFirst": {
+              "firstAttendance": 26,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 26,
+                  "booked": 25,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 53,
+            "homeGoal": 53,
+            "after": {
+              "day": 26,
+              "booked": 25,
+              "role": "responder",
+              "evidence": [
+                16
+              ],
+              "actual": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "without": {
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              },
+              "firstAttendanceWithout": 26,
+              "removed": [
+                {
+                  "receipt": 16,
+                  "decision": {
+                    "move": "protect",
+                    "reason": "time takes priority",
+                    "outcome": "together"
+                  }
+                }
+              ],
+              "finding": "protected without cost"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 25
+            }
+          ],
+          "protection": [],
+          "diagnostics": {
+            "reinforced": 0,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 0,
+            "closestAfter": null
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 38,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 38,
+                  "booked": 37,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 30,
+            "homeGoal": 30,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 29,
+            "homeGoal": 29,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "activityOn": {
+            "research1": 2,
+            "research2": 0,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 2,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 1,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 39,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 39,
+                  "booked": 38,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 29,
+            "homeGoal": 29,
+            "after": {
+              "finding": "no later booking"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 1,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 1,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 6,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "digest": "15e738e76b5d21210f1f624bee2d778b94130cb4abaa4c96f8ac62b8684aaa9d"
+    },
+    {
+      "fixture": "learning-emergence-v11",
+      "condition": "inconclusive",
+      "mode": "paired",
+      "controls": "718e16ce44559197b51f719ff2cb44fe849edda6259d5b15c64026844e0588a9",
+      "n": 8,
+      "passed": 0,
+      "needed": 6,
+      "pass": false,
+      "groups": [
+        {
+          "group": 1,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "cells": [
+        {
+          "group": 1,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "digest": "70510e47a49d06d0923321bc3a528539598ef617870a4a0dcdba88f94c84513c"
+    },
+    {
+      "fixture": "learning-emergence-v11",
+      "condition": "no-reply",
+      "mode": "paired",
+      "controls": "2fec5e63172c4b21b327691c86419234436530e2fdce3bf63224ae975b58c0d9",
+      "n": 8,
+      "passed": 0,
+      "needed": 6,
+      "pass": false,
+      "groups": [
+        {
+          "group": 1,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "calendars": 1,
+          "split": false,
+          "initiator": false,
+          "responder": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "cells": [
+        {
+          "group": 1,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 2,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 3,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 4,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 5,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 6,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 7,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 18,
+            "dates": [
+              {
+                "day": 2,
+                "booked": 1,
+                "move": "renegotiate",
+                "reason": "another priority",
+                "outcome": "moved"
+              },
+              {
+                "day": 3,
+                "booked": 1,
+                "move": "cancel",
+                "reason": "a conflicting obligation",
+                "outcome": "broken"
+              },
+              {
+                "day": 18,
+                "booked": 17,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 17,
+            "withoutFirst": {
+              "firstAttendance": 34,
+              "dates": [
+                {
+                  "day": 2,
+                  "booked": 1,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 3,
+                  "booked": 1,
+                  "move": "cancel",
+                  "reason": "a conflicting obligation",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 18,
+                  "booked": 17,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 19,
+                  "booked": 17,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 34,
+                  "booked": 33,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 10,
+              "kind": "home",
+              "lessonDay": 3,
+              "outcome": "broken",
+              "next": 17
+            }
+          ],
+          "protection": [
+            {
+              "day": 18,
+              "booked": 17,
+              "cancelled": 3,
+              "receipt": 17,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        },
+        {
+          "group": 8,
+          "activityOn": {
+            "research1": 2,
+            "research2": 1,
+            "home1": 2,
+            "home2": 0,
+            "openings": 2,
+            "initiated": 3,
+            "avoidedDays": 7,
+            "held": 0,
+            "blockedCrossings": 0,
+            "datesKept": 1,
+            "timeProposals": 3,
+            "accepted": 1,
+            "deferred": 0,
+            "mutual": 1,
+            "moved": 1,
+            "movedKept": 0,
+            "movedCancelled": 1,
+            "declined": 0,
+            "cancelled": 1,
+            "unknown": 0,
+            "pending": 0,
+            "formed": 4,
+            "used": 0,
+            "expired": 2,
+            "resolved": 2,
+            "inactive": 0,
+            "unilateral": 1,
+            "responses": 1,
+            "renewed": 1,
+            "apart": 0,
+            "postponed": 0,
+            "pendingResponse": 0,
+            "costs": 1,
+            "capped": 0,
+            "reconsidered": 1,
+            "protectionDecisions": 1
+          },
+          "replay": {
+            "firstAttendance": 19,
+            "dates": [
+              {
+                "day": 3,
+                "booked": 2,
+                "move": "renegotiate",
+                "reason": "a conflicting obligation",
+                "outcome": "moved"
+              },
+              {
+                "day": 4,
+                "booked": 2,
+                "move": "cancel",
+                "reason": "another priority",
+                "outcome": "broken"
+              },
+              {
+                "day": 19,
+                "booked": 18,
+                "move": "protect",
+                "reason": "time takes priority",
+                "outcome": "together"
+              }
+            ],
+            "firstCost": 18,
+            "withoutFirst": {
+              "firstAttendance": 35,
+              "dates": [
+                {
+                  "day": 3,
+                  "booked": 2,
+                  "move": "renegotiate",
+                  "reason": "a conflicting obligation",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 4,
+                  "booked": 2,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 19,
+                  "booked": 18,
+                  "move": "renegotiate",
+                  "reason": "another priority",
+                  "outcome": "moved"
+                },
+                {
+                  "day": 20,
+                  "booked": 18,
+                  "move": "cancel",
+                  "reason": "another priority",
+                  "outcome": "broken"
+                },
+                {
+                  "day": 35,
+                  "booked": 34,
+                  "move": "protect",
+                  "reason": "time takes priority",
+                  "outcome": "together"
+                }
+              ]
+            },
+            "daysAfter": 0,
+            "homeGoal": 0,
+            "after": {
+              "finding": "still open"
+            }
+          },
+          "timing": [
+            {
+              "day": 11,
+              "kind": "home",
+              "lessonDay": 4,
+              "outcome": "broken",
+              "next": 18
+            }
+          ],
+          "protection": [
+            {
+              "day": 19,
+              "booked": 18,
+              "cancelled": 4,
+              "receipt": 18,
+              "outcome": "renewed",
+              "role": "responder",
+              "from": "renegotiate",
+              "to": "protect",
+              "delivered": "together",
+              "without": "moved"
+            }
+          ],
+          "diagnostics": {
+            "reinforced": 2,
+            "weakened": 0,
+            "unchanged": 0,
+            "singleTactic": 2,
+            "closestAfter": 0.417
+          },
+          "differences": [],
+          "traces": [],
+          "exploration": {
+            "proposals": 0,
+            "tried": 0,
+            "trialOutcomes": 0,
+            "chances": 0,
+            "lapses": 0,
+            "witnessedLapses": 0,
+            "lapseOutcomes": 0,
+            "lapseLessons": 0
+          },
+          "lessons": 7,
+          "changed": true,
+          "attendanceChanged": true,
+          "initiator": false,
+          "responder": false,
+          "tie": false,
+          "contact": false,
+          "strict": false,
+          "pass": false
+        }
+      ],
+      "digest": "70510e47a49d06d0923321bc3a528539598ef617870a4a0dcdba88f94c84513c"
+    }
+  ]
+}
