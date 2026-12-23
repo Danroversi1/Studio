@@ -4,6 +4,8 @@ import type { Run, Seed } from "./types";
 // exception messages, rule text or provider output to explain a fallback.
 const scheduleIssues = {
   schedule_off: "Daily rehearsal is off",
+  trial_pending: "Outside the trial’s morning window",
+  trial_expired: "Seven-morning trial ended",
   paused: "World simulation paused",
   inactive: "Project inactive",
   permission_missing: "No permission for this schedule",
@@ -41,6 +43,24 @@ function isIssue(value: unknown): value is ReadingIssue {
 export function denialIssue(raw: unknown): ReadingIssue {
   // A ready schedule can still fail a particular actor's reservation.
   return isIssue(raw) && Object.hasOwn(scheduleIssues, raw) ? raw : "denied";
+}
+
+// A null response means an ordinary schedule. If the check failed or the
+// version changed, withhold manual controls until the next confirmed read.
+export function trialDates(raw: unknown, version: number): string | null | undefined {
+  if (raw === null) return null;
+  if (!raw || typeof raw !== "object" || !("version" in raw) || raw.version !== version ||
+      !("first_date" in raw) || !("last_date" in raw)) return;
+  const { first_date: first, last_date: last } = raw;
+  if (typeof first !== "string" || typeof last !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(first) || !/^\d{4}-\d{2}-\d{2}$/.test(last)) return;
+  // The dates already denote New York calendar days. Use UTC for arithmetic
+  // and formatting so the host zone and daylight saving never shift them.
+  const start = Date.parse(first), end = Date.parse(last);
+  if (end - start !== 6 * 86_400_000 || new Date(start).toISOString().slice(0, 10) !== first ||
+      new Date(end).toISOString().slice(0, 10) !== last) return;
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+    .formatRange(start, end);
 }
 
 // A live check explains current eligibility. It cannot tell us what ran earlier.
