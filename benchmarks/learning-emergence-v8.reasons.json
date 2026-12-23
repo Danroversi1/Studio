@@ -1,0 +1,4888 @@
+{
+  "rows": [
+    {
+      "calendar": 1,
+      "repairOnly": 1,
+      "control": 2,
+      "learning": 3
+    },
+    {
+      "calendar": 2,
+      "repairOnly": 4,
+      "control": 5,
+      "learning": 6
+    },
+    {
+      "calendar": 3,
+      "repairOnly": 7,
+      "control": 8,
+      "learning": 9
+    },
+    {
+      "calendar": 4,
+      "repairOnly": 10,
+      "control": 11,
+      "learning": 12
+    },
+    {
+      "calendar": 5,
+      "repairOnly": 1,
+      "control": 2,
+      "learning": 3
+    },
+    {
+      "calendar": 6,
+      "repairOnly": 4,
+      "control": 5,
+      "learning": 6
+    },
+    {
+      "calendar": 7,
+      "repairOnly": 7,
+      "control": 8,
+      "learning": 9
+    },
+    {
+      "calendar": 8,
+      "repairOnly": 10,
+      "control": 11,
+      "learning": 12
+    }
+  ],
+  "traces": [
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 50,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 8,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 15,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 22,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 29,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 36,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 43,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 50,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 57,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 2,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 9,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 16,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 23,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 30,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 37,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 44,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 51,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 58,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 51,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 15,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 22,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 29,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 36,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 43,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 50,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 57,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 2,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 16,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 23,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 30,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 37,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 44,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 51,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 58,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 52,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 18,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 28,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 45,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 52,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 59,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 18,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 28,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 38,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 45,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 52,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 59,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 2,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 19,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 29,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 39,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 46,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 53,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 60,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 17,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 18,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 25,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 27,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 28,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 35,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern"
+        },
+        {
+          "day": 45,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 52,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 59,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 49,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 9,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 16,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 23,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 30,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 37,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 44,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 51,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 58,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 3,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 10,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 17,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 24,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 31,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 38,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 45,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 52,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 59,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 50,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 16,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 23,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 30,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 37,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 44,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 51,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 58,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 3,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 17,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 24,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 31,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 38,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 45,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 52,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 59,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 16,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 59,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 52,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 19,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 39,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 46,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 53,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 60,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 19,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 29,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 39,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 46,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 53,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 60,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 3,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 20,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 30,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 40,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 47,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 54,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 61,
+          "agreement": "accepted",
+          "outcome": "pending",
+          "checks": []
+        }
+      ],
+      "decisions": [
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 17,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 18,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 19,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 25,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 27,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 28,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 39,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern"
+        },
+        {
+          "day": 46,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 49,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 53,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 60,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 2,
+          "day": 3,
+          "event": "expired",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 50,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 8,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 15,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 22,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 29,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 36,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 43,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 50,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 57,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 2,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 9,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 16,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 23,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 30,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 37,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 44,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 51,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 58,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 51,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 15,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 22,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 29,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 36,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 43,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 50,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 57,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 2,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 16,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 23,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 30,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 37,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 44,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 51,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 58,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 22,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 43,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 50,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 57,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 1,
+          "through": 15,
+          "day": 8,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 52,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 1,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 18,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 28,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 45,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 52,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 59,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 1,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 18,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 28,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 38,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 45,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 52,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 59,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 2,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 19,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 29,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 39,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 46,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 53,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 60,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 8,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 15,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 17,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 18,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 25,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 27,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 28,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 35,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern"
+        },
+        {
+          "day": 45,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 52,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 59,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        },
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 3,
+          "day": 4,
+          "event": "expired",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 49,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 9,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 16,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 23,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 30,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 37,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 44,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 51,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 58,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 3,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 10,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 17,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 24,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 31,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 38,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 45,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 52,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 59,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 50,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 16,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 23,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 30,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 37,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 44,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 51,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 58,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 3,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 17,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 24,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 31,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 38,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 45,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 52,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 59,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 23,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 30,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 44,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 51,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 58,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    },
+    {
+      "intentions": [
+        {
+          "pair": "home",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "plan",
+          "reason": "I meant to suggest an evening we could spend together."
+        },
+        {
+          "pair": "home",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 9,
+          "event": "used",
+          "move": "offer",
+          "reason": "I meant to offer to rearrange my commitments so we could make time."
+        },
+        {
+          "pair": "research",
+          "side": "visitor",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "challenge",
+          "reason": "I meant to challenge an assumption behind the method."
+        },
+        {
+          "pair": "research",
+          "side": "hub",
+          "formed": 2,
+          "through": 16,
+          "day": 17,
+          "event": "expired",
+          "move": "ask",
+          "reason": "I meant to ask for the detail I needed to check the result myself."
+        }
+      ],
+      "goals": [
+        {
+          "pair": "research",
+          "hubDays": 58,
+          "named": 0,
+          "starts": 0
+        },
+        {
+          "pair": "home",
+          "hubDays": 52,
+          "named": 0,
+          "starts": 0
+        }
+      ],
+      "exchanges": [
+        {
+          "day": 2,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 2,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "plan",
+          "second": "offer"
+        },
+        {
+          "day": 19,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 39,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 46,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "first": "offer",
+          "second": "test"
+        },
+        {
+          "day": 53,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        },
+        {
+          "day": 60,
+          "pair": "home",
+          "caller": "visitor",
+          "first": "ask",
+          "second": "plan"
+        }
+      ],
+      "replies": [
+        {
+          "day": 2,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 19,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 29,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 39,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 46,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 53,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        },
+        {
+          "day": 60,
+          "side": "visitor",
+          "move": "accept",
+          "reason": "ready to agree"
+        }
+      ],
+      "dates": [
+        {
+          "due": 3,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 20,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 30,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 40,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 47,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 54,
+          "agreement": "accepted",
+          "outcome": "unknown",
+          "checks": [
+            {
+              "side": "visitor",
+              "reason": "attended"
+            },
+            {
+              "side": "hub",
+              "reason": "different goal"
+            }
+          ]
+        },
+        {
+          "due": 61,
+          "agreement": "accepted",
+          "outcome": "pending",
+          "checks": []
+        }
+      ],
+      "decisions": [
+        {
+          "day": 9,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 16,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 17,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 18,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 19,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 26,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 26,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 27,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 28,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 29,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 36,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "7 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 37,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "8 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 38,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "avoided",
+          "reason": "9 days since contact, unresolved concern, past setbacks"
+        },
+        {
+          "day": 39,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "10 days since contact, unresolved concern"
+        },
+        {
+          "day": 46,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 50,
+          "pair": "research",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "24 days since contact, previous concrete answer"
+        },
+        {
+          "day": 53,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        },
+        {
+          "day": 60,
+          "pair": "home",
+          "caller": "visitor",
+          "decision": "reached",
+          "reason": "7 days since contact, unresolved concern"
+        }
+      ]
+    }
+  ]
+}

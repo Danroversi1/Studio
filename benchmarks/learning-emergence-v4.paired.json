@@ -1,0 +1,210 @@
+{
+  "fixture": "learning-emergence-v4",
+  "mode": "paired",
+  "controls": "f5ac4ad47311ca84b560e915b3093d864901558b64cd359efee53c4f072495a5",
+  "n": 4,
+  "passed": 0,
+  "needed": 3,
+  "pass": false,
+  "groups": [
+    {
+      "group": 1,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "calendars": 2,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    }
+  ],
+  "cells": [
+    {
+      "group": 1,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 1,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "diagnostics": {
+        "reinforced": 3,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 5,
+        "closestAfter": 0.169
+      },
+      "traces": [],
+      "lessons": 5,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    }
+  ],
+  "digest": "8e1700beb606bfd27b243f28a53c817d60e749a5343b950af5bbfbcd00f4d8e0"
+}
