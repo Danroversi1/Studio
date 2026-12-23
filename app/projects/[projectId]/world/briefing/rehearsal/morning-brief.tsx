@@ -1,3 +1,4 @@
+import { readingLabel } from "@/lib/rehearsal/reading-status";
 import type { Morning } from "@/lib/rehearsal/morning";
 
 type Props = {
@@ -31,6 +32,7 @@ export function MorningBrief({ brief, day, date, watch, onChoose, note }: Props)
         <h2 id="morning-title" className="display text-3xl sm:text-4xl">{title}</h2>
         <p className="eyebrow">Private day {day} · <time dateTime={date}>{date}</time> UTC</p>
       </header>
+      <p className="text-sm text-soft">Character readings · {readingLabel(brief.characterReadings)}</p>
       {note && <p className="text-sm text-warn">{note}</p>}
       <div className="grid min-w-0 gap-5 border-t border-line pt-4 sm:grid-cols-[3fr_2fr] sm:gap-8">
         <div className="grid min-w-0 content-start gap-3">

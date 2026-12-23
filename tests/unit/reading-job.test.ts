@@ -33,14 +33,22 @@ function fixture() {
   const state = {
     time: 0, events: [] as string[], requests: [] as unknown[], prompts: [] as string[], bills: [] as unknown[],
     grant: grant as typeof grant | null, response: JSON.stringify(proposal),
-    failReceipt: false, providerTimeout: false,
+    failReceipt: false, providerTimeout: false, failReserve: false, failStatus: false,
+    status: "permission_missing" as unknown,
   };
   const read = encounterReader(slot, "lease", {
     async reserve(args, signal) {
       assert.equal(signal.aborted, false);
       state.events.push("reserve");
       state.requests.push(args);
+      if (state.failReserve) throw Error("PRIVATE");
       return state.grant;
+    },
+    async denial(signal) {
+      state.events.push("status");
+      assert.equal(signal.aborted, false);
+      if (state.failStatus) throw Error("PRIVATE");
+      return state.status;
     },
     async generate(job, json, signal) {
       assert.equal(signal.aborted, false);
@@ -117,9 +125,60 @@ test("Each side is independent, but an uncertain billing receipt stops further s
   for (const fail of [true, false]) {
     const { state, read } = fixture();
     state.failReceipt = fail;
-    const result = await Promise.all([read(input), read(other)]);
+    const issues: string[] = [];
+    const note = (code: string) => issues.push(code);
+    const result = await Promise.all([read(input, note), read(other, note)]);
+    assert.deepEqual(issues, fail ? ["receipt", "receipt"] : []);
     const attempt = ["reserve","generate","bill"];
     assert.deepEqual(result, fail ? [null,null] : [proposal,proposal]);
     assert.deepEqual(state.events, fail ? attempt : [...attempt,...attempt]);
+  }
+});
+
+test("A declined reservation gets one bounded status lookup for the run, never a second attempt", async () => {
+  for (const [status, expected] of [
+    ["schedule_changed", "schedule_changed"], ["daily_exhausted", "daily_exhausted"],
+    ["ready", "denied"], ["PRIVATE", "denied"], [{ issue: "PRIVATE" }, "denied"], [null, "denied"],
+  ] as const) {
+    const { state, read } = fixture();
+    state.grant = null;
+    state.status = status;
+    state.failStatus = status === null;
+    const issues: string[] = [];
+    const note = (code: string) => issues.push(code);
+    assert.deepEqual(await Promise.all([read(input, note), read(other, note)]), [null, null]);
+    assert.deepEqual(issues, [expected, expected]);
+    assert.deepEqual(state.events, ["reserve", "status", "reserve"]);
+  }
+});
+
+test("A schedule diagnosis cannot decide the next side’s reservation", async () => {
+  const { state, read } = fixture();
+  const grant = state.grant;
+  state.grant = null;
+  const issues: string[] = [];
+  const note = (code: string) => issues.push(code);
+  assert.equal(await read(input, note), null);
+  state.grant = grant;
+  assert.deepEqual(await read(other, note), proposal);
+  assert.deepEqual(issues, ["permission_missing"]);
+  assert.deepEqual(state.events, ["reserve", "status", "reserve", "generate", "bill"]);
+});
+
+test("Transport failures, invalid replies and expired windows only report safe codes and never query permission", async () => {
+  for (const [mode, expected] of [
+    ["reservation", "unavailable"], ["provider", "unavailable"], ["wrong move", "invalid"],
+    ["expired", "timeout"], ["no rules", "ineligible"],
+  ] as const) {
+    const { state, read } = fixture();
+    if (mode === "reservation") state.failReserve = true;
+    if (mode === "provider") state.providerTimeout = true;
+    if (mode === "wrong move") state.response = JSON.stringify({ ...proposal, nextMove: "decide" });
+    if (mode === "expired") state.time = 35_000;
+    if (mode === "no rules") state.grant!.rules = [];
+    const issues: string[] = [];
+    assert.equal(await read(input, code => issues.push(code)), null);
+    assert.deepEqual(issues, [expected]);
+    assert.ok(!state.events.includes("status"));
   }
 });

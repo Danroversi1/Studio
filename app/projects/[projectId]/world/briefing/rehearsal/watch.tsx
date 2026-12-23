@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { evidenceLabels, moveNames } from "@/lib/characters/reasoning-types";
+import { dayReadings, readingLabel, type ReadingHistory } from "@/lib/rehearsal/reading-status";
 import type { Run, Seed } from "@/lib/rehearsal/types";
 import { relationshipCards, watchTimeline, type WatchMoment } from "@/lib/rehearsal/watch";
 
@@ -13,16 +14,17 @@ type Props = {
   path: Run;
   baseline: Run;
   initialDay?: number;
+  readingIssues?: ReadingHistory;
   onExplore?: (day: number, actor: string) => void;
 };
 
-function Relationship({ card, name, notes }: {
+function Relationship({ card, name, notes, mixed }: {
+  mixed: boolean;
   notes: OpeningNote[];
   card: ReturnType<typeof relationshipCards>[number];
   name: (id: string) => string;
 }) {
   const [first, second] = card.sides;
-  const hasModelReading = card.sides.some(side => side.proposal);
   const originals = card.sides.map(side => notes.find(n => n.actor === side.actor && n.partner === side.partner));
   return (
     <article className="mb-4 min-w-0 border border-line bg-panel-2 p-4">
@@ -46,7 +48,7 @@ function Relationship({ card, name, notes }: {
                 <summary className="cursor-pointer">Model reading · Rule {side.proposal.rule}</summary>
                 <p className="mt-1">{side.proposal.evidence.map(source => evidenceLabels[source]).join(" · ")}</p>
               </details>
-            </> : hasModelReading && <p className="text-xs text-muted">Built-in reading</p>}
+            </> : mixed && <p className="text-xs text-muted">Built-in reading</p>}
           </div>
         ))}
       </div>
@@ -114,7 +116,7 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
   );
 }
 
-export function Watch({ seed, path, baseline, initialDay, onExplore, notes = [] }: Props) {
+export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplore, notes = [] }: Props) {
   const [actor, setActor] = useState("");
   const [filter, setFilter] = useState(initialDay === undefined ? "key" : "all");
   const [selected, setSelected] = useState<number | undefined>(initialDay);
@@ -128,6 +130,8 @@ export function Watch({ seed, path, baseline, initialDay, onExplore, notes = [] 
   })).filter(d => d.rows.length);
   const current = days.find(d => d.day === selected) ?? days.find(d => d.rows.some(r => r.events.length)) ?? days[0];
   const cards = current ? relationshipCards(path, current.day, new Set(current.rows.map(row => row.actor))) : [];
+  const readings = current && dayReadings(seed, path, current.day,
+    onExplore ? ["preview"] : readingIssues?.[current.day]);
   const index = days.indexOf(current);
   const lead = current?.rows.find(r => r.events.length) ?? current?.rows[0];
   const events = new Map(current?.rows.flatMap(r => r.events.map(b => [b.id, b] as const)));
@@ -177,13 +181,17 @@ export function Watch({ seed, path, baseline, initialDay, onExplore, notes = [] 
             <p className="eyebrow mb-3" aria-live="polite">
               Day {current.day} · {index + 1} of {days.length} days in view
             </p>
+            <p className="mb-3 text-sm text-soft" aria-live="polite">
+              Character readings · {readingLabel(readings)}
+            </p>
             {[...events.values()].map(event => (
               <div key={event.id} className="mb-3 border-l-2 border-brand bg-accent-soft p-3">
                 <p className="eyebrow">Director event · Fiction · {event.actors.map(name).join(", ")} · Intensity {event.intensity}/3</p>
                 <p className="mt-1 whitespace-pre-line">{event.text}</p>
               </div>
             ))}
-            {cards.map(card => <Relationship key={card.id} card={card} name={name} notes={notes} />)}
+            {cards.map(card => <Relationship key={card.id} card={card} name={name} notes={notes}
+              mixed={!!readings?.model && !!readings.builtIn} />)}
             {current.rows.map(row => <Moment key={row.actor} row={row} first={row === lead}
               inspect={onExplore && (() => onExplore(current.day, row.actor))} />)}
           </div>

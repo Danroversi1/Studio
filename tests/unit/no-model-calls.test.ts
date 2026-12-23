@@ -16,6 +16,7 @@ const FORBIDDEN = [
 ];
 const ROUTINE = [
   "lib/rehearsal/suggest-reading.ts", "lib/rehearsal/daily.ts", "lib/rehearsal/daily-worker.ts",
+  "lib/rehearsal/reading-status.ts", "app/projects/[projectId]/world/briefing/rehearsal/daily-data.ts",
   "lib/rehearsal/reading-goals.ts", "lib/rehearsal/encounter-readings.ts", "lib/rehearsal/reading-job.ts",
   "lib/rehearsal/pair-encounters.ts", "app/projects/[projectId]/world/briefing/rehearsal/daily-actions.ts",
   "app/projects/[projectId]/world/briefing/rehearsal/daily-review.tsx", "app/projects/[projectId]/world/briefing/rehearsal/daily-panel.tsx",

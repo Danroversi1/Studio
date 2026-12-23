@@ -78,8 +78,15 @@ test("a witnessed vague answer changes a later performed move, visible in Watch 
   const row = watchTimeline(fourth.seed, fourth.run, fourth.run).at(-1)!.rows.find(r => r.name === "Sam")!;
   assert.match(row.task!, /from asking.*to proposing/);
   assert.equal(off.fourth.run.steps.some(s => s.routeNotes),false);
-  assert.deepEqual(copy(fourth),copy(rehearseDay(slot(opening(4,true),third),
-    cue(opening(4,true),"Lee"),none,copy(third))));
+  // A null reader gives no fallback reason. Manual replay must label only
+  // today's built-in lines differently and preserve the full prior history.
+  assert.deepEqual(fourth.readingIssues?.[4], ["unknown"]);
+  assert.deepEqual(fourth.summary.morning?.characterReadings?.reasons, ["unknown"]);
+  const expectedManual = copy(fourth);
+  expectedManual.readingIssues![4] = ["manual"];
+  expectedManual.summary.morning!.characterReadings!.reasons = ["manual"];
+  assert.deepEqual(copy(rehearseDay(slot(opening(4,true),third),
+    cue(opening(4,true),"Lee"),none,copy(third))), expectedManual);
 });
 
 async function booking(a: Proposal, b: Proposal, third = opening(3, true)) {
