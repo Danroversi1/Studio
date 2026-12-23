@@ -41,6 +41,13 @@ export function goalPolicy(seed: Seed, enabled: boolean, control: Pick<DecisionA
         e.decisionDay < seed.day || e.day >= seed.day + 30 || (instant ? e.day !== e.decisionDay : e.day <= e.decisionDay) ||
         seen.has(e.observation)) throw Error("Invalid or duplicate personal outcome");
     seen.add(e.observation);
+    // A control-only reachability scan needs the opportunity and the date,
+    // never a rating, a settlement interpretation or a learned adjustment.
+    if (!enabled) {
+      credits.push({ ...e, aim: "unmapped", intensity: 0, committed: false, progress: 0,
+        confidence: 0, reason: "Unrated", weight: 0, delta: 0, applied: "off" });
+      return;
+    }
     const aim = objective(pressure.test);
     const intensity = Math.max(0, pressure.intensity - (e.decisionDay - seed.day) * pressure.fade);
     const committed = !!pressure.commitment?.trim();
@@ -48,9 +55,9 @@ export function goalPolicy(seed: Seed, enabled: boolean, control: Pick<DecisionA
     const account = key(e.actor, e.concern);
     const spent = movement.get(account) ?? 0;
     const change = movementForGoal(intensity, committed, rating, spent);
-    const delta = enabled && e.observation !== control.omitLesson ? change.delta : 0;
+    const delta = e.observation !== control.omitLesson ? change.delta : 0;
     movement.set(account, round(spent + Math.abs(delta)));
-    const applied = !enabled ? "off" : e.observation === control.omitLesson ? "omitted" :
+    const applied = e.observation === control.omitLesson ? "omitted" :
       !rating.confidence || !rating.progress || !intensity ? "abstained" : delta ? "updated" : "limited";
     credits.push({ ...e, aim, intensity, committed, ...rating, weight: change.weight, delta, applied });
   }

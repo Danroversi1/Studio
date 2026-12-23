@@ -1,4 +1,4 @@
-// Two scores on the exact same ten pairs. Only the strict score controls exit.
+// The strict exchange score alone controls exit. Initiative is scored separately.
 import { goalBenchmark } from "../lib/rehearsal/goal-benchmark";
 
 try {
@@ -10,7 +10,7 @@ try {
   else {
     console.log(fixture, judge, "· 30 days on/off · deadlines kept · built-in readings · $0");
     console.log("Inputs", fingerprint);
-    console.log("Seed         Awards  Matched  Traced  Gap  ΔHome  Linked  Wrong  Risk  Goal         Result");
+    console.log("Seed         Awards  Matched  Traced  Gap  ΔHome  Linked  Wrong  Risk  Goal          Initiative  Strict");
     for (const r of rows) {
       const { traces } = r;
       const values = [
@@ -20,8 +20,9 @@ try {
         [traces.filter(t => t.wrong).length, 5], [traces.filter(t => t.risk).length, 4],
       ] as const;
       const outcomes = [...new Set(traces.map(t => t.later.outcome))].join("/") || "—";
+      const initiative = r.initiativeStrict ? "PASS(gap)" : r.initiativePassed ? "PASS(tie)" : "FAIL";
       console.log(r.seed, values.map(([v, n]) => String(v).padStart(n)).join("  "),
-        "", outcomes.padEnd(12), r.passed ? "PASS" : "FAIL");
+        "", outcomes.padEnd(12), initiative.padEnd(11), r.passed ? "PASS" : "FAIL");
     }
     console.log("Gap requires a strict reversal. Linked counts later evening dates restored by both controls.");
     console.log("Goal compares later evidence for the same request. A dash means no traced choice.");
@@ -31,13 +32,14 @@ try {
       console.log(r.seed, t.actor, "D" + credit.decisionDay, credit.family, "→ D" + credit.day, credit.signal,
         "Δ" + credit.delta.toFixed(4), "→ D" + t.day, t.from, "→", t.to, "·", t.later.outcome, t.later.reason);
     }
-    console.log("\nSeparate initiative check · excluded from both scores");
-    for (const r of rows) {
-      const c = r.initiative;
-      if (!c) continue;
+    console.log("\nInitiative · changed priority and observable meeting restored by both controls");
+    for (const r of rows) for (const c of r.initiatives) {
       console.log(r.seed, c.actor, "D" + c.day, c.from, "→", c.to, "prior gap", c.gap,
-        "· first offer", c.offerOff ?? "?", "→", c.offerOn ?? "?", c.timing);
+        "· linked dates", c.dates.join(","),
+        ...(c.offerOn || c.offerOff ? ["· first offer", c.offerOff ?? "?", "→", c.offerOn ?? "?", c.timing] : []));
     }
+    console.log("Initiative", result.initiativePassing + "/10 · strict gaps", result.initiativeStrict + "/10",
+      "· distinct initiative traces", result.initiativePatterns);
     const credits = rows.flatMap(r => r.credits).filter(c => c.delta);
     const silent = rows.flatMap(r => r.silentChecks);
     console.log("\nSilence penalties while a reader had taken up the check", silent.length,

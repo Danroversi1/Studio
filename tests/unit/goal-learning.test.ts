@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { spawnSync } from "node:child_process";
 import { enact } from "../../lib/rehearsal/aftermath";
 import type { DecisionAudit } from "../../lib/rehearsal/decision";
-import { goalBenchmark, margins } from "../../lib/rehearsal/goal-benchmark";
+import { goalBenchmark, margins, measureGoals, scanGoalControl, supportedGap } from "../../lib/rehearsal/goal-benchmark";
 import { judge, movementForGoal, objective } from "../../lib/rehearsal/goal-judge";
 import { goalPolicy } from "../../lib/rehearsal/goal-policy";
 import { calendars, learningFixture } from "../../lib/rehearsal/learning-fixture";
@@ -148,12 +148,71 @@ test("milestones and changed evening dates cannot replace a strict, replay-linke
   assert.equal(blind?.changedExchange, false);
 });
 
+test("one initiative per seed is counted even when the same causal sequence repeats across calendars", () => {
+  assert.equal(results.initiativePassing, 10);
+  assert.equal(results.initiativeStrict, 0);
+  assert.equal(results.initiativePatterns, 1);
+  for (const r of results.rows) {
+    assert.equal(r.initiativePassed, true);
+    assert.equal(r.initiativeStrict, false);
+    assert.deepEqual(r.initiatives, [r.initiative]);
+    const c = r.credits.find(c => c.observation === r.initiative?.observation);
+    assert.equal(c?.route, "meeting");
+    assert.equal(c?.actor, "Ari");
+    assert.equal(c?.signal, "deferred");
+    assert.equal(c?.day, 1);
+    assert.equal(r.initiative?.day, 4);
+    assert.ok(!r.original && !r.passed);
+  }
+});
+
+test("a separate unit example can reverse an initiative gap without affecting the exchange gate", () => {
+  const seed = learningFixture(calendars[0]);
+  seed.actors.find(a => a.id === "Ari")!.concerns.find(c => c.id === "edition")!.intensity -= 1;
+  const row = measureGoals(seed);
+  assert.equal(row.initiative?.gap, 1);
+  assert.equal(row.initiativeStrict, true);
+  assert.equal(row.initiativePassed, true);
+  assert.equal(row.passed, false);
+  seed.relationships!.frames = seed.relationships!.frames.filter(f => f.kind !== "home");
+  assert.equal(measureGoals(seed).initiativePassed, false);
+});
+
+test("control scan reads no judgments and filters prior evidence, holds and sole concerns", () => {
+  const seed = learningFixture(calendars[0]);
+  const original = structuredClone(seed);
+  const scan = scanGoalControl(seed);
+  assert.deepEqual(seed, original);
+  assert.ok(scan.grossInitiative.some(p => p.day === 1));
+  assert.ok(scan.initiative.every(p => p.actor === "Ari" && p.day > 1 && ![10,19,28].includes(p.day)));
+  assert.ok(!scan.grossInitiative.some(p => p.actor === "Zed"));
+  assert.equal(scan.initiative.find(p => p.day === 4)?.raw, 0);
+  assert.ok(scan.exchange.some(m => m.actor === "Noor" && m.day === 9));
+  assert.ok(run(seed, false).goals.credits.every(c => c.applied === "off" && !c.delta && !c.progress && !c.confidence));
+  seed.intentPolicy!.moves.push({ actor: "Ari", concern: "time", tactic: "pause" });
+  assert.equal(scanGoalControl(seed).initiative.length, 0);
+});
+
+test("a close runner-up without evidence does not hide a wider supported gap, tie or contextual reversal", () => {
+  const ranked = { a: 1, b: 0.875, c: 0.5 };
+  const context = { ...ranked, c: 0.625 };
+  const c = new Set(["c"]);
+  assert.deepEqual(supportedGap(ranked, context, "a", c), { raw: 0.5, effective: 0.375 });
+  assert.deepEqual(supportedGap(ranked, context, "a", new Set(["a"])), { raw: 0.125, effective: 0.125 });
+  assert.equal(supportedGap({ ...ranked, b: 1 }, context, "a", c)?.raw, 0);
+  assert.equal(supportedGap({ ...ranked, b: 1.125 }, context, "a", c)?.raw, -0.125);
+  assert.equal(supportedGap(ranked, context, "a", new Set()), undefined);
+  assert.equal(supportedGap({ a: 1 }, { a: 1 }, "a", new Set(["a"])), undefined);
+});
+
 test("CLI emits ten rows, reasoned JSON and the experimental exit status", () => {
   const call = (...args: string[]) => spawnSync(process.execPath, ["--import", "tsx", "scripts/goal-benchmark.ts", ...args],
     { encoding: "utf8", timeout: 20000 });
   const table = call();
   assert.equal(table.status, results.passed ? 0 : 1, table.stderr);
   assert.equal(table.stdout.match(/^2026-01-\d\d .* (?:PASS|FAIL)$/gm)?.length, 10);
+  assert.equal(table.stdout.match(/PASS\(tie\)/g)?.length, 10);
+  assert.match(table.stdout, /Initiative 10\/10 .* strict gaps 0\/10 .* distinct initiative traces 1/);
   const json = call("--json");
   assert.equal(json.status, table.status);
   assert.deepEqual(JSON.parse(json.stdout), JSON.parse(JSON.stringify(results)));

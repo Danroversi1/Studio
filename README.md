@@ -12,6 +12,7 @@ A cloud-hosted creative workspace for developing animated films: WRITE, DEVELOP,
 | [docs/schema-review.md](docs/schema-review.md) | Verified review of the supplied 0001 schema |
 | [docs/setup.md](docs/setup.md) | Local setup, migrations, verification, unverified integrations |
 | [docs/learning-benchmark.md](docs/learning-benchmark.md) | Offline 30-day learning benchmark and baseline |
+| [docs/emergence-reachability.md](docs/emergence-reachability.md) | Emergence control scan and the initiative score |
 
 ```
 supabase/migrations/   baseline (supplied 0001, unchanged) + hardening

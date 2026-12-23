@@ -95,3 +95,10 @@ export function verifyOpening(opening: Opening, expected: string) {
   requireOpening(opening.protocol === protocol && fingerprint(opening) === expected);
   return opening.draws.map(anchor => ({ ...opening.seed, anchor }));
 }
+
+// The authorized owner's frozen copy works even after an approval or the
+// live clock changes. Both paths still require the precommitted digest.
+export function readOpening(input: string): Opening {
+  const parsed = JSON.parse(input);
+  return parsed?.protocol === protocol ? parsed as Opening : prepareOpening(input);
+}
