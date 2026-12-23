@@ -1,0 +1,562 @@
+{
+  "fixture": "learning-emergence-v6",
+  "mode": "paired",
+  "controls": "f449c675d06d643a7813df57e9f32e5021db304e0188b75599019f589d1cae22",
+  "n": 8,
+  "passed": 0,
+  "needed": 6,
+  "pass": false,
+  "groups": [
+    {
+      "group": 1,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 5,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 6,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 7,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 8,
+      "calendars": 1,
+      "split": false,
+      "initiator": false,
+      "responder": false,
+      "strict": false,
+      "pass": false
+    }
+  ],
+  "cells": [
+    {
+      "group": 1,
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.1
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 1,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 3,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 2,
+      "diagnostics": {
+        "reinforced": 5,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.1
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 3,
+        "tried": 3,
+        "trialOutcomes": 3,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 6,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 3,
+      "diagnostics": {
+        "reinforced": 1,
+        "weakened": 1,
+        "unchanged": 0,
+        "singleTactic": 0,
+        "closestAfter": -0.112
+      },
+      "differences": [
+        {
+          "day": 5,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": true,
+          "tiedLearned": false
+        },
+        {
+          "day": 9,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": false,
+          "tiedLearned": false
+        }
+      ],
+      "traces": [
+        {
+          "fromLapse": false,
+          "fromProposal": false,
+          "day": 5,
+          "role": "responder",
+          "kind": "research",
+          "receiptDay": 3,
+          "from": "test",
+          "to": "ask",
+          "outcome": "renewed",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "later": "unknown"
+        }
+      ],
+      "exploration": {
+        "proposals": 3,
+        "tried": 3,
+        "trialOutcomes": 1,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 4,
+      "changed": true,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": true,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 4,
+      "diagnostics": {
+        "reinforced": 4,
+        "weakened": 1,
+        "unchanged": 0,
+        "singleTactic": 0,
+        "closestAfter": -0.112
+      },
+      "differences": [
+        {
+          "day": 5,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": true,
+          "tiedLearned": false
+        },
+        {
+          "day": 9,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": false,
+          "tiedLearned": false
+        }
+      ],
+      "traces": [
+        {
+          "fromLapse": false,
+          "fromProposal": false,
+          "day": 5,
+          "role": "responder",
+          "kind": "research",
+          "receiptDay": 3,
+          "from": "test",
+          "to": "ask",
+          "outcome": "renewed",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "later": "unknown"
+        }
+      ],
+      "exploration": {
+        "proposals": 4,
+        "tried": 4,
+        "trialOutcomes": 3,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 7,
+      "changed": true,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": true,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 5,
+      "diagnostics": {
+        "reinforced": 4,
+        "weakened": 1,
+        "unchanged": 0,
+        "singleTactic": 0,
+        "closestAfter": -0.112
+      },
+      "differences": [
+        {
+          "day": 4,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": true,
+          "tiedLearned": false
+        },
+        {
+          "day": 8,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": false,
+          "tiedLearned": false
+        }
+      ],
+      "traces": [
+        {
+          "fromLapse": false,
+          "fromProposal": false,
+          "day": 4,
+          "role": "responder",
+          "kind": "research",
+          "receiptDay": 2,
+          "from": "test",
+          "to": "ask",
+          "outcome": "renewed",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "later": "unknown"
+        }
+      ],
+      "exploration": {
+        "proposals": 4,
+        "tried": 4,
+        "trialOutcomes": 3,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 7,
+      "changed": true,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": true,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 6,
+      "diagnostics": {
+        "reinforced": 1,
+        "weakened": 1,
+        "unchanged": 0,
+        "singleTactic": 0,
+        "closestAfter": -0.112
+      },
+      "differences": [
+        {
+          "day": 4,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": true,
+          "tiedLearned": false
+        },
+        {
+          "day": 8,
+          "role": "responder",
+          "kind": "research",
+          "from": "test",
+          "to": "ask",
+          "exploration": false,
+          "tiedControl": false,
+          "tiedLearned": false
+        }
+      ],
+      "traces": [
+        {
+          "fromLapse": false,
+          "fromProposal": false,
+          "day": 4,
+          "role": "responder",
+          "kind": "research",
+          "receiptDay": 2,
+          "from": "test",
+          "to": "ask",
+          "outcome": "renewed",
+          "risk": false,
+          "strict": false,
+          "evening": false,
+          "contact": false,
+          "later": "unknown"
+        }
+      ],
+      "exploration": {
+        "proposals": 3,
+        "tried": 3,
+        "trialOutcomes": 1,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 4,
+      "changed": true,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": true,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 7,
+      "diagnostics": {
+        "reinforced": 5,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.1
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 3,
+        "tried": 3,
+        "trialOutcomes": 3,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 6,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    },
+    {
+      "group": 8,
+      "diagnostics": {
+        "reinforced": 2,
+        "weakened": 2,
+        "unchanged": 0,
+        "singleTactic": 2,
+        "closestAfter": 0.1
+      },
+      "differences": [],
+      "traces": [],
+      "exploration": {
+        "proposals": 2,
+        "tried": 2,
+        "trialOutcomes": 1,
+        "chances": 0,
+        "lapses": 0,
+        "witnessedLapses": 0,
+        "lapseOutcomes": 0,
+        "lapseLessons": 0
+      },
+      "lessons": 3,
+      "changed": false,
+      "attendanceChanged": false,
+      "initiator": false,
+      "responder": false,
+      "tie": false,
+      "contact": false,
+      "strict": false,
+      "pass": false
+    }
+  ],
+  "digest": "b23b22c438e60f1848835041433565e26514d7c03aa083d372f4f726a602eb18",
+  "days": 60,
+  "agendas": "f4eb30f63a6b6c54a91f54c74ccdebef274c1476c48b37e1d69df13ecec705ba",
+  "secondHalf": [
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    },
+    {
+      "research": 0,
+      "home": 0,
+      "acts": 0,
+      "choices": 0,
+      "observations": 0,
+      "lessons": 0,
+      "attendanceActions": 0
+    }
+  ]
+}
