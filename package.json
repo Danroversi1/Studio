@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "benchmark:emergence": "node --import tsx scripts/emergence-scan.ts",
     "benchmark:routes": "node --import tsx scripts/route-benchmark.ts",
+    "benchmark:outcomes": "node --import tsx scripts/outcome-control.ts",
     "benchmark:goals": "node --import tsx scripts/goal-benchmark.ts",
     "benchmark:learning": "node --import tsx scripts/learning-benchmark.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
