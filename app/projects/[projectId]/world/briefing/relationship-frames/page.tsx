@@ -58,6 +58,7 @@ export default async function RelationshipFrames({ params }: { params: Promise<{
           new rule approvals or inactive concerns need review. Saved rehearsals stay as they were.</p>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link href={base + "/character-rules"} className="link-accent">Character rules</Link>
+          <Link prefetch={false} href={base + "/character-reasoning"} className="link-accent">Character reasoning</Link>
           <Link href={base + "/rehearsal"} className="link-accent">Rehearsal</Link>
         </nav>
       </header>
