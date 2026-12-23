@@ -1,0 +1,29 @@
+# Emergence v8 pre-registration
+
+Can a recorded intention survive until its owner gets another real turn? First repair a missing response. In [v7](learning-emergence-v7.md), an answer proposing a time ended the conversation. Only two same-day plan moves could reserve an evening. A later proposal could never accept the earlier time. The asker received no credit for hearing a proposal and v7 did not import preferences from v2.
+
+This is an offline fiction experiment. Commit this protocol, source and fingerprint before running either comparator or any v8 control. Verify the v7 control and agenda digests. Keep all v1–v7 inputs and implementations frozen. Reuse the eight timing variants of one opening, 60 days, two frames, initiative thresholds and pressure rules, the four v5 recordings and lapse stream. No added invitations, director events, provider calls or changes to live behavior.
+
+## Repair first
+
+Run the repair with learning off and the original one-day window as a descriptive comparator. Then run the 14-day control with exactly the same repair. Only that second control can open the gate. The comparator cannot enter the score. Report each pair in days 1–30 and 31–60 for each condition.
+
+- When a shared conversation starts with an ask or offer and the responder proposes a time, the original speaker can immediately **accept** or **pause** on that exact proposal. This is a closing reply within the exchange. Never overwrite an earlier move, transfer assent to another proposal, count an extra meeting or treat a research test as an invitation.
+- Authored policy for the reply in both arms and all replays. Accept when the requester still has that goal and partner, is free and has no competing separate plan or strain. Pause if unavailable, already pursuing a known separate plan, within ten stress points of the threshold or holding a strained outlook. Use only the requester's current state. This immediate reply has no fitted preference. A plan proposed first already receives a response. A counteroffer stays a counteroffer. Preserve the existing mutual-plan path.
+- Either explicit assent or reciprocal plans reserve the next day. Agreement earns no credit. Recheck both schedules then, with the v7 rules for matching goals, availability and actual actions. Two arrivals confirm attendance. An explicit cancellation settles a broken date. Incomplete evidence stays unknown. A booking after day 60 stays pending. Once a time is booked, a later request cannot substitute for attendance evidence or count as a renewed request against that proposal. Attribute settled consequences to the witnessed opening move and response once each. Keep the frozen ratings, caps and independent role histories.
+- Report proposals, explicit replies, mutual plans and later outcomes separately. Log each person's eligibility on the reserved day. Also count days when the central character's winning goal names the partner. Ineligibility to initiate supplies no evidence of a deliberate refusal.
+
+## One intention per opening participant
+
+Bind a recording once after the opening pair of visible actions. Key it by actor, partner, relationship, concern and role. The home visitor intends to name an evening, the home responder to offer a rearrangement. The research visitor intends to challenge a method, the responder to ask for detail. The codes are the [pre-recorded v5 inputs](learning-emergence-v5.proposals.json). Log reasons in those terms, with origin, last valid day and disposition. Never use private profile text.
+
+An intention formed on D is valid from D+1 through D+14 inclusive. Expire it on D+15 even on a quiet day. In the repair comparator use D+1 only. Drop an inactive concern or close the pair on a resolved outcome, including a settled booking, separate pursuit or reciprocal tests. A single proposal or incomplete attendance evidence cannot settle an evening. A single named test does not complete independent verification.
+
+Consume once on the next eligible turn in that scope. No refresh or calendar trigger. A caller still needs their winning concern to name this partner. A responder needs the active concern for this pair and a real incoming turn. Busy days, temporary stress blocks, role reversals and other partners cannot consume the intention. A new tactic is tried once under the v5 exploration rule. A familiar tactic returns to ordinary ranking. Do not count a forced trial as a learned choice.
+
+## Gate and scoring
+
+1. Scan all controls without updates. Report supported positive leads below 0.25, 0.40 and 0.60 by role. Stop without a learning arm if no supported positive margin is strictly below 0.40 in the 14-day control.
+2. If eligible, compare all 14-day pairs. Only outcome updates differ. Keep the uniform Dirichlet prior, 0.25 per lesson and 0.40 per concern over the trailing 30 days. Rebuild memory, invitations, replies and attendance on every replay. Require identical initial recordings. Different consumption caused by divergent contacts is a contextual difference and cannot earn causal credit.
+3. Keep the [v7 two-replay test](learning-emergence-v7.md). Require the same prior thread, evidence, earlier closing replies, intention history, incoming act and opportunities. A unique winner must change to another unique winner. Removing local preferences and separately withholding one linked unexpired lesson must each preserve earlier behavior, restore the control move and restore a changed two-way home exchange on a strictly later date. Disallow displaced credit, ties, forced moves, lapse days, one-sided departures and contact-only differences. A closing reply or attendance alone cannot qualify.
+4. Group by dated control actions including witnessed closing replies, receipts and attendance. Every duplicate must pass. Require at least 70% of distinct dated histories rounded up. The acceptance-only comparison, intention log and avoidance diagnostics carry no votes.
