@@ -43,7 +43,9 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
   const [confirmation, setConfirmation] = useState<number>();
   const [message, setMessage] = useState<Awaited<ReturnType<typeof updateDaily>>>();
   if (!data) return <p className="help">Daily preparation is unavailable. You can still explore the rehearsal.</p>;
-  const { enabled, version, paused, latest, recap, history, expired, today } = data;
+  const { enabled, version, paused, latest, recap, history, expired, today, trialDates } = data;
+  const manual = trialDates === null;
+  const ended = !enabled && !!trialDates;
   const warning = setupWarning(data.setupIssue, "enable");
   const canPrepare = !setupWarning(data.setupIssue, "prepare");
   const state = !enabled ? "Off" : paused ? "Paused with the world" : warning ? "On" : "On · Learning enabled";
@@ -76,18 +78,28 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
             <p className="eyebrow">{state} · {warning ? "Setup needed" : "10:17 UTC"}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {enabled && canPrepare && !paused && !done && !active && (
+            {manual && enabled && canPrepare && !paused && !done && !active && (
               <button type="button" className="btn-primary" disabled={pending} onClick={() => send("prepare")}>
                 {failed && latest?.run_date === today ? "Retry today" : "Prepare now"}
               </button>
             )}
-            <button type="button" className={enabled ? "btn" : "btn-primary"} disabled={pending || (!enabled && !!warning)}
+            {(enabled || manual) && <button type="button" className={enabled ? "btn" : "btn-primary"} disabled={pending || (!enabled && !!warning)}
               aria-describedby={warning ? "daily-setup" : undefined}
               onClick={() => send(enabled ? "disable" : "enable")}>
               {enabled ? "Turn off" : "Turn on daily rehearsals"}
-            </button>
+            </button>}
           </div>
         </div>
+        {trialDates ? (
+          <div className="grid gap-1">
+            <p className="font-medium">Seven mornings · {trialDates} · New York</p>
+            {ended ? <p className="text-soft">Trial closed. Choose Start fresh below before scheduling ordinary rehearsals.</p>
+              : <p className="text-soft">Scheduled readings only · Up to 4¢ per morning and 28¢ total.</p>}
+          </div>
+        ) : !manual && (
+          <p className="text-warn">Trial dates unavailable. Refresh status to check which controls apply.</p>
+        )}
+        <p className="text-soft" role="status">Scheduled character readings · {data.readingStatus}</p>
         {warning ? (
           <div className="grid gap-2">
             <p id="daily-setup" className="text-warn" role="status">{warning}</p>
@@ -100,10 +112,10 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
           </div>
         ) : (
           <p className="help">Studio prepares one private day each morning and carries each character’s lessons into the next run.
-            The film stays on its open day. Nothing is approved. Only scheduled runs can request paid readings,
-            with separate authorization for this schedule and a daily allowance. Manual runs use built-in readings.</p>
+            The film stays on its open day. Nothing is approved.
+            {manual && " Only scheduled runs can request paid readings, with separate authorization for this schedule and a daily allowance. Manual runs use built-in readings."}</p>
         )}
-        {enabled && opening && next && !active && (
+        {manual && enabled && opening && next && !active && (
           <p className="help">Next private day · {next}. {next < opening + DAYS
             ? "Add an event below for that day to include it. Earlier days stay as recorded."
             : "This is beyond the event picker’s 30-day window. You can keep rehearsing or start fresh from the film’s open day."}</p>
@@ -130,9 +142,9 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
             <LessonSummary {...recap} />
           </div>
         )}
-        {history.length > 0 && (
+        {(history.length > 0 || ended) && (
           <div className="grid gap-2 border-t border-line pt-2">
-            <details>
+            {history.length > 0 && <details>
               <summary className="cursor-pointer">Recent run history ({history.length})</summary>
               <ul className="mt-2 divide-y divide-line">
                 {history.map(run => (
@@ -143,8 +155,8 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
                   </li>
                 ))}
               </ul>
-            </details>
-            {latest && (confirmation === version ? (
+            </details>}
+            {((manual && latest) || ended) && (confirmation === version ? (
               <div className="grid gap-2">
                 <p>Start again from the film’s open day? The next run will skip all prior rehearsal lessons.
                   You can still watch earlier runs.</p>

@@ -105,3 +105,23 @@ test("A new meeting keeps the played action, original plan and current question 
   const unchanged = morningBrief(seed, run, 2).changes.find(change => change.name === "Ari");
   assert.deepEqual(unchanged?.lines, [side.action, row.task]);
 });
+
+test("Watch counts the whole day, including built-in pairs beside a model pair, even with unchanged views", () => {
+  const run = history();
+  const pair = structuredClone(scene);
+  pair.perspective!.kind = "home";
+  pair.left = "Cy";
+  pair.perspective!.sides[0].actor = "Cy";
+  pair.perspective!.sides[1].partner = "Cy";
+  delete pair.perspective!.sides[0].proposal;
+  run.scenes[0].perspective!.sides[1].proposal = proposal;
+  run.scenes.push(pair);
+  const html = renderToStaticMarkup(createElement(Watch, {
+    seed, path: run, baseline: run, initialDay: 1, readingIssues: { 1: ["daily_exhausted"] },
+  }));
+  assert.match(html, /Character readings · Mixed · 2 model, 2 built-in · Daily allowance used up/);
+  assert.equal(html.match(/Built-in reading/g)?.length, 2);
+  for (const side of pair.perspective!.sides) side.before = side.after;
+  assert.match(render(run), /Mixed · 2 model, 2 built-in · Reason not recorded/);
+  assert.doesNotMatch(render(run, 2), /Mixed|daily_exhausted|Daily allowance/);
+});

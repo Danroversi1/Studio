@@ -1,4 +1,5 @@
 import { encounterReadings, interpretToday, type PendingReading } from "./encounter-readings";
+import type { ReadingHistory, ReadingIssue } from "./reading-status";
 import type { EncounterReader } from "./reading-types";
 import { isDeepStrictEqual } from "node:util";
 import { enact } from "./aftermath";
@@ -29,6 +30,7 @@ export type DailyResult = {
   appliedHere: string[];
   seed: Seed;
   run: Run;
+  readingIssues?: ReadingHistory;
   summary: { actions: string[]; carried: string[]; learned: string[]; morning?: Morning; note?: string };
 };
 
@@ -82,11 +84,11 @@ function todayOnly(fresh: Seed) {
     });
 }
 
-function recap(seed: Seed, run: Run, day: number, note?: string, previousDate?: string): DailyResult["summary"] {
+function recap(seed: Seed, run: Run, day: number, issues: ReadingIssue[], note?: string, previousDate?: string) {
   const current = watchTimeline(seed, run, run).find(d => d.day === day);
   const actions = (current?.rows ?? []).map(row =>
     row.action.startsWith(row.name + " ") ? row.action : row.name + " · " + row.action);
-  return { actions, morning: morningBrief(seed, run, day, previousDate), ...lessonTrail(seed, run, day), ...(note && { note }) };
+  return { actions, morning: morningBrief(seed, run, day, previousDate, issues), ...lessonTrail(seed, run, day), ...(note && { note }) };
 }
 
 // Replay only the elapsed prefix of this one private history. This reconstructs
@@ -121,17 +123,25 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
   const skipped = saved.beats.some(b => b.day <= slot.day && !appliedHere.includes(b.id));
   const note = [reset, skipped && "Some events were added after their day or are no longer playable. Review them in the 30-day rehearsal."]
     .filter(Boolean).join(" ");
-  const finish = (): DailyResult => ({
-    v: 1, project: slot.project, generation: slot.generation, id: slot.id,
-    day: slot.day, opening: slot.opening, runDate: slot.run_date,
-    appliedHere, seed, run, summary: recap(seed, run, slot.day, note, parent?.runDate),
-  });
+  const finish = (issues: ReadingIssue[]): DailyResult => {
+    const summary = recap(seed, run, slot.day, issues, note, parent?.runDate);
+    // Keep fallback codes outside the simulated history. Watch can step back
+    // through this chain without applying today's settings to a previous day.
+    const readingIssues = { ...(prior && parent?.readingIssues) };
+    const status = summary.morning.characterReadings;
+    if (status.builtIn) readingIssues[slot.day] = status.reasons;
+    return {
+      v: 1, project: slot.project, generation: slot.generation, id: slot.id,
+      day: slot.day, opening: slot.opening, runDate: slot.run_date,
+      appliedHere, seed, run, summary, ...(Object.keys(readingIssues).length && { readingIssues }),
+    };
+  };
   return { pending, finish };
 }
 
 // The manual path can replay saved decisions but never requests a reading.
 export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyResult | null): DailyResult {
-  return prepareDay(slot, fresh, saved, parent).finish();
+  return prepareDay(slot, fresh, saved, parent).finish(["manual"]);
 }
 
 // The scheduled path observes today's actual meetings after the deterministic
@@ -139,6 +149,5 @@ export function rehearseDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: 
 export async function rehearseWithReadings(slot: Slot, fresh: Seed, saved: SavedBeats,
   parent: DailyResult | null, reader: EncounterReader): Promise<DailyResult> {
   const { pending, finish } = prepareDay(slot, fresh, saved, parent);
-  await interpretToday(pending, reader);
-  return finish();
+  return finish(await interpretToday(pending, reader));
 }

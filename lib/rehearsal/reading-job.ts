@@ -4,6 +4,7 @@ import { allowedMoves } from "../characters/reasoning-pairs";
 import { signals, type Proposal } from "../characters/reasoning-types";
 import { checkContent } from "../characters/rule-review";
 import type { Slot } from "./daily";
+import { denialIssue, type ReadingIssue } from "./reading-status";
 import type { EncounterObservation, EncounterReader } from "./reading-types";
 
 type Services = Parameters<typeof runJudgment>[1];
@@ -14,6 +15,7 @@ type Reservation = {
 type Access = { uid: string; rules: string[]; knows: string; suspects: string };
 type ReaderAPI = {
   reserve: (args: Reservation, signal: AbortSignal) => Promise<Access | null>;
+  denial?: (signal: AbortSignal) => Promise<unknown>;
   generate: (job: Judgment<Proposal>, json: string, signal: AbortSignal) => ReturnType<Services["generate"]>;
   bill: (receipt: Parameters<Services["bill"]>[0], signal: AbortSignal) => Promise<void>;
 };
@@ -37,33 +39,59 @@ export function encounterReader(slot: Slot, lease: string, api: ReaderAPI, now =
   const seen = new Set<string>();
   let stopped = false;
   let tail = Promise.resolve();
+  let denial: ReadingIssue | undefined;
 
-  async function read(input: EncounterObservation): Promise<Proposal | null> {
-    if (stopped || !lease || !eligible(slot, input) || end - now() < 5_000) return null;
+  async function read(input: EncounterObservation, diagnose: boolean): Promise<Proposal | ReadingIssue> {
+    if (stopped) return "receipt";
+    if (!lease || !eligible(slot, input)) return "ineligible";
+    if (end - now() < 5_000) return "timeout";
     const { self, kind, revision, partner, partnerRevision } = input;
     const key = JSON.stringify([kind, self.id]);
-    if (seen.has(key)) return null;
+    if (seen.has(key)) return "ineligible";
     seen.add(key);
 
     // No character text crosses the service boundary unless this exact
     // observer and approved pair have won a unique, funded reservation.
-    const permit = await api.reserve({
-      p_run: slot.id, p_lease: lease, p_kind: kind, p_revision: revision,
-      p_actor: self.id, p_partner: partner, p_actor_revision: self.revision, p_partner_revision: partnerRevision,
-    }, AbortSignal.timeout(2_000));
-    if (!permit || typeof permit.uid !== "string" || !permit.uid.trim()) return null;
+    const signal = AbortSignal.timeout(2_000);
+    let permit: Access | null;
+    try {
+      permit = await api.reserve({
+        p_run: slot.id, p_lease: lease, p_kind: kind, p_revision: revision,
+        p_actor: self.id, p_partner: partner, p_actor_revision: self.revision, p_partner_revision: partnerRevision,
+      }, signal);
+    } catch {
+      return signal.aborted ? "timeout" : "unavailable";
+    }
+    if (permit === null) {
+      // At most one short status read per lease, only after a confirmed refusal.
+      // This is a schedule-level hint, never a substitute for a reservation.
+      if (diagnose && api.denial && !denial && end - now() > 1_000) {
+        try {
+          denial = denialIssue(await api.denial(AbortSignal.timeout(1_000)));
+        } catch {
+          denial = "denied";
+        }
+      }
+      return denial ?? "denied";
+    }
+    if (!permit || typeof permit.uid !== "string" || !permit.uid.trim()) return "ineligible";
     const { uid, rules, knows, suspects } = permit;
     const knowledge = { knows, suspects, conceals: "", misbeliefs: "", unknown: "" };
-    if (checkContent({ rules, knowledge, moves: {} })) return null;
+    if (checkContent({ rules, knowledge, moves: {} })) return "ineligible";
     const job = observerJudgment(slot.project, slot.day, { ...input, self: { ...self, rules, knowledge } });
+    let request: AbortSignal | undefined;
+    let received = false;
     return runJudgment(job, {
       // The worker has no browser session. The RPC already checked the
       // director, clock, job, revisions and both budgets under lock.
       session: async () => ({ uid, director: true, available: true, openDay: slot.day }),
       reserveReading: async () => end - now() > 2_000,
-      generate: json => {
+      generate: async json => {
         const ms = Math.max(1, Math.floor(Math.min(6_000, end - now() - 2_000)));
-        return api.generate(job, json, AbortSignal.timeout(ms));
+        request = AbortSignal.timeout(ms);
+        const reply = await api.generate(job, json, request);
+        received = true;
+        return reply;
       },
       async bill(receipt) {
         try {
@@ -73,11 +101,21 @@ export function encounterReader(slot: Slot, lease: string, api: ReaderAPI, now =
           throw Error("Rehearsal receipt unavailable");
         }
       },
+    }).catch((): ReadingIssue => {
+      if (stopped) return "receipt";
+      if (received) return "invalid";
+      if (request?.aborted || (!request && end - now() <= 2_000)) return "timeout";
+      return "unavailable";
     });
   }
 
-  return input => {
-    const result = tail.then(() => read(input)).catch(() => null);
+  return (input, fallback) => {
+    const result = tail.then(async () => {
+      const outcome = await read(input, !!fallback).catch(() => "unavailable" as const);
+      if (typeof outcome !== "string") return outcome;
+      fallback?.(outcome);
+      return null;
+    }).catch(() => null);
     tail = result.then(() => undefined);
     return result;
   };

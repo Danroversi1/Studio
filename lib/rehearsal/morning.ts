@@ -1,3 +1,4 @@
+import { dayReadings, type ReadingIssue } from "./reading-status";
 import { actions } from "./drama";
 import { READINGS, type DirectorBeat } from "./director-beats";
 import { storyChoices } from "./choices";
@@ -67,7 +68,8 @@ export function morningPath(seed: Seed, run: Run, day: number): Path | undefined
 }
 
 // The brief is a projection for the director. No line here feeds the engine.
-export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: string) {
+export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: string,
+  issues?: ReadingIssue[]) {
   const names = new Map(seed.actors.map(a => [a.id, a.name]));
   const name = (id: string) => names.get(id) ?? "Unknown character";
   const today = run.steps.filter(s => s.day === day);
@@ -119,8 +121,12 @@ export function morningBrief(seed: Seed, run: Run, day: number, previousDate?: s
   const prompt = morningPath(seed, run, day);
   return {
     opening: !yesterday.size, previousDate: yesterday.size ? previousDate : undefined,
+    characterReadings: dayReadings(seed, run, day, issues),
     events, changes, question: prompt?.question ?? "What would break the silence for this cast?",
   };
 }
 
-export type Morning = ReturnType<typeof morningBrief>;
+// Earlier snapshots have no source counts. Keep them readable without querying
+// the current schedule for an explanation of an earlier result.
+type Brief = ReturnType<typeof morningBrief>;
+export type Morning = Omit<Brief, "characterReadings"> & { characterReadings?: Brief["characterReadings"] };
