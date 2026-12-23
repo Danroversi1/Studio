@@ -1,0 +1,86 @@
+{
+  "fixture": "learning-emergence-v1",
+  "fingerprint": "f17ef165cc9a77ca0e950b23044b64a1cc981495f8b2e6ba4ae937224eb5e2fe",
+  "mode": "control-only",
+  "calendars": 10,
+  "paths": 1,
+  "grossExchange": {
+    "total": 0,
+    "conflicts": 0,
+    "ties": 0,
+    "under25": 0,
+    "under40": 0,
+    "under60": 0,
+    "seeds": {
+      "under25": 0,
+      "under40": 0,
+      "under60": 0
+    }
+  },
+  "grossInitiative": {
+    "total": 300,
+    "conflicts": 0,
+    "ties": 0,
+    "under25": 280,
+    "under40": 300,
+    "under60": 300,
+    "seeds": {
+      "under25": 10,
+      "under40": 10,
+      "under60": 10
+    }
+  },
+  "exchange": {
+    "total": 0,
+    "conflicts": 0,
+    "ties": 0,
+    "under25": 0,
+    "under40": 0,
+    "under60": 0,
+    "seeds": {
+      "under25": 0,
+      "under40": 0,
+      "under60": 0
+    }
+  },
+  "initiative": {
+    "total": 0,
+    "conflicts": 0,
+    "ties": 0,
+    "under25": 0,
+    "under40": 0,
+    "under60": 0,
+    "seeds": {
+      "under25": 0,
+      "under40": 0,
+      "under60": 0
+    }
+  },
+  "eligible": false,
+  "controls": "7046492092621285ba0fdedd78bb368e7967be05b006a18e6e7c6cf7bca2bab7",
+  "eachOfTen": {
+    "verificationGoals": 1,
+    "priorityActors": 1,
+    "askingActors": 2,
+    "respondersWithPriorities": 1,
+    "meetings": 2,
+    "requests": 0,
+    "receipts": 0,
+    "exchange": {
+      "total": 0,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 0,
+      "under40": 0,
+      "under60": 0
+    },
+    "initiative": {
+      "total": 0,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 0,
+      "under40": 0,
+      "under60": 0
+    }
+  }
+}

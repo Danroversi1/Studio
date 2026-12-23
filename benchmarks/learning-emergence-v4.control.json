@@ -1,0 +1,149 @@
+{
+  "fixture": "learning-emergence-v4",
+  "mode": "control-only",
+  "calendars": 8,
+  "histories": 8,
+  "datedThreads": 4,
+  "sequences": 3,
+  "starts": {
+    "gross": {
+      "total": 64,
+      "conflicts": 0,
+      "ties": 16,
+      "under25": 16,
+      "under40": 48,
+      "under60": 48
+    },
+    "cold": 16,
+    "supported": {
+      "total": 24,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 8,
+      "under40": 24,
+      "under60": 24
+    },
+    "minPositiveSupported": 0.16666666666666666
+  },
+  "answers": {
+    "gross": {
+      "total": 52,
+      "conflicts": 0,
+      "ties": 12,
+      "under25": 8,
+      "under40": 40,
+      "under60": 40
+    },
+    "cold": 12,
+    "supported": {
+      "total": 16,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 0,
+      "under40": 16,
+      "under60": 16
+    },
+    "minPositiveSupported": 0.2857142857142857
+  },
+  "rows": [
+    {
+      "report": 0,
+      "research": 0,
+      "home": 0,
+      "group": 1,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 0,
+      "research": 0,
+      "home": 1,
+      "group": 2,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 0,
+      "research": 1,
+      "home": 0,
+      "group": 3,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 0,
+      "research": 1,
+      "home": 1,
+      "group": 4,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 1,
+      "research": 0,
+      "home": 0,
+      "group": 1,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 1,
+      "research": 0,
+      "home": 1,
+      "group": 2,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 1,
+      "research": 1,
+      "home": 0,
+      "group": 3,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    },
+    {
+      "report": 1,
+      "research": 1,
+      "home": 1,
+      "group": 4,
+      "total": 5,
+      "conflicts": 0,
+      "ties": 0,
+      "under25": 1,
+      "under40": 5,
+      "under60": 5
+    }
+  ],
+  "eligible": true,
+  "v3Controls": "c29e10ec8f3f0cc529a51d298f51c92d10721ead9ad3cf8dfc1cd0e68dbacc0f",
+  "controls": "f5ac4ad47311ca84b560e915b3093d864901558b64cd359efee53c4f072495a5"
+}

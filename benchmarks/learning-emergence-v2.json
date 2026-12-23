@@ -1,0 +1,56 @@
+{
+  "fixture": "learning-emergence-v2",
+  "opening": "f17ef165cc9a77ca0e950b23044b64a1cc981495f8b2e6ba4ae937224eb5e2fe",
+  "source": "e10fcebd8a34ea0c5290894dc2ff36c24025fd8e4f44a88a6ed0740b01833639",
+  "calendars": [
+    {
+      "report": 0,
+      "research": 0,
+      "home": 0,
+      "sha256": "77d96ce0df817323ca6ab6a2805a8d597b2a374e1ca7a85e787443f73c7e2fb0"
+    },
+    {
+      "report": 0,
+      "research": 0,
+      "home": 1,
+      "sha256": "6f852d416702f6f8b22f00ee276f701f5177d8778d20732e12435cdf82546181"
+    },
+    {
+      "report": 0,
+      "research": 1,
+      "home": 0,
+      "sha256": "4ba40e0ce23e1788551f76afd90ea6acf5e8b74a22aaffed8c545dcf80d9779c"
+    },
+    {
+      "report": 0,
+      "research": 1,
+      "home": 1,
+      "sha256": "773e4aeac10b66c955339c03f9f7b09b2edc103c156138f2ef6ed27a880ddbdf"
+    },
+    {
+      "report": 1,
+      "research": 0,
+      "home": 0,
+      "sha256": "5d2da83b95fe15f0897a02579017e7182cc23388fc044de4d3fe4cce6a9a1bd6"
+    },
+    {
+      "report": 1,
+      "research": 0,
+      "home": 1,
+      "sha256": "0c88641136684a87a7a04f952e1aa70a432cc30455a0a9a03c7ae36bce542066"
+    },
+    {
+      "report": 1,
+      "research": 1,
+      "home": 0,
+      "sha256": "83dbbf4bb7fa3791c3984694033297b255ab39657017dbfe54bc6722b68c7044"
+    },
+    {
+      "report": 1,
+      "research": 1,
+      "home": 1,
+      "sha256": "f99b4a371948127aa2d3300273cfb4c460a40f76b01ec0a4c3325d0506a7d14a"
+    }
+  ],
+  "sha256": "9df719a00f017d55d86438986f7af5ec1322673c862374bf921d8b54ce070306"
+}

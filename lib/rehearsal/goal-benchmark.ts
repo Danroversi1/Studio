@@ -69,35 +69,130 @@ function trace(seed: Seed, on: Arm, off: Arm, move: Picked, base: Picked, isolat
   };
 }
 
-// Report the first changed priority separately. An initiative, even with an
-// observed cost, cannot qualify as a performed dispatch or response in v1.
-function initiative(seed: Seed, on: Arm, off: Arm) {
+// Control-only upper bounds. Do not call the judge or infer an award from
+// the reply. A prior observation only establishes an opportunity to learn.
+type Gap = { actor: string; day: number; raw: number; effective: number };
+type Scores = Record<string, number>;
+
+function margin(scores: Scores, winner: string) {
+  return scores[winner] - Math.max(...Object.entries(scores).filter(([id]) => id !== winner).map(([, n]) => n));
+}
+
+// A small lead over an unrelated runner-up can be misleading if only a
+// lower-ranked action has evidence. Compare with the same eligible rival in
+// both rankings. Preserve ties and negative raw leads as distinct exclusions.
+export function supportedGap(raw: Scores, effective: Scores, selected: string, supported: Set<string>) {
+  const rivals = Object.keys(raw).filter(id => id !== selected && Object.hasOwn(effective, id) &&
+    (supported.has(selected) || supported.has(id)));
+  if (!rivals.length) return;
+  const first = margin(raw, selected), ranked = margin(effective, selected);
+  if (Math.min(first, ranked) <= 1e-8) return { raw: first, effective: ranked };
+  return rivals.map(id => ({ raw: raw[selected] - raw[id], effective: effective[selected] - effective[id] }))
+    .sort((a, b) => Math.max(a.raw, a.effective) - Math.max(b.raw, b.effective))[0];
+}
+
+export function scanGoalControl(seed: Seed) {
+  const off = replay(seed, false);
+  if (off.credits.some(c => c.applied !== "off" || c.delta || c.confidence || c.progress))
+    throw Error("The control must not rate any evidence");
+  const exchange: Gap[] = [], initiative: Gap[] = [], grossExchange: Gap[] = [], grossInitiative: Gap[] = [];
+  for (const m of off.moves.values()) {
+    const { actor, day, situation, before, explore } = m.choice;
+    if (explore || m.lapse || Object.keys(before).length < 2) continue;
+    grossExchange.push({ actor, day, raw: lead(before, m.action), effective: lead(m.ranked, m.action) });
+    const actions = off.credits.filter(c => c.actor === actor && c.concern === situation && c.day < day &&
+      (c.route === m.route || (c.route === "request" && m.route !== "reader"))).map(c => c.action);
+    const gap = supportedGap(before, m.ranked, m.action, new Set(actions));
+    if (gap) exchange.push({ actor, day, ...gap });
+  }
+  for (const { actor, day, prior, selected } of off.agenda) {
+    if (Object.keys(prior).length < 2) continue;
+    const top = margin(prior, selected) / 100;
+    grossInitiative.push({ actor, day, raw: top, effective: top });
+    const concerns = off.credits.filter(c => c.route === "meeting" && c.actor === actor && c.day < day &&
+      !seed.intentPolicy?.moves.some(m => m.actor === actor && m.concern === c.concern && m.tactic === "pause") &&
+      seed.relationships?.frames.some(f => f.other === actor && f.hub === c.partner && f.concern === c.concern))
+      .map(c => c.concern);
+    const gap = supportedGap(prior, prior, selected, new Set(concerns));
+    if (gap) initiative.push({ actor, day, raw: gap.raw / 100, effective: gap.effective / 100 });
+  }
+  const footprint = digest([off.path.steps.map(s => [s.actor, s.day, s.goal?.concern, s.goal?.tactic,
+      s.dispatch?.kind, s.answer?.kind, s.nextMove?.text, s.labReplies, s.observations]),
+    off.path.scenes.map(s => [s.day, s.left, s.right, s.perspective?.sides.map(x => x.action)])]);
+  const verifyAttempts = off.path.steps.filter(s => s.cue?.angle && s.cue.type === "Report" &&
+    s.goal?.tactic === "verify" && s.goal.concern === s.cue.concern);
+  return { exchange, initiative, grossExchange, grossInitiative, footprint,
+    verificationGoals: verifyAttempts.length,
+    priorityActors: new Set(grossInitiative.map(x => x.actor)).size,
+    askingActors: new Set(off.credits.filter(c => c.route === "meeting").map(c => c.actor)).size,
+    respondersWithPriorities: new Set(off.credits.filter(c => c.route === "meeting" &&
+      grossInitiative.some(a => a.actor === c.partner && a.day > c.day)).map(c => c.partner)).size,
+    meetings: off.credits.filter(c => c.route === "meeting").length,
+    observedReceipts: off.credits.filter(c => c.route !== "meeting").length,
+    witnessedRequests: off.requests.length };
+}
+
+// Stay on the initiating actor's actual relationship. Never credit an
+// unrelated evening, a priority by itself or a private interpretation.
+function meetings(arm: Arm, source: Credit) {
+  const dates = new Map<number, string[]>();
+  for (const c of arm.credits) {
+    if (c.route !== "meeting" || c.actor !== source.actor || c.concern !== source.concern ||
+        !c.partner || c.partner !== source.partner || c.family !== source.family) continue;
+    const kind = c.family === "plan" ? "home" : "research";
+    if (!arm.path.scenes.some(s => s.day === c.day && s.left === c.actor && s.right === c.partner &&
+        s.perspective?.kind === kind)) throw Error("Missing initiative scene");
+    // Home uses the public acts collected by the original benchmark. For
+    // research only the observable answer (a test or deferral) is compared.
+    const acts = kind === "home" ? arm.evenings.get(c.day) : [c.actor, c.partner, c.signal];
+    if (!acts || acts[0] !== c.actor || acts[1] !== c.partner || dates.has(c.day))
+      throw Error("Missing or ambiguous initiative witnesses");
+    dates.set(c.day, acts);
+  }
+  return dates;
+}
+
+function initiatives(seed: Seed, on: Arm, off: Arm) {
+  const results = [];
   for (const p of on.agenda) {
     const { actor, day } = p;
     const at = (a: Arm) => a.agenda.find(q => q.actor === actor && q.day === day);
+    const goal = (arm: Arm) => arm.path.steps.find(s => s.actor === actor && s.day === day)?.goal?.concern;
     const base = at(off);
-    if (!base || !same(base.prior, p.prior) || base.selected === p.selected || !p.lessons.length) continue;
+    if (!base || !same(base.prior, p.prior) || base.selected === p.selected || !p.lessons.length ||
+        goal(on) !== p.selected || goal(off) !== base.selected) continue;
+    const restoresPriority = (arm: Arm) => same(at(arm)?.prior, p.prior) && at(arm)?.selected === base.selected &&
+      goal(arm) === base.selected && same(prior(on, day), prior(arm, day));
     const isolated = replay(seed, true, { ignoreInitiativeAt: { actor, day } });
-    if (at(isolated)?.selected !== base.selected) continue;
+    if (!restoresPriority(isolated)) continue;
     for (const observation of p.lessons) {
-      const credit = on.credits.find(c => c.observation === observation)!;
+      const credit = on.credits.find(c => c.observation === observation);
+      if (!credit || credit.route !== "meeting" || !credit.delta || credit.day >= day || credit.actor !== actor ||
+          ![p.selected, base.selected].includes(credit.concern) ||
+          !same(isolated.credits.find(c => c.observation === observation), credit)) continue;
       const minus = replay(seed, true, { omitLesson: observation });
-      if (!same(at(minus)?.prior, p.prior) || at(minus)?.selected !== base.selected ||
-          !same(minus.credits.find(c => c.observation === observation), { ...credit, delta: 0, applied: "omitted" }) ||
-          !same(prior(on, day), prior(minus, day))) continue;
-      const dates = differentEvenings(on.evenings, off.evenings, day - 1, isolated.evenings, minus.evenings);
+      if (!restoresPriority(minus) ||
+          !same(minus.credits.find(c => c.observation === observation), { ...credit, delta: 0, applied: "omitted" })) continue;
+      // Agenda selection precedes today's encounters. By contrast, the
+      // original exchange score still requires an evening strictly later.
+      const dates = differentEvenings(meetings(on, credit), meetings(off, credit), day - 1,
+        meetings(isolated, credit), meetings(minus, credit));
+      if (!dates.length) continue;
       const offer = (arm: Arm) => arm.credits.find(c => c.actor === actor && c.concern === credit.concern &&
         c.partner === credit.partner && c.day >= day && c.signal === "time-offered")?.day;
       const offerOn = offer(on), offerOff = offer(off);
       const timing = !offerOn || !offerOff || offer(isolated) !== offerOff || offer(minus) !== offerOff
         ? "unknown" : offerOn > offerOff ? "later" : offerOn < offerOff ? "earlier" : "unchanged";
-      return { actor, day, observation, from: base.selected, to: p.selected, prior: p.prior, adjusted: p.adjusted,
-        gap: p.prior[base.selected] - p.prior[p.selected], dates, offerOn, offerOff, timing };
+      const gap = margin(p.prior, base.selected), learnedGap = margin(p.adjusted, p.selected);
+      const strict = Math.min(gap, learnedGap) > 1e-8;
+      results.push({ actor, day, observation, from: base.selected, to: p.selected, prior: p.prior,
+        adjusted: p.adjusted, gap, learnedGap, strict, dates, offerOn, offerOff, timing });
     }
   }
+  return results;
 }
 
-function measure(seed: Seed) {
+export function measureGoals(seed: Seed) {
   const on = replay(seed, true), off = replay(seed, false);
   if (!same(off.path, play(seed, false).path)) throw Error("The learning-off control changed");
   const candidates = [...off.moves.values()].flatMap(m => {
@@ -139,8 +234,10 @@ function measure(seed: Seed) {
   const uncovered = [...on.moves.values()].flatMap(m => m.kind === "nextMove" ||
     credits.some(c => c.decision === m.choice.id) ? [] :
     [{ actor: m.choice.actor, day: m.choice.day, act: m.act.verb, reason: "No linked observation by day 30." }]);
+  const decisions = initiatives(seed, on, off);
   return { seed: seed.anchor, input: digest(seed), matchedPicks, candidates, credits, uncovered, traces, silentChecks,
-    initiative: initiative(seed, on, off),
+    initiative: decisions[0], initiatives: decisions, initiativePassed: decisions.length > 0,
+    initiativeStrict: decisions.some(d => d.strict),
     changes: changed.map(day => ({ day, on: on.evenings.get(day) ?? null, off: off.evenings.get(day) ?? null })),
     original: traces.some(t => t.evenings.length > 0),
     passed: traces.some(t => t.gap.strict && t.evenings.length > 0) };
@@ -149,8 +246,11 @@ function measure(seed: Seed) {
 export function goalBenchmark() {
   const worlds = calendars.map(learningFixture);
   if (worlds.length !== 10 || digest(worlds) !== frozen) throw Error("Expected the original learning-v1 worlds");
-  const rows = worlds.map(measure);
+  const rows = worlds.map(measureGoals);
   const passing = rows.filter(r => r.passed).length;
   return { fixture: "learning-v1", fingerprint: frozen, judge: version, rows, required,
+    initiativePassing: rows.filter(r => r.initiativePassed).length,
+    initiativeStrict: rows.filter(r => r.initiativeStrict).length,
+    initiativePatterns: new Set(rows.flatMap(r => r.initiatives.map(t => digest(t)))).size,
     original: rows.filter(r => r.original).length, passing, passed: passing >= required };
 }
