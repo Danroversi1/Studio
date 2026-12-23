@@ -48,7 +48,10 @@ test("The latest approved change shapes a draft without copying source text or r
   assert.notEqual(before.interpretation, after.interpretation);
   assert.equal(after.partner, "b");
   assert.equal(after.expectation, "ask for evidence");
-  assert.equal(draft([{ ...root, kind: "Aspiration" }])[0].expectation, "press for a decision");
+  assert.equal(draft([{ ...root, kind: "Aspiration" }])[0].expectation, "ask for evidence");
+  const [peer] = draft([{ ...root, settle_when: "Name a test that could disprove this." }]);
+  assert.equal(peer.expectation, null);
+  assert.equal(peer.partner, null);
   assert.deepEqual(draft([root, { ...latest, withdrawn_at: "now" }]), [before]);
   assert.deepEqual(desk.rows, []);
 });

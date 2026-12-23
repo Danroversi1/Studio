@@ -5,6 +5,7 @@ import { readPerspectives } from "@/lib/characters/perspective-data";
 import { perspectivesAt, predictions, startingMemory } from "@/lib/characters/perspectives";
 import { realDateOf } from "@/lib/knowledge/timeline";
 import type { ReportPair } from "@/lib/rehearsal/judge-batches";
+import { openingPolicy, type MoveRow } from "@/lib/rehearsal/opening-moves";
 import { makeSeed, type Raw } from "@/lib/rehearsal/sources";
 import type { supabaseService } from "@/lib/supabase/server";
 import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
@@ -57,7 +58,7 @@ export async function readSeed(
   const startDay = scheduled ? options.prior?.start ?? cursor : day;
   const today = scheduled ? options.today : new Date().toISOString().slice(0, 10);
   const ids = new Set(cast.filter((p) => p.mood).map((p) => p.id));
-  const [settings, profiles, priorities, rules, readings] = await Promise.all([
+  const [settings, profiles, priorities, rules, readings, directions] = await Promise.all([
     db.from("bubble_settings").select("society_regions").eq("project_id", project).maybeSingle(),
     pages<Temperament>((from, to) =>
       db
@@ -94,11 +95,18 @@ export async function readSeed(
         .range(from, to),
     ),
     readPerspectives(db, project, day).catch(() => null),
+    // Only permission-checked choices are loaded. Private rules and knowledge
+    // never enter the replay, another character's context or the saved seed.
+    db.from("approved_character_moves").select("project_id,character_id,day,moves")
+      .eq("project_id", project).eq("day", day).limit(1000),
   ]);
 
   // A partial interactive review can warn its director. A scheduled job must
   // never commit lessons from failed reads. A held migration returns undefined.
   if (scheduled && (settings.error || readings === null)) throw Error("Incomplete rehearsal inputs");
+  const unavailable = directions.error && ["42P01", "PGRST205"].includes(directions.error.code);
+  if (!unavailable && (directions.error || !directions.data || directions.data.length >= 1000))
+    throw Error("Incomplete opening moves");
   const configured: string[] = settings.error ? [] : (settings.data?.society_regions ?? ["US", "EU"]);
   const regions = (["US", "EU"] as Region[]).filter((r) => configured.includes(r));
   const scored = new Set(changes.filter((c) => c.day === day).map((c) => c.character_id));
@@ -247,6 +255,7 @@ export async function readSeed(
   );
   return {
     ...seed,
+    intentPolicy: openingPolicy(project, day, seed.actors, (directions.data ?? []) as MoveRow[]),
     emotionalFeedback: true,
     relationshipLearning: true,
     interpretSilence: true,

@@ -1,3 +1,4 @@
+import { directed } from "./opening-moves";
 import { stage } from "./drama";
 import { createMind, observe, predict, type Mind } from "./mind";
 import { createMemory, remember, type Memory } from "./memory";
@@ -51,6 +52,7 @@ function advance(
   trial?: Experiment,
   mail?: Incoming[],
   director?: DirectorBeat,
+  policy?: Seed["intentPolicy"],
 ): Step {
   const busy = day === start && a.scored;
   const active = a.concerns
@@ -147,7 +149,7 @@ function advance(
   if (cue && !scored) response += " The source affects attention only.";
   if (letter) response += " A private comparison brought an earlier report back to mind.";
   const crossing = before < a.threshold && s.stress >= a.threshold;
-  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link);
+  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link, policy);
   if (letter && goal?.concern === letter.concern && turn?.kind === "redirect") {
     turn.why = "A message about this concern arrived as it took priority.";
   }
@@ -244,6 +246,7 @@ export function run(
         trials.get(a.id),
         flow?.mail(a.id, day),
         beats.find(b => b.day === day && b.actors.includes(a.id)),
+        seed.intentPolicy,
       ),
     );
     result.steps.push(...steps);
@@ -257,6 +260,9 @@ export function run(
           x = l.goal,
           y = r.goal;
         if (!x || !y) continue;
+        // Seeing the same report cannot redirect a personal request to a bystander.
+        if (seed.intentPolicy && ((directed(x.tactic) && !x.partners.includes(b.id)) ||
+            (directed(y.tactic) && !y.partners.includes(a.id)))) continue;
         // A protagonist can receive yesterday's item a day later. Only
         // consider exact versions each side independently encountered.
         const joint: [Cue, Cue] | undefined =

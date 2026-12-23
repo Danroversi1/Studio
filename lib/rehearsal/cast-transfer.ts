@@ -13,7 +13,9 @@ export type Draft = {
   habit?: { value: Habit; days: number[] };
 };
 
-const tactic: Record<Tactic, Action> = {
+// A personal commitment is not evidence of a choice in a research exchange.
+const tactic: Partial<Record<Tactic, Action>> = {
+  probe: "verify",
   pause: "wait", verify: "verify", consult: "verify", press: "confront",
 };
 const score = (value: number) => Number.isFinite(value) && value >= 0 && value <= 100;
@@ -44,9 +46,10 @@ export function castDrafts(seed: Seed, path: Run, through: number): Draft[] {
           r => r.observer === peer && r.target === actor && r.observed === goal.tactic,
         );
       });
-      if (!seen) continue;
+      const choice = tactic[goal.tactic];
+      if (!seen || !choice) continue;
       const days = byConcern.get(goal.concern) ?? new Map<number, Action>();
-      days.set(day, tactic[goal.tactic]);
+      days.set(day, choice);
       byConcern.set(goal.concern, days);
     }
     const leanings: Leaning[] = [];

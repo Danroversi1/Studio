@@ -4,6 +4,7 @@ import { currentSynopsis } from "@/lib/agents/current-story";
 import { loadTimeline, renderForCharacter } from "@/lib/knowledge/timeline-data";
 import { revalidatePath } from "next/cache";
 import { aiConfigured } from "@/lib/ai/configured";
+import { profileIntegrityError } from "@/lib/characters/integrity";
 import { friendlyError } from "@/lib/errors";
 import { runCharacterTalk } from "@/lib/agents/run-character-talk";
 import { PURPOSE_LABEL, type Purpose } from "@/lib/knowledge/eligibility";
@@ -15,6 +16,8 @@ const fail = (e: { code?: string; message?: string } | null): R => ({ ok: false,
 const touch = (projectId: string, entityId: string) => { revalidatePath(`/projects/${projectId}/items/${entityId}`); revalidatePath(`/projects/${projectId}/script`); };
 
 export async function saveCharacterProfile(input: { projectId: string; entityId: string; baseVersion: number | null; confirmed: Record<string, string> }): Promise<R> {
+  const problem = input.confirmed && profileIntegrityError(input.confirmed);
+  if (problem) return { ok: false, error: problem };
   const sb = await supabaseServer();
   const { data, error } = await sb.rpc("character_profile_save", { p_project: input.projectId, p_entity: input.entityId,
     p_base_version: input.baseVersion || null, p_confirmed: input.confirmed });
