@@ -15,6 +15,7 @@
     "benchmark:routes": "node --import tsx scripts/route-benchmark.ts",
     "benchmark:outcomes": "node --import tsx scripts/outcome-control.ts",
     "benchmark:dirichlet": "node --import tsx scripts/dirichlet-benchmark.ts",
+    "benchmark:exploration": "node --import tsx scripts/exploration-benchmark.ts",
     "benchmark:goals": "node --import tsx scripts/goal-benchmark.ts",
     "benchmark:learning": "node --import tsx scripts/learning-benchmark.ts",
     "test:unit": "tsx --test tests/unit/*.test.ts",
