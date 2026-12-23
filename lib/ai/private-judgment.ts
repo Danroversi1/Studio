@@ -29,6 +29,10 @@ export async function privateJudgment<T>(job: Judgment<T>): Promise<T> {
         openDay: (clock.data?.clock_day ?? 0) + 1,
       };
     },
+    async reserveReading() {
+      const { data, error } = await db.rpc("reserve_character_reasoning", { p_project: job.project, p_day: job.day });
+      return !error && data === true;
+    },
     async generate(json) {
       const out = await client.messages.create(
         {

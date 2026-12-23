@@ -4,7 +4,7 @@ export const judgmentModel = "claude-haiku-5-5";
 export type Judgment<T> = {
   project: string;
   day: number;
-  purpose: "voice" | "relevance" | "attribution";
+  purpose: "voice" | "relevance" | "attribution" | "character_reading";
   system: string;
   input: unknown;
   schema: Record<string, unknown>;
@@ -24,6 +24,7 @@ type Receipt = {
 };
 type Services = {
   session: () => Promise<Session>;
+  reserveReading?: () => Promise<boolean>;
   generate: (json: string) => Promise<{ text?: string; complete: boolean; usage: Usage }>;
   bill: (receipt: Receipt) => Promise<void>;
 };
@@ -45,6 +46,16 @@ export async function runJudgment<T>(job: Judgment<T>, api: Services): Promise<T
   const auth = await api.session();
   if (!auth.uid || !auth.director || auth.openDay !== job.day || !auth.available)
     throw Error("Recheck access, story day and film budget");
+  if (job.purpose === "character_reading") {
+    // A reading consumes one full cent of the independent request allowance.
+    // Bound text, schema and output before reserving. Recheck the allowance
+    // against Studio's price table if the shared model ever changes.
+    const bytes = Buffer.byteLength(data) + Buffer.byteLength(job.system) + Buffer.byteLength(JSON.stringify(job.schema));
+    if (bytes > 32000 || job.maxTokens > 800 ||
+        costUsd(judgmentModel, { input_tokens: 40000, output_tokens: 800 }) > 0.01 ||
+        !api.reserveReading || (await api.reserveReading()) !== true)
+      throw Error("Character reading unavailable");
+  }
   let usage: Usage = {};
   let success = false;
   try {
