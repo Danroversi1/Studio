@@ -1,4 +1,5 @@
 import type { ObserverInput, Proposal, ProposedMove, ReasoningPerson } from "../characters/reasoning-types";
+import type { ReadingIssue } from "./reading-status";
 import type { FrameKind } from "./frames";
 
 // Built from one encounter. Approved text can only be added inside the leased
@@ -8,6 +9,6 @@ export type EncounterObservation = Omit<ObserverInput, "self"> & {
   self: Pick<ReasoningPerson, "project" | "id" | "name" | "revision" | "stress">;
 };
 
-export type EncounterReader = (input: EncounterObservation) => Promise<Proposal | null>;
+export type EncounterReader = (input: EncounterObservation, fallback?: (reason: ReadingIssue) => void) => Promise<Proposal | null>;
 
 export type ReadingMove = { day: number; partner: string; move: ProposedMove };

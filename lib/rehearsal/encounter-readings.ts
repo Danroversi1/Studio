@@ -3,6 +3,7 @@ import { readProposal } from "../characters/reasoning";
 import { evidenceLabels, type EvidenceKey, type Outlook, type Proposal } from "../characters/reasoning-types";
 import type { PairPerspective, RelationshipFrame } from "./frames";
 import type { EncounterObservation, EncounterReader } from "./reading-types";
+import type { ReadingIssue } from "./reading-status";
 import type { Scene } from "./types";
 
 type PairScene = Scene & { perspective: PairPerspective };
@@ -80,12 +81,19 @@ export function encounterReadings(project: string, day: number, previous: Scene[
 }
 
 export async function interpretToday(pending: PendingReading[], read: EncounterReader) {
+  const issues = new Set<ReadingIssue>();
   for (const item of pending) {
     const replies: (Proposal | null)[] = [];
     for (const input of item.observations) {
-      try { replies.push(await read(input)); }
-      catch { replies.push(null); }
+      try { replies.push(await read(input, code => issues.add(code))); }
+      catch { issues.add("unavailable"); replies.push(null); }
     }
     apply(item, replies);
+    // Validation applies to this exact observer and act, even if a reader
+    // returned a proposal. Only an accepted side counts as a model reading.
+    item.scene.perspective.sides.forEach((side, i) => {
+      if (!side.proposal && replies[i]) issues.add("invalid");
+    });
   }
+  return [...issues];
 }

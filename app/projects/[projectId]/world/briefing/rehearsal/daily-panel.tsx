@@ -88,6 +88,7 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
             </button>
           </div>
         </div>
+        <p className="text-soft" role="status">Scheduled character readings · {data.readingStatus}</p>
         {warning ? (
           <div className="grid gap-2">
             <p id="daily-setup" className="text-warn" role="status">{warning}</p>

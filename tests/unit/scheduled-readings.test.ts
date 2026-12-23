@@ -4,6 +4,7 @@ import { rehearseDay, rehearseWithReadings, type DailyResult, type Slot } from "
 import { encounterReader } from "../../lib/rehearsal/reading-job";
 import { relationshipPolicy, type FrameKind, type FrameRow } from "../../lib/rehearsal/frames";
 import { morningPath } from "../../lib/rehearsal/morning";
+import { dayReadings, type ReadingIssue } from "../../lib/rehearsal/reading-status";
 import { readingGoals } from "../../lib/rehearsal/reading-goals";
 import { findings } from "../../lib/rehearsal/writer-packet";
 import type { EncounterObservation, EncounterReader } from "../../lib/rehearsal/reading-types";
@@ -39,6 +40,14 @@ const slot = (seed: Seed, parent: DailyResult | null): Slot => ({
 });
 const scheduled = (seed: Seed, parent: DailyResult | null, read: EncounterReader, events: SavedBeats = saved) =>
   rehearseWithReadings(slot(seed,parent),seed,events,reload(parent),read);
+// Only the reason for using the built-in lines can differ between a manual
+// run and a scheduled run with no valid replies. Compare every other field.
+function withoutReasons(result: DailyResult) {
+  const { readingIssues, ...copy } = reload(result);
+  const status = copy.summary.morning!.characterReadings!;
+  status.reasons = [];
+  return copy;
+}
 const meeting = (result: DailyResult, day: number, kind: FrameKind) =>
   result.run.scenes.find(s => s.day === day && s.perspective?.kind === kind)!;
 const step = (r: DailyResult, day: number, who: string) => r.run.steps.find(s => s.actor===who && s.day===day)!;
@@ -107,7 +116,9 @@ test("Saved interpretations survive JSON reload and shape the following day with
   const morningPacket = findings(options,morningPath(second.seed,second.run,2)!);
   assert.match(morningPacket,/Ari-research-private/);
   assert.doesNotMatch(morningPacket,/Kit-home-private|Rae-home-private|Suggest a time to protect together/);
-  assert.deepEqual(second,rehearseDay(slot(fresh(2),first),fresh(2),saved,reload(first)));
+  const manual = rehearseDay(slot(fresh(2),first),fresh(2),saved,reload(first));
+  assert.deepEqual(withoutReasons(second),withoutReasons(manual));
+  assert.deepEqual(manual.summary.morning?.characterReadings?.reasons,["manual"]);
   const third = await scheduled(fresh(3),second,async () => null);
   assert.ok(third.run.steps.filter(s => s.day===3).every(s => !s.goal?.readingMove));
   assert.deepEqual(reload(third.run.scenes.filter(s => s.day < 3)),reload(second.run.scenes));
@@ -118,7 +129,7 @@ test("When one side fails, only that side falls back. No authorization or invali
   const expected = rehearseDay(slot(seed,null),seed,saved,null);
   for (const read of [async () => null, async () => { throw Error("PRIVATE_ERROR"); },
     async () => proposal("invalid","decide"), async () => ({ ...proposal("empty","ask"), why:"" })])
-    assert.deepEqual(await scheduled(seed,null,read),expected);
+    assert.deepEqual(withoutReasons(await scheduled(seed,null,read)),withoutReasons(expected));
   const mixed = await scheduled(seed,null,async o => o.self.id === "Kit" ? proposal("one side","pause") : null);
   assert.deepEqual(meeting(mixed,1,"home").perspective!.sides[1],meeting(expected,1,"home").perspective!.sides[1]);
   const later = await scheduled(fresh(2),mixed,async () => null);
@@ -161,6 +172,7 @@ test("Old unframed chains and quiet days never create model work, and a fresh ge
   const old=await scheduled(seed,null,observe);
   const continued=await scheduled(fresh(2),old,observe);
   assert.equal(continued.seed.relationships,undefined);
+  assert.deepEqual(continued.summary.morning?.characterReadings,{model:0,builtIn:0,reasons:["unframed"]});
   assert.equal(calls.length,0);
   const start=await scheduled(fresh(1),null,observe);
   const day2=await scheduled(fresh(2),start,observe);
@@ -203,6 +215,7 @@ test("A proposal can earn a follow-up without generating an endless series of me
   const inputs: EncounterObservation[]=[];
   const third=await scheduled(fresh(3),second,async o=>{ inputs.push(o); return synthetic(o); });
   assert.equal(inputs.length,0);
+  assert.deepEqual(third.summary.morning?.characterReadings,{model:0,builtIn:0,reasons:["quiet"]});
   assert.equal(step(third,3,"Kit").goal?.readingMove?.move,"pursue");
   assert.equal(meeting(third,3,"home"),undefined);
   const fourth=await scheduled(fresh(4),third,async o=>{ inputs.push(o); return synthetic(o); });
@@ -242,4 +255,41 @@ test("Another person’s private outlook can change the director’s question bu
   };
   assert.deepEqual(choose(2,0), {day:1,partner:"Kit",move:"plan"});
   assert.deepEqual(choose(0,2),choose(2,0));
+});
+
+test("Reading sources follow the saved day, independent of the current schedule and private history", async () => {
+  const first = await scheduled(fresh(1), null, async (input, fallback) => {
+    if (input.kind === "research") return synthetic(input);
+    fallback?.("daily_exhausted");
+    return null;
+  });
+  const mixed = { model: 2, builtIn: 2, reasons: ["daily_exhausted"] };
+  assert.deepEqual(first.summary.morning?.characterReadings, mixed);
+  const second = await scheduled(fresh(2), first, async (input, fallback) => {
+    assert.doesNotMatch(JSON.stringify(input), /daily_exhausted/);
+    fallback?.("schedule_changed");
+    return null;
+  });
+  const snapshot = reload(second);
+  assert.deepEqual(snapshot.run.scenes.filter(s => s.day === 2).map(s => s.perspective?.kind), ["research", "home"]);
+  assert.deepEqual(dayReadings(snapshot.seed, snapshot.run, 1, snapshot.readingIssues?.[1]), mixed);
+  assert.deepEqual(snapshot.summary.morning?.characterReadings, { model: 0, builtIn: 4, reasons: ["schedule_changed"] });
+  assert.doesNotMatch(JSON.stringify([snapshot.run, snapshot.seed]), /schedule_changed|daily_exhausted/);
+  const changed = fresh(2);
+  changed.relationships!.frames[0].revision++;
+  const clean = await scheduled(changed, first, synthetic);
+  assert.deepEqual(clean.summary.morning?.characterReadings, { model: 4, builtIn: 0, reasons: [] });
+  assert.equal(clean.readingIssues, undefined);
+  assert.doesNotMatch(JSON.stringify(clean), /daily_exhausted/);
+});
+
+test("Count only validated replies and never save unrecognized failure details", async () => {
+  const result = await scheduled(fresh(1), null, async (input, fallback) => {
+    if (input.self.id === "Kit") return proposal("DECLINED","decide");
+    if (input.self.id === "Ari") throw Error("HIDDEN_ERROR");
+    fallback?.("HIDDEN_CODE" as ReadingIssue);
+    return null;
+  });
+  assert.deepEqual(result.summary.morning?.characterReadings, { model: 0, builtIn: 4, reasons: ["unavailable","invalid"] });
+  assert.doesNotMatch(JSON.stringify(result), /HIDDEN|DECLINED/);
 });
