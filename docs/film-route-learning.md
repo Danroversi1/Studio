@@ -22,7 +22,9 @@ For example, the synthetic tests give Sam a vague answer after a request for a d
 
 The proposed migration adds a film setting, a security-invoker view and a versioned director save function. Missing rows mean off. Signed-in directors can read the setting and use the function. The service role has read access only. Stale schedule or policy versions fail. Repeated edits cannot change the current generation, even before its first run. Disabling and re-enabling the same generation does not opt in. The parent seed also pins the choice through automatic profile restarts. A fresh generation starts with no route memory. Older results keep their original behavior.
 
-A deployment missing the view keeps the legacy worker behavior and marks the setting unavailable in the panel. Other worker errors fail the preparation instead of silently substituting a different policy.
+For the seven-morning trial, enable route learning before the trial is provisioned if the director wants to include it. Each rehearsal keeps its original setting throughout that generation.
+
+An unavailable, failed or malformed policy read logs a fixed warning without provider details. A fresh rehearsal defaults to off. An existing rehearsal retains the setting pinned by its parent. The panel keeps schedule and history available if the policy read fails, and uses the saved setting for the current generation after recovery. All required inputs retain their existing error handling.
 
 ## Review
 

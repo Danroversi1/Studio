@@ -125,9 +125,9 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
             <div className="grid max-w-xl gap-1">
               <h3 className="font-medium">Route learning · {version ? `Now ${routes.current ? "on" : "off"} · ` : ""}
                 Next fresh rehearsal {routes.next ? "on" : "off"}</h3>
-              <p id="route-help" className="help">With approved relationships and character readings, past outcomes can
-                shape how someone approaches the same partner. Changes apply only to a fresh rehearsal.
-                History, scheduling and spending permissions stay unchanged.</p>
+              <p id="route-help" className="help">Characters can use past outcomes with the same partner.
+                To include route learning in the seven-morning trial, turn it on before the trial is provisioned.
+                The current rehearsal keeps its starting setting. Scheduling and spending permissions stay unchanged.</p>
             </div>
             <button className="btn" type="button" disabled={pending} aria-describedby="route-help"
               aria-label={`${routes.next ? "Disable" : "Enable"} route learning for fresh rehearsals`} onClick={() => {

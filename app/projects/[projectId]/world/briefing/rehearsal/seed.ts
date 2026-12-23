@@ -13,7 +13,7 @@ import { DAYS, type Actor, type Seed } from "@/lib/rehearsal/types";
 import type { Region } from "@/lib/society/sources";
 import { type readInputs, loadScheduledBriefingInputs, pages } from "../inputs";
 import { loadSurveys } from "./surveys";
-import { scheduledRoutes } from "./route-setting";
+import { readRoutePolicy, scheduledRoutes } from "./route-setting";
 
 type Temperament = {
   character_id: string;
@@ -35,8 +35,8 @@ export async function loadScheduledSeed(
       new Date(today).toISOString().slice(0, 10) !== today) throw Error("Invalid rehearsal window");
   const [inputs, policy] = await Promise.all([
     loadScheduledBriefingInputs(db, project, opening),
-    db.from("rehearsal_route_policy").select("current_enabled,enabled,version,schedule_version")
-      .eq("project_id", project).maybeSingle(),
+    readRoutePolicy(() => db.from("rehearsal_route_policy").select("current_enabled,enabled,version,schedule_version")
+      .eq("project_id", project).maybeSingle()),
   ]);
   const seed = await readSeed(project, inputs, {
     cursor, today, prior: prior?.day === cursor - 1 ? prior : undefined,

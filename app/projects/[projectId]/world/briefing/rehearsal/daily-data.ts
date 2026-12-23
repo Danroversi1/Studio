@@ -1,5 +1,5 @@
 import "server-only";
-import { routeSetting, type RouteSetting } from "./route-setting";
+import { readRoutePolicy, routeSetting, type RouteSetting } from "./route-setting";
 import type { DailyResult } from "@/lib/rehearsal/daily";
 import { dailySetupIssue, type SetupIssue } from "@/lib/rehearsal/daily-setup";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -62,20 +62,21 @@ export async function loadDaily(project: string): Promise<DailyData | null> {
     const [schedule, clock, routes, runs] = await Promise.all([
       db.from("rehearsal_schedules").select("enabled,version,generation").eq("project_id", project).maybeSingle(),
       db.from("sim_settings").select("paused").eq("project_id", project).maybeSingle(),
-      db.from("rehearsal_route_policy").select("current_enabled,enabled,version,schedule_version")
-        .eq("project_id", project).maybeSingle(),
-      db.from("rehearsal_runs").select("id,day,run_date,status,started_at,generation,error,summary:result->summary")
+      readRoutePolicy(() => db.from("rehearsal_route_policy").select("current_enabled,enabled,version,schedule_version")
+        .eq("project_id", project).maybeSingle()),
+      db.from("rehearsal_runs").select("id,day,run_date,status,started_at,generation,error,summary:result->summary,route_on:result->seed->routeLearning")
         .eq("project_id", project).order("run_date", { ascending: false }).order("started_at", { ascending: false }).limit(12),
     ]);
     if (schedule.error || clock.error || runs.error || !runs.data) return null;
     const { enabled, version, generation } = (schedule.data as Schedule | null) ?? { enabled: false, version: 0, generation: null };
-    const rows = runs.data as (Run & { summary: Summary | null })[];
-    const history = rows.map(({ summary, ...row }) => row);
+    const rows = runs.data as (Run & { summary: Summary | null; route_on: boolean | null })[];
+    const history = rows.map(({ summary, route_on, ...row }) => row);
     const latest = history.find(r => r.generation === generation);
     const last = rows.find(r => r.generation === generation && r.status === "complete");
     const now = new Date();
     return {
-      setupIssue: dailySetupIssue(process.env), routes: routeSetting(routes, version),
+      setupIssue: dailySetupIssue(process.env),
+      routes: routeSetting(routes, version, last ? last.route_on === true : undefined),
       enabled, version, history, latest, paused: clock.data?.paused === true,
       today: now.toISOString().slice(0, 10),
       expired: !!latest && latest.status === "running" && now.getTime() - Date.parse(latest.started_at) >= 600_000,
