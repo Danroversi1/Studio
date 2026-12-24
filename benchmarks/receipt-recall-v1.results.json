@@ -1,0 +1,361 @@
+{
+  "model": "wink-embeddings-sg-100d@1.1.0",
+  "sha": "ee21d840774c8cdc31ac46695f51fd5052432c1605baa965c8077712b8d75068",
+  "families": 17,
+  "results": [
+    {
+      "ranking": "lexical",
+      "metrics": [
+        {
+          "k": 1,
+          "positives": 17,
+          "negatives": 17,
+          "hits": 0,
+          "returned": 29,
+          "recall": 0,
+          "precision": 0,
+          "abstainWhenAnswerable": 0,
+          "abstainWhenEmpty": 0.2941,
+          "leaked": 0,
+          "omitted": 0
+        },
+        {
+          "k": 3,
+          "positives": 17,
+          "negatives": 17,
+          "hits": 0,
+          "returned": 29,
+          "recall": 0,
+          "precision": 0,
+          "abstainWhenAnswerable": 0,
+          "abstainWhenEmpty": 0.2941,
+          "leaked": 0,
+          "omitted": 0
+        }
+      ],
+      "cases": [
+        {
+          "case": 1,
+          "answerRank": null,
+          "wrongOnEmpty": false
+        },
+        {
+          "case": 2,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 3,
+          "answerRank": null,
+          "wrongOnEmpty": false
+        },
+        {
+          "case": 4,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 5,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 6,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 7,
+          "answerRank": null,
+          "wrongOnEmpty": false
+        },
+        {
+          "case": 8,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 9,
+          "answerRank": null,
+          "wrongOnEmpty": false
+        },
+        {
+          "case": 10,
+          "answerRank": null,
+          "wrongOnEmpty": false
+        },
+        {
+          "case": 11,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 12,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 13,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 14,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 15,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 16,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 17,
+          "answerRank": null,
+          "wrongOnEmpty": true
+        }
+      ]
+    },
+    {
+      "ranking": "embedding",
+      "metrics": [
+        {
+          "k": 1,
+          "positives": 17,
+          "negatives": 17,
+          "hits": 0,
+          "returned": 34,
+          "recall": 0,
+          "precision": 0,
+          "abstainWhenAnswerable": 0,
+          "abstainWhenEmpty": 0,
+          "leaked": 0,
+          "omitted": 0
+        },
+        {
+          "k": 3,
+          "positives": 17,
+          "negatives": 17,
+          "hits": 17,
+          "returned": 76,
+          "recall": 1,
+          "precision": 0.2237,
+          "abstainWhenAnswerable": 0,
+          "abstainWhenEmpty": 0,
+          "leaked": 0,
+          "omitted": 0
+        }
+      ],
+      "cases": [
+        {
+          "case": 1,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 2,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 3,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 4,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 5,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 6,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 7,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 8,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 9,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 10,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 11,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 12,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 13,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 14,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 15,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 16,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 17,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        }
+      ]
+    },
+    {
+      "ranking": "combined",
+      "metrics": [
+        {
+          "k": 1,
+          "positives": 17,
+          "negatives": 17,
+          "hits": 4,
+          "returned": 34,
+          "recall": 0.2353,
+          "precision": 0.1176,
+          "abstainWhenAnswerable": 0,
+          "abstainWhenEmpty": 0,
+          "leaked": 0,
+          "omitted": 0
+        },
+        {
+          "k": 3,
+          "positives": 17,
+          "negatives": 17,
+          "hits": 17,
+          "returned": 76,
+          "recall": 1,
+          "precision": 0.2237,
+          "abstainWhenAnswerable": 0,
+          "abstainWhenEmpty": 0,
+          "leaked": 0,
+          "omitted": 0
+        }
+      ],
+      "cases": [
+        {
+          "case": 1,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 2,
+          "answerRank": 1,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 3,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 4,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 5,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 6,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 7,
+          "answerRank": 1,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 8,
+          "answerRank": 1,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 9,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 10,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 11,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 12,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 13,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 14,
+          "answerRank": 1,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 15,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 16,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        },
+        {
+          "case": 17,
+          "answerRank": 2,
+          "wrongOnEmpty": true
+        }
+      ]
+    }
+  ]
+}
