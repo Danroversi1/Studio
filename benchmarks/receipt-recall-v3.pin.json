@@ -1,0 +1,14 @@
+{
+  "benchmarks/receipt-recall-v2.addendum.md": "e4ab24aba547cd2778acba30d60c9160fa9d79f25bb1761e8bffb09d96aeff04",
+  "benchmarks/receipt-recall-v2.pin.json": "090f35ada05eb287f02b1b92e332e7702676fd2f1758652a02101e9630bac483",
+  "benchmarks/receipt-recall-v3.calibration.json": "8fddf21648b749988d7e56106252bc39f386818296494f72bbdc7e9f552af663",
+  "benchmarks/receipt-recall-v3.challenge.json": "448f26a8e9629a0f35f86a13b6b45e40795a8c4ac4efa50f855b9d5197d99c2a",
+  "benchmarks/receipt-recall-v3.md": "ad70512fce333748a0142a6df793f88579387ccc36706f62b7b943adb28ea15d",
+  "scripts/recall-v2/risk.py": "e4d92416b93e1122ef68d23ae4be6a4ac70a200d913c1f3904593f18e4c701dd",
+  "scripts/recall-v3/assets.json": "98c2f8d9140ec1f9350bea90faebcde98af5998be34b7afeb55bb5ea783aae0d",
+  "scripts/recall-v3/engine.py": "e04611659d47326ceec10dd5c121f5eb27ca5e5a575a464306f61144d09a5de0",
+  "scripts/recall-v3/project.ts": "05bdc05c14e8164c7206a92f87d117dab5833e27f317d5240662438d4476498f",
+  "scripts/recall-v3/slots.py": "7025bbd45fe1ff6a5e29f6a30dd6ba8d8d1ed46d5e2da8a3894b9df77814eccd",
+  "scripts/recall-v3/study.py": "89226bc15265bd0dfc64ecc2f8b96ce9b06a285d9e8332a4792191c9567d4ff6",
+  "scripts/recall-v3/test_study.py": "6bec9fa409566cca623a6569e43d748e6a4c2fe04a3310121e28092b11a23101"
+}

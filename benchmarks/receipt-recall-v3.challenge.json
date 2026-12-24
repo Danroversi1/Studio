@@ -1,0 +1,374 @@
+[
+  {
+    "type": "event",
+    "overlap": "more",
+    "queries": [
+      "Did Priya cut the red ribbon at the rink opening?",
+      "Did Priya ring the brass bell at the rink opening?"
+    ],
+    "memories": [
+      "At the rink opening Priya cut the red ribbon with a pair of shears.",
+      "Priya cut a red ribbon at the dedication of the sports hall.",
+      "The mayor rang the brass bell at the rink opening.",
+      "Priya rang the brass bell at the first skating lesson.",
+      "Priya did not ring the brass bell at the rink opening."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction"
+      ]
+    ]
+  },
+  {
+    "type": "event",
+    "overlap": "similar",
+    "queries": [
+      "Did Omar carry the city flag in the veterans parade?",
+      "Did Omar carry the school banner in the veterans parade?"
+    ],
+    "memories": [
+      "Omar carried the city flag in the veterans parade.",
+      "At no point did Omar carry the city flag in the veterans parade.",
+      "Omar carried the school banner in the graduation procession.",
+      "In the veterans parade Omar marched alongside the cadets.",
+      "At the veterans reception Omar folded the city flag."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "event",
+    "overlap": "less",
+    "queries": [
+      "Did Bea give a speech at the alumni banquet?",
+      "Did Bea give a speech at the retirement party?"
+    ],
+    "memories": [
+      "Bea delivered the keynote address at the alumni banquet.",
+      "At the retirement party Bea greeted the guest speaker.",
+      "Bea did give a speech at the alumni picnic.",
+      "Bea never gave a speech at the alumni banquet.",
+      "Bea attended a planning session for the retirement party."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "time",
+    "overlap": "more",
+    "queries": [
+      "Did Leon put the orange cones outside on Friday morning?",
+      "Did Leon put the orange cones outside on Sunday morning?"
+    ],
+    "memories": [
+      "On Friday morning Leon put the orange cones outside the driving school.",
+      "Leon put the orange cones outside on Thursday night.",
+      "Leon did not set the orange cones outside at any point on Friday morning.",
+      "Leon stacked the orange cones in the shed on Sunday morning.",
+      "The instructor put the cones outside for a Sunday class."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "time",
+    "overlap": "similar",
+    "queries": [
+      "Did Lila rent a velvet cape on Monday afternoon?",
+      "Did Lila rent a velvet cape on Saturday afternoon?"
+    ],
+    "memories": [
+      "Lila rented a velvet cape on Monday afternoon in London.",
+      "Lila rented a velvet cape on Monday evening.",
+      "On Monday afternoon Lila picked out a pair of satin gloves.",
+      "On Saturday afternoon Lila did not rent a velvet cape.",
+      "Lila reserved a velvet cape on Saturday morning."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "time",
+    "overlap": "less",
+    "queries": [
+      "Did Hugo teach boxing on Tuesday morning?",
+      "Did Hugo teach boxing on Friday morning?"
+    ],
+    "memories": [
+      "Hugo coached a boxing class on Tuesday before noon.",
+      "Hugo taught boxing on Tuesday evening.",
+      "Hugo did not give any boxing lessons on Friday morning.",
+      "Hugo taught a boxing class on Friday afternoon.",
+      "Hugo unlocked the gym on Friday morning."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "source",
+    "overlap": "more",
+    "queries": [
+      "Did Grace report that the courthouse roof was leaking?",
+      "Did Grace report that the courthouse steps were cracked?"
+    ],
+    "memories": [
+      "Grace reported that the courthouse roof was leaking.",
+      "Jules reported that the courthouse roof was leaking.",
+      "Grace did not report any cracks in the courthouse steps.",
+      "The inspector reported a leak in the roof of the courthouse.",
+      "Grace reported that the courthouse needed new window frames."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "source",
+    "overlap": "similar",
+    "queries": [
+      "Did Nora report that the tenant paid a deposit?",
+      "Did Nora report that the tenant paid a penalty?"
+    ],
+    "memories": [
+      "Nora reported to staff that the tenant paid a deposit.",
+      "The agent reported that the tenant paid a deposit.",
+      "Nora reported that the tenant paid the first installment of rent.",
+      "Nora never reported that the tenant paid a deposit.",
+      "Nora asked whether the tenant paid a penalty."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "source",
+    "overlap": "less",
+    "queries": [
+      "Did Jalen report that the falcon escaped?",
+      "Did Jalen report that the falcon returned?"
+    ],
+    "memories": [
+      "Jalen told the warden the falcon got loose.",
+      "Marta reported that the falcon escaped.",
+      "Jalen reported that the hawk escaped.",
+      "Jalen filed no report and never told anyone the falcon had escaped.",
+      "The trainer reported that the falcon returned."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "negation",
+    "overlap": "more",
+    "queries": [
+      "Did Vera put the silver bracelet in the drawer?",
+      "Did Vera put the gold necklace in the drawer?"
+    ],
+    "memories": [
+      "Vera put the silver bracelet in the drawer.",
+      "Vera did not put the gold necklace in the drawer.",
+      "Vera put a silver ring in a desk drawer.",
+      "Vera did not put the silver anklet in the drawer at any point.",
+      "Vera put a gold necklace in the display case."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "negation",
+    "overlap": "similar",
+    "queries": [
+      "Did Kofi pay the entry fee for the pool tournament?",
+      "Did Kofi pay the entry fee for the darts tournament?"
+    ],
+    "memories": [
+      "Kofi paid the entry fee for the pool tournament at the door.",
+      "Kofi did not pay the entry fee for the darts tournament.",
+      "Kofi did not pay for the lessons before the pool tournament.",
+      "The referee paid the entry fee for the darts tournament.",
+      "Kofi paid the entry fee for the bowling tournament."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "negation",
+    "overlap": "less",
+    "queries": [
+      "Did June approve the revised school uniform?",
+      "Did June approve the revised school timetable?"
+    ],
+    "memories": [
+      "June signed off on the updated uniform for the school.",
+      "June did not approve the revised school uniform.",
+      "June approved the original school uniform.",
+      "June reviewed the revised school timetable.",
+      "The principal did not approve the revised school timetable."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  }
+]
