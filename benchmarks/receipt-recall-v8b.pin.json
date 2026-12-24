@@ -1,0 +1,17 @@
+{
+  "development": "fb285f3cc790d652f1f72143338099d6fa967f5a7d1dc33f8d7e39749ef52cb7",
+  "files": {
+    "benchmarks/receipt-recall-v8.model.json": "3d57733445030d84a7e3acad710c48fd23e51f15ac35288c2ca74c0f712627d1",
+    "benchmarks/receipt-recall-v8.pin.json": "314f1a3e93dcb0e43daadd57759dc32b30b5444e76c1f6f907b89d21421b205a",
+    "benchmarks/receipt-recall-v8b.md": "39e9b4ab0cb9a21c0153fca65c3b064c4afed467cfb449f7241b6734e3522405",
+    "scripts/recall-v8b/adapter.py": "20f921eb703bdc9601d97615cafa0157dbef48d88ba5a4d2567d5fa96cdde175",
+    "scripts/recall-v8b/identity.py": "cf61317c80c36ea21964debbe20961c48196be3d66a5ee01674db9e30a9f6514",
+    "scripts/recall-v8b/ranges.py": "f127e5c7bc97b36b011c0c484b00e42636485fdf998422c425c14aae75171213",
+    "scripts/recall-v8b/test_identity.py": "c545912dbb34d5d0de2381bd5e009a42419180882d1f9f0ef31cb15315d7b266",
+    "scripts/recall-v8b/test_ranges.py": "4bde2705691e7142834bc6de1c82416a1a17486aacc7bbd6a9aec70c97173d38",
+    "scripts/recall-v8b/transfer.py": "33cf704b94c27e04614760628e232f42f759e16e7ceb2dc9205ef90c5a44bfe3"
+  },
+  "inputs": "3b654f3f750e61211ce8f68a1b3087e1883fb13d0a4f74e56c538316ac892331",
+  "key": "c4b48114eb82a8471832f3d6700bb39113c8d28475b8caf0059ee507d38da43e",
+  "supervision": "c5617dbea013df4af22d1844cc49550d842aa9e69682eda732c1841ad5d609a9"
+}
