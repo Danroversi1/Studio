@@ -1,0 +1,16 @@
+{
+  "files": {
+    "benchmarks/receipt-recall-v5.calibration.json": "35783d1014fb57aec7dd1af76bb9756d88c122151c6914ee90e08830e85be53f",
+    "benchmarks/receipt-recall-v5.challenge.json": "a3016303656fdade02e4b34b072957e4748524d934afdc421cde452969e40808",
+    "benchmarks/receipt-recall-v5.md": "01ac13a2270a0044575908ac6941557da47f5cdf14e3d3e1c9ee8cddf5477149",
+    "scripts/recall-v5/joint.py": "a297fcfd3768a000a6d41b186cf0c17c9d4cdf669b1f6d52978724e6a87650a3",
+    "scripts/recall-v5/pairs.py": "197af3d9d1285864c95e29302cc09b73fbdd5109bd3832e88fa9d348efb6f7de",
+    "scripts/recall-v5/pilot.py": "10dbd9c4460683037ca6efd311f15ccebc2ebe32b9b65f2604d2c4f8ab2db191",
+    "scripts/recall-v5/test_pilot.py": "a54c35b6ca933369eed9faac4ae66caca4ca33878912052172c64e9042be787d"
+  },
+  "v4": {
+    "benchmarks/receipt-recall-v4.pin.json": "d1d0515897973d8710e8ac9a1a91a2ed86de3df86dbbc8cfef1f93897c490b64",
+    "benchmarks/receipt-recall-v4.results.json": "82ffede46b3ef55447c516e692364c0265f8fa81627cd8ba25f646951dd106ec",
+    "benchmarks/receipt-recall-v4.thresholds.json": "4dc4985b21946b97f1ae641e55891dfd63edb55d324bcc2680e654497bbeff13"
+  }
+}
