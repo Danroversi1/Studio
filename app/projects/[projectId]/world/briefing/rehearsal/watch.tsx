@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { evidenceLabels, moveNames } from "@/lib/characters/reasoning-types";
 import { dayReadings, readingLabel, type ReadingHistory } from "@/lib/rehearsal/reading-status";
-import type { Run, Seed } from "@/lib/rehearsal/types";
+import type { Run } from "@/lib/rehearsal/types";
+import type { DailySeed as Seed } from "@/lib/rehearsal/daily-seed";
 import { relationshipCards, watchTimeline, type WatchMoment } from "@/lib/rehearsal/watch";
 
 export type OpeningNote = { actor: string; partner: string; text: string };
@@ -142,7 +143,8 @@ export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplo
         <div>
           <h2 className="display text-3xl">Watch</h2>
           <p className="help">Follow the rehearsal one story day at a time.</p>
-          {seed.routeLearning === true && <p className="help">Route learning on · Only witnessed moves count.</p>}
+          {seed.routeLearning === true && <p className="help">Route learning on · Only witnessed moves count.
+            {seed.routeVersion === 2 && " A booking stays a plan until both people attend."}</p>}
         </div>
         <div className="flex min-w-0 flex-wrap gap-3">
           <label className="grid min-w-0 max-w-full gap-1 text-sm text-muted">

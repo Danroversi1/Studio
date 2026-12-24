@@ -138,7 +138,7 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
               <h3 className="font-medium">Route learning · {version ? `Now ${routes.current ? "on" : "off"} · ` : ""}
                 Next fresh rehearsal {routes.next ? "on" : "off"}</h3>
               <p id="route-help" className="help">Characters can use past outcomes with the same partner.
-                To include route learning in the seven-morning trial, turn it on before the trial is provisioned.
+                In new rehearsals they can accept an invitation, revisit a booking and put a completed check aside.
                 The current rehearsal keeps its starting setting. Scheduling and spending permissions stay unchanged.</p>
             </div>
             <button className="btn" type="button" disabled={pending} aria-describedby="route-help"

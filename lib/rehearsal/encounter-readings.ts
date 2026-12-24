@@ -1,4 +1,4 @@
-import { attachRoutes, type RouteSession } from "./route-decisions";
+import { attachRoutes, type RouteSession } from "./route-session";
 import { allowedMoves } from "../characters/reasoning-pairs";
 import { readProposal } from "../characters/reasoning";
 import { evidenceLabels, type EvidenceKey, type Outlook, type Proposal } from "../characters/reasoning-types";

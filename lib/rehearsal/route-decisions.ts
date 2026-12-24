@@ -3,9 +3,11 @@
 import { appointment, experience, scopeOf, type Appointment, type Attendance,
   type Owner, type Performance, type Update } from "./route-experience";
 import type { PairPerspective } from "./frames";
+import { routeEvenings } from "./route-evenings";
 import type { Move } from "./route-policy";
 import type { RouteNote } from "./route-watch";
-import type { Run, Seed, Step } from "./types";
+import type { Run, Step } from "./types";
+import type { DailySeed as Seed } from "./daily-seed";
 
 function note(step: Step, entry: RouteNote) {
   (step.routeNotes ??= []).push(entry);
@@ -17,21 +19,13 @@ function explain(step: Step, update?: Update) {
     move: source.move, outcome, delta });
 }
 
-// Bridge the existing synchronous observation and goal callbacks for this
-// one encounter only. The capability is never serialized on a scene or seed.
-export type RouteSession = ReturnType<typeof routeDecisions>;
-const sessions = new WeakMap<PairPerspective, RouteSession>();
-export function attachRoutes(pair: PairPerspective, session: RouteSession) {
-  sessions.set(pair, session);
-}
-export function takeRoutes(pair: PairPerspective) {
-  const session = sessions.get(pair);
-  sessions.delete(pair);
-  return session;
-}
-
 export function routeDecisions(seed: Seed) {
-  const book = experience(true);
+  const evenings = seed.routeLearning === true && seed.routeVersion === 2
+    ? routeEvenings(seed, note, explain) : undefined;
+  // Both versions share the same action and observation rules. Each replay
+  // uses a single ledger for both relationships, including any later awards.
+  const legacy = evenings ? undefined : experience(true);
+  const book = evenings?.book ?? legacy!;
   const adopted = new Map<string, Performance>();
   const waiting = new Map<string, Performance>();
   // A visible answer is still evidence for the visitor if the responder's
@@ -67,7 +61,8 @@ export function routeDecisions(seed: Seed) {
       .sort((a,b) => b.after - a.after);
     const first = alternatives[0];
     let move = proposed;
-    if (open(proposed) && tried.has(proposed) && !(booked?.due === day && owner.kind === "home") &&
+    const reserved = owner.kind === "home" && (booked?.due === day || evenings?.dueToday(day));
+    if (open(proposed) && tried.has(proposed) && !reserved &&
         first && first.move !== proposed && first.after > (alternatives[1]?.after ?? 0) + 1e-8 &&
         alternatives.every(r => r.before <= baseline.before + 1e-8)) {
       // Habit alone cannot override a validated proposal. With the learned
@@ -116,7 +111,9 @@ export function routeDecisions(seed: Seed) {
     if (lead && answer) {
       explain(steps.get(visitor.actor)!, book.observe(lead, answer));
       if (witnessOnly.has(answer)) return;
-      if (lead.move === "plan" && answer.move === "plan") {
+      if (evenings && pair.kind === "home") {
+        if (evenings.agree(lead, answer, steps)) return;
+      } else if (lead.move === "plan" && answer.move === "plan") {
         booked = appointment(lead, answer);
         for (const plan of booked.plans)
           note(steps.get(plan.actor)!, { type: "booking", day: plan.day, partner: plan.partner, due: booked.due });
@@ -126,10 +123,12 @@ export function routeDecisions(seed: Seed) {
     if (answer && !witnessOnly.has(answer) && answer.move !== "pursue" && lead?.move !== "pursue") waiting.set(key, answer);
   }
 
+  // Original policy, pinned to existing histories.
   // A mutually chosen plan reserves a distinct next-day slot. Enact it only
   // when both sides actively keep that commitment on the due day. A missing
   // reading, an overriding cue or ordinary passage of time proves nothing.
   function attend(path: Run, steps: Step[]) {
+    if (evenings) return evenings.attend(path, steps);
     const date = booked;
     if (!date || !steps.length || date.due > steps[0].day) return;
     booked = undefined;
@@ -164,7 +163,7 @@ export function routeDecisions(seed: Seed) {
         : "Evening · The shared plan was cancelled.",
       question: kept ? `Does ${who(left)} ask for another evening together or wait for ${who(right)} to ask?`
         : `After the cancellation, does ${who(left)} suggest another date or make separate plans?` });
-    for (const update of book.complete(date, actions)) {
+    for (const update of legacy!.complete(date, actions)) {
       const { source, day, outcome } = update;
       const s = steps.find(x => x.actor === source.actor)!;
       const own = events.find(e => e.actor === source.actor);
