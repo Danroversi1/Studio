@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 import type { DailyResult } from "@/lib/rehearsal/daily";
-import { findings, writerPacket, type Path, type Rehearsal, type References } from "@/lib/rehearsal/writer-packet";
+import { findings, packetThrough, writerPacket, type Path, type Rehearsal, type References } from "@/lib/rehearsal/writer-packet";
 import { loadWriterReferences } from "./writer-actions";
+import { storyBranch, storyView } from "@/lib/rehearsal/story-view";
+import { StoryStamp, StoryWarnings } from "./story-time";
 
 export function WriterPacket({ projectId, path, rehearsal, beatVersion, saved }: {
   projectId: string;
@@ -21,10 +23,15 @@ export function WriterPacket({ projectId, path, rehearsal, beatVersion, saved }:
   const [copied, setCopied] = useState("");
   const preview = useRef<HTMLTextAreaElement>(null);
   const refs = loaded && loaded.path === path ? loaded.refs : undefined;
+  const branch = storyBranch(saved?.id);
+  const { seed, run } = rehearsal;
+  const day = packetThrough(rehearsal);
+  const story = useMemo(() => storyView(seed, run, day, branch), [seed, run, day, branch]);
   const source = saved
-    ? `Saved rehearsal · ${saved.runDate} UTC · through private day ${saved.day} · director events v${beatVersion}. Studio references are current.\n`
+    ? "\nSaved rehearsal · " + saved.runDate + " UTC · Director events v" + beatVersion
     : "";
-  const text = path && refs ? writerPacket(source + findings(rehearsal, path), refs, Number(number), direction, continuity) : "";
+  const selected = path && refs ? findings({ ...rehearsal, branch }, path) : "";
+  const text = selected && refs ? writerPacket(selected + source, refs, Number(number), direction, continuity) : "";
 
   function prepare(choice: Path) {
     setFailure(undefined);
@@ -55,8 +62,12 @@ export function WriterPacket({ projectId, path, rehearsal, beatVersion, saved }:
 
   return (
     <section id="writer-packet" tabIndex={-1} aria-labelledby="writer-title" className="panel grid min-w-0 scroll-mt-20 gap-4 p-5 sm:p-7">
-      <h2 id="writer-title" className="display text-3xl">Writer’s packet</h2>
-      <p className="help">{saved ? "Saved rehearsal with current Studio references." : "Private rehearsal."} This prepares text to copy. No model calls, saved changes or approvals.</p>
+      <header className="grid gap-1">
+        <h2 id="writer-title" className="display text-3xl">Writer’s packet</h2>
+        <StoryStamp day={story.day} branch={story.branch} />
+      </header>
+      {path && <StoryWarnings warnings={story.warnings} />}
+      <p className="help">{saved ? "Saved rehearsal." : "Private rehearsal."} Current Studio references can include later material. Only use facts each character knew by their scene. Preparing text makes no model calls, saved changes or approvals.</p>
       <p aria-live="polite" className="break-words">
         {path ? "Day " + path.day + " · " + path.question : "Choose a path under Story choices to prepare an episode."}
       </p>
@@ -89,7 +100,7 @@ export function WriterPacket({ projectId, path, rehearsal, beatVersion, saved }:
             Episode number
             <input className="field w-24" type="number" min={1} max={999} step={1} value={number} onChange={(e) => setNumber(e.target.value)} />
           </label>
-          {!text && <p role="alert">Enter a whole episode number from 1 to 999.</p>}
+          {!text && <p role="alert">{selected ? "Enter a whole episode number from 1 to 999." : "This path has no eligible findings. Choose another day."}</p>}
           <textarea className="field min-w-0 font-mono text-xs" readOnly ref={preview} rows={12} value={text} aria-label="Packet preview" />
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn" disabled={!text} onClick={copy}>Copy packet</button>

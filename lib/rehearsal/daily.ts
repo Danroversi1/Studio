@@ -5,8 +5,9 @@ import type { EncounterReader } from "./reading-types";
 import { isDeepStrictEqual } from "node:util";
 import { enact } from "./aftermath";
 import { enact as enactDaily } from "./daily-aftermath";
-import { playableBeats, type DirectorBeat, type SavedBeats } from "./director-beats";
-import type { Actor, Run } from "./types";
+import { sharedThrough } from "../characters/world-cues";
+import { playableBeats, validateBeats, type DirectorBeat, type SavedBeats } from "./director-beats";
+import type { Actor, Exposure, Run } from "./types";
 import type { DailySeed as Seed } from "./daily-seed";
 import { morningBrief, type Morning } from "./morning";
 import { lessonTrail, watchTimeline } from "./watch";
@@ -57,6 +58,7 @@ export function restartReason(slot: Slot, fresh: Seed, parent: DailyResult, beat
       parent.id !== slot.parent_id || parent.runDate >= slot.run_date ||
       slot.day !== Math.max(slot.opening, parent.day + 1) || parent.seed.day > parent.day)
     throw Error("Inconsistent rehearsal history");
+  validateParent(parent);
   if (slot.opening < parent.opening || slot.day !== parent.day + 1 || parent.seed.anchor !== fresh.anchor)
     return "The story clock changed. This day starts a fresh rehearsal.";
   const before = profiles(parent.seed.actors, slot.day - parent.seed.day);
@@ -71,20 +73,78 @@ export function restartReason(slot: Slot, fresh: Seed, parent: DailyResult, beat
     return "An earlier director event was removed or changed. This day starts without the previous run’s effects.";
 }
 
-// Freeze the cutoffs at the time each person saw the material. Advancing the
-// wall clock must never make a future-dated cue appear in yesterday's replay.
+// ISO calendar dates only. The clock of the replay must never turn an
+// edition first recorded tomorrow into evidence available yesterday.
+function dated(value: string, through: string) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && value <= through &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+}
+
+function bounded(e: Exposure, person: Actor, seed: Seed) {
+  const horizon = seed.anchor ? sharedThrough(seed.anchor, e.day, person.role, person.role) : seed.today;
+  const through = e.through && dated(e.through, seed.today) && e.through <= horizon ? e.through : null;
+  // Old reports have no recorded date. Keep the original dated exposure
+  // without assigning them an invented archive date. Markets require both.
+  const available = (item: { date: string; recorded?: string }) => !!through &&
+    dated(item.date, through) && (item.recorded === undefined || dated(item.recorded, through));
+  return {
+    ...e, through,
+    cues: e.cues.filter(c => available(c) && (c.type === "Report" || c.recorded !== undefined) &&
+      (!c.earlier || (available(c.earlier) && Number.isSafeInteger(c.earlier.reached) &&
+        c.earlier.reached > 0 && c.earlier.reached < e.day))),
+    investigations: e.investigations?.filter(available),
+    surveys: e.surveys.filter(available),
+  };
+}
+
+// Never merge malformed history with a fresh day. An exposure for a future
+// day could otherwise enter the replay even when the fresh reader saw nothing.
+function validateParent({ seed, day, runDate, run }: DailyResult) {
+  const invalid = () => { throw Error("Inconsistent rehearsal history"); };
+  const cast = new Map(seed.actors.map(a => [a.id, a]));
+  const within = (n: number) => Number.isSafeInteger(n) && n >= seed.day && n <= day;
+  if (seed.today !== runDate || cast.size !== seed.actors.length ||
+      validateBeats(seed, seed.directorBeats ?? [], day - seed.day + 1)) invalid();
+  const seen = new Set<string>();
+  for (const e of seed.exposures) {
+    const key = JSON.stringify([e.day, e.actor]);
+    const person = cast.get(e.actor);
+    if (!person || !within(e.day) || seen.has(key)) return invalid();
+    seen.add(key);
+    const valid = bounded(e, person, seed);
+    if (valid.through !== e.through || valid.cues.length !== e.cues.length ||
+        valid.investigations?.length !== e.investigations?.length || valid.surveys.length !== e.surveys.length)
+      invalid();
+  }
+  // Only prior pair perspectives can supply saved proposals. A duplicate
+  // would otherwise silently overwrite the first witness in the replay map.
+  for (const s of run.scenes) {
+    if (!s.perspective) continue;
+    const key = JSON.stringify([s.day, s.perspective.kind, s.left, s.right]);
+    if (!within(s.day) || !cast.has(s.left) || !cast.has(s.right) || seen.has(key)) invalid();
+    seen.add(key);
+  }
+  const reach = seed.reportReach;
+  if (!reach) return;
+  if (reach.day !== day || !within(reach.start)) invalid();
+  const readers = new Set<string>();
+  for (const p of reach.people) {
+    if (!cast.has(p.actor) || readers.has(p.actor) || new Map(p.encountered).size !== p.encountered.length ||
+        p.encountered.some(([, d]) => !within(d) || d < reach.start)) invalid();
+    readers.add(p.actor);
+  }
+}
+
 function todayOnly(fresh: Seed) {
-  return fresh.exposures.filter(e => e.day === fresh.day && fresh.actors.some(a => a.id === e.actor))
-    .map(e => {
-      const through = e.through && e.through <= fresh.today ? e.through : null;
-      return {
-        ...e, through,
-        cues: e.cues.filter(c => through && c.date <= through &&
-          (c.type === "Report" || (c.recorded && c.recorded <= through))),
-        investigations: e.investigations?.filter(i => through && i.date <= through),
-        surveys: e.surveys.filter(s => through && s.date <= through),
-      };
-    });
+  const cast = new Map(fresh.actors.map(a => [a.id, a]));
+  const seen = new Set<string>();
+  return fresh.exposures.flatMap(e => {
+    const actor = cast.get(e.actor);
+    if (!actor || e.day !== fresh.day) return [];
+    if (seen.has(e.actor)) throw Error("Duplicate daily exposure");
+    seen.add(e.actor);
+    return [bounded(e, actor, fresh)];
+  });
 }
 
 function recap(seed: Seed, run: Run, day: number, issues: ReadingIssue[], note?: string, previousDate?: string) {

@@ -748,7 +748,7 @@ export function Lab({
           </> : <p className="help">Approve a pair with an active concern to follow both sides of a conversation.</p>}
         </section>
       )}
-      <Watch notes={notes} key={events.map(b => b.id).join("/")} initialDay={eventDay} seed={inputs} path={result} baseline={withoutEvents}
+      <Watch notes={notes} hindsight={backfill && (sources === "both" || sources === "Market")} key={events.map(b => b.id).join("/")} initialDay={eventDay} seed={inputs} path={result} baseline={withoutEvents}
         onExplore={(day, actor) => explore({ day, actor })} />
       <nav aria-label="Rehearsal tools" className="flex flex-wrap gap-4 text-sm">
         <a href="#story-choices" className="link-accent">Choose a story path ↓</a>

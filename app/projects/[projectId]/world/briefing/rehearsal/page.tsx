@@ -9,6 +9,8 @@ import { Lab } from "./lab";
 import { loadDaily, loadSavedDaily } from "./daily-data";
 import { DailyPanel } from "./daily-panel";
 import { DailyReview } from "./daily-review";
+import { CanonStory } from "./story-time";
+import { loadCanonStory } from "./story-data";
 
 export default async function Rehearsal({ params, searchParams }: {
   params: Promise<{ projectId: string }>;
@@ -35,7 +37,9 @@ export default async function Rehearsal({ params, searchParams }: {
       </div>
     );
   }
-  const [review, daily] = await Promise.all([loadReview(projectId).catch(() => null), loadDaily(projectId)]);
+  const [review, daily, canon] = await Promise.all([
+    loadReview(projectId).catch(() => null), loadDaily(projectId), loadCanonStory(projectId).catch(() => null),
+  ]);
   const notes = await openingNotes(projectId, review?.seed).catch(() => []);
   return (
     <div className="mx-auto grid max-w-5xl gap-5">
@@ -47,6 +51,7 @@ export default async function Rehearsal({ params, searchParams }: {
         <h1 className="display text-4xl sm:text-5xl">Rehearsal</h1>
       </header>
       <DailyPanel project={projectId} data={daily} opening={review?.seed.day} />
+      <CanonStory view={canon} />
       <div className="grid gap-2">
         <h2 className="display text-3xl">Explore 30 days</h2>
         <p className="max-w-2xl text-soft">
