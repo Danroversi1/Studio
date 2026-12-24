@@ -1,0 +1,62 @@
+{
+  "calibration": {
+    "metrics": {
+      "lexical": {
+        "acceptedHits": 0,
+        "answerable": 16,
+        "empty": 16,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 0,
+        "rawAt3": 3,
+        "skippedAnswerable": 16,
+        "skippedEmpty": 16,
+        "wrongOnAnswerable": 0
+      },
+      "reranked": {
+        "acceptedHits": 0,
+        "answerable": 16,
+        "empty": 16,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 1,
+        "rawAt3": 9,
+        "skippedAnswerable": 16,
+        "skippedEmpty": 16,
+        "wrongOnAnswerable": 0
+      },
+      "sentence": {
+        "acceptedHits": 0,
+        "answerable": 16,
+        "empty": 16,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 0,
+        "rawAt3": 9,
+        "skippedAnswerable": 16,
+        "skippedEmpty": 16,
+        "wrongOnAnswerable": 0
+      }
+    },
+    "rawRegressions": [],
+    "rawRescues": [
+      "q9_0"
+    ],
+    "shortlistMisses": [
+      "q11_0",
+      "q13_0",
+      "q1_0",
+      "q2_0",
+      "q4_0",
+      "q5_0",
+      "q6_0"
+    ],
+    "visibilityErrors": 0
+  },
+  "pin": "090f35ada05eb287f02b1b92e332e7702676fd2f1758652a02101e9630bac483",
+  "thresholds": {
+    "lexical": null,
+    "reranked": null,
+    "sentence": null
+  }
+}
