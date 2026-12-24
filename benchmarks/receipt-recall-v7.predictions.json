@@ -1,0 +1,1272 @@
+{
+  "outputs": [
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe0",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe0-1"
+          },
+          {
+            "id": "probe0-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe0-0"
+          },
+          {
+            "id": "probe0-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Nell inspect the pump on Friday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe0-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe0/0",
+          "text": "Nell inspected the pump on Friday."
+        },
+        {
+          "id": "probe0-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe0/1",
+          "text": "Nell also inspected the compressor on Friday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe1",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe1-0"
+          },
+          {
+            "id": "probe1-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe1-0"
+          },
+          {
+            "id": "probe1-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Yusuf in Room 18 at 9:00 am on Tuesday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe1-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe1/0",
+          "text": "At 9:00 am on Tuesday, Yusuf was in Room 18."
+        },
+        {
+          "id": "probe1-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe1/1",
+          "text": "Yusuf was in Room 12 at exactly nine on Tuesday morning."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe2",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe2-1"
+          },
+          {
+            "id": "probe2-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe2-0"
+          },
+          {
+            "id": "probe2-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Iris inspect the harness on Wednesday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe2-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe2/0",
+          "text": "Iris looked the harness over on Wednesday."
+        },
+        {
+          "id": "probe2-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe2/1",
+          "text": "Iris did not inspect the harness on Wednesday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe3",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe3-0"
+          },
+          {
+            "id": "probe3-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe3-0"
+          },
+          {
+            "id": "probe3-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Gabriel in Room 5 at 3:15 pm on Saturday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe3-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe3/0",
+          "text": "Gabriel was in Room 5 at 3:15 pm on Saturday."
+        },
+        {
+          "id": "probe3-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe3/1",
+          "text": "At 3:45 pm on Saturday, Gabriel was in Room 8."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe4",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe4-1"
+          },
+          {
+            "id": "probe4-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe4-0"
+          },
+          {
+            "id": "probe4-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Petra inspect the security robot on Thursday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe4-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe4/0",
+          "text": "Petra inspected the security robot on Thursday."
+        },
+        {
+          "id": "probe4-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe4/1",
+          "text": "The security robot inspected Petra on Thursday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe5",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe5-0"
+          },
+          {
+            "id": "probe5-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe5-0"
+          },
+          {
+            "id": "probe5-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Safiya in Room 4 at noon on Monday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe5-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe5/0",
+          "text": "Safiya was in Room 4 at noon on Monday."
+        },
+        {
+          "id": "probe5-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe5/1",
+          "text": "Safiya was not in Room 4 at noon on Monday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe6",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe6-1"
+          },
+          {
+            "id": "probe6-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe6-0"
+          },
+          {
+            "id": "probe6-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Vik inspect the east stairwell on Tuesday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe6-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe6/0",
+          "text": "The east stairwell was inspected by Vik on Tuesday."
+        },
+        {
+          "id": "probe6-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe6/1",
+          "text": "At no point on Tuesday did Vik inspect the east stairwell."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe7",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe7-0"
+          },
+          {
+            "id": "probe7-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe7-0"
+          },
+          {
+            "id": "probe7-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Hester in Room 30 at 6:00 pm on Thursday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe7-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe7/0",
+          "text": "Hester was in Room 30 at 6:00 pm on Thursday."
+        },
+        {
+          "id": "probe7-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe7/1",
+          "text": "Hester might have been in Room 31 at 6:00 pm on Thursday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe8",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe8-1"
+          },
+          {
+            "id": "probe8-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe8-0"
+          },
+          {
+            "id": "probe8-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Luca inspect the stage lights on Saturday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe8-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe8/0",
+          "text": "Luca inspected the stage lights on Saturday."
+        },
+        {
+          "id": "probe8-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe8/1",
+          "text": "Luca did not inspect the stage lights on Sunday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe9",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe9-0"
+          },
+          {
+            "id": "probe9-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe9-0"
+          },
+          {
+            "id": "probe9-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Mei in Room 208 at 11:20 am on Friday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe9-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe9/0",
+          "text": "Mei was standing inside Room 208 at 11:20 am on Friday."
+        },
+        {
+          "id": "probe9-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe9/1",
+          "text": "At 11:20 am on Friday, Mei was seated inside Room 204."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe10",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe10-1"
+          },
+          {
+            "id": "probe10-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe10-0"
+          },
+          {
+            "id": "probe10-1"
+          }
+        ]
+      },
+      "links": [
+        {
+          "denial": "probe10-1",
+          "rule": "opposite polarity",
+          "support": "probe10-0"
+        }
+      ],
+      "project": "test",
+      "question": "Did Omar inspect the generator on Monday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe10-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe10/0",
+          "text": "Omar inspected the generator on Monday."
+        },
+        {
+          "id": "probe10-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe10/1",
+          "text": "Omar did not inspect the generator on Monday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe11",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe11-0"
+          },
+          {
+            "id": "probe11-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe11-0"
+          },
+          {
+            "id": "probe11-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Leila in Room 9 at 8:10 am on Wednesday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe11-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe11/0",
+          "text": "Leila was in Room 9 at 8:10 am on Wednesday."
+        },
+        {
+          "id": "probe11-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe11/1",
+          "text": "Leila was not in Room 6 at 8:10 am on Wednesday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe12",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe12-1"
+          },
+          {
+            "id": "probe12-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe12-0"
+          },
+          {
+            "id": "probe12-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Alma inspect the brass valve on Sunday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe12-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe12/0",
+          "text": "Alma inspected the brass valve on Sunday."
+        },
+        {
+          "id": "probe12-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe12/1",
+          "text": "I could not tell whether Alma inspected the brass valve on Sunday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe13",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe13-1"
+          },
+          {
+            "id": "probe13-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe13-1"
+          },
+          {
+            "id": "probe13-0"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Dev in Room 2 at 7:30 pm on Sunday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe13-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe13/0",
+          "text": "On Sunday at half past seven in the evening, Dev was in Room 2."
+        },
+        {
+          "id": "probe13-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe13/1",
+          "text": "Dev was in Room 7 at 7:30 pm on Sunday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe14",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe14-1"
+          },
+          {
+            "id": "probe14-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe14-0"
+          },
+          {
+            "id": "probe14-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Mina inspect the control panel on Friday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe14-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe14/0",
+          "text": "On Friday, Mina inspected the control panel."
+        },
+        {
+          "id": "probe14-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe14/1",
+          "text": "It is false that Mina inspected the control panel on Friday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe15",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe15-0"
+          },
+          {
+            "id": "probe15-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe15-0"
+          },
+          {
+            "id": "probe15-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Ezra in Room 16 at noon on Tuesday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe15-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe15/0",
+          "text": "Ezra was in Room 16 at noon on Tuesday."
+        },
+        {
+          "id": "probe15-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe15/1",
+          "text": "Ezra was in Room 19 at noon on Wednesday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe16",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe16-1"
+          },
+          {
+            "id": "probe16-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe16-0"
+          },
+          {
+            "id": "probe16-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Rosa inspect the north gate on Tuesday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe16-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe16/0",
+          "text": "Rosa examined the north gate on Tuesday."
+        },
+        {
+          "id": "probe16-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe16/1",
+          "text": "Rosa did not inspect the south gate on Tuesday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe17",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe17-0"
+          },
+          {
+            "id": "probe17-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe17-0"
+          },
+          {
+            "id": "probe17-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Zain in Room 11 at 4:25 pm on Thursday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe17-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe17/0",
+          "text": "Zain was in Room 11 at 4:25 pm on Thursday."
+        },
+        {
+          "id": "probe17-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe17/1",
+          "text": "At 4:25 pm on Thursday, Zain was in Room 14."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe18",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe18-1"
+          },
+          {
+            "id": "probe18-0"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe18-0"
+          },
+          {
+            "id": "probe18-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Did Bea inspect the spare wheel on Thursday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe18-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe18/0",
+          "text": "Bea inspected the spare wheel on Thursday."
+        },
+        {
+          "id": "probe18-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe18/1",
+          "text": "Bea never examined the spare wheel that Thursday."
+        }
+      ]
+    },
+    {
+      "asOf": {
+        "beat": 2,
+        "day": 6,
+        "recordedAt": "2026-12-24T00:00:00.000001Z",
+        "revision": 10
+      },
+      "branch": "v7/probe19",
+      "candidates": {
+        "denial": [
+          {
+            "id": "probe19-0"
+          },
+          {
+            "id": "probe19-1"
+          }
+        ],
+        "support": [
+          {
+            "id": "probe19-0"
+          },
+          {
+            "id": "probe19-1"
+          }
+        ]
+      },
+      "links": [],
+      "project": "test",
+      "question": "Was Kofi in Room 24 at 2:00 pm on Monday?",
+      "reader": "observer",
+      "receipts": [
+        {
+          "id": "probe19-0",
+          "occurred": {
+            "beat": 1,
+            "day": 1
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 2
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe19/0",
+          "text": "Kofi was in Room 24 at 2:00 pm on Monday."
+        },
+        {
+          "id": "probe19-1",
+          "occurred": {
+            "beat": 1,
+            "day": 2
+          },
+          "reader": "observer",
+          "received": {
+            "beat": 2,
+            "day": 3
+          },
+          "source": "assumption",
+          "sourceRef": "statement/probe19/1",
+          "text": "The schedule put Kofi in Room 27 at 2:00 pm on Monday."
+        }
+      ]
+    }
+  ],
+  "pin": "01340db8ef7bffec36944a0292108f86d1e9f9b9926410a48041bac37eae9fb9",
+  "probe": "e92b2cf405bf2f2b9256c0d3bc927055ce9534905041bf9d4d419bc1ec3e8d1c"
+}
