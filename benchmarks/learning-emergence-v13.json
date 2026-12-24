@@ -1,0 +1,14 @@
+{
+  "study": "v13",
+  "files": {
+    "benchmarks/learning-emergence-v13.md": "8059606abd53e0d8aaf2a0e5d90864690a31f96a17ae8cbbfc06b25d6e22a5e2",
+    "benchmarks/learning-emergence-v12b.snapshot.json": "a29296cc518e13bf563fdc05fe1bc2fcf8ca428a18c2902b6b69e194e27bd911",
+    "scripts/hunch-benchmark.ts": "0741255cc8ab1415feb07c76faf6e8b7303f7df07a0795dd128a49029d181dd9",
+    "tests/unit/intuition.test.ts": "31e7a80e12d0824d4634e14e24b63f0dc98448337fe0947213524b7b5bce8a63",
+    "lib/rehearsal/intuition.ts": "3b16ceef1cc4ab6d595cbf0ab0815f00a889ba2d2dabad6214e1a31f1aba028d",
+    "lib/rehearsal/hunch-study.ts": "961e9e0975e5a9c4fa961f38c4442fee645dfd39da3473dd10b4a4609d1d7496",
+    "lib/rehearsal/story-time.ts": "f76e6b99ba85f136e5a4f585edcbb63528bbc5daee025572976071930c6c04bf",
+    "lib/rehearsal/story-snapshot.ts": "d170da2cb22d58252abf4648381aa0fd72b7dd802796e119fb111d1ef44b982f",
+    "lib/rehearsal/story-records.ts": "039e7ab665a5b80ebabfa07c20ee869df4d757dfcb86eb4ef9d86dd0ad15ea8b"
+  }
+}
