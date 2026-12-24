@@ -70,7 +70,7 @@ export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
       // A later snapshot supersedes an older copy only once it is in reach.
       const start = realDateOf(-5, through);
       const end = Date.parse(realDateOf(2, through) + "T00:00:00Z");
-      const eligible = new Map<string, BubbleEntry>();
+      const eligible = new Map<string, { item: BubbleEntry; recorded: string }>();
       for (const snapshot of snapshots) {
         if (!inTime(snapshot) || snapshot.run_date > through || snapshot.run_date < start) continue;
         for (const item of snapshot.items) {
@@ -86,16 +86,25 @@ export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
             )
           )
             continue;
-          if ((eligible.get(item.item_id)?.version ?? 0) < item.version) eligible.set(item.item_id, item);
+          // The publication date is separate from when this exact edition
+          // entered the archive. Keep the earliest eligible copy of it.
+          const retrieved = Date.parse(item.retrieved_at);
+          const recorded = new Date(snapshot.updated_at
+            ? Math.max(retrieved, Date.parse(snapshot.updated_at)) : retrieved).toISOString().slice(0, 10);
+          const known = eligible.get(item.item_id);
+          if (!known || known.item.version < item.version ||
+              (known.item.version === item.version && recorded < known.recorded))
+            eligible.set(item.item_id, { item, recorded });
         }
       }
-      const stories = [...eligible.values()].map((item) => {
+      const stories = [...eligible.values()].map(({ item, recorded }) => {
         const date = (item.published_at ?? item.retrieved_at).slice(0, 10);
         const signal = signals.get(item) ?? reportSignal(item, date, "");
         signals.set(item, signal);
         const key = signal.key + ":" + item.version;
         const story = {
           key,
+          recorded,
           date: signal.date,
           title: signal.title,
           item: item.item_id,
@@ -199,14 +208,16 @@ export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
           fresh.add(item.item_id);
           const { reason, question, earlier: prior } = lead;
           if (lead.investigate && question) {
-            (exposure.investigations ??= []).push({
+            const investigation = {
               id: story.key,
               title: story.title,
               date: story.date,
+              recorded: story.recorded,
               question,
               reason,
               concern: c.id,
-            });
+            };
+            (exposure.investigations ??= []).push(investigation);
             continue;
           }
           cues.push({
@@ -216,6 +227,7 @@ export function makeSeed(raw: Raw, inspect?: (pair: ReportPair) => void): Seed {
             ...(prior && { earlier: prior }),
             subject: "story:" + headline,
             type: "Report",
+            recorded: story.recorded,
             date: signal.date,
             title: signal.title,
             reason,

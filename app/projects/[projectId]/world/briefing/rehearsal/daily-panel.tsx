@@ -7,6 +7,8 @@ import { saveRouteSetting } from "./route-actions";
 import { DAYS } from "@/lib/rehearsal/types";
 import { setupWarning } from "@/lib/rehearsal/daily-setup";
 import { MorningBrief } from "./morning-brief";
+import { storyBranch } from "@/lib/rehearsal/story-view";
+import { StoryStamp } from "./story-time";
 import type { DailyData } from "./daily-data";
 
 function Observations({ title, lines, empty }: { title: string; lines: string[]; empty: string }) {
@@ -70,7 +72,7 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
   return (
     <>
       {recap?.summary.morning && <MorningBrief brief={recap.summary.morning} day={recap.day} date={recap.date}
-        note={recap.summary.note} watch={link(recap.id)} />}
+        branch={storyBranch(recap.id)} note={recap.summary.note} watch={link(recap.id)} />}
       <section aria-labelledby="daily-title" aria-busy={pending}
         className="panel grid min-w-0 gap-3 p-5 text-sm sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -138,7 +140,7 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
               <h3 className="font-medium">Route learning · {version ? `Now ${routes.current ? "on" : "off"} · ` : ""}
                 Next fresh rehearsal {routes.next ? "on" : "off"}</h3>
               <p id="route-help" className="help">Characters can use past outcomes with the same partner.
-                To include route learning in the seven-morning trial, turn it on before the trial is provisioned.
+                In new rehearsals they can accept an invitation, revisit a booking and put a completed check aside.
                 The current rehearsal keeps its starting setting. Scheduling and spending permissions stay unchanged.</p>
             </div>
             <button className="btn" type="button" disabled={pending} aria-describedby="route-help"
@@ -162,7 +164,10 @@ export function DailyPanel({ project, data, opening }: { project: string; openin
         {recap && (
           <div className="grid min-w-0 gap-2 border-t border-line pt-2">
             {!recap.summary.morning && <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-medium">Latest completed rehearsal · Day {recap.day}</p>
+              <div>
+                <p className="font-medium">Latest completed rehearsal</p>
+                <StoryStamp day={recap.day} branch={storyBranch(recap.id)} />
+              </div>
               <a href={link(recap.id)} className="link-accent">Watch day {recap.day} →</a>
             </div>}
             <LessonSummary {...recap} />

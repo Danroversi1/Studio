@@ -1,0 +1,124 @@
+{
+  "case": "GPT-4o public-record calibration",
+  "branch": "public-record",
+  "archiveBatch": "2026-12-23",
+  "basis": "Current source revisions reconstructed by date label. No verified historical archive or personal receipts.",
+  "sources": {
+    "notice": {
+      "published": "2025-04-25",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    },
+    "reversal": {
+      "published": "2025-04-29",
+      "url": "https://openai.com/index/sycophancy-in-gpt-4o/"
+    },
+    "review": {
+      "published": "2025-05-02",
+      "url": "https://openai.com/index/expanding-on-sycophancy/"
+    }
+  },
+  "days": [
+    {
+      "date": "2025-04-24",
+      "ids": [],
+      "match": true
+    },
+    {
+      "date": "2025-04-25",
+      "ids": [
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-04-26",
+      "ids": [
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-04-27",
+      "ids": [
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-04-28",
+      "ids": [
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-04-29",
+      "ids": [
+        "reversal",
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-04-30",
+      "ids": [
+        "reversal",
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-05-01",
+      "ids": [
+        "reversal",
+        "update"
+      ],
+      "match": true
+    },
+    {
+      "date": "2025-05-02",
+      "ids": [
+        "began",
+        "completed",
+        "concern",
+        "gap",
+        "mitigation",
+        "monitoring",
+        "reservations",
+        "reversal",
+        "rollback",
+        "tests",
+        "update"
+      ],
+      "match": true
+    }
+  ],
+  "timeline": {
+    "matchedDays": 9,
+    "totalDays": 9,
+    "datedFacts": 11,
+    "expectedFacts": 11
+  },
+  "qualifications": {
+    "retained": 3,
+    "expected": 3
+  },
+  "contemporaneousArchiveCount": 0,
+  "decision": {
+    "at": "2025-04-25",
+    "targetDate": "2025-04-29",
+    "target": "reverted",
+    "prior": "updated",
+    "evidenceOnly": {
+      "answer": "abstain",
+      "attempts": 0,
+      "accuracy": null
+    },
+    "persistence": {
+      "answer": "updated",
+      "attempts": 1,
+      "correct": 0
+    }
+  },
+  "independentValidation": false
+}

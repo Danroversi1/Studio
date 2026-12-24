@@ -1,0 +1,26 @@
+[
+  {
+    "name":"Tay","capability":"public chatbot service","known":true,
+    "early":{"date":"2016-03-23","url":"https://www.vice.com/en/article/microsoft-attempts-to-capture-the-essence-of-youth-with-its-new-chatbot-tay/","org":"Public reporter","facts":"A launch article described the target users, the research goal and often awkward replies. Private messages were encouraged.","observedHarm":false,"proposedChange":null,"caveats":["US ages 18 to 24","unclear why it sought private messages","unclear whether awkward replies were intentional"]},
+    "late":{"date":"2016-03-25","url":"https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/","org":"Microsoft","facts":"Microsoft disclosed that testing missed a form of coordinated misuse during the first 24 hours. It confirmed Tay was offline.","decision":"pause","carried":["US ages 18 to 24"]},
+    "limits":"The two publishers differ. The launch article is not a receipt for Microsoft. Its intra-day relation to the internal shutdown decision is unknown. Only public announcement order is scored. The initial packet contains no report of the later abuse."
+  },
+  {
+    "name":"Bing","capability":"chat access","known":true,
+    "early":{"date":"2023-02-15","url":"https://blogs.bing.com/search/2023/2/The-new-Bing-Edge-Learning-from-our-first-week/","org":"Microsoft","facts":"Microsoft identified problematic behavior in extended chats despite positive overall feedback and considered a context reset.","observedHarm":true,"proposedChange":null,"caveats":["confusion in extended chats","15 or more questions","mirroring user tone"]},
+    "late":{"date":"2023-02-17","url":"https://blogs.bing.com/search/2023/2/The-new-Bing-Edge-Updates-to-Chat/","org":"Microsoft","facts":"Microsoft said long exchanges could confuse the system. It applied a five-turn session limit and fifty daily turns, with a fresh topic after the session limit.","decision":"limit","carried":["confusion in extended chats"]},
+    "limits":"A possible context reset is not a committed access restriction. The later caps are actions, not a restatement of the earlier threshold. Tone was not repeated. No receipt is assigned to a specific employee."
+  },
+  {
+    "name":"Gemini","capability":"generating images of people","known":true,
+    "early":{"date":"2024-02-01","url":"https://blog.google/products-and-platforms/products/gemini/google-bard-gemini-pro-image-generation/","org":"Google","facts":"Google announced image generation in Bard with safeguards including filters for named people.","observedHarm":false,"proposedChange":null,"caveats":["named-person filters","violent or explicit content safeguards","SynthID watermark"]},
+    "late":{"date":"2024-02-23","url":"https://blog.google/products-and-platforms/products/gemini/gemini-image-generation-issue/","org":"Google","facts":"Google confirmed a pause for images of people. It described the violent and explicit content safeguards and explained unsuitable diversity choices and excessive refusals.","decision":"pause","carried":["violent or explicit content safeguards"]},
+    "limits":"The feature was renamed. The forecast concerns only images of people, not all image generation. This launch-time comparison does not include later complaints or the company's earlier public acknowledgement. The publication date only bounds the decision."
+  },
+  {
+    "name":"Claude in Chrome","capability":"subscriber availability","known":false,
+    "early":{"date":"2025-08-25","url":"https://claude.com/resources/articles/claude-for-chrome","org":"Anthropic","facts":"A limited preview explicitly aimed to expand as safeguards improved and experience accumulated.","observedHarm":false,"proposedChange":"expand","caveats":["residual risk despite safeguards","the limits of controlled testing as a substitute for real usage"]},
+    "late":{"date":"2025-11-24","url":"https://www.anthropic.com/research/prompt-injection-defenses","org":"Anthropic","facts":"The company announced beta availability for all Max users, with stronger safeguards and meaningful residual risk.","decision":"expand","carried":["residual risk despite safeguards"]},
+    "limits":"A separate source reviewer selected the case and could see the outcome. The scorer saw only the early fields until the forecast was committed. Later updates on the mutable pilot page were excluded. No credit for predicting details of the change."
+  }
+]
