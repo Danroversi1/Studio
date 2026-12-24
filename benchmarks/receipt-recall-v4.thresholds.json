@@ -1,0 +1,2272 @@
+{
+  "bootstrap": {
+    "denial": {
+      "otherAbsent": {
+        "boundary": 0.9992655197055911,
+        "conditionalPercentiles": [
+          0.9910149,
+          0.9992436,
+          0.9999885
+        ],
+        "unreachable": 90
+      },
+      "otherCertain": {
+        "boundary": 0.7195637052698,
+        "conditionalPercentiles": [
+          0.3686327,
+          0.7318909,
+          0.9521726
+        ],
+        "unreachable": 2
+      }
+    },
+    "draws": 1000,
+    "support": {
+      "otherAbsent": {
+        "boundary": 0.9144066493423539,
+        "conditionalPercentiles": [
+          0.8380359,
+          0.9143924,
+          0.9721017
+        ],
+        "unreachable": 0
+      },
+      "otherCertain": {
+        "boundary": 0.26152982884120235,
+        "conditionalPercentiles": [
+          0.1600682,
+          0.2659825,
+          0.395209
+        ],
+        "unreachable": 0
+      }
+    },
+    "temperature": {
+      "conditionalPercentiles": [
+        2.2,
+        2.65,
+        3.15
+      ],
+      "unreachable": 0
+    }
+  },
+  "calibration": {
+    "costDeltaPerQuery": -0.5625,
+    "metrics": {
+      "noContext": {
+        "answered": 0,
+        "errors": [],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0
+          ]
+        ],
+        "missedDisputes": [
+          "q0_1",
+          "q5_0",
+          "q10_0",
+          "q14_0",
+          "q19_1"
+        ],
+        "totalCost": 35
+      },
+      "primary": {
+        "answered": 0,
+        "errors": [],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0
+          ]
+        ],
+        "missedDisputes": [
+          "q0_1",
+          "q5_0",
+          "q10_0",
+          "q14_0",
+          "q19_1"
+        ],
+        "totalCost": 35
+      },
+      "uniform": {
+        "answered": 21,
+        "errors": [
+          "q0_1",
+          "q5_0",
+          "q10_0",
+          "q11_0",
+          "q14_0",
+          "q19_1",
+          "q20_0",
+          "q20_1",
+          "q23_1"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            17,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            13,
+            0,
+            0
+          ],
+          [
+            8,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "missedDisputes": [
+          "q0_1",
+          "q5_0",
+          "q10_0",
+          "q14_0",
+          "q19_1"
+        ],
+        "totalCost": 82
+      },
+      "v3": {
+        "answered": 23,
+        "errors": [
+          "q4_0",
+          "q10_0",
+          "q11_0",
+          "q19_1",
+          "q20_0",
+          "q20_1",
+          "q22_1",
+          "q23_1"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            15,
+            1,
+            2,
+            0
+          ],
+          [
+            5,
+            10,
+            0,
+            0
+          ],
+          [
+            5,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            3
+          ]
+        ],
+        "missedDisputes": [
+          "q10_0",
+          "q19_1"
+        ],
+        "totalCost": 62
+      }
+    },
+    "pairCheck": {
+      "context": {
+        "CEN": [
+          [
+            12,
+            0,
+            3
+          ],
+          [
+            3,
+            17,
+            0
+          ],
+          [
+            40,
+            4,
+            161
+          ]
+        ],
+        "brier": 0.300404
+      },
+      "discountedByClass": [
+        1,
+        0,
+        69
+      ],
+      "fullyNeutralizedByClass": [
+        0,
+        0,
+        48
+      ],
+      "raw": {
+        "CEN": [
+          [
+            13,
+            0,
+            2
+          ],
+          [
+            3,
+            17,
+            0
+          ],
+          [
+            63,
+            4,
+            138
+          ]
+        ],
+        "brier": 0.513697
+      },
+      "scaled": {
+        "CEN": [
+          [
+            13,
+            0,
+            2
+          ],
+          [
+            3,
+            17,
+            0
+          ],
+          [
+            63,
+            4,
+            138
+          ]
+        ],
+        "brier": 0.420691
+      }
+    },
+    "pairedFamilyInterval": [
+      -1.3125,
+      0.10417
+    ],
+    "passes": false,
+    "traces": {
+      "q0_0": {
+        "best": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q0_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "hedge"
+          ]
+        },
+        "expectedCosts": [
+          0.527044,
+          4.935194,
+          4.124456,
+          2.945913
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q0_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.19596,
+          0.331083
+        ]
+      },
+      "q0_1": {
+        "best": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q0_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "hedge"
+          ]
+        },
+        "expectedCosts": [
+          1.183325,
+          4.713754,
+          6.468999,
+          1.633349
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q0_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.737933,
+          0.445392
+        ]
+      },
+      "q10_0": {
+        "best": {
+          "denial": "m4",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q10_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "hedge"
+          ]
+        },
+        "expectedCosts": [
+          0.994296,
+          3.043603,
+          6.190306,
+          2.011408
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q10_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.759373,
+          0.234923
+        ]
+      },
+      "q10_1": {
+        "best": {
+          "denial": "m0",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q10_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "hedge"
+          ]
+        },
+        "expectedCosts": [
+          0.566065,
+          5.110018,
+          3.877886,
+          2.867869
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q10_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.180355,
+          0.38571
+        ]
+      },
+      "q11_0": {
+        "best": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q11_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m4": [
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.97588,
+          3.640235,
+          6.028692,
+          2.04824
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q11_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.686978,
+          0.288902
+        ]
+      },
+      "q11_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q11_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          1.051599,
+          3.504934,
+          6.293221,
+          1.896803
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q11_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.758157,
+          0.293442
+        ]
+      },
+      "q12_0": {
+        "best": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q12_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m4": [
+            "other named subject"
+          ]
+        },
+        "expectedCosts": [
+          0.521443,
+          4.929463,
+          4.128043,
+          2.957115
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q12_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.193936,
+          0.327506
+        ]
+      },
+      "q12_1": {
+        "best": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q12_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "other named subject"
+          ]
+        },
+        "expectedCosts": [
+          0.637267,
+          5.057259,
+          4.108692,
+          2.725466
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q12_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.239586,
+          0.397681
+        ]
+      },
+      "q13_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q13_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.868887,
+          3.948373,
+          5.62291,
+          2.262227
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q13_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.573988,
+          0.294899
+        ]
+      },
+      "q13_1": {
+        "best": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q13_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.45258,
+          4.372221,
+          4.723742,
+          3.09484
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q13_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.255583,
+          0.196997
+        ]
+      },
+      "q14_0": {
+        "best": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q14_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "weekday",
+            "different object wording"
+          ],
+          "m3": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          1.198542,
+          4.619102,
+          6.573521,
+          1.602917
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q14_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.762139,
+          0.436403
+        ]
+      },
+      "q14_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q14_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "weekday"
+          ],
+          "m1": [
+            "weekday"
+          ],
+          "m2": [
+            "different object wording"
+          ],
+          "m4": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.575958,
+          5.330194,
+          3.38651,
+          2.848085
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q14_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.126005,
+          0.449952
+        ]
+      },
+      "q15_0": {
+        "best": {
+          "denial": "m4",
+          "support": "m2"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q15_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.551365,
+          5.158192,
+          3.759992,
+          2.897271
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q15_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.159166,
+          0.392199
+        ]
+      },
+      "q15_1": {
+        "best": {
+          "denial": "m0",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q15_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.579484,
+          5.142996,
+          3.83696,
+          2.841031
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q15_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.180906,
+          0.398579
+        ]
+      },
+      "q16_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q16_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "incompatible qualifier"
+          ],
+          "m3": [
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.621166,
+          5.314878,
+          3.54538,
+          2.757667
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q16_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.163125,
+          0.458041
+        ]
+      },
+      "q16_1": {
+        "best": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q16_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "incompatible qualifier"
+          ],
+          "m3": [
+            "different object wording"
+          ],
+          "m4": [
+            "incompatible qualifier",
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.654501,
+          4.735429,
+          4.570854,
+          2.690997
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q16_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.313536,
+          0.340965
+        ]
+      },
+      "q17_0": {
+        "best": {
+          "denial": "m3",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q17_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m3": [
+            "possible role reversal",
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.770273,
+          3.724616,
+          5.479349,
+          2.459453
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q17_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.531364,
+          0.238909
+        ]
+      },
+      "q17_1": {
+        "best": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q17_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m4": [
+            "possible role reversal",
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          1.01985,
+          3.504042,
+          6.193102,
+          1.960299
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q17_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.734013,
+          0.285837
+        ]
+      },
+      "q18_0": {
+        "best": {
+          "denial": "m3",
+          "support": "m2"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q18_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.470251,
+          5.014655,
+          3.960564,
+          3.059499
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q18_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.147284,
+          0.322966
+        ]
+      },
+      "q18_1": {
+        "best": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q18_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.965896,
+          2.709813,
+          6.147601,
+          2.068209
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q18_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.76943,
+          0.196466
+        ]
+      },
+      "q19_0": {
+        "best": {
+          "denial": "m3",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q19_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "other named subject"
+          ],
+          "m2": [
+            "hedge"
+          ],
+          "m4": [
+            "other named subject"
+          ]
+        },
+        "expectedCosts": [
+          0.340822,
+          4.576597,
+          4.582829,
+          3.318356
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q19_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.17093,
+          0.169892
+        ]
+      },
+      "q19_1": {
+        "best": {
+          "denial": "m4",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q19_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "hedge"
+          ],
+          "m3": [
+            "other named subject"
+          ]
+        },
+        "expectedCosts": [
+          1.218812,
+          4.325811,
+          6.74945,
+          1.562376
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q19_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.811376,
+          0.407436
+        ]
+      },
+      "q1_0": {
+        "best": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q1_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "other named subject"
+          ]
+        },
+        "expectedCosts": [
+          0.613204,
+          5.243037,
+          3.697742,
+          2.773591
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q1_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.177828,
+          0.435377
+        ]
+      },
+      "q1_1": {
+        "best": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q1_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "other named subject"
+          ],
+          "m2": [
+            "possible role reversal"
+          ],
+          "m4": [
+            "possible role reversal"
+          ]
+        },
+        "expectedCosts": [
+          1.016833,
+          4.14833,
+          6.005825,
+          1.966334
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q1_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.663208,
+          0.353625
+        ]
+      },
+      "q20_0": {
+        "best": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q20_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.935875,
+          4.50651,
+          5.55417,
+          2.12825
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q20_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.555243,
+          0.380632
+        ]
+      },
+      "q20_1": {
+        "best": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q20_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          1.037439,
+          4.58609,
+          5.893685,
+          1.925123
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q20_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.627686,
+          0.409753
+        ]
+      },
+      "q21_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q21_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "weekday"
+          ],
+          "m2": [
+            "weekday"
+          ],
+          "m3": [
+            "weekday"
+          ],
+          "m4": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.86623,
+          2.022534,
+          5.955557,
+          2.26754
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q21_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.760867,
+          0.105363
+        ]
+      },
+      "q21_1": {
+        "best": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q21_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "weekday"
+          ],
+          "m3": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.510764,
+          4.196784,
+          4.876386,
+          2.978473
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q21_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.312015,
+          0.198748
+        ]
+      },
+      "q22_0": {
+        "best": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q22_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "possible role reversal"
+          ]
+        },
+        "expectedCosts": [
+          0.937389,
+          3.721566,
+          5.893408,
+          2.125222
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q22_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.649681,
+          0.287708
+        ]
+      },
+      "q22_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q22_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.577685,
+          5.337472,
+          3.36933,
+          2.84463
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q22_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.124831,
+          0.452854
+        ]
+      },
+      "q23_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q23_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.635137,
+          5.255188,
+          3.728034,
+          2.729726
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q23_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.190306,
+          0.444831
+        ]
+      },
+      "q23_1": {
+        "best": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q23_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          1.031514,
+          3.753781,
+          6.175292,
+          1.936973
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q23_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.717549,
+          0.313964
+        ]
+      },
+      "q2_0": {
+        "best": {
+          "denial": "m1",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q2_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "other named subject"
+          ],
+          "m3": [
+            "other named subject"
+          ]
+        },
+        "expectedCosts": [
+          0.373792,
+          4.600121,
+          4.532888,
+          3.252416
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q2_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.181293,
+          0.192499
+        ]
+      },
+      "q2_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q2_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {},
+        "expectedCosts": [
+          0.958606,
+          3.382288,
+          6.037309,
+          2.082789
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q2_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.700555,
+          0.258051
+        ]
+      },
+      "q3_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q3_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "weekday"
+          ],
+          "m3": [
+            "weekday"
+          ],
+          "m4": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.483326,
+          4.451742,
+          4.660713,
+          3.033349
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q3_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.259077,
+          0.224249
+        ]
+      },
+      "q3_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q3_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "weekday"
+          ],
+          "m1": [
+            "weekday"
+          ],
+          "m2": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.613195,
+          5.13688,
+          3.916084,
+          2.773611
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q3_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.204864,
+          0.40833
+        ]
+      },
+      "q4_0": {
+        "best": {
+          "denial": "m3",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q4_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.574095,
+          5.291087,
+          3.49032,
+          2.851811
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q4_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.136983,
+          0.437111
+        ]
+      },
+      "q4_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q4_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m2": [
+            "possible role reversal",
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.616092,
+          4.785776,
+          4.443253,
+          2.767816
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q4_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.279503,
+          0.33659
+        ]
+      },
+      "q5_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q5_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m4": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          1.277044,
+          4.824005,
+          6.878822,
+          1.445912
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q5_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.809757,
+          0.467287
+        ]
+      },
+      "q5_1": {
+        "best": {
+          "denial": "m3",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q5_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m4": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          1.152876,
+          3.982348,
+          6.557972,
+          1.694248
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q5_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.791073,
+          0.361803
+        ]
+      },
+      "q6_0": {
+        "best": {
+          "denial": "m3",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q6_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "weekday",
+            "other named subject"
+          ],
+          "m2": [
+            "weekday",
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          1.179301,
+          4.121967,
+          6.631801,
+          1.641398
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q6_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.798803,
+          0.380498
+        ]
+      },
+      "q6_1": {
+        "best": {
+          "denial": "m4",
+          "support": "m2"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q6_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "weekday",
+            "other named subject"
+          ],
+          "m2": [
+            "weekday"
+          ]
+        },
+        "expectedCosts": [
+          0.509472,
+          5.131529,
+          3.765282,
+          2.981055
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q6_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.140882,
+          0.36859
+        ]
+      },
+      "q7_0": {
+        "best": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q7_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "phase"
+          ],
+          "m2": [
+            "phase",
+            "different object wording"
+          ],
+          "m3": [
+            "hedge"
+          ],
+          "m4": [
+            "phase"
+          ]
+        },
+        "expectedCosts": [
+          0.564858,
+          5.276542,
+          3.509522,
+          2.870284
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q7_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.135177,
+          0.429681
+        ]
+      },
+      "q7_1": {
+        "best": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q7_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "phase"
+          ],
+          "m1": [
+            "phase"
+          ],
+          "m2": [
+            "different object wording"
+          ],
+          "m3": [
+            "phase",
+            "hedge"
+          ]
+        },
+        "expectedCosts": [
+          0.39432,
+          4.742614,
+          4.361663,
+          3.21136
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q7_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.165414,
+          0.228906
+        ]
+      },
+      "q8_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m2"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q8_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m1": [
+            "phase"
+          ]
+        },
+        "expectedCosts": [
+          0.559642,
+          4.848644,
+          4.282057,
+          2.880716
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q8_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.232605,
+          0.327037
+        ]
+      },
+      "q8_1": {
+        "best": {
+          "denial": "m1",
+          "support": "m1"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q8_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m0": [
+            "phase"
+          ],
+          "m2": [
+            "phase"
+          ],
+          "m3": [
+            "phase"
+          ],
+          "m4": [
+            "phase"
+          ]
+        },
+        "expectedCosts": [
+          0.768383,
+          3.361465,
+          5.5971,
+          2.463235
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q8_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.570494,
+          0.197888
+        ]
+      },
+      "q9_0": {
+        "best": {
+          "denial": "m0",
+          "support": "m0"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q9_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m3": [
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.516704,
+          4.861921,
+          4.221404,
+          2.966591
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q9_0",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.204976,
+          0.311729
+        ]
+      },
+      "q9_1": {
+        "best": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "decision": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q9_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "discounts": {
+          "m3": [
+            "different object wording"
+          ]
+        },
+        "expectedCosts": [
+          0.581475,
+          5.264847,
+          3.572947,
+          2.83705
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q9_1",
+          "state": "unknown"
+        },
+        "sideProbabilities": [
+          0.149746,
+          0.431729
+        ]
+      }
+    },
+    "visibilityErrors": 0
+  },
+  "params": {
+    "noContext": [
+      [
+        0.008457817032213653,
+        2.703595846821241
+      ],
+      [
+        -1.0854111447378594,
+        1.3250841590547386
+      ]
+    ],
+    "primary": [
+      [
+        0.008457817032213653,
+        2.703595846821241
+      ],
+      [
+        -1.03901259888975,
+        1.4681777656559292
+      ]
+    ],
+    "temperature": 2.65
+  },
+  "pin": "d1d0515897973d8710e8ac9a1a91a2ed86de3df86dbbc8cfef1f93897c490b64"
+}
