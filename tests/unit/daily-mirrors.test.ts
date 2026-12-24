@@ -1,5 +1,5 @@
-// Only the agenda and delivery hooks can diverge from the registered
-// source. In particular there must be no parallel edit to the scheduling,
+// Only the agenda, delivery and pinned cast resolver hooks can diverge from
+// registered source. In particular there must be no parallel edit to scheduling,
 // sampling, reward, delivery or emotional feedback rules.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import { test } from "node:test";
 const read = (name: string) =>
   readFileSync(new URL("../../lib/rehearsal/" + name + ".ts", import.meta.url), "utf8").replaceAll("\r\n","\n");
 
-test("daily mirrors differ from registered code only at the check lifecycle hooks", () => {
+test("daily mirrors differ from registered code only at the check lifecycle and cast resolver hooks", () => {
   const aftermath = read("daily-aftermath").split("\n").slice(1).join("\n")
     .replace("import { followRetests } from \"./daily-exchange\";\n", "import { followRetests } from \"./exchange\";\n");
   assert.equal(aftermath, read("aftermath"));
@@ -39,6 +39,8 @@ import { liveChecks } from "./live-checks";
 `);
   assert.equal(exchange, read("exchange"));
   const engine = read("daily-engine").split("\n").slice(1).join("\n")
+    .replace('import { dailyCast } from "./daily-seed";\n', "")
+    .replace("  const namedCastMembers = dailyCast(seed, actors);", "  const namedCastMembers = namedCast(actors);")
     .replace("  checks?: ReturnType<typeof import(\"./live-checks\").liveChecks>;\n", "")
     .replace("  checks?: DayFlow[\"checks\"],\n", "")
     .replace(`  // A lab receipt can change tomorrow's agenda, never today's evidence,

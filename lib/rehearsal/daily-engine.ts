@@ -5,6 +5,7 @@ import { stage } from "./drama";
 import { createMind, observe, predict, type Mind } from "./mind";
 import { createMemory, remember, type Memory } from "./memory";
 import { decide, namedCast } from "./intentions";
+import { dailyCast } from "./daily-seed";
 import { societyPlan, societyShift } from "./society";
 import { forParticipant, impact, validateBeats, type DirectorBeat } from "./director-beats";
 import { bound } from "../sim/rules";
@@ -245,7 +246,7 @@ export function run(
   const seen = new Map<string, number>();
   let yesterday: Step[] = [];
   const staged = new Set<string>();
-  const namedCastMembers = namedCast(actors);
+  const namedCastMembers = dailyCast(seed, actors);
   const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry, flow?.recordEncounter, flow?.goals);
   const trials = societyPlan(seed, experiment);
   for (let day = seed.day; day < seed.day + days; day++) {

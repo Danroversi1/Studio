@@ -169,6 +169,7 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
     ...beats.map(b => b.id),
   ];
   const routePolicy = parent ? parent.seed : fresh;
+  const v2 = routePolicy.routeLearning === true && routePolicy.routeVersion === 2;
   const seed: Seed = snapshot({
     day: prior?.day ?? slot.day, anchor: fresh.anchor, today: slot.run_date, regions: fresh.regions,
     actors: prior?.actors ?? fresh.actors,
@@ -176,7 +177,8 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
     // This switch is pinned for the whole generation, even if a profile
     // edit makes us discard that generation's previous simulation state.
     routeLearning: routePolicy.routeLearning === true ? true : undefined,
-    routeVersion: routePolicy.routeLearning === true && routePolicy.routeVersion === 2 ? 2 : undefined,
+    routeVersion: v2 ? 2 : undefined,
+    castNamesVersion: v2 && (!parent || parent.seed.castNamesVersion === 2) ? 2 : undefined,
     intentPolicy: prior ? prior.intentPolicy : fresh.intentPolicy,
     relationships: prior ? prior.relationships : fresh.relationships,
     exposures: [...prior?.exposures ?? [], ...todayOnly(fresh)],

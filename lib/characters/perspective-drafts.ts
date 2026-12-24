@@ -1,5 +1,5 @@
 import { openingMove } from "../rehearsal/opening-moves";
-import { namedCast } from "../rehearsal/intentions";
+import { resolveCastNames } from "../rehearsal/cast-names";
 import { concernsAt, type Entry, type Target } from "./concerns";
 import type { PerspectiveDesk, expectations } from "./perspectives";
 
@@ -67,7 +67,7 @@ export function draftReadings(
   desk: PerspectiveDesk,
   views: View[],
 ): Draft[] {
-  const named = namedCast([{ id: target.character, name: observer }, ...desk.partners]);
+  const named = resolveCastNames([{ id: target.character, name: observer }, ...desk.partners]);
   const seen = new Set(
     desk.rows
       .filter((r) => r.project_id === target.project && r.character_id === target.character && r.day <= day)
