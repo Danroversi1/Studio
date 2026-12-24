@@ -1,0 +1,514 @@
+[
+  {
+    "id": "799c12f4f48df920cc",
+    "question": "Did Vera Quinn inspect the wooden bench on Wednesday afternoon?",
+    "texts": [
+      "Vera Quinn did not inspect the wooden bench on Wednesday afternoon.",
+      "Vera Quinn planned to check over the wooden bench at 3:30 p.m. on Wednesday."
+    ]
+  },
+  {
+    "id": "b03c76bf3b37fc066d",
+    "question": "Did Amir Selby inspect the school gate between 8 a.m. and noon on Tuesday?",
+    "texts": [
+      "Amir Selby inspected the school gate at 11:20 a.m. on Tuesday.",
+      "Amir Selby made no inspection of the school gate before noon on Tuesday."
+    ]
+  },
+  {
+    "id": "7fb1bffdb0ff13a74e",
+    "question": "Was Lena Gray in Room 201 at 8:20 a.m. on Friday?",
+    "texts": [
+      "Lena Gray sat in Room 201 at 08:20 on Friday.",
+      "Lena Gray was in Room 202 at 8:20 a.m. on Saturday."
+    ]
+  },
+  {
+    "id": "6692e690bf0ae9df82",
+    "question": "Was Arlo Lane inside Room 26 at 12:40 p.m. on Wednesday?",
+    "texts": [
+      "Arlo Lane was in Room 26 at twenty to one on Wednesday afternoon.",
+      "From 12:30 p.m. until 1 p.m. on Wednesday, Arlo Lane remained inside Room 26."
+    ]
+  },
+  {
+    "id": "fb672b4ca8061ce010",
+    "question": "Was there a Friday inspection of the bakery oven by Asha Reed?",
+    "texts": [
+      "It was Asha Reed who examined the bakery oven on Friday morning.",
+      "The bakery oven received no inspection from Asha Reed on Friday."
+    ]
+  },
+  {
+    "id": "3a878ae59ee6c553b6",
+    "question": "Was the porch roof inspected on Sunday by Clark Lee?",
+    "texts": [
+      "Clark Lee examined the porch roof on Sunday.",
+      "Clark Lee did not perform a Sunday inspection of the porch roof."
+    ]
+  },
+  {
+    "id": "1b8b722a0a9d677676",
+    "question": "At 16:40 on Wednesday, was Joel Dunn in Room 87?",
+    "texts": [
+      "Room 78 was where Joel Dunn was sitting at 16:40 on Wednesday.",
+      "Joel Dunn stood in Room 87 at 4:40 p.m. on Wednesday."
+    ]
+  },
+  {
+    "id": "c5ee08bb3033e2320a",
+    "question": "Was Celia Wade in Room 17 at 10:50 a.m. on Tuesday?",
+    "texts": [
+      "At ten to eleven on Tuesday morning, Celia Wade was seated in Room 18.",
+      "Celia Wade was inside Room 17 at 10:50 on Tuesday morning."
+    ]
+  },
+  {
+    "id": "5a35d5c0c3d2b72e71",
+    "question": "Did Leila Kent inspect the silver kettle on Friday?",
+    "texts": [
+      "Leila Kent checked the silver kettle over on Friday afternoon.",
+      "On Thursday, Leila Kent never inspected the silver kettle."
+    ]
+  },
+  {
+    "id": "ddbdd5247c956c5354",
+    "question": "Was Joy Park in Room 11 at 9 a.m. on Tuesday?",
+    "texts": [
+      "Joy Park was seated in Room 11 at nine o'clock on Tuesday morning.",
+      "Joy Park was outside Room 11 at 9 p.m. on Tuesday."
+    ]
+  },
+  {
+    "id": "af8b7b636a2299b3a1",
+    "question": "At 11:05 a.m. on Saturday, was Ivan Blake in Room 9?",
+    "texts": [
+      "At five past eleven on Saturday morning, Ivan Blake stood inside Room 10.",
+      "Ivan Blake was physically present in Room 9 at 11:05 on Saturday morning."
+    ]
+  },
+  {
+    "id": "9a4c1703ba5fd80469",
+    "question": "Did Emma Voss inspect the pressure gauge on Saturday?",
+    "texts": [
+      "Emma Voss inspected the pressure gauge on Saturday afternoon.",
+      "The supervisor was unsure whether Emma Voss had checked the pressure gauge on Saturday."
+    ]
+  },
+  {
+    "id": "8ec97968531d707809",
+    "question": "Was Winnie Cole in Room 101 at 9:10 a.m. on Saturday?",
+    "texts": [
+      "At 09:10 on Saturday, Winnie Cole was nowhere in Room 101.",
+      "Winnie Cole may have been sitting in Room 101 at ten past nine on Saturday morning."
+    ]
+  },
+  {
+    "id": "34509b823c6cc10345",
+    "question": "Was Malcolm Day in Room 112 at 9:45 a.m. on Thursday?",
+    "texts": [
+      "Malcolm Day was seated in Room 112 at a quarter to ten on Thursday morning.",
+      "At 09:45 on Thursday, Malcolm Day was inside Room 121."
+    ]
+  },
+  {
+    "id": "2a193da7ca04fcb3b6",
+    "question": "Was the rescue boat examined by Bert Nash on Wednesday evening?",
+    "texts": [
+      "Bert Nash did no inspection of the rescue boat on Wednesday.",
+      "The rescue boat went unchecked by Bert Nash on Wednesday evening."
+    ]
+  },
+  {
+    "id": "fea142d0ce8de95f31",
+    "question": "Was Mina Roy in Room 85 at 1:25 p.m. on Sunday?",
+    "texts": [
+      "At 13:25 on Sunday, Mina Roy was seated in Room 85.",
+      "It is doubtful that Mina Roy was in Room 85 at 1:25 p.m. on Sunday."
+    ]
+  },
+  {
+    "id": "19c012d47e893df29e",
+    "question": "At 17:30 on Monday, was Miles York in Room 39?",
+    "texts": [
+      "Miles York was in Room 38 at 5:30 p.m. on Monday.",
+      "Miles York was not inside Room 39 at half past five on Monday afternoon."
+    ]
+  },
+  {
+    "id": "a72bdbe2d306d05fa6",
+    "question": "Did Owen Field inspect the green kayak on Monday afternoon?",
+    "texts": [
+      "Owen Field performed no inspection of the green kayak on Monday afternoon.",
+      "The green kayak was examined by Owen Field at 9 a.m. on Monday."
+    ]
+  },
+  {
+    "id": "0c521fa50759e72146",
+    "question": "Was the hotel sign inspected by Gus Hill on Friday?",
+    "texts": [
+      "Gus Hill did not inspect the hotel sign at any point on Friday.",
+      "Gus Hill was scheduled to inspect the hotel sign at 10 a.m. on Friday."
+    ]
+  },
+  {
+    "id": "0e3035bdc7d3871aec",
+    "question": "Was the west stairway railing inspected by Gemma Lin on Wednesday?",
+    "texts": [
+      "Gemma Lin did no inspection of the west stairway railing on Wednesday.",
+      "Wednesday's evening inspection of the west stairway railing was carried out by Gemma Lin."
+    ]
+  },
+  {
+    "id": "7771511d41e21bca0e",
+    "question": "Was Sam Yates inside Room 67 at 18:10 on Monday?",
+    "texts": [
+      "Sam Yates was booked to attend a meeting in Room 67 at 6:10 p.m. on Monday.",
+      "Sam Yates was absent from Room 67 at 18:10 on Monday."
+    ]
+  },
+  {
+    "id": "94892a9750af450763",
+    "question": "Did Nia Stone inspect the stage curtain on Saturday morning?",
+    "texts": [
+      "Saturday morning saw Nia Stone carry out an inspection of the stage curtain.",
+      "Not once on Saturday morning did Nia Stone check over the stage curtain."
+    ]
+  },
+  {
+    "id": "73288d40cc2ea5728b",
+    "question": "Did Flora Grant inspect the pool ladder on Thursday?",
+    "texts": [
+      "On Thursday the pool ladder was left entirely unchecked by Flora Grant.",
+      "Flora Grant made an inspection of the pool ladder on Thursday."
+    ]
+  },
+  {
+    "id": "94812cc9fd5194f16f",
+    "question": "Did Sonia Das inspect the cellar window on Tuesday?",
+    "texts": [
+      "At 16:30 on Tuesday, Sonia Das inspected the cellar window.",
+      "Sonia Das made a Tuesday afternoon inspection of the cellar window."
+    ]
+  },
+  {
+    "id": "7c5570d4e26251c7bf",
+    "question": "Was Declan Cook in Room 44 at 15:45 on Friday?",
+    "texts": [
+      "Declan Cook was expected in Room 44 at 3:45 p.m. on Friday.",
+      "Declan Cook was inside Room 45 at 15:45 on Friday."
+    ]
+  },
+  {
+    "id": "85479953eff235b89b",
+    "question": "Did Eli Shaw inspect the ticket machine on Wednesday afternoon?",
+    "texts": [
+      "Eli Shaw conducted a check of the ticket machine at 3 p.m. on Wednesday.",
+      "Eli Shaw didn't inspect the ticket machine at any time on Wednesday."
+    ]
+  },
+  {
+    "id": "971e414636196b7971",
+    "question": "Was Mark Ellis inside Room 16 at 4:45 p.m. on Saturday?",
+    "texts": [
+      "Mark Ellis was not in Room 16 at 16:45 on Saturday.",
+      "Mary Ellis was inside Room 16 at a quarter to five on Saturday afternoon."
+    ]
+  },
+  {
+    "id": "51f800156baa75366d",
+    "question": "Was Dina Moss in Room 37 at 6 p.m. on Friday?",
+    "texts": [
+      "Dina Moss was sitting in Room 73 at six o'clock on Friday evening.",
+      "Inside Room 37 at 18:00 on Friday was Dina Moss."
+    ]
+  },
+  {
+    "id": "6eabc2466dd7a4aac1",
+    "question": "Was Tom Baird in Room 49 at 2:55 p.m. on Wednesday?",
+    "texts": [
+      "Tom Baird was probably inside Room 49 at five to three on Wednesday afternoon.",
+      "At 14:55 on Wednesday, Tom Baird was standing in Room 48."
+    ]
+  },
+  {
+    "id": "e7fe0a0a23c1380d3a",
+    "question": "Did Anita Yu inspect the bedroom radiator on Monday?",
+    "texts": [
+      "Anita Yu inspected the bedroom radiator on Monday.",
+      "The Monday log contains no entry for an inspection of the bedroom radiator by Anita Yu."
+    ]
+  },
+  {
+    "id": "e091ae17076c49156c",
+    "question": "Did Helen Pike inspect the delivery van on Monday?",
+    "texts": [
+      "Monday went by without Helen Pike inspecting the delivery van even once.",
+      "Helen Pike gave the delivery van a thorough check on Monday afternoon."
+    ]
+  },
+  {
+    "id": "8a9f677abceea7d3df",
+    "question": "Was the kitchen fire door checked over by Indira Bose on Tuesday?",
+    "texts": [
+      "After lunch on Tuesday, Indira Bose inspected the kitchen fire door.",
+      "There was no Tuesday inspection of the kitchen fire door by Indira Bose."
+    ]
+  },
+  {
+    "id": "3d27e0f98660ff118a",
+    "question": "Was Leon Pope in Room 31 at 8:30 p.m. on Tuesday?",
+    "texts": [
+      "When the clock read 20:30 on Tuesday, Leon Pope was inside Room 31.",
+      "Leon Pope was absent from Room 31 at half past eight on Tuesday evening."
+    ]
+  },
+  {
+    "id": "602c21ede036ee3f72",
+    "question": "Did Teresa Bell check over the camping stove on Monday evening?",
+    "texts": [
+      "The whole of Monday evening passed without Teresa Bell examining the camping stove.",
+      "On Monday evening, the camping stove was inspected by Teresa Bell."
+    ]
+  },
+  {
+    "id": "eb53601648399b5a08",
+    "question": "Did Martin Gill examine the lawn mower on Tuesday?",
+    "texts": [
+      "There is a chance Martin Gill inspected the lawn mower on Tuesday evening.",
+      "Martin Gill made no inspection of the lawn mower on Tuesday."
+    ]
+  },
+  {
+    "id": "ecbd89a6d461c15d3d",
+    "question": "Was Neal Wood in Room 115 at 2:20 p.m. on Friday?",
+    "texts": [
+      "At 14:20 on Friday, Neal Wood was seated in Room 115.",
+      "Neal Wood was not in Room 115 at twenty past two on Friday afternoon."
+    ]
+  },
+  {
+    "id": "ac6ea0293346fe3ecb",
+    "question": "Did Sal Ortega inspect the garden shed on Saturday evening?",
+    "texts": [
+      "Sal Ortega looked the garden shed over for damage at 7:30 p.m. on Saturday.",
+      "Sal Ortega never inspected the garden shed on Saturday."
+    ]
+  },
+  {
+    "id": "ec7f3281a0b64bca49",
+    "question": "Did Pia Hall inspect the grain scale on Wednesday?",
+    "texts": [
+      "Pia Hall inspected the grain scale on Wednesday.",
+      "Pia Hall didn't check over the grain scale on Wednesday morning."
+    ]
+  },
+  {
+    "id": "dddda9b91a080a5653",
+    "question": "Was Faye Morgan inside Room 23 at 7:55 a.m. on Thursday?",
+    "texts": [
+      "Faye Morgan was absent from Room 23 at 07:55 on Thursday.",
+      "Faye Morgan was in Room 23 at five to eight on Thursday morning."
+    ]
+  },
+  {
+    "id": "d08b9f0fffd5314e25",
+    "question": "Was Karen Liu inside Room 302 at 13:30 on Sunday?",
+    "texts": [
+      "Karen Liu was in Room 302 at half past one on Sunday afternoon.",
+      "Karen Liu was seated in Room 301 at 1:30 p.m. on Sunday."
+    ]
+  },
+  {
+    "id": "119eaa8caef970eab4",
+    "question": "Was Theo Watts physically present in Room 203 at noon on Tuesday?",
+    "texts": [
+      "Theo Watts was in Room 205 at exactly 12:00 p.m. on Tuesday.",
+      "At midday on Tuesday, Theo Watts stood inside Room 203."
+    ]
+  },
+  {
+    "id": "ef83e1f56dd984085b",
+    "question": "Was Rosa Cruz physically in Room 208 at 11:35 a.m. on Monday?",
+    "texts": [
+      "At 11:35 a.m. on Monday, Rosa Cruz was nowhere inside Room 208.",
+      "Rosa Cruz was sitting in Room 208 at 11:35 on Monday morning."
+    ]
+  },
+  {
+    "id": "8baf1d75ec2109542d",
+    "question": "Was Talia King in Room 4 at 09:30 on Saturday?",
+    "texts": [
+      "At half past nine on Saturday morning, Talia King was inside Room 4.",
+      "Room 4 was empty at 9:30 a.m. on Saturday, with Talia King among those absent."
+    ]
+  },
+  {
+    "id": "d063a6ce95ad19459c",
+    "question": "Was Alice Webb in Room 5 at 10:30 a.m. on Tuesday?",
+    "texts": [
+      "Alice Webb was inside Room 5 at half past ten on Tuesday morning.",
+      "The receptionist could not recall whether Alice Webb was in Room 5 at 10:30 a.m. on Tuesday."
+    ]
+  },
+  {
+    "id": "9e227f2e711f478422",
+    "question": "Was Grace Finn inside Room 6 at 15:10 on Wednesday?",
+    "texts": [
+      "At 3:10 p.m. on Wednesday, Grace Finn was standing in the middle of Room 8.",
+      "Grace Finn was in Room 6 at ten past three on Wednesday afternoon."
+    ]
+  },
+  {
+    "id": "1b8c5e50f28c6d2a80",
+    "question": "Did Rory Dean examine the spare tire on Monday morning?",
+    "texts": [
+      "Rory Dean's inspection of the spare tire took place at 08:05 on Monday.",
+      "The spare tire went unexamined by Rory Dean all day Monday."
+    ]
+  },
+  {
+    "id": "255f01c02a6b2507a7",
+    "question": "Was Nora Lake in Room 91 at noon on Sunday?",
+    "texts": [
+      "Nora Lake was inside Room 91 at midday on Sunday.",
+      "Nora Lake was absent from Room 19 at noon on Sunday."
+    ]
+  },
+  {
+    "id": "fb2f78464ee6b07665",
+    "question": "Was Ada Green in Room 33 at 11:15 a.m. on Thursday?",
+    "texts": [
+      "Ada Green was in Room 33 at 11:15 on Thursday morning.",
+      "Ada Green might have been in Room 34 at a quarter past eleven on Thursday morning."
+    ]
+  },
+  {
+    "id": "dddaf2d5a22115a4cd",
+    "question": "Was Heather Phelps in Room 12 at 08:40 on Thursday?",
+    "texts": [
+      "Heather Phelps was in Room 12 at 8:40 a.m. on Thursday.",
+      "Heather Phelps was scheduled to be in Room 13 at twenty to nine on Thursday morning."
+    ]
+  },
+  {
+    "id": "4f10387c40c22065e8",
+    "question": "Did Nina West inspect the milk cooler on Thursday?",
+    "texts": [
+      "Nina West may have inspected the milk cooler on Thursday morning.",
+      "Nina West never examined the milk cooler on Thursday."
+    ]
+  },
+  {
+    "id": "aa869a06b2377a4b5f",
+    "question": "Did Nathan Cole check over the loading ramp on Thursday afternoon?",
+    "texts": [
+      "Nathan Cole went the entire day on Thursday without checking over the loading ramp.",
+      "At 14:15 on Thursday, Nathan Cole inspected the loading ramp."
+    ]
+  },
+  {
+    "id": "51acc572903804cd09",
+    "question": "Did Ross Hart inspect the main water pump on Saturday?",
+    "texts": [
+      "Ross Hart did not inspect the main water pump on Saturday.",
+      "Ruth Hart gave the main water pump a careful inspection on Saturday."
+    ]
+  },
+  {
+    "id": "1677c3d91f1bceb258",
+    "question": "Did Wes Price examine the blue bicycle between 13:00 and 16:00 on Friday?",
+    "texts": [
+      "From 1 p.m. to 4 p.m. on Friday, Wes Price did not inspect the blue bicycle.",
+      "Wes Price checked the blue bicycle over at 14:35 on Friday."
+    ]
+  },
+  {
+    "id": "c774f34cfe0ccfe44b",
+    "question": "Was Henry Snow in Room 72 at 14:00 on Thursday?",
+    "texts": [
+      "Henry Snow was absent from Room 72 at 1:55 p.m. on Thursday.",
+      "At two o'clock on Thursday afternoon Henry Snow was inside Room 72."
+    ]
+  },
+  {
+    "id": "dd63a04afa6b35b40a",
+    "question": "Was the wheelchair ramp examined by Peter Wynn on Thursday?",
+    "texts": [
+      "Between 2 p.m. and 3 p.m. on Thursday, Peter Wynn did not inspect the wheelchair ramp.",
+      "On Thursday Peter Wynn carried out an inspection of the wheelchair ramp."
+    ]
+  },
+  {
+    "id": "769f2f5f7217f99b9d",
+    "question": "Did June Abbott make an inspection of the brass valve on Sunday?",
+    "texts": [
+      "Sunday was a day on which June Abbott made no inspection of the brass valve.",
+      "At noon on Sunday the brass valve was checked over by June Abbott."
+    ]
+  },
+  {
+    "id": "17a4fca7e84ea44560",
+    "question": "Did Tina Walsh make an inspection of the east elevator on Sunday?",
+    "texts": [
+      "The east elevator was inspected by Tina Walsh on Sunday morning.",
+      "Tina Walsh left the west elevator unchecked all day Sunday."
+    ]
+  },
+  {
+    "id": "107eb43e0bba8c0571",
+    "question": "Was Oscar Shaw in Room 62 at 5:05 p.m. on Sunday?",
+    "texts": [
+      "Oscar Shaw was standing inside Room 62 at 17:05 on Sunday.",
+      "At five past five on Sunday afternoon, Oscar Shaw was outside Room 62."
+    ]
+  },
+  {
+    "id": "1ef2d1a006a7fc5d32",
+    "question": "Was Gail North in Room 54 at 10:15 a.m. on Wednesday?",
+    "texts": [
+      "At 10:15 on Wednesday morning, Gail North was in Room 54.",
+      "Gail North was seated in Room 55 at 10:25 a.m. on Wednesday."
+    ]
+  },
+  {
+    "id": "ecef5ad41fce45ddaa",
+    "question": "Was the lobby chandelier inspected by Ben Park on Thursday?",
+    "texts": [
+      "Ben Park checked over the lobby chandelier on Thursday morning.",
+      "It is unclear whether Ben Park inspected the lobby chandelier on Thursday."
+    ]
+  },
+  {
+    "id": "23f4b3b76514f37f60",
+    "question": "Was Mira Knox in Room 14 at 8:25 a.m. on Monday?",
+    "texts": [
+      "At 08:25 on Monday, Mira Knox was sitting in Room 14.",
+      "Monday at 8:25 a.m. found Mira Knox seated inside Room 41."
+    ]
+  },
+  {
+    "id": "d11ca5919883f862ba",
+    "question": "Did Marcel Ford inspect the red toolbox on Tuesday morning?",
+    "texts": [
+      "At no point on Tuesday did Marcel Ford examine the red toolbox.",
+      "The red toolbox was inspected by Marcel Ford at 9:40 a.m. on Tuesday."
+    ]
+  },
+  {
+    "id": "b205847a05678ff6b2",
+    "question": "Was Pat Nolan in Room 52 at 7:15 p.m. on Monday?",
+    "texts": [
+      "At a quarter past seven on Monday evening, Pat Nolan sat in Room 52.",
+      "Pat Nolan was in Room 25 at 19:15 on Monday."
+    ]
+  },
+  {
+    "id": "3a85aceaeb84e7321c",
+    "question": "Did Levi Banks check over the tow rope on Sunday morning?",
+    "texts": [
+      "Levi Banks probably skipped the Sunday morning inspection of the tow rope.",
+      "Levi Banks inspected the tow rope at 9:15 a.m. on Sunday."
+    ]
+  }
+]
