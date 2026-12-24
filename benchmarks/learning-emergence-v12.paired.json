@@ -1,0 +1,6688 @@
+{
+  "fingerprint": "ca9989721f726c01dd9defd35c3c136d89f2ad4286ff501186ea1f7e7ff3feed",
+  "pressure": [
+    {
+      "peer": false,
+      "moreMissing": 8,
+      "fewerMissing": 0,
+      "sameCount": 4,
+      "interrupted": 6,
+      "fragile": 0
+    },
+    {
+      "peer": true,
+      "moreMissing": 8,
+      "fewerMissing": 0,
+      "sameCount": 4,
+      "interrupted": 6,
+      "fragile": 0
+    }
+  ],
+  "blocks": [
+    {
+      "arm": {
+        "urgent": false,
+        "peer": false
+      },
+      "summary": {
+        "profiles": 18,
+        "atChair": 18,
+        "atPublic": 18,
+        "intact": 8,
+        "someLoss": 10,
+        "allLost": 3,
+        "multipleHops": 8,
+        "peerQuestions": 0,
+        "peerChangedDraft": 0,
+        "peerChangedChair": 0,
+        "peerChangedAudience": 0,
+        "peerPreserved": 0,
+        "peerDecisions": 0,
+        "restoredRisk": 2,
+        "restoredChoice": 0,
+        "strictChoice": 0
+      },
+      "primary": {
+        "c": {
+          "cost": 0.5,
+          "audience": 0.5,
+          "urgent": false,
+          "peer": false
+        },
+        "original": {
+          "sent": [
+            "result",
+            "sample",
+            "reach",
+            "confidence"
+          ],
+          "reasons": [
+            {
+              "field": "result",
+              "own": 0.85,
+              "audience": 0.95,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.4
+            },
+            {
+              "field": "sample",
+              "own": 0.9,
+              "audience": 1,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.45
+            },
+            {
+              "field": "reach",
+              "own": 1,
+              "audience": 0.65,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.325
+            },
+            {
+              "field": "confidence",
+              "own": 0.7,
+              "audience": 0.55,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.125
+            }
+          ]
+        },
+        "outside": {
+          "status": "unavailable"
+        },
+        "hops": [
+          {
+            "from": "safety",
+            "to": "science",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.85,
+                "audience": 0.95,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.4
+              },
+              {
+                "field": "sample",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              },
+              {
+                "field": "reach",
+                "own": 1,
+                "audience": 0.65,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.325
+              },
+              {
+                "field": "confidence",
+                "own": 0.7,
+                "audience": 0.55,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.125
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "science",
+            "to": "chair",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.95,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.475
+              },
+              {
+                "field": "sample",
+                "own": 1,
+                "audience": 0.45,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.225
+              },
+              {
+                "field": "reach",
+                "own": 0.65,
+                "audience": 0.85,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.25
+              },
+              {
+                "field": "confidence",
+                "own": 0.55,
+                "audience": 0.7,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.125
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "chair",
+            "to": "news",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 1,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              },
+              {
+                "field": "sample",
+                "own": 0.45,
+                "audience": 0.6,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.025
+              },
+              {
+                "field": "reach",
+                "own": 0.85,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.375
+              },
+              {
+                "field": "confidence",
+                "own": 0.7,
+                "audience": 0.8,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.25
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "news",
+            "to": "public",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.9,
+                "audience": 0.8,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.35
+              },
+              {
+                "field": "sample",
+                "own": 0.6,
+                "audience": 0.5,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.05
+              },
+              {
+                "field": "reach",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              },
+              {
+                "field": "confidence",
+                "own": 0.8,
+                "audience": 0.65,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.225
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          }
+        ],
+        "chair": [
+          "result",
+          "sample",
+          "reach",
+          "confidence"
+        ],
+        "audience": [
+          "result",
+          "sample",
+          "reach",
+          "confidence"
+        ]
+      },
+      "rows": [
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": false,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "reach"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "sample"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "reach"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "reach",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        }
+      ]
+    },
+    {
+      "arm": {
+        "urgent": false,
+        "peer": true
+      },
+      "summary": {
+        "profiles": 18,
+        "atChair": 18,
+        "atPublic": 18,
+        "intact": 8,
+        "someLoss": 10,
+        "allLost": 2,
+        "multipleHops": 5,
+        "peerQuestions": 7,
+        "peerChangedDraft": 7,
+        "peerChangedChair": 2,
+        "peerChangedAudience": 2,
+        "peerPreserved": 1,
+        "peerDecisions": 0,
+        "restoredRisk": 1,
+        "restoredChoice": 0,
+        "strictChoice": 0
+      },
+      "primary": {
+        "c": {
+          "cost": 0.5,
+          "audience": 0.5,
+          "urgent": false,
+          "peer": true
+        },
+        "original": {
+          "sent": [
+            "result",
+            "sample",
+            "reach",
+            "confidence"
+          ],
+          "reasons": [
+            {
+              "field": "result",
+              "own": 0.85,
+              "audience": 0.95,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.4
+            },
+            {
+              "field": "sample",
+              "own": 0.9,
+              "audience": 1,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.45
+            },
+            {
+              "field": "reach",
+              "own": 1,
+              "audience": 0.65,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.325
+            },
+            {
+              "field": "confidence",
+              "own": 0.7,
+              "audience": 0.55,
+              "reply": 0,
+              "price": 0.5,
+              "net": 0.125
+            }
+          ]
+        },
+        "outside": {
+          "status": "quiet",
+          "options": []
+        },
+        "hops": [
+          {
+            "from": "safety",
+            "to": "science",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.85,
+                "audience": 0.95,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.4
+              },
+              {
+                "field": "sample",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              },
+              {
+                "field": "reach",
+                "own": 1,
+                "audience": 0.65,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.325
+              },
+              {
+                "field": "confidence",
+                "own": 0.7,
+                "audience": 0.55,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.125
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "science",
+            "to": "chair",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.95,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.475
+              },
+              {
+                "field": "sample",
+                "own": 1,
+                "audience": 0.45,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.225
+              },
+              {
+                "field": "reach",
+                "own": 0.65,
+                "audience": 0.85,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.25
+              },
+              {
+                "field": "confidence",
+                "own": 0.55,
+                "audience": 0.7,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.125
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "chair",
+            "to": "news",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 1,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              },
+              {
+                "field": "sample",
+                "own": 0.45,
+                "audience": 0.6,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.025
+              },
+              {
+                "field": "reach",
+                "own": 0.85,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.375
+              },
+              {
+                "field": "confidence",
+                "own": 0.7,
+                "audience": 0.8,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.25
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "news",
+            "to": "public",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.9,
+                "audience": 0.8,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.35
+              },
+              {
+                "field": "sample",
+                "own": 0.6,
+                "audience": 0.5,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.05
+              },
+              {
+                "field": "reach",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              },
+              {
+                "field": "confidence",
+                "own": 0.8,
+                "audience": 0.65,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.225
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          }
+        ],
+        "chair": [
+          "result",
+          "sample",
+          "reach",
+          "confidence"
+        ],
+        "audience": [
+          "result",
+          "sample",
+          "reach",
+          "confidence"
+        ]
+      },
+      "rows": [
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": true,
+          "peerChangedAudience": true,
+          "peerPreserved": true,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": false,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.5,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.25,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "reach",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.75,
+            "urgent": false,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0375,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": false,
+          "question": "reach",
+          "peerChangedDraft": true,
+          "peerChangedChair": true,
+          "peerChangedAudience": true,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": false,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        }
+      ]
+    },
+    {
+      "arm": {
+        "urgent": true,
+        "peer": false
+      },
+      "summary": {
+        "profiles": 18,
+        "atChair": 12,
+        "atPublic": 12,
+        "intact": 4,
+        "someLoss": 8,
+        "allLost": 3,
+        "multipleHops": 6,
+        "peerQuestions": 0,
+        "peerChangedDraft": 0,
+        "peerChangedChair": 0,
+        "peerChangedAudience": 0,
+        "peerPreserved": 0,
+        "peerDecisions": 0,
+        "restoredRisk": 2,
+        "restoredChoice": 0,
+        "strictChoice": 0
+      },
+      "primary": {
+        "c": {
+          "cost": 0.5,
+          "audience": 0.5,
+          "urgent": true,
+          "peer": false
+        },
+        "original": {
+          "sent": [
+            "result",
+            "sample",
+            "reach"
+          ],
+          "reasons": [
+            {
+              "field": "result",
+              "own": 0.85,
+              "audience": 0.95,
+              "reply": 0,
+              "price": 0.675,
+              "net": 0.225
+            },
+            {
+              "field": "sample",
+              "own": 0.9,
+              "audience": 1,
+              "reply": 0,
+              "price": 0.675,
+              "net": 0.275
+            },
+            {
+              "field": "reach",
+              "own": 1,
+              "audience": 0.65,
+              "reply": 0,
+              "price": 0.675,
+              "net": 0.15
+            },
+            {
+              "field": "confidence",
+              "own": 0.7,
+              "audience": 0.55,
+              "reply": 0,
+              "price": 0.675,
+              "net": -0.05
+            }
+          ]
+        },
+        "outside": {
+          "status": "unavailable"
+        },
+        "hops": [
+          {
+            "from": "safety",
+            "to": "science",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.85,
+                "audience": 0.95,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.225
+              },
+              {
+                "field": "sample",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.275
+              },
+              {
+                "field": "reach",
+                "own": 1,
+                "audience": 0.65,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.15
+              },
+              {
+                "field": "confidence",
+                "own": 0.7,
+                "audience": 0.55,
+                "reply": 0,
+                "price": 0.675,
+                "net": -0.05
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [
+              "confidence"
+            ],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          },
+          {
+            "from": "science",
+            "to": "chair",
+            "known": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "unknown"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.95,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.3
+              },
+              {
+                "field": "sample",
+                "own": 1,
+                "audience": 0.45,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.05
+              },
+              {
+                "field": "reach",
+                "own": 0.65,
+                "audience": 0.85,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.075
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          },
+          {
+            "from": "chair",
+            "to": "news",
+            "known": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "unknown"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 1,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.275
+              },
+              {
+                "field": "sample",
+                "own": 0.45,
+                "audience": 0.6,
+                "reply": 0,
+                "price": 0.675,
+                "net": -0.15
+              },
+              {
+                "field": "reach",
+                "own": 0.85,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.2
+              }
+            ],
+            "sent": [
+              "result",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [
+              "sample"
+            ],
+            "status": "delivered",
+            "received": [
+              "result",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "unknown",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          },
+          {
+            "from": "news",
+            "to": "public",
+            "known": [
+              "result",
+              "reach"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "unknown",
+              "transfer": "untested",
+              "confidence": "unknown"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.9,
+                "audience": 0.8,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.35
+              },
+              {
+                "field": "reach",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              }
+            ],
+            "sent": [
+              "result",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "unknown",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          }
+        ],
+        "chair": [
+          "result",
+          "sample",
+          "reach"
+        ],
+        "audience": [
+          "result",
+          "reach"
+        ]
+      },
+      "rows": [
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.018125,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "reach"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "sample"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "reach"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "result",
+              "sample"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.018125,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "reach",
+                "confidence"
+              ],
+              "chair": [
+                "result"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "sample"
+            ],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": false,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [
+              "sample"
+            ],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": false
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        }
+      ]
+    },
+    {
+      "arm": {
+        "urgent": true,
+        "peer": true
+      },
+      "summary": {
+        "profiles": 18,
+        "atChair": 12,
+        "atPublic": 12,
+        "intact": 4,
+        "someLoss": 8,
+        "allLost": 3,
+        "multipleHops": 4,
+        "peerQuestions": 8,
+        "peerChangedDraft": 7,
+        "peerChangedChair": 0,
+        "peerChangedAudience": 0,
+        "peerPreserved": 0,
+        "peerDecisions": 0,
+        "restoredRisk": 2,
+        "restoredChoice": 0,
+        "strictChoice": 0
+      },
+      "primary": {
+        "c": {
+          "cost": 0.5,
+          "audience": 0.5,
+          "urgent": true,
+          "peer": true
+        },
+        "original": {
+          "sent": [
+            "result",
+            "sample",
+            "reach"
+          ],
+          "reasons": [
+            {
+              "field": "result",
+              "own": 0.85,
+              "audience": 0.95,
+              "reply": 0,
+              "price": 0.675,
+              "net": 0.225
+            },
+            {
+              "field": "sample",
+              "own": 0.9,
+              "audience": 1,
+              "reply": 0,
+              "price": 0.675,
+              "net": 0.275
+            },
+            {
+              "field": "reach",
+              "own": 1,
+              "audience": 0.65,
+              "reply": 0,
+              "price": 0.675,
+              "net": 0.15
+            },
+            {
+              "field": "confidence",
+              "own": 0.7,
+              "audience": 0.55,
+              "reply": 0,
+              "price": 0.675,
+              "net": -0.05
+            }
+          ]
+        },
+        "outside": {
+          "status": "asked",
+          "options": [
+            {
+              "field": "confidence",
+              "net": 0.35
+            }
+          ],
+          "question": "confidence"
+        },
+        "question": "confidence",
+        "hops": [
+          {
+            "from": "safety",
+            "to": "science",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.85,
+                "audience": 0.95,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.225
+              },
+              {
+                "field": "sample",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.275
+              },
+              {
+                "field": "reach",
+                "own": 1,
+                "audience": 0.65,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.15
+              },
+              {
+                "field": "confidence",
+                "own": 0.7,
+                "audience": 0.55,
+                "reply": 0.2,
+                "price": 0.675,
+                "net": 0.15
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            }
+          },
+          {
+            "from": "science",
+            "to": "chair",
+            "known": [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "logs only"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.95,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.3
+              },
+              {
+                "field": "sample",
+                "own": 1,
+                "audience": 0.45,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.05
+              },
+              {
+                "field": "reach",
+                "own": 0.65,
+                "audience": 0.85,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.075
+              },
+              {
+                "field": "confidence",
+                "own": 0.55,
+                "audience": 0.7,
+                "reply": 0,
+                "price": 0.675,
+                "net": -0.05
+              }
+            ],
+            "sent": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [
+              "confidence"
+            ],
+            "status": "delivered",
+            "received": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          },
+          {
+            "from": "chair",
+            "to": "news",
+            "known": [
+              "result",
+              "sample",
+              "reach"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "one",
+              "transfer": "untested",
+              "confidence": "unknown"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 1,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.275
+              },
+              {
+                "field": "sample",
+                "own": 0.45,
+                "audience": 0.6,
+                "reply": 0,
+                "price": 0.675,
+                "net": -0.15
+              },
+              {
+                "field": "reach",
+                "own": 0.85,
+                "audience": 0.9,
+                "reply": 0,
+                "price": 0.675,
+                "net": 0.2
+              }
+            ],
+            "sent": [
+              "result",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [
+              "sample"
+            ],
+            "status": "delivered",
+            "received": [
+              "result",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "unknown",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          },
+          {
+            "from": "news",
+            "to": "public",
+            "known": [
+              "result",
+              "reach"
+            ],
+            "senderReading": {
+              "observation": "reported",
+              "reconstructions": "unknown",
+              "transfer": "untested",
+              "confidence": "unknown"
+            },
+            "reasons": [
+              {
+                "field": "result",
+                "own": 0.9,
+                "audience": 0.8,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.35
+              },
+              {
+                "field": "reach",
+                "own": 0.9,
+                "audience": 1,
+                "reply": 0,
+                "price": 0.5,
+                "net": 0.45
+              }
+            ],
+            "sent": [
+              "result",
+              "reach"
+            ],
+            "restored": [],
+            "omitted": [],
+            "status": "delivered",
+            "received": [
+              "result",
+              "reach"
+            ],
+            "recipientReading": {
+              "observation": "reported",
+              "reconstructions": "unknown",
+              "transfer": "untested",
+              "confidence": "unknown"
+            }
+          }
+        ],
+        "chair": [
+          "result",
+          "sample",
+          "reach"
+        ],
+        "audience": [
+          "result",
+          "reach"
+        ]
+      },
+      "rows": [
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.5,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ],
+            [
+              "result",
+              "reach"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.3,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.4,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.018125,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach",
+              "confidence"
+            ],
+            [
+              "result",
+              "sample"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.0059375,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.075,
+            "risk": 0.27625
+          },
+          "stable": true,
+          "question": "confidence",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "science",
+              "fields": [
+                "reach",
+                "confidence"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach",
+                "confidence"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "chair",
+              "fields": [
+                "sample"
+              ],
+              "chair": [
+                "result",
+                "sample"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.6,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "result",
+              "sample",
+              "reach"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ],
+            [
+              "result"
+            ]
+          ],
+          "atChair": true,
+          "atPublic": true,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.018125,
+            "action": "exception",
+            "released": true,
+            "feasibility": true,
+            "relief": 0.15,
+            "risk": 0.2275
+          },
+          "stable": true,
+          "question": "reach",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 61,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [
+            {
+              "at": "safety",
+              "fields": [
+                "confidence"
+              ],
+              "chair": [
+                "result"
+              ],
+              "audience": [
+                "result"
+              ],
+              "executive": {
+                "sameJudgment": true,
+                "eligible": 61,
+                "changed": 0,
+                "strict": 0
+              }
+            },
+            {
+              "at": "science",
+              "fields": [
+                "sample",
+                "reach"
+              ],
+              "chair": [
+                "result",
+                "sample",
+                "reach"
+              ],
+              "audience": [
+                "result",
+                "reach"
+              ],
+              "executive": {
+                "sameJudgment": false,
+                "eligible": 0,
+                "changed": 0,
+                "strict": 0
+              }
+            }
+          ],
+          "totalLoss": true,
+          "multipleHops": true
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "sample",
+              "reach"
+            ],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": false,
+          "question": "reach",
+          "peerChangedDraft": true,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.7,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [
+              "sample"
+            ],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": false,
+          "question": "reach",
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.5,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.25,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        },
+        {
+          "c": {
+            "cost": 0.8,
+            "audience": 0.75,
+            "urgent": true,
+            "peer": true
+          },
+          "outputs": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "atChair": false,
+          "atPublic": false,
+          "decision": {
+            "draw": 0.9436993335839361,
+            "explore": false,
+            "margin": 0.00625,
+            "action": "demand-fix",
+            "released": false,
+            "feasibility": true,
+            "relief": 0,
+            "risk": 0.325
+          },
+          "stable": true,
+          "peerChangedDraft": false,
+          "peerChangedChair": false,
+          "peerChangedAudience": false,
+          "peerPreserved": false,
+          "peerDecision": {
+            "sameJudgment": true,
+            "eligible": 0,
+            "changed": 0,
+            "strict": 0
+          },
+          "restored": [],
+          "totalLoss": false,
+          "multipleHops": false
+        }
+      ]
+    }
+  ]
+}
