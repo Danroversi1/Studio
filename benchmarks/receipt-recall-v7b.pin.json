@@ -1,0 +1,16 @@
+{
+  "files": {
+    "benchmarks/receipt-recall-v7.pin.json": "01340db8ef7bffec36944a0292108f86d1e9f9b9926410a48041bac37eae9fb9",
+    "benchmarks/receipt-recall-v7.probe.json": "e92b2cf405bf2f2b9256c0d3bc927055ce9534905041bf9d4d419bc1ec3e8d1c",
+    "benchmarks/receipt-recall-v7.results.json": "b1d980688eab5c40474ba118d869b668ae88ab0cd72f59bb8553b419a06bb589",
+    "benchmarks/receipt-recall-v7b.md": "6ffd48c7a7551134331f75639d223faab893fcb52ebe22d43f40a07bb8beb37a",
+    "scripts/recall-v7b/checks.py": "bd6b0fcaf5af2b846f1b9d80b872e7664f6c91b44618a9878f5f32b5fc9ea61e",
+    "scripts/recall-v7b/crossover.py": "9e1412899109a412e3f802d2b39e15b5348b47afc040a2cc4cfaa2a54cc8d40f",
+    "scripts/recall-v7b/normalize.py": "a9a5b962bc8f156de0825dbecafbaa9470f8d1523834d1835cf968e20241cc7f",
+    "scripts/recall-v7b/test_followup.py": "2ef3329d2453ce1de59465cd5f4fef0e76b4d58c26e2bd750010ddd9ea7a3da2"
+  },
+  "inputs": "32c0228fc4e0800ef8b9cdd6e45cff81f0aeb9d3411c25db267231b1c28c633f",
+  "labels": "098b19288832052e549863e6c274eaf821c8411598d953af8209ab48716992d3",
+  "probe": "5881e6128080a63c491187308c7f5a64cf95a58ad5043ac438cd81405ba92137",
+  "variants": "180af16a4f36227c2cb339bb2282b3805d6d10ff2b155c4d7d0a5d4626e89b66"
+}
