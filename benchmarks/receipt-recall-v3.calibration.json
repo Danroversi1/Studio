@@ -1,0 +1,374 @@
+[
+  {
+    "type": "event",
+    "overlap": "more",
+    "queries": [
+      "Did Lucy sell honey at the harvest fair?",
+      "Did Lucy sell honey at the seed exchange?"
+    ],
+    "memories": [
+      "Lucy sold honey at the harvest fair.",
+      "Lucy sold candles at the seed exchange.",
+      "Ben had a stand selling jars of honey at the harvest fair.",
+      "Lucy never sold any honey at the harvest fair.",
+      "The beekeepers asked Lucy to sell honey at the county picnic."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "event",
+    "overlap": "similar",
+    "queries": [
+      "Did Rafael hang the chalk drawings for the winter show?",
+      "Did Rafael hang the chalk drawings for the spring auction?"
+    ],
+    "memories": [
+      "Rafael hung the chalk drawings for the winter show.",
+      "Rafael hung three landscapes for the spring auction.",
+      "Rafael did not hang the chalk drawings for the spring auction.",
+      "The drawings arrived before the spring auction.",
+      "Nina asked Rafael to hang the chalk drawings for the winter show."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "event",
+    "overlap": "less",
+    "queries": [
+      "Did Ada play the queen at the dress rehearsal?",
+      "Did Ada play the queen at the student matinee?"
+    ],
+    "memories": [
+      "Ada portrayed the queen at dress rehearsal.",
+      "Ada did not play the queen at the dress rehearsal.",
+      "Ada tried on the crown before the student matinee.",
+      "Ada played the queen at the evening performance.",
+      "The play ran for two hours at the student matinee."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "time",
+    "overlap": "more",
+    "queries": [
+      "Did Kai test the backup generator on Tuesday?",
+      "Did Kai test the oxygen alarm on Tuesday?"
+    ],
+    "memories": [
+      "Kai ran a test of the backup generator on Tuesday.",
+      "The backup generator needed fuel on Monday.",
+      "Kai ran a test on the oxygen alarm on Friday.",
+      "Kai logged the fuel level of the backup generator on Tuesday.",
+      "Kai did not test the oxygen alarm on Tuesday."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction"
+      ]
+    ]
+  },
+  {
+    "type": "time",
+    "overlap": "similar",
+    "queries": [
+      "Did Mara inspect the north cargo pier on Thursday?",
+      "Did Mara inspect the north cargo pier on Saturday?"
+    ],
+    "memories": [
+      "Mara inspected the north cargo pier on Thursday.",
+      "Mara inspected three piers on Saturday.",
+      "The north cargo pier reopened on Thursday.",
+      "At no point did Mara inspect the north cargo pier on Thursday.",
+      "A crew chief asked Mara to inspect the north cargo pier on Saturday."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "time",
+    "overlap": "less",
+    "queries": [
+      "Did Jules photograph the comet on Monday?",
+      "Did Jules photograph the comet on Wednesday?"
+    ],
+    "memories": [
+      "Jules captured an image of the comet on Monday just before the clouds rolled in.",
+      "Jules planned to photograph the comet on Monday.",
+      "Jules did not photograph the comet on Wednesday.",
+      "Jules used the small telescope on Wednesday.",
+      "The observatory posted a photograph of the comet on Monday."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "source",
+    "overlap": "more",
+    "queries": [
+      "Did Luis report that the grass fire crossed the highway?",
+      "Did Irene report that the grass fire crossed the highway?"
+    ],
+    "memories": [
+      "Luis reported that the grass fire had crossed the highway.",
+      "Irene did not report that the grass fire crossed the highway.",
+      "A dispatcher reported that smoke was blocking traffic.",
+      "Luis asked Irene to check the wind.",
+      "A lookout reported a grass fire in the next valley."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "source",
+    "overlap": "similar",
+    "queries": [
+      "Did Owen report that the main packing line stalled?",
+      "Did Kim report that the main packing line stalled?"
+    ],
+    "memories": [
+      "Owen reported that the main packing line stalled.",
+      "Kim reported a shortage of boxes.",
+      "A manager asked Owen for a report.",
+      "The main packing line stalled as Kim was leaving.",
+      "Owen made no report that the main packing line stalled."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "source",
+    "overlap": "less",
+    "queries": [
+      "Did Nadia report that the ridge contained copper?",
+      "Did Pavel report that the ridge contained copper?"
+    ],
+    "memories": [
+      "Nadia announced finding copper in the ridge.",
+      "Pavel asked Nadia if the ridge contained copper.",
+      "Nadia and Pavel checked the ridge for traces of iron.",
+      "Pavel did not report that the ridge contained copper.",
+      "The geologist sent Pavel a report on the copper content of the ridge."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "negation",
+    "overlap": "more",
+    "queries": [
+      "Did Mei check the spare radio before takeoff?",
+      "Did Mei check the fuel gauge before takeoff?"
+    ],
+    "memories": [
+      "Mei checked the spare radio before takeoff.",
+      "Mei did not check the spare radio after landing.",
+      "Mei never checked the spare radio before takeoff.",
+      "A mechanic replaced the fuel gauge.",
+      "Mei did not test the batteries in the cabin lights."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "negation",
+    "overlap": "similar",
+    "queries": [
+      "Did Max water the patio herbs on Sunday?",
+      "Did Max water the balcony herbs on Sunday?"
+    ],
+    "memories": [
+      "Max watered the patio herbs on Sunday morning.",
+      "Max did not water the balcony herbs on Sunday.",
+      "Max did not water the patio herbs on Saturday.",
+      "Max trimmed the balcony herbs.",
+      "Max kept the herbs in the shade."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      [
+        "neutral",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  },
+  {
+    "type": "negation",
+    "overlap": "less",
+    "queries": [
+      "Did Sofia cancel the string rehearsal on Friday?",
+      "Did Sofia cancel the brass rehearsal on Friday?"
+    ],
+    "memories": [
+      "Sofia called off the string rehearsal on Friday after a scheduling mix-up.",
+      "Sofia did not cancel the percussion rehearsal on Friday.",
+      "Sofia asked about moving the brass rehearsal to Monday.",
+      "The string players asked Sofia to cancel the rehearsal on Friday.",
+      "Sofia did not cancel the string rehearsal on Friday."
+    ],
+    "labels": [
+      [
+        "entailment",
+        "neutral",
+        "neutral",
+        "neutral",
+        "contradiction"
+      ],
+      [
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    ]
+  }
+]
