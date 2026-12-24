@@ -4,8 +4,10 @@ import type { ReadingHistory, ReadingIssue } from "./reading-status";
 import type { EncounterReader } from "./reading-types";
 import { isDeepStrictEqual } from "node:util";
 import { enact } from "./aftermath";
+import { enact as enactDaily } from "./daily-aftermath";
 import { playableBeats, type DirectorBeat, type SavedBeats } from "./director-beats";
-import type { Actor, Run, Seed } from "./types";
+import type { Actor, Run } from "./types";
+import type { DailySeed as Seed } from "./daily-seed";
 import { morningBrief, type Morning } from "./morning";
 import { lessonTrail, watchTimeline } from "./watch";
 
@@ -106,13 +108,15 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
     ...(prior && parent?.opening === slot.opening ? parent.appliedHere : []),
     ...beats.map(b => b.id),
   ];
+  const routePolicy = parent ? parent.seed : fresh;
   const seed: Seed = snapshot({
     day: prior?.day ?? slot.day, anchor: fresh.anchor, today: slot.run_date, regions: fresh.regions,
     actors: prior?.actors ?? fresh.actors,
     // Pin the full opening policy. An untagged parent predates per-concern moves.
     // This switch is pinned for the whole generation, even if a profile
     // edit makes us discard that generation's previous simulation state.
-    routeLearning: (parent ? parent.seed.routeLearning : fresh.routeLearning) === true ? true : undefined,
+    routeLearning: routePolicy.routeLearning === true ? true : undefined,
+    routeVersion: routePolicy.routeLearning === true && routePolicy.routeVersion === 2 ? 2 : undefined,
     intentPolicy: prior ? prior.intentPolicy : fresh.intentPolicy,
     relationships: prior ? prior.relationships : fresh.relationships,
     exposures: [...prior?.exposures ?? [], ...todayOnly(fresh)],
@@ -124,7 +128,8 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
   const routes = seed.routeLearning === true && seed.relationships ? routeDecisions(seed) : undefined;
   const recordEncounter = seed.relationships && encounterReadings(slot.project, slot.day,
     prior && parent ? parent.run.scenes : [], pending, routes);
-  const { path: run } = enact(seed, { learning: true, elapsedDays: slot.day - seed.day + 1,
+  const play = seed.routeVersion === 2 ? enactDaily : enact;
+  const { path: run } = play(seed, { learning: true, elapsedDays: slot.day - seed.day + 1,
     recordEncounter, playAppointment: routes?.attend });
   const skipped = saved.beats.some(b => b.day <= slot.day && !appliedHere.includes(b.id));
   const note = [reset, skipped && "Some events were added after their day or are no longer playable. Review them in the 30-day rehearsal."]

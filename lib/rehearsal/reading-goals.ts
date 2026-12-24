@@ -1,4 +1,4 @@
-import { takeRoutes, type RouteSession } from "./route-decisions";
+import { takeRoutes, type RouteSession } from "./route-session";
 import { allowedMoves } from "../characters/reasoning-pairs";
 import type { ProposedMove } from "../characters/reasoning-types";
 import type { Goal, Scene, Step, Tactic } from "./types";

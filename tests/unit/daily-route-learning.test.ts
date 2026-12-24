@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { rehearseDay, rehearseWithReadings, type DailyResult, type Slot } from "../../lib/rehearsal/daily";
 import { watchTimeline } from "../../lib/rehearsal/watch";
 import { relationshipPolicy } from "../../lib/rehearsal/frames";
-import type { Actor, Seed } from "../../lib/rehearsal/types";
+import type { Actor } from "../../lib/rehearsal/types";
+import type { DailySeed as Seed } from "../../lib/rehearsal/daily-seed";
 import type { EncounterReader } from "../../lib/rehearsal/reading-types";
 import type { ProposedMove } from "../../lib/characters/reasoning-types";
 import type { SavedBeats } from "../../lib/rehearsal/director-beats";
@@ -212,4 +213,23 @@ test("no reading or a tampered historical action cannot supply an executed verb"
   const next = await prepared(opening(2,true),first,mock(null,null));
   assert.equal(next.run.steps.some(s => s.routeNotes || s.goal?.readingMove),false);
   assert.doesNotMatch(JSON.stringify(next),/Imitate me|A different action/);
+});
+
+test("only fresh opted-in histories acquire the new rules, including after a profile restart", async () => {
+  for (const policy of ["off","legacy","current"] as const) {
+    const seed = opening(1,policy !== "off");
+    if (policy !== "legacy") seed.routeVersion = 2; // A version alone never turns on routes.
+    const parent = await prepared(seed,null,mock("ask","plan"));
+    const expected = policy === "current" ? 2 : undefined;
+    assert.equal(parent.seed.routeVersion,expected);
+    const fresh = opening(2,policy !== "current");
+    if (policy !== "current") fresh.routeVersion = 2;
+    for (const restart of [false,true]) {
+      if (restart) fresh.actors[0].happiness++;
+      const next = await prepared(fresh,parent,mock(null,null));
+      assert.equal(next.seed.routeVersion,expected);
+      assert.equal(next.seed.routeLearning,policy === "off" ? undefined : true);
+      assert.equal(!!next.summary.note,restart);
+    }
+  }
 });
