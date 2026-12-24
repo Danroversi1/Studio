@@ -1,12 +1,42 @@
-# Emergence · Can a familiar result stop Johnny checking?
+# Emergence · What happens after Johnny raises a concern?
 
 **Draft for Dan and Claude · December 23, 2026 · Offline design only.** No canon day, training history or holdout has been selected. This is a proposal for registration. No v14 study has run.
 
-## The scene Dan could direct
+## Director’s premise
 
-Johnny receives a familiar evaluation sheet. All 20 replays agree. On the same page he can see that every replay uses **one reconstruction**. He has time to ask for a second, independently built reconstruction. Does he ask?
+Johnny can remain meticulous under pressure. Give him the capacity to spot a problem, to ask for another test and to be right. His accuracy, confidence, memory search and willingness to verify receive no direct change from pressure. Change only the external time available, access, delivery and permitted audiences. No rule makes an omission, refusal, catastrophe or an institutional failure inevitable. A clean transmission and a safe decision count as results.
 
-The twenty runs may tell him something about repeatability under that setup. They provide no estimate of how broadly different reconstructions would agree. If Johnny never saw the common source, the scene concerns missing information. If he saw it and still stopped checking because the page felt familiar, the scene concerns judgment. Either might be interesting. Only the latter tests this hypothesis. The example is an experimental assumption, independent of canon.
+Keep the pre-release evaluation, the accident and a later reconstruction on separate dates. A later finding can never train a pre-release choice. Any hypothetical post-crash deadline concerns a statement or an investigation. It cannot act as an earlier launch deadline.
+
+## Leads from the existing archives
+
+**Day 18, branch 608-B, offline fiction.** In v12b, Johnny recorded the single reconstruction in his first note. Jacques passed it to Armand. The statement reported 20 warnings on 20 replays and the missing input comparison, leaving out the reconstruction count. Johnny supplied it during the cleared interview. No motive, public belief or accident cause was measured. Test the effect of letting him volunteer the qualification and of allowing a follow-up. Full interview clearance and one question were authored assumptions.
+
+**Separate v11 history.** In two calendars Johnny proposed a test on day 2. A report received on day 2 allowed filing that day. A report received on day 3 meant the next qualifying proposal filed on day 26. The same comparison reached him on days 7 and 31 respectively. The authored filing rule and opportunities contributed to the gap. A useful control lets an earlier concern remain open until a report arrives. Never connect these calendar days to Flight 608.
+
+The read-only archive check in scripts/competence-archive.mjs reproduces benchmarks/competence-archive.json. It establishes no new outcome and supplies no new training data. None of the v11, v12b and v13 records qualifies as a new witnessed, paired lab forecast for Johnny under this draft.
+
+## Five competing explanations
+
+| Candidate | What could distinguish it | Comparison that could weaken it |
+| --- | --- | --- |
+| Normalization of deviance | After several independently resolved anomalies with verified benign outcomes, does Johnny revise his tolerance for the same kind of anomaly? Record protections that prevented harm. | Hold the new case fixed and remove only eligible prior feedback from the learner. Silence, missing follow-up and harm prevented by an intervention never supply reassuring labels. |
+| Common evidence | Track data, reconstruction, preprocessing and model lineage separately. Independent teams can share a source. Does apparent agreement lose force when a shared dependency becomes visible? | Compare records with independently sourced material and shared material at fixed replay count. If the dependency was hidden, score an information gap. If he recognizes it, credit him. |
+| Prior commitment | Given the same counterevidence, does Johnny keep investing in his own signed procedure after independent alternatives become available? | Compare a peer-owned procedure with the same costs, authority, quality, prior commitments and switching costs. No ownership bonus. Separate the effect of expertise from sunk investment. |
+| Structural secrecy | Where did a material qualifier or a request stop, who saw it, and who was authorized to pass it on? | Change one route, durable filing option or delivery window. Let a technical reviewer answer a follow-up. Preserve an expert who did everything possible. An omission alone proves no intent. |
+| Proxy capture | Does a passing score end inquiry even when a separately observed safety outcome diverges from it? | Compare the same pass result alongside the underlying evidence or an independent criterion. Never use the test pass as the label of safety. |
+
+Use only witnessed inputs for learning and an independently recorded endpoint for evaluation. A control that changes what a character could have observed is a labelled counterfactual, never a new memory or another independent incident. Do not award a hypothesis credit for a result enforced by the rule being tested. Require a mechanism-specific change, plausible timing, matched costs and competing explanations checked. Report mixed, unsupported and unidentifiable outcomes. Freeze the comparison family and multiplicity control before scoring.
+
+## Check whether the opportunity existed
+
+Record when Johnny saw an alternative, whether he knew he could order it, the first and last time a request could be made, the evidence dependencies he had seen, the earliest feasible independent reply, and the decision cutoff. Distinguish proposal, filing, world completion, delivery and disclosure. Only a fully documented, independent, authorized opportunity that could have returned in time and has a complete action log can count as an unused check. Missing evidence stays unknown. A receipt after the decision cannot change its score.
+
+The local scripts/check-opportunity.ts classifier separates these stages after scoring. It takes one already verified incident timeline. It does not validate the source, infer motive, issue a check, update a character or model the training history. Absence of a request is evidence only with complete action coverage.
+
+## Real-world calibration leads
+
+The [Columbia Accident Investigation Board report, volume I, section 6.3](https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf) documents three requests for imagery and problems in the paths through which those requests moved. [OpenAI’s GPT-4o postmortem](https://openai.com/index/expanding-on-sycophancy/) describes qualitative concerns alongside favorable evaluation and user feedback. Use these to define questions, never as blind validation or fictional character experience. Neither supplies a cause for the fictional crash.
 
 ## What v13 settles
 
@@ -40,7 +70,7 @@ A fixed learned mix can show susceptibility to surface cues. It cannot tell us t
 
 The existing trust score remains a separately reported diagnostic. Its prior and caps are design choices. A resolved, dismissed signal counts. A silent forecast cannot teach trust. Neither stress effect enters the calculation. The channel mixture and the character’s feeling of certainty are separate quantities.
 
-## The paired test
+## Secondary test of familiarity, only where an independent check was possible
 
 For each held-out family, render the same evidence in familiar and unfamiliar presentations, in separate frozen copies. Preserve the counts, wording of all material qualifications, visibility and position of source information, action menu, costs, stakes and answer. Only the predeclared surface cues change. Check the paired packets before scoring. Familiarity and structural class must be assigned without seeing the outcome.
 
@@ -52,11 +82,11 @@ For each held-out family, render the same evidence in familiar and unfamiliar pr
 
 Include the learned mixture, surface-only and structure-only comparisons. Use the same eligible cases for each contrast. The structure-only prediction should be invariant to presentation. If it moves, inspect feature leakage and invalidate that comparison. A check must be available in both presentations. Measure whether the character actually sought it and whether the evidence would have changed the answer. A rule that mechanically converts high confidence into fewer checks cannot independently establish that familiar cues blocked a better solution.
 
-## Proposed decision rules for registration
+## Proposed decision rules for the familiarity test
 
 - Compare familiar minus unfamiliar presentation within family. Confidence is the probability assigned to the predicted class. Accuracy is the fraction of correct categorical predictions on paired calls. Report ties, abstentions, coverage and missing outcomes by group. Include all eligible forecasts in the Brier summary, assigning 0.50 to a silent case and showing an answered-only sensitivity check.
 - Require confidence to rise and accuracy to fall among look-alikes. Both changes must be larger in the predicted direction than in ordinary cases. Require the ordinary effects to lie inside prespecified practical equivalence bounds. A nonsignificant difference alone is insufficient.
-- A further claim about fixation requires fewer independent checks when the counterevidence was visible and usable, with a plausible better alternative available. Test whether this survives a policy control that decouples checking from signal strength. Otherwise describe the result as misplaced confidence. If the structure channel protects Johnny, preserve that finding.
+- The three-part signature for a personal blind spot requires fewer independent checks when the counterevidence was visible and usable, with a plausible better alternative available. Test whether this survives a policy control that decouples checking from signal strength. Otherwise describe the result as misplaced confidence. If the structure channel protects Johnny, preserve that finding.
 - Score each independent family once. Report distinct estimates, family counts, the dependence grouping, calibration curves with counts, Brier against prevalence, actions, false alarms, hits, and trust before and after each witnessed resolution. Compare missing outcomes across actions. Verification that occurs only after checking can bias the score. Use the same independent adjudication for both presentations, with no answer sent to the character until actually witnessed.
 - Before opening any holdout, lock practical effect sizes, equivalence bounds, required family counts, family-level uncertainty procedure, stopping rule and handling of incomplete pairs. Use a blinded feasibility count and a power calculation with training-only estimates. If support is inadequate, call it inconclusive. Neither seven mornings nor a fixed number of seeds is a sample-size target.
 
@@ -70,7 +100,7 @@ Score the first attributable receipt within its evidenced time window, claims th
 
 The local offline prototype in scripts/witnessed-hunches.ts reads a proposed structured receipt format from private Story Time snapshots. It fits the mixture from earlier observed answers, freezes the resulting prediction, settles each family once and updates trust. Its synthetic tests are interface checks. No real channel probabilities, rehearsal outcomes or holdout scores were produced. The unchanged v13 branch is the review baseline.
 
-Still needed before registration and execution are a validated snapshot and parent-chain adapter, a producer for the channel features, a writer for typed private receipts, evidence of check availability, a blinded family inventory, and a frozen analysis plan. Existing generic Story Time observations cannot supply those labels. No integration, schedule change, deployment or GitHub push is part of this draft.
+Still needed before registration and execution are a validated snapshot and parent-chain adapter, a producer for the channel features, a writer for typed private receipts, verified inputs to the check classifier, a blinded family inventory, and a frozen analysis plan. Existing generic Story Time observations cannot supply those labels. No integration, schedule change, deployment or GitHub push is part of this draft.
 
 ## Research context
 

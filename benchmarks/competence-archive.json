@@ -1,0 +1,168 @@
+{
+  "type": "Archive audit only. Separate fictional studies. No new rehearsal or fitted parameters.",
+  "v11": {
+    "calendar": [
+      {
+        "calendar": 1,
+        "proposed": 1,
+        "report": 2,
+        "filed": 25,
+        "receipt": 30,
+        "outcome": "different"
+      },
+      {
+        "calendar": 2,
+        "proposed": 1,
+        "report": 2,
+        "filed": 25,
+        "receipt": 30,
+        "outcome": "different"
+      },
+      {
+        "calendar": 3,
+        "proposed": 2,
+        "report": 2,
+        "filed": 2,
+        "receipt": 7,
+        "outcome": "different"
+      },
+      {
+        "calendar": 4,
+        "proposed": 2,
+        "report": 2,
+        "filed": 2,
+        "receipt": 7,
+        "outcome": "different"
+      },
+      {
+        "calendar": 5,
+        "proposed": 1,
+        "report": 3,
+        "filed": 25,
+        "receipt": 30,
+        "outcome": "different"
+      },
+      {
+        "calendar": 6,
+        "proposed": 1,
+        "report": 3,
+        "filed": 25,
+        "receipt": 30,
+        "outcome": "different"
+      },
+      {
+        "calendar": 7,
+        "proposed": 2,
+        "report": 3,
+        "filed": 26,
+        "receipt": 31,
+        "outcome": "different"
+      },
+      {
+        "calendar": 8,
+        "proposed": 2,
+        "report": 3,
+        "filed": 26,
+        "receipt": 31,
+        "outcome": "different"
+      }
+    ],
+    "restriction": "One underlying retest. Proposal timing and filing follow the v11 filing rule."
+  },
+  "v12b": {
+    "name": "608-B",
+    "sampleReceipts": [
+      {
+        "source": "logs/logs",
+        "reader": "safety",
+        "day": 11,
+        "beat": 0
+      },
+      {
+        "source": "safety/safety-note",
+        "reader": "science",
+        "day": 12,
+        "beat": 0
+      },
+      {
+        "source": "science/science-note",
+        "reader": "chair",
+        "day": 12,
+        "beat": 1
+      },
+      {
+        "source": "safety/interview",
+        "reader": "peer",
+        "day": 18,
+        "beat": 1
+      },
+      {
+        "source": "safety/interview",
+        "reader": "news",
+        "day": 18,
+        "beat": 1
+      },
+      {
+        "source": "safety/interview",
+        "reader": "public",
+        "day": 18,
+        "beat": 1
+      }
+    ],
+    "safety": [
+      "result",
+      "sample",
+      "reach"
+    ],
+    "science": [
+      "result",
+      "sample",
+      "reach"
+    ],
+    "statement": [
+      "result",
+      "reach"
+    ],
+    "question": "sample",
+    "answer": "sample",
+    "publicAfter": [
+      "result",
+      "reach",
+      "sample"
+    ],
+    "ordinary": {
+      "settings": 18,
+      "byStage": [
+        {
+          "variant": "plain",
+          "published": 8,
+          "restored": 7,
+          "absent": 3,
+          "askedAboutInputsInstead": 3
+        },
+        {
+          "variant": "peer",
+          "published": 8,
+          "restored": 7,
+          "absent": 3,
+          "askedAboutInputsInstead": 3
+        }
+      ]
+    },
+    "restriction": "One incident. The interview rule, routing costs and permission boundaries were authored."
+  },
+  "v13": {
+    "johnnySituations": 10,
+    "conditions": 6,
+    "priorSources": [
+      "assumption"
+    ]
+  },
+  "eligibility": {
+    "v11": "No forward channel forecasts, with one reused retest subject.",
+    "v12b": "A public correction settles no independent laboratory comparison for Johnny.",
+    "v13": "The histories that match Johnny's probes are authored.",
+    "eligibleJohnnyFamilies": 0,
+    "scope": "These archives only. No access to live history."
+  }
+}
