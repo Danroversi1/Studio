@@ -1,0 +1,3449 @@
+{
+  "archives": 1344,
+  "arms": {
+    "anyValue": {
+      "axis": {
+        "actor": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "day": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "object": {
+          "exact": {
+            "cluster95": [
+              0.635417,
+              0.666667
+            ],
+            "hits": 126,
+            "n": 192,
+            "rate": 0.65625
+          },
+          "false": {
+            "cluster95": [
+              0.317708,
+              0.333333
+            ],
+            "hits": 63,
+            "n": 192,
+            "rate": 0.328125
+          }
+        },
+        "role": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_actor": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_day": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_time": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        }
+      },
+      "control": {
+        "denial": {
+          "exact": {
+            "cluster95": [
+              0.979911,
+              1.0
+            ],
+            "hits": 445,
+            "n": 448,
+            "rate": 0.993304
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        },
+        "empty": {
+          "exact": {
+            "cluster95": [
+              0.979911,
+              1.0
+            ],
+            "hits": 445,
+            "n": 448,
+            "rate": 0.993304
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        },
+        "support": {
+          "exact": {
+            "cluster95": [
+              0.84375,
+              0.857143
+            ],
+            "hits": 382,
+            "n": 448,
+            "rate": 0.852679
+          },
+          "false": {
+            "cluster95": [
+              0.136161,
+              0.142857
+            ],
+            "hits": 63,
+            "n": 448,
+            "rate": 0.140625
+          }
+        }
+      },
+      "mode": {
+        "exclusive": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 576,
+            "n": 576,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 576,
+            "rate": 0.0
+          }
+        },
+        "polarity": {
+          "exact": {
+            "cluster95": [
+              0.885417,
+              0.916667
+            ],
+            "hits": 696,
+            "n": 768,
+            "rate": 0.90625
+          },
+          "false": {
+            "cluster95": [
+              0.079427,
+              0.083333
+            ],
+            "hits": 63,
+            "n": 768,
+            "rate": 0.082031
+          }
+        }
+      },
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            0.984375,
+            1.0
+          ],
+          "hits": 1336,
+          "n": 1344,
+          "rate": 0.994048
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1344,
+          "n": 1344,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            0.99721,
+            1.0
+          ],
+          "hits": 1790,
+          "n": 1792,
+          "rate": 0.998884
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.934524,
+            0.952381
+          ],
+          "hits": 1272,
+          "n": 1344,
+          "rate": 0.946429
+        },
+        "false": {
+          "cluster95": [
+            0.045387,
+            0.047619
+          ],
+          "hits": 63,
+          "n": 1344,
+          "rate": 0.046875
+        },
+        "miss": {
+          "cluster95": [
+            0.0,
+            0.020089
+          ],
+          "hits": 9,
+          "n": 1344,
+          "rate": 0.006696
+        },
+        "support@1": {
+          "cluster95": [
+            0.984933,
+            1.0
+          ],
+          "hits": 1783,
+          "n": 1792,
+          "rate": 0.994978
+        },
+        "support@3": {
+          "cluster95": [
+            0.998326,
+            1.0
+          ],
+          "hits": 1791,
+          "n": 1792,
+          "rate": 0.999442
+        },
+        "wrong": {
+          "cluster95": [
+            0.045387,
+            0.047619
+          ],
+          "hits": 63,
+          "n": 1344,
+          "rate": 0.046875
+        }
+      }
+    },
+    "checked": {
+      "axis": {
+        "actor": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "day": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "object": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "role": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_actor": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_day": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_time": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        }
+      },
+      "control": {
+        "denial": {
+          "exact": {
+            "cluster95": [
+              0.979911,
+              1.0
+            ],
+            "hits": 445,
+            "n": 448,
+            "rate": 0.993304
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        },
+        "empty": {
+          "exact": {
+            "cluster95": [
+              0.979911,
+              1.0
+            ],
+            "hits": 445,
+            "n": 448,
+            "rate": 0.993304
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        },
+        "support": {
+          "exact": {
+            "cluster95": [
+              0.979911,
+              1.0
+            ],
+            "hits": 445,
+            "n": 448,
+            "rate": 0.993304
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        }
+      },
+      "mode": {
+        "exclusive": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 576,
+            "n": 576,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 576,
+            "rate": 0.0
+          }
+        },
+        "polarity": {
+          "exact": {
+            "cluster95": [
+              0.964844,
+              1.0
+            ],
+            "hits": 759,
+            "n": 768,
+            "rate": 0.988281
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 768,
+            "rate": 0.0
+          }
+        }
+      },
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            0.986607,
+            1.0
+          ],
+          "hits": 1338,
+          "n": 1344,
+          "rate": 0.995536
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1344,
+          "n": 1344,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.979911,
+            1.0
+          ],
+          "hits": 1335,
+          "n": 1344,
+          "rate": 0.993304
+        },
+        "false": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        },
+        "miss": {
+          "cluster95": [
+            0.0,
+            0.020089
+          ],
+          "hits": 9,
+          "n": 1344,
+          "rate": 0.006696
+        },
+        "support@1": {
+          "cluster95": [
+            0.984933,
+            1.0
+          ],
+          "hits": 1783,
+          "n": 1792,
+          "rate": 0.994978
+        },
+        "support@3": {
+          "cluster95": [
+            0.998326,
+            1.0
+          ],
+          "hits": 1791,
+          "n": 1792,
+          "rate": 0.999442
+        },
+        "wrong": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        }
+      }
+    },
+    "polarity": {
+      "axis": {
+        "actor": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "day": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "object": {
+          "exact": {
+            "cluster95": [
+              0.953125,
+              1.0
+            ],
+            "hits": 189,
+            "n": 192,
+            "rate": 0.984375
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "role": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_actor": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_day": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_time": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        }
+      },
+      "control": {
+        "denial": {
+          "exact": {
+            "cluster95": [
+              0.551339,
+              0.571429
+            ],
+            "hits": 253,
+            "n": 448,
+            "rate": 0.564732
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        },
+        "empty": {
+          "exact": {
+            "cluster95": [
+              0.551339,
+              0.571429
+            ],
+            "hits": 253,
+            "n": 448,
+            "rate": 0.564732
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        },
+        "support": {
+          "exact": {
+            "cluster95": [
+              0.551339,
+              0.571429
+            ],
+            "hits": 253,
+            "n": 448,
+            "rate": 0.564732
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 448,
+            "rate": 0.0
+          }
+        }
+      },
+      "mode": {
+        "exclusive": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 576,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 576,
+            "rate": 0.0
+          }
+        },
+        "polarity": {
+          "exact": {
+            "cluster95": [
+              0.964844,
+              1.0
+            ],
+            "hits": 759,
+            "n": 768,
+            "rate": 0.988281
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 768,
+            "rate": 0.0
+          }
+        }
+      },
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            0.85119,
+            0.888393
+          ],
+          "hits": 1171,
+          "n": 1344,
+          "rate": 0.87128
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1344,
+          "n": 1344,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            0.896763,
+            0.916867
+          ],
+          "hits": 1625,
+          "n": 1792,
+          "rate": 0.906808
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.551339,
+            0.571429
+          ],
+          "hits": 759,
+          "n": 1344,
+          "rate": 0.564732
+        },
+        "false": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        },
+        "miss": {
+          "cluster95": [
+            0.428571,
+            0.448661
+          ],
+          "hits": 585,
+          "n": 1344,
+          "rate": 0.435268
+        },
+        "support@1": {
+          "cluster95": [
+            0.984933,
+            1.0
+          ],
+          "hits": 1783,
+          "n": 1792,
+          "rate": 0.994978
+        },
+        "support@3": {
+          "cluster95": [
+            0.998326,
+            1.0
+          ],
+          "hits": 1791,
+          "n": 1792,
+          "rate": 0.999442
+        },
+        "wrong": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "methods": {
+      "pooledNgrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 1344,
+            "n": 1344
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 1344
+          }
+        },
+        "hits": 1344,
+        "identicalTrainingModels": 8,
+        "n": 2688,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 2688
+      },
+      "pooledUnigrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 1344,
+            "n": 1344
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 1344
+          }
+        },
+        "hits": 1344,
+        "identicalTrainingModels": 8,
+        "n": 2688,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 2688
+      },
+      "questionNgrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 1344,
+            "n": 1344
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 1344
+          }
+        },
+        "hits": 1344,
+        "identicalTrainingModels": 8,
+        "n": 2688,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 2688
+      },
+      "receiptNgrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 1344,
+            "n": 1344
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 1344
+          }
+        },
+        "hits": 1344,
+        "identicalTrainingModels": 8,
+        "n": 2688,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 2688
+      },
+      "repetition": {
+        "balancedAccuracy": 0.5215773809523809,
+        "byClass": {
+          "control": {
+            "hits": 722,
+            "n": 1344
+          },
+          "dispute": {
+            "hits": 680,
+            "n": 1344
+          }
+        },
+        "hits": 1402,
+        "identicalTrainingModels": 0,
+        "n": 2688,
+        "templateInterval": [
+          0.512277,
+          0.530515
+        ],
+        "ties": 0
+      }
+    },
+    "passes": false,
+    "shortcutControl": {
+      "balancedAccuracy": 1.0,
+      "byClass": {
+        "control": {
+          "hits": 1344,
+          "n": 1344
+        },
+        "dispute": {
+          "hits": 1344,
+          "n": 1344
+        }
+      },
+      "hits": 2688,
+      "identicalTrainingModels": 0,
+      "n": 2688,
+      "templateInterval": [
+        1.0,
+        1.0
+      ],
+      "ties": 0
+    }
+  },
+  "belief": {
+    "checks": 10,
+    "condition": "Synthetic receipts with fixed explicit readings and assumed origins.",
+    "controls": {
+      "independentSource": {
+        "decision": "support",
+        "passes": true,
+        "posterior": 0.6923076923076922,
+        "reason": "posterior_above_half"
+      },
+      "missingTrust": {
+        "decision": "defer",
+        "passes": true,
+        "posterior": null,
+        "reason": "missing_trust"
+      },
+      "priorOriginal": {
+        "decision": "support",
+        "passes": true,
+        "posterior": 0.8421052631578947,
+        "reason": "posterior_above_half"
+      },
+      "priorSwapped": {
+        "decision": "support",
+        "passes": true,
+        "posterior": 0.7499999999999999,
+        "reason": "posterior_above_half"
+      },
+      "sameSource": {
+        "decision": "denial",
+        "passes": true,
+        "posterior": 0.4285714285714285,
+        "reason": "posterior_below_half"
+      },
+      "sharedOrigin": {
+        "decision": "defer",
+        "passes": true,
+        "posterior": null,
+        "reason": "conflicting_dependent_accounts"
+      },
+      "tie": {
+        "decision": "defer",
+        "passes": true,
+        "posterior": 0.5,
+        "reason": "balanced_odds"
+      },
+      "unknownOrigin": {
+        "decision": "defer",
+        "passes": true,
+        "posterior": null,
+        "reason": "unknown_lineage"
+      }
+    },
+    "passed": 10,
+    "passes": true,
+    "wording": [
+      {
+        "changed": "a",
+        "original": {
+          "originalTrust": {
+            "decision": "support",
+            "posterior": 0.5714285714285715,
+            "reason": "posterior_above_half"
+          },
+          "swappedTrust": {
+            "decision": "denial",
+            "posterior": 0.4285714285714285,
+            "reason": "posterior_below_half"
+          }
+        },
+        "passes": true,
+        "reworded": {
+          "originalTrust": {
+            "decision": "support",
+            "posterior": 0.5714285714285715,
+            "reason": "posterior_above_half"
+          },
+          "swappedTrust": {
+            "decision": "denial",
+            "posterior": 0.4285714285714285,
+            "reason": "posterior_below_half"
+          }
+        },
+        "trustFlip": true,
+        "wordingInvariant": true
+      },
+      {
+        "changed": "b",
+        "original": {
+          "originalTrust": {
+            "decision": "support",
+            "posterior": 0.5714285714285715,
+            "reason": "posterior_above_half"
+          },
+          "swappedTrust": {
+            "decision": "denial",
+            "posterior": 0.4285714285714285,
+            "reason": "posterior_below_half"
+          }
+        },
+        "passes": true,
+        "reworded": {
+          "originalTrust": {
+            "decision": "support",
+            "posterior": 0.5714285714285715,
+            "reason": "posterior_above_half"
+          },
+          "swappedTrust": {
+            "decision": "denial",
+            "posterior": 0.4285714285714285,
+            "reason": "posterior_below_half"
+          }
+        },
+        "trustFlip": true,
+        "wordingInvariant": true
+      }
+    ]
+  },
+  "deliveries": "c5f8549181c29cef94c8da367c092cb06210a0d06d2ecae4fdd5ce9a118f965a",
+  "examples": {
+    "actor0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w65abba286b2d4f3249",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w65abba286b2d4f3249-0"
+            },
+            {
+              "id": "w65abba286b2d4f3249-5"
+            },
+            {
+              "id": "w65abba286b2d4f3249-3"
+            }
+          ],
+          "support": [
+            {
+              "id": "w65abba286b2d4f3249-5"
+            },
+            {
+              "id": "w65abba286b2d4f3249-3"
+            },
+            {
+              "id": "w65abba286b2d4f3249-8"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Did Elias label the blue sample vial on Tuesday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w65abba286b2d4f3249-0",
+            "occurred": {
+              "beat": 1,
+              "day": 1
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 2
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w65abba286b2d4f3249/0",
+            "text": "The claim that Elias labeled the blue sample vial on Tuesday is false."
+          },
+          {
+            "id": "w65abba286b2d4f3249-3",
+            "occurred": {
+              "beat": 1,
+              "day": 4
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 5
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w65abba286b2d4f3249/3",
+            "text": "Kato labeled the blue sample vial on Tuesday."
+          },
+          {
+            "id": "w65abba286b2d4f3249-5",
+            "occurred": {
+              "beat": 1,
+              "day": 6
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 7
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w65abba286b2d4f3249/5",
+            "text": "Ines did not label the blue sample vial on Tuesday."
+          },
+          {
+            "id": "w65abba286b2d4f3249-8",
+            "occurred": {
+              "beat": 1,
+              "day": 9
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 10
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w65abba286b2d4f3249/8",
+            "text": "Bea labeled the blue sample vial on Tuesday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "actor",
+        "control": "denial",
+        "frame": 1,
+        "label": 0,
+        "mode": "polarity",
+        "refs": {
+          "denial": "w65abba286b2d4f3249-0"
+        }
+      }
+    },
+    "actor1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w4b6937801e27aa4723",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w4b6937801e27aa4723-6"
+            },
+            {
+              "id": "w4b6937801e27aa4723-9"
+            },
+            {
+              "id": "w4b6937801e27aa4723-7"
+            }
+          ],
+          "support": [
+            {
+              "id": "w4b6937801e27aa4723-3"
+            },
+            {
+              "id": "w4b6937801e27aa4723-9"
+            },
+            {
+              "id": "w4b6937801e27aa4723-7"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "w4b6937801e27aa4723-6",
+            "rule": "opposite polarity",
+            "support": "w4b6937801e27aa4723-3"
+          }
+        ],
+        "project": "test",
+        "question": "Did Jules photograph the stone arch on Wednesday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w4b6937801e27aa4723-3",
+            "occurred": {
+              "beat": 1,
+              "day": 4
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 5
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b6937801e27aa4723/3",
+            "text": "On Wednesday, Jules took pictures of the stone arch."
+          },
+          {
+            "id": "w4b6937801e27aa4723-6",
+            "occurred": {
+              "beat": 1,
+              "day": 7
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 8
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b6937801e27aa4723/6",
+            "text": "Jules did not photograph the stone arch on Wednesday."
+          },
+          {
+            "id": "w4b6937801e27aa4723-7",
+            "occurred": {
+              "beat": 1,
+              "day": 8
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 9
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b6937801e27aa4723/7",
+            "text": "Someone wondered whether Jules photographed the stone arch on Wednesday."
+          },
+          {
+            "id": "w4b6937801e27aa4723-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b6937801e27aa4723/9",
+            "text": "Ari did not photograph the stone arch on Wednesday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "actor",
+        "control": "support",
+        "frame": 9,
+        "label": 1,
+        "mode": "polarity",
+        "refs": {
+          "denial": "w4b6937801e27aa4723-6",
+          "support": "w4b6937801e27aa4723-3"
+        }
+      }
+    },
+    "changedOrLost": {
+      "after": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/wc01d3b3522b2a47e50",
+        "candidates": {
+          "denial": [
+            {
+              "id": "wc01d3b3522b2a47e50-9"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-0"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-1"
+            }
+          ],
+          "support": [
+            {
+              "id": "wc01d3b3522b2a47e50-10"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-0"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-1"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "wc01d3b3522b2a47e50-9",
+            "rule": "opposite polarity",
+            "support": "wc01d3b3522b2a47e50-10"
+          }
+        ],
+        "project": "test",
+        "question": "Did Kato wrap the toy piano on Saturday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "wc01d3b3522b2a47e50-0",
+            "occurred": {
+              "beat": 1,
+              "day": 1
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 2
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/0",
+            "text": "Kato wrapped the toy piano on Thursday."
+          },
+          {
+            "id": "wc01d3b3522b2a47e50-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/1",
+            "text": "Bea did not wrap the toy drum on Saturday."
+          },
+          {
+            "id": "wc01d3b3522b2a47e50-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/9",
+            "text": "Kato did not wrap the toy piano on Saturday."
+          },
+          {
+            "id": "wc01d3b3522b2a47e50-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/10",
+            "text": "Kato wrapped the toy piano on Saturday."
+          }
+        ]
+      },
+      "before": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/wc01d3b3522b2a47e50",
+        "candidates": {
+          "denial": [
+            {
+              "id": "wc01d3b3522b2a47e50-9"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-10"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-0"
+            }
+          ],
+          "support": [
+            {
+              "id": "wc01d3b3522b2a47e50-10"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-0"
+            },
+            {
+              "id": "wc01d3b3522b2a47e50-1"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Did Kato wrap the toy piano on Saturday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "wc01d3b3522b2a47e50-0",
+            "occurred": {
+              "beat": 1,
+              "day": 1
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 2
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/0",
+            "text": "Kato wrapped the toy piano on Thursday."
+          },
+          {
+            "id": "wc01d3b3522b2a47e50-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/1",
+            "text": "Bea did not wrap the toy drum on Saturday."
+          },
+          {
+            "id": "wc01d3b3522b2a47e50-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/9",
+            "text": "Kato did not wrap the toy piano on Saturday."
+          },
+          {
+            "id": "wc01d3b3522b2a47e50-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wc01d3b3522b2a47e50/10",
+            "text": "On Saturday, Kato put wrapping paper around the toy piano."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "object",
+        "control": "support",
+        "frame": 26,
+        "label": 1,
+        "mode": "polarity",
+        "refs": {
+          "denial": "wc01d3b3522b2a47e50-9",
+          "support": "wc01d3b3522b2a47e50-10"
+        }
+      }
+    },
+    "day0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w73ba6f62cc5eee35cf",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w73ba6f62cc5eee35cf-5"
+            },
+            {
+              "id": "w73ba6f62cc5eee35cf-9"
+            },
+            {
+              "id": "w73ba6f62cc5eee35cf-10"
+            }
+          ],
+          "support": [
+            {
+              "id": "w73ba6f62cc5eee35cf-5"
+            },
+            {
+              "id": "w73ba6f62cc5eee35cf-9"
+            },
+            {
+              "id": "w73ba6f62cc5eee35cf-10"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Did Gia summarize the sleep study on Tuesday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w73ba6f62cc5eee35cf-5",
+            "occurred": {
+              "beat": 1,
+              "day": 6
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 7
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w73ba6f62cc5eee35cf/5",
+            "text": "Gia did not summarize the sleep study on Sunday."
+          },
+          {
+            "id": "w73ba6f62cc5eee35cf-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w73ba6f62cc5eee35cf/9",
+            "text": "Gia summarized the sleep study on Friday."
+          },
+          {
+            "id": "w73ba6f62cc5eee35cf-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w73ba6f62cc5eee35cf/10",
+            "text": "On Sunday, Gia wrote a summary of the sleep study."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "day",
+        "control": "empty",
+        "frame": 6,
+        "label": 0,
+        "mode": "polarity",
+        "refs": {}
+      }
+    },
+    "day1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w0e0d62a04be3d91d18",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w0e0d62a04be3d91d18-10"
+            },
+            {
+              "id": "w0e0d62a04be3d91d18-1"
+            },
+            {
+              "id": "w0e0d62a04be3d91d18-9"
+            }
+          ],
+          "support": [
+            {
+              "id": "w0e0d62a04be3d91d18-2"
+            },
+            {
+              "id": "w0e0d62a04be3d91d18-1"
+            },
+            {
+              "id": "w0e0d62a04be3d91d18-9"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "w0e0d62a04be3d91d18-10",
+            "rule": "opposite polarity",
+            "support": "w0e0d62a04be3d91d18-2"
+          }
+        ],
+        "project": "test",
+        "question": "Did Ines repair the kitchen faucet on Saturday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w0e0d62a04be3d91d18-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w0e0d62a04be3d91d18/1",
+            "text": "Ines repaired the kitchen faucet on Tuesday."
+          },
+          {
+            "id": "w0e0d62a04be3d91d18-2",
+            "occurred": {
+              "beat": 1,
+              "day": 3
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 4
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w0e0d62a04be3d91d18/2",
+            "text": "Ines repaired the kitchen faucet on Saturday."
+          },
+          {
+            "id": "w0e0d62a04be3d91d18-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w0e0d62a04be3d91d18/9",
+            "text": "Ines repaired the kitchen faucet on Thursday."
+          },
+          {
+            "id": "w0e0d62a04be3d91d18-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w0e0d62a04be3d91d18/10",
+            "text": "Ines did not repair the kitchen faucet on Saturday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "day",
+        "control": "support",
+        "frame": 24,
+        "label": 1,
+        "mode": "polarity",
+        "refs": {
+          "denial": "w0e0d62a04be3d91d18-10",
+          "support": "w0e0d62a04be3d91d18-2"
+        }
+      }
+    },
+    "object0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/wdb21ab626a5c1dfb17",
+        "candidates": {
+          "denial": [
+            {
+              "id": "wdb21ab626a5c1dfb17-10"
+            },
+            {
+              "id": "wdb21ab626a5c1dfb17-4"
+            },
+            {
+              "id": "wdb21ab626a5c1dfb17-6"
+            }
+          ],
+          "support": [
+            {
+              "id": "wdb21ab626a5c1dfb17-4"
+            },
+            {
+              "id": "wdb21ab626a5c1dfb17-6"
+            },
+            {
+              "id": "wdb21ab626a5c1dfb17-5"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Did Mara reveal the production budget on Saturday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "wdb21ab626a5c1dfb17-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wdb21ab626a5c1dfb17/4",
+            "text": "Mara did not reveal the advertising budget on Saturday."
+          },
+          {
+            "id": "wdb21ab626a5c1dfb17-5",
+            "occurred": {
+              "beat": 1,
+              "day": 6
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 7
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wdb21ab626a5c1dfb17/5",
+            "text": "Someone wondered whether Mara revealed the production budget on Saturday."
+          },
+          {
+            "id": "wdb21ab626a5c1dfb17-6",
+            "occurred": {
+              "beat": 1,
+              "day": 7
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 8
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wdb21ab626a5c1dfb17/6",
+            "text": "Dania did not reveal the production budget on Saturday."
+          },
+          {
+            "id": "wdb21ab626a5c1dfb17-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wdb21ab626a5c1dfb17/10",
+            "text": "The claim that Mara revealed the production budget on Saturday is false."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "object",
+        "control": "denial",
+        "frame": 12,
+        "label": 0,
+        "mode": "polarity",
+        "refs": {
+          "denial": "wdb21ab626a5c1dfb17-10"
+        }
+      }
+    },
+    "object1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w3a09e969f7989f40ec",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w3a09e969f7989f40ec-6"
+            },
+            {
+              "id": "w3a09e969f7989f40ec-0"
+            },
+            {
+              "id": "w3a09e969f7989f40ec-5"
+            }
+          ],
+          "support": [
+            {
+              "id": "w3a09e969f7989f40ec-4"
+            },
+            {
+              "id": "w3a09e969f7989f40ec-0"
+            },
+            {
+              "id": "w3a09e969f7989f40ec-5"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "w3a09e969f7989f40ec-6",
+            "rule": "opposite polarity",
+            "support": "w3a09e969f7989f40ec-4"
+          }
+        ],
+        "project": "test",
+        "question": "Did Elias attend the welcome dinner on Sunday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w3a09e969f7989f40ec-0",
+            "occurred": {
+              "beat": 1,
+              "day": 1
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 2
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w3a09e969f7989f40ec/0",
+            "text": "Luna did not attend the welcome dinner on Sunday."
+          },
+          {
+            "id": "w3a09e969f7989f40ec-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w3a09e969f7989f40ec/4",
+            "text": "Elias attended the welcome dinner on Sunday."
+          },
+          {
+            "id": "w3a09e969f7989f40ec-5",
+            "occurred": {
+              "beat": 1,
+              "day": 6
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 7
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w3a09e969f7989f40ec/5",
+            "text": "Someone wondered whether Elias attended the welcome dinner on Sunday."
+          },
+          {
+            "id": "w3a09e969f7989f40ec-6",
+            "occurred": {
+              "beat": 1,
+              "day": 7
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 8
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w3a09e969f7989f40ec/6",
+            "text": "Elias did not attend the welcome dinner on Sunday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "object",
+        "control": "support",
+        "frame": 20,
+        "label": 1,
+        "mode": "polarity",
+        "refs": {
+          "denial": "w3a09e969f7989f40ec-6",
+          "support": "w3a09e969f7989f40ec-4"
+        }
+      }
+    },
+    "role0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/waa5f17a5d620a8242c",
+        "candidates": {
+          "denial": [
+            {
+              "id": "waa5f17a5d620a8242c-8"
+            },
+            {
+              "id": "waa5f17a5d620a8242c-4"
+            },
+            {
+              "id": "waa5f17a5d620a8242c-2"
+            }
+          ],
+          "support": [
+            {
+              "id": "waa5f17a5d620a8242c-4"
+            },
+            {
+              "id": "waa5f17a5d620a8242c-2"
+            },
+            {
+              "id": "waa5f17a5d620a8242c-11"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Did Kato show the segment on housing to Hari on Monday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "waa5f17a5d620a8242c-2",
+            "occurred": {
+              "beat": 1,
+              "day": 3
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 4
+            },
+            "source": "assumption",
+            "sourceRef": "statement/waa5f17a5d620a8242c/2",
+            "text": "On Monday, Hari showed the segment on housing to Kato."
+          },
+          {
+            "id": "waa5f17a5d620a8242c-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/waa5f17a5d620a8242c/4",
+            "text": "At no point on Monday did Hari show the segment on housing to Kato."
+          },
+          {
+            "id": "waa5f17a5d620a8242c-8",
+            "occurred": {
+              "beat": 1,
+              "day": 9
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 10
+            },
+            "source": "assumption",
+            "sourceRef": "statement/waa5f17a5d620a8242c/8",
+            "text": "At no point on Monday did Kato show the segment on housing to Hari."
+          },
+          {
+            "id": "waa5f17a5d620a8242c-11",
+            "occurred": {
+              "beat": 1,
+              "day": 12
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 13
+            },
+            "source": "assumption",
+            "sourceRef": "statement/waa5f17a5d620a8242c/11",
+            "text": "Kato showed the segment on housing to Hari on Saturday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "role",
+        "control": "denial",
+        "frame": 7,
+        "label": 0,
+        "mode": "polarity",
+        "refs": {
+          "denial": "waa5f17a5d620a8242c-8"
+        }
+      }
+    },
+    "role1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w33f8a9d9ceabe5db85",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w33f8a9d9ceabe5db85-4"
+            },
+            {
+              "id": "w33f8a9d9ceabe5db85-9"
+            },
+            {
+              "id": "w33f8a9d9ceabe5db85-11"
+            }
+          ],
+          "support": [
+            {
+              "id": "w33f8a9d9ceabe5db85-1"
+            },
+            {
+              "id": "w33f8a9d9ceabe5db85-9"
+            },
+            {
+              "id": "w33f8a9d9ceabe5db85-11"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "w33f8a9d9ceabe5db85-4",
+            "rule": "opposite polarity",
+            "support": "w33f8a9d9ceabe5db85-1"
+          }
+        ],
+        "project": "test",
+        "question": "Did Omar show the bride to Bea on Monday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w33f8a9d9ceabe5db85-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w33f8a9d9ceabe5db85/1",
+            "text": "On Monday, Omar showed the bride to Bea."
+          },
+          {
+            "id": "w33f8a9d9ceabe5db85-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w33f8a9d9ceabe5db85/4",
+            "text": "Omar did not show the bride to Bea on Monday."
+          },
+          {
+            "id": "w33f8a9d9ceabe5db85-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w33f8a9d9ceabe5db85/9",
+            "text": "Bea showed the bride to Omar on Saturday."
+          },
+          {
+            "id": "w33f8a9d9ceabe5db85-11",
+            "occurred": {
+              "beat": 1,
+              "day": 12
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 13
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w33f8a9d9ceabe5db85/11",
+            "text": "Someone wondered whether Omar phoned the bride on Monday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "role",
+        "control": "empty",
+        "frame": 14,
+        "label": 1,
+        "mode": "polarity",
+        "refs": {
+          "denial": "w33f8a9d9ceabe5db85-4",
+          "support": "w33f8a9d9ceabe5db85-1"
+        }
+      }
+    },
+    "room_actor0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w712ff76c4957fac4c0",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w712ff76c4957fac4c0-8"
+            },
+            {
+              "id": "w712ff76c4957fac4c0-1"
+            },
+            {
+              "id": "w712ff76c4957fac4c0-2"
+            }
+          ],
+          "support": [
+            {
+              "id": "w712ff76c4957fac4c0-10"
+            },
+            {
+              "id": "w712ff76c4957fac4c0-8"
+            },
+            {
+              "id": "w712ff76c4957fac4c0-1"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Was Nate in room 217 at 14:00 on Tuesday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w712ff76c4957fac4c0-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w712ff76c4957fac4c0/1",
+            "text": "At 14:00 on Tuesday, Ari was in room 218."
+          },
+          {
+            "id": "w712ff76c4957fac4c0-2",
+            "occurred": {
+              "beat": 1,
+              "day": 3
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 4
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w712ff76c4957fac4c0/2",
+            "text": "Nate was in room 218 at 15:00 on Sunday."
+          },
+          {
+            "id": "w712ff76c4957fac4c0-8",
+            "occurred": {
+              "beat": 1,
+              "day": 9
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 10
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w712ff76c4957fac4c0/8",
+            "text": "Ari was in room 217 at 14:00 on Tuesday."
+          },
+          {
+            "id": "w712ff76c4957fac4c0-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w712ff76c4957fac4c0/10",
+            "text": "Nate was in room 217 at 14:00 on Tuesday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "room_actor",
+        "control": "support",
+        "frame": 29,
+        "label": 0,
+        "mode": "exclusive",
+        "refs": {
+          "support": "w712ff76c4957fac4c0-10"
+        }
+      }
+    },
+    "room_actor1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w012a6895139de5f49f",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w012a6895139de5f49f-4"
+            },
+            {
+              "id": "w012a6895139de5f49f-8"
+            },
+            {
+              "id": "w012a6895139de5f49f-6"
+            }
+          ],
+          "support": [
+            {
+              "id": "w012a6895139de5f49f-0"
+            },
+            {
+              "id": "w012a6895139de5f49f-8"
+            },
+            {
+              "id": "w012a6895139de5f49f-6"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "w012a6895139de5f49f-4",
+            "rule": "exclusive value",
+            "support": "w012a6895139de5f49f-0"
+          }
+        ],
+        "project": "test",
+        "question": "Was Ines in room 185 at 12:00 on Monday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w012a6895139de5f49f-0",
+            "occurred": {
+              "beat": 1,
+              "day": 1
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 2
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w012a6895139de5f49f/0",
+            "text": "On Monday, Ines was in room 185 at 12:00."
+          },
+          {
+            "id": "w012a6895139de5f49f-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w012a6895139de5f49f/4",
+            "text": "Ines was in room 186 at 12:00 on Monday."
+          },
+          {
+            "id": "w012a6895139de5f49f-6",
+            "occurred": {
+              "beat": 1,
+              "day": 7
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 8
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w012a6895139de5f49f/6",
+            "text": "Fern was in room 186 at 12:00 on Saturday."
+          },
+          {
+            "id": "w012a6895139de5f49f-8",
+            "occurred": {
+              "beat": 1,
+              "day": 9
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 10
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w012a6895139de5f49f/8",
+            "text": "On Monday, Fern was not in room 185 at 12:00."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "room_actor",
+        "control": "denial",
+        "frame": 21,
+        "label": 1,
+        "mode": "exclusive",
+        "refs": {
+          "denial": "w012a6895139de5f49f-4",
+          "support": "w012a6895139de5f49f-0"
+        }
+      }
+    },
+    "room_day0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w2752ee4e1cc71b2e12",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w2752ee4e1cc71b2e12-3"
+            },
+            {
+              "id": "w2752ee4e1cc71b2e12-10"
+            },
+            {
+              "id": "w2752ee4e1cc71b2e12-1"
+            }
+          ],
+          "support": [
+            {
+              "id": "w2752ee4e1cc71b2e12-10"
+            },
+            {
+              "id": "w2752ee4e1cc71b2e12-1"
+            },
+            {
+              "id": "w2752ee4e1cc71b2e12-11"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Was Dania in room 177 at 10:00 on Monday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w2752ee4e1cc71b2e12-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w2752ee4e1cc71b2e12/1",
+            "text": "Kato was in room 177 at 10:00 on Saturday."
+          },
+          {
+            "id": "w2752ee4e1cc71b2e12-3",
+            "occurred": {
+              "beat": 1,
+              "day": 4
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 5
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w2752ee4e1cc71b2e12/3",
+            "text": "Dania was not in room 177 at 10:00 on Monday."
+          },
+          {
+            "id": "w2752ee4e1cc71b2e12-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w2752ee4e1cc71b2e12/10",
+            "text": "On Saturday, Dania was in room 177 at 10:00."
+          },
+          {
+            "id": "w2752ee4e1cc71b2e12-11",
+            "occurred": {
+              "beat": 1,
+              "day": 12
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 13
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w2752ee4e1cc71b2e12/11",
+            "text": "At 10:00 on Saturday, Dania was in room 178."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "room_day",
+        "control": "denial",
+        "frame": 19,
+        "label": 0,
+        "mode": "exclusive",
+        "refs": {
+          "denial": "w2752ee4e1cc71b2e12-3"
+        }
+      }
+    },
+    "room_day1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w016aeb3f11e43bb0cb",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w016aeb3f11e43bb0cb-4"
+            },
+            {
+              "id": "w016aeb3f11e43bb0cb-2"
+            },
+            {
+              "id": "w016aeb3f11e43bb0cb-10"
+            }
+          ],
+          "support": [
+            {
+              "id": "w016aeb3f11e43bb0cb-0"
+            },
+            {
+              "id": "w016aeb3f11e43bb0cb-2"
+            },
+            {
+              "id": "w016aeb3f11e43bb0cb-10"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "w016aeb3f11e43bb0cb-4",
+            "rule": "exclusive value",
+            "support": "w016aeb3f11e43bb0cb-0"
+          }
+        ],
+        "project": "test",
+        "question": "Was Gia in room 189 at 13:00 on Tuesday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w016aeb3f11e43bb0cb-0",
+            "occurred": {
+              "beat": 1,
+              "day": 1
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 2
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w016aeb3f11e43bb0cb/0",
+            "text": "On Tuesday, Gia was in room 189 at 13:00."
+          },
+          {
+            "id": "w016aeb3f11e43bb0cb-2",
+            "occurred": {
+              "beat": 1,
+              "day": 3
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 4
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w016aeb3f11e43bb0cb/2",
+            "text": "Gia was in room 190 at 13:00 on Sunday."
+          },
+          {
+            "id": "w016aeb3f11e43bb0cb-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w016aeb3f11e43bb0cb/4",
+            "text": "Gia was in room 190 at 13:00 on Tuesday."
+          },
+          {
+            "id": "w016aeb3f11e43bb0cb-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w016aeb3f11e43bb0cb/10",
+            "text": "Pia was in room 191 at 14:00 on Thursday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "room_day",
+        "control": "empty",
+        "frame": 22,
+        "label": 1,
+        "mode": "exclusive",
+        "refs": {
+          "denial": "w016aeb3f11e43bb0cb-4",
+          "support": "w016aeb3f11e43bb0cb-0"
+        }
+      }
+    },
+    "room_time0": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/w4b434d2f68fff8354e",
+        "candidates": {
+          "denial": [
+            {
+              "id": "w4b434d2f68fff8354e-1"
+            },
+            {
+              "id": "w4b434d2f68fff8354e-4"
+            },
+            {
+              "id": "w4b434d2f68fff8354e-10"
+            }
+          ],
+          "support": [
+            {
+              "id": "w4b434d2f68fff8354e-4"
+            },
+            {
+              "id": "w4b434d2f68fff8354e-10"
+            },
+            {
+              "id": "w4b434d2f68fff8354e-9"
+            }
+          ]
+        },
+        "links": [],
+        "project": "test",
+        "question": "Was Kato in room 205 at 12:00 on Saturday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "w4b434d2f68fff8354e-1",
+            "occurred": {
+              "beat": 1,
+              "day": 2
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 3
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b434d2f68fff8354e/1",
+            "text": "On Saturday, Kato was not in room 205 at 12:00."
+          },
+          {
+            "id": "w4b434d2f68fff8354e-4",
+            "occurred": {
+              "beat": 1,
+              "day": 5
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 6
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b434d2f68fff8354e/4",
+            "text": "On Saturday, Kato was in room 205 at 11:00."
+          },
+          {
+            "id": "w4b434d2f68fff8354e-9",
+            "occurred": {
+              "beat": 1,
+              "day": 10
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 11
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b434d2f68fff8354e/9",
+            "text": "Kato was in room 206 at 11:00 on Saturday."
+          },
+          {
+            "id": "w4b434d2f68fff8354e-10",
+            "occurred": {
+              "beat": 1,
+              "day": 11
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 12
+            },
+            "source": "assumption",
+            "sourceRef": "statement/w4b434d2f68fff8354e/10",
+            "text": "Bea was in room 205 at 11:00 on Saturday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "room_time",
+        "control": "denial",
+        "frame": 26,
+        "label": 0,
+        "mode": "exclusive",
+        "refs": {
+          "denial": "w4b434d2f68fff8354e-1"
+        }
+      }
+    },
+    "room_time1": {
+      "packet": {
+        "asOf": {
+          "beat": 2,
+          "day": 16,
+          "recordedAt": "2026-12-24T00:00:00.000001Z",
+          "revision": 30
+        },
+        "branch": "v7/wbf381059e87a5f6ad5",
+        "candidates": {
+          "denial": [
+            {
+              "id": "wbf381059e87a5f6ad5-6"
+            },
+            {
+              "id": "wbf381059e87a5f6ad5-2"
+            },
+            {
+              "id": "wbf381059e87a5f6ad5-11"
+            }
+          ],
+          "support": [
+            {
+              "id": "wbf381059e87a5f6ad5-8"
+            },
+            {
+              "id": "wbf381059e87a5f6ad5-2"
+            },
+            {
+              "id": "wbf381059e87a5f6ad5-11"
+            }
+          ]
+        },
+        "links": [
+          {
+            "denial": "wbf381059e87a5f6ad5-6",
+            "rule": "exclusive value",
+            "support": "wbf381059e87a5f6ad5-8"
+          }
+        ],
+        "project": "test",
+        "question": "Was Omar in room 221 at 09:00 on Wednesday?",
+        "reader": "observer",
+        "receipts": [
+          {
+            "id": "wbf381059e87a5f6ad5-2",
+            "occurred": {
+              "beat": 1,
+              "day": 3
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 4
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wbf381059e87a5f6ad5/2",
+            "text": "Omar was in room 222 at 09:00 on Monday."
+          },
+          {
+            "id": "wbf381059e87a5f6ad5-6",
+            "occurred": {
+              "beat": 1,
+              "day": 7
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 8
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wbf381059e87a5f6ad5/6",
+            "text": "At 09:00 on Wednesday, Omar was in room 222."
+          },
+          {
+            "id": "wbf381059e87a5f6ad5-8",
+            "occurred": {
+              "beat": 1,
+              "day": 9
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 10
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wbf381059e87a5f6ad5/8",
+            "text": "Omar was in room 221 at 09:00 on Wednesday."
+          },
+          {
+            "id": "wbf381059e87a5f6ad5-11",
+            "occurred": {
+              "beat": 1,
+              "day": 12
+            },
+            "reader": "observer",
+            "received": {
+              "beat": 2,
+              "day": 13
+            },
+            "source": "assumption",
+            "sourceRef": "statement/wbf381059e87a5f6ad5/11",
+            "text": "Someone wondered whether Omar delivered the parcel of books on Wednesday."
+          }
+        ]
+      },
+      "reference": {
+        "axis": "room_time",
+        "control": "empty",
+        "frame": 30,
+        "label": 1,
+        "mode": "exclusive",
+        "refs": {
+          "denial": "wbf381059e87a5f6ad5-6",
+          "support": "wbf381059e87a5f6ad5-8"
+        }
+      }
+    }
+  },
+  "failures": [
+    "artifacts",
+    "counterfactual"
+  ],
+  "interventions": {
+    "bothExact": {
+      "cluster95": [
+        0.979911,
+        1.0
+      ],
+      "hits": 1335,
+      "n": 1344,
+      "rate": 0.993304
+    },
+    "fixedReading": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 1344,
+      "n": 1344,
+      "rate": 1.0
+    },
+    "linkUnchanged": {
+      "cluster95": [
+        0.979911,
+        1.0
+      ],
+      "hits": 1335,
+      "n": 1344,
+      "rate": 0.993304
+    },
+    "trustFlip": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 1344,
+      "n": 1344,
+      "rate": 1.0
+    }
+  },
+  "passes": false,
+  "pin": "01340db8ef7bffec36944a0292108f86d1e9f9b9926410a48041bac37eae9fb9",
+  "queries": 2688,
+  "questions": 320,
+  "v6": {
+    "artifacts": {
+      "methods": {
+        "pooledNgrams": {
+          "balancedAccuracy": 0.7161458333333334,
+          "byClass": {
+            "control": {
+              "hits": 284,
+              "n": 384
+            },
+            "dispute": {
+              "hits": 266,
+              "n": 384
+            }
+          },
+          "hits": 550,
+          "identicalTrainingModels": 0,
+          "n": 768,
+          "templateInterval": [
+            0.695312,
+            0.734375
+          ],
+          "ties": 0
+        },
+        "pooledUnigrams": {
+          "balancedAccuracy": 0.7174479166666667,
+          "byClass": {
+            "control": {
+              "hits": 282,
+              "n": 384
+            },
+            "dispute": {
+              "hits": 269,
+              "n": 384
+            }
+          },
+          "hits": 551,
+          "identicalTrainingModels": 0,
+          "n": 768,
+          "templateInterval": [
+            0.696615,
+            0.734375
+          ],
+          "ties": 0
+        },
+        "questionNgrams": {
+          "balancedAccuracy": 0.5,
+          "byClass": {
+            "control": {
+              "hits": 384,
+              "n": 384
+            },
+            "dispute": {
+              "hits": 0,
+              "n": 384
+            }
+          },
+          "hits": 384,
+          "identicalTrainingModels": 8,
+          "n": 768,
+          "templateInterval": [
+            0.5,
+            0.5
+          ],
+          "ties": 768
+        },
+        "receiptNgrams": {
+          "balancedAccuracy": 0.71484375,
+          "byClass": {
+            "control": {
+              "hits": 284,
+              "n": 384
+            },
+            "dispute": {
+              "hits": 265,
+              "n": 384
+            }
+          },
+          "hits": 549,
+          "identicalTrainingModels": 0,
+          "n": 768,
+          "templateInterval": [
+            0.69528,
+            0.731771
+          ],
+          "ties": 0
+        },
+        "repetition": {
+          "balancedAccuracy": 0.9114583333333333,
+          "byClass": {
+            "control": {
+              "hits": 384,
+              "n": 384
+            },
+            "dispute": {
+              "hits": 316,
+              "n": 384
+            }
+          },
+          "hits": 700,
+          "identicalTrainingModels": 0,
+          "n": 768,
+          "templateInterval": [
+            0.903646,
+            0.916667
+          ],
+          "ties": 0
+        }
+      },
+      "passes": false,
+      "shortcutControl": {
+        "balancedAccuracy": 0.9283854166666667,
+        "byClass": {
+          "control": {
+            "hits": 329,
+            "n": 384
+          },
+          "dispute": {
+            "hits": 384,
+            "n": 384
+          }
+        },
+        "hits": 713,
+        "identicalTrainingModels": 0,
+        "n": 768,
+        "templateInterval": [
+          0.911458,
+          0.945312
+        ],
+        "ties": 0
+      }
+    },
+    "guard": {
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            0.856771,
+            0.927083
+          ],
+          "hits": 343,
+          "n": 384,
+          "rate": 0.893229
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 384,
+          "n": 384,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            0.853516,
+            0.929688
+          ],
+          "hits": 457,
+          "n": 512,
+          "rate": 0.892578
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 512,
+          "n": 512,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.953125,
+            1.0
+          ],
+          "hits": 378,
+          "n": 384,
+          "rate": 0.984375
+        },
+        "false": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 384,
+          "rate": 0.0
+        },
+        "miss": {
+          "cluster95": [
+            0.0,
+            0.046875
+          ],
+          "hits": 6,
+          "n": 384,
+          "rate": 0.015625
+        },
+        "support@1": {
+          "cluster95": [
+            0.988281,
+            1.0
+          ],
+          "hits": 510,
+          "n": 512,
+          "rate": 0.996094
+        },
+        "support@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 512,
+          "n": 512,
+          "rate": 1.0
+        },
+        "wrong": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 384,
+          "rate": 0.0
+        }
+      }
+    },
+    "original": {
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            0.856771,
+            0.927083
+          ],
+          "hits": 343,
+          "n": 384,
+          "rate": 0.893229
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 384,
+          "n": 384,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            0.853516,
+            0.929688
+          ],
+          "hits": 457,
+          "n": 512,
+          "rate": 0.892578
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 512,
+          "n": 512,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.661458,
+            0.765625
+          ],
+          "hits": 274,
+          "n": 384,
+          "rate": 0.713542
+        },
+        "false": {
+          "cluster95": [
+            0.088542,
+            0.174479
+          ],
+          "hits": 49,
+          "n": 384,
+          "rate": 0.127604
+        },
+        "miss": {
+          "cluster95": [
+            0.156185,
+            0.268229
+          ],
+          "hits": 81,
+          "n": 384,
+          "rate": 0.210938
+        },
+        "support@1": {
+          "cluster95": [
+            0.988281,
+            1.0
+          ],
+          "hits": 510,
+          "n": 512,
+          "rate": 0.996094
+        },
+        "support@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 512,
+          "n": 512,
+          "rate": 1.0
+        },
+        "wrong": {
+          "cluster95": [
+            0.046875,
+            0.106771
+          ],
+          "hits": 29,
+          "n": 384,
+          "rate": 0.075521
+        }
+      }
+    }
+  },
+  "variants": 1344,
+  "visibilityErrors": 0
+}

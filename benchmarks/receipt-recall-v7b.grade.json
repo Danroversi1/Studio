@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "compatible": 10,
+    "compatibleCorrect": 10,
+    "compatibleFullyParsed": 7,
+    "dispute": 20,
+    "disputeCorrect": 14,
+    "disputeFullyParsed": 15,
+    "unresolved": 10,
+    "unresolvedCorrect": 10,
+    "unresolvedFullyParsed": 0
+  },
+  "errorRowsZeroBased": [
+    2,
+    15,
+    16,
+    20,
+    25,
+    35
+  ],
+  "predictions": "349ce70bf64021e4cb11fdf8009abbe851c295af0e184ce9a016f2e3259e4d0a"
+}

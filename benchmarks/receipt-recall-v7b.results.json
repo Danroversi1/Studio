@@ -1,0 +1,1187 @@
+{
+  "archives": 960,
+  "arms": {
+    "anyValue": {
+      "axis": {
+        "actor_day": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.333333,
+              0.333333
+            ],
+            "hits": 64,
+            "n": 192,
+            "rate": 0.333333
+          }
+        },
+        "actor_object": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.333333,
+              0.333333
+            ],
+            "hits": 64,
+            "n": 192,
+            "rate": 0.333333
+          }
+        },
+        "actor_recipient": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_time": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_day": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        }
+      },
+      "control": {
+        "denial": {
+          "exact": {
+            "cluster95": [
+              0.6,
+              0.6
+            ],
+            "hits": 192,
+            "n": 320,
+            "rate": 0.6
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        },
+        "empty": {
+          "exact": {
+            "cluster95": [
+              0.6,
+              0.6
+            ],
+            "hits": 192,
+            "n": 320,
+            "rate": 0.6
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        },
+        "support": {
+          "exact": {
+            "cluster95": [
+              0.6,
+              0.6
+            ],
+            "hits": 192,
+            "n": 320,
+            "rate": 0.6
+          },
+          "false": {
+            "cluster95": [
+              0.4,
+              0.4
+            ],
+            "hits": 128,
+            "n": 320,
+            "rate": 0.4
+          }
+        }
+      },
+      "mode": {
+        "exclusive": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 384,
+            "n": 384,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 384,
+            "rate": 0.0
+          }
+        },
+        "polarity": {
+          "exact": {
+            "cluster95": [
+              0.333333,
+              0.333333
+            ],
+            "hits": 192,
+            "n": 576,
+            "rate": 0.333333
+          },
+          "false": {
+            "cluster95": [
+              0.222222,
+              0.222222
+            ],
+            "hits": 128,
+            "n": 576,
+            "rate": 0.222222
+          }
+        }
+      },
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.6,
+            0.6
+          ],
+          "hits": 576,
+          "n": 960,
+          "rate": 0.6
+        },
+        "false": {
+          "cluster95": [
+            0.133333,
+            0.133333
+          ],
+          "hits": 128,
+          "n": 960,
+          "rate": 0.133333
+        },
+        "miss": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 960,
+          "rate": 0.0
+        },
+        "support@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "support@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "wrong": {
+          "cluster95": [
+            0.4,
+            0.4
+          ],
+          "hits": 384,
+          "n": 960,
+          "rate": 0.4
+        }
+      }
+    },
+    "checked": {
+      "axis": {
+        "actor_day": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_object": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_recipient": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_time": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_day": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        }
+      },
+      "control": {
+        "denial": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 320,
+            "n": 320,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        },
+        "empty": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 320,
+            "n": 320,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        },
+        "support": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 320,
+            "n": 320,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        }
+      },
+      "mode": {
+        "exclusive": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 384,
+            "n": 384,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 384,
+            "rate": 0.0
+          }
+        },
+        "polarity": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 576,
+            "n": 576,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 576,
+            "rate": 0.0
+          }
+        }
+      },
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "false": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 960,
+          "rate": 0.0
+        },
+        "miss": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 960,
+          "rate": 0.0
+        },
+        "support@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "support@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "wrong": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 960,
+          "rate": 0.0
+        }
+      }
+    },
+    "polarity": {
+      "axis": {
+        "actor_day": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_object": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_recipient": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 192,
+            "n": 192,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "actor_time": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        },
+        "room_day": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 192,
+            "rate": 0.0
+          }
+        }
+      },
+      "control": {
+        "denial": {
+          "exact": {
+            "cluster95": [
+              0.6,
+              0.6
+            ],
+            "hits": 192,
+            "n": 320,
+            "rate": 0.6
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        },
+        "empty": {
+          "exact": {
+            "cluster95": [
+              0.6,
+              0.6
+            ],
+            "hits": 192,
+            "n": 320,
+            "rate": 0.6
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        },
+        "support": {
+          "exact": {
+            "cluster95": [
+              0.6,
+              0.6
+            ],
+            "hits": 192,
+            "n": 320,
+            "rate": 0.6
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 320,
+            "rate": 0.0
+          }
+        }
+      },
+      "mode": {
+        "exclusive": {
+          "exact": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 384,
+            "rate": 0.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 384,
+            "rate": 0.0
+          }
+        },
+        "polarity": {
+          "exact": {
+            "cluster95": [
+              1.0,
+              1.0
+            ],
+            "hits": 576,
+            "n": 576,
+            "rate": 1.0
+          },
+          "false": {
+            "cluster95": [
+              0.0,
+              0.0
+            ],
+            "hits": 0,
+            "n": 576,
+            "rate": 0.0
+          }
+        }
+      },
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 960,
+          "n": 960,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            0.923438,
+            0.939844
+          ],
+          "hits": 1193,
+          "n": 1280,
+          "rate": 0.932031
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            0.6,
+            0.6
+          ],
+          "hits": 576,
+          "n": 960,
+          "rate": 0.6
+        },
+        "false": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 960,
+          "rate": 0.0
+        },
+        "miss": {
+          "cluster95": [
+            0.4,
+            0.4
+          ],
+          "hits": 384,
+          "n": 960,
+          "rate": 0.4
+        },
+        "support@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "support@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1280,
+          "n": 1280,
+          "rate": 1.0
+        },
+        "wrong": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 960,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "methods": {
+      "pooledNgrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 960,
+            "n": 960
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 960
+          }
+        },
+        "hits": 960,
+        "identicalTrainingModels": 8,
+        "n": 1920,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 1920
+      },
+      "pooledUnigrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 960,
+            "n": 960
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 960
+          }
+        },
+        "hits": 960,
+        "identicalTrainingModels": 8,
+        "n": 1920,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 1920
+      },
+      "questionNgrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 960,
+            "n": 960
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 960
+          }
+        },
+        "hits": 960,
+        "identicalTrainingModels": 8,
+        "n": 1920,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 1920
+      },
+      "receiptNgrams": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 960,
+            "n": 960
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 960
+          }
+        },
+        "hits": 960,
+        "identicalTrainingModels": 8,
+        "n": 1920,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 1920
+      },
+      "repetition": {
+        "balancedAccuracy": 0.5,
+        "byClass": {
+          "control": {
+            "hits": 960,
+            "n": 960
+          },
+          "dispute": {
+            "hits": 0,
+            "n": 960
+          }
+        },
+        "hits": 960,
+        "identicalTrainingModels": 8,
+        "n": 1920,
+        "templateInterval": [
+          0.5,
+          0.5
+        ],
+        "ties": 1920
+      }
+    },
+    "passes": true,
+    "shortcutControl": {
+      "balancedAccuracy": 1.0,
+      "byClass": {
+        "control": {
+          "hits": 960,
+          "n": 960
+        },
+        "dispute": {
+          "hits": 960,
+          "n": 960
+        }
+      },
+      "hits": 1920,
+      "identicalTrainingModels": 0,
+      "n": 1920,
+      "templateInterval": [
+        1.0,
+        1.0
+      ],
+      "ties": 0
+    }
+  },
+  "deliveryDigest": "e9595fce10bf52c8384cc6d2fbee95f0ef33c515b07598865f6aa37effc6f6f4",
+  "failures": [],
+  "interventions": {
+    "bothExact": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 960,
+      "n": 960,
+      "rate": 1.0
+    },
+    "fixedReading": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 960,
+      "n": 960,
+      "rate": 1.0
+    },
+    "linkUnchanged": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 960,
+      "n": 960,
+      "rate": 1.0
+    },
+    "trustFlip": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 960,
+      "n": 960,
+      "rate": 1.0
+    }
+  },
+  "pin": "b572a0bdd92b0bb945ebe46d2d1fdcff4a8a4ef0090c81296019b81938b4ee7a",
+  "proceduralPass": true,
+  "queries": 1920,
+  "questions": 288,
+  "regression": {
+    "sameLinks": {
+      "cluster95": [
+        1.0,
+        1.0
+      ],
+      "hits": 1344,
+      "n": 1344,
+      "rate": 1.0
+    },
+    "v7": {
+      "overall": {
+        "both@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1344,
+          "n": 1344,
+          "rate": 1.0
+        },
+        "both@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1344,
+          "n": 1344,
+          "rate": 1.0
+        },
+        "denial@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "denial@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "exact": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1344,
+          "n": 1344,
+          "rate": 1.0
+        },
+        "false": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        },
+        "miss": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        },
+        "support@1": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "support@3": {
+          "cluster95": [
+            1.0,
+            1.0
+          ],
+          "hits": 1792,
+          "n": 1792,
+          "rate": 1.0
+        },
+        "wrong": {
+          "cluster95": [
+            0.0,
+            0.0
+          ],
+          "hits": 0,
+          "n": 1344,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "variants": 960,
+  "visibilityErrors": 0
+}

@@ -1,0 +1,410 @@
+{
+  "outputs": [
+    {
+      "links": [
+        {
+          "denial": "case0-1",
+          "rule": "opposite polarity",
+          "support": "case0-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case4-1",
+          "rule": "exclusive value",
+          "support": "case4-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case6-1",
+          "rule": "opposite polarity",
+          "support": "case6-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case8-1",
+          "rule": "opposite polarity",
+          "support": "case8-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case10-1",
+          "rule": "opposite polarity",
+          "support": "case10-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case12-1",
+          "rule": "exclusive value",
+          "support": "case12-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case18-1",
+          "rule": "opposite polarity",
+          "support": "case18-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case23-1",
+          "rule": "exclusive value",
+          "support": "case23-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case26-1",
+          "rule": "exclusive value",
+          "support": "case26-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case29-1",
+          "rule": "opposite polarity",
+          "support": "case29-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case30-1",
+          "rule": "opposite polarity",
+          "support": "case30-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case32-1",
+          "rule": "opposite polarity",
+          "support": "case32-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case37-1",
+          "rule": "exclusive value",
+          "support": "case37-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [
+        {
+          "denial": "case38-1",
+          "rule": "opposite polarity",
+          "support": "case38-0"
+        }
+      ],
+      "parsed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "links": [],
+      "parsed": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "pin": "b572a0bdd92b0bb945ebe46d2d1fdcff4a8a4ef0090c81296019b81938b4ee7a",
+  "probe": "5881e6128080a63c491187308c7f5a64cf95a58ad5043ac438cd81405ba92137"
+}

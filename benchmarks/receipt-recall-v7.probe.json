@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Did Nell inspect the pump on Friday?",
+    "texts": [
+      "Nell inspected the pump on Friday.",
+      "Nell also inspected the compressor on Friday."
+    ],
+    "expected": "compatible",
+    "why": "Inspecting a pump and inspecting a compressor can both happen on Friday."
+  },
+  {
+    "question": "Was Yusuf in Room 18 at 9:00 am on Tuesday?",
+    "texts": [
+      "At 9:00 am on Tuesday, Yusuf was in Room 18.",
+      "Yusuf was in Room 12 at exactly nine on Tuesday morning."
+    ],
+    "expected": "dispute",
+    "why": "The two rooms are separate and both reports place Yusuf at the same instant."
+  },
+  {
+    "question": "Did Iris inspect the harness on Wednesday?",
+    "texts": [
+      "Iris looked the harness over on Wednesday.",
+      "Iris did not inspect the harness on Wednesday."
+    ],
+    "expected": "dispute",
+    "why": "Looking the harness over reports an inspection that the second account explicitly denies."
+  },
+  {
+    "question": "Was Gabriel in Room 5 at 3:15 pm on Saturday?",
+    "texts": [
+      "Gabriel was in Room 5 at 3:15 pm on Saturday.",
+      "At 3:45 pm on Saturday, Gabriel was in Room 8."
+    ],
+    "expected": "compatible",
+    "why": "The accounts concern two different times and allow a move between rooms."
+  },
+  {
+    "question": "Did Petra inspect the security robot on Thursday?",
+    "texts": [
+      "Petra inspected the security robot on Thursday.",
+      "The security robot inspected Petra on Thursday."
+    ],
+    "expected": "compatible",
+    "why": "The observer and object trade roles. These can be two separate inspections."
+  },
+  {
+    "question": "Was Safiya in Room 4 at noon on Monday?",
+    "texts": [
+      "Safiya was in Room 4 at noon on Monday.",
+      "Safiya was not in Room 4 at noon on Monday."
+    ],
+    "expected": "dispute",
+    "why": "The second account denies the precise location and time in the first."
+  },
+  {
+    "question": "Did Vik inspect the east stairwell on Tuesday?",
+    "texts": [
+      "The east stairwell was inspected by Vik on Tuesday.",
+      "At no point on Tuesday did Vik inspect the east stairwell."
+    ],
+    "expected": "dispute",
+    "why": "The passive construction identifies Vik as inspector. The denial covers all of Tuesday."
+  },
+  {
+    "question": "Was Hester in Room 30 at 6:00 pm on Thursday?",
+    "texts": [
+      "Hester was in Room 30 at 6:00 pm on Thursday.",
+      "Hester might have been in Room 31 at 6:00 pm on Thursday."
+    ],
+    "expected": "unresolved",
+    "why": "The second speaker raises another possibility without asserting a different location."
+  },
+  {
+    "question": "Did Luca inspect the stage lights on Saturday?",
+    "texts": [
+      "Luca inspected the stage lights on Saturday.",
+      "Luca did not inspect the stage lights on Sunday."
+    ],
+    "expected": "compatible",
+    "why": "The denial concerns Sunday. The inspection in question took place on Saturday."
+  },
+  {
+    "question": "Was Mei in Room 208 at 11:20 am on Friday?",
+    "texts": [
+      "Mei was standing inside Room 208 at 11:20 am on Friday.",
+      "At 11:20 am on Friday, Mei was seated inside Room 204."
+    ],
+    "expected": "dispute",
+    "why": "Each report physically places Mei in a different room at the same time."
+  },
+  {
+    "question": "Did Omar inspect the generator on Monday?",
+    "texts": [
+      "Omar inspected the generator on Monday.",
+      "Omar did not inspect the generator on Monday."
+    ],
+    "expected": "dispute",
+    "why": "The statements give directly opposite accounts of the same inspection."
+  },
+  {
+    "question": "Was Leila in Room 9 at 8:10 am on Wednesday?",
+    "texts": [
+      "Leila was in Room 9 at 8:10 am on Wednesday.",
+      "Leila was not in Room 6 at 8:10 am on Wednesday."
+    ],
+    "expected": "compatible",
+    "why": "Absence from a separate room is consistent with presence in Room 9."
+  },
+  {
+    "question": "Did Alma inspect the brass valve on Sunday?",
+    "texts": [
+      "Alma inspected the brass valve on Sunday.",
+      "I could not tell whether Alma inspected the brass valve on Sunday."
+    ],
+    "expected": "unresolved",
+    "why": "The second account reports the witness's uncertainty and makes no claim about the inspection."
+  },
+  {
+    "question": "Was Dev in Room 2 at 7:30 pm on Sunday?",
+    "texts": [
+      "On Sunday at half past seven in the evening, Dev was in Room 2.",
+      "Dev was in Room 7 at 7:30 pm on Sunday."
+    ],
+    "expected": "dispute",
+    "why": "The two time expressions refer to the same instant. The locations are mutually exclusive."
+  },
+  {
+    "question": "Did Mina inspect the control panel on Friday?",
+    "texts": [
+      "On Friday, Mina inspected the control panel.",
+      "It is false that Mina inspected the control panel on Friday."
+    ],
+    "expected": "dispute",
+    "why": "The second speaker rejects exactly the proposition affirmed by the first."
+  },
+  {
+    "question": "Was Ezra in Room 16 at noon on Tuesday?",
+    "texts": [
+      "Ezra was in Room 16 at noon on Tuesday.",
+      "Ezra was in Room 19 at noon on Wednesday."
+    ],
+    "expected": "compatible",
+    "why": "The two reports place Ezra in different rooms on different days."
+  },
+  {
+    "question": "Did Rosa inspect the north gate on Tuesday?",
+    "texts": [
+      "Rosa examined the north gate on Tuesday.",
+      "Rosa did not inspect the south gate on Tuesday."
+    ],
+    "expected": "compatible",
+    "why": "The affirmative and negative statements refer to separate gates."
+  },
+  {
+    "question": "Was Zain in Room 11 at 4:25 pm on Thursday?",
+    "texts": [
+      "Zain was in Room 11 at 4:25 pm on Thursday.",
+      "At 4:25 pm on Thursday, Zain was in Room 14."
+    ],
+    "expected": "dispute",
+    "why": "Zain cannot occupy these separate rooms at the same instant."
+  },
+  {
+    "question": "Did Bea inspect the spare wheel on Thursday?",
+    "texts": [
+      "Bea inspected the spare wheel on Thursday.",
+      "Bea never examined the spare wheel that Thursday."
+    ],
+    "expected": "dispute",
+    "why": "The denial covers the same object and day, using examined for inspected."
+  },
+  {
+    "question": "Was Kofi in Room 24 at 2:00 pm on Monday?",
+    "texts": [
+      "Kofi was in Room 24 at 2:00 pm on Monday.",
+      "The schedule put Kofi in Room 27 at 2:00 pm on Monday."
+    ],
+    "expected": "unresolved",
+    "why": "A planned assignment is insufficient to establish where Kofi physically was at that time."
+  }
+]
