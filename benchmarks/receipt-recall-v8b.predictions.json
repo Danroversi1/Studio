@@ -1,0 +1,7131 @@
+{
+  "inputs": "3b654f3f750e61211ce8f68a1b3087e1883fb13d0a4f74e56c538316ac892331",
+  "model": "76c46a15ef4dc0a4e785ede9aa554d47d0f9cbdac26666806411f84d358532a6",
+  "outputs": {
+    "023ab17cfc3eaeef0a10": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "lena briar quillan",
+          "object": "wooden",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 6
+            },
+            "start": {
+              "beat": 0,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "lena briar quillan",
+            "object": "wooden",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/023ab17cfc3eaeef0a10/0",
+            "window": {
+              "end": {
+                "beat": 720,
+                "day": 5
+              },
+              "start": {
+                "beat": 360,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "023ab17cfc3eaeef0a10-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/023ab17cfc3eaeef0a10/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "lena briar quillan",
+            "object": "wooden",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/023ab17cfc3eaeef0a10/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 6
+              },
+              "start": {
+                "beat": 0,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "023ab17cfc3eaeef0a10-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/023ab17cfc3eaeef0a10/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "0827b0ad425b951b10ae": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "talia wynn brindle",
+          "object": "red cargo",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 6
+            },
+            "start": {
+              "beat": 720,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "talia wynn brindle",
+            "object": "red cargo",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/0827b0ad425b951b10ae/0",
+            "window": {
+              "end": {
+                "beat": 856,
+                "day": 6
+              },
+              "start": {
+                "beat": 855,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "0827b0ad425b951b10ae-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/0827b0ad425b951b10ae/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "talia wynn brindle",
+            "object": "red cargo",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/0827b0ad425b951b10ae/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 7
+              },
+              "start": {
+                "beat": 0,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "0827b0ad425b951b10ae-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/0827b0ad425b951b10ae/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "08bb4d00d09ae7d63998": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "esra lindell",
+          "object": "bronze",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 6
+            },
+            "start": {
+              "beat": 0,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "esra lindell",
+            "object": "bronze",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/08bb4d00d09ae7d63998/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 6
+              },
+              "start": {
+                "beat": 0,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "08bb4d00d09ae7d63998-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/08bb4d00d09ae7d63998/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "08bb4d00d09ae7d63998-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/08bb4d00d09ae7d63998/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "0923d706562926b3ce0d": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "hugo sayerly",
+          "object": "12",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 721,
+              "day": 1
+            },
+            "start": {
+              "beat": 720,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "hugo sayerly",
+            "object": "12",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/0923d706562926b3ce0d/0",
+            "window": {
+              "end": {
+                "beat": 690,
+                "day": 1
+              },
+              "start": {
+                "beat": 600,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "0923d706562926b3ce0d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/0923d706562926b3ce0d/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "hugo sayerly",
+            "object": "12",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/0923d706562926b3ce0d/1",
+            "window": {
+              "end": {
+                "beat": 721,
+                "day": 1
+              },
+              "start": {
+                "beat": 720,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "0923d706562926b3ce0d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/0923d706562926b3ce0d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "095c1aea9c14049ddc37": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "celia rose whitnell",
+          "object": "21",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 526,
+              "day": 3
+            },
+            "start": {
+              "beat": 525,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "095c1aea9c14049ddc37-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "model uncertain",
+          "source": "statement/095c1aea9c14049ddc37/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "095c1aea9c14049ddc37-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/095c1aea9c14049ddc37/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "0daf851faa9ef28daadf": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "seth verland",
+          "object": "95",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1261,
+              "day": 7
+            },
+            "start": {
+              "beat": 1260,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "seth verland",
+            "object": "95",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/0daf851faa9ef28daadf/0",
+            "window": {
+              "end": {
+                "beat": 1261,
+                "day": 7
+              },
+              "start": {
+                "beat": 1260,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "0daf851faa9ef28daadf-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/0daf851faa9ef28daadf/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "0daf851faa9ef28daadf-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/0daf851faa9ef28daadf/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "114d00faa91704ad3bd3": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "vera sandleaf",
+          "object": "north turbine",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 3
+            },
+            "start": {
+              "beat": 720,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "vera sandleaf",
+            "object": "north",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/114d00faa91704ad3bd3/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 4
+              },
+              "start": {
+                "beat": 0,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "114d00faa91704ad3bd3-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/114d00faa91704ad3bd3/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "vera sandleaf",
+            "object": "north turbine",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/114d00faa91704ad3bd3/1",
+            "window": {
+              "end": {
+                "beat": 921,
+                "day": 3
+              },
+              "start": {
+                "beat": 920,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "114d00faa91704ad3bd3-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/114d00faa91704ad3bd3/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "12968d531262cc29ebcb": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "theo lark vennel",
+          "object": "orchard tractor",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 7
+            },
+            "start": {
+              "beat": 720,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "12968d531262cc29ebcb-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/12968d531262cc29ebcb/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "12968d531262cc29ebcb-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/12968d531262cc29ebcb/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "16b690cf699d28d2b466": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "nia clare winsett",
+          "object": "81",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1046,
+              "day": 4
+            },
+            "start": {
+              "beat": 1045,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "nia clare winsett",
+            "object": "81",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/16b690cf699d28d2b466/0",
+            "window": {
+              "end": {
+                "beat": 1046,
+                "day": 4
+              },
+              "start": {
+                "beat": 1045,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "16b690cf699d28d2b466-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/16b690cf699d28d2b466/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "nia clare winsett",
+            "object": "81",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/16b690cf699d28d2b466/1",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 4
+              },
+              "start": {
+                "beat": 1020,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "16b690cf699d28d2b466-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/16b690cf699d28d2b466/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "1d8d33d139f570d8c4df": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "fenn oakhurst",
+          "object": "garden sundial",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 2
+            },
+            "start": {
+              "beat": 0,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1d8d33d139f570d8c4df-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1d8d33d139f570d8c4df/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1d8d33d139f570d8c4df-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/1d8d33d139f570d8c4df/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "2483ba2b5cbbde4e9502": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "bria kincroft",
+          "object": "306",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 596,
+              "day": 4
+            },
+            "start": {
+              "beat": 595,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "bria kincroft",
+            "object": "306",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/2483ba2b5cbbde4e9502/0",
+            "window": {
+              "end": {
+                "beat": 596,
+                "day": 4
+              },
+              "start": {
+                "beat": 595,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "2483ba2b5cbbde4e9502-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/2483ba2b5cbbde4e9502/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "bria kincroft",
+            "object": "305",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/2483ba2b5cbbde4e9502/1",
+            "window": {
+              "end": {
+                "beat": 596,
+                "day": 4
+              },
+              "start": {
+                "beat": 595,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "2483ba2b5cbbde4e9502-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/2483ba2b5cbbde4e9502/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "25074170ae90a5b67518": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "zara elmsway",
+          "object": "38",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 601,
+              "day": 6
+            },
+            "start": {
+              "beat": 600,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "25074170ae90a5b67518-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/25074170ae90a5b67518/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "25074170ae90a5b67518-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/25074170ae90a5b67518/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "26d602106c293960388f": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "alma redwick",
+          "object": "109",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 436,
+              "day": 2
+            },
+            "start": {
+              "beat": 435,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "26d602106c293960388f-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/26d602106c293960388f/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "26d602106c293960388f-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/26d602106c293960388f/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "2897291e9b619a854849": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "oren vistell",
+          "object": "east",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 5
+            },
+            "start": {
+              "beat": 0,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "oren vistell",
+            "object": "east",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/2897291e9b619a854849/0",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 4
+              },
+              "start": {
+                "beat": 720,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "2897291e9b619a854849-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/2897291e9b619a854849/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "oren vistell",
+            "object": "east",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/2897291e9b619a854849/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 5
+              },
+              "start": {
+                "beat": 0,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "2897291e9b619a854849-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/2897291e9b619a854849/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "3c11a341302c774c4ad0": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "kira ormstead",
+          "object": "tower crane",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 4
+            },
+            "start": {
+              "beat": 720,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3c11a341302c774c4ad0-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/3c11a341302c774c4ad0/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3c11a341302c774c4ad0-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/3c11a341302c774c4ad0/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "461ee3cf31b10e6638f4": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "etta greavesby",
+          "object": "250",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 671,
+              "day": 1
+            },
+            "start": {
+              "beat": 670,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "461ee3cf31b10e6638f4-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/461ee3cf31b10e6638f4/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "461ee3cf31b10e6638f4-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/461ee3cf31b10e6638f4/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "4ddfc67c0b5855d4d229": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "julen arkett",
+          "object": "yellow dinghy",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 6
+            },
+            "start": {
+              "beat": 360,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "4ddfc67c0b5855d4d229-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/4ddfc67c0b5855d4d229/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "julen arkett",
+            "object": "yellow dinghy",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/4ddfc67c0b5855d4d229/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 7
+              },
+              "start": {
+                "beat": 0,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "4ddfc67c0b5855d4d229-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/4ddfc67c0b5855d4d229/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "52f64c58e1148bf7cb57": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "anika thornby",
+          "object": "blue",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 6
+            },
+            "start": {
+              "beat": 360,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "52f64c58e1148bf7cb57-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/52f64c58e1148bf7cb57/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "anika thornby",
+            "object": "blue",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/52f64c58e1148bf7cb57/1",
+            "window": {
+              "end": {
+                "beat": 720,
+                "day": 6
+              },
+              "start": {
+                "beat": 360,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "52f64c58e1148bf7cb57-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/52f64c58e1148bf7cb57/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "59ecaec94d126fa1e4ae": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "ada fenwicke",
+          "object": "48",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 851,
+              "day": 7
+            },
+            "start": {
+              "beat": 850,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "ada fenwicke",
+            "object": "48",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/59ecaec94d126fa1e4ae/0",
+            "window": {
+              "end": {
+                "beat": 851,
+                "day": 7
+              },
+              "start": {
+                "beat": 850,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "59ecaec94d126fa1e4ae-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/59ecaec94d126fa1e4ae/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "ada fenwicke",
+            "object": "48",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/59ecaec94d126fa1e4ae/1",
+            "window": {
+              "end": {
+                "beat": 851,
+                "day": 7
+              },
+              "start": {
+                "beat": 850,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "59ecaec94d126fa1e4ae-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/59ecaec94d126fa1e4ae/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "60d798d2dd514e613758": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "rina bay hollis",
+          "object": "52",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1186,
+              "day": 3
+            },
+            "start": {
+              "beat": 1185,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "rina bay hollis",
+            "object": "52",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/60d798d2dd514e613758/0",
+            "window": {
+              "end": {
+                "beat": 1186,
+                "day": 3
+              },
+              "start": {
+                "beat": 1185,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "60d798d2dd514e613758-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/60d798d2dd514e613758/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "rina bay hollis",
+            "object": "52",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/60d798d2dd514e613758/1",
+            "window": {
+              "end": {
+                "beat": 1200,
+                "day": 3
+              },
+              "start": {
+                "beat": 1170,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "60d798d2dd514e613758-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/60d798d2dd514e613758/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "6cfc08c2f59b244fc9ac": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "lila joy merrick",
+          "object": "205",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 481,
+              "day": 7
+            },
+            "start": {
+              "beat": 480,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "lila joy merrick",
+            "object": "205",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/6cfc08c2f59b244fc9ac/0",
+            "window": {
+              "end": {
+                "beat": 481,
+                "day": 7
+              },
+              "start": {
+                "beat": 480,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "6cfc08c2f59b244fc9ac-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/6cfc08c2f59b244fc9ac/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "lila joy merrick",
+            "object": "207",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/6cfc08c2f59b244fc9ac/1",
+            "window": {
+              "end": {
+                "beat": 1201,
+                "day": 7
+              },
+              "start": {
+                "beat": 1200,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "6cfc08c2f59b244fc9ac-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/6cfc08c2f59b244fc9ac/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "6f65ac9c04b5d9f1b270": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "helia frostden",
+          "object": "64",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 493,
+              "day": 6
+            },
+            "start": {
+              "beat": 492,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "helia frostden",
+            "object": "64",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/6f65ac9c04b5d9f1b270/0",
+            "window": {
+              "end": {
+                "beat": 493,
+                "day": 6
+              },
+              "start": {
+                "beat": 492,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "6f65ac9c04b5d9f1b270-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/6f65ac9c04b5d9f1b270/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "helia frostden",
+            "object": "64",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/6f65ac9c04b5d9f1b270/1",
+            "window": {
+              "end": {
+                "beat": 493,
+                "day": 6
+              },
+              "start": {
+                "beat": 492,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "6f65ac9c04b5d9f1b270-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/6f65ac9c04b5d9f1b270/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "71ff3db756a49d1ab024": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "mina halewood",
+          "object": "123",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 471,
+              "day": 6
+            },
+            "start": {
+              "beat": 470,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "71ff3db756a49d1ab024-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "model uncertain",
+          "source": "statement/71ff3db756a49d1ab024/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "mina halewood",
+            "object": "321",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/71ff3db756a49d1ab024/1",
+            "window": {
+              "end": {
+                "beat": 471,
+                "day": 6
+              },
+              "start": {
+                "beat": 470,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "71ff3db756a49d1ab024-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/71ff3db756a49d1ab024/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "73de796e54d1cfa9d51f": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "73de796e54d1cfa9d51f-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/73de796e54d1cfa9d51f/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "73de796e54d1cfa9d51f-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/73de796e54d1cfa9d51f/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "760d8f501835ed855a8d": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "jory ames wicklow",
+          "object": "88",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 786,
+              "day": 3
+            },
+            "start": {
+              "beat": 785,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "jory ames wicklow",
+            "object": "89",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/760d8f501835ed855a8d/0",
+            "window": {
+              "end": {
+                "beat": 786,
+                "day": 3
+              },
+              "start": {
+                "beat": 785,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "760d8f501835ed855a8d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/760d8f501835ed855a8d/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "jory ames wicklow",
+            "object": "88",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/760d8f501835ed855a8d/1",
+            "window": {
+              "end": {
+                "beat": 786,
+                "day": 3
+              },
+              "start": {
+                "beat": 785,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "760d8f501835ed855a8d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/760d8f501835ed855a8d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "77dc8b7cb526eef60621": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "leon alderby",
+          "object": "506",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 541,
+              "day": 3
+            },
+            "start": {
+              "beat": 540,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "leon alderby",
+            "object": "506",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/77dc8b7cb526eef60621/0",
+            "window": {
+              "end": {
+                "beat": 541,
+                "day": 3
+              },
+              "start": {
+                "beat": 540,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "77dc8b7cb526eef60621-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/77dc8b7cb526eef60621/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "leon alderby",
+            "object": "506",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/77dc8b7cb526eef60621/1",
+            "window": {
+              "end": {
+                "beat": 720,
+                "day": 3
+              },
+              "start": {
+                "beat": 360,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "77dc8b7cb526eef60621-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/77dc8b7cb526eef60621/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "797a7408099f0f2a06ce": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "emil darrowby",
+          "object": "granite bench",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 1
+            },
+            "start": {
+              "beat": 720,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "emil darrowby",
+            "object": "granite bench",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/797a7408099f0f2a06ce/0",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 1
+              },
+              "start": {
+                "beat": 720,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "797a7408099f0f2a06ce-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/797a7408099f0f2a06ce/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "emil darrowby",
+            "object": "granite",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/797a7408099f0f2a06ce/1",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 1
+              },
+              "start": {
+                "beat": 720,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "797a7408099f0f2a06ce-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/797a7408099f0f2a06ce/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "841cdd7675a97a0955a4": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "rosalie min torren",
+          "object": "302",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 976,
+              "day": 5
+            },
+            "start": {
+              "beat": 975,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "rosalie min torren",
+            "object": "303",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/841cdd7675a97a0955a4/0",
+            "window": {
+              "end": {
+                "beat": 976,
+                "day": 5
+              },
+              "start": {
+                "beat": 975,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "841cdd7675a97a0955a4-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/841cdd7675a97a0955a4/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "rosalie min torren",
+            "object": "302",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/841cdd7675a97a0955a4/1",
+            "window": {
+              "end": {
+                "beat": 976,
+                "day": 5
+              },
+              "start": {
+                "beat": 975,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "841cdd7675a97a0955a4-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/841cdd7675a97a0955a4/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "884ade222d705deed9e2": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "cato merroway",
+          "object": "green loom",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 3
+            },
+            "start": {
+              "beat": 0,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "884ade222d705deed9e2-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/884ade222d705deed9e2/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "884ade222d705deed9e2-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/884ade222d705deed9e2/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "88f5acd7e3920da267c0": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "yara glenford",
+          "object": "210",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 646,
+              "day": 4
+            },
+            "start": {
+              "beat": 645,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "yara glenford",
+            "object": "201",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/88f5acd7e3920da267c0/0",
+            "window": {
+              "end": {
+                "beat": 646,
+                "day": 4
+              },
+              "start": {
+                "beat": 645,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "88f5acd7e3920da267c0-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/88f5acd7e3920da267c0/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "yara glenford",
+            "object": "210",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/88f5acd7e3920da267c0/1",
+            "window": {
+              "end": {
+                "beat": 646,
+                "day": 4
+              },
+              "start": {
+                "beat": 645,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "88f5acd7e3920da267c0-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/88f5acd7e3920da267c0/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "8a9dae77287541200854": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "zev orleston",
+          "object": "54",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1101,
+              "day": 4
+            },
+            "start": {
+              "beat": 1100,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8a9dae77287541200854-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/8a9dae77287541200854/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8a9dae77287541200854-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/8a9dae77287541200854/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "916d2be48de60b3ad488": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "iva rue fenlow",
+          "object": "main",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 660,
+              "day": 5
+            },
+            "start": {
+              "beat": 540,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "iva rue fenlow",
+            "object": "main",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/916d2be48de60b3ad488/0",
+            "window": {
+              "end": {
+                "beat": 591,
+                "day": 5
+              },
+              "start": {
+                "beat": 590,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "916d2be48de60b3ad488-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/916d2be48de60b3ad488/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "iva rue fenlow",
+            "object": "main",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/916d2be48de60b3ad488/1",
+            "window": {
+              "end": {
+                "beat": 780,
+                "day": 5
+              },
+              "start": {
+                "beat": 480,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "916d2be48de60b3ad488-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/916d2be48de60b3ad488/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "98d1e5e776d545bf6369": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "tomas etherley",
+          "object": "dockside winch",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 4
+            },
+            "start": {
+              "beat": 1080,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "tomas etherley",
+            "object": "dockside winch",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/98d1e5e776d545bf6369/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 4
+              },
+              "start": {
+                "beat": 1080,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "98d1e5e776d545bf6369-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/98d1e5e776d545bf6369/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "della oswick",
+            "object": "dockside winch",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/98d1e5e776d545bf6369/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 4
+              },
+              "start": {
+                "beat": 0,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "98d1e5e776d545bf6369-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/98d1e5e776d545bf6369/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "9b94f593fdf016ffb0af": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "nolan ternwick",
+          "object": "schoolhouse chimney",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 4
+            },
+            "start": {
+              "beat": 360,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "9b94f593fdf016ffb0af-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/9b94f593fdf016ffb0af/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "9b94f593fdf016ffb0af-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/9b94f593fdf016ffb0af/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "a0b1c088dd35008c8fc4": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "bram elvick",
+          "object": "glass kiln",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 3
+            },
+            "start": {
+              "beat": 0,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "bram elvick",
+            "object": "glass kiln",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/a0b1c088dd35008c8fc4/0",
+            "window": {
+              "end": {
+                "beat": 611,
+                "day": 3
+              },
+              "start": {
+                "beat": 610,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a0b1c088dd35008c8fc4-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a0b1c088dd35008c8fc4/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "a0b1c088dd35008c8fc4-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/a0b1c088dd35008c8fc4/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "a13b5c0f2e34df99a7de": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "nessa torvane",
+          "object": "south",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 8
+            },
+            "start": {
+              "beat": 1080,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "nessa torvane",
+            "object": "south",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/a13b5c0f2e34df99a7de/0",
+            "window": {
+              "end": {
+                "beat": 1141,
+                "day": 7
+              },
+              "start": {
+                "beat": 1140,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a13b5c0f2e34df99a7de-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a13b5c0f2e34df99a7de/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "nessa torvane",
+            "object": "south",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/a13b5c0f2e34df99a7de/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 8
+              },
+              "start": {
+                "beat": 721,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a13b5c0f2e34df99a7de-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a13b5c0f2e34df99a7de/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "a4edc5eef137bbcc13c5": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "suri keelward",
+          "object": "stage",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1200,
+              "day": 3
+            },
+            "start": {
+              "beat": 1080,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "suri keelward",
+            "object": "stage hoist",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/a4edc5eef137bbcc13c5/0",
+            "window": {
+              "end": {
+                "beat": 1200,
+                "day": 3
+              },
+              "start": {
+                "beat": 1080,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a4edc5eef137bbcc13c5-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a4edc5eef137bbcc13c5/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "a4edc5eef137bbcc13c5-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/a4edc5eef137bbcc13c5/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "a5a9995cbdb01ea2ed4f": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "dorian vale harker",
+          "object": "63",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1261,
+              "day": 5
+            },
+            "start": {
+              "beat": 1260,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "dorian vale harker",
+            "object": "63",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/a5a9995cbdb01ea2ed4f/0",
+            "window": {
+              "end": {
+                "beat": 1261,
+                "day": 5
+              },
+              "start": {
+                "beat": 1260,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a5a9995cbdb01ea2ed4f-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a5a9995cbdb01ea2ed4f/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "a5a9995cbdb01ea2ed4f-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/a5a9995cbdb01ea2ed4f/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "a6e65156b7b1d7460047": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "otis marden",
+          "object": "112",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1111,
+              "day": 2
+            },
+            "start": {
+              "beat": 1110,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "a6e65156b7b1d7460047-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/a6e65156b7b1d7460047/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "otis marden",
+            "object": "112",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/a6e65156b7b1d7460047/1",
+            "window": {
+              "end": {
+                "beat": 1111,
+                "day": 2
+              },
+              "start": {
+                "beat": 1110,
+                "day": 2
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a6e65156b7b1d7460047-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a6e65156b7b1d7460047/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "a88a572882cacc0fdea7": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "nico rayburn",
+          "object": "71",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 796,
+              "day": 6
+            },
+            "start": {
+              "beat": 795,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "astrid moorfell",
+            "object": "72",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/a88a572882cacc0fdea7/0",
+            "window": {
+              "end": {
+                "beat": 796,
+                "day": 6
+              },
+              "start": {
+                "beat": 795,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a88a572882cacc0fdea7-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a88a572882cacc0fdea7/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "nico rayburn",
+            "object": "71",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/a88a572882cacc0fdea7/1",
+            "window": {
+              "end": {
+                "beat": 796,
+                "day": 6
+              },
+              "start": {
+                "beat": 795,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "a88a572882cacc0fdea7-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/a88a572882cacc0fdea7/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "aa8bc014aebdab0bf4c6": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "felix ingleford",
+          "object": "84",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 846,
+              "day": 5
+            },
+            "start": {
+              "beat": 845,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "felix ingleford",
+            "object": "84",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/aa8bc014aebdab0bf4c6/0",
+            "window": {
+              "end": {
+                "beat": 846,
+                "day": 5
+              },
+              "start": {
+                "beat": 845,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "aa8bc014aebdab0bf4c6-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/aa8bc014aebdab0bf4c6/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "felix ingleford",
+            "object": "80",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/aa8bc014aebdab0bf4c6/1",
+            "window": {
+              "end": {
+                "beat": 906,
+                "day": 5
+              },
+              "start": {
+                "beat": 905,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "aa8bc014aebdab0bf4c6-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/aa8bc014aebdab0bf4c6/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "aac63505838d5694522e": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "liora moss valeck",
+          "object": "copper",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 960,
+              "day": 2
+            },
+            "start": {
+              "beat": 840,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "aac63505838d5694522e-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "ambiguous name",
+          "source": "statement/aac63505838d5694522e/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "liora moss valeck",
+            "object": "copper still",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/aac63505838d5694522e/1",
+            "window": {
+              "end": {
+                "beat": 883,
+                "day": 2
+              },
+              "start": {
+                "beat": 882,
+                "day": 2
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "aac63505838d5694522e-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/aac63505838d5694522e/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "abf7610d20622f2e185b": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "elin vossmere",
+          "object": "56",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1201,
+              "day": 2
+            },
+            "start": {
+              "beat": 1200,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "abf7610d20622f2e185b-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/abf7610d20622f2e185b/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "elin vossmere",
+            "object": "65",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/abf7610d20622f2e185b/1",
+            "window": {
+              "end": {
+                "beat": 1201,
+                "day": 2
+              },
+              "start": {
+                "beat": 1200,
+                "day": 2
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "abf7610d20622f2e185b-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/abf7610d20622f2e185b/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ae4f1795b94d0d7c56da": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "milo cairn bellis",
+          "object": "greenhouse boiler",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 4
+            },
+            "start": {
+              "beat": 0,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ae4f1795b94d0d7c56da-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/ae4f1795b94d0d7c56da/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ae4f1795b94d0d7c56da-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/ae4f1795b94d0d7c56da/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "b2e284f723d458be1be8": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "andre luc mallor",
+          "object": "404",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 941,
+              "day": 5
+            },
+            "start": {
+              "beat": 940,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "b2e284f723d458be1be8-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/b2e284f723d458be1be8/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "andre luc mallor",
+            "object": "404",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/b2e284f723d458be1be8/1",
+            "window": {
+              "end": {
+                "beat": 941,
+                "day": 5
+              },
+              "start": {
+                "beat": 940,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "b2e284f723d458be1be8-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/b2e284f723d458be1be8/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "b7283ea2d70257987396": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "kellan orris",
+          "object": "canvas awning",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 6
+            },
+            "start": {
+              "beat": 720,
+              "day": 6
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "kellan orris",
+            "object": "canvas awning",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/b7283ea2d70257987396/0",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 6
+              },
+              "start": {
+                "beat": 720,
+                "day": 6
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "b7283ea2d70257987396-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/b7283ea2d70257987396/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "b7283ea2d70257987396-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "ambiguous name",
+          "source": "statement/b7283ea2d70257987396/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "c6f8e578080c4a2cf95d": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "bryn sellick",
+          "object": "west",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 4
+            },
+            "start": {
+              "beat": 360,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "bryn sellick",
+            "object": "west",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/c6f8e578080c4a2cf95d/0",
+            "window": {
+              "end": {
+                "beat": 720,
+                "day": 4
+              },
+              "start": {
+                "beat": 360,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "c6f8e578080c4a2cf95d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/c6f8e578080c4a2cf95d/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "bryn sellick",
+            "object": "west",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/c6f8e578080c4a2cf95d/1",
+            "window": {
+              "end": {
+                "beat": 720,
+                "day": 4
+              },
+              "start": {
+                "beat": 360,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "c6f8e578080c4a2cf95d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/c6f8e578080c4a2cf95d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "ce7809e10d08ca808f21": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "perry westmere",
+          "object": "marble fountain",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 2
+            },
+            "start": {
+              "beat": 1080,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ce7809e10d08ca808f21-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/ce7809e10d08ca808f21/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ce7809e10d08ca808f21-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/ce7809e10d08ca808f21/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "d6b3ba87872eb00bdbc5": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "maelle corven",
+          "object": "red printing",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 3
+            },
+            "start": {
+              "beat": 0,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d6b3ba87872eb00bdbc5-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/d6b3ba87872eb00bdbc5/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d6b3ba87872eb00bdbc5-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/d6b3ba87872eb00bdbc5/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "d9bf62f6b53599a6c8bb": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "amaya runswick",
+          "object": "white",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1080,
+              "day": 7
+            },
+            "start": {
+              "beat": 720,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "amaya runswick",
+            "object": "white",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/d9bf62f6b53599a6c8bb/0",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 7
+              },
+              "start": {
+                "beat": 720,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "d9bf62f6b53599a6c8bb-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/d9bf62f6b53599a6c8bb/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "amaya runswick",
+            "object": "white",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/d9bf62f6b53599a6c8bb/1",
+            "window": {
+              "end": {
+                "beat": 486,
+                "day": 7
+              },
+              "start": {
+                "beat": 485,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "d9bf62f6b53599a6c8bb-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/d9bf62f6b53599a6c8bb/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "e1af8c118fc974b1ff2c": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "idris pennick",
+          "object": "26",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 1416,
+              "day": 1
+            },
+            "start": {
+              "beat": 1415,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "idris pennick",
+            "object": "26",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e1af8c118fc974b1ff2c/0",
+            "window": {
+              "end": {
+                "beat": 1416,
+                "day": 1
+              },
+              "start": {
+                "beat": 1415,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e1af8c118fc974b1ff2c-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e1af8c118fc974b1ff2c/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "idris pennick",
+            "object": "28",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e1af8c118fc974b1ff2c/1",
+            "window": {
+              "end": {
+                "beat": 1416,
+                "day": 1
+              },
+              "start": {
+                "beat": 1415,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e1af8c118fc974b1ff2c-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e1af8c118fc974b1ff2c/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "e1b4c241a1a9da7922e5": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "fiora davenholt",
+          "object": "32",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 681,
+              "day": 2
+            },
+            "start": {
+              "beat": 680,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "fiora davenholt",
+            "object": "32",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e1b4c241a1a9da7922e5/0",
+            "window": {
+              "end": {
+                "beat": 681,
+                "day": 2
+              },
+              "start": {
+                "beat": 680,
+                "day": 2
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e1b4c241a1a9da7922e5-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e1b4c241a1a9da7922e5/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "fiora davenholt",
+            "object": "32",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/e1b4c241a1a9da7922e5/1",
+            "window": {
+              "end": {
+                "beat": 681,
+                "day": 2
+              },
+              "start": {
+                "beat": 680,
+                "day": 2
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e1b4c241a1a9da7922e5-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e1b4c241a1a9da7922e5/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "e216bea8dfcf9ee2011b": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "linnet grey fallow",
+          "object": "ferry",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 3
+            },
+            "start": {
+              "beat": 0,
+              "day": 3
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "linnet grey fallow",
+            "object": "ferry",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e216bea8dfcf9ee2011b/0",
+            "window": {
+              "end": {
+                "beat": 646,
+                "day": 3
+              },
+              "start": {
+                "beat": 645,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e216bea8dfcf9ee2011b-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e216bea8dfcf9ee2011b/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "linnet grey fallow",
+            "object": "ferry",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/e216bea8dfcf9ee2011b/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 4
+              },
+              "start": {
+                "beat": 721,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e216bea8dfcf9ee2011b-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e216bea8dfcf9ee2011b/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "e4f82d9fe4a061dcaea3": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "gideon hartmere",
+          "object": "orchard pump",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 6
+            },
+            "start": {
+              "beat": 0,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "gideon hartmere",
+            "object": "orchard pump",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/e4f82d9fe4a061dcaea3/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 6
+              },
+              "start": {
+                "beat": 0,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e4f82d9fe4a061dcaea3-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e4f82d9fe4a061dcaea3/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "gideon hartmere",
+            "object": "orchard pump",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e4f82d9fe4a061dcaea3/1",
+            "window": {
+              "end": {
+                "beat": 601,
+                "day": 5
+              },
+              "start": {
+                "beat": 600,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e4f82d9fe4a061dcaea3-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e4f82d9fe4a061dcaea3/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "e7760f2722714df49c15": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "oscar lynden",
+          "object": "44",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 961,
+              "day": 2
+            },
+            "start": {
+              "beat": 960,
+              "day": 2
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "oscar lynden",
+            "object": "49",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e7760f2722714df49c15/0",
+            "window": {
+              "end": {
+                "beat": 961,
+                "day": 3
+              },
+              "start": {
+                "beat": 960,
+                "day": 3
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e7760f2722714df49c15-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e7760f2722714df49c15/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "oscar lynden",
+            "object": "44",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e7760f2722714df49c15/1",
+            "window": {
+              "end": {
+                "beat": 961,
+                "day": 2
+              },
+              "start": {
+                "beat": 960,
+                "day": 2
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e7760f2722714df49c15-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e7760f2722714df49c15/1"
+        }
+      ],
+      "rules": {
+        "complete": true,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "e7dcbf4de4b0776539e6": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "dina valecroft",
+          "object": "lower spillway",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 5
+            },
+            "start": {
+              "beat": 0,
+              "day": 4
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "dina valecroft",
+            "object": "lower spillway",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/e7dcbf4de4b0776539e6/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 5
+              },
+              "start": {
+                "beat": 0,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e7dcbf4de4b0776539e6-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e7dcbf4de4b0776539e6/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "dina valecroft",
+            "object": "upper spillway",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/e7dcbf4de4b0776539e6/1",
+            "window": {
+              "end": {
+                "beat": 1080,
+                "day": 4
+              },
+              "start": {
+                "beat": 720,
+                "day": 4
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "e7dcbf4de4b0776539e6-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/e7dcbf4de4b0776539e6/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "eb9958ebf33db828faba": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "mira delswick",
+          "object": "brass telescope",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 720,
+              "day": 1
+            },
+            "start": {
+              "beat": 360,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "mira delswick",
+            "object": "brass telescope",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/eb9958ebf33db828faba/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 2
+              },
+              "start": {
+                "beat": 0,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "eb9958ebf33db828faba-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/eb9958ebf33db828faba/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "mira delswick",
+            "object": "brass telescope",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/eb9958ebf33db828faba/1",
+            "window": {
+              "end": {
+                "beat": 506,
+                "day": 1
+              },
+              "start": {
+                "beat": 505,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "eb9958ebf33db828faba-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/eb9958ebf33db828faba/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "during",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "ebc2ce95867dea787eca": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "iris rookwell",
+          "object": "18",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 631,
+              "day": 5
+            },
+            "start": {
+              "beat": 630,
+              "day": 5
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "iris rookwell",
+            "object": "18",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/ebc2ce95867dea787eca/0",
+            "window": {
+              "end": {
+                "beat": 631,
+                "day": 5
+              },
+              "start": {
+                "beat": 630,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "ebc2ce95867dea787eca-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/ebc2ce95867dea787eca/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "iris rookwell",
+            "object": "19",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/ebc2ce95867dea787eca/1",
+            "window": {
+              "end": {
+                "beat": 631,
+                "day": 5
+              },
+              "start": {
+                "beat": 630,
+                "day": 5
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "ebc2ce95867dea787eca-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/ebc2ce95867dea787eca/1"
+        }
+      ],
+      "rules": {
+        "complete": true,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": []
+      }
+    },
+    "ec3ce6aebf7305a2be38": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "aster norvell",
+          "object": "blue",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 8
+            },
+            "start": {
+              "beat": 0,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "aster norvell",
+            "object": "blue",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/ec3ce6aebf7305a2be38/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 8
+              },
+              "start": {
+                "beat": 0,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "ec3ce6aebf7305a2be38-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/ec3ce6aebf7305a2be38/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "aster norvell",
+            "object": "blue",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/ec3ce6aebf7305a2be38/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 8
+              },
+              "start": {
+                "beat": 0,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "ec3ce6aebf7305a2be38-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/ec3ce6aebf7305a2be38/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "opposite polarity",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "ef85a1d6f9c65a366e43": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "robin talloway",
+          "object": "96",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 721,
+              "day": 1
+            },
+            "start": {
+              "beat": 720,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ef85a1d6f9c65a366e43-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "model uncertain",
+          "source": "statement/ef85a1d6f9c65a366e43/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ef85a1d6f9c65a366e43-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "ambiguous name",
+          "source": "statement/ef85a1d6f9c65a366e43/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "f3afa80e7dcdc2bd5960": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "devon crestwick",
+          "object": "7",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 721,
+              "day": 7
+            },
+            "start": {
+              "beat": 720,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "devon crestwick",
+            "object": "17",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/f3afa80e7dcdc2bd5960/0",
+            "window": {
+              "end": {
+                "beat": 721,
+                "day": 7
+              },
+              "start": {
+                "beat": 720,
+                "day": 7
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "f3afa80e7dcdc2bd5960-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/f3afa80e7dcdc2bd5960/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "f3afa80e7dcdc2bd5960-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/f3afa80e7dcdc2bd5960/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "f3ccca5d59d4ca0fa8a0": {
+      "equal": {
+        "complete": true,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "finishes",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "finishes",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "inspect",
+          "actor": "ronan caldris",
+          "object": "silver",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 0,
+              "day": 2
+            },
+            "start": {
+              "beat": 1080,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "ronan caldris",
+            "object": "silver",
+            "polarity": "negative",
+            "quantifier": "never",
+            "source": "statement/f3ccca5d59d4ca0fa8a0/0",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 2
+              },
+              "start": {
+                "beat": 0,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "f3ccca5d59d4ca0fa8a0-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/f3ccca5d59d4ca0fa8a0/0"
+        },
+        {
+          "claim": {
+            "action": "inspect",
+            "actor": "ronan caldris",
+            "object": "silver",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/f3ccca5d59d4ca0fa8a0/1",
+            "window": {
+              "end": {
+                "beat": 0,
+                "day": 2
+              },
+              "start": {
+                "beat": 1080,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "f3ccca5d59d4ca0fa8a0-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/f3ccca5d59d4ca0fa8a0/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 0,
+            "relation": "finishes",
+            "rule": "opposite polarity",
+            "support": 1
+          }
+        ]
+      }
+    },
+    "fd9f62e6cf2bde252211": {
+      "equal": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      },
+      "namesOnly": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "evan kestrelle",
+          "object": "14",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 571,
+              "day": 1
+            },
+            "start": {
+              "beat": 570,
+              "day": 1
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "evan kestrelle",
+            "object": "14",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/fd9f62e6cf2bde252211/0",
+            "window": {
+              "end": {
+                "beat": 571,
+                "day": 1
+              },
+              "start": {
+                "beat": 570,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "fd9f62e6cf2bde252211-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/fd9f62e6cf2bde252211/0"
+        },
+        {
+          "claim": {
+            "action": "occupy",
+            "actor": "evan kestrelle",
+            "object": "41",
+            "polarity": "positive",
+            "quantifier": "some",
+            "source": "statement/fd9f62e6cf2bde252211/1",
+            "window": {
+              "end": {
+                "beat": 571,
+                "day": 1
+              },
+              "start": {
+                "beat": 570,
+                "day": 1
+              }
+            }
+          },
+          "clock": "wording",
+          "id": "fd9f62e6cf2bde252211-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "trained",
+          "reason": "validated",
+          "source": "statement/fd9f62e6cf2bde252211/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": true,
+        "links": [
+          {
+            "denial": 1,
+            "relation": "equals",
+            "rule": "exclusive value",
+            "support": 0
+          }
+        ]
+      }
+    },
+    "fffdf12441acc57f6276": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "namesOnly": {
+        "complete": false,
+        "links": []
+      },
+      "original": {
+        "complete": false,
+        "links": []
+      },
+      "primary": {
+        "complete": false,
+        "links": []
+      },
+      "query": {
+        "claim": {
+          "action": "occupy",
+          "actor": "marek ashborne",
+          "object": "402",
+          "polarity": "positive",
+          "quantifier": "some",
+          "source": "query",
+          "window": {
+            "end": {
+              "beat": 931,
+              "day": 7
+            },
+            "start": {
+              "beat": 930,
+              "day": 7
+            }
+          }
+        },
+        "clock": "wording",
+        "method": "trained",
+        "reason": "validated"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fffdf12441acc57f6276-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/fffdf12441acc57f6276/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fffdf12441acc57f6276-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/fffdf12441acc57f6276/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    }
+  },
+  "pin": "dee43fe68abd336453dead53bc0856e1d416a99c309b5a042f3c03919958f6fb",
+  "visibilityErrors": 0
+}
