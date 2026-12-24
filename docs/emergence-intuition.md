@@ -4,11 +4,13 @@
 
 The experiment asks what a character does with a feeling. A feeling cannot authorize a disclosure, establish a fact or teach another person. The three possible decisions are to dismiss the hunch, seek evidence or take a reversible step. These are categories of simulated choices. They do not establish that Johnny shipped anything, Marie called or the reporter went on air.
 
+See the [follow-up audit](v13-audit.md) for the separate pressure controls, reliability curves, receipt history and limits on interpretation. The larger signal comes from two authored stress rules. Johnny’s action and learned trust do not change in this comparison.
+
 ## Three scene opportunities
 
-- **Johnny, evaluation 9.** Familiar split results on repeated independent checks feel safe. The underlying discrepancy is in the authored answer key. A possible scene asks whether he requests another pair of eyes on a result that looks familiar.
-- **Marie, commitment 2.** A conditional answer, a changed time and an interruption. At ordinary stress she lets the feeling pass. Under pressure she checks. This example has no cancellation. How would she ask without sounding like she has already decided?
-- **Newscaster, interview 1.** A number arrives without its scope. At normal stress she dismisses the signal. Under pressure she checks. A missing qualification is later confirmed in this fictional example. In interview 2 the same choice is a false alarm. She has no direct access to the lab.
+- **Johnny, evaluation 9.** *Experimental assumption.* Familiar split results on repeated independent checks feel safe. The underlying discrepancy is in the authored answer key. A possible scene asks whether he requests another pair of eyes on a result that looks familiar.
+- **Marie, commitment 2.** *Experimental assumption.* A conditional answer, a changed time and an interruption. At ordinary stress she lets the feeling pass. Under pressure she checks. This example has no cancellation. How would she ask without sounding like she has already decided?
+- **Newscaster, interview 1.** *Experimental assumption.* A number arrives without its scope. At normal stress she dismisses the signal. Under pressure she checks. A missing qualification is later confirmed in this fictional example. In interview 2 the same choice is a false alarm. She has no direct access to the lab.
 
 ## Paired results
 

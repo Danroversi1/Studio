@@ -9,7 +9,7 @@ assert.equal(createHash("sha256").update(JSON.stringify(study)).digest("hex"),fi
 const data=study.blocks;
 const profiles={
   Johnny:["He trusts the result that needs checking.",
-    "Four reassuring memories make an uneven result feel familiar. Under pressure Johnny trusts that feeling even more. A later check exposes a discrepancy.",
+    "Four reassuring memories match an uneven result. Johnny trusts it at both stress levels. The stress rules amplify that feeling. The scenario specifies a later discrepancy.",
     "What would it take for him to ask someone else to check his work?",
     "A later test exposed a discrepancy.","The later check revealed no discrepancy.",9],
   Marie:["She asks this time. He doesn’t cancel.",
@@ -17,10 +17,14 @@ const profiles={
     "Can she ask again without sounding like she’s already made up her mind?",
     "The plan was cancelled.","There was no cancellation.",2],
   Newscaster:["The question she nearly let go.",
-    "A number arrives without its scope. She feels something is missing. Under pressure, she checks. In the next example the same impulse leads nowhere.",
+    "A number arrives without its scope. She feels something is missing. Under pressure, she checks. In another version she checks and finds no missing qualification.",
     "Does she use her last question on the number, or on the person defending it?",
     "A missing qualification was confirmed.","No further qualification was confirmed.",1]
 };
+const moments=JSON.parse(readFileSync("benchmarks/v13-review/moments.json","utf8"));
+assert.deepEqual(moments,Object.entries(profiles).map(([role,p])=>({
+  role,probe:p[5],day:46,parent:"608-B",source:"assumption",label:"Experimental assumption"
+})));
 const labels={normal:"Normal stress",pressure:"High stress",loudOnly:"Louder feelings only",broadOnly:"Wider matching only",fixedTrust:"Trust held at 0.50",noFeedback:"Feedback withheld"};
 const words={
   uniform:"identical results",repeated:"repeat runs","same-input":"one input",independent:"independent checks",split:"mixed results","missing-control":"missing control",
@@ -39,7 +43,7 @@ function render(data,profiles,labels,words,role,arm,id){
   const result=v=>v.correct===null?"Quiet":v.correct?"Right":"Wrong";
   const color=v=>v.correct===null?"gray":v.correct?"green":"rust";
   const example=(v,label)=>'<div><span class="caps">'+label+'</span><strong>'+feeling(v)+' '+strength(v)+'</strong>'+move(v)+'</div>';
-  return '<section class="lead"><div><div class="caps teal">Scene opportunity &nbsp; / &nbsp; '+role+' &nbsp; · &nbsp; Example '+opening+'</div><h1>'+title+'</h1><p>'+intro+'</p></div>'+
+  return '<section class="lead"><div><div class="caps teal">Experimental assumption &nbsp; / &nbsp; '+role+' &nbsp; · &nbsp; Example '+opening+'</div><h1>'+title+'</h1><p>'+intro+'</p></div>'+
     '<aside><div class="caps">For the director</div><em>'+question+'</em><button data-id="'+opening+'">See example '+opening+' →</button></aside></section>'+
     '<section><div class="sectionTitle"><h2>Ten possible moments</h2><label>Condition <select id="arm">'+Object.entries(labels).map(([k,v])=>'<option value="'+k+'" '+(arm===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label></div>'+
     '<div class="stats">'+s.right+' right &nbsp; / &nbsp; '+s.wrong+' wrong &nbsp; / &nbsp; '+s.quiet+' quiet &nbsp; · &nbsp; '+s.checks+' checks for evidence</div>'+
@@ -84,5 +88,5 @@ console.log(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta na
 <header><strong>EMERGENCE</strong><span>Day 46 · From branch 608-B · V13 / Offline fiction</span></header>
 <nav aria-label="Character">${Object.keys(profiles).map(role=>'<button data-role="'+role+'" aria-pressed="'+(role===init)+'">'+role+'</button>').join('')}</nav>
 <div id="content" aria-live="polite">${view(init,"pressure",9)}</div>
-<footer><b>Director’s study · Fictional scenarios</b><p>These ten situations per person are alternatives. The histories, cue labels, later outcomes, costs and stress settings are authored. The earlier public statement and its clarification come from the fictional 608-B study. The signal, its strength and the choice are computed. A hunch is never proof. None of these scenes has been approved.</p><p>High stress widens matching and makes feelings louder. The other settings isolate each change, hold trust at its starting level, or remove feedback. All results are saved locally. Choosing an example makes no model call.</p></footer>
+<footer><b>Research review · Alternative fictional scenarios</b><p>These ten situations per person are alternatives. The histories, cue labels, later outcomes, costs and stress settings are authored. The earlier public statement and its clarification come from the fictional 608-B study. The signal, its strength and the choice are computed. These alternative outcomes were never returned to the characters in v13. No one learned from the ten examples. A hunch is never proof. None of these scenes has been approved.</p><p>High stress widens matching and makes feelings louder. The other settings isolate each change, hold trust at its starting level, or remove feedback. All results are saved locally. Choosing an example makes no model call.</p></footer>
 </main><script>${script}</script></body></html>`);
