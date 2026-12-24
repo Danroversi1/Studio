@@ -1,0 +1,10 @@
+collection,method,questions,max_returned,min_positive_risk,attained_area,full_aurc,common_returned,common_mean_risk,calibration_status,cutoff,returned_at_cap
+calibration,lexical,32,32,1.00000000,1.00000000,1.00000000,32,1.00000000,infeasible,,
+calibration,sentence,32,32,1.00000000,1.00000000,1.00000000,32,1.00000000,infeasible,,
+calibration,reranked,32,32,0.91666667,0.96754319,0.96754319,32,0.96754319,infeasible,,
+regression,lexical,34,29,1.00000000,0.85294118,,29,1.00000000,diagnostic,,
+regression,sentence,34,34,0.66666667,0.81030422,0.81030422,29,0.80459049,diagnostic,,
+regression,reranked,34,34,0.93333333,0.97451036,0.97451036,29,0.97551409,diagnostic,,
+challenge,lexical,16,16,1.00000000,1.00000000,1.00000000,16,1.00000000,diagnostic,,
+challenge,sentence,16,16,1.00000000,1.00000000,1.00000000,16,1.00000000,diagnostic,,
+challenge,reranked,16,16,1.00000000,1.00000000,1.00000000,16,1.00000000,diagnostic,,

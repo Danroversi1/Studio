@@ -1,0 +1,44 @@
+{
+  "calibration": {
+    "decoyHasMoreOverlap": 16,
+    "families": 16,
+    "highestCorrect": {
+      "lexical": null,
+      "reranked": {
+        "emptyAtOrAbove": 1,
+        "highestCorrectScore": 6.452601
+      },
+      "sentence": null
+    },
+    "strictlyLongest": 14,
+    "tiedLongest": 2
+  },
+  "challenge": {
+    "decoyHasMoreOverlap": 8,
+    "families": 8,
+    "highestCorrect": {
+      "lexical": null,
+      "reranked": null,
+      "sentence": null
+    },
+    "strictlyLongest": 1,
+    "tiedLongest": 1
+  },
+  "regression": {
+    "decoyHasMoreOverlap": 17,
+    "families": 17,
+    "highestCorrect": {
+      "lexical": null,
+      "reranked": {
+        "emptyAtOrAbove": 1,
+        "highestCorrectScore": -1.845576
+      },
+      "sentence": {
+        "emptyAtOrAbove": 0,
+        "highestCorrectScore": 0.714692
+      }
+    },
+    "strictlyLongest": 1,
+    "tiedLongest": 1
+  }
+}

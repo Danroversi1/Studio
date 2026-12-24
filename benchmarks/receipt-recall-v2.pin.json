@@ -1,0 +1,38 @@
+{
+  "assets": {
+    "bi-tokenizer.json": [
+      "Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/tokenizer.json",
+      "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    ],
+    "ce-tokenizer.json": [
+      "cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer.json",
+      "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    ],
+    "encoder.onnx": [
+      "Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx",
+      "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+    ],
+    "reranker.onnx": [
+      "cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/onnx/model.onnx",
+      "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a"
+    ]
+  },
+  "inputs": {
+    "benchmarks/receipt-recall-v1.json": "472275cdc52e06e039c23bc7511eec0b799ba0ef2893a1f30aabac37b2150bec",
+    "benchmarks/receipt-recall-v1.pin.json": "b8b790dd0bf9ca5cd750c2a90926c482dde6f6e886bb752235d0382f7446d459",
+    "benchmarks/receipt-recall-v1.results.json": "926e77f5cd4200d131bff0f9df2a530df3aff8992f02776c22d4353c8fd4a165",
+    "benchmarks/receipt-recall-v2.calibration.json": "602b92b1cb0c87d3fee881863097d4593d994d54fbc83ed38e13a1b21b2c3f68",
+    "benchmarks/receipt-recall-v2.challenge.json": "c6daf26834ecb82a50905420b3e6100b1be382a64a7dc0fe800d55489de35bdf",
+    "benchmarks/receipt-recall-v2.md": "1d69418c81c95d412b0c2654571091c046f26f550c763e0e3307ccaf3d1b109e",
+    "lib/rehearsal/story-records.ts": "039e7ab665a5b80ebabfa07c20ee869df4d757dfcb86eb4ef9d86dd0ad15ea8b",
+    "package-lock.json": "8e7a39c0261b39b7ea245f42aaff139877a8e6aa94344b93a8d22b28f0dcc31c",
+    "scripts/recall-cases.ts": "467021ad98c75e8c60744216a114921d1be4abf0278a2a05f6932dee7ccef8a1",
+    "scripts/recall-v2/core.py": "be6133ab6b592cc7f77bdcaf635915aeb4387fe704732e29d59cef7b900d528b",
+    "scripts/recall-v2/models.py": "dc06b5b8005e99386771f0d2b0fef8a58249769d360023f96a62fe17ceffb3d4",
+    "scripts/recall-v2/requirements.txt": "baaff21a621e7b4891d659ed3532e54f0a9c8988664cc18752eb0ac4d3b2e267",
+    "scripts/recall-v2/run.py": "9630c76159c4eddf93cf94741325ad3b1dd4618debae301c86e376fcd7204ab2",
+    "scripts/recall-v2/screen.ts": "82884608c03304070f3439d3e4495d3985afcaf6a77fe5069f1e17caef95e1a5",
+    "scripts/recall-v2/test_protocol.py": "196ad39f854b6e83d55fdad5cb0bd3dc67d4c09b02c5c6f42ded916fe02c6c46",
+    "scripts/witnessed-hunches.ts": "a9eba5072134a6bd963f65da5541f0206cacc7adf58acbd0d67afb5d5583cc37"
+  }
+}
