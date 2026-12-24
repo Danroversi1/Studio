@@ -1,0 +1,104 @@
+{
+  "challenge": {
+    "metrics": {
+      "lexical": {
+        "acceptedHits": 0,
+        "answerable": 8,
+        "empty": 8,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 0,
+        "rawAt3": 0,
+        "skippedAnswerable": 8,
+        "skippedEmpty": 8,
+        "wrongOnAnswerable": 0
+      },
+      "reranked": {
+        "acceptedHits": 0,
+        "answerable": 8,
+        "empty": 8,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 0,
+        "rawAt3": 1,
+        "skippedAnswerable": 8,
+        "skippedEmpty": 8,
+        "wrongOnAnswerable": 0
+      },
+      "sentence": {
+        "acceptedHits": 0,
+        "answerable": 8,
+        "empty": 8,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 0,
+        "rawAt3": 1,
+        "skippedAnswerable": 8,
+        "skippedEmpty": 8,
+        "wrongOnAnswerable": 0
+      }
+    },
+    "rawRegressions": [],
+    "rawRescues": [],
+    "shortlistMisses": [
+      "q0_0",
+      "q2_0",
+      "q3_0",
+      "q4_0",
+      "q5_0",
+      "q6_0",
+      "q7_0"
+    ],
+    "visibilityErrors": 0
+  },
+  "lock": "f9fa0a5aa24f65affa359a34bfb863c1f80e581cc54199f110577c065d6045a8",
+  "regression": {
+    "metrics": {
+      "lexical": {
+        "acceptedHits": 0,
+        "answerable": 17,
+        "empty": 17,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 0,
+        "rawAt3": 0,
+        "skippedAnswerable": 17,
+        "skippedEmpty": 17,
+        "wrongOnAnswerable": 0
+      },
+      "reranked": {
+        "acceptedHits": 0,
+        "answerable": 17,
+        "empty": 17,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 1,
+        "rawAt3": 17,
+        "skippedAnswerable": 17,
+        "skippedEmpty": 17,
+        "wrongOnAnswerable": 0
+      },
+      "sentence": {
+        "acceptedHits": 0,
+        "answerable": 17,
+        "empty": 17,
+        "falseOnEmpty": 0,
+        "precision": null,
+        "rawAt1": 5,
+        "rawAt3": 17,
+        "skippedAnswerable": 17,
+        "skippedEmpty": 17,
+        "wrongOnAnswerable": 0
+      }
+    },
+    "rawRegressions": [
+      "q1_0",
+      "q3_0",
+      "q6_0",
+      "q7_0"
+    ],
+    "rawRescues": [],
+    "shortlistMisses": [],
+    "visibilityErrors": 0
+  }
+}
