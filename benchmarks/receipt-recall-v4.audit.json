@@ -1,0 +1,108 @@
+{
+  "calibration": {
+    "available": {
+      "denial": 15,
+      "support": 20
+    },
+    "bothCorrect": [
+      "q0_1",
+      "q14_0",
+      "q19_1",
+      "q5_0"
+    ],
+    "correctFirstBySide": {
+      "denial": 13,
+      "support": 19
+    },
+    "disputes": [
+      "q0_1",
+      "q10_0",
+      "q14_0",
+      "q19_1",
+      "q5_0"
+    ],
+    "maximumDenial": 0.467287,
+    "maximumSum": 1.277044,
+    "maximumSupport": 0.811376,
+    "missedCitations": [
+      [
+        "q10_0",
+        "denial"
+      ],
+      [
+        "q11_0",
+        "denial"
+      ],
+      [
+        "q20_0",
+        "support"
+      ]
+    ],
+    "otherQuestionsWithTwoCandidates": 34
+  },
+  "challenge": {
+    "available": {
+      "denial": 15,
+      "support": 20
+    },
+    "bothCorrect": [
+      "q10_0",
+      "q15_1",
+      "q20_0",
+      "q2_1",
+      "q5_1"
+    ],
+    "correctFirstBySide": {
+      "denial": 14,
+      "support": 20
+    },
+    "disputes": [
+      "q10_0",
+      "q15_1",
+      "q20_0",
+      "q2_1",
+      "q5_1"
+    ],
+    "maximumDenial": 0.473012,
+    "maximumSum": 1.244858,
+    "maximumSupport": 0.791691,
+    "missedCitations": [
+      [
+        "q18_0",
+        "denial"
+      ]
+    ],
+    "otherQuestionsWithTwoCandidates": 30
+  },
+  "v3": {
+    "available": {
+      "denial": 12,
+      "support": 12
+    },
+    "bothCorrect": [
+      "q11_0",
+      "q1_0",
+      "q2_1",
+      "q3_0",
+      "q7_0",
+      "q8_1"
+    ],
+    "correctFirstBySide": {
+      "denial": 12,
+      "support": 12
+    },
+    "disputes": [
+      "q11_0",
+      "q1_0",
+      "q2_1",
+      "q3_0",
+      "q7_0",
+      "q8_1"
+    ],
+    "maximumDenial": 0.4672,
+    "maximumSum": 1.219109,
+    "maximumSupport": 0.772229,
+    "missedCitations": [],
+    "otherQuestionsWithTwoCandidates": 15
+  }
+}
