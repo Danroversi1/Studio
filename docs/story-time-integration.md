@@ -33,3 +33,15 @@ Use the existing project, generation and parent checks in daily.ts and the dated
 - A correction creates a later version. Someone who has not seen it keeps their original belief. A withdrawal must not erase the historical record.
 - A refusal to disclose, a failed delivery and a fact never known must render differently. A reporter must be able to ask a public question without access to its answer.
 - Replay historical saves with their original rules. Compare candidate runs in isolation before changing live defaults. No live migration or cutover is included here.
+
+## Snapshot reader added after scoring
+
+[As of story day 18 · Branch 608-B · counterfactual](../benchmarks/learning-emergence-v12b.snapshot.json) is a projection from the registered primary deadline path with Ilya available and the method cleared. The reader expects a trusted fingerprint, branch, project and source type. Each receipt names the source, event day and beat, recipient, receipt time and branch. A clearance entry is never a receipt. The reporter cannot read Johnny's answer at the preceding beat on the same day. The tested snapshot is wholly fictional and cannot open as canon under its registered identity.
+
+This projection was produced **after** scoring. It was not the starting state for v12b. The earlier registration remains intact. Recreate the projection with the following command.
+
+```sh
+node --import tsx scripts/post-crash-snapshot.ts | cmp - benchmarks/learning-emergence-v12b.snapshot.json
+```
+
+For future Studio integration, pin the approved parent revision, its hash, event versions and the starting story day in a trusted run manifest before any experiment. Derive a separate named branch for each registered change to that opening. Show the parent and deviations to the director. A caller cannot authenticate a snapshot by supplying its own digest. Production must resolve the reference from approved history. Each Watch card, morning brief and packet should carry its own cutoff and branch. Reject an impossible dependency and name the offending source and decision. Events on different days are legitimate when their order is causal.
