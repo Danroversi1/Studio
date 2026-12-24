@@ -1,0 +1,29 @@
+{
+  "commitments": {
+    "gold": "fc993badda0c027617bb647fe8afa0c82f4c54c7d15298d9e4b3412fe87a3da7",
+    "input": "e8e5ec60d315411097ab1647df731ef5fcf8a75cdded3f55fee5dc8f79d52950",
+    "registry": "be3bef11d19ed80200986ca14cf28946007cb6e6d8e75ae709d77f980fa015dd"
+  },
+  "files": {
+    "benchmarks/receipt-recall-v8b.model.json": "76c46a15ef4dc0a4e785ede9aa554d47d0f9cbdac26666806411f84d358532a6",
+    "benchmarks/receipt-recall-v8b.pin.json": "dee43fe68abd336453dead53bc0856e1d416a99c309b5a042f3c03919958f6fb",
+    "benchmarks/receipt-recall-v9.md": "d1285fd2ceaa002467e68229a73db23e0717b87fe76ed0dfbe17387339f37ff1",
+    "lib/rehearsal/forecast-trust.ts": "b4bdec59552d285592b63241ef1e5fb7a5e9e45a0ea6ed2c5d3dc028839b0714",
+    "lib/rehearsal/receipts.ts": "c666408916df4300141da746b85e8a71dc3750fc082667939e7ed74320a41103",
+    "lib/rehearsal/silence.ts": "feebc7bc59344e0aad5b7dd3285d1ddef54871d1b8c66edf782db82a3f45d957",
+    "lib/rehearsal/story-records.ts": "039e7ab665a5b80ebabfa07c20ee869df4d757dfcb86eb4ef9d86dd0ad15ea8b",
+    "lib/rehearsal/types.ts": "b1c25303c2013455440e245d2cb7a4788ffd32df02251f8b858963d6eb876581",
+    "package-lock.json": "8e7a39c0261b39b7ea245f42aaff139877a8e6aa94344b93a8d22b28f0dcc31c",
+    "scripts/recall-v9/batch.ts": "9bc772efa0718fb30362b85d69d850126c7ae109786b54a544c73fdc8c94e931",
+    "scripts/recall-v9/cast-names.ts": "47eacf499482a050ceaa841a1c5781fb2582ac0b8e818738b062be0932f8cbf4",
+    "scripts/recall-v9/exchange-source.test.ts": "c6952054337f6f0007719dba930cf91d124e430f8785fa3578cb0ef9dca1a095",
+    "scripts/recall-v9/exchange-source.ts": "31855566b7ba5e4ef51fd84fef9ea06ee83b469ba5238064dc08b5d5b7b9d5cb",
+    "scripts/recall-v9/metrics.py": "2d06334d758c845c0eb6e5a728757a49ec13127a954a4916964cf9a190f518a4",
+    "scripts/recall-v9/registry.ts": "bc7fdb63bfbf419123a579464f2e432bf88e8bcd02b96a4fa4ee512eed35ce1c",
+    "scripts/recall-v9/source.test.ts": "ae09581321136dd8ec5f44f4f9119a18333f44dd891487b826e26a8649d3ec90",
+    "scripts/recall-v9/source.ts": "accf3b194ca94894b0fed7aad2e1664cb559bc7819cfc27d3410d6289cc8bb3e",
+    "scripts/recall-v9/study.py": "f1479ea503669bca22dca314041d9d08c36395ee23f8ffb6e8b406eaed0e25dd",
+    "scripts/recall-v9/test_metrics.py": "b01aa0288af74b877eaf6e0d2f8945932feaa77c9e139df12acf16991fc2ced2",
+    "scripts/recall-v9/test_study.py": "b6bdb1a26fdca2786708af0c12cd4b569ca406354e466a95c9c8af36425d4084"
+  }
+}
