@@ -1,0 +1,3784 @@
+{
+  "inputs": "43fad27c2af6532e7c89ff4eb49eeefb2da1926aedfe8bb6f98c2262c2b53e1a",
+  "model": "a6b7d557c466a059e29b638c42338157f13d05f99ad2b57b638cf6c940b05de3",
+  "outputs": {
+    "0c521fa50759e72146": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "0c521fa50759e72146-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/0c521fa50759e72146/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "0c521fa50759e72146-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/0c521fa50759e72146/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "0e3035bdc7d3871aec": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "0e3035bdc7d3871aec-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/0e3035bdc7d3871aec/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "0e3035bdc7d3871aec-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/0e3035bdc7d3871aec/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "107eb43e0bba8c0571": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "107eb43e0bba8c0571-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/107eb43e0bba8c0571/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "107eb43e0bba8c0571-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/107eb43e0bba8c0571/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "119eaa8caef970eab4": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "119eaa8caef970eab4-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/119eaa8caef970eab4/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "119eaa8caef970eab4-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/119eaa8caef970eab4/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "1677c3d91f1bceb258": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "clock"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1677c3d91f1bceb258-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/1677c3d91f1bceb258/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1677c3d91f1bceb258-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1677c3d91f1bceb258/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "17a4fca7e84ea44560": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "17a4fca7e84ea44560-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/17a4fca7e84ea44560/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "17a4fca7e84ea44560-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/17a4fca7e84ea44560/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "19c012d47e893df29e": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "19c012d47e893df29e-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/19c012d47e893df29e/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "19c012d47e893df29e-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/19c012d47e893df29e/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "1b8b722a0a9d677676": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1b8b722a0a9d677676-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1b8b722a0a9d677676/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1b8b722a0a9d677676-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1b8b722a0a9d677676/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "1b8c5e50f28c6d2a80": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1b8c5e50f28c6d2a80-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1b8c5e50f28c6d2a80/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1b8c5e50f28c6d2a80-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1b8c5e50f28c6d2a80/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "1ef2d1a006a7fc5d32": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1ef2d1a006a7fc5d32-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1ef2d1a006a7fc5d32/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "1ef2d1a006a7fc5d32-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/1ef2d1a006a7fc5d32/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "23f4b3b76514f37f60": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "23f4b3b76514f37f60-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/23f4b3b76514f37f60/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "23f4b3b76514f37f60-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/23f4b3b76514f37f60/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "255f01c02a6b2507a7": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "255f01c02a6b2507a7-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/255f01c02a6b2507a7/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "255f01c02a6b2507a7-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/255f01c02a6b2507a7/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "2a193da7ca04fcb3b6": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "2a193da7ca04fcb3b6-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/2a193da7ca04fcb3b6/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "2a193da7ca04fcb3b6-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/2a193da7ca04fcb3b6/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "34509b823c6cc10345": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "34509b823c6cc10345-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/34509b823c6cc10345/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "34509b823c6cc10345-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/34509b823c6cc10345/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "3a85aceaeb84e7321c": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3a85aceaeb84e7321c-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/3a85aceaeb84e7321c/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3a85aceaeb84e7321c-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/3a85aceaeb84e7321c/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "3a878ae59ee6c553b6": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3a878ae59ee6c553b6-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/3a878ae59ee6c553b6/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3a878ae59ee6c553b6-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/3a878ae59ee6c553b6/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "3d27e0f98660ff118a": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3d27e0f98660ff118a-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/3d27e0f98660ff118a/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "3d27e0f98660ff118a-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/3d27e0f98660ff118a/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "4f10387c40c22065e8": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "4f10387c40c22065e8-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/4f10387c40c22065e8/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "4f10387c40c22065e8-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/4f10387c40c22065e8/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "51acc572903804cd09": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "51acc572903804cd09-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/51acc572903804cd09/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "51acc572903804cd09-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/51acc572903804cd09/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "51f800156baa75366d": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "51f800156baa75366d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/51f800156baa75366d/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "51f800156baa75366d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/51f800156baa75366d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "5a35d5c0c3d2b72e71": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "5a35d5c0c3d2b72e71-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/5a35d5c0c3d2b72e71/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "5a35d5c0c3d2b72e71-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/5a35d5c0c3d2b72e71/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "602c21ede036ee3f72": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "602c21ede036ee3f72-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/602c21ede036ee3f72/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "602c21ede036ee3f72-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/602c21ede036ee3f72/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "6692e690bf0ae9df82": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "6692e690bf0ae9df82-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/6692e690bf0ae9df82/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "6692e690bf0ae9df82-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/6692e690bf0ae9df82/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "6eabc2466dd7a4aac1": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "6eabc2466dd7a4aac1-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/6eabc2466dd7a4aac1/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "6eabc2466dd7a4aac1-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/6eabc2466dd7a4aac1/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "73288d40cc2ea5728b": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "73288d40cc2ea5728b-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/73288d40cc2ea5728b/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "73288d40cc2ea5728b-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/73288d40cc2ea5728b/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "769f2f5f7217f99b9d": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "769f2f5f7217f99b9d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/769f2f5f7217f99b9d/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "769f2f5f7217f99b9d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/769f2f5f7217f99b9d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "7771511d41e21bca0e": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "7771511d41e21bca0e-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/7771511d41e21bca0e/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "7771511d41e21bca0e-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/7771511d41e21bca0e/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "799c12f4f48df920cc": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "799c12f4f48df920cc-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/799c12f4f48df920cc/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "799c12f4f48df920cc-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/799c12f4f48df920cc/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "7c5570d4e26251c7bf": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "7c5570d4e26251c7bf-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/7c5570d4e26251c7bf/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "7c5570d4e26251c7bf-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/7c5570d4e26251c7bf/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "7fb1bffdb0ff13a74e": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "7fb1bffdb0ff13a74e-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/7fb1bffdb0ff13a74e/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "7fb1bffdb0ff13a74e-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/7fb1bffdb0ff13a74e/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "85479953eff235b89b": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "85479953eff235b89b-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/85479953eff235b89b/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "85479953eff235b89b-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/85479953eff235b89b/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "8a9f677abceea7d3df": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8a9f677abceea7d3df-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/8a9f677abceea7d3df/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8a9f677abceea7d3df-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/8a9f677abceea7d3df/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "8baf1d75ec2109542d": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8baf1d75ec2109542d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/8baf1d75ec2109542d/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8baf1d75ec2109542d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/8baf1d75ec2109542d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "8ec97968531d707809": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8ec97968531d707809-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/8ec97968531d707809/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "8ec97968531d707809-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/8ec97968531d707809/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "94812cc9fd5194f16f": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "94812cc9fd5194f16f-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/94812cc9fd5194f16f/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "94812cc9fd5194f16f-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/94812cc9fd5194f16f/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "94892a9750af450763": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "94892a9750af450763-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/94892a9750af450763/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "94892a9750af450763-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/94892a9750af450763/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "971e414636196b7971": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "971e414636196b7971-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/971e414636196b7971/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "971e414636196b7971-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/971e414636196b7971/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "9a4c1703ba5fd80469": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "9a4c1703ba5fd80469-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/9a4c1703ba5fd80469/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "9a4c1703ba5fd80469-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/9a4c1703ba5fd80469/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "9e227f2e711f478422": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "9e227f2e711f478422-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/9e227f2e711f478422/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "9e227f2e711f478422-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/9e227f2e711f478422/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "a72bdbe2d306d05fa6": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "a72bdbe2d306d05fa6-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/a72bdbe2d306d05fa6/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "a72bdbe2d306d05fa6-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/a72bdbe2d306d05fa6/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "aa869a06b2377a4b5f": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "aa869a06b2377a4b5f-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/aa869a06b2377a4b5f/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "aa869a06b2377a4b5f-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/aa869a06b2377a4b5f/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ac6ea0293346fe3ecb": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ac6ea0293346fe3ecb-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ac6ea0293346fe3ecb/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ac6ea0293346fe3ecb-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ac6ea0293346fe3ecb/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "af8b7b636a2299b3a1": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "af8b7b636a2299b3a1-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/af8b7b636a2299b3a1/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "af8b7b636a2299b3a1-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/af8b7b636a2299b3a1/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "b03c76bf3b37fc066d": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "clock"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "b03c76bf3b37fc066d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/b03c76bf3b37fc066d/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "b03c76bf3b37fc066d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/b03c76bf3b37fc066d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "b205847a05678ff6b2": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "b205847a05678ff6b2-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/b205847a05678ff6b2/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "b205847a05678ff6b2-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/b205847a05678ff6b2/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "c5ee08bb3033e2320a": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "c5ee08bb3033e2320a-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/c5ee08bb3033e2320a/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "c5ee08bb3033e2320a-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/c5ee08bb3033e2320a/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "c774f34cfe0ccfe44b": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "c774f34cfe0ccfe44b-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/c774f34cfe0ccfe44b/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "c774f34cfe0ccfe44b-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/c774f34cfe0ccfe44b/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "d063a6ce95ad19459c": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d063a6ce95ad19459c-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/d063a6ce95ad19459c/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d063a6ce95ad19459c-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/d063a6ce95ad19459c/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "d08b9f0fffd5314e25": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d08b9f0fffd5314e25-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/d08b9f0fffd5314e25/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d08b9f0fffd5314e25-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/d08b9f0fffd5314e25/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "d11ca5919883f862ba": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d11ca5919883f862ba-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/d11ca5919883f862ba/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "d11ca5919883f862ba-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/d11ca5919883f862ba/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "dd63a04afa6b35b40a": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "dd63a04afa6b35b40a-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "clock",
+          "source": "statement/dd63a04afa6b35b40a/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "dd63a04afa6b35b40a-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/dd63a04afa6b35b40a/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ddbdd5247c956c5354": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ddbdd5247c956c5354-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ddbdd5247c956c5354/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ddbdd5247c956c5354-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ddbdd5247c956c5354/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "dddaf2d5a22115a4cd": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "dddaf2d5a22115a4cd-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/dddaf2d5a22115a4cd/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "dddaf2d5a22115a4cd-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/dddaf2d5a22115a4cd/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "dddda9b91a080a5653": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "dddda9b91a080a5653-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/dddda9b91a080a5653/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "dddda9b91a080a5653-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/dddda9b91a080a5653/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "e091ae17076c49156c": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "e091ae17076c49156c-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/e091ae17076c49156c/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "e091ae17076c49156c-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/e091ae17076c49156c/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "e7fe0a0a23c1380d3a": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "e7fe0a0a23c1380d3a-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/e7fe0a0a23c1380d3a/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "e7fe0a0a23c1380d3a-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/e7fe0a0a23c1380d3a/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "eb53601648399b5a08": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "eb53601648399b5a08-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/eb53601648399b5a08/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "eb53601648399b5a08-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/eb53601648399b5a08/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ec7f3281a0b64bca49": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ec7f3281a0b64bca49-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ec7f3281a0b64bca49/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ec7f3281a0b64bca49-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ec7f3281a0b64bca49/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ecbd89a6d461c15d3d": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ecbd89a6d461c15d3d-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ecbd89a6d461c15d3d/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ecbd89a6d461c15d3d-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ecbd89a6d461c15d3d/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ecef5ad41fce45ddaa": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ecef5ad41fce45ddaa-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ecef5ad41fce45ddaa/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ecef5ad41fce45ddaa-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/ecef5ad41fce45ddaa/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "ef83e1f56dd984085b": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ef83e1f56dd984085b-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ef83e1f56dd984085b/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "ef83e1f56dd984085b-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/ef83e1f56dd984085b/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "fb2f78464ee6b07665": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fb2f78464ee6b07665-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/fb2f78464ee6b07665/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fb2f78464ee6b07665-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unasserted",
+          "source": "statement/fb2f78464ee6b07665/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "fb672b4ca8061ce010": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fb672b4ca8061ce010-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/fb672b4ca8061ce010/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fb672b4ca8061ce010-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/fb672b4ca8061ce010/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    },
+    "fea142d0ce8de95f31": {
+      "equal": {
+        "complete": false,
+        "links": []
+      },
+      "hybrid": {
+        "complete": false,
+        "links": []
+      },
+      "linkReading": "no resolved link",
+      "query": {
+        "claim": null,
+        "clock": "wording",
+        "method": "withhold",
+        "reason": "unsupported or invalid"
+      },
+      "receipts": [
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fea142d0ce8de95f31-0",
+          "learned": {
+            "beat": 1,
+            "day": 9
+          },
+          "made": {
+            "beat": 1,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/fea142d0ce8de95f31/0"
+        },
+        {
+          "claim": null,
+          "clock": "wording",
+          "id": "fea142d0ce8de95f31-1",
+          "learned": {
+            "beat": 2,
+            "day": 9
+          },
+          "made": {
+            "beat": 2,
+            "day": 8
+          },
+          "method": "withhold",
+          "reason": "unsupported or invalid",
+          "source": "statement/fea142d0ce8de95f31/1"
+        }
+      ],
+      "rules": {
+        "complete": false,
+        "links": []
+      },
+      "trained": {
+        "complete": false,
+        "links": []
+      }
+    }
+  },
+  "pin": "314f1a3e93dcb0e43daadd57759dc32b30b5444e76c1f6f907b89d21421b205a",
+  "visibilityErrors": 0
+}

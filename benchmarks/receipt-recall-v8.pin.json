@@ -1,0 +1,33 @@
+{
+  "blindInputs": "43fad27c2af6532e7c89ff4eb49eeefb2da1926aedfe8bb6f98c2262c2b53e1a",
+  "blindKey": "22159827ad2f43389b4bc4f2cef5efb8e3c99a25afa3c39f269a6acd73d0c486",
+  "development": "70ac59fad665eb0ca52ada4e8d3857ad991af9413b48bd1a201ba69e3ce45917",
+  "files": {
+    "benchmarks/receipt-recall-v2.addendum.md": "e4ab24aba547cd2778acba30d60c9160fa9d79f25bb1761e8bffb09d96aeff04",
+    "benchmarks/receipt-recall-v6.templates.json": "aa0497192b08da24158903a4173b5d6bd787e212eadfa9a5258cd8912d8afd3c",
+    "benchmarks/receipt-recall-v8.md": "7bc1626938c4529b68689ef10d894659592fcd8ee9d51088b65c67c863438769",
+    "lib/rehearsal/story-records.ts": "039e7ab665a5b80ebabfa07c20ee869df4d757dfcb86eb4ef9d86dd0ad15ea8b",
+    "scripts/recall-v7/pairing.py": "6468fada0d5129d93e3a34ebff0772ea846cea116ac3e8b114731eaa1242c2b7",
+    "scripts/recall-v7b/normalize.py": "a9a5b962bc8f156de0825dbecafbaa9470f8d1523834d1835cf968e20241cc7f",
+    "scripts/recall-v8/access8.py": "bf467397cab36beaa66d1dafe46222f7dcd33a13a93b34eac36cce4640f8afc8",
+    "scripts/recall-v8/corpus.py": "cb3268702467d1db830b2cad951e5a32be24aec4242d48cc4c4b686a2cff8378",
+    "scripts/recall-v8/development.py": "c8a624202f5172e79fb6065ea134dc0a6ca47e0e84f2cb076166d9138177fd37",
+    "scripts/recall-v8/intervals.py": "93bf26d567452984e6b9b8501dc29bf318c86eeda6268a98cf693441db1ff6a5",
+    "scripts/recall-v8/learn.py": "a968ad347772e1ec84b182797faa924e7d3788ec7fcf8380f15989a5b38e96cd",
+    "scripts/recall-v8/ledger.py": "e8697a9177e40fdecb3e07a5584c32aca26fc7ceef35ce1da883a0a076d83378",
+    "scripts/recall-v8/observe.ts": "8f1a84088b35cc8d7968699f1f6411723487dfa2a2958281b829da454a1cffba",
+    "scripts/recall-v8/study8.py": "ad0b08464a30bf25f5272da718969a68457bdfe4a540c944e24dc2c786c680a4",
+    "scripts/recall-v8/test_access8.py": "40669f4cd65bffecca399bfc79da1cc8e405f78af28f574e9fe9293ed3b436bb",
+    "scripts/recall-v8/test_intervals.py": "9e1f1aac3e246c0e8450fc845aeb408179ee926216d43bd8efb6a5257ab3c0fb",
+    "scripts/recall-v8/test_ledger.py": "02e2c91530a070afd30af4a5a6f54b240df469c2871b38680486497d5c16b082",
+    "scripts/recall-v8/test_timewords.py": "6967ab950025ed5a01961b582a9193858f7a25de069687c92493f98e883b995e",
+    "scripts/recall-v8/timewords.py": "fb2d57847f677fc862620886d9c4e873e5088f401e75862ee3af66c64834469e",
+    "scripts/witnessed-hunches.ts": "a9eba5072134a6bd963f65da5541f0206cacc7adf58acbd0d67afb5d5583cc37"
+  },
+  "runtime": [
+    "2.3.5",
+    "1.17.0",
+    "1.8.0"
+  ],
+  "supervision": "55f61e37919cd6c354ae6794c475764dba756a2af9596f53c59134d2b9e44f2e"
+}
