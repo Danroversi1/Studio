@@ -1,0 +1,14 @@
+{
+  "model": "wink-embeddings-sg-100d@1.1.0",
+  "sha": "ee21d840774c8cdc31ac46695f51fd5052432c1605baa965c8077712b8d75068",
+  "inputs": {
+    "benchmarks/receipt-recall-v1.md": "8274eccdb79f30a9587b684be15568f9ade52cc5c94ae287ce85ec067303a3af",
+    "benchmarks/receipt-recall-v1.json": "472275cdc52e06e039c23bc7511eec0b799ba0ef2893a1f30aabac37b2150bec",
+    "lib/rehearsal/story-records.ts": "039e7ab665a5b80ebabfa07c20ee869df4d757dfcb86eb4ef9d86dd0ad15ea8b",
+    "scripts/witnessed-hunches.ts": "a9eba5072134a6bd963f65da5541f0206cacc7adf58acbd0d67afb5d5583cc37",
+    "scripts/receipt-retrieval.ts": "c07434f201fded46050b22943150fd9ab030acbba7450ce05e74bed00fc47ed3",
+    "scripts/recall-cases.ts": "467021ad98c75e8c60744216a114921d1be4abf0278a2a05f6932dee7ccef8a1",
+    "scripts/receipt-recall-study.ts": "3141041a0b6a658af15083e8d274f1fef95128744d8cc688ba7c39a929ca5af6",
+    "tests/unit/receipt-retrieval.test.ts": "9d9a39b3333467bdfd0a704d7fc9c144f86fc9ce7a937f16071a8c9b017c91cf"
+  }
+}
