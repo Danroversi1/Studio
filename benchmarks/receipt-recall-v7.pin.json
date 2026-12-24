@@ -1,0 +1,22 @@
+{
+  "archives": "296ea06ddfc2aedb64610ecaba6998f720704c798a6e5febc10f89b2f5195fef",
+  "files": {
+    "benchmarks/receipt-recall-v6.results.json": "fb1e1ce9f174750ca96ea86ca0636724987bc759e8f0cc3d6c5ceb39ce5ff107",
+    "benchmarks/receipt-recall-v7.md": "74a44d33a48ee8dca9e3ced365c58a64e5206eb700edfd833baf00365f3c5bee",
+    "lib/rehearsal/story-records.ts": "039e7ab665a5b80ebabfa07c20ee869df4d757dfcb86eb4ef9d86dd0ad15ea8b",
+    "scripts/recall-v7/access.py": "3c1f9335b6084828f9b2e2454967f218d9bea5f11a27a4afb1235cdc6234a88a",
+    "scripts/recall-v7/artifact.py": "27249254f62747653b65950adf1cf7234bc1c57438eb753214dcd56f3c2dc9d9",
+    "scripts/recall-v7/behaviour.py": "45c8db2965af8ba9a8d04f9553acd610386457c148d97e8c28eed663f4197177",
+    "scripts/recall-v7/observe.ts": "0420d9bfac4a2105f69b3a97e4f6f8e3a38ac5ddec4426a8dc6163bca63b03a9",
+    "scripts/recall-v7/pairing.py": "6468fada0d5129d93e3a34ebff0772ea846cea116ac3e8b114731eaa1242c2b7",
+    "scripts/recall-v7/run_pairing.py": "fc61b4a58dcf52a9974bb7961e4fd5f6852bb3f735f31a05eca8de9efacde725",
+    "scripts/recall-v7/test_artifact.py": "9f4039851a05a304d3c884cea80c94886bc26ee41cfbb9e8b9fd83e8ea24e792",
+    "scripts/recall-v7/test_behaviour.py": "88866695ffbb07ae57c494b30bf901a4fc9e4efada88a63fd940e2fad81182fe",
+    "scripts/recall-v7/test_pairing.py": "17e993f507a5c5a1930e026ecb6a569d77fdbda2f4865c78114cce5a49cf2dbc",
+    "scripts/recall-v7/worlds.py": "b513a02069338e54f484d851a65686597001e7c6f711902f4b0164bfa182c2fe",
+    "scripts/witnessed-hunches.ts": "a9eba5072134a6bd963f65da5541f0206cacc7adf58acbd0d67afb5d5583cc37"
+  },
+  "labels": "e4c65eb7de03e250429feb63f06e8a3fbfb22f7b0241484e219e56b33a09e79c",
+  "probe": "e92b2cf405bf2f2b9256c0d3bc927055ce9534905041bf9d4d419bc1ec3e8d1c",
+  "variants": "e352bce244f5fc81c9c7bf42bd772c143eb41930eea6d2bad99b4c678a4d0d32"
+}
