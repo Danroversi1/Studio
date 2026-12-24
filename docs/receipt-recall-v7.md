@@ -77,7 +77,7 @@ The next test should distinguish positive observations within a window from deni
 
 ## Replay
 
-The source of record is the saved [v7 result](../benchmarks/receipt-recall-v7.results.json) and [v7b result](../benchmarks/receipt-recall-v7b.results.json), including every interval and ablation. The [first grade](../benchmarks/receipt-recall-v7.grade.json) and [second grade](../benchmarks/receipt-recall-v7b.grade.json) identify the committed predictions. V7 registration was 841fe66 and predictions were eb4b2ac. V7b registration was 005b08c and predictions were 5133148. Both studies are local to the review package.
+The source of record is the saved [v7 result](../benchmarks/receipt-recall-v7.results.json) and [v7b result](../benchmarks/receipt-recall-v7b.results.json), including every interval and ablation. The [first grade](../benchmarks/receipt-recall-v7.grade.json) and [second grade](../benchmarks/receipt-recall-v7b.grade.json) identify the committed predictions. V7 registration was 841fe66 and predictions were eb4b2ac. V7b registration was 005b08c and predictions were 5133148. Both studies are local to the review package. The synthetic diagnostic packets always put the supporting report first in disputed cases, so they cannot establish robustness to reversing the order.
 
 With the Studio dependencies installed, Python 3.12 and NumPy 2.3.5, run the following from the repository root. No model weights or external services are needed. The v6 comparison uses saved logits.
 
@@ -93,4 +93,5 @@ do
   python "$code" grade "$base.probe.json" "$base.predictions.json" | cmp - "$base.grade.json"
   python "$code" run | cmp - "$base.results.json"
 done
+python scripts/review-receipt-v7.py > receipt-recall-v7.html
 ```
