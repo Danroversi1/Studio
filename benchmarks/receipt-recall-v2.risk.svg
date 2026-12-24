@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760" font-family="Liberation Sans, Arial, sans-serif" role="img">
+<title>Wrong answers as a fraction of all returns by coverage</title>
+<rect width="1180" height="760" fill="#ffffff"/>
+<text x="35" y="42" font-size="29" font-weight="700" text-anchor="start" fill="#26354a">How often was the retrieved memory wrong?</text>
+<text x="35" y="74" font-size="18" font-weight="400" text-anchor="start" fill="#26354a">Horizontal axis shows the share of questions answered. Vertical axis shows the error rate among answers.</text>
+<text x="35" y="101" font-size="17" font-weight="400" text-anchor="start" fill="#186449">The green band marks the 10% risk limit. Each dot is one attainable cutoff. Lower area is better.</text>
+<text x="354.0" y="144" font-size="18" font-weight="700" text-anchor="middle" fill="#26354a">Calibration · 32 questions</text>
+<text x="25" y="224" font-size="16" font-weight="700" text-anchor="start" fill="#26354a">Word overlap</text>
+<text x="204" y="174" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="204" y="226.5" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">50%</text>
+<text x="204" y="279" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">0%</text>
+<rect x="213" y="169" width="282" height="105" fill="#f4f6fa"/>
+<rect x="213" y="263.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M213 221.5h282 M354.0 169v105" stroke="#d9dfea"/>
+<path d="M213 263.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="221.81" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="230.62" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="239.44" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="248.25" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="265.88" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="283.50" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="301.12" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="327.56" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="354.00" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="389.25" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="406.88" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="424.50" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="433.31" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="442.12" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="450.94" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="459.75" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="468.56" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="477.38" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="486.19" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="495.00" cy="169.00" r="2.6" fill="#254d91"/>
+<path d="M213 169.00H221.81V169.00H230.62V169.00H239.44V169.00H248.25V169.00H265.88V169.00H283.50V169.00H301.12V169.00H327.56V169.00H354.00V169.00H389.25V169.00H406.88V169.00H424.50V169.00H433.31V169.00H442.12V169.00H450.94V169.00H459.75V169.00H468.56V169.00H477.38V169.00H486.19V169.00H495.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="213" y="293" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="354.0" y="293" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="495" y="293" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="354.0" y="318" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 1.000</text>
+<text x="25" y="411" font-size="16" font-weight="700" text-anchor="start" fill="#26354a">Sentence encoder</text>
+<text x="204" y="361" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="204" y="413.5" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">50%</text>
+<text x="204" y="466" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">0%</text>
+<rect x="213" y="356" width="282" height="105" fill="#f4f6fa"/>
+<rect x="213" y="450.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M213 408.5h282 M354.0 356v105" stroke="#d9dfea"/>
+<path d="M213 450.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="221.81" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="230.62" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="239.44" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="248.25" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="257.06" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="265.88" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="274.69" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="283.50" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="292.31" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="301.12" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="309.94" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="318.75" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="327.56" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="336.38" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="345.19" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="354.00" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="362.81" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="371.62" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="380.44" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="389.25" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="398.06" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="406.88" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="415.69" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="424.50" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="433.31" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="442.12" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="450.94" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="459.75" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="468.56" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="477.38" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="486.19" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="495.00" cy="356.00" r="2.6" fill="#254d91"/>
+<path d="M213 356.00H221.81V356.00H230.62V356.00H239.44V356.00H248.25V356.00H257.06V356.00H265.88V356.00H274.69V356.00H283.50V356.00H292.31V356.00H301.12V356.00H309.94V356.00H318.75V356.00H327.56V356.00H336.38V356.00H345.19V356.00H354.00V356.00H362.81V356.00H371.62V356.00H380.44V356.00H389.25V356.00H398.06V356.00H406.88V356.00H415.69V356.00H424.50V356.00H433.31V356.00H442.12V356.00H450.94V356.00H459.75V356.00H468.56V356.00H477.38V356.00H486.19V356.00H495.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="213" y="480" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="354.0" y="480" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="495" y="480" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="354.0" y="505" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 1.000</text>
+<text x="25" y="598" font-size="16" font-weight="700" text-anchor="start" fill="#26354a">Reranker</text>
+<text x="204" y="548" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="204" y="600.5" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">50%</text>
+<text x="204" y="653" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">0%</text>
+<rect x="213" y="543" width="282" height="105" fill="#f4f6fa"/>
+<rect x="213" y="637.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M213 595.5h282 M354.0 543v105" stroke="#d9dfea"/>
+<path d="M213 637.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="221.81" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="230.62" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="239.44" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="248.25" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="257.06" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="265.88" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="274.69" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="283.50" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="292.31" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="301.12" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="309.94" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="318.75" cy="551.75" r="2.6" fill="#254d91"/>
+<circle cx="327.56" cy="551.08" r="2.6" fill="#254d91"/>
+<circle cx="336.38" cy="550.50" r="2.6" fill="#254d91"/>
+<circle cx="345.19" cy="550.00" r="2.6" fill="#254d91"/>
+<circle cx="354.00" cy="549.56" r="2.6" fill="#254d91"/>
+<circle cx="362.81" cy="549.18" r="2.6" fill="#254d91"/>
+<circle cx="371.62" cy="548.83" r="2.6" fill="#254d91"/>
+<circle cx="380.44" cy="548.53" r="2.6" fill="#254d91"/>
+<circle cx="389.25" cy="548.25" r="2.6" fill="#254d91"/>
+<circle cx="398.06" cy="548.00" r="2.6" fill="#254d91"/>
+<circle cx="406.88" cy="547.77" r="2.6" fill="#254d91"/>
+<circle cx="415.69" cy="547.57" r="2.6" fill="#254d91"/>
+<circle cx="424.50" cy="547.38" r="2.6" fill="#254d91"/>
+<circle cx="433.31" cy="547.20" r="2.6" fill="#254d91"/>
+<circle cx="442.12" cy="547.04" r="2.6" fill="#254d91"/>
+<circle cx="450.94" cy="546.89" r="2.6" fill="#254d91"/>
+<circle cx="459.75" cy="546.75" r="2.6" fill="#254d91"/>
+<circle cx="468.56" cy="546.62" r="2.6" fill="#254d91"/>
+<circle cx="477.38" cy="546.50" r="2.6" fill="#254d91"/>
+<circle cx="486.19" cy="546.39" r="2.6" fill="#254d91"/>
+<circle cx="495.00" cy="546.28" r="2.6" fill="#254d91"/>
+<path d="M213 543.00H221.81V543.00H230.62V543.00H239.44V543.00H248.25V543.00H257.06V543.00H265.88V543.00H274.69V543.00H283.50V543.00H292.31V543.00H301.12V543.00H309.94V551.75H318.75V551.08H327.56V550.50H336.38V550.00H345.19V549.56H354.00V549.18H362.81V548.83H371.62V548.53H380.44V548.25H389.25V548.00H398.06V547.77H406.88V547.57H415.69V547.38H424.50V547.20H433.31V547.04H442.12V546.89H450.94V546.75H459.75V546.62H468.56V546.50H477.38V546.39H486.19V546.28H495.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="213" y="667" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="354.0" y="667" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="495" y="667" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="354.0" y="692" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 0.968</text>
+<text x="676.0" y="144" font-size="18" font-weight="700" text-anchor="middle" fill="#26354a">Original cases · 34 questions</text>
+<rect x="535" y="169" width="282" height="105" fill="#f4f6fa"/>
+<rect x="535" y="263.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M535 221.5h282 M676.0 169v105" stroke="#d9dfea"/>
+<path d="M535 263.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="543.29" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="576.47" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="584.76" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="609.65" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="626.24" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="676.00" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="684.29" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="725.76" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="742.35" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="767.24" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="775.53" cy="169.00" r="2.6" fill="#254d91"/>
+<path d="M535 169.00H543.29V169.00H576.47V169.00H584.76V169.00H609.65V169.00H626.24V169.00H676.00V169.00H684.29V169.00H725.76V169.00H742.35V169.00H767.24V169.00H775.53" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="535" y="293" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="676.0" y="293" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="817" y="293" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="676.0" y="318" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">Partial area 0.853 at 85.3%</text>
+<rect x="535" y="356" width="282" height="105" fill="#f4f6fa"/>
+<rect x="535" y="450.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M535 408.5h282 M676.0 356v105" stroke="#d9dfea"/>
+<path d="M535 450.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="543.29" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="551.59" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="559.88" cy="391.00" r="2.6" fill="#254d91"/>
+<circle cx="568.18" cy="382.25" r="2.6" fill="#254d91"/>
+<circle cx="576.47" cy="377.00" r="2.6" fill="#254d91"/>
+<circle cx="584.76" cy="373.50" r="2.6" fill="#254d91"/>
+<circle cx="593.06" cy="371.00" r="2.6" fill="#254d91"/>
+<circle cx="601.35" cy="369.12" r="2.6" fill="#254d91"/>
+<circle cx="609.65" cy="367.67" r="2.6" fill="#254d91"/>
+<circle cx="617.94" cy="377.00" r="2.6" fill="#254d91"/>
+<circle cx="626.24" cy="375.09" r="2.6" fill="#254d91"/>
+<circle cx="634.53" cy="373.50" r="2.6" fill="#254d91"/>
+<circle cx="642.82" cy="372.15" r="2.6" fill="#254d91"/>
+<circle cx="651.12" cy="378.50" r="2.6" fill="#254d91"/>
+<circle cx="659.41" cy="384.00" r="2.6" fill="#254d91"/>
+<circle cx="667.71" cy="382.25" r="2.6" fill="#254d91"/>
+<circle cx="676.00" cy="386.88" r="2.6" fill="#254d91"/>
+<circle cx="684.29" cy="385.17" r="2.6" fill="#254d91"/>
+<circle cx="692.59" cy="383.63" r="2.6" fill="#254d91"/>
+<circle cx="700.88" cy="382.25" r="2.6" fill="#254d91"/>
+<circle cx="709.18" cy="381.00" r="2.6" fill="#254d91"/>
+<circle cx="717.47" cy="379.86" r="2.6" fill="#254d91"/>
+<circle cx="725.76" cy="378.83" r="2.6" fill="#254d91"/>
+<circle cx="734.06" cy="377.87" r="2.6" fill="#254d91"/>
+<circle cx="742.35" cy="377.00" r="2.6" fill="#254d91"/>
+<circle cx="750.65" cy="376.19" r="2.6" fill="#254d91"/>
+<circle cx="758.94" cy="375.44" r="2.6" fill="#254d91"/>
+<circle cx="767.24" cy="374.75" r="2.6" fill="#254d91"/>
+<circle cx="775.53" cy="374.10" r="2.6" fill="#254d91"/>
+<circle cx="783.82" cy="373.50" r="2.6" fill="#254d91"/>
+<circle cx="792.12" cy="372.94" r="2.6" fill="#254d91"/>
+<circle cx="800.41" cy="372.41" r="2.6" fill="#254d91"/>
+<circle cx="808.71" cy="371.91" r="2.6" fill="#254d91"/>
+<circle cx="817.00" cy="371.44" r="2.6" fill="#254d91"/>
+<path d="M535 356.00H543.29V356.00H551.59V391.00H559.88V382.25H568.18V377.00H576.47V373.50H584.76V371.00H593.06V369.12H601.35V367.67H609.65V377.00H617.94V375.09H626.24V373.50H634.53V372.15H642.82V378.50H651.12V384.00H659.41V382.25H667.71V386.88H676.00V385.17H684.29V383.63H692.59V382.25H700.88V381.00H709.18V379.86H717.47V378.83H725.76V377.87H734.06V377.00H742.35V376.19H750.65V375.44H758.94V374.75H767.24V374.10H775.53V373.50H783.82V372.94H792.12V372.41H800.41V371.91H808.71V371.44H817.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="535" y="480" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="676.0" y="480" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="817" y="480" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="676.0" y="505" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 0.810</text>
+<rect x="535" y="543" width="282" height="105" fill="#f4f6fa"/>
+<rect x="535" y="637.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M535 595.5h282 M676.0 543v105" stroke="#d9dfea"/>
+<path d="M535 637.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="543.29" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="551.59" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="559.88" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="568.18" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="576.47" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="584.76" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="593.06" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="601.35" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="609.65" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="617.94" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="626.24" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="634.53" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="642.82" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="651.12" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="659.41" cy="550.00" r="2.6" fill="#254d91"/>
+<circle cx="667.71" cy="549.56" r="2.6" fill="#254d91"/>
+<circle cx="676.00" cy="549.18" r="2.6" fill="#254d91"/>
+<circle cx="684.29" cy="548.83" r="2.6" fill="#254d91"/>
+<circle cx="692.59" cy="548.53" r="2.6" fill="#254d91"/>
+<circle cx="700.88" cy="548.25" r="2.6" fill="#254d91"/>
+<circle cx="709.18" cy="548.00" r="2.6" fill="#254d91"/>
+<circle cx="717.47" cy="547.77" r="2.6" fill="#254d91"/>
+<circle cx="725.76" cy="547.57" r="2.6" fill="#254d91"/>
+<circle cx="734.06" cy="547.38" r="2.6" fill="#254d91"/>
+<circle cx="742.35" cy="547.20" r="2.6" fill="#254d91"/>
+<circle cx="750.65" cy="547.04" r="2.6" fill="#254d91"/>
+<circle cx="758.94" cy="546.89" r="2.6" fill="#254d91"/>
+<circle cx="767.24" cy="546.75" r="2.6" fill="#254d91"/>
+<circle cx="775.53" cy="546.62" r="2.6" fill="#254d91"/>
+<circle cx="783.82" cy="546.50" r="2.6" fill="#254d91"/>
+<circle cx="792.12" cy="546.39" r="2.6" fill="#254d91"/>
+<circle cx="800.41" cy="546.28" r="2.6" fill="#254d91"/>
+<circle cx="808.71" cy="546.18" r="2.6" fill="#254d91"/>
+<circle cx="817.00" cy="546.09" r="2.6" fill="#254d91"/>
+<path d="M535 543.00H543.29V543.00H551.59V543.00H559.88V543.00H568.18V543.00H576.47V543.00H584.76V543.00H593.06V543.00H601.35V543.00H609.65V543.00H617.94V543.00H626.24V543.00H634.53V543.00H642.82V543.00H651.12V550.00H659.41V549.56H667.71V549.18H676.00V548.83H684.29V548.53H692.59V548.25H700.88V548.00H709.18V547.77H717.47V547.57H725.76V547.38H734.06V547.20H742.35V547.04H750.65V546.89H758.94V546.75H767.24V546.62H775.53V546.50H783.82V546.39H792.12V546.28H800.41V546.18H808.71V546.09H817.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="535" y="667" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="676.0" y="667" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="817" y="667" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="676.0" y="692" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 0.975</text>
+<text x="998.0" y="144" font-size="18" font-weight="700" text-anchor="middle" fill="#26354a">Near misses · 16 questions</text>
+<rect x="857" y="169" width="282" height="105" fill="#f4f6fa"/>
+<rect x="857" y="263.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M857 221.5h282 M998.0 169v105" stroke="#d9dfea"/>
+<path d="M857 263.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="874.62" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="892.25" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="945.12" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="962.75" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="980.38" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="998.00" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="1050.88" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="1086.12" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="1103.75" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="1121.38" cy="169.00" r="2.6" fill="#254d91"/>
+<circle cx="1139.00" cy="169.00" r="2.6" fill="#254d91"/>
+<path d="M857 169.00H874.62V169.00H892.25V169.00H945.12V169.00H962.75V169.00H980.38V169.00H998.00V169.00H1050.88V169.00H1086.12V169.00H1103.75V169.00H1121.38V169.00H1139.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="857" y="293" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="998.0" y="293" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="1139" y="293" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="998.0" y="318" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 1.000</text>
+<rect x="857" y="356" width="282" height="105" fill="#f4f6fa"/>
+<rect x="857" y="450.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M857 408.5h282 M998.0 356v105" stroke="#d9dfea"/>
+<path d="M857 450.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="874.62" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="892.25" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="909.88" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="927.50" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="945.12" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="962.75" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="980.38" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="998.00" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1015.62" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1033.25" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1050.88" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1068.50" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1086.12" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1103.75" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1121.38" cy="356.00" r="2.6" fill="#254d91"/>
+<circle cx="1139.00" cy="356.00" r="2.6" fill="#254d91"/>
+<path d="M857 356.00H874.62V356.00H892.25V356.00H909.88V356.00H927.50V356.00H945.12V356.00H962.75V356.00H980.38V356.00H998.00V356.00H1015.62V356.00H1033.25V356.00H1050.88V356.00H1068.50V356.00H1086.12V356.00H1103.75V356.00H1121.38V356.00H1139.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="857" y="480" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="998.0" y="480" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="1139" y="480" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="998.0" y="505" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 1.000</text>
+<rect x="857" y="543" width="282" height="105" fill="#f4f6fa"/>
+<rect x="857" y="637.5" width="282" height="10.5" fill="#c5eada"/>
+<path d="M857 595.5h282 M998.0 543v105" stroke="#d9dfea"/>
+<path d="M857 637.5h282" stroke="#287e5d" stroke-dasharray="4 3"/>
+<circle cx="874.62" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="892.25" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="909.88" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="927.50" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="945.12" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="962.75" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="980.38" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="998.00" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1015.62" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1033.25" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1050.88" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1068.50" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1086.12" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1103.75" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1121.38" cy="543.00" r="2.6" fill="#254d91"/>
+<circle cx="1139.00" cy="543.00" r="2.6" fill="#254d91"/>
+<path d="M857 543.00H874.62V543.00H892.25V543.00H909.88V543.00H927.50V543.00H945.12V543.00H962.75V543.00H980.38V543.00H998.00V543.00H1015.62V543.00H1033.25V543.00H1050.88V543.00H1068.50V543.00H1086.12V543.00H1103.75V543.00H1121.38V543.00H1139.00" fill="none" stroke="#254d91" stroke-width="1.6"/>
+<text x="857" y="667" font-size="14" font-weight="400" text-anchor="start" fill="#26354a">0%</text>
+<text x="998.0" y="667" font-size="14" font-weight="400" text-anchor="middle" fill="#26354a">50%</text>
+<text x="1139" y="667" font-size="14" font-weight="400" text-anchor="end" fill="#26354a">100%</text>
+<text x="998.0" y="692" font-size="16" font-weight="700" text-anchor="middle" fill="#26354a">AURC 1.000</text>
+<text x="35" y="737" font-size="16" font-weight="400" text-anchor="start" fill="#26354a">Each collection has equal numbers of answerable and empty questions. Risk is undefined when no answers are returned.</text>
+</svg>

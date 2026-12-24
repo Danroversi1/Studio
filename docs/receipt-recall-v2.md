@@ -26,6 +26,26 @@ Each collection also has one unanswerable question per family. After applying th
 
 The objective gives a point for the right answer and a point for correctly declining an empty question. The word and sentence methods had no correct first choice in calibration. The reranker had one. Its score was 6.452601. One empty question scored at least that high. Accepting the right answer therefore lost at least one correct abstention. The registered tie break favoured fewer false returns. We left the cutoffs unchanged.
 
+## Could a different cutoff rescue the result?
+
+**No cutoff met the proposed 10% error limit while returning even one answer on calibration.** Giving equal weight to correct answers and correct abstentions let a silent policy earn 16/32 in the original study. The [secondary analysis](../benchmarks/receipt-recall-v2.addendum.md) removes that incentive. It asks how many questions each method could answer while keeping at most 10% of its returns wrong. At zero returns the risk is undefined.
+
+The reranker put ten wrong memories and one unsupported answer ahead of its only correct answer. At its lowest observed error rate it returned **one right answer out of twelve**. Ten of those eleven errors occurred on questions with a valid answer. A better detector of empty questions alone would still leave those ten mistakes. The scores here measure how well the texts match. The character needs to know whether a particular memory actually supports the answer.
+
+| Method | Lowest calibration error with answers | Calibration AURC | Original cases AURC | Near misses AURC |
+| --- | ---: | ---: | ---: | ---: |
+| Word overlap | 100% | 1.000 | Partial only | 1.000 |
+| Sentence encoder | 100% | 1.000 | 0.810 | 1.000 |
+| Reranker | 91.7% | 0.968 | 0.975 | 1.000 |
+
+![Risk versus coverage on all three public collections. Every attainable cutoff exceeds 10% risk.](../benchmarks/receipt-recall-v2.risk.svg)
+
+Area under the risk–coverage curve (AURC) averages error rates across coverage levels. Lower is better. Five of the 34 original questions had no word overlap, so that method stops at 29/34 coverage and its partial area is 0.853. Over the same range, dividing area by the range width gives mean risks of 1.000 for word overlap, 0.805 for sentence encoding and 0.976 for reranking. The other two collections reached full coverage for all methods.
+
+[Every cutoff and error count](../benchmarks/receipt-recall-v2.risk.csv) · [Areas, common ranges and calibration decisions](../benchmarks/receipt-recall-v2.risk-summary.csv)
+
+This analysis followed the original public results. No threshold was selected on the original cases or near misses. The experiment gives no estimate of the error rate on Claude’s sealed set or a live rehearsal.
+
 ## What the design got wrong
 
 The [post-hoc audit](../benchmarks/receipt-recall-v2.audit.json) checks the original labels against each rotated position, replays all three comparisons and examines wording. In every family of **each** collection, at least one wrong passage had higher lexical overlap than the correct one. Calibration was especially unbalanced. The relevant passage was longest in 14 cases and tied for longest in two. These were deliberately confusing examples. They cannot estimate typical performance or isolate the effect of wording from meaning.
@@ -66,6 +86,18 @@ Then use the [registered replay commands](../benchmarks/receipt-recall-v2.md#rep
 
 ```sh
 python scripts/recall-v2/audit.py "$assets" | cmp - benchmarks/receipt-recall-v2.audit.json
+```
+
+Reproduce the secondary analysis from the same pinned assets in an empty temporary directory.
+
+```sh
+python scripts/recall-v2/test_risk.py
+out=$(mktemp -d)
+python scripts/recall-v2/risk.py "$assets" "$out"
+python scripts/recall-v2/plot_risk.py "$out" > "$out/receipt-recall-v2.risk.svg"
+for file in "$out"/receipt-recall-v2.risk*; do
+  cmp "$file" "benchmarks/$(basename "$file")" || exit 1
+done
 ```
 
 This draft adds no runtime import, stored rehearsal, training history, character upgrade or live setting.
