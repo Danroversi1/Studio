@@ -31,7 +31,7 @@ test("ten distinct identities can learn from the same incidents without pooling 
   assert.equal(report.length,10);
   for(const row of report) {
     assert.deepEqual(row.questions?.[0],{domain:"evaluation",issued:2,pending:0,resolved:2,
-      paired:2,scored:1,hits:1,weightIdentified:true});
+      paired:2,scored:1,hits:1,brier:(1-.9)**2,allBrier:(.25+(1-.9)**2)/2,trust:.548,weightIdentified:true});
     assert.equal(row.questions?.[1].issued,0);
     assert.equal(row.questions?.[2].issued,0);
   }
@@ -108,8 +108,8 @@ test("the same outcome can reinforce opposite strategies for two observers",()=>
   result.text=JSON.stringify({...JSON.parse(result.text),verdict:"consistent"});
   const alternative=fit(amended);
   assert.equal(alternative.entries[1].forecast.probability,bBefore.entries[1].forecast.probability);
-  assert.equal(alternative.trust,.4);
-  assert.equal(bBefore.trust,.6);
+  assert.equal(alternative.trust,.388);
+  assert.equal(bBefore.trust,.548);
   assert.deepEqual(fit(first),aBefore);
 });
 

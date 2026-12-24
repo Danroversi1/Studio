@@ -2,6 +2,7 @@
 // of these structured receipts does not exist in the live engine. Never infer
 // a resolution from dialogue, generic observations or a director's answer key.
 import {isDeepStrictEqual as same} from "node:util";
+import {forecastTrust} from "../lib/rehearsal/forecast-trust";
 import {checkedSnapshot, observed, type Fact, type Recorded, type Time} from "../lib/rehearsal/story-records";
 
 const outcomes = {
@@ -25,7 +26,7 @@ type Forecast = Attribution & {
 type Resolution = Attribution & {kind:"resolution";forecast:string;verdict:string};
 type Delivery = {id:string;ref:string;occurred:Time;received:Recorded};
 type Closed = Delivery & {adverse:boolean};
-type Call = Delivery & {forecast:Forecast & {probability:number|null;surfaceWeight:number|null};closed?:Closed};
+export type Call = Delivery & {forecast:Forecast & {probability:number|null;surfaceWeight:number|null};closed?:Closed};
 const before = (a:Time,b:Time) => a.day<b.day || (a.day===b.day && a.beat<b.beat);
 const name = (x:unknown) => typeof x==="string" && !!x.trim() && x.trim()===x;
 const probability = (v:unknown) => v===null || (typeof v==="number" && Number.isFinite(v) && v>=0 && v<=1);
@@ -47,12 +48,14 @@ function typed(row:Fact,domain:Domain):Forecast|Resolution {
 
 // Least-squares convex stacking on the saved, forward predictions. The
 // coefficient is unidentified with no disagreements. Never assume 50/50.
-function estimate(calls:Call[]) {
-  let numerator=0,denominator=0,paired=0,hits=0,scored=0;
+export function estimate(calls:Call[]) {
+  let numerator=0,denominator=0,paired=0,hits=0,scored=0,squaredLoss=0;
   for (const {forecast:{surface,structure,probability:p},closed} of calls) {
     if (!closed) continue;
     if (p!==null && p!==.5) {
       scored++;
+      // Score the probability stored at the decision, even after dismissal.
+      squaredLoss+=(p-Number(closed.adverse))**2;
       if ((p>.5)===closed.adverse) hits++;
     }
     if (surface===null || structure===null) continue;
@@ -61,8 +64,10 @@ function estimate(calls:Call[]) {
     denominator+=delta*delta;
     paired++;
   }
+  const resolved=calls.filter(c=>c.closed).length;
+  const allBrier=resolved ? (squaredLoss+.25*(resolved-scored))/resolved : null;
   const surfaceWeight = denominator===0 ? null : Math.min(1,Math.max(0,numerator/denominator));
-  return {paired,surfaceWeight,hits,scored,trust:Math.min(.7,Math.max(.3,(2+hits)/(4+scored)))};
+  return {paired,surfaceWeight,hits,scored,allBrier,...forecastTrust(scored,squaredLoss)};
 }
 
 // checkedSnapshot validates timestamps. Retain microseconds when comparing
@@ -72,7 +77,7 @@ function micros(s:string) {
   return BigInt(Date.parse(s))*1000n+BigInt((fraction+"000000").slice(3,6));
 }
 
-function checkArchive(rows:Fact[],previous?:Recorded) {
+export function checkArchive(rows:Fact[],previous?:Recorded) {
   const ordered=rows.flatMap(f=>{
     if (f.receipts.length!==1 || f.receipts[0].revision<=f.revision)
       throw Error("Missing receipt revision");
@@ -98,6 +103,7 @@ export function witnessLedger(identity:Pin) {
       !Object.hasOwn(outcomes,pin.domain)) throw Error("Invalid rehearsal identity");
   let previous:Recorded|undefined;
   let accepted=new Map<string,Fact>();
+  let bindings=new Map<string,Fact|null>();
   let calls=new Map<string,Call>();
   function advance(input:unknown,cut:Recorded) {
     const scope={...pin,day:cut.day,beat:cut.beat,revision:cut.revision,recordedAt:cut.recordedAt};
@@ -109,7 +115,18 @@ export function witnessLedger(identity:Pin) {
     const seen=observed(snapshot,scope);
     const prefix=format+pin.domain+"/";
     const relevant=snapshot.facts.filter(f=>f.sourceRef.startsWith(prefix));
-    checkArchive(relevant,previous);
+    // Legacy diagnostic inputs may lack observations. If one is present,
+    // bind the mixture to its receipt, even if something arrives between
+    // the observation and the archive write for this forecast.
+    const cuePrefix="cue-v1/observation/";
+    const cues=snapshot.facts.filter(f=>f.sourceRef.startsWith(cuePrefix));
+    checkArchive([...relevant,...cues],previous);
+    const byCall=new Map(cues.map(c=>[c.sourceRef.slice(cuePrefix.length),c]));
+    if(byCall.size!==cues.length) throw Error("Duplicate observation binding");
+    for(const c of cues) c.receipts[0].permissions=[];
+    for(const [id,binding] of bindings) if(!same(binding,byCall.get(id)??null))
+      throw Error("Rewritten observation binding");
+    const origins=new Map(bindings);
     // Sharing permissions may change without changing what was witnessed.
     for(const f of relevant) f.receipts[0].permissions=[];
     const facts=new Map(relevant.map(f=>[f.id,f]));
@@ -136,8 +153,13 @@ export function witnessLedger(identity:Pin) {
         if (families.has(payload.family)) throw Error("Repeated incident family");
         if (before(entry.occurred,entry.received)) throw Error("Forecast must be sealed at decision time");
         families.add(payload.family);
+        const cue=byCall.get(fact.id), at=cue?.receipts[0];
+        if(cue && (!at || cue.source!=="emerged" || at.revision>=fact.revision ||
+            at.day!==receipt.day || at.beat!==receipt.beat)) throw Error("Invalid decision-time observation");
+        origins.set(fact.id,cue??null);
+        const cutoff=at?.revision??fact.revision;
         const eligible=[...next.values()].filter(c=>c.closed &&
-          before(c.closed.received,entry.received) && c.closed.received.revision<fact.revision);
+          before(c.closed.received,entry.received) && c.closed.received.revision<cutoff);
         const {surfaceWeight:w}=estimate(eligible);
         const {surface,structure}=payload;
         const p=w===null || surface===null || structure===null ? null :
@@ -149,7 +171,8 @@ export function witnessLedger(identity:Pin) {
         if (!prior || prior.forecast.family!==payload.family || prior.forecast.subject!==payload.subject ||
             prior.closed ||
             !before(prior.received,entry.received) || prior.received.revision>=receipt.revision ||
-            (pin.domain!=="interview" && !before(prior.received,entry.occurred)))
+            (pin.domain!=="interview" && (prior.received.revision>=fact.revision ||
+              !before(prior.received,entry.occurred))))
           throw Error("Unmatched, simultaneous or duplicate result");
         // An omission can already exist when the reporter asks. A future
         // attendance or retest forecast cannot score an already finished event.
@@ -161,6 +184,7 @@ export function witnessLedger(identity:Pin) {
     // inspect a copy of the audit, never mutate the saved prediction.
     previous={day:scope.day,beat:scope.beat,revision:scope.revision,recordedAt:scope.recordedAt};
     accepted=rows;
+    bindings=origins;
     calls=next;
     const entries=[...calls.values()];
     return {...estimate(entries),entries:structuredClone(entries)};

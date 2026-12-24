@@ -35,7 +35,8 @@ test("a delayed receipt closes a dismissed hunch exactly once, on the witnessed 
   assert.equal(book.advance(silence,silence).scored,0);
   const complete=packet([...silence.facts,{...late,revision:6,receipts:[{...late.receipts[0],revision:9}]}],4,9);
   const after=book.advance(complete,complete);
-  assert.equal(after.trust,.4);
+  assert.equal(after.brier,.8**2);
+  assert.ok(Math.abs(after.trust-.422)<1e-12);
   assert.equal(after.scored,1);
   assert.equal(after.entries[1].closed?.occurred.day,2);
   assert.equal(after.entries[1].closed?.received.day,4);
@@ -137,5 +138,24 @@ test("a second domain is isolated, and claims supplied by a caller cannot become
 });
 test("a forecast of a future cancellation cannot score a prior event delivered late",()=>{
   const s=packet([first,{...late,day:0}],4,4);
+  assert.throws(()=>witnessLedger(who).advance(s,s),/Unmatched/);
+});
+
+test("a backfill between cue and forecast archive cannot choose the mixture",()=>{
+  const cue={...sample("obs",4,3,{words:"If possible"}),sourceRef:"cue-v1/observation/second"};
+  const pastAnswer=sample("answer",2,5,outcome);
+  const call=sample("second",4,7,{...guess,family:"second"});
+  const state=packet([first,cue,pastAnswer,call],4,8);
+  const book=witnessLedger(who);
+  const r=book.advance(state,state);
+  assert.equal(r.surfaceWeight,0);
+  assert.equal(r.entries[1].forecast.surfaceWeight,null);
+  assert.equal(r.entries[1].forecast.probability,null);
+  assert.throws(()=>book.advance(packet([first,pastAnswer,call],4,8),state),/binding/);
+});
+test("a later receipt cannot launder an already archived future cancellation",()=>{
+  const call=sample("f",1,3,guess);
+  const known={...late,revision:1,receipts:[{...late.receipts[0],revision:5}]};
+  const s=packet([call,known],4,5);
   assert.throws(()=>witnessLedger(who).advance(s,s),/Unmatched/);
 });

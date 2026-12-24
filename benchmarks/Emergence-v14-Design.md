@@ -68,7 +68,17 @@ Fit a separate convex mixture for each character and question by minimizing squa
 
 A fixed learned mix can show susceptibility to surface cues. It cannot tell us that Johnny switched strategies in a particular moment. To claim a switch, a later comparison would need a context-dependent mix trained on earlier experiences, evidence that the surface weight actually increased on look-alikes, and improvement over the fixed model on unseen families.
 
-The existing trust score remains a separately reported diagnostic. Its prior and caps are design choices. A resolved, dismissed signal counts. A silent forecast cannot teach trust. Neither stress effect enters the calculation. The channel mixture and the character’s feeling of certainty are separate quantities.
+Trust is a separate diagnostic. On each witnessed answer, score the original mixture probability with squared error. Trust starts at 0.50 and moves by the sum of (0.25 minus squared error) divided by (4 plus the number of resolved, directional forecasts). Bound trust between 0.30 and 0.70. The four neutral observations, reference probability of 0.50 and caps are design choices. The Brier score itself stays unclipped. A dismissed signal still counts once its answer arrives. Silence or a 50/50 tie contributes 0.25 only to the all-resolved Brier score. Missing answers stay out of both scores. Hit counts remain separate. This diagnostic never changes the probability being scored or forces an action.
+
+## Review revision · December 24
+
+The registered v13 files remain byte-for-byte fixed for replay. Their authored tags, hit-count trust and pressure defaults are confined to the archived experiment by an import test. New offline forecasts use `forecastAtReceipt` in `scripts/observed-forecast.ts`. No stress argument, multiplier or threshold enters that path. These tests establish software behavior only.
+
+The proposed writer reserves a forecast ID and binds one observation to it with `cue-v1/observation/<forecast-id>`. The private observation fixes the domain, subject, incident family and words. At that exact receipt, `scripts/observed-cues.ts` extracts literal features with versioned rules. Examples include a ratio, a clock time and a modal verb. A pause mark is just punctuation. None of these establishes intent or truth.
+
+Separately witnessed links may identify a dependency shared by two distinct trials, accounts or options in the same incident. Examples include two replays from one reconstruction, two accounts citing the same source, and two plans contingent on the same obligation. These are proposed representations. Distinct identifiers, absent links or unobserved records leave independence unknown. A shared axis alone cannot establish that two situations have the same cause.
+
+Both channels use Jaccard overlap over their own features and one pseudo-observation per outcome. Each prior family can contribute once. No overlap means no estimate. A prior answer must precede the new observation in story time and archive order. The reader replays earlier forecasts at their own cuts and rejects any inconsistent inputs or probabilities. The raw receipt ledger alone verifies attribution and timing, without guaranteeing authentic feature extraction. Use the observation replay for a study. An independent check must still establish that the original writer could not see outcomes while constructing the words or links. No real receipt writer is connected.
 
 ## Secondary test of familiarity, only where an independent check was possible
 
@@ -110,7 +120,7 @@ The read-only castLearningAudit counts unresolved, observed and scored predictio
 
 The local offline prototype in scripts/witnessed-hunches.ts reads a proposed structured receipt format from private Story Time snapshots. It fits the mixture from earlier observed answers, freezes the resulting prediction, settles each family once and updates trust. Its synthetic tests are interface checks. No real channel probabilities, rehearsal outcomes or holdout scores were produced. The unchanged v13 branch is the review baseline.
 
-Still needed before registration and execution are a validated snapshot and parent-chain adapter, a producer for the channel features, a writer for typed private receipts, verified inputs to the check classifier, a blinded family inventory, and a frozen analysis plan. Existing generic Story Time observations cannot supply those labels. No integration, schedule change, deployment or GitHub push is part of this draft.
+Still needed before registration and execution are a validated snapshot and parent-chain adapter, validation of the candidate features against blind inputs, a trusted writer for typed private receipts, verified inputs to the check classifier, a blinded family inventory, and a frozen analysis plan. Existing generic Story Time observations cannot supply those labels. This review changes no live schedule or deployed behavior.
 
 ## Research context
 

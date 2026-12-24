@@ -28,10 +28,10 @@ export function castLearningAudit(cut:Expected,inputs:readonly Snapshot[]) {
     if (!view) return {reader,inputs:"missing" as const,questions:null};
     const questions=domains.map(domain=>{
       const ledger=witnessLedger({project:cut.project,branch:cut.branch,reader,domain});
-      const {entries,paired,scored,hits,surfaceWeight}=ledger.advance(view,cut);
+      const {entries,paired,scored,hits,brier,allBrier,trust,surfaceWeight}=ledger.advance(view,cut);
       const resolved=entries.filter(call=>call.closed!==undefined).length;
       return {domain,issued:entries.length,pending:entries.length-resolved,resolved,
-        paired,scored,hits,weightIdentified:surfaceWeight!==null};
+        paired,scored,hits,brier,allBrier,trust,weightIdentified:surfaceWeight!==null};
     });
     return {reader,inputs:"received" as const,questions};
   });
