@@ -19,6 +19,12 @@ Marie can wait longer after Johnny cancels. We still cannot show that she unders
 
 Read **4·L** as level 4 with evidence L. Click the cell for its source or gap. The three tables divide one roster for readability. Scores above 4 require the earlier gates as well. All links to code and results pin the versions reviewed.
 
+### Scope for Dan to decide
+
+Keep every score visible. The proposed full set covers Johnny, Marie, Ilya, the Newscaster, Jacques and Armand. Another option is to include all ten people with tracked reactions or the entire cast. For everyone outside the selected group, start with perception, emotion and knowledge integrity. A stronger role can add further targets. Dan has yet to select a group.
+
+Until then, all 204 cells remain in scope. After a decision, report targets met out of targets assigned for each group alongside the full distribution. Never convert an unassigned row to a pass or a 10.
+
 ## Cast by capability
 
 ### Tested in named scenarios
@@ -82,6 +88,8 @@ A read-only cast check on 24 December counted all active Emergence characters, i
 - **T** · Ten characters have temperament settings and an effective [reaction rule](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/docs/emotional-dynamics.md). These are authored. [Mood arithmetic](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/mood.test.ts) alone cannot establish how a person appraises an unfamiliar event.
 - **A** · A confirmed [profile field](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/lib/characters/fields.ts) exists for the row in question. Check pressure cues for emotion, relationships for a tie, or knowledge, misbelief and concealment for information boundaries. A profile does not establish an enacted response. These presence checks require Studio access. The [profile](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/character-integrity.test.ts), [feed](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/bubbles.test.ts) and [reaction](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/dynamics.test.ts) tests explain the underlying mechanisms. Their generic examples confer no higher score.
 
+**Johnny’s appraisal stays at 2.** In the [personal consequence test](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/rehearsal-after-effects.test.ts#L279-L315) the judge receives the observer’s dated stress and happiness. The [scheduled encounter input](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/lib/rehearsal/encounter-readings.ts#L59-L68) supplies stress and outlook. The [headline comparison](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/lib/rehearsal/judge-batches.ts#L29-L44) contains no mood field. These are three different paths. For 4, hold a named Johnny observation, partner, memory and choices fixed. Vary only his own emotional state and test the interpretation he returns. A shift in attention could be credible even if his technical judgement holds. Preserve a null result.
+
 ### Memory and belief
 
 - **M** · [Exact context matches](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/situation-memory.test.ts) and [literal cues](https://github.com/Danroversi1/Studio/blob/8314191b350bf503168e26a2369234df284c201f/tests/unit/observed-cues.test.ts) leave semantic recall untested. Give each observer a paraphrase and a misleading word match. Require retrieval of the relevant witnessed episode.
@@ -98,6 +106,8 @@ A read-only cast check on 24 December counted all active Emergence characters, i
 - **R, I, C** · The two relationships generate different exchanges. Ilya’s v2 switch broke a tie. This tests a consequence changing a choice but fails the strict gate. In [v7](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/docs/emergence-initiative.md) Marie initiated four returns and Ilya two. In v11 Johnny called first when work ended early. His lesson arrived after the call. Only initiative gets credit for that call.
 - **E, L** · Marie heard the cancellation. Johnny did not see her private hesitation. The booking moved, was cancelled and a later evening was kept. [Paired replays](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/tests/unit/cancellation-benchmark.test.ts) distinguish Marie waiting 14 versus 7 days from Johnny protecting time after she asked again. Removing the lesson reversed each decision. The cost of reopening plans was authored. The strict tactic test scored 0/8.
 
+**Perception footnote · P and B.** P is offline field selection in v12b. B tests a synthetic feed. Scheduled headline selection still uses [hand-written matching](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/lib/rehearsal/sources.ts#L173-L205), including a [narrow monitored-model rule](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/lib/rehearsal/report-leads.ts#L18-L45). In one [frozen replay](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/docs/intelligence-scope.md#L48-L52), 447 reader–headline pairs yielded one lead before the revision and five afterwards, plus a separate verification question. Those counts measure coverage. The known examples cannot establish accuracy on unseen reports. **Proposed gate for this row** — no 8 until a model-based matcher replaces the rules as the live selector behind a switch, beats the frozen baseline on independently labelled unseen reports under a registered criterion, and passes the seed requirement. Keep the rules as a comparison.
+
 ### Coverage gaps
 
 **G** · No attributable example for this cell in the reviewed opening, experiments or roster indicators. Use the row to check what is missing.
@@ -109,13 +119,13 @@ A read-only cast check on 24 December counted all active Emergence characters, i
 
 [Ten synthetic identities](https://github.com/Danroversi1/Studio/blob/8314191b350bf503168e26a2369234df284c201f/tests/unit/cast-learning-audit.test.ts) prove isolation only. They cannot fill ten cast columns.
 
-**Why 4 stops here.** The cancellation replays are the closest evidence for 6. They isolate decisions in timing variants of one benchmark opening. For level 6 we still need a [verified chain of rehearsals](https://github.com/Danroversi1/Studio/blob/8314191b350bf503168e26a2369234df284c201f/benchmarks/Emergence-v14-Design.md) starting from a named canon snapshot and a trusted record of what each character actually received. Repeated seeds cannot supply missing experiences.
+**Marie’s path from 4 to 6.** The [v10 delay](https://github.com/Danroversi1/Studio/blob/b0f75f751f46e3158aca10f436605241f311b4db/docs/emergence-cancellations.md#what-each-person-saw) meets the ablation half. After receiving the cancellation she waited 14 days instead of 7. Suppressing reluctance at the decision or withholding that lesson restored the earlier call. **Only the history requirement remains for this effect.** Reproduce the comparison on a [verified rehearsal branch from a named canon snapshot](https://github.com/Danroversi1/Studio/blob/8314191b350bf503168e26a2369234df284c201f/benchmarks/Emergence-v14-Design.md), with a record of when Marie received the cancellation. Her later choice of words came from a tie. The timing result cannot establish a unique tactic or her motive.
 
 ## First challenges for review
 
-1. **Memory across all 17.** Start with the paraphrase test above. Add another character’s memory and a later observation as decoys. Record retrieval errors and abstentions separately.
+1. **Memory across all 17.** Filter by observer, branch, receipt time and archive cutoff before ranking. Compare a lexical baseline, a pinned local embedding model and the same model with receipt age and importance at receipt. Include a misleading word match, another reader’s fact, a later receipt and a case with no answer. Report recall at k, precision, abstention and leakage separately. Any ineligible retrieval fails the run.
 2. **Intelligence agent and director.** Give only the agent a qualification. Vary whether the director receives it. Score each person’s knowledge and the exact words of the qualification that survive the handoff.
-3. **Marie and Johnny.** Keep the cancellation fixed. Change only whether Marie witnessed the competing obligation. Record her belief, her next move and whether removing that observation changes either.
+3. **Marie and Johnny.** Keep the cancellation fixed. Vary whether Marie received evidence that Johnny knew about the competing obligation when he made the promise. Ask what she believes he knew then. Withhold that receipt, replay and compare her belief and next move. Knowing the obligation existed alone cannot tell Marie when he knew.
 
 These are proposed tests. To raise a cell, attach the actor, branch, story time, evidence link, comparator, distinct cases and result. For level 6 include both replays and the receipt that made the lesson available. For 8 and 10 add the registration, seed outcomes, held-out cases and director verdict as applicable.
 
