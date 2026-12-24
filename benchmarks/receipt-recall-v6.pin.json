@@ -1,0 +1,16 @@
+{
+  "answers": "d79c61ca41b715b2e3a917391da3d78c0459d3786e89552d2a216937d412b809",
+  "files": {
+    "benchmarks/receipt-recall-v2.addendum.md": "e4ab24aba547cd2778acba30d60c9160fa9d79f25bb1761e8bffb09d96aeff04",
+    "benchmarks/receipt-recall-v6.md": "3f16f0a59c7193ca5987bb43a276fcbe4f670de0b99ec0b4988ca64397206af1",
+    "benchmarks/receipt-recall-v6.templates.json": "aa0497192b08da24158903a4173b5d6bd787e212eadfa9a5258cd8912d8afd3c",
+    "scripts/recall-v6/belief.py": "f90c1a7f35cff02238c166f140d68f45191d54ae81d14cee19ee91bfa0e8d4fd",
+    "scripts/recall-v6/fixture.py": "4060be4e0a6cd04f2bf29e099f2b12927b382bfcd9492d5e407280141eb07f75",
+    "scripts/recall-v6/memory.py": "5f45852e7cd4df29b20ade936fcecebff877fdd73db827e0dbbc54f01a728089",
+    "scripts/recall-v6/observe.ts": "5411774143cb45160131248b55896ff8b9cb27f4431acd3b23db6c6552a94542",
+    "scripts/recall-v6/run_study.py": "d30efb7aa3d15e6c145ea705ee6463e72701b0da00941bc3a1439699caa165b3",
+    "scripts/recall-v6/test_belief.py": "d43f517a8ec36232c96e10442768c4cc7fa85cf4369f0e82df8cb8008ed1b06a",
+    "scripts/recall-v6/test_memory.py": "e2a066765b2876f21410339208d978ff862c6ee88f817283403b8e9fb7031633"
+  },
+  "inputs": "39ff0c10739963ab8718c731369c3f8e4ef5b20307922650afa760c3d1305e11"
+}

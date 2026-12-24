@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two accounts of one event · Studio</title>
+<style>
+:root{--ink:#162e31;--paper:#f5f4ee;--line:#cbd3cb;--green:#006f5a;--rust:#a83b1d;--muted:#516264}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#10393b;color:#f9f8ed;padding:24px 0 32px}
+main,header>div,footer{width:min(1140px,93vw);margin:auto}
+.key,small,dt{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.105em}
+.key{color:#a0e3ca;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(36px,5.4vw,62px);margin:22px 0 8px}h2{font-size:clamp(26px,3.2vw,38px)}
+p{margin:8px 0 0}header p{max-width:750px;color:#d2e5df}section{margin:26px 0}
+button,select{font:inherit;background:white;border-radius:6px;border:1px solid #a3b6b4;color:var(--ink);cursor:pointer;min-height:42px;padding:8px 12px;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#effaf3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #239cbe;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+fieldset{padding:0;border:0;margin:0;min-width:0}label{display:block;font-size:14px;color:var(--muted)}label select{display:block;margin-top:4px;width:100%;font-size:15px}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#stats div{background:white;padding:17px 15px}#stats strong{display:block;font-size:27px;letter-spacing:-.03em;line-height:1.5;font-weight:550}#stats span{font-size:13px;color:var(--muted)}
+.no{color:var(--rust)}.yes{color:var(--green)}.muted,footer,.identity{color:var(--muted);font-size:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0}
+.bar>span{display:flex;gap:7px;align-items:center}.tools{display:grid;grid-template-columns:1fr 1.3fr .85fr;gap:10px}
+#case{border-radius:10px;border:1px solid var(--line);background:white;padding:clamp(14px,2.6vw,32px);margin:14px 0}
+.identity{overflow-wrap:anywhere;margin:0 0 8px}.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0}
+.story>article{border-radius:7px;padding:16px;background:#edf4f0}.story article+article{background:#f6f1e8}
+article p{font:22px/1.3 Georgia,serif;min-height:2.6em;margin:6px 0 14px}
+article footer{width:auto;font-size:13px;overflow-wrap:anywhere}.note{padding:12px 15px;background:#f1f0ec;border-left:3px solid var(--green);margin:12px 0}.note.bad{border-color:var(--rust)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #e1e5df;vertical-align:top}th{color:var(--muted);font-weight:500}td:nth-last-child(-n+2){text-align:center;font-variant-numeric:tabular-nums}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}summary:hover{color:var(--green)}
+#belief{background:#e4eee9;padding:24px;border-radius:9px;display:grid;grid-template-columns:1.15fr 1fr;gap:28px}#belief h2{margin:5px 0 10px}
+#demoResult strong{font-size:20px}#demoResult{margin-top:16px}footer.end{padding:0 0 36px}button#next{background:var(--ink);color:white}
+@media(max-width:800px){#stats{grid-template-columns:repeat(3,1fr)}#stats div:last-child{grid-column:span 2}.tools{grid-template-columns:1fr 1fr}.tools label:nth-child(2){grid-row:2;grid-column:span 2}.story,#belief{grid-template-columns:1fr;gap:10px}article p{min-height:0}#belief{padding:16px}#stats strong{font-size:23px}}
+@media(max-width:500px){#stats{grid-template-columns:repeat(2,1fr)}#stats div{padding:10px}td,th{padding:6px 3px;font-size:12px;overflow-wrap:anywhere}table{table-layout:fixed}td:nth-child(1),th:nth-child(1){width:49%}td:last-child,th:last-child{width:14%}#case{padding:12px}.bar{gap:8px}#at{font-size:14px}.identity{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="key"><span>Studio &nbsp; / &nbsp; Memory study 06</span><span>Offline &nbsp; · &nbsp; 24 Dec 2026</span></div>
+<h1>Two accounts of one event</h1>
+<p>Does the reader remember both accounts? Are they even about the same thing? Explore 384 fictional disputes and 384 controls. Each control contains a disagreement about a nearby event.</p>
+</div></header>
+<main>
+<section>
+<div id="stats"></div>
+<p class="muted" id="status"></p>
+</section>
+<section>
+<h2>Inspect a memory</h2>
+<p class="muted">Rankings are hints. The reference labels show which statements address the question. They do not say which statement is true.</p>
+<fieldset class="tools" style="margin-top:18px">
+<label>Ranking method<select id="arm"><option value="0">With event context</option><option value="1">Plain ranking</option></select></label>
+<label>Result<select id="filter"></select></label>
+<label>Nearby event differs by<select id="axis"><option value="">Any detail</option><option value="actor">Person</option><option value="object">Object</option><option value="day">Day</option></select></label>
+</fieldset>
+<div class="bar">
+<span><button id="prev" aria-label="Previous case">←</button><span id="at" aria-live="polite"></span><button id="next">Next →</button></span>
+<label><input id="labels" type="checkbox" checked> Show reference labels</label>
+</div>
+<div id="case" aria-live="polite"></div>
+<p class="muted">A source code identifies a statement. Its first date records when someone made the report. The second records when the reader learned it. The weekday inside the report belongs to the event in question.</p>
+</section>
+<section id="belief">
+<div><small>Separate illustration · Assumed trust</small><h2>Whom would you believe?</h2>
+<p>A says the gate opened. B says it stayed shut. The same reader heard both. Change only their assumptions about the sources and inspect how their belief changes.</p>
+<p class="muted">An even prior, no personal commitment and no hunch. These are scripted examples of the update rule, independent of the study above.</p></div>
+<div><label>Source assumptions<select id="trust"><option>A at 80%, B at 75%</option><option>A at 75%, B at 80%</option><option>Both at 80%</option><option>Both used the same source</option><option>Unknown origin for B</option></select></label>
+<div id="demoResult" aria-live="polite"></div></div>
+</section>
+</main>
+<footer class="end">All material is synthetic. The 768 variations share 32 templates and 64 questions. Character behaviour has yet to be validated against independent decisions. No private cases are included.</footer>
+<script>
+const data=/*OFFLINE_DATA*/;
+const $=id=>document.getElementById(id);
+const titles={false:"False link in a control",wrong:"Wrong link in a dispute",miss:"Dispute below cutoff",hit:"Correct link in a dispute",quiet:"Control below cutoff",all:"All cases"};
+const kinds={dispute:"Both accounts present",support:"Support only",denial:"Denial only",empty:"Neither account"};
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pct=x=>(100*x).toFixed(1)+'%';
+let cases=[],cursor=0;
+const arm=()=>Number($('arm').value);
+const id=()=>cases[cursor]?.[0];
+function stats(){
+  const m=data.arms[arm()];
+  $('stats').innerHTML=[['support@1','Support first',.8],['denial@1','Denial first',.8],['both@3','Both by rank 3',.9],['truePair0.5','Exact links',.8],['falsePair0.5','False links',.1]].map(([k,t,target])=>{
+    const {hits,n,rate}=m[k],limit=k.startsWith('false'),pass=limit?rate<=target:rate>=target;
+    return '<div><small>'+t+'</small><strong class="'+(pass?'yes':'no')+'">'+hits+' / '+n+'</strong><span>'+pct(rate)+' · '+(limit?'≤ ':'≥ ')+Math.round(100*target)+'% goal</span></div>';
+  }).join('');
+  $('status').textContent=(arm()?'Comparison with the event checks removed.':data.passed?'All registered targets met.':'The primary run missed both link targets.')+' No visibility errors. Totals cover all 768 cases. The filters below change only the case view.';
+}
+function reset(keep=false){
+  const prior=id(),method=arm(),axis=$('axis').value;
+  const eligible=data.cases.filter(x=>!axis||x[4]===axis);
+  const old=$('filter').value||'false';
+  let pick=old;
+  if(keep&&prior&&old!=='all')pick=eligible.find(x=>x[0]===prior)?.[6][method][0]||old;
+  $('filter').replaceChildren(...Object.entries(titles).map(([k,t])=>{
+    const n=eligible.filter(x=>k==='all'||x[6][method][0]===k).length;
+    const opt=new Option(t+' ('+n+')',k);opt.disabled=n===0;
+    if(k===pick&&!n)pick='all';
+    return opt;
+  }));
+  $('filter').value=pick;
+  cases=eligible.filter(x=>pick==='all'||x[6][method][0]===pick);
+  cursor=keep?Math.max(0,cases.findIndex(x=>x[0]===prior)):0;
+  stats();render();
+}
+function render(){
+  $('prev').disabled=cursor===0;
+  $('next').disabled=cursor===cases.length-1;
+  $('at').textContent=(cursor+1)+' of '+cases.length;
+  const [uid,q,words,kind,axis,labels,views]=cases[cursor];
+  const [category,ranks,a,b,sim,cue]=views[arm()],show=$('labels').checked;
+  const correct=category==='hit'||category==='quiet';
+  const gold=i=>labels[i]||'Other';
+  const report=(i,s)=>'<article><small>'+s+' candidate · S'+(i+1)+'</small><p>'+esc(words[i])+'</p><footer>Made day '+(i+1)+', beat 1 · Learned day '+(i+2)+', beat 2</footer></article>';
+  const rank=(i,side)=>ranks[side].includes(i)?ranks[side].indexOf(i)+1:'—';
+  const note=show?'<div class="note '+(correct?'':'bad')+'"><strong>'+titles[category]+'.</strong> '+kinds[kind]+'. The nearby disagreement changes the '+({actor:'person',object:'object',day:'day'})[axis]+'.</div>':'';
+  const grid=words.map((w,i)=>'<tr><td>S'+(i+1)+' · '+esc(w)+'</td>'+(show?'<td>'+gold(i)+'</td>':'')+'<td>'+rank(i,0)+'</td><td>'+rank(i,1)+'</td></tr>').join('');
+  $('case').innerHTML='<div class="identity">Observer · Branch v6/'+uid+' · As of day 8, beat 2</div><h2>'+esc(q)+'</h2><div class="story">'+report(a,'Support')+report(b,'Denial')+'</div>'+
+    '<p><b>Strongest link '+cue.toFixed(3)+'</b> · Same-event score '+sim.toFixed(3)+' · '+(cue>=.5?'At or above':'Below')+' the 0.50 cutoff</p>'+note+
+    '<p class="muted">Only the strongest pair is shown above. A score is a ranking signal. It is not the probability that a statement is true.</p>'+
+    '<details open><summary>All five visible reports and ranks</summary><table><thead><tr><th>Report</th>'+(show?'<th>Reference</th>':'')+'<th>Support</th><th>Denial</th></tr></thead><tbody>'+grid+'</tbody></table>'+
+    '<p class="muted">A dash means outside the top three. The same report may rank on both lists. A pair always uses two distinct reports.</p></details>'+
+    '<details><summary>Source references and clocks</summary><p class="muted">Experimental assumptions · Project test · Revision 16 · Reader observer</p>'+
+    words.map((w,i)=>'<p class="identity">S'+(i+1)+' · statement/'+uid+'/'+i+' · Made day '+(i+1)+' beat 1 · Learned day '+(i+2)+' beat 2</p>').join('')+'</details>';
+}
+function demo(){
+  const x=data.demo[$('trust').selectedIndex];
+  const title=x.decision==='support'?'Leans toward A':x.decision==='denial'?'Leans toward B':'Withholds judgment';
+  const why={balanced_odds:'The independent sources carry equal weight.',conflicting_dependent_accounts:'The conflicting reports share an origin. Counting them as separate witnesses would be misleading.',unknown_lineage:'The reader cannot establish whether these accounts are independent.',posterior_above_half:'The reader gives slightly more weight to A.',posterior_below_half:'The reader gives slightly more weight to B.'};
+  $('demoResult').innerHTML='<strong>'+title+'</strong><p>'+why[x.reason]+'</p><p>'+(x.posterior===null?'No probability assigned.':'Reader’s belief that the gate opened is '+pct(x.posterior)+'.')+'</p>';
+}
+$('arm').onchange=()=>reset(true);
+$('axis').onchange=$('filter').onchange=()=>reset();
+$('prev').onclick=()=>{if(cursor>0){cursor--;render()}};
+$('next').onclick=()=>{if(cursor+1<cases.length){cursor++;render()}};
+$('labels').onchange=render;
+$('trust').onchange=demo;
+reset();demo();
+</script>
+</body>
+</html>
