@@ -1,0 +1,2515 @@
+{
+  "bothPass": false,
+  "challenge": {
+    "disputeBrierDelta": {
+      "central95": [
+        0.00047508849131145786,
+        0.001935863325919306
+      ],
+      "mean": 0.0011550504080632257
+    },
+    "metrics": {
+      "frozenV4": {
+        "answered": 0,
+        "coverage": 0.0,
+        "disputes": 5,
+        "errors": [],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0
+          ]
+        ],
+        "missedDisputes": [
+          "q3_1",
+          "q7_1",
+          "q12_1",
+          "q17_0",
+          "q19_1"
+        ],
+        "risk": null,
+        "totalCost": 35
+      },
+      "paired": {
+        "answered": 22,
+        "coverage": 0.458333,
+        "disputeBrier": 0.04691586814412247,
+        "disputes": 5,
+        "errors": [
+          "q5_0",
+          "q10_0",
+          "q11_0"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            16,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            12,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            7,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ]
+        ],
+        "maxima": {
+          "denial": 0.7750856931579372,
+          "disputed": 0.5399932430941006,
+          "support": 0.8815850351835981
+        },
+        "meanLogLoss": 0.6603242590709283,
+        "missedDisputes": [
+          "q3_1",
+          "q7_1",
+          "q17_0",
+          "q19_1"
+        ],
+        "risk": 0.136364,
+        "totalCost": 29,
+        "underV4Costs": {
+          "answered": 5,
+          "coverage": 0.104167,
+          "disputes": 5,
+          "errors": [
+            "q5_1"
+          ],
+          "falseDisputes": [
+            "q5_1"
+          ],
+          "matrix": [
+            [
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              1
+            ],
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              4
+            ]
+          ],
+          "missedDisputes": [
+            "q3_1"
+          ],
+          "risk": 0.2,
+          "totalCost": 28
+        }
+      },
+      "priorOnly": {
+        "answered": 23,
+        "coverage": 0.479167,
+        "disputeBrier": 0.04576081773605925,
+        "disputes": 5,
+        "errors": [
+          "q5_0",
+          "q10_0",
+          "q11_0"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            16,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            13,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            7,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ]
+        ],
+        "maxima": {
+          "denial": 0.772846097872232,
+          "disputed": 0.5508492725818197,
+          "support": 0.8820491591099352
+        },
+        "meanLogLoss": 0.6574470695187523,
+        "missedDisputes": [
+          "q3_1",
+          "q7_1",
+          "q17_0",
+          "q19_1"
+        ],
+        "risk": 0.130435,
+        "totalCost": 28,
+        "underV4Costs": {
+          "answered": 5,
+          "coverage": 0.104167,
+          "disputes": 5,
+          "errors": [
+            "q5_1"
+          ],
+          "falseDisputes": [
+            "q5_1"
+          ],
+          "matrix": [
+            [
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              1
+            ],
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              4
+            ]
+          ],
+          "missedDisputes": [
+            "q3_1"
+          ],
+          "risk": 0.2,
+          "totalCost": 28
+        }
+      },
+      "product": {
+        "answered": 23,
+        "coverage": 0.479167,
+        "disputeBrier": 0.04507783667937087,
+        "disputes": 5,
+        "errors": [
+          "q5_0",
+          "q10_0",
+          "q11_0"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            16,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            13,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            7,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ]
+        ],
+        "maxima": {
+          "denial": 0.7678615187798147,
+          "disputed": 0.569915182490572,
+          "support": 0.8829392179632147
+        },
+        "meanLogLoss": 0.656244970618766,
+        "missedDisputes": [
+          "q3_1",
+          "q7_1",
+          "q17_0",
+          "q19_1"
+        ],
+        "risk": 0.130435,
+        "totalCost": 28,
+        "underV4Costs": {
+          "answered": 5,
+          "coverage": 0.104167,
+          "disputes": 5,
+          "errors": [
+            "q5_1"
+          ],
+          "falseDisputes": [
+            "q5_1"
+          ],
+          "matrix": [
+            [
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              1
+            ],
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              4
+            ]
+          ],
+          "missedDisputes": [
+            "q3_1"
+          ],
+          "risk": 0.2,
+          "totalCost": 28
+        }
+      },
+      "rawPair": {
+        "answered": 21,
+        "coverage": 0.4375,
+        "disputeBrier": 0.05057274263845257,
+        "disputes": 5,
+        "errors": [
+          "q5_0",
+          "q10_0",
+          "q11_0"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            16,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            12,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            7,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0
+          ]
+        ],
+        "maxima": {
+          "denial": 0.777765987016659,
+          "disputed": 0.5111770105521977,
+          "support": 0.8805754442970826
+        },
+        "meanLogLoss": 0.6681839604701421,
+        "missedDisputes": [
+          "q3_1",
+          "q7_1",
+          "q12_1",
+          "q17_0",
+          "q19_1"
+        ],
+        "risk": 0.142857,
+        "totalCost": 31,
+        "underV4Costs": {
+          "answered": 4,
+          "coverage": 0.083333,
+          "disputes": 5,
+          "errors": [
+            "q5_1"
+          ],
+          "falseDisputes": [
+            "q5_1"
+          ],
+          "matrix": [
+            [
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              1
+            ],
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              3
+            ]
+          ],
+          "missedDisputes": [
+            "q3_1",
+            "q19_1"
+          ],
+          "risk": 0.25,
+          "totalCost": 30
+        }
+      }
+    },
+    "oracles": {
+      "trueState": {
+        "answered": 30,
+        "coverage": 0.625,
+        "disputes": 5,
+        "errors": [
+          "q11_0"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "missedDisputes": [],
+        "risk": 0.033333,
+        "totalCost": 5
+      },
+      "trueStateAndReferences": {
+        "answered": 30,
+        "coverage": 0.625,
+        "disputes": 5,
+        "errors": [],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "missedDisputes": [],
+        "risk": 0.0,
+        "totalCost": 0
+      },
+      "trueStateWithPairFallback": {
+        "answered": 30,
+        "coverage": 0.625,
+        "disputes": 5,
+        "errors": [
+          "q11_0"
+        ],
+        "falseDisputes": [],
+        "matrix": [
+          [
+            18,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "missedDisputes": [],
+        "risk": 0.033333,
+        "totalCost": 5
+      }
+    },
+    "passes": false,
+    "traces": {
+      "q0_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.7991706532861466,
+          0.18953135767046095
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q0_0",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q0_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.26298673,
+          0.72251497,
+          0.00376637,
+          0.01073192
+        ]
+      },
+      "q0_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m4",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.8928100218208553,
+          0.8168177105927198
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q0_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q0_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.9157784,
+          0.05828202,
+          0.02455157,
+          0.00138802
+        ]
+      },
+      "q10_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.9280541935747803,
+          0.9060322181228238
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q10_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q10_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.29904503,
+          0.01847159,
+          0.64832226,
+          0.03416111
+        ]
+      },
+      "q10_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.9280541935747803,
+          0.9060322181228238
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q10_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q10_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.57476234,
+          0.07532413,
+          0.31472869,
+          0.03518484
+        ]
+      },
+      "q11_0": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.863185291585539,
+          0.863914637183376
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m1"
+          },
+          "observer": "observer",
+          "query_id": "q11_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m1"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q11_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.32481047,
+          0.02148769,
+          0.61409565,
+          0.0396062
+        ]
+      },
+      "q11_1": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.863914637183376,
+          0.863185291585539
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m1"
+          },
+          "observer": "observer",
+          "query_id": "q11_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m1"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q11_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.27354719,
+          0.66984144,
+          0.01671282,
+          0.03989854
+        ]
+      },
+      "q12_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.5519533077401352,
+          0.8093034038695238
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m0"
+          },
+          "observer": "observer",
+          "query_id": "q12_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m0"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q12_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.35809515,
+          0.01422705,
+          0.6048386,
+          0.0228392
+        ]
+      },
+      "q12_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.9146162059001877,
+          0.9147259717975535
+        ],
+        "perception": {
+          "disputedSeen": true,
+          "evidence": {
+            "denial": "m1",
+            "support": "m3"
+          },
+          "observer": "observer",
+          "query_id": "q12_1",
+          "state": "disputed"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": true,
+          "evidence": {
+            "denial": "m1",
+            "support": "m3"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q12_1",
+          "reason": "missing_trust",
+          "side": "defer",
+          "state": "disputed"
+        },
+        "posterior": [
+          0.05289512,
+          0.29167992,
+          0.11543171,
+          0.53999324
+        ]
+      },
+      "q13_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.816904705334687,
+          0.1722815569729452
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q13_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q13_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.66536531,
+          0.0384477,
+          0.27934291,
+          0.01684408
+        ]
+      },
+      "q13_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.8649968639867625,
+          0.8208688115070353
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m3"
+          },
+          "observer": "observer",
+          "query_id": "q13_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m3"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q13_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.115547,
+          0.821125,
+          0.00867062,
+          0.05465739
+        ]
+      },
+      "q14_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.17570318877818214,
+          0.8614339276161521
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q14_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q14_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.46750917,
+          0.05399089,
+          0.42709434,
+          0.0514056
+        ]
+      },
+      "q14_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.9488219033610629,
+          0.9106908254665604
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q14_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q14_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.50215883,
+          0.04485677,
+          0.42099816,
+          0.03198624
+        ]
+      },
+      "q15_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.7807197106720598,
+          0.8511427354454961
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q15_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q15_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.79987959,
+          0.05503224,
+          0.1366379,
+          0.00845027
+        ]
+      },
+      "q15_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.044096822405307906,
+          0.1339878348319331
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m4"
+          },
+          "observer": "observer",
+          "query_id": "q15_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m4"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q15_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.16116804,
+          0.74642481,
+          0.01483011,
+          0.07757704
+        ]
+      },
+      "q16_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.8730581092071852,
+          0.9090395057331389
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q16_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q16_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.52603735,
+          0.021364,
+          0.43718128,
+          0.01541737
+        ]
+      },
+      "q16_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.8730581092071852,
+          0.9090395057331389
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q16_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q16_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.63533153,
+          0.01395003,
+          0.34415677,
+          0.00656166
+        ]
+      },
+      "q17_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.9255934030504915,
+          0.8353584856858972
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q17_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q17_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.07278656,
+          0.31699413,
+          0.12601095,
+          0.48420836
+        ]
+      },
+      "q17_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.5920617235464785,
+          0.9311739453076
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m3"
+          },
+          "observer": "observer",
+          "query_id": "q17_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m3"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q17_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.16622442,
+          0.67791137,
+          0.03218388,
+          0.12368033
+        ]
+      },
+      "q18_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.8497040050173424,
+          0.854615152949887
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q18_0",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q18_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.27347433,
+          0.70832267,
+          0.00556272,
+          0.01264028
+        ]
+      },
+      "q18_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.8810107293051984,
+          0.9047966709618386
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q18_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q18_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.39124168,
+          0.05354911,
+          0.49643714,
+          0.05877207
+        ]
+      },
+      "q19_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.9448888420230469,
+          0.9318620606675831
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q19_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q19_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.09139554,
+          0.42199418,
+          0.09998069,
+          0.38662959
+        ]
+      },
+      "q19_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.9448888420230469,
+          0.9318620606675831
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q19_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q19_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.07793791,
+          0.36540379,
+          0.11298929,
+          0.44366901
+        ]
+      },
+      "q1_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.8464284798152192,
+          0.7949729606983407
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q1_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q1_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.32755753,
+          0.01456929,
+          0.63269047,
+          0.02518271
+        ]
+      },
+      "q1_1": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.8285424021070376,
+          0.8531349231834917
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m4"
+          },
+          "observer": "observer",
+          "query_id": "q1_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m4"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q1_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.12170008,
+          0.81756227,
+          0.00801943,
+          0.05271822
+        ]
+      },
+      "q20_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.930759732846609,
+          0.9247286167287299
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q20_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q20_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.46371228,
+          0.02034713,
+          0.49755243,
+          0.01838816
+        ]
+      },
+      "q20_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.2987232833676934,
+          0.7090501576077631
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q20_1",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q20_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.27052186,
+          0.0100295,
+          0.69360542,
+          0.02584323
+        ]
+      },
+      "q21_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.9534888416665553,
+          0.8855765324439171
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q21_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q21_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.21758663,
+          0.00732767,
+          0.75319644,
+          0.02188925
+        ]
+      },
+      "q21_1": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.9266995300567321,
+          0.931832184362822
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m0"
+          },
+          "observer": "observer",
+          "query_id": "q21_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m0"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q21_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.21171641,
+          0.7179582,
+          0.01641649,
+          0.0539089
+        ]
+      },
+      "q22_0": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.9329402634876666,
+          0.8963162362378536
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q22_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q22_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.689652,
+          0.04524762,
+          0.24921584,
+          0.01588453
+        ]
+      },
+      "q22_1": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m4",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.8963162362378536,
+          0.9329402634876666
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m1"
+          },
+          "observer": "observer",
+          "query_id": "q22_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m1"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q22_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.27540537,
+          0.68326107,
+          0.01212068,
+          0.02921288
+        ]
+      },
+      "q23_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.8520853263317932,
+          0.803186621398789
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q23_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q23_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.6020575,
+          0.07083624,
+          0.29602239,
+          0.03108387
+        ]
+      },
+      "q23_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.8520853263317932,
+          0.803186621398789
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q23_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q23_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.485087,
+          0.06382137,
+          0.40369056,
+          0.04740106
+        ]
+      },
+      "q2_0": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m0",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.9104672086239417,
+          0.9347181690058779
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q2_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q2_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.51804825,
+          0.03608476,
+          0.41764778,
+          0.02821922
+        ]
+      },
+      "q2_1": {
+        "alignment": 0.0,
+        "bestSingle": {
+          "denial": "m0",
+          "support": "m2"
+        },
+        "pair": {
+          "denial": "m0",
+          "support": "m2"
+        },
+        "pairContradiction": [
+          0.8435960565080667,
+          0.8851282585932667
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q2_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q2_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.61731163,
+          0.02477627,
+          0.33373284,
+          0.02417925
+        ]
+      },
+      "q3_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.8936930361768752,
+          0.8854466001473503
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m0"
+          },
+          "observer": "observer",
+          "query_id": "q3_0",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m0"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q3_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.08273079,
+          0.64244088,
+          0.03568418,
+          0.23914415
+        ]
+      },
+      "q3_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.9146282850892811,
+          0.8992609362008781
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q3_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q3_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.17844669,
+          0.37823197,
+          0.15746071,
+          0.28586062
+        ]
+      },
+      "q4_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.8352140466319283,
+          0.8675509404277221
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q4_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q4_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.87945602,
+          0.08437453,
+          0.03334655,
+          0.0028229
+        ]
+      },
+      "q4_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.36921172200582486,
+          0.7307380487764299
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q4_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q4_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.80170187,
+          0.0989696,
+          0.08852733,
+          0.01080121
+        ]
+      },
+      "q5_0": {
+        "alignment": 0.5,
+        "bestSingle": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m1",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.8182553851694371,
+          0.9272152843867171
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m1"
+          },
+          "observer": "observer",
+          "query_id": "q5_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m1"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q5_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.38490636,
+          0.02844127,
+          0.54705243,
+          0.03959994
+        ]
+      },
+      "q5_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.7839016704185142,
+          0.7158727979710807
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q5_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q5_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.05892271,
+          0.43364492,
+          0.06558746,
+          0.44184491
+        ]
+      },
+      "q6_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.7933075137155173,
+          0.13047121079944274
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "observer": "observer",
+          "query_id": "q6_0",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m2"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q6_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.30122099,
+          0.0138035,
+          0.65319826,
+          0.03177725
+        ]
+      },
+      "q6_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m0",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m0",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.1618387506523091,
+          0.28581557047457806
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m4"
+          },
+          "observer": "observer",
+          "query_id": "q6_1",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m4"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q6_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.19502886,
+          0.79104224,
+          0.0026535,
+          0.01127541
+        ]
+      },
+      "q7_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.9507649678265484,
+          0.9078363217368476
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q7_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q7_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.49822477,
+          0.16927321,
+          0.25785345,
+          0.07464857
+        ]
+      },
+      "q7_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m4"
+        },
+        "pairContradiction": [
+          0.9507649678265484,
+          0.9078363217368476
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q7_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q7_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.08939432,
+          0.25399247,
+          0.19193548,
+          0.46467772
+        ]
+      },
+      "q8_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m4",
+          "support": "m4"
+        },
+        "pair": {
+          "denial": "m4",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.6716691281534313,
+          0.7966590494846458
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q8_0",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q8_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.65395524,
+          0.05327433,
+          0.27224547,
+          0.02052495
+        ]
+      },
+      "q8_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pair": {
+          "denial": "m3",
+          "support": "m0"
+        },
+        "pairContradiction": [
+          0.8745990598471188,
+          0.6996723617021323
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m3"
+          },
+          "observer": "observer",
+          "query_id": "q8_1",
+          "state": "denied"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "denial": "m3"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q8_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "denied"
+        },
+        "posterior": [
+          0.25424544,
+          0.02025626,
+          0.67599494,
+          0.04950336
+        ]
+      },
+      "q9_0": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pair": {
+          "denial": "m2",
+          "support": "m3"
+        },
+        "pairContradiction": [
+          0.9028158376904961,
+          0.9502905379972385
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m3"
+          },
+          "observer": "observer",
+          "query_id": "q9_0",
+          "state": "supported"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {
+            "support": "m3"
+          },
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q9_0",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "supported"
+        },
+        "posterior": [
+          0.0915303,
+          0.53878558,
+          0.06129504,
+          0.30838908
+        ]
+      },
+      "q9_1": {
+        "alignment": 1.0,
+        "bestSingle": {
+          "denial": "m0",
+          "support": "m1"
+        },
+        "pair": {
+          "denial": "m0",
+          "support": "m1"
+        },
+        "pairContradiction": [
+          0.9100013633628471,
+          0.3198076617055818
+        ],
+        "perception": {
+          "disputedSeen": false,
+          "evidence": {},
+          "observer": "observer",
+          "query_id": "q9_1",
+          "state": "unknown"
+        },
+        "policy": {
+          "contributions": {},
+          "disputedSeen": false,
+          "evidence": {},
+          "margin": null,
+          "observer": "observer",
+          "query_id": "q9_1",
+          "reason": "not_disputed",
+          "side": "defer",
+          "state": "unknown"
+        },
+        "posterior": [
+          0.09796909,
+          0.51020406,
+          0.06313004,
+          0.32869682
+        ]
+      }
+    },
+    "visibilityErrors": 0
+  },
+  "lock": "b0bdcfbfc5638508a50641c4ad775c215fd633d091c39666181df52cbf19c67d"
+}
