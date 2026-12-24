@@ -121,3 +121,15 @@ test("Keep must match the server copy, including its source and relationship rev
   assert.equal(checkedDraft(draft([root], [{ ...view, id: "revised" }]), shown), undefined);
   assert.equal(checkedDraft([], shown), undefined);
 });
+
+test("a repeated full name suggests only that person's view and never a namesake's", () => {
+  const data = { rows: [], partners: [{ id: "b", name: "Bea" }, { id: "c", name: "Bea Gray" }] };
+  const entries = [{ ...root, title: "Ask Bea Gray. Bea Gray knows." }];
+  const full = { ...view, id: "full", partner: "c" };
+  const [card] = draft(entries, [view, full], data);
+  assert.equal(card.partner, "c");
+  assert.equal(card.view, "full");
+  assert.equal(draft(entries, [view], data)[0].partner, null);
+  const [own] = draftReadings(target, "Bea Gray", 3, entries, desk, [view]);
+  assert.equal(own.partner, null);
+});
