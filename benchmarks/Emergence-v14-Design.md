@@ -96,6 +96,16 @@ Reserve new cases independently, before seeing decisions. Construct dated packet
 
 Score the first attributable receipt within its evidenced time window, claims that use unavailable facts, qualifier survival or change at each transfer, the action taken and timing, separately. Report the denominator and unknown count per dimension. Compare to carrying forward the last documented position and simply following an explicit plan. An omission in the next public statement cannot establish that an individual forgot it. The earlier one-in-three result scores a public decision rule only.
 
+## Who gets credit across the cast
+
+The offline prototype chooses a separate learner by project, continuous history, character ID and question. A receipt tells us who saw a prediction. Only a forecast originating with that character may change that character’s trust. Forwarded forecasts remain observations of someone else. An ownerless legacy receipt supplies no personal training signal. Different people may make independent predictions about the same incident.
+
+The proposed witness-v2 format binds the forecast and resolution to the same owner, subject, incident family and domain. For a lab comparison the subject is the exact test version. For the reporter it is the statement version. For a commitment it is the other participant. The trusted producer must validate authorship, provenance, time and the original event before writing. A new subject field alone cannot validate an untrusted source.
+
+In scripts/cast-learning-audit.ts, partnerOutcome uses validated booking notices. An agreed move retains the original booking identity. An observer cancelling their own plan cannot teach them that the other person cancelled. A result still requires a private receipt and exact forecast reference.
+
+The read-only castLearningAudit counts unresolved, observed and scored predictions by character and domain. A missing snapshot is different from a valid empty one. The report excludes the contents of memories. It is for director review only. The ten-character test uses synthetic IDs and shared incidents to check separation. No real cast performance has been measured.
+
 ## Prototype boundary
 
 The local offline prototype in scripts/witnessed-hunches.ts reads a proposed structured receipt format from private Story Time snapshots. It fits the mixture from earlier observed answers, freezes the resulting prediction, settles each family once and updates trust. Its synthetic tests are interface checks. No real channel probabilities, rehearsal outcomes or holdout scores were produced. The unchanged v13 branch is the review baseline.

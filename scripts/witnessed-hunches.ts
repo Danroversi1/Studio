@@ -9,16 +9,20 @@ const outcomes = {
   commitment: {cancelled:true, attended:false},
   interview: {omissionConfirmed:true, scopeConfirmedComplete:false},
 } as const;
-type Domain = keyof typeof outcomes;
+export type Domain = keyof typeof outcomes;
+const format = "witness-v2/";
+// A receipt proves access only. The producer must identify whose call it
+// was and what exact person, statement version or retest it was about.
+type Attribution = {owner:string;subject:string;family:string;domain:Domain};
 type Pin = {project:string;branch:string;reader:string;domain:Domain};
-type Forecast = {
-  kind:"forecast"; domain:Domain; family:string;
+type Forecast = Attribution & {
+  kind:"forecast";
   // Channel forecasts are saved before the answer. The upstream policy may
   // be silent, or dismiss a feeling and still see its outcome later.
   surface:number|null; structure:number|null;
   action:"act"|"check"|"dismiss";
 };
-type Resolution = {kind:"resolution";domain:Domain;family:string;forecast:string;verdict:string};
+type Resolution = Attribution & {kind:"resolution";forecast:string;verdict:string};
 type Delivery = {id:string;ref:string;occurred:Time;received:Recorded};
 type Closed = Delivery & {adverse:boolean};
 type Call = Delivery & {forecast:Forecast & {probability:number|null;surfaceWeight:number|null};closed?:Closed};
@@ -27,15 +31,16 @@ const name = (x:unknown) => typeof x==="string" && !!x.trim() && x.trim()===x;
 const probability = (v:unknown) => v===null || (typeof v==="number" && Number.isFinite(v) && v>=0 && v<=1);
 
 function typed(row:Fact,domain:Domain):Forecast|Resolution {
-  if (row.source!=="emerged" || row.receipts.length!==1 || !name(row.sourceRef.slice(("witness-v1/"+domain+"/").length)))
+  if (row.source!=="emerged" || row.receipts.length!==1 || !name(row.sourceRef.slice((format+domain+"/").length)))
     throw Error("Expected a private rehearsal receipt");
   const data = JSON.parse(row.text) as Forecast|Resolution;
-  if (!data || data.domain!==domain || !name(data.family)) throw Error("Wrong question or family");
+  if (!data || data.domain!==domain || !name(data.family) || !name(data.owner) || !name(data.subject) ||
+      (domain==="commitment" && data.owner===data.subject)) throw Error("Wrong question or attribution");
   const keys=(list:string[])=>same(Object.keys(data).sort(),list.sort());
-  if (data.kind==="forecast" && keys(["kind","domain","family","surface","structure","action"]) &&
+  if (data.kind==="forecast" && keys(["kind","domain","family","owner","subject","surface","structure","action"]) &&
       [data.surface,data.structure].every(probability) &&
       ["act","check","dismiss"].includes(data.action)) return data;
-  if (data.kind==="resolution" && keys(["kind","domain","family","forecast","verdict"]) &&
+  if (data.kind==="resolution" && keys(["kind","domain","family","owner","subject","forecast","verdict"]) &&
       name(data.forecast) && name(data.verdict) && Object.hasOwn(outcomes[domain],data.verdict)) return data;
   throw Error("Invalid forecast or nonterminal result");
 }
@@ -102,7 +107,7 @@ export function witnessLedger(identity:Pin) {
     // observed checks day, beat, revision and archive time, including fractions.
     if (previous) observed(snapshot,{...pin,...previous});
     const seen=observed(snapshot,scope);
-    const prefix="witness-v1/"+pin.domain+"/";
+    const prefix=format+pin.domain+"/";
     const relevant=snapshot.facts.filter(f=>f.sourceRef.startsWith(prefix));
     checkArchive(relevant,previous);
     // Sharing permissions may change without changing what was witnessed.
@@ -120,6 +125,11 @@ export function witnessLedger(identity:Pin) {
       if (previous && (receipt.revision<=previous.revision || !before(previous,receipt)))
         throw Error("Backfilled private receipt");
       if (refs.has(fact.sourceRef)) throw Error("Reused receipt reference");
+      // Seeing a colleague's prediction is not making it. Remember that
+      // the copy existed so a later rewrite cannot change its owner.
+      refs.add(fact.sourceRef);
+      rows.set(fact.id,fact);
+      if (payload.owner!==pin.reader) continue;
       const delivery={id:fact.id,ref:fact.sourceRef,occurred:entry.occurred,
         received:{...entry.received,revision:receipt.revision,recordedAt:receipt.recordedAt}};
       if (payload.kind==="forecast") {
@@ -136,7 +146,8 @@ export function witnessLedger(identity:Pin) {
         next.set(fact.id,{...delivery,forecast:{...payload,probability:p,surfaceWeight:w}});
       } else {
         const prior=next.get(payload.forecast);
-        if (!prior || prior.forecast.family!==payload.family || prior.closed ||
+        if (!prior || prior.forecast.family!==payload.family || prior.forecast.subject!==payload.subject ||
+            prior.closed ||
             !before(prior.received,entry.received) || prior.received.revision>=receipt.revision ||
             (pin.domain!=="interview" && !before(prior.received,entry.occurred)))
           throw Error("Unmatched, simultaneous or duplicate result");
@@ -145,8 +156,6 @@ export function witnessLedger(identity:Pin) {
         const table:Readonly<Record<string,boolean>>=outcomes[pin.domain];
         prior.closed={...delivery,adverse:table[payload.verdict]};
       }
-      refs.add(fact.sourceRef);
-      rows.set(fact.id,fact);
     }
     // Validate the entire batch before moving the cursor. A caller may
     // inspect a copy of the audit, never mutate the saved prediction.

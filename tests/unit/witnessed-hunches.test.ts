@@ -6,8 +6,8 @@ import type {Fact} from "../../lib/rehearsal/story-records";
 const who={project:"fixture",branch:"offline-single-lineage",reader:"m",domain:"commitment" as const};
 const time=(day:number,revision:number,beat=1)=>({day,beat,revision,recordedAt:"2026-12-23T10:00:00.000001Z"});
 const sample=(id:string,day:number,rev:number,data:object,beat=1):Fact=>({
-  id,...time(day,rev,beat),source:"emerged",sourceRef:"witness-v1/commitment/"+id,
-  text:JSON.stringify({domain:"commitment",family:"a",...data}),
+  id,...time(day,rev,beat),source:"emerged",sourceRef:"witness-v2/commitment/"+id,
+  text:JSON.stringify({owner:"m",subject:"j",domain:"commitment",family:"a",...data}),
   receipts:[{...time(day,rev+1,beat),reader:"m",permissions:[]}],
 });
 const packet=(facts:Fact[],day:number,rev:number,beat=1)=>({
@@ -109,6 +109,7 @@ test("the same reader's other question requires its own explicit answer",()=>{
     const r=witnessLedger({...who,domain}).advance(s,s);
     assert.equal(r.paired,1);
     assert.equal(r.surfaceWeight,1);
+    assert.equal(r.trust,.5);
   }
 });
 test("same-day future imports, duplicate archive revisions and unseen answers cannot change a call",()=>{
@@ -126,7 +127,7 @@ test("same-day future imports, duplicate archive revisions and unseen answers ca
   assert.equal(r.entries[1].forecast.probability,null);
 });
 test("a second domain is isolated, and claims supplied by a caller cannot become predictions",()=>{
-  const other={...sample("q",2,3,{...guess,domain:"interview"}),sourceRef:"witness-v1/interview/q"};
+  const other={...sample("q",2,3,{...guess,domain:"interview"}),sourceRef:"witness-v2/interview/q"};
   const state=packet([first,other],2,4);
   assert.equal(witnessLedger(who).advance(state,state).entries.length,1);
   for(const change of [{probability:.9},{surface:null,structure:null,action:"act"},{surfaceWeight:1}]) {
