@@ -1,0 +1,79 @@
+# Emergence · Can a familiar result stop Johnny checking?
+
+**Draft for Dan and Claude · December 23, 2026 · Offline design only.** No canon day, training history or holdout has been selected. This is a proposal for registration. No v14 study has run.
+
+## The scene Dan could direct
+
+Johnny receives a familiar evaluation sheet. All 20 replays agree. On the same page he can see that every replay uses **one reconstruction**. He has time to ask for a second, independently built reconstruction. Does he ask?
+
+The twenty runs may tell him something about repeatability under that setup. They provide no estimate of how broadly different reconstructions would agree. If Johnny never saw the common source, the scene concerns missing information. If he saw it and still stopped checking because the page felt familiar, the scene concerns judgment. Either might be interesting. Only the latter tests this hypothesis. The example is an experimental assumption, independent of canon.
+
+## What v13 settles
+
+V13 has ten distinct situations per character. Its 256 variations reuse those labels. Some scenarios may be related, so ten is an upper bound on the number of independent cases. The earlier vote strengthened as we added matching reassuring memories. That is expected under the estimator. It supplies no evidence that Johnny overlooked a better choice. The pressure amplifier and wider matching remain disabled throughout the proposed test.
+
+## Evidence and chronology
+
+1. Start from a single named, approved, hash-pinned canon snapshot. Freeze its story day, beat, branch, revision and archive cutoff. A later offline continuation must verify each parent, stop at a reset or divergence, and preserve each original source and reader. A generation identifier alone cannot join histories.
+2. Use only the character’s own dated experiences from that verified history. Never train from authored v13 histories, a script, director knowledge, another person's outcome, a test variant or an unresolved event. Keep general canon context separate from private experience.
+3. Count independent incident families before looking at outcomes. All replays, versions sharing an underlying incident, alternate presentations, seeds and repeated requests stay together. Keep families disjoint across training, tuning and the final chronological holdout. Where families share a source of variation, group at that higher level. Report counts at every level. A longer calendar does not guarantee more evidence.
+4. Freeze the forecast, both channel estimates, the evidence available, the action, the exact question and its family at decision time. Record what the character chose even when the hunch was dismissed. Later information may update future judgments only.
+5. On a witnessed resolution, the future Studio writer should append the addressed outcome once, in the same uninterrupted history, on the receipt day and beat. Keep occurrence time separately. An unresolved or inaccessible answer stays open. In the main path the next eligible prediction uses that receipt automatically. For the experiment, hold the evaluation model fixed in an isolated copy until all paired forecasts are locked. Never feed a presentation into its twin.
+
+| Character | Exact question | Eligible evidence | Leave open |
+| --- | --- | --- | --- |
+| Johnny | Did this particular matched retest differ? | The addressed, conclusive lab reply for the exact request and version | A planned test, a check without a result, an inconclusive reply or lab-only knowledge |
+| Marie | Did Johnny cancel this particular evening? | The cancellation from Johnny or witnessed attendance tied to the original booking, including any agreed move | Rescheduling, silence, a declined proposal or Marie cancelling |
+| Newscaster | Was a material qualification missing from this statement? | A verified correction or explicit confirmation of complete scope tied to that statement and delivered to her | An evasive tone, lack of correction or an unanswered follow-up |
+
+Johnny’s existing matched-prompt retest is narrower than a reconstruction comparison. A reconstruction study needs a new evidence type and a defined independent check. We must not reuse the narrow result as its answer. Marie’s read must establish who cancelled. The Newscaster currently lacks a typed receipt establishing completeness.
+
+## Two predictions, learned separately by person and question
+
+**Surface** captures presentation cues such as report format, wording and a familiar summary of repeated successes. **Structure** captures relationships the character actually saw, including whether inputs share a source, how many reconstructions were independently built, whether a comparison was matched and which failure mode was under consideration. Missing provenance stays unknown. The outcome itself can never be a feature.
+
+Register the feature vocabulary, extraction rules and source evidence for every cue before revealing test labels. Use the same retrieval method in each channel and log coverage. Archive predictions made before the outcome. If either channel lacks a valid forecast, abstain from the primary comparison and report the reason.
+
+Fit a separate convex mixture for each character and question by minimizing squared error on earlier witnessed, resolved predictions. With surface risk S, structural risk D and adverse outcome Y, the proposed surface weight is the sum of (S − D)(Y − D) divided by the sum of (S − D)², clipped to [0, 1]. The combined risk is D + weight × (S − D). A zero denominator gives no identifiable weight. Abstain until identified. One disagreement can identify a coefficient algebraically while giving almost no support for generalization. Register a minimum calibration set before using the mixture for inference.
+
+A fixed learned mix can show susceptibility to surface cues. It cannot tell us that Johnny switched strategies in a particular moment. To claim a switch, a later comparison would need a context-dependent mix trained on earlier experiences, evidence that the surface weight actually increased on look-alikes, and improvement over the fixed model on unseen families.
+
+The existing trust score remains a separately reported diagnostic. Its prior and caps are design choices. A resolved, dismissed signal counts. A silent forecast cannot teach trust. Neither stress effect enters the calculation. The channel mixture and the character’s feeling of certainty are separate quantities.
+
+## The paired test
+
+For each held-out family, render the same evidence in familiar and unfamiliar presentations, in separate frozen copies. Preserve the counts, wording of all material qualifications, visibility and position of source information, action menu, costs, stakes and answer. Only the predeclared surface cues change. Check the paired packets before scoring. Familiarity and structural class must be assigned without seeing the outcome.
+
+| Stratum | Information shown in both presentations | Purpose |
+| --- | --- | --- |
+| Look-alike | A familiar kind of result with a materially different causal structure | Test whether familiarity can mislead |
+| Ordinary | A comparable result whose causal structure matches earlier experience | Test whether presentation generally changes performance |
+| Unknown provenance | The character cannot tell which source was used | Report separately as missing information |
+
+Include the learned mixture, surface-only and structure-only comparisons. Use the same eligible cases for each contrast. The structure-only prediction should be invariant to presentation. If it moves, inspect feature leakage and invalidate that comparison. A check must be available in both presentations. Measure whether the character actually sought it and whether the evidence would have changed the answer. A rule that mechanically converts high confidence into fewer checks cannot independently establish that familiar cues blocked a better solution.
+
+## Proposed decision rules for registration
+
+- Compare familiar minus unfamiliar presentation within family. Confidence is the probability assigned to the predicted class. Accuracy is the fraction of correct categorical predictions on paired calls. Report ties, abstentions, coverage and missing outcomes by group. Include all eligible forecasts in the Brier summary, assigning 0.50 to a silent case and showing an answered-only sensitivity check.
+- Require confidence to rise and accuracy to fall among look-alikes. Both changes must be larger in the predicted direction than in ordinary cases. Require the ordinary effects to lie inside prespecified practical equivalence bounds. A nonsignificant difference alone is insufficient.
+- A further claim about fixation requires fewer independent checks when the counterevidence was visible and usable, with a plausible better alternative available. Test whether this survives a policy control that decouples checking from signal strength. Otherwise describe the result as misplaced confidence. If the structure channel protects Johnny, preserve that finding.
+- Score each independent family once. Report distinct estimates, family counts, the dependence grouping, calibration curves with counts, Brier against prevalence, actions, false alarms, hits, and trust before and after each witnessed resolution. Compare missing outcomes across actions. Verification that occurs only after checking can bias the score. Use the same independent adjudication for both presentations, with no answer sent to the character until actually witnessed.
+- Before opening any holdout, lock practical effect sizes, equivalence bounds, required family counts, family-level uncertainty procedure, stopping rule and handling of incomplete pairs. Use a blinded feasibility count and a power calculation with training-only estimates. If support is inadequate, call it inconclusive. Neither seven mornings nor a fixed number of seeds is a sample-size target.
+
+## Behavioral backtest
+
+Reserve new cases independently, before seeing decisions. Construct dated packets of what each identifiable person or organization demonstrably received. Distinguish source publication, private receipt, permission and later public disclosure. Unknown private knowledge stays unscored. A second reviewer should label material qualifiers before examining predictions.
+
+Score the first attributable receipt within its evidenced time window, claims that use unavailable facts, qualifier survival or change at each transfer, the action taken and timing, separately. Report the denominator and unknown count per dimension. Compare to carrying forward the last documented position and simply following an explicit plan. An omission in the next public statement cannot establish that an individual forgot it. The earlier one-in-three result scores a public decision rule only.
+
+## Prototype boundary
+
+The local offline prototype in scripts/witnessed-hunches.ts reads a proposed structured receipt format from private Story Time snapshots. It fits the mixture from earlier observed answers, freezes the resulting prediction, settles each family once and updates trust. Its synthetic tests are interface checks. No real channel probabilities, rehearsal outcomes or holdout scores were produced. The unchanged v13 branch is the review baseline.
+
+Still needed before registration and execution are a validated snapshot and parent-chain adapter, a producer for the channel features, a writer for typed private receipts, evidence of check availability, a blinded family inventory, and a frozen analysis plan. Existing generic Story Time observations cannot supply those labels. No integration, schedule change, deployment or GitHub push is part of this draft.
+
+## Research context
+
+- [Chi, Feltovich and Glaser, 1981](https://www.sciencedirect.com/science/article/abs/pii/S0364021381800298) examined physics problem categorization by experts and novices. Applying the distinction to model evaluation is a hypothesis.
+- [Gentner, 1983](https://www.sciencedirect.com/science/article/pii/S0364021383800093) distinguishes relational structure from object attributes in analogy. The proposed two-channel estimator is our engineering choice.
+- [Bilalić, McLeod and Gobet, 2008](https://pubmed.ncbi.nlm.nih.gov/18565505/) investigated how a familiar solution can interfere with a better one in chess. A wrong prediction on its own does not demonstrate that process.

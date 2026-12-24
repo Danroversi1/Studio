@@ -1,0 +1,160 @@
+// Offline contract prototype, outside all Studio runtime imports. The producer
+// of these structured receipts does not exist in the live engine. Never infer
+// a resolution from dialogue, generic observations or a director's answer key.
+import {isDeepStrictEqual as same} from "node:util";
+import {checkedSnapshot, observed, type Fact, type Recorded, type Time} from "../lib/rehearsal/story-records";
+
+const outcomes = {
+  evaluation: {different:true, consistent:false},
+  commitment: {cancelled:true, attended:false},
+  interview: {omissionConfirmed:true, scopeConfirmedComplete:false},
+} as const;
+type Domain = keyof typeof outcomes;
+type Pin = {project:string;branch:string;reader:string;domain:Domain};
+type Forecast = {
+  kind:"forecast"; domain:Domain; family:string;
+  // Channel forecasts are saved before the answer. The upstream policy may
+  // be silent, or dismiss a feeling and still see its outcome later.
+  surface:number|null; structure:number|null;
+  action:"act"|"check"|"dismiss";
+};
+type Resolution = {kind:"resolution";domain:Domain;family:string;forecast:string;verdict:string};
+type Delivery = {id:string;ref:string;occurred:Time;received:Recorded};
+type Closed = Delivery & {adverse:boolean};
+type Call = Delivery & {forecast:Forecast & {probability:number|null;surfaceWeight:number|null};closed?:Closed};
+const before = (a:Time,b:Time) => a.day<b.day || (a.day===b.day && a.beat<b.beat);
+const name = (x:unknown) => typeof x==="string" && !!x.trim() && x.trim()===x;
+const probability = (v:unknown) => v===null || (typeof v==="number" && Number.isFinite(v) && v>=0 && v<=1);
+
+function typed(row:Fact,domain:Domain):Forecast|Resolution {
+  if (row.source!=="emerged" || row.receipts.length!==1 || !name(row.sourceRef.slice(("witness-v1/"+domain+"/").length)))
+    throw Error("Expected a private rehearsal receipt");
+  const data = JSON.parse(row.text) as Forecast|Resolution;
+  if (!data || data.domain!==domain || !name(data.family)) throw Error("Wrong question or family");
+  const keys=(list:string[])=>same(Object.keys(data).sort(),list.sort());
+  if (data.kind==="forecast" && keys(["kind","domain","family","surface","structure","action"]) &&
+      [data.surface,data.structure].every(probability) &&
+      ["act","check","dismiss"].includes(data.action)) return data;
+  if (data.kind==="resolution" && keys(["kind","domain","family","forecast","verdict"]) &&
+      name(data.forecast) && name(data.verdict) && Object.hasOwn(outcomes[domain],data.verdict)) return data;
+  throw Error("Invalid forecast or nonterminal result");
+}
+
+// Least-squares convex stacking on the saved, forward predictions. The
+// coefficient is unidentified with no disagreements. Never assume 50/50.
+function estimate(calls:Call[]) {
+  let numerator=0,denominator=0,paired=0,hits=0,scored=0;
+  for (const {forecast:{surface,structure,probability:p},closed} of calls) {
+    if (!closed) continue;
+    if (p!==null && p!==.5) {
+      scored++;
+      if ((p>.5)===closed.adverse) hits++;
+    }
+    if (surface===null || structure===null) continue;
+    const delta=surface-structure;
+    numerator+=delta*(Number(closed.adverse)-structure);
+    denominator+=delta*delta;
+    paired++;
+  }
+  const surfaceWeight = denominator===0 ? null : Math.min(1,Math.max(0,numerator/denominator));
+  return {paired,surfaceWeight,hits,scored,trust:Math.min(.7,Math.max(.3,(2+hits)/(4+scored)))};
+}
+
+// checkedSnapshot validates timestamps. Retain microseconds when comparing
+// consecutive revisions, including instants with different UTC offsets.
+function micros(s:string) {
+  const fraction=s.match(/\.(\d+)/)?.[1]??"";
+  return BigInt(Date.parse(s))*1000n+BigInt((fraction+"000000").slice(3,6));
+}
+
+function checkArchive(rows:Fact[],previous?:Recorded) {
+  const ordered=rows.flatMap(f=>{
+    if (f.receipts.length!==1 || f.receipts[0].revision<=f.revision)
+      throw Error("Missing receipt revision");
+    return [f,f.receipts[0]];
+  }).sort((a,b)=>a.revision-b.revision);
+  let last:Recorded|undefined;
+  for (const r of ordered) {
+    const stamp=micros(r.recordedAt);
+    if (last && (r.revision===last.revision || stamp<micros(last.recordedAt)))
+      throw Error("Duplicate revision or reversed archive");
+    if (previous && (r.revision>previous.revision ? stamp<micros(previous.recordedAt) : stamp>micros(previous.recordedAt)))
+      throw Error("Archive crosses an earlier cutoff");
+    last=r;
+  }
+}
+
+// One private, append-only offline history. The supplied cut comes from a
+// trusted, ordered manifest. A new history/reset requires a new ledger.
+// This fold only reads existing typed receipts. It cannot write to Studio.
+export function witnessLedger(identity:Pin) {
+  const pin=structuredClone(identity);
+  if (![pin.reader,pin.branch,pin.project].every(name) || pin.branch==="canon" ||
+      !Object.hasOwn(outcomes,pin.domain)) throw Error("Invalid rehearsal identity");
+  let previous:Recorded|undefined;
+  let accepted=new Map<string,Fact>();
+  let calls=new Map<string,Call>();
+  function advance(input:unknown,cut:Recorded) {
+    const scope={...pin,day:cut.day,beat:cut.beat,revision:cut.revision,recordedAt:cut.recordedAt};
+    const snapshot=checkedSnapshot(input,scope);
+    if (snapshot.revision!==cut.revision || snapshot.recordedAt!==cut.recordedAt)
+      throw Error("Snapshot differs from the pinned cut");
+    // observed checks day, beat, revision and archive time, including fractions.
+    if (previous) observed(snapshot,{...pin,...previous});
+    const seen=observed(snapshot,scope);
+    const prefix="witness-v1/"+pin.domain+"/";
+    const relevant=snapshot.facts.filter(f=>f.sourceRef.startsWith(prefix));
+    checkArchive(relevant,previous);
+    // Sharing permissions may change without changing what was witnessed.
+    for(const f of relevant) f.receipts[0].permissions=[];
+    const facts=new Map(relevant.map(f=>[f.id,f]));
+    for (const [id,old] of accepted) if (!same(old,facts.get(id))) throw Error("Rewritten receipt");
+    const next=structuredClone(calls), rows=new Map(accepted);
+    const families=new Set([...next.values()].map(c=>c.forecast.family));
+    const refs=new Set([...rows.values()].map(f=>f.sourceRef));
+    const fresh=seen.filter(s=>s.sourceRef.startsWith(prefix) && !rows.has(s.id));
+    fresh.sort((a,b)=>a.received.day-b.received.day || a.received.beat-b.received.beat || a.id.localeCompare(b.id));
+    for (const entry of fresh) {
+      const fact=facts.get(entry.id)!;
+      const payload=typed(fact,pin.domain), receipt=fact.receipts[0];
+      if (previous && (receipt.revision<=previous.revision || !before(previous,receipt)))
+        throw Error("Backfilled private receipt");
+      if (refs.has(fact.sourceRef)) throw Error("Reused receipt reference");
+      const delivery={id:fact.id,ref:fact.sourceRef,occurred:entry.occurred,
+        received:{...entry.received,revision:receipt.revision,recordedAt:receipt.recordedAt}};
+      if (payload.kind==="forecast") {
+        if (families.has(payload.family)) throw Error("Repeated incident family");
+        if (before(entry.occurred,entry.received)) throw Error("Forecast must be sealed at decision time");
+        families.add(payload.family);
+        const eligible=[...next.values()].filter(c=>c.closed &&
+          before(c.closed.received,entry.received) && c.closed.received.revision<fact.revision);
+        const {surfaceWeight:w}=estimate(eligible);
+        const {surface,structure}=payload;
+        const p=w===null || surface===null || structure===null ? null :
+          w*surface+(1-w)*structure;
+        if ((p===null || p===.5) && payload.action!=="dismiss") throw Error("Action without signal");
+        next.set(fact.id,{...delivery,forecast:{...payload,probability:p,surfaceWeight:w}});
+      } else {
+        const prior=next.get(payload.forecast);
+        if (!prior || prior.forecast.family!==payload.family || prior.closed ||
+            !before(prior.received,entry.received) || prior.received.revision>=receipt.revision ||
+            (pin.domain!=="interview" && !before(prior.received,entry.occurred)))
+          throw Error("Unmatched, simultaneous or duplicate result");
+        // An omission can already exist when the reporter asks. A future
+        // attendance or retest forecast cannot score an already finished event.
+        const table:Readonly<Record<string,boolean>>=outcomes[pin.domain];
+        prior.closed={...delivery,adverse:table[payload.verdict]};
+      }
+      refs.add(fact.sourceRef);
+      rows.set(fact.id,fact);
+    }
+    // Validate the entire batch before moving the cursor. A caller may
+    // inspect a copy of the audit, never mutate the saved prediction.
+    previous={day:scope.day,beat:scope.beat,revision:scope.revision,recordedAt:scope.recordedAt};
+    accepted=rows;
+    calls=next;
+    const entries=[...calls.values()];
+    return {...estimate(entries),entries:structuredClone(entries)};
+  }
+  return {advance};
+}
