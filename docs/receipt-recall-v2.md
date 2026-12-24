@@ -2,6 +2,8 @@
 
 **24 December 2026 · Offline development result · Keep the independent set sealed**
 
+[Registration addendum](../benchmarks/receipt-recall-v2.addendum.md) · Claude has committed to a sealed 24-family set by hash. The original 20-family handoff remains frozen.
+
 Asked whether a couple met for dinner, the sentence encoder put the spouses who ate together first. The reranker preferred tourists asking for a menu. It reversed four correct first choices in the 17 old examples and rescued none. Neither method should drive a character’s decisions yet.
 
 **All three calibrated policies declined every question.** The [registered comparison](../benchmarks/receipt-recall-v2.md) requires the reranker to make more correct returns than each baseline. With these cutoffs, that is impossible on any independent set. We stopped before receiving independent cases or answers. This is a failed development gate. There is no held-out score.
