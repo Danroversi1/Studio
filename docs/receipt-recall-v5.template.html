@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Studio · Evidence review · v5</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2a32;--dim:#4d6267;--line:#ccd6d3;--paper:#f5f5ef;--accent:#066862;--bad:#a13e20}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1140px,94%);margin:0 auto;padding:32px 0 60px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(36px,5vw,59px);margin:14px 0 10px;letter-spacing:-.035em}
+h2{font-size:clamp(24px,3vw,32px);margin:10px 0 16px}h3{font-size:17px;margin:8px 0}
+.small,small,footer{font-size:14px;color:var(--dim)}
+.eyebrow{font-weight:700;color:var(--accent);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+button,select{font:inherit;border:1px solid var(--line);background:white;color:var(--ink);border-radius:5px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68628;outline-offset:2px}
+nav{display:flex;gap:6px;font-size:14px}
+.stats{margin:23px 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#43565c;border-radius:10px;overflow:hidden}
+.stat{padding:18px 22px;color:#fff;background:#193039}
+.stat span{display:block;font-size:14px;color:#d6e3e0}
+.stat b{font-weight:530;font-variant-numeric:tabular-nums;font-size:32px;letter-spacing:-.035em}
+#result{margin:0 0 23px;border-left:3px solid var(--bad);padding-left:13px}
+.shell{display:grid;grid-template-columns:minmax(270px,31%) 1fr;gap:22px;align-items:start}
+aside,article,.paper{border:1px solid var(--line);border-radius:10px;background:#fff}
+aside{padding:12px}select{width:100%;font-size:14px;margin-bottom:10px}
+#list{max-height:550px;overflow-y:auto}
+#list button{display:block;width:100%;margin:2px 0;text-align:left;line-height:1.38;font-size:14px;border:1px solid transparent;padding:11px}
+#list button:hover{border-color:var(--accent)}
+#list button[aria-pressed=true]{background:#e2f2ec;color:#163f39;border-color:#b0d2ca}
+#list b{font-size:11px;display:block;letter-spacing:.035em;text-transform:uppercase;margin-bottom:5px}
+article,.paper{padding:clamp(16px,3vw,28px)}
+.bad{color:var(--bad)}.good{color:var(--accent)}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.verdict div{background:var(--paper);padding:11px 14px;border-radius:6px}
+.verdict strong{font-size:19px;display:block;text-transform:capitalize}
+.record{padding:10px 0;border-bottom:1px solid #e6ebe7}
+.record .small{font-size:13px;font-weight:650;margin-bottom:3px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:13px 0 17px}
+.bar{height:6px;background:#e1ebe7;margin-top:4px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:#187d74}
+summary{cursor:pointer;font-weight:600;margin:15px 0 5px}
+.note{background:#edf4f1;border-radius:5px;padding:12px 15px;margin:14px 0 0}
+.paper{margin:22px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;margin:10px 0}
+th,td{text-align:right;padding:10px;border-bottom:1px solid #dce3e0;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:var(--dim)}footer{overflow-wrap:anywhere}
+@media(max-width:750px){main{padding-top:18px}.shell{display:block}aside{margin-bottom:12px}#list{max-height:163px}.stats{grid-template-columns:1fr 1fr}.stat{padding:11px 16px}.stat b{font-size:26px}.bars{grid-template-columns:1fr}.row{gap:7px}}
+</style>
+<main>
+<header class="row"><span class="eyebrow">Studio &nbsp; / &nbsp; Evidence review &nbsp; / &nbsp; v5</span>
+<nav aria-label="Collection"><button id="challenge">Challenge</button><button id="calibration">Calibration</button></nav></header>
+<h1>Did the observer hear both sides?</h1>
+<p class="small">24 December 2026 · Offline study · Synthetic records · No changes to the cast</p>
+<div class="stats" id="stats"></div>
+<p id="result"></p>
+<section class="shell">
+<aside>
+<select id="filter" aria-label="Filter questions">
+<option value="disputes">Actual disputes</option>
+<option value="errors">Incorrect answers</option>
+<option value="false">False disputes</option>
+<option value="unknown">No answer given</option>
+<option value="all">All questions</option>
+</select>
+<div id="list"></div>
+</aside>
+<article id="detail" aria-live="polite"></article>
+</section>
+<section class="paper">
+<h2>Which step made a difference?</h2>
+<p class="small" id="method"></p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Answered</th><th>Errors</th><th>Disputes caught</th><th>False disputes</th><th>Dispute Brier</th></tr></thead>
+<tbody id="comparison"></tbody></table></div>
+<p class="small">Lower Brier scores mean more accurate dispute probabilities. A dispute needs two correct references. A wrong reference counts as an error even if the predicted state is right.</p>
+<div id="oracle" class="note"></div>
+</section>
+<footer>Each collection contains 24 scenarios with two questions each. The independent collection remains sealed. This file works locally and makes no network requests.<br>Calibration SHA-256 &nbsp; <span id="digest"></span></footer>
+</main>
+<script id="saved" type="application/json">__PAYLOAD__</script>
+<script>
+const data=JSON.parse(document.getElementById('saved').textContent);
+const el=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const pct=x=>(100*x).toFixed(1)+'%';
+const kinds=['Unknown','Supported','Denied','Disputed'];
+let current='challenge';
+const filters={disputes:r=>r.actual==='disputed',errors:r=>r.error,false:r=>r.reported==='disputed'&&r.actual!=='disputed',unknown:r=>r.reported==='unknown',all:()=>true};
+function selectRow(r){
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===r.id)));
+ const state=r.reported==='unknown'?'Withheld':r.error?'Incorrect':'Correct';
+ function record(m){
+  const label={E:'Supports',C:'Denies',N:'Inconclusive'}[m.code];
+  return '<div class="record"><div class="small">'+label+' · '+m.id.toUpperCase()+' · '+(r.chosen.includes(m.id)?'Delivered':'Withheld')+'</div>'+esc(m.text)+'</div>';
+ }
+ const ids=[r.pair.support,r.pair.denial].filter(Boolean);
+ const pair=ids.map(id=>r.memories.find(m=>m.id===id));
+ const others=r.memories.filter(m=>!ids.includes(m.id));
+ el('detail').innerHTML='<div class="row"><span class="eyebrow">Scenario '+(1+Number(r.id.slice(1).split('_')[0]))+' · '+state+'</span><small>'+esc(r.id)+'</small></div><h2>'+esc(r.question)+'</h2>'+
+ '<div class="verdict"><div><small>Reference evidence</small><strong>'+r.actual+'</strong></div><div><small>Delivered state</small><strong class="'+(r.reported===r.actual&&!r.error?'good':'bad')+'">'+r.reported+'</strong></div></div>'+
+ '<h3>Candidate receipts</h3><p class="small">The labels below come from the answer key. They describe each receipt in relation to this question.</p>'+
+ (pair.length?pair.map(record).join(''):'No opposing pair was available.')+
+ '<details><summary>Other visible records ('+others.length+')</summary>'+others.map(record).join('')+'</details>'+
+ '<h3>What the model estimated</h3><div class="bars">'+r.posterior.map((p,j)=>'<div><div class="row small"><span>'+kinds[j]+'</span><b>'+pct(p)+'</b></div><div class="bar"><i style="width:'+pct(p)+'"></i></div></div>').join('')+'</div>'+
+ (pair.length?'<p class="small">Contradiction scores in the two directions were '+pct(r.comparisons[0])+' and '+pct(r.comparisons[1])+'. The context weight was '+r.scale.toFixed(1)+'.</p>':'')+
+ '<p class="note">'+(r.reported==='disputed'?'The observer saw a dispute. No trust history was supplied, so the policy deferred.':'The observer received no dispute. The policy made no choice of side.')+'</p>';
+}
+function list(){
+ const items=data[current].rows.filter(filters[el('filter').value]);
+ const box=el('list');box.textContent='';
+ for(const r of items){
+  const b=document.createElement('button');b.dataset.id=r.id;
+  b.innerHTML='<b class="'+(r.error||r.actual!==r.reported?'bad':'good')+'">'+r.actual+' → '+r.reported+'</b>'+esc(r.question);
+  b.onclick=()=>selectRow(r);box.appendChild(b);
+ }
+ box.scrollTop=0;
+ if(items.length)selectRow(items[0]);else el('detail').textContent='No questions in this category.';
+}
+function show(split){
+ current=split;
+ for(const id of ['challenge','calibration'])el(id).setAttribute('aria-pressed',String(current===id));
+ const d=data[current],m=d.metrics.paired;
+ const stats=[['Questions answered',m.answered+' / 48'],['Errors among answers',m.errors.length+' / '+m.answered],['Disputes caught',(5-m.missedDisputes.length)+' / 5'],['False disputes',m.falseDisputes.length]];
+ el('stats').innerHTML=stats.map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ el('result').textContent='Both correct receipts ranked first in '+d.rows.filter(r=>r.correctPair).length+' of five disputes. The observer received both in '+(5-m.missedDisputes.length)+'. The decision threshold was '+data.cutoff.toFixed(5)+'.';
+ el('method').textContent=current==='challenge'?'The model and threshold were frozen before scoring these cases.':'Each calibration prediction came from a model trained on other scenarios. The coverage threshold was then chosen on those predictions.';
+ el('comparison').innerHTML=[['frozenV4','Original v4'],['product','Independent sides'],['priorOnly','Dispute intercept only'],['rawPair','Two directions'],['paired','Two directions with context'],['cost','Same model with v4 costs']].map(([id,name])=>{
+ const s=id==='cost'?m.underV4Costs:d.metrics[id];return '<tr><td>'+name+'</td><td>'+s.answered+'</td><td>'+s.errors.length+'</td><td>'+(5-s.missedDisputes.length)+'</td><td>'+s.falseDisputes.length+'</td><td>'+(s.disputeBrier!==undefined?s.disputeBrier.toFixed(4):id==='cost'?m.disputeBrier.toFixed(4):'—')+'</td></tr>'}).join('');
+ el('oracle').textContent='With the true state and correct citations, the v4 rule answered '+d.oracle.trueStateAndReferences.answered+' of 30 answerable questions. Keeping the true state and using the retrieved references instead produced '+d.oracle.trueStateWithPairFallback.errors.length+' citation or decision errors.';
+ el('filter').value='disputes';list();
+}
+el('digest').textContent=data.digest;el('filter').onchange=list;el('calibration').onclick=()=>show('calibration');el('challenge').onclick=()=>show('challenge');show(current);
+</script>
+</html>
