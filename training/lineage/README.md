@@ -64,4 +64,6 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 52000 to 52599: round 34.
 - 53000 to 53599: round 35.
 - 54000 to 54599: round 36.
+- 55000 to 55599: round 37.
+- 56000 to 56599: round 38.
 - 90000 to 90599: used to try out the builder. Do not score them.
