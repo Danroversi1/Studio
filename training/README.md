@@ -1,6 +1,6 @@
 # Training loop
 
-Runs character-learning experiments outside any chat. It needs Python 3.11 or later and nothing else: no packages, no keys, no network, no cost. The Studio app does not import it.
+Runs character-learning experiments outside any chat. The loop needs Python 3.11 or later and nothing else: no packages, no keys, no network, no cost. The Studio app does not import it.
 
 ```sh
 cd training
@@ -10,6 +10,7 @@ git add rounds && git commit -m "Register round"  # required before a run
 python3 -m trainloop run      r25-carried-trust   # score it, save it, add a line to the log
 python3 -m trainloop verify   r25-carried-trust   # rerun from scratch and compare every number
 python3 -m trainloop log
+python3 -m trainloop scorecard                    # every character, every capability
 python3 -m unittest
 ```
 
@@ -20,6 +21,22 @@ python3 -m unittest
 - **Paired seeds.** Each seed is a separate training run. Every arm uses the same seeds, and a gate compares arms seed by seed. It passes only if the whole 95% interval clears the mark and enough seeds agree.
 - **Offline.** Python simulators cannot open a connection. Outside programs start without your environment, so they get no API keys, but their network is not blocked: read one before you register it.
 
+- **Held-out histories stay held out.** A round can train first and save what was learned in `checkpoints/`. The checkpoint lists every history it learned from, including those of the checkpoint it started from. A round that would score any of them is refused.
+- **Scores need evidence.** `scorecard/ledger.jsonl` only grows. A level above 4 needs a round that passed, and a 10 needs Dan's judgment.
+
+## Two write-ups per round
+
+- `rounds/<round>/developers.md`: what was tested, what happened, what to change. Public. A test checks that it exists.
+- A director brief about story opportunities, for Dan. Kept in the project files, never in this repository.
+
+## Round 24
+
+`sims/round24.py` runs the original engine from the ChatGPT rounds. It is private: unpack `Emergence-Round-24-Replay.zip` into `private/round24`, then use the Python and NumPy it was written for.
+
+```sh
+uv run --no-project --python 3.12 --with numpy==2.3.5 python -m trainloop verify r24-lineage
+```
+
 ## Adding a round
 
 Copy a folder in `rounds/`, edit `round.json`, and point `simulator` at one of these:
@@ -28,6 +45,8 @@ Copy a folder in `rounds/`, edit `round.json`, and point `simulator` at one of t
 - `{"command": ["node", "private/replay.mjs"], "files": ["private/replay.mjs"]}` for any other language. It reads `{"params", "seed"}` as JSON on stdin and prints one JSON object of numbers. List every source file it uses.
 
 This repository is public. Character text, prompts and director files belong in `private/`, which git ignores. A round that uses private files can only be verified where those files exist, so CI cannot rerun it.
+
+To train before scoring, add `"training": {"seeds": [...]}` and give the module a `train(params, seeds, state)` function that returns plain JSON. The result reaches `run` as `params["state"]`. Add `"from": "<earlier round>"` to start from its checkpoint, and list that checkpoint file under `files`.
 
 ## What a pass means
 
