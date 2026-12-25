@@ -1,0 +1,1741 @@
+{
+ "round": "r26-longer-practice",
+ "at": "2026-12-25T16:29:31+00:00",
+ "registration_id": "bdb559c72a39faec",
+ "python": "3.13.18",
+ "results_sha256": "51618d1e8dad3cd643c952d9edecd5167ca96fd92313fe0c9bfd2f04ef8f7b68",
+ "score": {
+  "passed": false,
+  "gates": [
+   {
+    "id": "learned-enough",
+    "mean": 124.518338,
+    "interval_95": [
+     122.308958,
+     126.484667
+    ],
+    "seeds_meeting": 21,
+    "seeds": 40,
+    "passed": false
+   },
+   {
+    "id": "forgiveness",
+    "mean": 0.34583,
+    "interval_95": [
+     0.343696,
+     0.347893
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "forgiveness-control",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "keeps-word",
+    "mean": -11.629583,
+    "interval_95": [
+     -19.767083,
+     -3.384167
+    ],
+    "seeds_meeting": 24,
+    "seeds": 40,
+    "passed": false
+   },
+   {
+    "id": "because-of-later",
+    "mean": 8.035833,
+    "interval_95": [
+     2.564167,
+     14.212917
+    ],
+    "seeds_meeting": 13,
+    "seeds": 40,
+    "passed": false
+   },
+   {
+    "id": "weight-matters",
+    "mean": -4.244167,
+    "interval_95": [
+     -10.38,
+     2.386667
+    ],
+    "seeds_meeting": 25,
+    "seeds": 40,
+    "passed": false
+   },
+   {
+    "id": "not-hollow",
+    "mean": 5.059167,
+    "interval_95": [
+     1.698333,
+     8.481667
+    ],
+    "seeds_meeting": 28,
+    "seeds": 40,
+    "passed": false
+   }
+  ],
+  "arm_means": {
+   "no_carry": {
+    "broken_per_100_days": 26.4125,
+    "forgiveness_gap": 0.0,
+    "johnny_per_100_days": 119.346763,
+    "let_down_per_100_days": 12.64625,
+    "marie_per_100_days": 34.817542,
+    "maybes_per_100_days": 49.07625,
+    "promises_per_100_days": 49.165417,
+    "shared_per_100_days": 23.656667
+   },
+   "carry_equal": {
+    "broken_per_100_days": 19.027083,
+    "forgiveness_gap": 0.281964,
+    "johnny_per_100_days": 125.723196,
+    "let_down_per_100_days": 9.920833,
+    "marie_per_100_days": 42.394125,
+    "maybes_per_100_days": 52.77,
+    "promises_per_100_days": 44.301667,
+    "shared_per_100_days": 29.6675
+   },
+   "carry_heavy": {
+    "broken_per_100_days": 14.782917,
+    "forgiveness_gap": 0.34583,
+    "johnny_per_100_days": 124.518338,
+    "let_down_per_100_days": 9.084583,
+    "marie_per_100_days": 42.657375,
+    "maybes_per_100_days": 67.975,
+    "promises_per_100_days": 24.027083,
+    "shared_per_100_days": 28.715833
+   },
+   "carry_heavy_no_foresight": {
+    "broken_per_100_days": 6.747083,
+    "forgiveness_gap": 0.34583,
+    "johnny_per_100_days": 127.5287,
+    "let_down_per_100_days": 13.87,
+    "marie_per_100_days": 39.5565,
+    "maybes_per_100_days": 81.984167,
+    "promises_per_100_days": 14.905,
+    "shared_per_100_days": 30.9625
+   }
+  }
+ },
+ "results": {
+  "no_carry": {
+   "101": {
+    "promises_per_100_days": 16.433333,
+    "maybes_per_100_days": 83.566667,
+    "broken_per_100_days": 11.8,
+    "shared_per_100_days": 22.883333,
+    "let_down_per_100_days": 13.733333,
+    "marie_per_100_days": 33.403333,
+    "johnny_per_100_days": 118.117667,
+    "forgiveness_gap": 0.0
+   },
+   "102": {
+    "promises_per_100_days": 82.716667,
+    "maybes_per_100_days": 17.283333,
+    "broken_per_100_days": 27.216667,
+    "shared_per_100_days": 25.55,
+    "let_down_per_100_days": 11.483333,
+    "marie_per_100_days": 38.885,
+    "johnny_per_100_days": 119.362167,
+    "forgiveness_gap": 0.0
+   },
+   "103": {
+    "promises_per_100_days": 49.733333,
+    "maybes_per_100_days": 3.8,
+    "broken_per_100_days": 7.133333,
+    "shared_per_100_days": 17.45,
+    "let_down_per_100_days": 2.633333,
+    "marie_per_100_days": 41.963333,
+    "johnny_per_100_days": 116.854,
+    "forgiveness_gap": 0.0
+   },
+   "104": {
+    "promises_per_100_days": 49.766667,
+    "maybes_per_100_days": 50.233333,
+    "broken_per_100_days": 33.866667,
+    "shared_per_100_days": 25.35,
+    "let_down_per_100_days": 11.9,
+    "marie_per_100_days": 37.873333,
+    "johnny_per_100_days": 118.238667,
+    "forgiveness_gap": 0.0
+   },
+   "105": {
+    "promises_per_100_days": 47.833333,
+    "maybes_per_100_days": 52.166667,
+    "broken_per_100_days": 18.416667,
+    "shared_per_100_days": 25.166667,
+    "let_down_per_100_days": 12.216667,
+    "marie_per_100_days": 37.005,
+    "johnny_per_100_days": 119.3515,
+    "forgiveness_gap": 0.0
+   },
+   "106": {
+    "promises_per_100_days": 61.433333,
+    "maybes_per_100_days": 38.566667,
+    "broken_per_100_days": 15.2,
+    "shared_per_100_days": 25.25,
+    "let_down_per_100_days": 11.983333,
+    "marie_per_100_days": 37.416667,
+    "johnny_per_100_days": 117.266667,
+    "forgiveness_gap": 0.0
+   },
+   "107": {
+    "promises_per_100_days": 5.1,
+    "maybes_per_100_days": 94.9,
+    "broken_per_100_days": 3.75,
+    "shared_per_100_days": 23.533333,
+    "let_down_per_100_days": 13.766667,
+    "marie_per_100_days": 33.01,
+    "johnny_per_100_days": 119.588,
+    "forgiveness_gap": 0.0
+   },
+   "108": {
+    "promises_per_100_days": 84.7,
+    "maybes_per_100_days": 15.3,
+    "broken_per_100_days": 57.15,
+    "shared_per_100_days": 22.783333,
+    "let_down_per_100_days": 13.65,
+    "marie_per_100_days": 32.621667,
+    "johnny_per_100_days": 119.5415,
+    "forgiveness_gap": 0.0
+   },
+   "109": {
+    "promises_per_100_days": 15.6,
+    "maybes_per_100_days": 84.4,
+    "broken_per_100_days": 10.783333,
+    "shared_per_100_days": 24.2,
+    "let_down_per_100_days": 13.566667,
+    "marie_per_100_days": 32.805,
+    "johnny_per_100_days": 120.4465,
+    "forgiveness_gap": 0.0
+   },
+   "110": {
+    "promises_per_100_days": 39.383333,
+    "maybes_per_100_days": 60.616667,
+    "broken_per_100_days": 27.616667,
+    "shared_per_100_days": 23.383333,
+    "let_down_per_100_days": 13.666667,
+    "marie_per_100_days": 32.073333,
+    "johnny_per_100_days": 117.898667,
+    "forgiveness_gap": 0.0
+   },
+   "111": {
+    "promises_per_100_days": 48.566667,
+    "maybes_per_100_days": 51.433333,
+    "broken_per_100_days": 35.3,
+    "shared_per_100_days": 22.866667,
+    "let_down_per_100_days": 13.15,
+    "marie_per_100_days": 32.516667,
+    "johnny_per_100_days": 117.415,
+    "forgiveness_gap": 0.0
+   },
+   "112": {
+    "promises_per_100_days": 38.65,
+    "maybes_per_100_days": 61.35,
+    "broken_per_100_days": 12.6,
+    "shared_per_100_days": 23.983333,
+    "let_down_per_100_days": 13.5,
+    "marie_per_100_days": 35.523333,
+    "johnny_per_100_days": 120.487,
+    "forgiveness_gap": 0.0
+   },
+   "113": {
+    "promises_per_100_days": 97.166667,
+    "maybes_per_100_days": 2.833333,
+    "broken_per_100_days": 60.333333,
+    "shared_per_100_days": 23.216667,
+    "let_down_per_100_days": 14.266667,
+    "marie_per_100_days": 31.966667,
+    "johnny_per_100_days": 119.818333,
+    "forgiveness_gap": 0.0
+   },
+   "114": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 23.15,
+    "let_down_per_100_days": 12.716667,
+    "marie_per_100_days": 34.931667,
+    "johnny_per_100_days": 120.4345,
+    "forgiveness_gap": 0.0
+   },
+   "115": {
+    "promises_per_100_days": 87.116667,
+    "maybes_per_100_days": 12.883333,
+    "broken_per_100_days": 46.966667,
+    "shared_per_100_days": 24.416667,
+    "let_down_per_100_days": 13.083333,
+    "marie_per_100_days": 34.496667,
+    "johnny_per_100_days": 119.009,
+    "forgiveness_gap": 0.0
+   },
+   "116": {
+    "promises_per_100_days": 35.416667,
+    "maybes_per_100_days": 64.583333,
+    "broken_per_100_days": 9.8,
+    "shared_per_100_days": 25.666667,
+    "let_down_per_100_days": 11.15,
+    "marie_per_100_days": 38.123333,
+    "johnny_per_100_days": 117.543667,
+    "forgiveness_gap": 0.0
+   },
+   "117": {
+    "promises_per_100_days": 61.933333,
+    "maybes_per_100_days": 38.066667,
+    "broken_per_100_days": 32.983333,
+    "shared_per_100_days": 22.783333,
+    "let_down_per_100_days": 13.083333,
+    "marie_per_100_days": 32.906667,
+    "johnny_per_100_days": 119.428667,
+    "forgiveness_gap": 0.0
+   },
+   "118": {
+    "promises_per_100_days": 70.0,
+    "maybes_per_100_days": 18.016667,
+    "broken_per_100_days": 41.133333,
+    "shared_per_100_days": 25.75,
+    "let_down_per_100_days": 7.583333,
+    "marie_per_100_days": 41.975,
+    "johnny_per_100_days": 118.219167,
+    "forgiveness_gap": 0.0
+   },
+   "119": {
+    "promises_per_100_days": 40.466667,
+    "maybes_per_100_days": 59.533333,
+    "broken_per_100_days": 30.116667,
+    "shared_per_100_days": 23.716667,
+    "let_down_per_100_days": 13.6,
+    "marie_per_100_days": 32.51,
+    "johnny_per_100_days": 119.538,
+    "forgiveness_gap": 0.0
+   },
+   "120": {
+    "promises_per_100_days": 72.0,
+    "maybes_per_100_days": 28.0,
+    "broken_per_100_days": 44.216667,
+    "shared_per_100_days": 22.883333,
+    "let_down_per_100_days": 14.483333,
+    "marie_per_100_days": 31.891667,
+    "johnny_per_100_days": 119.4775,
+    "forgiveness_gap": 0.0
+   },
+   "121": {
+    "promises_per_100_days": 2.066667,
+    "maybes_per_100_days": 97.933333,
+    "broken_per_100_days": 1.333333,
+    "shared_per_100_days": 21.283333,
+    "let_down_per_100_days": 14.683333,
+    "marie_per_100_days": 32.523333,
+    "johnny_per_100_days": 122.315333,
+    "forgiveness_gap": 0.0
+   },
+   "122": {
+    "promises_per_100_days": 52.95,
+    "maybes_per_100_days": 47.05,
+    "broken_per_100_days": 26.25,
+    "shared_per_100_days": 25.7,
+    "let_down_per_100_days": 10.983333,
+    "marie_per_100_days": 38.49,
+    "johnny_per_100_days": 117.620333,
+    "forgiveness_gap": 0.0
+   },
+   "123": {
+    "promises_per_100_days": 51.483333,
+    "maybes_per_100_days": 48.516667,
+    "broken_per_100_days": 21.766667,
+    "shared_per_100_days": 24.483333,
+    "let_down_per_100_days": 12.883333,
+    "marie_per_100_days": 35.608333,
+    "johnny_per_100_days": 117.859167,
+    "forgiveness_gap": 0.0
+   },
+   "124": {
+    "promises_per_100_days": 84.0,
+    "maybes_per_100_days": 16.0,
+    "broken_per_100_days": 45.95,
+    "shared_per_100_days": 22.683333,
+    "let_down_per_100_days": 13.95,
+    "marie_per_100_days": 32.47,
+    "johnny_per_100_days": 120.672667,
+    "forgiveness_gap": 0.0
+   },
+   "125": {
+    "promises_per_100_days": 53.366667,
+    "maybes_per_100_days": 46.633333,
+    "broken_per_100_days": 38.833333,
+    "shared_per_100_days": 22.783333,
+    "let_down_per_100_days": 14.25,
+    "marie_per_100_days": 33.441667,
+    "johnny_per_100_days": 119.8725,
+    "forgiveness_gap": 0.0
+   },
+   "126": {
+    "promises_per_100_days": 39.983333,
+    "maybes_per_100_days": 60.016667,
+    "broken_per_100_days": 18.866667,
+    "shared_per_100_days": 27.15,
+    "let_down_per_100_days": 9.366667,
+    "marie_per_100_days": 41.091667,
+    "johnny_per_100_days": 119.3025,
+    "forgiveness_gap": 0.0
+   },
+   "127": {
+    "promises_per_100_days": 53.5,
+    "maybes_per_100_days": 46.5,
+    "broken_per_100_days": 8.6,
+    "shared_per_100_days": 24.266667,
+    "let_down_per_100_days": 13.95,
+    "marie_per_100_days": 34.89,
+    "johnny_per_100_days": 120.098667,
+    "forgiveness_gap": 0.0
+   },
+   "128": {
+    "promises_per_100_days": 52.116667,
+    "maybes_per_100_days": 47.883333,
+    "broken_per_100_days": 36.883333,
+    "shared_per_100_days": 23.166667,
+    "let_down_per_100_days": 13.866667,
+    "marie_per_100_days": 32.94,
+    "johnny_per_100_days": 119.905333,
+    "forgiveness_gap": 0.0
+   },
+   "129": {
+    "promises_per_100_days": 11.016667,
+    "maybes_per_100_days": 88.983333,
+    "broken_per_100_days": 7.4,
+    "shared_per_100_days": 23.966667,
+    "let_down_per_100_days": 14.133333,
+    "marie_per_100_days": 32.855,
+    "johnny_per_100_days": 121.884833,
+    "forgiveness_gap": 0.0
+   },
+   "130": {
+    "promises_per_100_days": 70.0,
+    "maybes_per_100_days": 30.0,
+    "broken_per_100_days": 50.016667,
+    "shared_per_100_days": 23.1,
+    "let_down_per_100_days": 13.366667,
+    "marie_per_100_days": 33.0,
+    "johnny_per_100_days": 120.783333,
+    "forgiveness_gap": 0.0
+   },
+   "131": {
+    "promises_per_100_days": 40.633333,
+    "maybes_per_100_days": 59.366667,
+    "broken_per_100_days": 24.216667,
+    "shared_per_100_days": 22.633333,
+    "let_down_per_100_days": 13.7,
+    "marie_per_100_days": 32.728333,
+    "johnny_per_100_days": 120.970167,
+    "forgiveness_gap": 0.0
+   },
+   "132": {
+    "promises_per_100_days": 17.583333,
+    "maybes_per_100_days": 70.533333,
+    "broken_per_100_days": 11.05,
+    "shared_per_100_days": 21.9,
+    "let_down_per_100_days": 10.833333,
+    "marie_per_100_days": 35.311667,
+    "johnny_per_100_days": 116.1885,
+    "forgiveness_gap": 0.0
+   },
+   "133": {
+    "promises_per_100_days": 65.966667,
+    "maybes_per_100_days": 34.033333,
+    "broken_per_100_days": 29.15,
+    "shared_per_100_days": 24.15,
+    "let_down_per_100_days": 12.766667,
+    "marie_per_100_days": 34.681667,
+    "johnny_per_100_days": 119.472833,
+    "forgiveness_gap": 0.0
+   },
+   "134": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 22.716667,
+    "let_down_per_100_days": 14.85,
+    "marie_per_100_days": 31.373333,
+    "johnny_per_100_days": 119.602,
+    "forgiveness_gap": 0.0
+   },
+   "135": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 23.216667,
+    "let_down_per_100_days": 13.516667,
+    "marie_per_100_days": 34.301667,
+    "johnny_per_100_days": 120.603833,
+    "forgiveness_gap": 0.0
+   },
+   "136": {
+    "promises_per_100_days": 100.0,
+    "maybes_per_100_days": 0.0,
+    "broken_per_100_days": 55.95,
+    "shared_per_100_days": 22.2,
+    "let_down_per_100_days": 13.95,
+    "marie_per_100_days": 32.38,
+    "johnny_per_100_days": 121.384,
+    "forgiveness_gap": 0.0
+   },
+   "137": {
+    "promises_per_100_days": 83.383333,
+    "maybes_per_100_days": 16.616667,
+    "broken_per_100_days": 54.383333,
+    "shared_per_100_days": 24.266667,
+    "let_down_per_100_days": 13.033333,
+    "marie_per_100_days": 34.19,
+    "johnny_per_100_days": 117.933667,
+    "forgiveness_gap": 0.0
+   },
+   "138": {
+    "promises_per_100_days": 86.033333,
+    "maybes_per_100_days": 13.966667,
+    "broken_per_100_days": 48.15,
+    "shared_per_100_days": 23.95,
+    "let_down_per_100_days": 11.033333,
+    "marie_per_100_days": 36.225,
+    "johnny_per_100_days": 117.4725,
+    "forgiveness_gap": 0.0
+   },
+   "139": {
+    "promises_per_100_days": 51.666667,
+    "maybes_per_100_days": 48.333333,
+    "broken_per_100_days": 31.45,
+    "shared_per_100_days": 22.133333,
+    "let_down_per_100_days": 14.616667,
+    "marie_per_100_days": 30.736667,
+    "johnny_per_100_days": 120.192667,
+    "forgiveness_gap": 0.0
+   },
+   "140": {
+    "promises_per_100_days": 46.85,
+    "maybes_per_100_days": 53.15,
+    "broken_per_100_days": 19.866667,
+    "shared_per_100_days": 26.533333,
+    "let_down_per_100_days": 10.9,
+    "marie_per_100_days": 39.565,
+    "johnny_per_100_days": 121.6995,
+    "forgiveness_gap": 0.0
+   }
+  },
+  "carry_equal": {
+   "101": {
+    "promises_per_100_days": 84.35,
+    "maybes_per_100_days": 15.65,
+    "broken_per_100_days": 28.933333,
+    "shared_per_100_days": 34.183333,
+    "let_down_per_100_days": 12.533333,
+    "marie_per_100_days": 42.886667,
+    "johnny_per_100_days": 124.849333,
+    "forgiveness_gap": 0.273929
+   },
+   "102": {
+    "promises_per_100_days": 4.183333,
+    "maybes_per_100_days": 95.816667,
+    "broken_per_100_days": 3.833333,
+    "shared_per_100_days": 27.483333,
+    "let_down_per_100_days": 12.1,
+    "marie_per_100_days": 38.801667,
+    "johnny_per_100_days": 125.337167,
+    "forgiveness_gap": 0.284643
+   },
+   "103": {
+    "promises_per_100_days": 26.3,
+    "maybes_per_100_days": 73.7,
+    "broken_per_100_days": 26.1,
+    "shared_per_100_days": 27.216667,
+    "let_down_per_100_days": 10.616667,
+    "marie_per_100_days": 39.463333,
+    "johnny_per_100_days": 124.782333,
+    "forgiveness_gap": 0.289643
+   },
+   "104": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 21.766667,
+    "let_down_per_100_days": 15.216667,
+    "marie_per_100_days": 32.031667,
+    "johnny_per_100_days": 112.447833,
+    "forgiveness_gap": 0.278571
+   },
+   "105": {
+    "promises_per_100_days": 50.466667,
+    "maybes_per_100_days": 49.533333,
+    "broken_per_100_days": 35.633333,
+    "shared_per_100_days": 30.1,
+    "let_down_per_100_days": 6.816667,
+    "marie_per_100_days": 45.85,
+    "johnny_per_100_days": 128.433333,
+    "forgiveness_gap": 0.273214
+   },
+   "106": {
+    "promises_per_100_days": 30.033333,
+    "maybes_per_100_days": 69.966667,
+    "broken_per_100_days": 28.283333,
+    "shared_per_100_days": 34.066667,
+    "let_down_per_100_days": 12.366667,
+    "marie_per_100_days": 42.083333,
+    "johnny_per_100_days": 126.935,
+    "forgiveness_gap": 0.291429
+   },
+   "107": {
+    "promises_per_100_days": 49.683333,
+    "maybes_per_100_days": 50.316667,
+    "broken_per_100_days": 10.116667,
+    "shared_per_100_days": 32.666667,
+    "let_down_per_100_days": 7.85,
+    "marie_per_100_days": 46.478333,
+    "johnny_per_100_days": 130.730167,
+    "forgiveness_gap": 0.284643
+   },
+   "108": {
+    "promises_per_100_days": 41.25,
+    "maybes_per_100_days": 58.75,
+    "broken_per_100_days": 25.716667,
+    "shared_per_100_days": 34.733333,
+    "let_down_per_100_days": 12.716667,
+    "marie_per_100_days": 42.938333,
+    "johnny_per_100_days": 131.0015,
+    "forgiveness_gap": 0.295714
+   },
+   "109": {
+    "promises_per_100_days": 49.05,
+    "maybes_per_100_days": 50.95,
+    "broken_per_100_days": 9.883333,
+    "shared_per_100_days": 33.633333,
+    "let_down_per_100_days": 8.383333,
+    "marie_per_100_days": 46.695,
+    "johnny_per_100_days": 133.086833,
+    "forgiveness_gap": 0.282143
+   },
+   "110": {
+    "promises_per_100_days": 61.533333,
+    "maybes_per_100_days": 38.466667,
+    "broken_per_100_days": 36.0,
+    "shared_per_100_days": 20.15,
+    "let_down_per_100_days": 8.8,
+    "marie_per_100_days": 37.223333,
+    "johnny_per_100_days": 116.018667,
+    "forgiveness_gap": 0.2875
+   },
+   "111": {
+    "promises_per_100_days": 71.95,
+    "maybes_per_100_days": 28.05,
+    "broken_per_100_days": 25.333333,
+    "shared_per_100_days": 33.733333,
+    "let_down_per_100_days": 6.066667,
+    "marie_per_100_days": 48.918333,
+    "johnny_per_100_days": 125.6355,
+    "forgiveness_gap": 0.283571
+   },
+   "112": {
+    "promises_per_100_days": 67.85,
+    "maybes_per_100_days": 32.15,
+    "broken_per_100_days": 44.05,
+    "shared_per_100_days": 15.2,
+    "let_down_per_100_days": 6.7,
+    "marie_per_100_days": 35.948333,
+    "johnny_per_100_days": 115.231167,
+    "forgiveness_gap": 0.281071
+   },
+   "113": {
+    "promises_per_100_days": 50.133333,
+    "maybes_per_100_days": 49.866667,
+    "broken_per_100_days": 7.55,
+    "shared_per_100_days": 39.616667,
+    "let_down_per_100_days": 8.933333,
+    "marie_per_100_days": 50.146667,
+    "johnny_per_100_days": 133.834,
+    "forgiveness_gap": 0.288929
+   },
+   "114": {
+    "promises_per_100_days": 39.15,
+    "maybes_per_100_days": 60.85,
+    "broken_per_100_days": 24.116667,
+    "shared_per_100_days": 20.833333,
+    "let_down_per_100_days": 8.966667,
+    "marie_per_100_days": 37.766667,
+    "johnny_per_100_days": 120.456667,
+    "forgiveness_gap": 0.282857
+   },
+   "115": {
+    "promises_per_100_days": 76.966667,
+    "maybes_per_100_days": 23.033333,
+    "broken_per_100_days": 36.05,
+    "shared_per_100_days": 24.1,
+    "let_down_per_100_days": 11.9,
+    "marie_per_100_days": 36.913333,
+    "johnny_per_100_days": 121.467333,
+    "forgiveness_gap": 0.2725
+   },
+   "116": {
+    "promises_per_100_days": 23.383333,
+    "maybes_per_100_days": 76.616667,
+    "broken_per_100_days": 23.183333,
+    "shared_per_100_days": 27.516667,
+    "let_down_per_100_days": 10.75,
+    "marie_per_100_days": 39.656667,
+    "johnny_per_100_days": 119.383667,
+    "forgiveness_gap": 0.279643
+   },
+   "117": {
+    "promises_per_100_days": 50.333333,
+    "maybes_per_100_days": 49.666667,
+    "broken_per_100_days": 6.4,
+    "shared_per_100_days": 42.5,
+    "let_down_per_100_days": 7.983333,
+    "marie_per_100_days": 53.081667,
+    "johnny_per_100_days": 133.587833,
+    "forgiveness_gap": 0.278214
+   },
+   "118": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.366667,
+    "let_down_per_100_days": 12.566667,
+    "marie_per_100_days": 40.39,
+    "johnny_per_100_days": 125.622,
+    "forgiveness_gap": 0.282857
+   },
+   "119": {
+    "promises_per_100_days": 37.5,
+    "maybes_per_100_days": 62.5,
+    "broken_per_100_days": 23.016667,
+    "shared_per_100_days": 43.766667,
+    "let_down_per_100_days": 10.366667,
+    "marie_per_100_days": 51.438333,
+    "johnny_per_100_days": 132.4515,
+    "forgiveness_gap": 0.288214
+   },
+   "120": {
+    "promises_per_100_days": 24.316667,
+    "maybes_per_100_days": 75.683333,
+    "broken_per_100_days": 13.083333,
+    "shared_per_100_days": 29.983333,
+    "let_down_per_100_days": 12.85,
+    "marie_per_100_days": 39.761667,
+    "johnny_per_100_days": 126.071833,
+    "forgiveness_gap": 0.2825
+   },
+   "121": {
+    "promises_per_100_days": 55.35,
+    "maybes_per_100_days": 44.65,
+    "broken_per_100_days": 12.983333,
+    "shared_per_100_days": 31.366667,
+    "let_down_per_100_days": 10.633333,
+    "marie_per_100_days": 42.64,
+    "johnny_per_100_days": 132.408667,
+    "forgiveness_gap": 0.285357
+   },
+   "122": {
+    "promises_per_100_days": 50.916667,
+    "maybes_per_100_days": 9.75,
+    "broken_per_100_days": 7.333333,
+    "shared_per_100_days": 36.566667,
+    "let_down_per_100_days": 6.783333,
+    "marie_per_100_days": 50.636667,
+    "johnny_per_100_days": 133.404333,
+    "forgiveness_gap": 0.2875
+   },
+   "123": {
+    "promises_per_100_days": 10.983333,
+    "maybes_per_100_days": 89.016667,
+    "broken_per_100_days": 8.883333,
+    "shared_per_100_days": 29.966667,
+    "let_down_per_100_days": 11.066667,
+    "marie_per_100_days": 41.143333,
+    "johnny_per_100_days": 122.989667,
+    "forgiveness_gap": 0.286071
+   },
+   "124": {
+    "promises_per_100_days": 51.05,
+    "maybes_per_100_days": 24.566667,
+    "broken_per_100_days": 36.416667,
+    "shared_per_100_days": 19.0,
+    "let_down_per_100_days": 3.65,
+    "marie_per_100_days": 43.035,
+    "johnny_per_100_days": 118.883833,
+    "forgiveness_gap": 0.274643
+   },
+   "125": {
+    "promises_per_100_days": 12.45,
+    "maybes_per_100_days": 63.3,
+    "broken_per_100_days": 7.233333,
+    "shared_per_100_days": 28.05,
+    "let_down_per_100_days": 7.466667,
+    "marie_per_100_days": 44.32,
+    "johnny_per_100_days": 125.434333,
+    "forgiveness_gap": 0.280357
+   },
+   "126": {
+    "promises_per_100_days": 61.533333,
+    "maybes_per_100_days": 38.466667,
+    "broken_per_100_days": 15.85,
+    "shared_per_100_days": 32.533333,
+    "let_down_per_100_days": 11.933333,
+    "marie_per_100_days": 42.33,
+    "johnny_per_100_days": 131.149,
+    "forgiveness_gap": 0.275357
+   },
+   "127": {
+    "promises_per_100_days": 35.233333,
+    "maybes_per_100_days": 64.766667,
+    "broken_per_100_days": 10.866667,
+    "shared_per_100_days": 22.766667,
+    "let_down_per_100_days": 8.583333,
+    "marie_per_100_days": 39.013333,
+    "johnny_per_100_days": 119.605667,
+    "forgiveness_gap": 0.291429
+   },
+   "128": {
+    "promises_per_100_days": 69.366667,
+    "maybes_per_100_days": 30.633333,
+    "broken_per_100_days": 18.9,
+    "shared_per_100_days": 37.3,
+    "let_down_per_100_days": 11.7,
+    "marie_per_100_days": 45.825,
+    "johnny_per_100_days": 127.515833,
+    "forgiveness_gap": 0.281429
+   },
+   "129": {
+    "promises_per_100_days": 64.933333,
+    "maybes_per_100_days": 35.066667,
+    "broken_per_100_days": 18.366667,
+    "shared_per_100_days": 33.25,
+    "let_down_per_100_days": 10.083333,
+    "marie_per_100_days": 44.685,
+    "johnny_per_100_days": 127.993833,
+    "forgiveness_gap": 0.268929
+   },
+   "130": {
+    "promises_per_100_days": 42.216667,
+    "maybes_per_100_days": 54.05,
+    "broken_per_100_days": 18.75,
+    "shared_per_100_days": 11.1,
+    "let_down_per_100_days": 8.6,
+    "marie_per_100_days": 31.51,
+    "johnny_per_100_days": 112.673,
+    "forgiveness_gap": 0.289286
+   },
+   "131": {
+    "promises_per_100_days": 72.45,
+    "maybes_per_100_days": 27.55,
+    "broken_per_100_days": 19.2,
+    "shared_per_100_days": 37.85,
+    "let_down_per_100_days": 14.366667,
+    "marie_per_100_days": 43.333333,
+    "johnny_per_100_days": 130.241667,
+    "forgiveness_gap": 0.272143
+   },
+   "132": {
+    "promises_per_100_days": 50.933333,
+    "maybes_per_100_days": 49.066667,
+    "broken_per_100_days": 30.166667,
+    "shared_per_100_days": 18.1,
+    "let_down_per_100_days": 3.35,
+    "marie_per_100_days": 39.38,
+    "johnny_per_100_days": 118.489,
+    "forgiveness_gap": 0.277857
+   },
+   "133": {
+    "promises_per_100_days": 48.8,
+    "maybes_per_100_days": 51.2,
+    "broken_per_100_days": 28.75,
+    "shared_per_100_days": 38.633333,
+    "let_down_per_100_days": 10.933333,
+    "marie_per_100_days": 47.466667,
+    "johnny_per_100_days": 133.956667,
+    "forgiveness_gap": 0.271429
+   },
+   "134": {
+    "promises_per_100_days": 5.216667,
+    "maybes_per_100_days": 94.783333,
+    "broken_per_100_days": 4.966667,
+    "shared_per_100_days": 31.816667,
+    "let_down_per_100_days": 10.883333,
+    "marie_per_100_days": 42.55,
+    "johnny_per_100_days": 124.961667,
+    "forgiveness_gap": 0.271786
+   },
+   "135": {
+    "promises_per_100_days": 50.8,
+    "maybes_per_100_days": 49.2,
+    "broken_per_100_days": 30.25,
+    "shared_per_100_days": 37.45,
+    "let_down_per_100_days": 10.633333,
+    "marie_per_100_days": 47.005,
+    "johnny_per_100_days": 134.378167,
+    "forgiveness_gap": 0.273929
+   },
+   "136": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 24.1,
+    "let_down_per_100_days": 10.55,
+    "marie_per_100_days": 38.403333,
+    "johnny_per_100_days": 123.076,
+    "forgiveness_gap": 0.286786
+   },
+   "137": {
+    "promises_per_100_days": 85.183333,
+    "maybes_per_100_days": 14.816667,
+    "broken_per_100_days": 33.1,
+    "shared_per_100_days": 28.65,
+    "let_down_per_100_days": 11.716667,
+    "marie_per_100_days": 39.915,
+    "johnny_per_100_days": 123.4845,
+    "forgiveness_gap": 0.276429
+   },
+   "138": {
+    "promises_per_100_days": 40.05,
+    "maybes_per_100_days": 59.95,
+    "broken_per_100_days": 11.333333,
+    "shared_per_100_days": 26.45,
+    "let_down_per_100_days": 10.483333,
+    "marie_per_100_days": 39.961667,
+    "johnny_per_100_days": 123.885167,
+    "forgiveness_gap": 0.288571
+   },
+   "139": {
+    "promises_per_100_days": 60.566667,
+    "maybes_per_100_days": 14.0,
+    "broken_per_100_days": 17.816667,
+    "shared_per_100_days": 31.2,
+    "let_down_per_100_days": 6.733333,
+    "marie_per_100_days": 45.755,
+    "johnny_per_100_days": 129.1465,
+    "forgiveness_gap": 0.2925
+   },
+   "140": {
+    "promises_per_100_days": 65.6,
+    "maybes_per_100_days": 34.4,
+    "broken_per_100_days": 22.633333,
+    "shared_per_100_days": 26.933333,
+    "let_down_per_100_days": 12.2,
+    "marie_per_100_days": 38.383333,
+    "johnny_per_100_days": 127.886667,
+    "forgiveness_gap": 0.285
+   }
+  },
+  "carry_heavy": {
+   "101": {
+    "promises_per_100_days": 31.083333,
+    "maybes_per_100_days": 68.916667,
+    "broken_per_100_days": 17.8,
+    "shared_per_100_days": 34.033333,
+    "let_down_per_100_days": 11.383333,
+    "marie_per_100_days": 44.091667,
+    "johnny_per_100_days": 126.5225,
+    "forgiveness_gap": 0.335357
+   },
+   "102": {
+    "promises_per_100_days": 42.0,
+    "maybes_per_100_days": 58.0,
+    "broken_per_100_days": 38.95,
+    "shared_per_100_days": 32.933333,
+    "let_down_per_100_days": 9.7,
+    "marie_per_100_days": 43.883333,
+    "johnny_per_100_days": 130.676667,
+    "forgiveness_gap": 0.355714
+   },
+   "103": {
+    "promises_per_100_days": 6.5,
+    "maybes_per_100_days": 93.5,
+    "broken_per_100_days": 4.433333,
+    "shared_per_100_days": 23.0,
+    "let_down_per_100_days": 8.6,
+    "marie_per_100_days": 39.073333,
+    "johnny_per_100_days": 121.713667,
+    "forgiveness_gap": 0.342143
+   },
+   "104": {
+    "promises_per_100_days": 7.633333,
+    "maybes_per_100_days": 54.05,
+    "broken_per_100_days": 4.3,
+    "shared_per_100_days": 39.383333,
+    "let_down_per_100_days": 7.066667,
+    "marie_per_100_days": 50.788333,
+    "johnny_per_100_days": 132.559833,
+    "forgiveness_gap": 0.353571
+   },
+   "105": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 31.316667,
+    "let_down_per_100_days": 13.7,
+    "marie_per_100_days": 39.875,
+    "johnny_per_100_days": 126.500833,
+    "forgiveness_gap": 0.345
+   },
+   "106": {
+    "promises_per_100_days": 29.966667,
+    "maybes_per_100_days": 70.033333,
+    "broken_per_100_days": 28.4,
+    "shared_per_100_days": 33.916667,
+    "let_down_per_100_days": 12.4,
+    "marie_per_100_days": 41.965,
+    "johnny_per_100_days": 126.7945,
+    "forgiveness_gap": 0.353929
+   },
+   "107": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 15.116667,
+    "let_down_per_100_days": 10.45,
+    "marie_per_100_days": 32.655,
+    "johnny_per_100_days": 112.8815,
+    "forgiveness_gap": 0.351429
+   },
+   "108": {
+    "promises_per_100_days": 20.95,
+    "maybes_per_100_days": 79.05,
+    "broken_per_100_days": 12.833333,
+    "shared_per_100_days": 30.45,
+    "let_down_per_100_days": 13.033333,
+    "marie_per_100_days": 40.028333,
+    "johnny_per_100_days": 127.130167,
+    "forgiveness_gap": 0.351429
+   },
+   "109": {
+    "promises_per_100_days": 34.9,
+    "maybes_per_100_days": 65.1,
+    "broken_per_100_days": 22.866667,
+    "shared_per_100_days": 34.733333,
+    "let_down_per_100_days": 8.733333,
+    "marie_per_100_days": 47.205,
+    "johnny_per_100_days": 127.974833,
+    "forgiveness_gap": 0.3325
+   },
+   "110": {
+    "promises_per_100_days": 6.283333,
+    "maybes_per_100_days": 52.883333,
+    "broken_per_100_days": 3.616667,
+    "shared_per_100_days": 41.233333,
+    "let_down_per_100_days": 5.35,
+    "marie_per_100_days": 55.403333,
+    "johnny_per_100_days": 133.879333,
+    "forgiveness_gap": 0.343929
+   },
+   "111": {
+    "promises_per_100_days": 58.866667,
+    "maybes_per_100_days": 41.133333,
+    "broken_per_100_days": 13.516667,
+    "shared_per_100_days": 23.766667,
+    "let_down_per_100_days": 6.85,
+    "marie_per_100_days": 42.695,
+    "johnny_per_100_days": 119.341833,
+    "forgiveness_gap": 0.358571
+   },
+   "112": {
+    "promises_per_100_days": 34.366667,
+    "maybes_per_100_days": 65.633333,
+    "broken_per_100_days": 32.166667,
+    "shared_per_100_days": 33.083333,
+    "let_down_per_100_days": 9.483333,
+    "marie_per_100_days": 44.378333,
+    "johnny_per_100_days": 127.2185,
+    "forgiveness_gap": 0.354286
+   },
+   "113": {
+    "promises_per_100_days": 97.85,
+    "maybes_per_100_days": 2.15,
+    "broken_per_100_days": 58.483333,
+    "shared_per_100_days": 8.766667,
+    "let_down_per_100_days": 2.633333,
+    "marie_per_100_days": 36.325,
+    "johnny_per_100_days": 110.274167,
+    "forgiveness_gap": 0.343571
+   },
+   "114": {
+    "promises_per_100_days": 48.916667,
+    "maybes_per_100_days": 18.233333,
+    "broken_per_100_days": 48.383333,
+    "shared_per_100_days": 10.583333,
+    "let_down_per_100_days": 1.716667,
+    "marie_per_100_days": 37.218333,
+    "johnny_per_100_days": 113.003833,
+    "forgiveness_gap": 0.343214
+   },
+   "115": {
+    "promises_per_100_days": 98.133333,
+    "maybes_per_100_days": 1.866667,
+    "broken_per_100_days": 95.066667,
+    "shared_per_100_days": 2.316667,
+    "let_down_per_100_days": 0.733333,
+    "marie_per_100_days": 30.955,
+    "johnny_per_100_days": 104.8565,
+    "forgiveness_gap": 0.341071
+   },
+   "116": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 28.85,
+    "let_down_per_100_days": 12.633333,
+    "marie_per_100_days": 39.368333,
+    "johnny_per_100_days": 124.6505,
+    "forgiveness_gap": 0.345
+   },
+   "117": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 21.7,
+    "let_down_per_100_days": 10.05,
+    "marie_per_100_days": 36.86,
+    "johnny_per_100_days": 119.856333,
+    "forgiveness_gap": 0.346786
+   },
+   "118": {
+    "promises_per_100_days": 51.583333,
+    "maybes_per_100_days": 17.683333,
+    "broken_per_100_days": 10.1,
+    "shared_per_100_days": 24.55,
+    "let_down_per_100_days": 7.433333,
+    "marie_per_100_days": 42.715,
+    "johnny_per_100_days": 124.4295,
+    "forgiveness_gap": 0.337143
+   },
+   "119": {
+    "promises_per_100_days": 41.0,
+    "maybes_per_100_days": 59.0,
+    "broken_per_100_days": 25.2,
+    "shared_per_100_days": 37.866667,
+    "let_down_per_100_days": 9.183333,
+    "marie_per_100_days": 48.928333,
+    "johnny_per_100_days": 132.555167,
+    "forgiveness_gap": 0.350714
+   },
+   "120": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 15.516667,
+    "let_down_per_100_days": 5.6,
+    "marie_per_100_days": 37.246667,
+    "johnny_per_100_days": 114.709,
+    "forgiveness_gap": 0.342857
+   },
+   "121": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 64.4,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.566667,
+    "let_down_per_100_days": 10.266667,
+    "marie_per_100_days": 41.708333,
+    "johnny_per_100_days": 131.569167,
+    "forgiveness_gap": 0.348214
+   },
+   "122": {
+    "promises_per_100_days": 40.933333,
+    "maybes_per_100_days": 59.066667,
+    "broken_per_100_days": 4.3,
+    "shared_per_100_days": 34.666667,
+    "let_down_per_100_days": 6.25,
+    "marie_per_100_days": 50.058333,
+    "johnny_per_100_days": 127.055833,
+    "forgiveness_gap": 0.338571
+   },
+   "123": {
+    "promises_per_100_days": 51.733333,
+    "maybes_per_100_days": 48.266667,
+    "broken_per_100_days": 7.416667,
+    "shared_per_100_days": 32.416667,
+    "let_down_per_100_days": 9.383333,
+    "marie_per_100_days": 45.545,
+    "johnny_per_100_days": 127.271833,
+    "forgiveness_gap": 0.343214
+   },
+   "124": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 75.8,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 27.416667,
+    "let_down_per_100_days": 9.083333,
+    "marie_per_100_days": 42.236667,
+    "johnny_per_100_days": 126.462667,
+    "forgiveness_gap": 0.346786
+   },
+   "125": {
+    "promises_per_100_days": 3.033333,
+    "maybes_per_100_days": 68.033333,
+    "broken_per_100_days": 1.366667,
+    "shared_per_100_days": 36.116667,
+    "let_down_per_100_days": 9.483333,
+    "marie_per_100_days": 47.568333,
+    "johnny_per_100_days": 127.578833,
+    "forgiveness_gap": 0.335357
+   },
+   "126": {
+    "promises_per_100_days": 18.466667,
+    "maybes_per_100_days": 81.533333,
+    "broken_per_100_days": 18.366667,
+    "shared_per_100_days": 25.833333,
+    "let_down_per_100_days": 9.616667,
+    "marie_per_100_days": 39.933333,
+    "johnny_per_100_days": 124.068333,
+    "forgiveness_gap": 0.345357
+   },
+   "127": {
+    "promises_per_100_days": 20.85,
+    "maybes_per_100_days": 79.15,
+    "broken_per_100_days": 20.6,
+    "shared_per_100_days": 27.133333,
+    "let_down_per_100_days": 9.566667,
+    "marie_per_100_days": 40.36,
+    "johnny_per_100_days": 125.134667,
+    "forgiveness_gap": 0.360357
+   },
+   "128": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.483333,
+    "let_down_per_100_days": 11.533333,
+    "marie_per_100_days": 41.578333,
+    "johnny_per_100_days": 124.105167,
+    "forgiveness_gap": 0.343929
+   },
+   "129": {
+    "promises_per_100_days": 43.333333,
+    "maybes_per_100_days": 56.666667,
+    "broken_per_100_days": 26.466667,
+    "shared_per_100_days": 33.683333,
+    "let_down_per_100_days": 10.033333,
+    "marie_per_100_days": 45.26,
+    "johnny_per_100_days": 132.408,
+    "forgiveness_gap": 0.349286
+   },
+   "130": {
+    "promises_per_100_days": 4.666667,
+    "maybes_per_100_days": 71.283333,
+    "broken_per_100_days": 4.55,
+    "shared_per_100_days": 41.916667,
+    "let_down_per_100_days": 10.383333,
+    "marie_per_100_days": 50.158333,
+    "johnny_per_100_days": 131.7925,
+    "forgiveness_gap": 0.356786
+   },
+   "131": {
+    "promises_per_100_days": 88.233333,
+    "maybes_per_100_days": 11.766667,
+    "broken_per_100_days": 31.2,
+    "shared_per_100_days": 20.633333,
+    "let_down_per_100_days": 6.733333,
+    "marie_per_100_days": 40.733333,
+    "johnny_per_100_days": 119.676667,
+    "forgiveness_gap": 0.345357
+   },
+   "132": {
+    "promises_per_100_days": 8.0,
+    "maybes_per_100_days": 92.0,
+    "broken_per_100_days": 6.483333,
+    "shared_per_100_days": 17.666667,
+    "let_down_per_100_days": 9.033333,
+    "marie_per_100_days": 35.635,
+    "johnny_per_100_days": 117.062167,
+    "forgiveness_gap": 0.351429
+   },
+   "133": {
+    "promises_per_100_days": 12.383333,
+    "maybes_per_100_days": 87.616667,
+    "broken_per_100_days": 7.316667,
+    "shared_per_100_days": 65.583333,
+    "let_down_per_100_days": 7.616667,
+    "marie_per_100_days": 68.938333,
+    "johnny_per_100_days": 130.703167,
+    "forgiveness_gap": 0.343571
+   },
+   "134": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 31.266667,
+    "let_down_per_100_days": 15.45,
+    "marie_per_100_days": 38.013333,
+    "johnny_per_100_days": 127.069,
+    "forgiveness_gap": 0.338571
+   },
+   "135": {
+    "promises_per_100_days": 30.066667,
+    "maybes_per_100_days": 69.933333,
+    "broken_per_100_days": 17.95,
+    "shared_per_100_days": 19.733333,
+    "let_down_per_100_days": 7.5,
+    "marie_per_100_days": 38.821667,
+    "johnny_per_100_days": 118.388167,
+    "forgiveness_gap": 0.3325
+   },
+   "136": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 54.983333,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 31.716667,
+    "let_down_per_100_days": 8.483333,
+    "marie_per_100_days": 45.808333,
+    "johnny_per_100_days": 132.074167,
+    "forgiveness_gap": 0.343571
+   },
+   "137": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.166667,
+    "let_down_per_100_days": 12.95,
+    "marie_per_100_days": 39.78,
+    "johnny_per_100_days": 124.505667,
+    "forgiveness_gap": 0.346071
+   },
+   "138": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 25.85,
+    "let_down_per_100_days": 11.516667,
+    "marie_per_100_days": 38.548333,
+    "johnny_per_100_days": 124.0895,
+    "forgiveness_gap": 0.343929
+   },
+   "139": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 80.616667,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 39.666667,
+    "let_down_per_100_days": 11.316667,
+    "marie_per_100_days": 47.22,
+    "johnny_per_100_days": 127.551,
+    "forgiveness_gap": 0.342857
+   },
+   "140": {
+    "promises_per_100_days": 29.35,
+    "maybes_per_100_days": 70.65,
+    "broken_per_100_days": 29.183333,
+    "shared_per_100_days": 23.0,
+    "let_down_per_100_days": 10.45,
+    "marie_per_100_days": 36.731667,
+    "johnny_per_100_days": 124.637833,
+    "forgiveness_gap": 0.349286
+   }
+  },
+  "carry_heavy_no_foresight": {
+   "101": {
+    "promises_per_100_days": 25.65,
+    "maybes_per_100_days": 74.35,
+    "broken_per_100_days": 3.783333,
+    "shared_per_100_days": 30.483333,
+    "let_down_per_100_days": 13.283333,
+    "marie_per_100_days": 40.026667,
+    "johnny_per_100_days": 125.424667,
+    "forgiveness_gap": 0.335357
+   },
+   "102": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 31.316667,
+    "let_down_per_100_days": 15.5,
+    "marie_per_100_days": 37.948333,
+    "johnny_per_100_days": 127.7645,
+    "forgiveness_gap": 0.355714
+   },
+   "103": {
+    "promises_per_100_days": 13.683333,
+    "maybes_per_100_days": 58.283333,
+    "broken_per_100_days": 8.183333,
+    "shared_per_100_days": 34.566667,
+    "let_down_per_100_days": 10.1,
+    "marie_per_100_days": 45.871667,
+    "johnny_per_100_days": 131.849833,
+    "forgiveness_gap": 0.342143
+   },
+   "104": {
+    "promises_per_100_days": 15.883333,
+    "maybes_per_100_days": 84.116667,
+    "broken_per_100_days": 8.966667,
+    "shared_per_100_days": 34.45,
+    "let_down_per_100_days": 14.55,
+    "marie_per_100_days": 41.065,
+    "johnny_per_100_days": 127.6345,
+    "forgiveness_gap": 0.353571
+   },
+   "105": {
+    "promises_per_100_days": 16.866667,
+    "maybes_per_100_days": 83.133333,
+    "broken_per_100_days": 10.4,
+    "shared_per_100_days": 32.883333,
+    "let_down_per_100_days": 14.516667,
+    "marie_per_100_days": 40.02,
+    "johnny_per_100_days": 128.632667,
+    "forgiveness_gap": 0.345
+   },
+   "106": {
+    "promises_per_100_days": 15.2,
+    "maybes_per_100_days": 84.8,
+    "broken_per_100_days": 8.883333,
+    "shared_per_100_days": 34.883333,
+    "let_down_per_100_days": 15.533333,
+    "marie_per_100_days": 40.286667,
+    "johnny_per_100_days": 126.967667,
+    "forgiveness_gap": 0.353929
+   },
+   "107": {
+    "promises_per_100_days": 26.083333,
+    "maybes_per_100_days": 73.916667,
+    "broken_per_100_days": 4.066667,
+    "shared_per_100_days": 29.083333,
+    "let_down_per_100_days": 11.6,
+    "marie_per_100_days": 40.93,
+    "johnny_per_100_days": 126.557333,
+    "forgiveness_gap": 0.351429
+   },
+   "108": {
+    "promises_per_100_days": 27.066667,
+    "maybes_per_100_days": 72.933333,
+    "broken_per_100_days": 3.733333,
+    "shared_per_100_days": 28.666667,
+    "let_down_per_100_days": 11.9,
+    "marie_per_100_days": 40.356667,
+    "johnny_per_100_days": 125.980333,
+    "forgiveness_gap": 0.351429
+   },
+   "109": {
+    "promises_per_100_days": 41.2,
+    "maybes_per_100_days": 58.8,
+    "broken_per_100_days": 21.75,
+    "shared_per_100_days": 28.55,
+    "let_down_per_100_days": 12.75,
+    "marie_per_100_days": 39.25,
+    "johnny_per_100_days": 127.295,
+    "forgiveness_gap": 0.3325
+   },
+   "110": {
+    "promises_per_100_days": 6.35,
+    "maybes_per_100_days": 70.083333,
+    "broken_per_100_days": 4.05,
+    "shared_per_100_days": 34.2,
+    "let_down_per_100_days": 13.216667,
+    "marie_per_100_days": 42.34,
+    "johnny_per_100_days": 128.550333,
+    "forgiveness_gap": 0.343929
+   },
+   "111": {
+    "promises_per_100_days": 23.866667,
+    "maybes_per_100_days": 76.133333,
+    "broken_per_100_days": 8.333333,
+    "shared_per_100_days": 28.8,
+    "let_down_per_100_days": 13.25,
+    "marie_per_100_days": 39.078333,
+    "johnny_per_100_days": 123.536833,
+    "forgiveness_gap": 0.358571
+   },
+   "112": {
+    "promises_per_100_days": 17.25,
+    "maybes_per_100_days": 64.333333,
+    "broken_per_100_days": 10.1,
+    "shared_per_100_days": 33.9,
+    "let_down_per_100_days": 11.633333,
+    "marie_per_100_days": 43.79,
+    "johnny_per_100_days": 130.673667,
+    "forgiveness_gap": 0.354286
+   },
+   "113": {
+    "promises_per_100_days": 17.016667,
+    "maybes_per_100_days": 82.983333,
+    "broken_per_100_days": 10.5,
+    "shared_per_100_days": 33.366667,
+    "let_down_per_100_days": 14.583333,
+    "marie_per_100_days": 40.215,
+    "johnny_per_100_days": 129.397833,
+    "forgiveness_gap": 0.343571
+   },
+   "114": {
+    "promises_per_100_days": 19.666667,
+    "maybes_per_100_days": 80.333333,
+    "broken_per_100_days": 11.933333,
+    "shared_per_100_days": 31.45,
+    "let_down_per_100_days": 13.45,
+    "marie_per_100_days": 40.278333,
+    "johnny_per_100_days": 128.641833,
+    "forgiveness_gap": 0.343214
+   },
+   "115": {
+    "promises_per_100_days": 57.55,
+    "maybes_per_100_days": 42.45,
+    "broken_per_100_days": 19.266667,
+    "shared_per_100_days": 22.266667,
+    "let_down_per_100_days": 11.95,
+    "marie_per_100_days": 36.445,
+    "johnny_per_100_days": 120.610167,
+    "forgiveness_gap": 0.341071
+   },
+   "116": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 32.033333,
+    "let_down_per_100_days": 15.116667,
+    "marie_per_100_days": 38.906667,
+    "johnny_per_100_days": 126.740333,
+    "forgiveness_gap": 0.345
+   },
+   "117": {
+    "promises_per_100_days": 17.8,
+    "maybes_per_100_days": 82.2,
+    "broken_per_100_days": 10.133333,
+    "shared_per_100_days": 31.316667,
+    "let_down_per_100_days": 14.716667,
+    "marie_per_100_days": 38.86,
+    "johnny_per_100_days": 127.188,
+    "forgiveness_gap": 0.346786
+   },
+   "118": {
+    "promises_per_100_days": 9.283333,
+    "maybes_per_100_days": 90.716667,
+    "broken_per_100_days": 1.266667,
+    "shared_per_100_days": 29.566667,
+    "let_down_per_100_days": 13.583333,
+    "marie_per_100_days": 39.008333,
+    "johnny_per_100_days": 126.829167,
+    "forgiveness_gap": 0.337143
+   },
+   "119": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 32.9,
+    "let_down_per_100_days": 14.7,
+    "marie_per_100_days": 39.805,
+    "johnny_per_100_days": 128.9765,
+    "forgiveness_gap": 0.350714
+   },
+   "120": {
+    "promises_per_100_days": 20.0,
+    "maybes_per_100_days": 80.0,
+    "broken_per_100_days": 11.95,
+    "shared_per_100_days": 32.333333,
+    "let_down_per_100_days": 14.05,
+    "marie_per_100_days": 40.186667,
+    "johnny_per_100_days": 128.581,
+    "forgiveness_gap": 0.342857
+   },
+   "121": {
+    "promises_per_100_days": 9.483333,
+    "maybes_per_100_days": 66.616667,
+    "broken_per_100_days": 5.733333,
+    "shared_per_100_days": 29.833333,
+    "let_down_per_100_days": 12.316667,
+    "marie_per_100_days": 40.371667,
+    "johnny_per_100_days": 130.654833,
+    "forgiveness_gap": 0.348214
+   },
+   "122": {
+    "promises_per_100_days": 17.683333,
+    "maybes_per_100_days": 82.316667,
+    "broken_per_100_days": 10.366667,
+    "shared_per_100_days": 32.616667,
+    "let_down_per_100_days": 14.85,
+    "marie_per_100_days": 39.551667,
+    "johnny_per_100_days": 127.313833,
+    "forgiveness_gap": 0.338571
+   },
+   "123": {
+    "promises_per_100_days": 16.6,
+    "maybes_per_100_days": 83.4,
+    "broken_per_100_days": 9.733333,
+    "shared_per_100_days": 34.7,
+    "let_down_per_100_days": 14.95,
+    "marie_per_100_days": 40.791667,
+    "johnny_per_100_days": 127.444167,
+    "forgiveness_gap": 0.343214
+   },
+   "124": {
+    "promises_per_100_days": 32.883333,
+    "maybes_per_100_days": 67.116667,
+    "broken_per_100_days": 19.966667,
+    "shared_per_100_days": 31.5,
+    "let_down_per_100_days": 12.533333,
+    "marie_per_100_days": 41.243333,
+    "johnny_per_100_days": 130.213,
+    "forgiveness_gap": 0.346786
+   },
+   "125": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.766667,
+    "let_down_per_100_days": 15.9,
+    "marie_per_100_days": 37.186667,
+    "johnny_per_100_days": 127.009333,
+    "forgiveness_gap": 0.335357
+   },
+   "126": {
+    "promises_per_100_days": 16.5,
+    "maybes_per_100_days": 83.5,
+    "broken_per_100_days": 4.683333,
+    "shared_per_100_days": 27.05,
+    "let_down_per_100_days": 13.1,
+    "marie_per_100_days": 37.956667,
+    "johnny_per_100_days": 125.998667,
+    "forgiveness_gap": 0.345357
+   },
+   "127": {
+    "promises_per_100_days": 17.516667,
+    "maybes_per_100_days": 82.483333,
+    "broken_per_100_days": 10.666667,
+    "shared_per_100_days": 32.1,
+    "let_down_per_100_days": 15.25,
+    "marie_per_100_days": 38.715,
+    "johnny_per_100_days": 128.1745,
+    "forgiveness_gap": 0.360357
+   },
+   "128": {
+    "promises_per_100_days": 16.95,
+    "maybes_per_100_days": 83.05,
+    "broken_per_100_days": 10.45,
+    "shared_per_100_days": 32.45,
+    "let_down_per_100_days": 14.05,
+    "marie_per_100_days": 40.248333,
+    "johnny_per_100_days": 128.822833,
+    "forgiveness_gap": 0.343929
+   },
+   "129": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.85,
+    "let_down_per_100_days": 14.633333,
+    "marie_per_100_days": 38.575,
+    "johnny_per_100_days": 128.419167,
+    "forgiveness_gap": 0.349286
+   },
+   "130": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.066667,
+    "let_down_per_100_days": 14.633333,
+    "marie_per_100_days": 38.093333,
+    "johnny_per_100_days": 127.924667,
+    "forgiveness_gap": 0.356786
+   },
+   "131": {
+    "promises_per_100_days": 12.616667,
+    "maybes_per_100_days": 56.866667,
+    "broken_per_100_days": 3.883333,
+    "shared_per_100_days": 29.083333,
+    "let_down_per_100_days": 11.15,
+    "marie_per_100_days": 41.343333,
+    "johnny_per_100_days": 128.069667,
+    "forgiveness_gap": 0.345357
+   },
+   "132": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 31.783333,
+    "let_down_per_100_days": 14.866667,
+    "marie_per_100_days": 38.951667,
+    "johnny_per_100_days": 127.938833,
+    "forgiveness_gap": 0.351429
+   },
+   "133": {
+    "promises_per_100_days": 17.533333,
+    "maybes_per_100_days": 82.466667,
+    "broken_per_100_days": 10.283333,
+    "shared_per_100_days": 33.366667,
+    "let_down_per_100_days": 14.783333,
+    "marie_per_100_days": 40.071667,
+    "johnny_per_100_days": 128.0515,
+    "forgiveness_gap": 0.343571
+   },
+   "134": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 29.65,
+    "let_down_per_100_days": 15.833333,
+    "marie_per_100_days": 36.548333,
+    "johnny_per_100_days": 126.7445,
+    "forgiveness_gap": 0.338571
+   },
+   "135": {
+    "promises_per_100_days": 20.383333,
+    "maybes_per_100_days": 79.616667,
+    "broken_per_100_days": 11.9,
+    "shared_per_100_days": 31.45,
+    "let_down_per_100_days": 13.65,
+    "marie_per_100_days": 40.086667,
+    "johnny_per_100_days": 128.102667,
+    "forgiveness_gap": 0.3325
+   },
+   "136": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 28.7,
+    "let_down_per_100_days": 14.633333,
+    "marie_per_100_days": 37.233333,
+    "johnny_per_100_days": 127.39,
+    "forgiveness_gap": 0.343571
+   },
+   "137": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 34.316667,
+    "let_down_per_100_days": 15.916667,
+    "marie_per_100_days": 39.466667,
+    "johnny_per_100_days": 127.316667,
+    "forgiveness_gap": 0.346071
+   },
+   "138": {
+    "promises_per_100_days": 0.0,
+    "maybes_per_100_days": 100.0,
+    "broken_per_100_days": 0.0,
+    "shared_per_100_days": 30.783333,
+    "let_down_per_100_days": 14.933333,
+    "marie_per_100_days": 38.253333,
+    "johnny_per_100_days": 127.454333,
+    "forgiveness_gap": 0.343929
+   },
+   "139": {
+    "promises_per_100_days": 42.283333,
+    "maybes_per_100_days": 57.716667,
+    "broken_per_100_days": 11.733333,
+    "shared_per_100_days": 21.55,
+    "let_down_per_100_days": 11.7,
+    "marie_per_100_days": 36.201667,
+    "johnny_per_100_days": 121.537167,
+    "forgiveness_gap": 0.342857
+   },
+   "140": {
+    "promises_per_100_days": 5.35,
+    "maybes_per_100_days": 94.65,
+    "broken_per_100_days": 3.183333,
+    "shared_per_100_days": 28.866667,
+    "let_down_per_100_days": 15.133333,
+    "marie_per_100_days": 36.701667,
+    "johnny_per_100_days": 128.7355,
+    "forgiveness_gap": 0.349286
+   }
+  }
+ }
+}
