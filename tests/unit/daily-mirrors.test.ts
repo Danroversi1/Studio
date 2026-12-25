@@ -1,4 +1,4 @@
-// Only the agenda and delivery hooks can diverge from the registered
+// Only the agenda, delivery and trust hooks can diverge from the registered
 // source. In particular there must be no parallel edit to the scheduling,
 // sampling, reward, delivery or emotional feedback rules.
 import { readFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import { test } from "node:test";
 const read = (name: string) =>
   readFileSync(new URL("../../lib/rehearsal/" + name + ".ts", import.meta.url), "utf8").replaceAll("\r\n","\n");
 
-test("daily mirrors differ from registered code only at the check lifecycle hooks", () => {
+test("daily mirrors differ from registered code only at the check lifecycle and trust hooks", () => {
   const aftermath = read("daily-aftermath").split("\n").slice(1).join("\n")
     .replace("import { followRetests } from \"./daily-exchange\";\n", "import { followRetests } from \"./exchange\";\n");
   assert.equal(aftermath, read("aftermath"));
@@ -49,6 +49,7 @@ import { liveChecks } from "./live-checks";
   if (turn && s.goal && finished?.(s.goal.concern) && find(s.goal.concern))
     turn.why = "The lab comparison is complete. The wider question remains open.";
 `, "  const { goal, changed, turn } = decide(a, s, active, day, named, cue, recalled, attentionBeforeCue, link, policy, relationships, goals);\n")
-    .replace("        flow?.checks,\n", "");
+    .replace("        flow?.checks,\n", "")
+    .replace("flow?.recordEncounter?.inView?.(actors) ?? actors", "actors");
   assert.equal(engine, read("engine"));
 });

@@ -5,7 +5,7 @@ import { evidenceLabels, type EvidenceKey, type Outlook, type Proposal } from ".
 import type { PairPerspective, RelationshipFrame } from "./frames";
 import type { EncounterObservation, EncounterReader } from "./reading-types";
 import type { ReadingIssue } from "./reading-status";
-import type { Scene } from "./types";
+import type { Actor, Scene } from "./types";
 
 type PairScene = Scene & { perspective: PairPerspective };
 type Witness = {
@@ -13,7 +13,12 @@ type Witness = {
   // A description of the public act only. May differ from director-facing narration.
   visible: string; distracted: boolean;
 };
-export type RecordEncounter = (scene: PairScene, frame: RelationshipFrame, witnesses: [Witness, Witness]) => void;
+export type RecordEncounter = {
+  (scene: PairScene, frame: RelationshipFrame, witnesses: [Witness, Witness]): void;
+  // How the two people see each other after kept and cancelled evenings.
+  // Present only when trust rules are on.
+  inView?: (actors: Actor[]) => Actor[];
+};
 export type PendingReading = { scene: PairScene; observations: [EncounterObservation, EncounterObservation] };
 
 function apply({ scene, observations }: PendingReading, replies: (Proposal | null | undefined)[]) {
@@ -40,7 +45,7 @@ function apply({ scene, observations }: PendingReading, replies: (Proposal | nul
 // are reconstructed in chronological order. Only today's meetings enter the
 // queue, and no approval, draft prompt or key is written to Seed.
 export function encounterReadings(project: string, day: number, previous: Scene[], pending: PendingReading[],
-  routes?: RouteSession) {
+  routes?: RouteSession, inView?: RecordEncounter["inView"]) {
   const saved = new Map(previous.filter(s => s.day < day && s.perspective?.sides.some(p => p.proposal))
     .map(s => [JSON.stringify([s.day, s.perspective!.kind, s.left, s.right]), s.perspective!]));
   const memories = new Map<string, string>();
@@ -80,6 +85,7 @@ export function encounterReadings(project: string, day: number, previous: Scene[
         old.after === old.proposal?.interpretation && old.why === old.proposal?.why ? old.proposal : null));
     }
   };
+  if (inView) record.inView = inView;
   return record;
 }
 
