@@ -16,9 +16,12 @@ Rounds 1 to 24 ran in ChatGPT. Their archives are private, so this table records
 | 9 | Workload at home, and whether Johnny returns to a subject | Matches |
 | 10 | When to share good news | Matches |
 | 11 | Noticing a silence and reaching out | Matches |
-| 12 | | Records only, no code |
-| 13 | | World code and records, no study script |
-| 14 to 17 | | Stops: `freeze.sha256`, `locked.sha256` or `input.sha256` was left out |
+| 12 | Ordinary phone calls: who dials, and what a shared joke does later | Matches |
+| 13 | Evenings at home, and which memory changes a choice | Matches |
+| 14 | Whether each can read the other's feelings from small signs | Main study matches; its analysis scripts are missing |
+| 15 | What a partner's visible joy adds to an evening | Main study matches; its analysis scripts are missing |
+| 16 | When Marie says what she felt, and when she protects him | Main study matches; its analysis scripts are missing |
+| 17 | Remembering an evening the other saw differently | Main study matches; its analysis scripts are missing |
 | 18 to 23 | | Main studies match |
 | 24 | Repair after a missed evening | Matches, and runs inside this loop as `r24-lineage` |
 
@@ -38,6 +41,19 @@ Rounds 1 to 24 ran in ChatGPT. Their archives are private, so this table records
 - **Every episode was written, not lived.** They are study assumptions on one branch of the story, not canon.
 - **The test questions are now used up.** They can catch a regression. A new claim about recall needs new questions.
 
+## Rounds 12 to 17
+
+The study scripts and original checksum files arrived on December 25, 2026. Every file received matches its round's own manifest. All 14 scripts ran unmodified and their checks passed.
+
+The saved outputs of these rounds were mostly not included, so the scripts wrote them again. All 33 rebuilt files match the original manifests byte for byte. Outputs we already had were compared, never overwritten.
+
+One check was narrower than the original. The registration notes for rounds 12, 13 and 14 were not included, so their lines were left out of the checksum lists the scripts read. The code and data lines stayed.
+
 ## Still missing
 
-The study scripts for rounds 12 and 13, and the checksum files for rounds 14 to 17. We did not recreate the checksum files: they were the original proof that nothing changed after registration, so new ones would prove nothing.
+- The analysis and test scripts for rounds 14 to 17. Their simulations reproduce, but the summary figures in their reports were not recomputed.
+- The written notes and reports for rounds 12 to 17. Nothing depends on them to run.
+
+## New couples
+
+The code that creates the 600 couples is now complete, from round 12 onward. A later round can therefore be tested on couples nobody has seen, not only on new years for the same ones. That has not been built yet.

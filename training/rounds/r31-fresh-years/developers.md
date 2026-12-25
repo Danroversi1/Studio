@@ -35,7 +35,7 @@ One assumed number changes at a time. "Unclear" means the interval includes zero
 The most fragile is Johnny's care. He has to value her gain at about 88% of his own before he stops asking.
 
 **Limits.**
-- New years, not new couples. The code that made the couples is missing, so all 600 have now been used.
+- New years, not new couples. The code that made the couples was missing when this ran, and all 600 have been used. It has since arrived: see `lineage/README.md`.
 - In the care sweep the saved file says "holds" at 0.85 and below, where the difference is exactly zero. Read those as "no effect".
 - What Marie learned in round 27 about kept and missed offers was not relearned for each changed number.
 

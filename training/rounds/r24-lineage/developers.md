@@ -12,7 +12,7 @@ The loop marks the round as failed, which is also what round 24 found: hiding ho
 
 The trained shared policy is saved in `checkpoints/r24-lineage.json` with the 300 histories it saw. Later rounds can start from it, and cannot be scored on those histories.
 
-**What the archive covers.** Its 245 checksums match, and its own round 24 scripts and 13 tests pass on CPython 3.12.3 and NumPy 2.3.5.
+**What the archive covers.** The gaps below were later filled from other archives: see `lineage/README.md`. Its 245 checksums match, and its own round 24 scripts and 13 tests pass on CPython 3.12.3 and NumPy 2.3.5.
 
 | Rounds | In the archive |
 | --- | --- |
