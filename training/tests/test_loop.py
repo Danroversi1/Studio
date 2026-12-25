@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sims import carried_trust, he_changes, kept_offers, more_chances
+from sims import carried_trust, he_changes, his_word, kept_offers, more_chances
 from trainloop import __main__ as cli
 from trainloop import checkpoint, score, scorecard, simulate, spec
 
@@ -227,6 +227,20 @@ class MoreChancesTest(unittest.TestCase):
         self.assertAlmostEqual(marie, 10 * (3 * 0.1 - 7 * 0.01))
         self.assertAlmostEqual(both, 10 * (3 * 0.3 - 7 * 0.02))
         self.assertAlmostEqual(more_chances.future(rows, 0, [1.0, 0.0, 0.0], 0.4, 3)[0], 10 * (-3 * 0.3 - 7 * 0.01))
+
+
+class HisWordTest(unittest.TestCase):
+    def test_asking_is_believed_only_when_it_means_something(self):
+        learned = his_word.learn({
+            "changed": {"johnny": 2.0, "marie": 1.0}, "unchanged": {"johnny": 0.5, "marie": -1.0}})
+        self.assertEqual(learned["none"], {"asks": {"changed": True, "unchanged": True}, "believed": False})
+        self.assertEqual(learned["full"], {"asks": {"changed": True, "unchanged": False}, "believed": True})
+
+    def test_nothing_forces_the_answer(self):
+        learned = his_word.learn({
+            "changed": {"johnny": -1.0, "marie": 1.0}, "unchanged": {"johnny": -1.0, "marie": 2.0}})
+        self.assertFalse(any(learned["none"]["asks"].values()))
+        self.assertTrue(learned["full"]["asks"]["unchanged"])
 
 
 class CarriedTrustTest(unittest.TestCase):
