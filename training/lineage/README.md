@@ -60,5 +60,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 
 - 41000 to 41599: the first couples.
 - 42000 to 42599: used by a round 12 check.
-- 51000 to 51599: round 32.
+- 51000 to 51599: rounds 32 and 33. One more round may use them.
 - 90000 to 90599: used to try out the builder. Do not score them.
