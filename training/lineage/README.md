@@ -43,7 +43,7 @@ Rounds 1 to 24 ran in ChatGPT. Their archives are private, so this table records
 
 ## Rounds 12 to 17
 
-The study scripts and original checksum files arrived on December 25, 2026. Every file received matches its round's own manifest. All 14 scripts ran unmodified and their checks passed.
+The study scripts and original checksum files arrived on December 25, 2026. Every file received matches its round's own manifest. All 15 scripts ran unmodified and their checks passed.
 
 The saved outputs of these rounds were mostly not included, so the scripts wrote them again. All 33 rebuilt files match the original manifests byte for byte. Outputs we already had were compared, never overwritten.
 
@@ -56,4 +56,4 @@ One check was narrower than the original. The registration notes for rounds 12, 
 
 ## New couples
 
-The code that creates the 600 couples is now complete, from round 12 onward. A later round can therefore be tested on couples nobody has seen, not only on new years for the same ones. That has not been built yet.
+The code that creates the 600 couples is now complete, from round 12 onward. A later round can therefore be tested on couples nobody has seen, not only on new years for the same ones. That has not been built yet. Histories 42000 to 42599 were already used by a round 12 check, so new couples should start above them.
