@@ -42,3 +42,5 @@ The most fragile is Johnny's care. He has to value her gain at about 88% of his 
 **Rules added to the loop.** A new round cannot register without a sensitivity block, and a set of histories can serve three rounds at most.
 
 **Next.** Marie learns from her own evenings whether his word is good, on another fresh set of years.
+
+**Update from round 32.** On 600 new couples both findings about Johnny appeared again. See `../r32-new-couples/developers.md`.

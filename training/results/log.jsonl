@@ -6,3 +6,4 @@
 {"round": "r29-more-chances", "at": "2026-12-25T16:57:51+00:00", "registration_id": "6b0c9dc1b7a2a235", "python": "3.12.3", "results_sha256": "516f18e301275753c3e01392501f2a9d8ebe7a04f8f9bf74183603c3573a7416", "passed": false}
 {"round": "r30-his-word", "at": "2026-12-25T17:11:33+00:00", "registration_id": "28f072f5351a5682", "python": "3.12.3", "results_sha256": "c210d9adcb4622cfd9a3e10477a7735d47a6724cf11b11e9eeefc17e2e852513", "passed": false}
 {"round": "r31-fresh-years", "at": "2026-12-25T17:19:07+00:00", "registration_id": "70edf50314f8f4de", "python": "3.12.3", "results_sha256": "78c42aab030ae63c71337180fc36f22a6d4bb88057cc21494b641f075802ca24", "passed": false}
+{"round": "r32-new-couples", "at": "2026-12-25T17:44:08+00:00", "registration_id": "bf5cc1946b145cbd", "python": "3.12.3", "results_sha256": "1fb61d9863f4dfc4be2595099376c3e51ce84b41b73d2bcabe10b5b86ba4c1b5", "passed": true}

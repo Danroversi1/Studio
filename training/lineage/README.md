@@ -56,4 +56,9 @@ One check was narrower than the original. The registration notes for rounds 12, 
 
 ## New couples
 
-The code that creates the 600 couples is now complete, from round 12 onward. A later round can therefore be tested on couples nobody has seen, not only on new years for the same ones. That has not been built yet. Histories 42000 to 42599 were already used by a round 12 check, so new couples should start above them.
+`sims/new_couples.py` makes couples nobody has seen, by running the original functions of rounds 12 to 17 in order. It rebuilt all 600 published couples with every field equal on December 25, 2026, and `tests/test_new_couples.py` repeats this for every 25th one where the private files are present.
+
+- 41000 to 41599: the first couples.
+- 42000 to 42599: used by a round 12 check.
+- 51000 to 51599: round 32.
+- 90000 to 90599: used to try out the builder. Do not score them.

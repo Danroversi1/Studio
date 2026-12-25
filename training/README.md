@@ -69,7 +69,7 @@ To test an assumed number, add an entry to `sensitivity`. `set` is merged into t
  "values": [0.1, 0.3, 0.5], "set": {"chance": "VALUE"}}
 ```
 
-For the round 24 engine, `sims/fresh_years.py` draws new years for the held-out couples: history 2041001 is couple 41001 in its second fresh set.
+For the round 24 engine, `sims/fresh_years.py` draws new years for the held-out couples: history 2041001 is couple 41001 in its second fresh set. `sims/new_couples.py` makes couples nobody has seen, such as 51000. It also needs `training/private/round12`: its docstring lists the files.
 
 ## What a pass means
 
