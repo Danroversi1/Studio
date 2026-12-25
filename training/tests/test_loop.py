@@ -8,7 +8,7 @@ from unittest import mock
 
 from sims import carried_trust, he_changes, his_word, kept_offers, more_chances
 from trainloop import __main__ as cli
-from trainloop import checkpoint, score, scorecard, simulate, spec
+from trainloop import checkpoint, memories, score, scorecard, simulate, spec
 
 SIM = 'def run(params, seed):\n    return {"x": params["lift"] + (seed % 3) * 0.1}\n'
 
@@ -227,6 +227,28 @@ class MoreChancesTest(unittest.TestCase):
         self.assertAlmostEqual(marie, 10 * (3 * 0.1 - 7 * 0.01))
         self.assertAlmostEqual(both, 10 * (3 * 0.3 - 7 * 0.02))
         self.assertAlmostEqual(more_chances.future(rows, 0, [1.0, 0.0, 0.0], 0.4, 3)[0], 10 * (-3 * 0.3 - 7 * 0.01))
+
+
+class MemoriesTest(unittest.TestCase):
+    def setUp(self):
+        memories.original.cache_clear()
+        self.addCleanup(memories.original.cache_clear)
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.home = Path(folder.name) / "cast608"
+        patch = mock.patch.object(memories, "HOME", self.home)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_without_the_private_files_it_says_so(self):
+        with self.assertRaises(spec.PrivateFilesMissing):
+            memories.recall("johnny", 12, 95, "anything")
+
+    def test_changed_files_are_refused_before_any_code_runs(self):
+        self.home.mkdir()
+        (self.home / "finalize.py").write_text("raise SystemExit('ran')")
+        with self.assertRaisesRegex(spec.RoundError, "not the version"):
+            memories.original()
 
 
 class HisWordTest(unittest.TestCase):

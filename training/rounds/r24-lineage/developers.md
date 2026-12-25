@@ -20,6 +20,6 @@ The trained shared policy is saved in `checkpoints/r24-lineage.json` with the 30
 | 14 to 17 | Code and data, but each main script stops because a checksum file it needs was left out. Not rerun. |
 | 13 | The world code that later rounds import, and its records. No study script. |
 | 12 | Call records only. |
-| 1 to 11 | Nothing, including the cast's Flight 608 memories. |
+| 1 to 11 | Nothing, including the cast's Flight 608 memories. They arrived later in their own archives: see `lineage/README.md`. |
 
 The round 24 table averages over opportunities. The gates here average over histories, so their sizes differ while the comparison is the same.

@@ -37,6 +37,18 @@ python3 -m unittest
 uv run --no-project --python 3.12 --with numpy==2.3.5 python -m trainloop verify r24-lineage
 ```
 
+## The cast's memories
+
+`trainloop/memories.py` reads the 126 authored Flight 608 episodes through their original code. Their text is private: unpack `Emergence-Training-608.zip` and copy its `Cast608` folder to `private/cast608`. A changed file is refused, using the hashes in `lineage/cast608.json`.
+
+```sh
+python3 -m trainloop.memories   # rebuild every memory, repeat the recall test, look for leaks; prints totals only
+```
+
+`recall("johnny", day, beat, question)` returns only what had reached Johnny by then. Its output is character text, so never save it in this repository.
+
+`lineage/README.md` lists every round since the first, what reproduces and what is missing.
+
 ## Adding a round
 
 Copy a folder in `rounds/`, edit `round.json`, and point `simulator` at one of these:
