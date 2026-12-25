@@ -1,5 +1,7 @@
 # Round 30: failed, 5 of 6 gates passed
 
+> Round 31 repeated this on fresh years. Johnny's gain from unearned chances and the cost of honesty to him did not repeat. That Marie pays, and that she gains when his asking means something, did.
+
 Only Johnny knows whether he has changed. He asks for three more chances, and Marie decides from how that has gone on average.
 
 | Per 100 offers | Johnny | Marie | The pair |

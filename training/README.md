@@ -22,6 +22,8 @@ python3 -m unittest
 - **Offline.** Python simulators cannot open a connection. Outside programs start without your environment, so they get no API keys, but their network is not blocked: read one before you register it.
 
 - **Held-out histories stay held out.** A round can train first and save what was learned in `checkpoints/`. The checkpoint lists every history it learned from, including those of the checkpoint it started from. A round that would score any of them is refused.
+- **Histories wear out.** A set of scored histories serves three rounds at most. After that, a new round must draw fresh ones, because it was designed around the old results.
+- **Every round says what would flip it.** A `sensitivity` block names an assumed number and the values to try. The result reports where the verdict changes. It is registered with the round and never affects the pass mark.
 - **Scores need evidence.** `scorecard/ledger.jsonl` only grows. A level above 4 needs a round that passed, and a 10 needs Dan's judgment.
 
 ## Two write-ups per round
@@ -59,6 +61,15 @@ Copy a folder in `rounds/`, edit `round.json`, and point `simulator` at one of t
 This repository is public. Character text, prompts and director files belong in `private/`, which git ignores. A round that uses private files can only be verified where those files exist, so CI cannot rerun it.
 
 To train before scoring, add `"training": {"seeds": [...]}` and give the module a `train(params, seeds, state)` function that returns plain JSON. The result reaches `run` as `params["state"]`. Add `"from": "<earlier round>"` to start from its checkpoint, and list that checkpoint file under `files`.
+
+To test an assumed number, add an entry to `sensitivity`. `set` is merged into the gate's arms with `"VALUE"` replaced by each value in turn, and `values` must include the one the round uses.
+
+```json
+{"assumption": "chance that he has changed", "gate": "she-pays", "authored": 0.3,
+ "values": [0.1, 0.3, 0.5], "set": {"chance": "VALUE"}}
+```
+
+For the round 24 engine, `sims/fresh_years.py` draws new years for the held-out couples: history 2041001 is couple 41001 in its second fresh set.
 
 ## What a pass means
 

@@ -1,5 +1,7 @@
 # Round 29: failed, 3 of 4 gates passed
 
+> Round 31 repeated this on fresh years. The three gates that passed here passed again. The break-even came out at 26%, not 40%, and Johnny's gain when he has not changed did not repeat.
+
 We expected Marie to need better than even odds before giving Johnny three more chances. She needs less: about 40% [22%, 61%].
 
 | Chance that he has changed | Marie's gain | The pair's gain |
