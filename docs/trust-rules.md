@@ -19,6 +19,8 @@ The morning brief and Watch say when someone is let down, stops taking the other
 
 The formula and its numbers are from the offline training rounds in PR 82, mainly round 34. They are assumptions, not measurements. In round 34, faith with a limit was never clearly worse for Marie than always believing or always counting. How deeply a let-down hurts her is a choice for the director, and is still open.
 
+The limit does not grow with a good history. Round 41 tried that. In a strong couple faith already broke after only about 5 let-downs in 100, so it changed little, and with an unreliable partner it left Marie slightly worse off. It mattered more for a Marie who is easily hurt, so revisit it if the director chooses one.
+
 ## Limits
 
 - Only agreed evenings count, and those need route learning and validated readings that lead to a booking. An evening whose outcome is unknown changes nothing.
