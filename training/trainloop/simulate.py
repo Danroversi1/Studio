@@ -1,5 +1,6 @@
 """Run one simulator for one arm and seed. No network, no credentials."""
 
+import contextlib
 import importlib
 import json
 import math
@@ -27,15 +28,24 @@ def _clean(metrics):
     return out
 
 
+@contextlib.contextmanager
+def offline_module(simulator):
+    """Import a Python simulator with outgoing connections switched off while it runs."""
+    if "module" not in simulator:
+        raise RoundError("Saved learning needs a Python simulator")
+    saved = socket.socket.connect, socket.create_connection
+    socket.socket.connect = socket.create_connection = _no_network
+    try:
+        yield importlib.import_module(simulator["module"])
+    finally:
+        socket.socket.connect, socket.create_connection = saved
+
+
 def run_one(job):
     simulator, arm, params, seed = job
     if "module" in simulator:
-        saved = socket.socket.connect, socket.create_connection
-        socket.socket.connect = socket.create_connection = _no_network
-        try:
-            metrics = importlib.import_module(simulator["module"]).run(params, seed)
-        finally:
-            socket.socket.connect, socket.create_connection = saved
+        with offline_module(simulator) as module:
+            metrics = module.run(params, seed)
     else:
         # Any language: JSON {"params", "seed"} on stdin, one JSON object of numbers on stdout.
         # The child gets no inherited environment, so no API key reaches it. The network

@@ -8,7 +8,7 @@ from unittest import mock
 
 from sims import carried_trust
 from trainloop import __main__ as cli
-from trainloop import score, simulate, spec
+from trainloop import checkpoint, score, scorecard, simulate, spec
 
 SIM = 'def run(params, seed):\n    return {"x": params["lift"] + (seed % 3) * 0.1}\n'
 
@@ -94,6 +94,69 @@ class LoopTest(unittest.TestCase):
         self.cli("run")
         self.assertEqual([row["passed"] for row in cli.log_lines()], [False])
 
+    def learner(self, name, train_on, parent=None):
+        (self.root / "fake_sim.py").write_text(
+            "def train(params, seeds, state):\n    return {'sum': sum(seeds) + (state['sum'] if state else 0)}\n"
+            "def run(params, seed):\n    return {'x': params['lift'] + params['state']['sum']}\n")
+        plan = {"seeds": train_on, **({"from": parent} if parent else {})}
+        files = ["fake_sim.py"] + ([f"checkpoints/{parent}.json"] if parent else [])
+        body = {**self.spec, "training": plan, "simulator": {"module": "fake_sim", "files": files}}
+        (self.root / "rounds" / name).mkdir(exist_ok=True)
+        (self.root / "rounds" / name / "round.json").write_text(json.dumps(body))
+        return body
+
+    def test_learning_is_saved_and_carried_forward(self):
+        self.learner("demo", [10, 11])
+        self.register()
+        self.cli("run")
+        self.assertEqual(self.cli("verify"), 0)
+        self.learner("next", [12], parent="demo")
+        body = checkpoint.prepare("next", spec.load("next"))
+        self.assertEqual(body["state"], {"sum": 33})
+        self.assertEqual(body["trained_on"], [10, 11, 12])
+
+    def test_cannot_be_scored_on_training_histories(self):
+        with self.assertRaisesRegex(spec.RoundError, "trained on"):
+            checkpoint.prepare("demo", self.learner("demo", [4, 10]))
+
+    def test_cannot_be_scored_on_what_a_parent_saw(self):
+        self.learner("demo", [10, 11])
+        self.register()
+        self.cli("run")
+        body = self.learner("next", [12], parent="demo")
+        with self.assertRaisesRegex(spec.RoundError, "trained on"):
+            checkpoint.prepare("next", {**body, "seeds": [11, 50]})
+
+    def test_edited_checkpoint_is_refused(self):
+        self.learner("demo", [10])
+        self.register()
+        self.cli("run")
+        path = self.root / "checkpoints/demo.json"
+        path.write_text(path.read_text().replace('"trained_on":[10]', '"trained_on":[]'))
+        with self.assertRaisesRegex(spec.RoundError, "edited"):
+            checkpoint.load("demo")
+
+    def test_missing_private_file_is_its_own_error(self):
+        self.spec["simulator"]["files"].append("private/engine.py")
+        self.write()
+        with self.assertRaises(spec.PrivateFilesMissing):
+            self.cli("register")
+
+    def scores(self, **row):
+        folder = self.root / "scorecard"
+        folder.mkdir(exist_ok=True)
+        (folder / "cast.json").write_text(json.dumps({"capabilities": ["Initiative"], "cast": {"Leads": ["Marie"]}}))
+        line = {"character": "Marie", "capability": "Initiative", "source": "test", **row}
+        (folder / "ledger.jsonl").write_text(json.dumps(line) + "\n")
+        return scorecard.read([{"round": "good", "passed": True}, {"round": "bad", "passed": False}])
+
+    def test_high_scores_need_a_passed_round(self):
+        self.scores(score=4)
+        self.scores(score=6, round="good")
+        for row in ({"score": 6}, {"score": 6, "round": "bad"}, {"score": 5}, {"score": 10, "round": "good"}):
+            with self.assertRaises(spec.RoundError):
+                self.scores(**row)
+
     def test_command_simulator_gets_no_credentials(self):
         code = ("import json,os,sys;d=json.load(sys.stdin);"
                 "print(json.dumps({'x':d['seed'],'keys':sum('KEY' in k for k in os.environ)}))")
@@ -111,6 +174,16 @@ class LoopTest(unittest.TestCase):
         gate = {"id": "g", "metric": "x", "arm": "a", "op": ">=", "threshold": 0.5, "min_seed_share": 0.5}
         rows = {str(i): {"x": v} for i, v in enumerate([10, 0, 0, 0, 0, 0])}
         self.assertFalse(score.score_gate(gate, {"a": rows})["passed"])
+
+
+class RepositoryTest(unittest.TestCase):
+    def test_every_result_has_a_developers_summary(self):
+        for row in cli.log_lines():
+            self.assertTrue((spec.ROOT / "rounds" / row["round"] / "developers.md").is_file(), row["round"])
+
+    def test_scorecard_is_valid(self):
+        _, now = scorecard.read(cli.log_lines())
+        self.assertEqual(len(now), 17 * 12)
 
 
 class CarriedTrustTest(unittest.TestCase):

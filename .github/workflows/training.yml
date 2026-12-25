@@ -18,9 +18,14 @@ jobs:
         with:
           python-version: "3.13"
       - run: python3 -m unittest
+      - run: python3 -m trainloop scorecard
       - name: Rerun every saved round and compare
         run: |
           for result in results/r*.json; do
             [ -e "$result" ] || continue
-            python3 -m trainloop verify "$(basename "$result" .json)"
+            code=0
+            python3 -m trainloop verify "$(basename "$result" .json)" || code=$?
+            # 3 means the round uses files that are not in this public repository.
+            if [ "$code" -eq 3 ]; then echo "::notice::$result was not rerun here"; continue; fi
+            [ "$code" -eq 0 ] || exit "$code"
           done

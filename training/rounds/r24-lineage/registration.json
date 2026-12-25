@@ -1,0 +1,11 @@
+{
+  "round_sha256": "c397141cd9e5297aaadb509e0ec5d10042579f6b17f7ae8019dcbfb31c50d002",
+  "simulator_sha256": {
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "private/round24/SHA256SUMS": "82127da6d2f9acd9004b1bf13bd146c8da51973d804a07fceff38eed40f42bc3",
+    "private/round24/Orbit24/home/pin.sha256": "d75d0c076a719a8b1afedca268d3e393d05d6e2625504d09abdec0830446c229",
+    "private/round24/Orbit24/home/repair.py": "af8f1a1bcd20aa0b459692b33ee767fde173475a8cf9c7f03eb59761cecc676b",
+    "private/round24/Orbit24/home/policy24.py": "45d67cc68e987efbe0b9a85834c702a399793889a1c06fba1b3ebdcd02c50321"
+  },
+  "registration_id": "279cf924da5680e8"
+}

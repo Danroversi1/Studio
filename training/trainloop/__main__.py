@@ -1,4 +1,4 @@
-"""python3 -m trainloop register|smoke|run|verify|log ROUND"""
+"""python3 -m trainloop register|smoke|run|verify ROUND, or log, or scorecard"""
 
 import argparse
 import datetime
@@ -8,21 +8,28 @@ import platform
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+from . import checkpoint, scorecard
 from . import spec as rounds
 from .score import score
 from .simulate import run_one
-from .spec import ROOT, RoundError
+from .spec import ROOT, PrivateFilesMissing, RoundError
 
 LOG = ROOT / "results" / "log.jsonl"
 
 
-def execute(spec, seeds, workers):
-    jobs = [(spec["simulator"], arm, params, seed) for arm, params in spec["arms"].items() for seed in seeds]
+def execute(spec, seeds, workers, trained=None):
+    extra = {"state": trained["state"]} if trained else {}
+    jobs = [
+        (spec["simulator"], arm, {**params, **extra}, seed)
+        for seed in seeds for arm, params in spec["arms"].items()
+    ]
     results = {arm: {} for arm in spec["arms"]}
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for arm, seed, metrics in pool.map(run_one, jobs):
+        for arm, seed, metrics in pool.map(run_one, jobs, chunksize=len(spec["arms"])):
             results[arm][str(seed)] = metrics
     outcome = {"score": score(spec, results), "results": results}
+    if trained:
+        outcome["checkpoint_sha256"] = trained["sha256"]
     return outcome, rounds.sha256(rounds.canonical(outcome))
 
 
@@ -43,13 +50,16 @@ def log_lines():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="trainloop", description=__doc__)
-    parser.add_argument("action", choices=["register", "smoke", "run", "verify", "log"])
+    parser.add_argument("action", choices=["register", "smoke", "run", "verify", "log", "scorecard"])
     parser.add_argument("round", nargs="?")
     parser.add_argument("--workers", type=int, default=os.cpu_count())
     args = parser.parse_args(argv)
     if args.action == "log":
         for row in log_lines():
             print(row["at"], row["round"], "PASS" if row["passed"] else "FAIL", row["results_sha256"][:16])
+        return 0
+    if args.action == "scorecard":
+        scorecard.show(log_lines())
         return 0
     if not args.round:
         parser.error("name a round")
@@ -61,7 +71,7 @@ def main(argv=None):
     if args.action == "smoke":
         # Checks that the simulator runs, on seeds the round never scores. No scores are shown,
         # so a smoke run cannot be used to tune a pass mark.
-        outcome, _ = execute(spec, spec["smoke_seeds"], args.workers)
+        outcome, _ = execute(spec, spec["smoke_seeds"], args.workers, checkpoint.prepare(name, spec))
         sample = next(iter(outcome["results"].values()))
         print("Simulator runs. Metrics:", ", ".join(next(iter(sample.values()))))
         return 0
@@ -72,7 +82,8 @@ def main(argv=None):
         raise RoundError(f"{name} already has a result. Use verify, or register a new round.")
     if args.action == "verify" and not path.exists():
         raise RoundError(f"{name} has no saved result to verify")
-    outcome, digest = execute(spec, spec["seeds"], args.workers)
+    trained = checkpoint.prepare(name, spec)
+    outcome, digest = execute(spec, spec["seeds"], args.workers, trained)
 
     if args.action == "verify":
         saved = json.loads(path.read_text())
@@ -87,11 +98,14 @@ def main(argv=None):
         "python": platform.python_version(),
         "results_sha256": digest,
     }
+    if trained:
+        checkpoint.save(name, trained)
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps({**record, **outcome}, indent=1) + "\n")
     with LOG.open("a") as log:
         log.write(json.dumps({**record, "passed": outcome["score"]["passed"]}) + "\n")
     show(spec, outcome)
+    print(f"Now write rounds/{name}/developers.md, and the director brief in the project files.")
     # A failed round is a finding, not a broken program: exit 0 and let the log say FAIL.
     return 0
 
@@ -99,6 +113,9 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except PrivateFilesMissing as error:
+        print(f"SKIPPED: {error}", file=sys.stderr)
+        sys.exit(3)
     except RoundError as error:
         print(f"error: {error}", file=sys.stderr)
         sys.exit(2)

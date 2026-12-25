@@ -13,6 +13,10 @@ class RoundError(Exception):
     """The round cannot run as asked. The message says why."""
 
 
+class PrivateFilesMissing(RoundError):
+    """The round needs files that are kept out of this public repository."""
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
@@ -43,6 +47,10 @@ def load(name):
         for arm in (gate["arm"], gate.get("minus")):
             if arm is not None and arm not in spec["arms"]:
                 raise RoundError(f"Gate {gate['id']}: unknown arm {arm!r}")
+    if "training" in spec and spec["training"].get("from"):
+        parent = f"checkpoints/{spec['training']['from']}.json"
+        if parent not in spec["simulator"]["files"]:
+            raise RoundError(f"List {parent} in the simulator files, so the starting point is fixed too")
     return spec
 
 
@@ -52,6 +60,8 @@ def fingerprint(spec):
     for name in spec["simulator"]["files"]:
         path = ROOT / name
         if not path.is_file():
+            if name.startswith("private/"):
+                raise PrivateFilesMissing(f"This round needs training/{name}, which is not published")
             raise RoundError(f"Simulator file is missing: training/{name}")
         files[name] = sha256(path.read_bytes())
     return {
