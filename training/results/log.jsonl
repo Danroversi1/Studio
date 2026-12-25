@@ -9,3 +9,4 @@
 {"round": "r32-new-couples", "at": "2026-12-25T17:44:08+00:00", "registration_id": "bf5cc1946b145cbd", "python": "3.12.3", "results_sha256": "1fb61d9863f4dfc4be2595099376c3e51ce84b41b73d2bcabe10b5b86ba4c1b5", "passed": true}
 {"round": "r33-good-word", "at": "2026-12-25T17:50:40+00:00", "registration_id": "63a05f4c8a7a7258", "python": "3.12.3", "results_sha256": "cce3c824cf8f26036a25ecd6cabc3c9366d97a138eea10f27c038b2642b4c3e4", "passed": false}
 {"round": "r34-hurt", "at": "2026-12-25T18:22:13+00:00", "registration_id": "afdc843565886367", "python": "3.12.3", "results_sha256": "60de0d6f680818d57b9889c419b81971364ece93f2fc6ad2c3dc84ff272961ef", "passed": false}
+{"round": "r35-amends", "at": "2026-12-25T18:28:53+00:00", "registration_id": "d5c495adf0151b27", "python": "3.12.3", "results_sha256": "7291055d6fd88936648fa234e58f5ff5caf5f606493a4fb95b77cd0a48059f3b", "passed": false}
