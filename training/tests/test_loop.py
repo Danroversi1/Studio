@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sims import carried_trust, he_changes, kept_offers
+from sims import carried_trust, he_changes, kept_offers, more_chances
 from trainloop import __main__ as cli
 from trainloop import checkpoint, score, scorecard, simulate, spec
 
@@ -217,6 +217,16 @@ class HeChangesTest(unittest.TestCase):
     def test_leaps_count_only_after_the_change(self):
         self.assertAlmostEqual(self.play(1.0, leaps=3)["yes"], 15.0)
         self.assertAlmostEqual(self.play(1.0, leaps=3)["turned_down_though_he_would_come"], 85.0)
+
+
+class MoreChancesTest(unittest.TestCase):
+    def test_chances_replace_her_answer_and_then_stop(self):
+        row = {"center": 0.0, "good": [0.2, 0.1]}
+        rows = [(row, 1.0, 0.5)] * 10  # she would always say no; he comes only once reliable
+        marie, both = more_chances.future(rows, 0, [1.0, 0.0, 0.0], 0.95, 3)
+        self.assertAlmostEqual(marie, 10 * (3 * 0.1 - 7 * 0.01))
+        self.assertAlmostEqual(both, 10 * (3 * 0.3 - 7 * 0.02))
+        self.assertAlmostEqual(more_chances.future(rows, 0, [1.0, 0.0, 0.0], 0.4, 3)[0], 10 * (-3 * 0.3 - 7 * 0.01))
 
 
 class CarriedTrustTest(unittest.TestCase):
