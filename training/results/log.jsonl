@@ -3,3 +3,4 @@
 {"round": "r24-lineage", "at": "2026-12-25T16:49:47+00:00", "registration_id": "279cf924da5680e8", "python": "3.12.3", "results_sha256": "1c6cdbc02d74ba50355904245fb5ecaac03899e039562ccd392d34b7c7e61957", "passed": false}
 {"round": "r27-kept-offers", "at": "2026-12-25T16:55:20+00:00", "registration_id": "27a0f01e0b818210", "python": "3.12.3", "results_sha256": "a3fc693a708b80a574492aa09e4c876b23b7dca6d1c01ceaa5d3fc7fc146f9ba", "passed": false}
 {"round": "r28-he-changes", "at": "2026-12-25T16:56:57+00:00", "registration_id": "bb91548b6f9ff17a", "python": "3.12.3", "results_sha256": "4447d9207509eeda49fbbf306460b8501a0871cfe64f2c985f3e7fa929fb515d", "passed": true}
+{"round": "r29-more-chances", "at": "2026-12-25T16:57:51+00:00", "registration_id": "6b0c9dc1b7a2a235", "python": "3.12.3", "results_sha256": "516f18e301275753c3e01392501f2a9d8ebe7a04f8f9bf74183603c3573a7416", "passed": false}
