@@ -13,3 +13,4 @@
 {"round": "r36-worn-out", "at": "2026-12-25T18:35:15+00:00", "registration_id": "a62ac24eff2665e6", "python": "3.12.3", "results_sha256": "dddeabb83c7120486ae7dcdb56ed2619e9a909ac87d00f3502dfdb1cd453b21b", "passed": false}
 {"round": "r37-big-evenings", "at": "2026-12-25T18:47:06+00:00", "registration_id": "e64806d841885b89", "python": "3.12.3", "results_sha256": "9313baa5c00c7d47850cfa98d0d24d3892441695ec685e39fabc5d33affa50b4", "passed": true}
 {"round": "r38-his-side", "at": "2026-12-25T18:49:22+00:00", "registration_id": "31975f61cec03f58", "python": "3.12.3", "results_sha256": "2ac281eccde28d0fd0d8198bd95396c3d0e3d9f394b77c3dc5627bc0949fe885", "passed": false}
+{"round": "r39-at-work", "at": "2026-12-25T18:56:28+00:00", "registration_id": "8d3a24b60128726a", "python": "3.12.3", "results_sha256": "ce6570fe08b95f3ebca21dfd763f0a02bd72fc0731fa5e783732787c2d5d236d", "passed": false}
