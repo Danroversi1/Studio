@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sims import carried_trust, kept_offers
+from sims import carried_trust, he_changes, kept_offers
 from trainloop import __main__ as cli
 from trainloop import checkpoint, score, scorecard, simulate, spec
 
@@ -200,6 +200,23 @@ class KeptOffersTest(unittest.TestCase):
         came, missed = ([self.offer(0.0, x)] for x in (True, False))
         beta = [1.0, 0.5, -0.5]
         self.assertEqual(next(kept_offers.walk(came, "steady", beta))[1:], next(kept_offers.walk(missed, "steady", beta))[1:])
+
+
+class HeChangesTest(unittest.TestCase):
+    def play(self, answer, **params):
+        row = {"center": 0.0, "good": [0.1, 0.1], "test": True}
+        rows = [(row, answer, 0.5)] * 40  # 0.5: misses while unreliable, comes once he changes
+        state = {"memory": {"steady": [1.0, 0.2, -0.4]}, **{mode: [] for mode in he_changes.round24.MODES}}
+        with mock.patch.object(he_changes, "timeline", lambda *_: (rows, 20)):
+            return he_changes.run({"state": state, "changes": True, "sees_all": False, "leaps": 0, **params}, 1)
+
+    def test_a_marie_who_never_says_yes_never_updates(self):
+        self.assertEqual(self.play(1.0)["final_hope"], 100 * he_changes.hope_of([1.0, 0.2, -0.4], 0, 0))
+        self.assertGreater(self.play(1.0, sees_all=True)["final_hope"], 80)
+
+    def test_leaps_count_only_after_the_change(self):
+        self.assertAlmostEqual(self.play(1.0, leaps=3)["yes"], 15.0)
+        self.assertAlmostEqual(self.play(1.0, leaps=3)["turned_down_though_he_would_come"], 85.0)
 
 
 class CarriedTrustTest(unittest.TestCase):
