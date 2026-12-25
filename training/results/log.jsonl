@@ -1,3 +1,4 @@
 {"round": "r25-carried-trust", "at": "2026-12-25T16:26:47+00:00", "registration_id": "36a67273eb5fa0e6", "python": "3.13.18", "results_sha256": "ba5bfe993f4403219b0d2e40f86d23dce56a873cc396bcd865ea79ac738102c9", "passed": false}
 {"round": "r26-longer-practice", "at": "2026-12-25T16:29:31+00:00", "registration_id": "bdb559c72a39faec", "python": "3.13.18", "results_sha256": "51618d1e8dad3cd643c952d9edecd5167ca96fd92313fe0c9bfd2f04ef8f7b68", "passed": false}
 {"round": "r24-lineage", "at": "2026-12-25T16:49:47+00:00", "registration_id": "279cf924da5680e8", "python": "3.12.3", "results_sha256": "1c6cdbc02d74ba50355904245fb5ecaac03899e039562ccd392d34b7c7e61957", "passed": false}
+{"round": "r27-kept-offers", "at": "2026-12-25T16:55:20+00:00", "registration_id": "27a0f01e0b818210", "python": "3.12.3", "results_sha256": "a3fc693a708b80a574492aa09e4c876b23b7dca6d1c01ceaa5d3fc7fc146f9ba", "passed": false}
