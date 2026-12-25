@@ -10,11 +10,25 @@ from concurrent.futures import ProcessPoolExecutor
 
 from . import checkpoint, scorecard
 from . import spec as rounds
-from .score import score
+from .score import score, sweep
 from .simulate import run_one
 from .spec import ROOT, PrivateFilesMissing, RoundError
 
 LOG = ROOT / "results" / "log.jsonl"
+
+
+def sweep_jobs(spec, seeds, extra):
+    """One job list per assumption and value: the gate's own arms with one number changed."""
+    gates = {g["id"]: g for g in spec["gates"]}
+    for entry in spec.get("sensitivity", []):
+        gate = gates[entry["gate"]]
+        for value in entry["values"]:
+            for arm in dict.fromkeys(a for a in (gate["arm"], gate.get("minus")) if a):
+                # "arm" limits the change to one side of a comparison.
+                change = rounds.with_value(entry["set"], value) if entry.get("arm", arm) == arm else {}
+                params = {**spec["arms"][arm], **change, **extra}
+                for seed in seeds:
+                    yield (entry["gate"], entry["assumption"], value, arm), params, seed
 
 
 def execute(spec, seeds, workers, trained=None):
@@ -28,9 +42,27 @@ def execute(spec, seeds, workers, trained=None):
         for arm, seed, metrics in pool.map(run_one, jobs, chunksize=len(spec["arms"])):
             results[arm][str(seed)] = metrics
     outcome = {"score": score(spec, results), "results": results}
+    if spec.get("sensitivity"):
+        outcome["sensitivity"] = sensitivity(spec, seeds, workers, extra)
     if trained:
         outcome["checkpoint_sha256"] = trained["sha256"]
     return outcome, rounds.sha256(rounds.canonical(outcome))
+
+
+def sensitivity(spec, seeds, workers, extra):
+    # Grouped by history, so that a simulator can reuse what the changed number does not touch.
+    jobs = sorted(sweep_jobs(spec, seeds, extra), key=lambda job: seeds.index(job[2]))
+    found = {}
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        calls = [(spec["simulator"], label, params, seed) for label, params, seed in jobs]
+        for (gate, assumption, value, arm), seed, metrics in pool.map(
+                run_one, calls, chunksize=max(1, len(calls) // len(seeds))):
+            found.setdefault((gate, assumption, value), {}).setdefault(arm, {})[str(seed)] = metrics
+    gates = {g["id"]: g for g in spec["gates"]}
+    return [
+        sweep(entry, gates, [found[entry["gate"], entry["assumption"], value] for value in entry["values"]])
+        for entry in spec["sensitivity"]
+    ]
 
 
 def show(spec, outcome):
@@ -41,6 +73,11 @@ def show(spec, outcome):
         print(f"      mean {g['mean']:+.3f}, 95% [{low:+.3f}, {high:+.3f}], "
               f"needs {gates[g['id']]['op']} {gates[g['id']]['threshold']}, "
               f"seeds {g['seeds_meeting']}/{g['seeds']}")
+    for entry in outcome.get("sensitivity", []):
+        print(f"\n{entry['gate']} if we change: {entry['assumption']} (authored {entry['authored']})")
+        for p in entry["points"]:
+            low, high = p["interval_95"]
+            print(f"      {p['value']:<8} {p['mean']:+.3f} [{low:+.3f}, {high:+.3f}]  {p['verdict']}")
     print("ROUND", "PASSED" if outcome["score"]["passed"] else "FAILED")
 
 

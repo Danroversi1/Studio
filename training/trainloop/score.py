@@ -38,6 +38,27 @@ def score_gate(gate, results):
     }
 
 
+def sweep(entry, gates, results):
+    """Score one gate at each value of one assumption, and say where its verdict changes.
+
+    "holds": the whole interval is on the claimed side. "reversed": the whole interval is on
+    the other side. "unclear": the interval includes the threshold.
+    """
+    gate = gates[entry["gate"]]
+    points = []
+    for value, arms in zip(entry["values"], results, strict=True):
+        found = score_gate({**gate, "min_seed_share": 0.0}, arms)
+        low, high = found["interval_95"]
+        against = high < gate["threshold"] if gate["op"] == ">=" else low > gate["threshold"]
+        verdict = "holds" if found["passed"] else "reversed" if against else "unclear"
+        points.append({"value": value, "mean": found["mean"], "interval_95": found["interval_95"], "verdict": verdict})
+    changes = [
+        [a["value"], b["value"]] for a, b in zip(points, points[1:]) if a["verdict"] != b["verdict"]
+    ]
+    return {"assumption": entry["assumption"], "gate": entry["gate"], "authored": entry["authored"],
+            "points": points, "verdict_changes_between": changes}
+
+
 def score(spec, results):
     gates = [score_gate(gate, results) for gate in spec["gates"]]
     means = {

@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OPS = (">=", "<=")
+MAX_ROUNDS_PER_HISTORY = 3  # after that, new rounds are being designed around the same draws
 
 
 class RoundError(Exception):
@@ -54,6 +55,29 @@ def load(name):
     return spec
 
 
+def with_value(setting, value):
+    """Put a tested value where the round marks it with "VALUE"."""
+    return json.loads(json.dumps(setting).replace('"VALUE"', json.dumps(value)))
+
+
+def check_design(name, spec):
+    """Rules for new rounds. Rounds registered before these rules keep their registration."""
+    entries = spec.get("sensitivity")
+    if not entries:
+        raise RoundError(f"{name} needs a sensitivity block: which assumed number could flip its conclusion?")
+    gates = {g["id"] for g in spec["gates"]}
+    for entry in entries:
+        if entry["gate"] not in gates or entry["authored"] not in entry["values"]:
+            raise RoundError(f"{name}: each sensitivity entry needs a known gate and must include the authored value")
+    used = [
+        path.parent.name for path in sorted((ROOT / "rounds").glob("*/registration.json"))
+        if path.parent.name != name
+        and set(json.loads((path.parent / "round.json").read_text())["seeds"]) & set(spec["seeds"])
+    ]
+    if len(used) >= MAX_ROUNDS_PER_HISTORY:
+        raise RoundError(f"{name} would score histories already used by {', '.join(used)}. Draw fresh ones.")
+
+
 def fingerprint(spec):
     """Hash the whole round file and every simulator source file it names."""
     files = {}
@@ -81,6 +105,7 @@ def register(name):
             f"{name} is already registered and has changed since. "
             "Start a new round instead of editing this one."
         )
+    check_design(name, load(name))
     path.write_text(json.dumps(current, indent=2) + "\n")
     return current
 

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sims import carried_trust, he_changes, his_word, kept_offers, more_chances
+from sims import carried_trust, fresh_years, he_changes, his_word, kept_offers, more_chances
 from trainloop import __main__ as cli
 from trainloop import checkpoint, memories, score, scorecard, simulate, spec
 
@@ -25,6 +25,7 @@ class LoopTest(unittest.TestCase):
             "seeds": [1, 2, 3, 4], "smoke_seeds": [90], "arms": {"off": {"lift": 0}, "on": {"lift": 1}},
             "gates": [{"id": "g", "claim": "on beats off", "metric": "x", "arm": "on", "minus": "off",
                        "op": ">=", "threshold": 0.5, "min_seed_share": 1.0}],
+            "sensitivity": [{"assumption": "lift", "gate": "g", "authored": 1, "values": [0, 1], "set": {"lift": "VALUE"}}],
         }
         self.write()
         sys.path.insert(0, str(self.root))
@@ -86,6 +87,37 @@ class LoopTest(unittest.TestCase):
         saved["results"]["on"]["1"]["x"] = 9
         path.write_text(json.dumps(saved))
         self.assertEqual(self.cli("verify"), 1)
+
+    def test_reports_where_the_conclusion_flips(self):
+        self.spec["sensitivity"][0]["set"] = {"lift": 0, "extra": "VALUE"}
+        self.spec["sensitivity"][0]["values"] = [-1, 0.5, 1, 2]
+        self.spec["gates"][0].pop("minus")
+        (self.root / "fake_sim.py").write_text(
+            "def run(params, seed):\n    return {'x': params['lift'] + params.get('extra', 0) + (seed % 2) * 0.1 - 0.05}\n")
+        self.write()
+        self.register()
+        self.cli("run")
+        found = json.loads((self.root / "results/demo.json").read_text())["sensitivity"][0]
+        self.assertEqual([p["verdict"] for p in found["points"]], ["reversed", "unclear", "holds", "holds"])
+        self.assertEqual(found["verdict_changes_between"], [[-1, 0.5], [0.5, 1]])
+        self.assertEqual(self.cli("verify"), 0)
+
+    def test_new_rounds_must_test_an_assumption(self):
+        del self.spec["sensitivity"]
+        self.write()
+        with self.assertRaisesRegex(spec.RoundError, "sensitivity"):
+            self.cli("register")
+
+    def test_histories_wear_out(self):
+        self.register()
+        body = json.dumps(self.spec)
+        for i in range(3):
+            (self.root / f"rounds/r{i}").mkdir()
+            (self.root / f"rounds/r{i}/round.json").write_text(body)
+        spec.register("r0")
+        spec.register("r1")
+        with self.assertRaisesRegex(spec.RoundError, "fresh"):
+            spec.register("r2")
 
     def test_failure_is_logged(self):
         self.spec["gates"][0]["threshold"] = 5
@@ -263,6 +295,25 @@ class HisWordTest(unittest.TestCase):
             "changed": {"johnny": -1.0, "marie": 1.0}, "unchanged": {"johnny": -1.0, "marie": 2.0}})
         self.assertFalse(any(learned["none"]["asks"].values()))
         self.assertTrue(learned["full"]["asks"]["unchanged"])
+
+
+class FreshYearsTest(unittest.TestCase):
+    def test_a_dial_reaches_every_module_and_is_put_back(self):
+        before = kept_offers.WAITED, more_chances.WAITED, he_changes.round24.engine
+        with fresh_years.setting(["wait_costs_marie", -0.6]):
+            self.assertEqual({m.WAITED[1] for m in (kept_offers, he_changes, more_chances)}, {-0.6})
+            self.assertIs(he_changes.round24.engine, fresh_years.fresh_engine)
+        self.assertEqual((kept_offers.WAITED, more_chances.WAITED, he_changes.round24.engine), before)
+
+    def test_training_couples_cannot_come_back_as_fresh_ones(self):
+        self.addCleanup(fresh_years.fresh_engine.cache_clear)
+        fresh_years.fresh_engine.cache_clear()
+        with mock.patch.object(fresh_years, "ORIGINAL", lambda: (None, {41001: {}, 41002: {}}, None)), \
+                mock.patch.dict(sys.modules, {"numpy": mock.Mock()}):
+            _, rows, _ = fresh_years.fresh_engine()
+            self.assertEqual(rows[1041001]["years"], 1)
+            with self.assertRaisesRegex(ValueError, "training"):
+                rows[1041002]
 
 
 class CarriedTrustTest(unittest.TestCase):
