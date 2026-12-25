@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from sims import carried_trust
+from sims import carried_trust, kept_offers
 from trainloop import __main__ as cli
 from trainloop import checkpoint, score, scorecard, simulate, spec
 
@@ -184,6 +184,22 @@ class RepositoryTest(unittest.TestCase):
     def test_scorecard_is_valid(self):
         _, now = scorecard.read(cli.log_lines())
         self.assertEqual(len(now), 17 * 12)
+
+
+class KeptOffersTest(unittest.TestCase):
+    @staticmethod
+    def offer(yes, came):
+        return {"center": 0.5, "yes": yes, "keeps": {"steady": came}}
+
+    def test_marie_remembers_only_offers_she_accepted(self):
+        rows = [self.offer(0.0, True), self.offer(1.0, False), self.offer(0.0, False), self.offer(0.0, True)]
+        seen = [(kept, missed) for _, kept, missed, _, _ in kept_offers.walk(rows, "steady", [1.0, 0.0, 0.0])]
+        self.assertEqual(seen, [(0, 0), (1, 0), (1, 0), (0.8, 1)])
+
+    def test_the_outcome_is_not_visible_beforehand(self):
+        came, missed = ([self.offer(0.0, x)] for x in (True, False))
+        beta = [1.0, 0.5, -0.5]
+        self.assertEqual(next(kept_offers.walk(came, "steady", beta))[1:], next(kept_offers.walk(missed, "steady", beta))[1:])
 
 
 class CarriedTrustTest(unittest.TestCase):
