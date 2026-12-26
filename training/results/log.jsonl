@@ -36,3 +36,4 @@
 {"round": "r59-sounds-out", "at": "2026-12-26T06:01:23+00:00", "registration_id": "df4a1fd87f8c4747", "python": "3.12.3", "results_sha256": "a3d86ff075c7196c25b103dada72f5a03abd376eb6d9dce0cfefbb4f9e89792b", "passed": false}
 {"round": "r60-both-maries", "at": "2026-12-26T06:10:44+00:00", "registration_id": "e5f8e929f183cac9", "python": "3.12.3", "results_sha256": "6f2999f89cc62f889de89933f9b1f649d6533f5402bd697a247c57929c96544c", "passed": true}
 {"round": "r61-the-warning", "at": "2026-12-26T06:15:35+00:00", "registration_id": "133ba695cf7bb61a", "python": "3.12.3", "results_sha256": "dbc08af82f43327cb1e9ebdf2cfd29c0b03b6098e22e9ef7a42943722f3db799", "passed": true}
+{"round": "r62-pulls-away", "at": "2026-12-26T06:31:50+00:00", "registration_id": "dc30d9195fde1676", "python": "3.12.3", "results_sha256": "94275e59e7d8a93ac84db2186acac86aa9d6c15826b31ba80441c6c31c4e3450", "passed": false}
