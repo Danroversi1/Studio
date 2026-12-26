@@ -26,3 +26,4 @@
 {"round": "r49-the-middle", "at": "2026-12-26T04:21:00+00:00", "registration_id": "326ff2ad8b5b9656", "python": "3.12.3", "results_sha256": "938dfd0c590a7afa80c4f11ef295e2bce002144a850c105d8125eff6a388bc49", "passed": true}
 {"round": "r50-both-know", "at": "2026-12-26T04:34:55+00:00", "registration_id": "c709f29ee3bc3a30", "python": "3.12.3", "results_sha256": "05fa39fb804fc01389e5460c20df616eb5a601f7dcf6438f6b3de81986e7305a", "passed": true}
 {"round": "r51-the-world", "at": "2026-12-26T04:42:52+00:00", "registration_id": "bd83dffe18929afc", "python": "3.12.3", "results_sha256": "463f834b1108c81d13257875ff1619e4a70ffd745db7b807b90e83847a64843d", "passed": true}
+{"round": "r52-one-world", "at": "2026-12-26T04:54:48+00:00", "registration_id": "80487dee71445955", "python": "3.12.3", "results_sha256": "7c5ca2aced07a237ceebb079396f9c6e261cd99e14e2297e5af894a653312829", "passed": true}
