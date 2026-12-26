@@ -27,16 +27,16 @@ Measured on 180 training stories: one number drawn afresh, everything else left 
 | Blame for a missing warning | 0.40 |
 | How often findings are shaky | 0.40 |
 | How hard the seniors push for a clean report | 0.37 |
-| How much a mistake about oneself counts | 0.37 |
+| What it costs a colleague to rely on something wrong | 0.37 |
 | What it is worth to have work used | 0.34 |
 | How often Johnny misreads his own finding | 0.31 |
-| What a check of himself is worth | 0.30 |
+| What it costs a colleague to check | 0.30 |
 | How much the crash weighs | 0.30 |
 | How much Johnny cares about harm | 0.30 |
 
-Shares add up to far more than one, because the numbers act together. **Luck moves the outcome more than any number we chose.** None of the leading nine is about Marie. All are about the lab and how Johnny judges himself.
+Shares add up to far more than one, because the numbers act together. **Luck moves the outcome more than any number we chose.** None of the leading nine is about Marie. All are about the lab and what Johnny carries from it.
 
-**Ten numbers hardly matter here** (under 0.01): four of the chances that people ask one another, how readily Jacques and Armand's news travels, how far a broadcast hurts and how hard it makes the lab's life, and how often a report gets a look. They need no more of our time while the question is whether Johnny tells.
+**Ten numbers hardly matter here** (under 0.01): four of the chances that people ask one another, three for how readily Jacques talks and news is passed on, how much a broadcast shames him and how much blame it adds, and how often he looks back at the records. They need no more of our time while the question is whether Johnny tells.
 
 **Limits.**
 - Marie's lessons exist for a few sensitivities only, so hers is drawn from four values.
