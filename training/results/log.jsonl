@@ -20,3 +20,4 @@
 {"round": "r43-the-trace", "at": "2026-12-26T02:48:44+00:00", "registration_id": "f674191855ab200a", "python": "3.12.3", "results_sha256": "1ff6a8ce93efcd91de97e84324e40555c5adaba1215239a069ac4cb409ff7f2e", "passed": true}
 {"round": "r44-responsibility", "at": "2026-12-26T03:26:20+00:00", "registration_id": "1c412a1ba64283f7", "python": "3.12.3", "results_sha256": "d35b2f276cf12457157f5ae7b90e5b3bd639d6d1c9e4b55aa087160332cb4451", "passed": true}
 {"round": "r45-telling", "at": "2026-12-26T03:44:00+00:00", "registration_id": "35b9190170e045d4", "python": "3.12.3", "results_sha256": "b409415521b3642b34131cf1ee5286dcf2795f5648dc7b07336be1101b0027f3", "passed": true}
+{"round": "r46-one-johnny", "at": "2026-12-26T03:56:16+00:00", "registration_id": "04d4f7333367f7bb", "python": "3.12.3", "results_sha256": "3aa9187ea57aa07d90ca1574942c2f02f0187b4486978c8689288def96102671", "passed": true}

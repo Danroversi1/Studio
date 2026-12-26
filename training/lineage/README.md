@@ -68,6 +68,7 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 56000 to 56599: round 38.
 - 57000 to 57599: round 41.
 - 58000 to 58599: round 42.
+- 59000 to 59599: round 46.
 - 60000 to 60599: round 39 (working pairs in our own simulator, not couples).
 - 61000 to 61599: round 40 (chains of three tellers, also our own simulator).
 - 62000 to 62599: round 43, in its own small simulator.
