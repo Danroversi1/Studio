@@ -1,5 +1,7 @@
 # Round 59: failed, 3 of 6 gates. The learner got stuck on never telling her
 
+**Not canon.** The director's canon (Dec 24, 2026) is a couple who love each other and want a family, where conflict is pressure on a strong bond. A Marie who leaves for good is a what-if that tests how far "tell her" holds. It must not go into the live engine or be read as her character unless the director says so.
+
 Round 58 showed that telling Marie pays or not by whether she stays, and Johnny can't know that. Here one Marie in four would leave on hearing it. On an evening he can sound her out. Her answer is right three times in four, and being asked hurts her a little. He wants to carry little, and Ilya hears it on sight.
 
 | Claim | Result, 95% interval | |

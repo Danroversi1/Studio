@@ -1,5 +1,7 @@
 # Round 58: passed, 6 of 6 gates. Silence only pays if the secret is safe, or if she would almost surely leave
 
+**Not canon.** The director's canon (Dec 24, 2026) is a couple who love each other and want a family, where conflict is pressure on a strong bond. A Marie who leaves for good is a what-if that tests how far "tell her" holds. It must not go into the live engine or be read as her character unless the director says so.
+
 Rounds 53 to 57 kept finding the same corner: tell her at once. One reason may be that nothing in our world lets it go wrong for good. Round 55 varied every number, but not that rule. This round adds it. The moment Marie knows, she leaves with some chance. Then there are no evenings and no comfort at home, and Johnny never again carries less than the weight of the crash ("loss"). If she hears it on air, she is half as likely to stay.
 
 Nothing is learned here. Three ways are compared, each in 600 stories: he tells Marie and Ilya; he tells only Ilya, where it is safe; he follows round 52's rules with everybody but her, and it may come out.

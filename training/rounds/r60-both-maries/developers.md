@@ -1,5 +1,7 @@
 # Round 60: passed, 7 of 7 gates. He learns to sound her out, and it is worth a little
 
+**Not canon.** The director's canon (Dec 24, 2026) is a couple who love each other and want a family, where conflict is pressure on a strong bond. A Marie who leaves for good is a what-if that tests how far "tell her" holds. It must not go into the live engine or be read as her character unless the director says so.
+
 Round 59's question with a learner that doesn't get stuck, on new stories. One Marie in four would leave on hearing it, and Johnny can't know which one he is with. On an evening he can sound her out, and her answer is right three times in four.
 
 **What changed in the learner.** Every practice story is lived with both Maries and weighed by how many of each there are, so luck in whom he meets no longer decides which policy looks good. The search starts four times (`trainloop/restarts.py`) and the best on the check stories is kept. All four starts now leave "never tell her" and end within half a point of each other. In scoring, too, every story is lived with both.
