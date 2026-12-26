@@ -72,4 +72,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 61000 to 61599: round 40 (chains of three tellers, also our own simulator).
 - 62000 to 62599: round 43, in its own small simulator.
 - 63000 to 63599: round 44, in its own small simulator.
+- 64000 to 64599: round 45, in its own small simulator.
 - 90000 to 90599: used to try out the builder. Do not score them.
