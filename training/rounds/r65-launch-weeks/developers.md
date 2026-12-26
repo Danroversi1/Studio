@@ -10,7 +10,7 @@
 | Johnny never deletes | +7.9 | 8.2 | 3.5 |
 | Armand always tells | +1.3 | 0 | 1.3 |
 
-- Harm nobody was warned of rises in launch weeks, and the warnings stop with Armand. A Johnny who refuses to delete only moves them up to Armand's desk.
+- Harm nobody was warned of rises in launch weeks, and the warnings stop with Armand. That says where they are lost, not that he hides more of them. While preparing round 66 we saw on practice chains that he goes ahead on more of what he was warned about, and hides about the same share as in a quiet week. Round 66 tests this. A Johnny who refuses to delete only moves them up to Armand's desk.
 - Johnny deletes a little more in launch weeks as well (+6 in 100 shaky findings).
 - Sorted by a second calendar that nobody felt, the difference is +0.2 [-0.1, +0.4]. So the counting is sound. The same check belongs on the real calendar.
 - Whole weeks do no more harm than the same days dealt out at random (-0.1).

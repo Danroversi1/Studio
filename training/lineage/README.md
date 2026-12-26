@@ -94,4 +94,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 82000 to 82599: round 63, scored. Nothing was learned.
 - 83000 to 84199: round 64, scored. Nothing was learned.
 - 84200 to 84799: round 65, scored. Nothing was learned beforehand.
+- 84800 to 85399: round 66, scored. Nothing was learned beforehand.
 - 90000 to 90599: used to try out the builder. Do not score them.
