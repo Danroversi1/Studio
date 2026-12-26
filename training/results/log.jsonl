@@ -48,3 +48,4 @@
 {"round": "r71-the-moment", "at": "2026-12-26T14:36:40+00:00", "registration_id": "28398ca4a6f35026", "python": "3.12.3", "results_sha256": "e92a0de9901f7ae03f3cde745f67a23e425429f6a7d10b40f6384563194e0a6a", "passed": true}
 {"round": "r73-tiny-slip", "at": "2026-12-26T15:09:21+00:00", "registration_id": "5e466cf6aed80e38", "python": "3.12.3", "results_sha256": "eb7fba917395de41ef0b8e25df539374c9a834ae44790ddf22b75aea53eae204", "passed": true}
 {"round": "r72-ceo-mind", "at": "2026-12-26T15:29:20+00:00", "registration_id": "bc719d0503e029ec", "python": "3.12.3", "results_sha256": "d7c517aeb1ba9480c58e18c77173372b60e07c8f90cb4d3d3ba56bb9f0f09dee", "passed": true}
+{"round": "r74-marie-decides", "at": "2026-12-26T16:00:40+00:00", "registration_id": "c2aa484fcbe2f627", "python": "3.12.3", "results_sha256": "4c39aa6167568545ceb40c98b947a5ef58cf3c1e1be368e8e7c37fbcd92110be", "passed": false}
