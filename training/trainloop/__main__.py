@@ -49,15 +49,28 @@ def execute(spec, seeds, workers, trained=None):
     return outcome, rounds.sha256(rounds.canonical(outcome))
 
 
+def run_apart(job):
+    # An error names the first gate that asked for these settings.
+    call, labels = job
+    _, seed, metrics = run_one(call)
+    return labels, seed, metrics
+
+
 def sensitivity(spec, seeds, workers, extra):
+    # Several gates often change the same number in the same arm. Each such run is done once and shared.
     # Grouped by history, so that a simulator can reuse what the changed number does not touch.
-    jobs = sorted(sweep_jobs(spec, seeds, extra), key=lambda job: seeds.index(job[2]))
+    labels, settings = {}, {}
+    for label, params in ((label, params) for label, params, seed in sweep_jobs(spec, seeds[:1], {})):
+        same = rounds.canonical(params)
+        settings[same] = {**params, **extra}
+        labels.setdefault(same, []).append(label)
+    calls = [((spec["simulator"], labels[same][0], settings[same], seed), labels[same])
+             for seed in seeds for same in settings]
     found = {}
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        calls = [(spec["simulator"], label, params, seed) for label, params, seed in jobs]
-        for (gate, assumption, value, arm), seed, metrics in pool.map(
-                run_one, calls, chunksize=max(1, len(calls) // len(seeds))):
-            found.setdefault((gate, assumption, value), {}).setdefault(arm, {})[str(seed)] = metrics
+        for asked, seed, metrics in pool.map(run_apart, calls, chunksize=len(settings)):
+            for gate, assumption, value, arm in asked:
+                found.setdefault((gate, assumption, value), {}).setdefault(arm, {})[str(seed)] = metrics
     gates = {g["id"]: g for g in spec["gates"]}
     return [
         sweep(entry, gates, [found[entry["gate"], entry["assumption"], value] for value in entry["values"]])
