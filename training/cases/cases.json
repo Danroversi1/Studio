@@ -1,0 +1,66 @@
+[
+  {
+    "case": "Challenger, 1986",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "Thiokol's engineers opposed the launch. Marshall's managers decided not to take it to Level II, and the four senior officials testified they did not know.",
+    "source": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
+  },
+  {
+    "case": "Columbia, 2003",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "Engineers asked for images three times and the requests were ended. Their open questions reached the mission management team as a short verbal summary, and nobody there asked for the analysis behind it.",
+    "source": "https://www.spaceflightnow.com/columbia/report/inflight.html"
+  },
+  {
+    "case": "737 MAX, 2018 and 2019",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "A test pilot took more than 10 seconds to respond, and staff questioned the design. The questions were not thoroughly investigated or were dismissed, and the FAA was not told of the test.",
+    "source": "https://www.cbsnews.com/news/boeing-737-max-faa-house-report-condemns"
+  },
+  {
+    "case": "GM ignition switch, recalled 2014",
+    "voiced": "no",
+    "lost_at": "source",
+    "asked": "no",
+    "why": "The engineer approved a switch below specification. The report found nobody else at GM who had received or reviewed the test results.",
+    "source": "https://www.nbcnews.com/storyline/gm-recall/gm-report-engineer-approved-switch-hell-even-though-it-didn-n123791"
+  },
+  {
+    "case": "Herald of Free Enterprise, 1987",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "Three captains asked for lights to show whether the doors were shut. Managers ashore turned them down.",
+    "source": "https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf"
+  },
+  {
+    "case": "Deepwater Horizon, 2010",
+    "voiced": "partly",
+    "lost_at": "source",
+    "asked": "no",
+    "why": "Early tests showed the cement was unstable. BP was sent the data of one of them inside a longer report, with no sign that anyone pointed it out, and no sign that BP asked.",
+    "source": "https://www.npr.org/sections/thetwo-way/2010/10/28/130895866/tests-showed-halliburton-cement-was-unstable-before-bp-oil-spill-panel-says"
+  },
+  {
+    "case": "Texas City, 2005",
+    "voiced": "yes",
+    "lost_at": "top",
+    "asked": "yes",
+    "why": "Studies and audits warned of a major accident and were shared with executives in London. Spending was cut again, and the response was too little and too late.",
+    "source": "https://www.csb.gov/u-s-chemical-safety-board-concludes-organizational-and-safety-deficiencies-at-all-levels-of-the-bp-corporation-caused-march-2005-texas-city-disaster-that-killed-15-injured-180/"
+  },
+  {
+    "case": "Aberfan, 1966",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "The borough's engineers wrote about the danger to the school in 1963. The Tribunal found that complaints were brushed aside by Coal Board officials.",
+    "source": "https://api.parliament.uk/historic-hansard/commons/1967/oct/26/aberfan-disaster"
+  }
+]
