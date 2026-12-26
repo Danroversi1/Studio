@@ -23,3 +23,4 @@
 {"round": "r46-one-johnny", "at": "2026-12-26T03:56:16+00:00", "registration_id": "04d4f7333367f7bb", "python": "3.12.3", "results_sha256": "3aa9187ea57aa07d90ca1574942c2f02f0187b4486978c8689288def96102671", "passed": true}
 {"round": "r47-inner-lives", "at": "2026-12-26T04:04:26+00:00", "registration_id": "82b65ed5c0a8dc08", "python": "3.12.3", "results_sha256": "15b15bbbfec6a7198c73b0aca21a764b9b9ee7092fbc686252017f62e84c0a39", "passed": true}
 {"round": "r48-who-asks", "at": "2026-12-26T04:11:16+00:00", "registration_id": "c42ee3ad9bc4a0ff", "python": "3.12.3", "results_sha256": "59a153507ac53a9fc8a861b0621abb0fa7b690325e34aaf37e0919b04fd97b27", "passed": false}
+{"round": "r49-the-middle", "at": "2026-12-26T04:21:00+00:00", "registration_id": "326ff2ad8b5b9656", "python": "3.12.3", "results_sha256": "938dfd0c590a7afa80c4f11ef295e2bce002144a850c105d8125eff6a388bc49", "passed": true}

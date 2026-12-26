@@ -11,3 +11,5 @@ Round 49 rebuilds the chain because the old one failed on the first eight cases.
 **Pass mark.** The number of the eight lost at the source lies inside the middle 95% of what that share gives for eight cases. The old chain's 96% must fail on the same eight, or they can't tell the two apart.
 
 **What to expect.** Claude knows the outline of these cases too. Eight cases leave a wide band, so a pass rules out the old chain and little else.
+
+Round 49 has run: the share is 14.9%, so the model expects 0 to 3 of the eight. The old chain expects 6 to 8. A count of 4 or 5 fails both.
