@@ -83,4 +83,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 71000 to 71599: round 52. New couples, and the work beside them.
 - 72000 to 72179: round 53, to practise on. 72200 to 72799: round 53, scored.
 - 73000 to 73179: round 54, to practise on. 73200 to 73799: round 54, scored.
+- 74000 to 74179: round 55, to measure which numbers matter. 74200 to 74799: round 55, scored.
 - 90000 to 90599: used to try out the builder. Do not score them.
