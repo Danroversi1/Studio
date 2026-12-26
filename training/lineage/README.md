@@ -79,4 +79,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 67000 to 67599: the check against real cases, in our own small simulator.
 - 68000 to 68599: round 49, in its own small simulator.
 - 69000 to 69599: round 50, in its own small simulator.
+- 70000 to 70599: round 51, in its own small simulator.
 - 90000 to 90599: used to try out the builder. Do not score them.
