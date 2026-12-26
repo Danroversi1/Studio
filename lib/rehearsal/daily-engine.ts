@@ -246,7 +246,7 @@ export function run(
   let yesterday: Step[] = [];
   const staged = new Set<string>();
   const namedCastMembers = namedCast(actors);
-  const pairs = seed.relationships && encounters(seed.relationships, actors, seed.withoutCarry, flow?.recordEncounter, flow?.goals);
+  const pairs = seed.relationships && encounters(seed.relationships, flow?.recordEncounter?.inView?.(actors) ?? actors, seed.withoutCarry, flow?.recordEncounter, flow?.goals);
   const trials = societyPlan(seed, experiment);
   for (let day = seed.day; day < seed.day + days; day++) {
     const steps = actors.map((a) =>

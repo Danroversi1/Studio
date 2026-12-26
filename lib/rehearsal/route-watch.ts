@@ -2,6 +2,7 @@ import type { Outcome } from "./route-experience";
 import type { Move } from "./route-policy";
 import type { Step } from "./types";
 import type { DailySeed as Seed } from "./daily-seed";
+import type { TrustChange } from "./trust-rules";
 import type { Choice } from "./evening-choice";
 
 type Cause = Extract<Choice, { move: "cancel" }>["reason"];
@@ -20,6 +21,7 @@ export type RouteNote = Note & (
   | { type: "closing"; move: "accept" | "pause" }
   | { type: "reschedule"; next: number; act: "proposed" | "agreed" | "declined"; reason: Cause }
   | { type: "attendance"; act: "together" | "cancelled" | "withdrawn"; reason?: Cause }
+  | { type: "trust"; change: TrustChange }
 );
 
 const move: Record<Move, string> = {
@@ -32,6 +34,13 @@ const result: Record<Outcome, string> = {
   vague: "No specific time was given.", postponed: "The question was put off.",
   apart: "The reply was a separate plan.", renewed: "The other person raised another question.",
   "test-named": "A test was proposed.", silence: "No reply had arrived.",
+};
+
+const trust: Record<TrustChange, string> = {
+  hurt: "Let down, but still taking their word.",
+  eased: "A kept evening eased an earlier disappointment.",
+  lost: "Let down too often. Now goes by the record, not their word.",
+  restored: "Enough evenings kept to take their word again.",
 };
 
 // Project just the actor's own saved observations. Never infer attendance from
@@ -67,6 +76,8 @@ export function routeProjection(seed: Seed, step: Step, name: (id: string) => st
         actions.push(who + " and " + partner + " spent the planned time together.");
       } else if (note.act === "cancelled") actions.push(who + " cancelled the plans with " + partner + why + ".");
       else if (note.act === "withdrawn") actions.push(partner + " cancelled the plans with " + who + why + ".");
+    } else if (note.type === "trust" && seed.trustRules === true && Object.hasOwn(trust, note.change)) {
+      lessons.push("With " + partner + " · " + trust[note.change]);
     } else if (note.type === "choice" && note.proposed !== note.chosen &&
         Object.hasOwn(move, note.proposed) && Object.hasOwn(move, note.chosen)) {
       plan = "Experience with " + partner + " changed the plan from " +

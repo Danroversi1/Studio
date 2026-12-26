@@ -145,6 +145,7 @@ export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplo
           <p className="help">Follow the rehearsal one story day at a time.</p>
           {seed.routeLearning === true && <p className="help">Route learning on · Only witnessed moves count.
             {seed.routeVersion === 2 && " A booking stays a plan until both people attend."}</p>}
+          {seed.trustRules === true && <p className="help">Trust rules on · Kept and cancelled evenings change whose word is believed.</p>}
         </div>
         <div className="flex min-w-0 flex-wrap gap-3">
           <label className="grid min-w-0 max-w-full gap-1 text-sm text-muted">

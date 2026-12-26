@@ -1,4 +1,5 @@
 import { routeDecisions } from "./route-decisions";
+import { trustRules } from "./trust-rules";
 import { encounterReadings, interpretToday, type PendingReading } from "./encounter-readings";
 import type { ReadingHistory, ReadingIssue } from "./reading-status";
 import type { EncounterReader } from "./reading-types";
@@ -117,6 +118,8 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
     // edit makes us discard that generation's previous simulation state.
     routeLearning: routePolicy.routeLearning === true ? true : undefined,
     routeVersion: routePolicy.routeLearning === true && routePolicy.routeVersion === 2 ? 2 : undefined,
+    trustRules: routePolicy.routeLearning === true && routePolicy.routeVersion === 2 &&
+      routePolicy.trustRules === true ? true : undefined,
     intentPolicy: prior ? prior.intentPolicy : fresh.intentPolicy,
     relationships: prior ? prior.relationships : fresh.relationships,
     exposures: [...prior?.exposures ?? [], ...todayOnly(fresh)],
@@ -126,11 +129,15 @@ function prepareDay(slot: Slot, fresh: Seed, saved: SavedBeats, parent: DailyRes
   });
   const pending: PendingReading[] = [];
   const routes = seed.routeLearning === true && seed.relationships ? routeDecisions(seed) : undefined;
+  const trust = routes && seed.trustRules === true ? trustRules() : undefined;
   const recordEncounter = seed.relationships && encounterReadings(slot.project, slot.day,
-    prior && parent ? parent.run.scenes : [], pending, routes);
+    prior && parent ? parent.run.scenes : [], pending, routes, trust?.inView);
   const play = seed.routeVersion === 2 ? enactDaily : enact;
   const { path: run } = play(seed, { learning: true, elapsedDays: slot.day - seed.day + 1,
-    recordEncounter, playAppointment: routes?.attend });
+    recordEncounter, playAppointment: routes && ((path, steps) => {
+      routes.attend(path, steps);
+      trust?.observe(steps);
+    }) });
   const skipped = saved.beats.some(b => b.day <= slot.day && !appliedHere.includes(b.id));
   const note = [reset, skipped && "Some events were added after their day or are no longer playable. Review them in the 30-day rehearsal."]
     .filter(Boolean).join(" ");
