@@ -32,3 +32,4 @@
 {"round": "r55-all-at-once", "at": "2026-12-26T05:28:57+00:00", "registration_id": "a5da7a3eeadbb484", "python": "3.12.3", "results_sha256": "faa1fdcdb206441da8f3af022ea690970741629ae8eb643d57bb31bb7c16f96a", "passed": true}
 {"round": "r56-the-friend", "at": "2026-12-26T05:44:38+00:00", "registration_id": "a3042ae1466a98eb", "python": "3.12.3", "results_sha256": "285bcd21450fe32878876f7cf19155f702aa73f3d65a65d8758dbac1ab000389", "passed": true}
 {"round": "r57-she-asks", "at": "2026-12-26T05:47:10+00:00", "registration_id": "09af99160a7c7314", "python": "3.12.3", "results_sha256": "704e09f3edb962f068025b329f5f2d96466437fa48fd5bb1f32197863f626776", "passed": true}
+{"round": "r58-she-leaves", "at": "2026-12-26T05:52:40+00:00", "registration_id": "fdbfd8373a7db973", "python": "3.12.3", "results_sha256": "1bb1d3c1eb7ed197e28a8e66d0bf903a0845c2c5c59ad731dffba0711938afbd", "passed": true}
