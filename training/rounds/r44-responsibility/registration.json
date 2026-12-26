@@ -1,0 +1,12 @@
+{
+  "round_sha256": "fc7fabad8d7a29386555856dd5aac947af44660bbf0f195e7349175c50f3eca3",
+  "simulator_sha256": {
+    "sims/responsibility.py": "fd156030ab1eae0df03c06cef232ddd24be29190f22684bde1f18958877f7cd6",
+    "sims/the_chain.py": "22a71130fc2c0056177a7749d0f9fe9ace196b5e6df1bb35538f6fe385ba9bb4",
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "checkpoints/r43-the-trace.json": "4fccecb86a29ef372eee5709af22510194862c4c46ae33671b4a86726fb9553d"
+  },
+  "registration_id": "1c412a1ba64283f7"
+}
