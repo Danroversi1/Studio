@@ -40,3 +40,4 @@
 {"round": "r63-who-saves", "at": "2026-12-26T06:36:46+00:00", "registration_id": "bf7815c1d5ec257f", "python": "3.12.3", "results_sha256": "90d430c53cc5d073e4a2fddc19b75add563453e47b103c63f220d1dab77aee70", "passed": true}
 {"round": "r64-the-exam", "at": "2026-12-26T06:47:15+00:00", "registration_id": "aeb7be2eeb1c5d6e", "python": "3.12.3", "results_sha256": "002f9ad6efcd769cf8632a8b46f7706152139cb5b7581a6b3269a3949b5388ef", "passed": true}
 {"round": "r65-launch-weeks", "at": "2026-12-26T06:49:51+00:00", "registration_id": "07e95b174f56cf5a", "python": "3.12.3", "results_sha256": "108f7e4ddcefe8dcd990977ca931f4515e9f3d3da8e03fd8cf1c4f580959c5f4", "passed": false}
+{"round": "r66-armands-desk", "at": "2026-12-26T06:52:31+00:00", "registration_id": "902c1c35a09fa3bb", "python": "3.12.3", "results_sha256": "1928ab2803a5c1ee5724f5373d7a2bec117976bfb0ab3f0f477f39c7756bfc59", "passed": true}
