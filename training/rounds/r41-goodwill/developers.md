@@ -14,7 +14,7 @@ A reviewer asked whether Marie's fixed limit is too quick for a couple with a st
 
 **In the weak couple** she keeps taking an unreliable word: in faith 31% of the time rather than 18%, slightly worse off for it.
 
-**Decision for the daily rehearsal.** PR 83 keeps the fixed limit. How quickly faith breaks for this Marie is better set by her sensitivity, which is the director's choice.
+**Decision for the daily rehearsal (changed after round 42, which tests a bad spell).** PR 83 keeps the fixed limit. How quickly faith breaks for this Marie is better set by her sensitivity, which is the director's choice.
 
 ## Where each conclusion flips
 
