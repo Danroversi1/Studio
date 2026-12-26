@@ -74,4 +74,6 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 62000 to 62599: round 43, in its own small simulator.
 - 63000 to 63599: round 44, in its own small simulator.
 - 64000 to 64599: round 45, in its own small simulator.
+- 65000 to 65599: round 47, in its own small simulator.
+- 66000 to 66599: round 48. New couples, and the work beside them.
 - 90000 to 90599: used to try out the builder. Do not score them.
