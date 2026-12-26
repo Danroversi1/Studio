@@ -4,9 +4,9 @@ In round 46 an arm decided whether Johnny told Marie. Here he says nothing until
 
 - **Marie** asks on an evening when she no longer takes him at his word.
 - **Ilya** asks when Johnny held back at least half of his last ten findings.
-- **The Newscaster** asks at every meeting, because the crash is his story.
+- **The Newscaster** asks at every meeting, because the crash is their story.
 
-Each asks half the time it troubles them. Johnny opens up half the time, less the more he carries, because shame closes him. What follows a telling is round 45's. If the news makes the Newscaster turn away, he airs it.
+Each asks half the time it troubles them. Johnny opens up half the time, less the more he carries, because shame closes him. What follows a telling is round 45's. If the news makes the Newscaster turn away, they air it.
 
 Round 46's world on 600 couples never used (66000 to 66599), scored over 100 pieces of work and about 33 invitations after he finds the line.
 
@@ -36,7 +36,7 @@ The failed gate missed by a hair: the interval starts at 4.92 and needed 5. Mari
 
 **Ilya hears less often and helps Johnny more.** He asks about the work, and he works findings through with him.
 
-**The easiest one to tell is the most dangerous.** The Newscaster needs no sign that anything is wrong, so he asks most, and more than half of those tellings end on air.
+**The easiest one to tell is the most dangerous.** The Newscaster needs no sign that anything is wrong, so they ask most, and more than half of those tellings end on air.
 
 ## Where each conclusion flips
 
