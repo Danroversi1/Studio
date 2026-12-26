@@ -27,3 +27,5 @@
 {"round": "r50-both-know", "at": "2026-12-26T04:34:55+00:00", "registration_id": "c709f29ee3bc3a30", "python": "3.12.3", "results_sha256": "05fa39fb804fc01389e5460c20df616eb5a601f7dcf6438f6b3de81986e7305a", "passed": true}
 {"round": "r51-the-world", "at": "2026-12-26T04:42:52+00:00", "registration_id": "bd83dffe18929afc", "python": "3.12.3", "results_sha256": "463f834b1108c81d13257875ff1619e4a70ffd745db7b807b90e83847a64843d", "passed": true}
 {"round": "r52-one-world", "at": "2026-12-26T04:54:48+00:00", "registration_id": "80487dee71445955", "python": "3.12.3", "results_sha256": "7c5ca2aced07a237ceebb079396f9c6e261cd99e14e2297e5af894a653312829", "passed": true}
+{"round": "r53-he-chooses", "at": "2026-12-26T05:15:28+00:00", "registration_id": "2c84480bfd46c8c8", "python": "3.12.3", "results_sha256": "9b2e522fffd1eb1ea298eb36e47c423db62f322acbe2d84c6d301784c8647cf2", "passed": true}
+{"round": "r54-he-fears", "at": "2026-12-26T05:18:01+00:00", "registration_id": "f22a4f89e983c238", "python": "3.12.3", "results_sha256": "76834c01ef2f1508ec1ee5f99958ba825ba35c77d204538a9d961f8d2c8e408c", "passed": true}
