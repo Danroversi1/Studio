@@ -1,20 +1,15 @@
-import json
 import unittest
-from pathlib import Path
 
 from sims import marie_decides
-from sims.he_chooses import starts
 from sims.marie_decides import ALWAYS, GRACE, OURS, PLANS, PRESS, best, decides, lived
 from sims.world_env import World
-
-LESSONS = json.loads((Path(__file__).parent.parent / "checkpoints/r42-bad-spell.json").read_text())
-LESSONS = LESSONS.get("state", LESSONS)
+from tests.test_world_env import start as begin
 
 
 class MarieDecidesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.stories = starts(range(90000, 90012), LESSONS)
+        cls.stories = [begin(seed) for seed in range(12)]
 
     def life(self, start, when, how="whole", deed="holds"):
         world = World(start)
