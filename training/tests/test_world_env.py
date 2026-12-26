@@ -8,9 +8,13 @@ from tests.test_one_johnny import LEARNED, evenings
 
 
 def start(seed):
+    return state_for(seed, one_world.NUMBERS)
+
+
+def state_for(seed, n):
     state = {**dict.fromkeys(world_env.round24.MODES, ()), "lessons": {world_env.key(["sensitivity", 0.3]): LEARNED}}
     with mock.patch.object(world_env.good_word, "invitations", lambda *_, **__: (None, None, evenings(seed))):
-        return world_env.begin(seed, state, one_world.NUMBERS)
+        return world_env.begin(seed, state, n)
 
 
 def old(seed):
