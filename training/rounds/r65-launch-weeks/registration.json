@@ -1,0 +1,14 @@
+{
+  "round_sha256": "fdcb7e86bb38caae37bae6e0f429b3b431a094301c264c3ec536db704a51aeb0",
+  "simulator_sha256": {
+    "sims/launch_weeks.py": "43541fe28e9d8b7c65261f9c42c0b60f8ac0a81fb8171703a51917a7da98a192",
+    "sims/the_middle.py": "b0ddd353cbd3f729aa011a76c0637370604e9f3a6ff164865161208fa2e294ae",
+    "sims/responsibility.py": "fd156030ab1eae0df03c06cef232ddd24be29190f22684bde1f18958877f7cd6",
+    "sims/the_chain.py": "22a71130fc2c0056177a7749d0f9fe9ace196b5e6df1bb35538f6fe385ba9bb4",
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "checkpoints/r45-telling.json": "0fd2104ef49baaa74002e0562ced8ed281e8a40722653940c0c21e11bfb11aed"
+  },
+  "registration_id": "07e95b174f56cf5a"
+}

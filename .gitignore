@@ -8,3 +8,6 @@ next-env.d.ts
 supabase/.temp/
 public/renderer/
 public/vendor/
+training/private/*
+!training/private/README.md
+__pycache__/

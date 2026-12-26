@@ -1,0 +1,204 @@
+{"at": "2026-12-24", "character": "Johnny", "capability": "Perception and relevance", "score": 4, "source": "PR 72 at 26dfbea, note P"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Perception and relevance", "score": 4, "source": "PR 72 at 26dfbea, note B"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Perception and relevance", "score": 4, "source": "PR 72 at 26dfbea, note P"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Perception and relevance", "score": 4, "source": "PR 72 at 26dfbea, note P"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Perception and relevance", "score": 4, "source": "PR 72 at 26dfbea, note P"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Perception and relevance", "score": 4, "source": "PR 72 at 26dfbea, note P"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Knowledge integrity", "score": 4, "source": "PR 72 at 26dfbea, note K"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Knowledge integrity", "score": 4, "source": "PR 72 at 26dfbea, note E"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Knowledge integrity", "score": 4, "source": "PR 72 at 26dfbea, note K"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Knowledge integrity", "score": 4, "source": "PR 72 at 26dfbea, note K"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Knowledge integrity", "score": 4, "source": "PR 72 at 26dfbea, note K"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Knowledge integrity", "score": 4, "source": "PR 72 at 26dfbea, note K"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Theory of mind", "score": 2, "source": "PR 72 at 26dfbea, note V"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Theory of mind", "score": 2, "source": "PR 72 at 26dfbea, note V"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Theory of mind", "score": 2, "source": "PR 72 at 26dfbea, note V"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Intuition", "score": 4, "source": "PR 72 at 26dfbea, note H"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Intuition", "score": 4, "source": "PR 72 at 26dfbea, note H"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Intuition", "score": 4, "source": "PR 72 at 26dfbea, note H"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Learning from consequences", "score": 4, "source": "PR 72 at 26dfbea, note L"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Learning from consequences", "score": 4, "source": "PR 72 at 26dfbea, note L"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Learning from consequences", "score": 4, "source": "PR 72 at 26dfbea, note R"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Initiative", "score": 4, "source": "PR 72 at 26dfbea, note C"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Initiative", "score": 4, "source": "PR 72 at 26dfbea, note I"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Initiative", "score": 4, "source": "PR 72 at 26dfbea, note I"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Commitments", "score": 4, "source": "PR 72 at 26dfbea, note E"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Commitments", "score": 4, "source": "PR 72 at 26dfbea, note E"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Communication fidelity", "score": 4, "source": "PR 72 at 26dfbea, note D"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note Q"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note Q"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Communication fidelity", "score": 4, "source": "PR 72 at 26dfbea, note D"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Communication fidelity", "score": 4, "source": "PR 72 at 26dfbea, note D"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Relationships", "score": 4, "source": "PR 72 at 26dfbea, note R"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Relationships", "score": 4, "source": "PR 72 at 26dfbea, note E"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Relationships", "score": 4, "source": "PR 72 at 26dfbea, note R"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Johnny", "capability": "Organisational behaviour", "score": 4, "source": "PR 72 at 26dfbea, note O"}
+{"at": "2026-12-24", "character": "Marie", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Ilya", "capability": "Organisational behaviour", "score": 2, "source": "PR 72 at 26dfbea, note Q"}
+{"at": "2026-12-24", "character": "Newscaster", "capability": "Organisational behaviour", "score": 2, "source": "PR 72 at 26dfbea, note Q"}
+{"at": "2026-12-24", "character": "Jacques", "capability": "Organisational behaviour", "score": 4, "source": "PR 72 at 26dfbea, note O"}
+{"at": "2026-12-24", "character": "Armand", "capability": "Organisational behaviour", "score": 4, "source": "PR 72 at 26dfbea, note O"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Perception and relevance", "score": 2, "source": "PR 72 at 26dfbea, note F"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Perception and relevance", "score": 2, "source": "PR 72 at 26dfbea, note F"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Perception and relevance", "score": 2, "source": "PR 72 at 26dfbea, note F"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Perception and relevance", "score": 2, "source": "PR 72 at 26dfbea, note F"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Knowledge integrity", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note T"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Intelligence agent", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Intelligence director", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mr. X", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Famous writer", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Perception and relevance", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "President", "capability": "Memory by meaning", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Knowledge integrity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "President", "capability": "Theory of mind", "score": 0, "source": "PR 72 at 26dfbea, note M"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Intuition", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Learning from consequences", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Initiative", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Commitments", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Communication fidelity", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Emotion and appraisal", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Emotion and appraisal", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Emotion and appraisal", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Emotion and appraisal", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "President", "capability": "Emotion and appraisal", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Relationships", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Relationships", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Relationships", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "President", "capability": "Relationships", "score": 2, "source": "PR 72 at 26dfbea, note A"}
+{"at": "2026-12-24", "character": "Mysterious man", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Pilot", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Attendant", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Kid on plane", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Man with welcome home sign", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "Person on laptop", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
+{"at": "2026-12-24", "character": "President", "capability": "Organisational behaviour", "score": 0, "source": "PR 72 at 26dfbea, note G"}
