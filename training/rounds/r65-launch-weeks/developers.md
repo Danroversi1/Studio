@@ -20,3 +20,5 @@
 **The number that decides it.** With a launch-week push of 3 in place of 5, the launch-week gates no longer pass: the rise is 2.5 [2.2, 2.8]. The direction stays. How strongly a rival's launch is felt has to come from the real calendar or from Dan. It can't be assumed.
 
 **Limits.** An authored chain and invented weeks. Findings are one a day, and Johnny doesn't know about launches. The placebo shares the story with the first arm, so it tests the counting, not the chain.
+
+**Later.** Round 67 fits the launch-week push to published studies. It comes out at 1.5 to 3.3, not 5, so read the sizes here as too large.

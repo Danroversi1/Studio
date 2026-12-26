@@ -26,3 +26,5 @@ A cool head and answering for what he knows both help. The cool head costs seven
 **Correction to round 65.** Its notes said the warnings stop with Armand. True of the place, but not because he hides more. Those notes now say so.
 
 **Limits.** Chains with no warned finding in a kind of week count as zero there, which pulls both shares towards zero alike. "Answers" is partly true by definition: we price his silence and he keeps silent less. What isn't by definition is that a small price is enough, and that it costs almost no work. An authored chain, not evidence about real companies.
+
+**Later.** Round 67 fits the launch-week push to published studies. It comes out at 1.5 to 3.3, not 5, so read the sizes here as too large.
