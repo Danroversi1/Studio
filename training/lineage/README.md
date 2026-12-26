@@ -84,4 +84,6 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 72000 to 72179: round 53, to practise on. 72200 to 72799: round 53, scored.
 - 73000 to 73179: round 54, to practise on. 73200 to 73799: round 54, scored.
 - 74000 to 74179: round 55, to measure which numbers matter. 74200 to 74799: round 55, scored.
+- 75000 to 75179: round 56, to practise on. 75200 to 75799: round 56, scored.
+- 76000 to 76179: round 57, to practise on. 76200 to 76799: round 57, scored.
 - 90000 to 90599: used to try out the builder. Do not score them.
