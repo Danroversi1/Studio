@@ -17,7 +17,7 @@
 | A cool head cuts it by | 0.2 of 1.9 | 2.9 of 5.0 | 7.4 of 9.8 |
 
 - He goes ahead more only when the stakes feel large.
-- Answering for what he knows takes off about half the harm or more at every size. A cool head helps only when there is heat.
+- Answering for what he knows takes off between two and three fifths of the harm at every size. A cool head helps only when there is heat.
 
 **Sources.** Cohen, Gurun and Li 2021 ([10.1257/aeri.20200086](https://doi.org/10.1257/aeri.20200086)); the size is from the [NBER version](https://nber.org/system/files/working_papers/w28071/w28071.pdf). According to PubMed, Carpenter, Zucker and Avorn 2008 ([10.1056/NEJMsa0706341](https://doi.org/10.1056/NEJMsa0706341)) and the FDA staff's letter disputing it ([10.1056/NEJMc086158](https://doi.org/10.1056/NEJMc086158)). The 15% and 5% are the authors' revised figures as [reported in July 2008](https://www.news-medical.net/news/2008/07/04/39759.aspx); we have not read the reply itself.
 
