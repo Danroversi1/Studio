@@ -101,4 +101,7 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 87800 to 88399: round 69, scored.
 - 88400 to 89599: round 70, scored. The policies are round 69's.
 - 91000 to 92199: round 71, scored.
+- 92200 to 92649: round 72, practice and check. Never scored.
+- 92700 to 93299: round 72, scored.
+- 93300 to 94499: round 73, scored. Nothing was learned beforehand.
 - 90000 to 90599: used to try out the builder. Do not score them.
