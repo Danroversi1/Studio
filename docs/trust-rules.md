@@ -8,7 +8,7 @@ When two people have agreed on an evening and it is staged, each remembers wheth
 
 - A cancelled evening hurts the one who was let down: 0.30 times how sure they were. While they have faith they are 95% sure.
 - An evening kept leaves 70% of the hurt they carry.
-- From 0.50 on they stop taking the other's word. Two cancellations in a row do it, one does not.
+- From 0.50 on they stop taking the other's word. With no history, two cancellations in a row do it and one does not. After five kept evenings it takes three.
 - After that they are only as sure as the record suggests, until kept evenings bring them back under 0.50.
 
 Someone who has stopped taking the other's word reads a delay as they would under strain. In the test, Lee cancels twice and then puts Sam off. With the rules on, Sam's next question is for "a date they could count on this time". With them off, Sam asks when they could make time.
@@ -19,7 +19,7 @@ The morning brief and Watch say when someone is let down, stops taking the other
 
 The formula and its numbers are from the offline training rounds in PR 82, mainly round 34. They are assumptions, not measurements. In round 34, faith with a limit was never clearly worse for Marie than always believing or always counting. The director chose how deeply a let-down hurts her: one broken word undoes about one good evening, which is the 0.30 used here.
 
-The limit does not grow with a good history. Round 41 tried that. In a strong couple faith already broke after only about 5 let-downs in 100, so it changed little, and with an unreliable partner it left Marie slightly worse off. It mattered more for a Marie who is easily hurt, so revisit it if the director chooses one.
+The limit grows by 0.05 for each kept evening the person remembers, fading as newer ones are settled. In round 42 a reliable Johnny went through a bad spell. With this rule Marie kept faith in him for 83% of it rather than 58%, at no cost to her. Round 41 shows the price: with a Johnny who is never reliable, it keeps her believing him longer and leaves her slightly worse off.
 
 ## Limits
 

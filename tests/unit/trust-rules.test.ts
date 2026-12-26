@@ -27,6 +27,14 @@ test("faith survives one let-down, ends with the second and returns after a kept
   assert.equal(book.doubts("Sam", "Lee"), false);
 });
 
+test("a good history buys patience, and a longer bad spell uses it up", () => {
+  const book = trustRules();
+  for (let i = 0; i < 5; i++) evening(book, "together");
+  assert.deepEqual(evening(book, "withdrawn"), ["hurt"]);
+  assert.deepEqual(evening(book, "withdrawn"), ["hurt"]);
+  assert.deepEqual(evening(book, "withdrawn"), ["lost"]);
+});
+
 test("cancelling yourself, or a kept evening with nothing to ease, changes nothing", () => {
   const book = trustRules();
   for (let i = 0; i < 5; i++) assert.deepEqual(evening(book, "cancelled"), []);
