@@ -17,3 +17,4 @@
 {"round": "r40-the-chain", "at": "2026-12-25T19:05:10+00:00", "registration_id": "d9ffa2bb6e717b27", "python": "3.12.3", "results_sha256": "0955fd75e36001cddf7ac68f52487b2e4b245fda2b36d6c58d62932904689747", "passed": false}
 {"round": "r41-goodwill", "at": "2026-12-25T19:19:09+00:00", "registration_id": "6afc44889859471c", "python": "3.12.3", "results_sha256": "a69f88e4cbc5d4f93abe9fd973ad63806ebd5cab891a09b77e41e60160d4bdb3", "passed": false}
 {"round": "r42-bad-spell", "at": "2026-12-26T02:41:15+00:00", "registration_id": "6f4113537a4efb0f", "python": "3.12.3", "results_sha256": "ddc07a90e17ad5815dea80ec4ed3181a20b45531345d3057a64ef6370cbb8fd2", "passed": true}
+{"round": "r43-the-trace", "at": "2026-12-26T02:48:44+00:00", "registration_id": "f674191855ab200a", "python": "3.12.3", "results_sha256": "1ff6a8ce93efcd91de97e84324e40555c5adaba1215239a069ac4cb409ff7f2e", "passed": true}
