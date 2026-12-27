@@ -62,6 +62,39 @@ test("already-offered coverage isn't offered again; a corrected report comes bac
   assert.match(summarize("Johnny", out, { topics: ["Paris"], avoid: [], attention: 5 }), /update to earlier reports|is an update/);
 });
 
+test("earlier news only fills the places the newest days leave, and is never proposed as an event", () => {
+  const old = item("old", "Paris and AI: a chess match in the metro", { published_at: "2026-11-12T08:00:00Z", earlier: true });
+  const fresh = item("new", "Paris bakery opens");
+  const p = { topics: ["Paris", "AI", "chess"], avoid: [], attention: 1 };
+  assert.deepEqual(selectFor([old, fresh], p).map((e) => e.item_id), ["new"], "more matches don't beat a newer day");
+  const both = selectFor([old, fresh], { ...p, attention: 5 });
+  assert.deepEqual(both.map((e) => [e.item_id, e.propose]), [["new", true], ["old", false]]);
+});
+
+test("a story already offered isn't offered again from another outlet, but its update is", () => {
+  const first = item("p", "Paris metro strike enters third day - Le Monde");
+  const copy = item("q", "Paris metro strike enters third day - Reuters");
+  const p = { topics: ["Paris"], avoid: [], attention: 5 };
+  const told = new Set([storyKey(first)]);
+  assert.deepEqual(selectFor([first, copy], p, new Map([["p", 1]]), told), []);
+  assert.deepEqual(selectFor([{ ...first, version: 2 }, copy], p, new Map([["p", 1]]), told).map((e) => e.key), ["p:2"]);
+});
+
+test("a long window of news is read in full, a page at a time", async () => {
+  const { createClient } = await import("@supabase/supabase-js");
+  const { storyNews } = await import("../../lib/bubbles/run");
+  const offsets: string[] = [];
+  const db = createClient("http://studio.test", "key", { global: { fetch: async (input) => {
+    const q = new URL(String(input)).searchParams;
+    offsets.push(q.get("offset") ?? "0");
+    const rows = Array.from({ length: offsets.length < 3 ? 1000 : 7 }, (_, i) => ({ id: `${offsets.length}-${i}` }));
+    return new Response(JSON.stringify(rows), { status: 200, headers: { "content-type": "application/json" } });
+  } } });
+  const rows = await storyNews(db, ["s"], { from: "2026-12-10", until: "2026-12-20", since: "2026-12-25T09:17:00.000Z" });
+  assert.equal(rows.length, 2007);
+  assert.deepEqual(offsets, ["0", "1000", "2000"]);
+});
+
 test("the summary describes coverage, never reading", () => {
   const s = summarize("Johnny", selectFor(pool, { topics: ["Paris"], avoid: [], attention: 5 }), { topics: ["Paris"], avoid: [], attention: 5 });
   assert.match(s, /available to Johnny/);
@@ -205,6 +238,6 @@ test("news after the story's day can't crowd out the story's own days", async ()
     "(published_at.lt.2026-12-20,and(published_at.is.null,retrieved_at.lt.2026-12-20))",
     "(published_at.gte.2026-12-18,and(published_at.is.null,retrieved_at.gte.2026-12-18),updated_at.gte.2026-12-25T09:17:00.000Z)",
   ]);
-  assert.equal(query.get("order"), "published_at.desc.nullslast");
+  assert.equal(query.get("order"), "published_at.desc.nullslast,id.asc");
   await assert.rejects(storyNews(client(400, { message: "bad filter" }), ["s"], window), /couldn't be read/);
 });

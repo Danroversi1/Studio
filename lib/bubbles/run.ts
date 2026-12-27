@@ -9,13 +9,16 @@ import { roleOf } from "../characters/roles";
 import { queueMoods } from "../mood/run";
 import { loadTimeline } from "../knowledge/timeline-data";
 import { itemDay, realDateOf } from "../knowledge/timeline";
-import { DEFAULT_ATTENTION, eligible, followsItself, selectFor, summarize, type BubbleEntry, type BubbleProfile, type CandidateItem } from "./select";
+import { DEFAULT_ATTENTION, eligible, followsItself, selectFor, storyKey, summarize, type BubbleEntry, type BubbleProfile, type CandidateItem } from "./select";
 
 type Db = SupabaseClient;
 export interface SourceResult { ok: boolean; added: number; error: string | null; stale: boolean; title: string }
 export interface BubbleRunResult { ok: boolean; skipped?: boolean; error?: string; runId?: string; selected?: number; sources?: Record<string, SourceResult> }
 
 const WINDOW_HOURS = 48;   // new coverage is what was collected in the last two days
+const LOOKBACK_DAYS = 10;  // a bubble reaches back ten story days, the day it reaches included
+const PAGE = 1000;         // the API returns at most this many rows a read
+const MAX_PAGES = 5;
 const SEEN_DAYS = 14;      // what's already been offered isn't offered again (unless updated)
 
 /** The sources a film's bubbles draw on: its World watches plus feeds given to characters. */
@@ -52,13 +55,18 @@ async function bubbleSources(db: Db, projectId: string) {
  * and taking those first would leave none of its own days within the limit.
  */
 export async function storyNews(db: Db, sourceIds: string[], { from, until, since }: { from: string; until: string; since: string }): Promise<unknown[]> {
-  const { data, error } = await db.from("knowledge_items").select("id, version, title, url, content, published_at, retrieved_at, updated_at, source_id")
-    .in("source_id", sourceIds).is("archived_at", null)
-    .or(`published_at.lt.${until},and(published_at.is.null,retrieved_at.lt.${until})`)
-    .or(`published_at.gte.${from},and(published_at.is.null,retrieved_at.gte.${from}),updated_at.gte.${since}`)
-    .order("published_at", { ascending: false, nullsFirst: false }).limit(1000);
-  if (error) throw new Error(`The stored news couldn't be read: ${error.message}`);
-  return data ?? [];
+  const rows: unknown[] = [];
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const { data, error } = await db.from("knowledge_items").select("id, version, title, url, content, published_at, retrieved_at, updated_at, source_id")
+      .in("source_id", sourceIds).is("archived_at", null)
+      .or(`published_at.lt.${until},and(published_at.is.null,retrieved_at.lt.${until})`)
+      .or(`published_at.gte.${from},and(published_at.is.null,retrieved_at.gte.${from}),updated_at.gte.${since}`)
+      .order("published_at", { ascending: false, nullsFirst: false }).order("id").range(page * PAGE, (page + 1) * PAGE - 1);
+    if (error) throw new Error(`The stored news couldn't be read: ${error.message}`);
+    rows.push(...(data ?? []));
+    if ((data ?? []).length < PAGE) break;
+  }
+  return rows;
 }
 
 async function pool<T, R>(xs: T[], n: number, f: (x: T) => Promise<R>): Promise<R[]> {
@@ -112,7 +120,7 @@ export async function refreshBubbles(input: { projectId: string; trigger: "manua
     const tl = await loadTimeline(db, input.projectId);
     const reachOf = new Map(tl.characters.map((c) => [c.id, Math.min(c.reach, tl.worldDay)]));
     const minReach = Math.min(tl.worldDay, ...active.map((c) => reachOf.get(c.id) ?? tl.worldDay));
-    const rows = srcIds.length ? await storyNews(db, srcIds, { from: realDateOf(minReach - 1, tl.anchor), until: realDateOf(tl.worldDay + 1, tl.anchor), since }) : [];
+    const rows = srcIds.length ? await storyNews(db, srcIds, { from: realDateOf(minReach - LOOKBACK_DAYS + 1, tl.anchor), until: realDateOf(tl.worldDay + 1, tl.anchor), since }) : [];
     const title = new Map(sources.map((s) => [s.id, s.title.replace(/^(Stopped: )?/, "")]));
     const items: CandidateItem[] = (rows as (Omit<CandidateItem, "source" | "content"> & { content: string | null })[]).map((r) => ({ ...r, content: r.content ?? "", source: title.get(r.source_id) ?? "A source" }));
     const seenSince = new Date(Date.now() - SEEN_DAYS * 86400_000).toISOString().slice(0, 10);
@@ -130,18 +138,25 @@ export async function refreshBubbles(input: { projectId: string; trigger: "manua
       const pool_ = items.filter((i) => worldIds.has(i.source_id) || mine.has(i.source_id))
         .filter((i) => {
           const d = itemDay(i, tl.anchor);
-          return d <= reach && (d >= reach - 1 || String((i as { updated_at?: string }).updated_at ?? "") >= since);
+          return d <= reach && (d > reach - LOOKBACK_DAYS || String((i as { updated_at?: string }).updated_at ?? "") >= since);
         })
-        .map((i) => (followsItself(i.source_id, mine, worldIds) ? { ...i, own: label.get(i.source_id) } : i));
+        .map((i) => ({
+          ...i, earlier: itemDay(i, tl.anchor) < reach - 1,
+          ...(followsItself(i.source_id, mine, worldIds) ? { own: label.get(i.source_id) } : {}),
+        }));
       const seen = new Map<string, number>();
+      const told = new Set<string>();
       let todays: BubbleEntry[] = [];
-      for (const s of ((prior ?? []) as { character_id: string; run_date: string; items: { item_id: string; version: number }[] }[]).filter((s) => s.character_id === c.id)) {
-        for (const e of s.items) seen.set(e.item_id, Math.max(seen.get(e.item_id) ?? 0, e.version ?? 1));
+      for (const s of ((prior ?? []) as { character_id: string; run_date: string; items: { item_id: string; version: number; title: string; url: string | null }[] }[]).filter((s) => s.character_id === c.id)) {
+        for (const e of s.items) {
+          seen.set(e.item_id, Math.max(seen.get(e.item_id) ?? 0, e.version ?? 1));
+          told.add(storyKey(e));
+        }
         if (s.run_date === today) todays = s.items as unknown as BubbleEntry[];
       }
       const room = profile.attention - todays.length;
       if (room <= 0) continue; // today's coverage is already full; nothing new to add
-      const entries = selectFor(pool_, { ...profile, attention: room }, seen);
+      const entries = selectFor(pool_, { ...profile, attention: room }, seen, told);
       const put = await db.rpc("bubble_snapshot_put", { p_run: runId, p_character: c.id, p_items: entries, p_summary: summarize(c.name, [...todays, ...entries], profile), p_profile: profile });
       if (put.error) throw new Error(put.error.message);
       selected += Number(put.data ?? 0);
