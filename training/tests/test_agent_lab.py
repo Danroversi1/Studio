@@ -67,7 +67,14 @@ class AgentLabTest(unittest.TestCase):
     def test_every_harm_has_one_place_where_it_was_lost(self):
         for way in ("people", "agents", "blindly", "checked"):
             row = agent_lab.run(small(way), 110002)
-            self.assertAlmostEqual(row["harm"], sum(row[k] for k in row if k.startswith("lost_")), places=6)
+            self.assertAlmostEqual(row["harm"], row["lost_nobody"] + row["lost_knowing"], places=6)
+            self.assertAlmostEqual(row["lost_knowing"], sum(row[f"lost_{who}"] for who in ("johnny", "jacques", "armand")),
+                                   places=6)
+
+    def test_an_agent_who_checks_for_them_stops_nothing_it_cannot_see(self):
+        blind = agent_lab.run(small("agents", helped=True, misses=1 - 1e-9), 110005)
+        alone = agent_lab.run(small("agents", misses=1 - 1e-9), 110005)
+        self.assertEqual(blind, alone)
 
     def test_checking_costs_a_third_of_the_work(self):
         self.assertEqual(agent_lab.run(small("checked", agents=30), 110003)["made"], 20)

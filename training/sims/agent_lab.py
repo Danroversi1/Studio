@@ -25,7 +25,8 @@ back to him. He learns nothing about what he signs off and never hears of again.
 its bad luck but not about its blind spot. "blindly" opens findings at random, as a control.
 
 Jacques and Armand can check only so many findings a week. What they would have checked beyond that goes through,
-or with "waits" stays in the drawer.
+or with "waits" stays in the drawer. With "helped" an agent checks it for them. It finds the fault unless it misses
+that the finding is shaky, by the same hardness as the agents who wrote it, and then they go ahead.
 
 The numbers: MISSES and the likeness of Johnny and an agent come from one benchmark of code review (arXiv 2610.13668:
 the best agent finds 71.9% of the bugs, 79.6% of those people found and 64.2% of those they did not), where the
@@ -52,6 +53,7 @@ OURS = {
     "opens": 10,          # findings Johnny can open in a week
     "checks": 10,         # findings Jacques, and Armand, can check in a week
     "waits": False,       # what they would check but cannot: does it stay in the drawer, or go through?
+    "helped": False,      # or does an agent check it for them?
     "misses": 0.281,      # how often an agent misses what is shaky
     "his_misses": 0.50,   # how often Johnny misses it in somebody else's work
     "alarms": 0.10,       # how often either warns of a sound finding
@@ -97,11 +99,11 @@ class Lab:
         worth = {"note": self.his[seems]["note"], "silent": self.his[seems]["silent"] - chance * self.n["cares"]}
         return max(CHOICES[:2], key=lambda c: worth[c] + at_work.NOISE * for_choice[c]) == "note"
 
-    def passes(self, shaky, wrong, knows, note, for_no, chain):
+    def passes(self, shaky, wrong, knows, note, for_no, chain, helped=(False, False, False)):
         """`knows` is what Johnny thinks of it, or None when he only signed it off."""
         n, learned = self.n, self.learned
         seems, voiced, passed, gone, unwelcome = knows, note, [], False, False
-        for (teller, listener, pair), (gumbels, for_note, for_silence) in zip(LINKS, chain, strict=True):
+        for (teller, listener, pair), (gumbels, for_note, for_silence), seen in zip(LINKS, chain, helped, strict=True):
             if teller != "johnny":
                 q = learned[teller]
                 note = knows and q["note"] + at_work.NOISE * for_note >= q["silent"] + at_work.NOISE * for_silence
@@ -112,7 +114,9 @@ class Lab:
             hope = self.hope(teller, note)
             act = listens(hope, pair, n, listener == "public", gumbels)
             if act == "check":
-                if self.left[listener] < 1:
+                if self.left[listener] < 1 and n["helped"]:
+                    act = "check" if seen else "rely"
+                elif self.left[listener] < 1:
                     act = "aside" if n["waits"] else "rely"
                 else:
                     self.left[listener] -= 1
@@ -185,6 +189,7 @@ def run(params, seed):
     for week in range(WEEKS):
         lab.new_week()
         luck, items = random.Random(f"agent-lab/{seed}/{week}"), []
+        helper = random.Random(f"agent-lab/{seed}/{week}/helper")
         for i in range(size):
             (is_shaky, is_wrong, alarm, second), (own, writer, checker, reader, doubt), back, *rest = draws(luck)
             shaky = is_shaky < n["shaky"]
@@ -215,7 +220,8 @@ def run(params, seed):
                 knows = not over(hard, reader, his, n["his_misses"]) if shaky else alarm < n["alarms"]
                 guess[field][unsure] += n["his_moves"] * ((knows and shaky) - guess[field][unsure])
                 note = knows and lab.says(True, choice)
-            used, lost = lab.passes(shaky, wrong, knows, note, for_no, chain)
+            helped = [shaky and not over(hard, helper.gauss(0, 1), agent, n["misses"]) for _ in LINKS]
+            used, lost = lab.passes(shaky, wrong, knows, note, for_no, chain, helped)
             harm = lost is not None
             if harm and knows is None and back < n["comes_back"]:
                 guess[field][unsure] += n["his_moves"] * (1 - guess[field][unsure])
@@ -234,6 +240,7 @@ def run(params, seed):
         "harm_week": t["harm"] / SCORED,
         "harm_used": 1000 * t["harm"] / max(1, t["used"]),
         **{f"lost_{who}": 1000 * t[who] / t["made"] for who in ("nobody", "johnny", "jacques", "armand")},
+        "lost_knowing": 1000 * (t["harm"] - t["nobody"]) / t["made"],
         "missing": 1000 * t["missing"] / t["made"],
         "opened": 100 * t["opened"] / t["made"],
         "shown": 100 * t["shown"] / max(1, t["opened"]),

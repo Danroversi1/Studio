@@ -423,70 +423,58 @@
     "people": {
       "way": "people"
     },
-    "agents": {
-      "way": "agents"
-    },
     "agents_slow": {
       "way": "agents",
       "ours": {
         "agents": 20
       }
     },
-    "agents_perfect": {
-      "way": "agents",
-      "ours": {
-        "misses": 1e-09,
-        "alarms": 0.0
-      }
-    },
-    "checked": {
-      "way": "checked"
-    },
-    "blindly": {
-      "way": "blindly"
-    },
-    "reads_all": {
-      "way": "agents",
-      "ours": {
-        "opens": 200
-      }
-    },
-    "time_to_check": {
-      "way": "agents",
-      "ours": {
-        "checks": 200
-      }
+    "jammed": {
+      "way": "agents"
     },
     "waits": {
       "way": "agents",
       "ours": {
         "waits": true
       }
+    },
+    "helped": {
+      "way": "agents",
+      "ours": {
+        "helped": true
+      }
+    },
+    "helped_perfect": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "misses": 1e-09,
+        "alarms": 0.0
+      }
+    },
+    "helped_reads_all": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "opens": 200
+      }
+    },
+    "helped_checked": {
+      "way": "checked",
+      "ours": {
+        "helped": true
+      }
+    },
+    "helped_blindly": {
+      "way": "blindly",
+      "ours": {
+        "helped": true
+      }
     }
   },
   "gates": [
     {
-      "id": "more-goes-wrong-per-finding",
-      "claim": "With an agent team, at least 50 more findings per 1,000 go out wrong and without a warning than when people write everything",
-      "metric": "harm",
-      "arm": "agents",
-      "op": ">=",
-      "threshold": 50.0,
-      "min_seed_share": 0.0,
-      "minus": "people"
-    },
-    {
-      "id": "and-far-more-per-week",
-      "claim": "At least 15 more a week",
-      "metric": "harm_week",
-      "arm": "agents",
-      "op": ">=",
-      "threshold": 15.0,
-      "min_seed_share": 0.0,
-      "minus": "people"
-    },
-    {
-      "id": "it-is-not-the-agents",
+      "id": "same-pace-same-lab",
       "claim": "An agent team that delivers only as much as people did is at most 10 per 1,000 worse than people",
       "metric": "harm",
       "arm": "agents_slow",
@@ -496,100 +484,130 @@
       "minus": "people"
     },
     {
-      "id": "agents-that-miss-nothing",
-      "claim": "Even agents that miss nothing leave the lab at least 50 per 1,000 worse than people",
+      "id": "ten-times-as-much-jams-it",
+      "claim": "With ten times as much, and the same people to check it, at least 50 more per 1,000 go out wrong and without a warning than in the people's lab",
       "metric": "harm",
-      "arm": "agents_perfect",
+      "arm": "jammed",
       "op": ">=",
       "threshold": 50.0,
       "min_seed_share": 0.0,
       "minus": "people"
     },
     {
-      "id": "nobody-ever-saw-it",
-      "claim": "At least 25 more per 1,000 go out wrong without any person having known",
-      "metric": "lost_nobody",
-      "arm": "agents",
-      "op": ">=",
-      "threshold": 25.0,
+      "id": "agents-clear-the-jam",
+      "claim": "If agents check what people have no time for, at least 50 fewer per 1,000 do",
+      "metric": "harm",
+      "arm": "helped",
+      "op": "<=",
+      "threshold": -50.0,
+      "min_seed_share": 0.0,
+      "minus": "jammed"
+    },
+    {
+      "id": "nearly-as-safe-per-finding",
+      "claim": "That lab is at most 20 per 1,000 worse than the people's lab",
+      "metric": "harm",
+      "arm": "helped",
+      "op": "<=",
+      "threshold": 20.0,
       "min_seed_share": 0.0,
       "minus": "people"
     },
     {
-      "id": "agents-checking-agents-find-more",
-      "claim": "Agents that check each other leave out at least 25 fewer warnings per 1,000",
-      "metric": "missing",
-      "arm": "checked",
-      "op": "<=",
-      "threshold": -25.0,
+      "id": "far-more-in-a-week",
+      "claim": "But at least 7 more a week go out wrong and without a warning",
+      "metric": "harm_week",
+      "arm": "helped",
+      "op": ">=",
+      "threshold": 7.0,
       "min_seed_share": 0.0,
-      "minus": "agents"
+      "minus": "people"
     },
     {
-      "id": "and-it-hardly-helps",
-      "claim": "But at most 15 fewer per 1,000 go out wrong and unwarned",
-      "metric": "harm",
-      "arm": "checked",
+      "id": "nobody-ever-knew",
+      "claim": "At least 20 more per 1,000 go out without any person ever having known",
+      "metric": "lost_nobody",
+      "arm": "helped",
       "op": ">=",
-      "threshold": -15.0,
+      "threshold": 20.0,
       "min_seed_share": 0.0,
-      "minus": "agents"
+      "minus": "people"
+    },
+    {
+      "id": "fewer-knew-and-kept-quiet",
+      "claim": "And at least 10 fewer per 1,000 go out after somebody knew and let it go",
+      "metric": "lost_knowing",
+      "arm": "helped",
+      "op": "<=",
+      "threshold": -10.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "now-the-agents-mistakes-count",
+      "claim": "There, agents that miss nothing leave at least 30 fewer per 1,000",
+      "metric": "harm",
+      "arm": "helped_perfect",
+      "op": "<=",
+      "threshold": -30.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
     },
     {
       "id": "reading-everything-hardly-helps",
-      "claim": "If Johnny opens every finding without a warning, at most 10 fewer per 1,000 go out wrong and unwarned",
+      "claim": "If Johnny opens every finding without a warning, at most 10 fewer per 1,000 do",
       "metric": "harm",
-      "arm": "reads_all",
+      "arm": "helped_reads_all",
       "op": ">=",
       "threshold": -10.0,
       "min_seed_share": 0.0,
-      "minus": "agents"
+      "minus": "helped"
     },
     {
-      "id": "time-to-check-helps",
-      "claim": "If Jacques and Armand have time for every check they want, at least 60 fewer do",
+      "id": "a-checking-agent-helps-more",
+      "claim": "An agent that goes over each finding first leaves at least 4 fewer per 1,000",
       "metric": "harm",
-      "arm": "time_to_check",
+      "arm": "helped_checked",
       "op": "<=",
-      "threshold": -60.0,
+      "threshold": -4.0,
       "min_seed_share": 0.0,
-      "minus": "agents"
-    },
-    {
-      "id": "so-does-waiting",
-      "claim": "If what they cannot check waits, at least 50 fewer do",
-      "metric": "harm",
-      "arm": "waits",
-      "op": "<=",
-      "threshold": -50.0,
-      "min_seed_share": 0.0,
-      "minus": "agents"
-    },
-    {
-      "id": "at-a-price",
-      "claim": "But the lab uses at least 80 fewer findings a week",
-      "metric": "used",
-      "arm": "waits",
-      "op": "<=",
-      "threshold": -80.0,
-      "min_seed_share": 0.0,
-      "minus": "agents"
+      "minus": "helped"
     },
     {
       "id": "what-he-learns-to-open",
       "claim": "What Johnny learns about where to look saves less than 5 per 1,000 against opening at random",
       "metric": "harm",
-      "arm": "blindly",
+      "arm": "helped_blindly",
       "op": "<=",
       "threshold": 5.0,
       "min_seed_share": 0.0,
-      "minus": "agents"
+      "minus": "helped"
+    },
+    {
+      "id": "waiting-is-safe-too",
+      "claim": "If what people have no time for waits instead, at least 50 fewer per 1,000 go out than in the jam",
+      "metric": "harm",
+      "arm": "waits",
+      "op": "<=",
+      "threshold": -50.0,
+      "min_seed_share": 0.0,
+      "minus": "jammed"
+    },
+    {
+      "id": "at-a-price",
+      "claim": "But the lab uses at least 80 fewer findings a week than with agents checking",
+      "metric": "used",
+      "arm": "waits",
+      "op": "<=",
+      "threshold": -80.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
     }
   ],
   "sensitivity": [
     {
       "assumption": "how many findings Jacques, and Armand, can check in a week",
-      "gate": "more-goes-wrong-per-finding",
+      "gate": "ten-times-as-much-jams-it",
       "authored": 10,
       "values": [
         5,
@@ -605,40 +623,8 @@
       }
     },
     {
-      "assumption": "how many findings a week the agents write",
-      "gate": "more-goes-wrong-per-finding",
-      "authored": 200,
-      "values": [
-        50,
-        100,
-        200
-      ],
-      "set": {
-        "dial": [
-          "agents",
-          "VALUE"
-        ]
-      }
-    },
-    {
-      "assumption": "how often an agent misses what is shaky",
-      "gate": "more-goes-wrong-per-finding",
-      "authored": 0.281,
-      "values": [
-        0.1,
-        0.281,
-        0.5
-      ],
-      "set": {
-        "dial": [
-          "misses",
-          "VALUE"
-        ]
-      }
-    },
-    {
       "assumption": "how much more Jacques and Armand want findings used",
-      "gate": "more-goes-wrong-per-finding",
+      "gate": "ten-times-as-much-jams-it",
       "authored": 2.0,
       "values": [
         1.0,
@@ -653,8 +639,24 @@
       }
     },
     {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "nearly-as-safe-per-finding",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
       "assumption": "how alike the misses of two agents are",
-      "gate": "and-it-hardly-helps",
+      "gate": "nearly-as-safe-per-finding",
       "authored": 0.64,
       "values": [
         0.3,
@@ -670,17 +672,64 @@
     },
     {
       "assumption": "how many findings Jacques, and Armand, can check in a week",
-      "gate": "reading-everything-hardly-helps",
+      "gate": "nearly-as-safe-per-finding",
       "authored": 10,
       "values": [
         5,
         10,
-        20,
-        50
+        20
       ],
       "set": {
         "dial": [
           "checks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "nobody-ever-knew",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how alike the misses of two agents are",
+      "gate": "nobody-ever-knew",
+      "authored": 0.64,
+      "values": [
+        0.3,
+        0.64,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "alike",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how alike the misses of two agents are",
+      "gate": "a-checking-agent-helps-more",
+      "authored": 0.64,
+      "values": [
+        0.3,
+        0.64,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "alike",
           "VALUE"
         ]
       }
