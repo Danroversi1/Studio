@@ -56,3 +56,4 @@
 {"round": "r79-whom-he-serves", "at": "2026-12-27T03:12:40+00:00", "registration_id": "742d49906a93a0f1", "python": "3.12.3", "results_sha256": "ccc76be8f5fe281ed3545c1d9e7a02ab120cca4752bded94fc2b557db75fef05", "passed": false}
 {"round": "r80-angry-weeks", "at": "2026-12-27T03:37:15+00:00", "registration_id": "e7ad9cee1ea67c3e", "python": "3.12.3", "results_sha256": "27ab11f13b0e9fbcdea4e9a1a2f572d676a94c4e9d63dd5dcdf9cb138e7c7a1f", "passed": true}
 {"round": "r81-the-cost-of-being-wrong", "at": "2026-12-27T06:21:49+00:00", "registration_id": "c816dd8f3b37627d", "python": "3.12.3", "results_sha256": "f9e57095feeb4ffa411615f9c458a21cb377585c170a92cb7f1b10b8085a4b54", "passed": false}
+{"round": "r82-sense-of-control", "at": "2026-12-27T08:57:20+00:00", "registration_id": "4e6b0621a9b940fb", "python": "3.12.3", "results_sha256": "f40d16b59bdc0dab6a8be7226e4c5a83b9cef3af053b0282c4e81763c95c552c", "passed": false}

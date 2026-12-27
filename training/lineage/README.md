@@ -115,4 +115,7 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 101300 to 102899: round 80, scored. Nothing was learned beforehand.
 - 102900 to 103499: round 81, practice and selection. Never scored.
 - 103500 to 104699: round 81, scored. 104700 and 104701: its rehearsal.
+- 104702 to 105301: round 82, practice and selection. Never scored.
+- 105302 to 106901: round 82, scored. 106902 and 106903: kept for its rehearsal, not used.
+- 109106 to 109905: round 82, the trial before registration. Thrown away.
 - 90000 to 90599: used to try out the builder. Do not score them.
