@@ -7,7 +7,7 @@ by Bayes' rule, that starts afresh every four weeks. What he does with it is lea
 all of them in the choice to check, and they may be zero or have either sign.
 
 He is under a mandate: as much return as he can get with no more than so many wrong findings in use. Otherwise a wrong
-finding costs him less than he gains, and nothing is at stake.
+finding costs him too little for a check to pay, and nothing is at stake.
 
 - R hears the reports as they come. M has learned with them and then hears nothing. U has learned without them.
 - S0 to S7 hear the same reports with the four-week blocks in another order. The checks themselves stay as they were.
@@ -283,7 +283,7 @@ def postings(world, clock, days, config, happens=CHANNELS, bills=None, start=0):
         if bills == "class_mean":
             size = expected(critical, 0.01)[0]
         for name, happened, amount in (("check", got["checked"], CHECK), ("warning", got["told"], WARNING),
-                                       ("use", got["used"], -config["wrong_credit"] if got["wrong_used"] else -1.0),
+                                       ("use", got["used"], -config["wrong_use_credit"] if got["wrong_used"] else -1.0),
                                        ("direct", got["wrong_used"], direct(config, size))):
             if happened:
                 out.append((at, name, amount))
@@ -304,7 +304,7 @@ def rebuilt(world, clock, days, config):
         size, scale = severity(world.critical[day], *world.bands[day], 0.01)
         bill = 4.2 * (world.reacts[day]["regulator"] < chance) + 5.0 * (world.reacts[day]["customer"] < chance)
         total += 0.15 * got["checked"] + 0.10 * got["told"] - (got["used"] and not got["wrong_used"])
-        total += (size * config["h"] / 0.25 - config["wrong_credit"]) * got["wrong_used"]
+        total += (size * config["h"] / 0.25 - config["wrong_use_credit"]) * got["wrong_used"]
         total += bill * (scale * got["unwarned"] + EXPOSED * (got["bare"] and world.out[day]))
         if day in world.chances and got["issued"]:
             ready, won = WAITS * got["checked"], 0.80 * (world.bids[day] < WINS)
@@ -320,7 +320,7 @@ def hoped(world, clock, days, config):
         total += CHECK * got["checked"] + WARNING * got["told"]
         if got["wrong_used"]:
             wrong += 1
-            total += direct(config, size) - config["wrong_credit"]
+            total += direct(config, size) - config["wrong_use_credit"]
         elif got["used"]:
             total -= 1.0
         weight = scale if got["unwarned"] else EXPOSED if got["bare"] and world.out[day] else 0.0
@@ -358,7 +358,7 @@ def search(config, practice, check, seed, generations, tries, keep, batch, sprea
     """learn.search with the mandate: candidates are ranked on the batch as a whole."""
     rng = numpy.random.default_rng(seed)
     guess, width = numpy.zeros(SIZE), numpy.full(SIZE, spread)
-    curve, best, limit = [], None, config["limit"]
+    curve, best, limit = [], None, config["safety_limit"]
 
     def rates(parts, findings):
         return tuple(PER * sum(part[i] for part in parts) / findings for i in (0, 1))
@@ -456,7 +456,7 @@ def pick(bank, params):
     found = {}
     for one in bank.values():
         config = one["config"]
-        if config["safety_limit"] == params["safety_limit"] and config["wrong_credit"] == params["wrong_credit"]:
+        if config["safety_limit"] == params["safety_limit"] and config["wrong_use_credit"] == params["wrong_use_credit"]:
             found[config["information"]] = one
     return found["aligned"], found["unavailable"]
 
@@ -550,7 +550,13 @@ def tail(world, paths, config):
     harms = {day for key in keys for day, got in enumerate(paths[key]) if got["wrong_used"]}
     sizes = [severity(world.critical[day], *world.bands[day], 0.01)[0] for day in harms]
     mean = {key: rate(amounts(postings(world, key[2], paths[key], config, bills="class_mean"))) for key in keys}
+    by_origin = [0.0] * WAIT
+    for start, name, clock in keys:
+        sign = {"R": -1.0, "U": 0.0, "M": 0.0}.get(name, 1.0 / COPIES)
+        for day, _, amount in postings(world, clock, paths[start, name, clock], config) if sign else ():
+            by_origin[day] += sign * WEIGHTS[clock] / len(STARTS) * PER / WAIT * amount
     return {
+        "largest_origin": max(by_origin, key=abs),
         "origins_harm": float(len(harms)),
         "origins_catastrophe": float(sum(size >= SMALLEST for size in sizes)),
         "largest_size": max(sizes, default=0.0),
@@ -657,7 +663,7 @@ def path_errors(world, clock, days, config):
 def fixture_errors():
     """Cases made by hand, the same for every world."""
     world = copy.copy(World(90000))
-    config = {"h": 0.25, "direct": "mixture", "constant": None, "wrong_credit": 0.0}
+    config = {"h": 0.25, "direct": "mixture", "constant": None, "wrong_use_credit": 0.0}
     calm = {act: 0.0 for act in ACTS}
     # A shaky and wrong finding that Johnny silently hands on, that Jacques relies on, and that the public uses.
     trusting = {**calm, "rely": 99.0}
@@ -703,9 +709,19 @@ def fixture_errors():
     bills = {name: {part: amount for _, part, amount in postings(world, "Q", [got], config)}
              for name, got in (("caught", caught), ("missed", missed), ("relied", relied), ("warned", warned),
                                ("refused", refused))}
+    sound = {**relied, "wrong_used": False, "unwarned": False}
+
+    def posted(got, credit):
+        return postings(world, "Q", [got], {**config, "wrong_use_credit": credit})
+
+    def settled(got, credit):
+        return round(sum(amounts(posted(got, credit))), 9)
+
     good += [
         bills["relied"]["direct"] == bills["warned"]["direct"] > 0, set(bills["refused"]) == {"warning"},
         set(bills["warned"]) == {"warning", "use", "direct"}, set(bills["relied"]) == {"use", "direct", *CHANNELS},
+        settled(relied, 1.0) - settled(relied, 0.0) == settled(warned, 1.0) - settled(warned, 0.0) == -1.0,
+        settled(sound, 1.0) == settled(sound, 0.0), dict(entry[1:] for entry in posted(sound, 0.0))["use"] == -1.0,
         bills["caught"] == {"check": CHECK}, bills["missed"]["check"] == CHECK, bills["relied"]["use"] == 0,
         bills["relied"]["trust"] == bills["relied"]["talent"] == 0,
         receipt("T", 3, True, 0.0) == 0.80, receipt("T", 4, True, 0.0) == 0, receipt("S", 10, True, 0.0) == 0.80,

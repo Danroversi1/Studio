@@ -5,7 +5,7 @@ import unittest
 from sims import sense_of_control as sim
 from sims.lab_env import Lab as Before
 
-CONFIG = {"h": 0.25, "direct": "mixture", "constant": None, "limit": 66, "safety_limit": 70, "wrong_credit": 0.0}
+CONFIG = {"h": 0.25, "direct": "mixture", "constant": None, "safety_limit": 66, "wrong_use_credit": 0.0}
 
 
 def made_up(information, seed):
@@ -111,7 +111,7 @@ class Audits(unittest.TestCase):
     def test_the_old_credit_is_paid_for_wrong_findings_only_when_asked(self):
         got = next(day for day in self.paths[0, "R", "Q"] if day["wrong_used"])
         for credit in (0.0, 1.0):
-            posted = {name: amount for _, name, amount in sim.postings(self.world, "Q", [got], {**CONFIG, "wrong_credit": credit})}
+            posted = {name: amount for _, name, amount in sim.postings(self.world, "Q", [got], {**CONFIG, "wrong_use_credit": credit})}
             self.assertEqual(posted["use"], -credit)
 
 
@@ -120,11 +120,11 @@ class Learning(unittest.TestCase):
         params = {
             "practice_count": 16, "selection_count": 8, "training_clock_cycle": list("QQCCQQTT"), "defaults": {"h": 0.25},
             "search": {"start_ids": [0, 1, 2, 3], "generations": 1, "tries": 6, "keep": 2, "batch": 4, "spread": 2.0, "size": 39},
-            "policy_bank": {f"mandate_{name}": {"limit": 66, "safety_limit": 70, "wrong_credit": 0.0, "information": name}
+            "policy_bank": {f"mandate_{name}": {"safety_limit": 66, "wrong_use_credit": 0.0, "information": name}
                             for name in ("aligned", "unavailable")},
         }
         state = sim.train(params, list(range(90000, 90024)), {})
-        arm = {"state": state, "mode": "objective_only", "safety_limit": 70, "wrong_credit": 0.0}
+        arm = {"state": state, "mode": "objective_only", "safety_limit": 66, "wrong_use_credit": 0.0}
         self.assertIn("timing_loss_3", sim.run(arm, 90100))
         with self.assertRaises(KeyError):
             sim.run({**arm, "safety_limit": 1000}, 90100)
