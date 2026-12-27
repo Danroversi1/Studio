@@ -24,6 +24,12 @@ export interface BubbleEntry {
 
 export const eligible = (role: string | null) => isTracked(role);
 
+/**
+ * What a character follows themselves. The film's World watches are linked to every character, so
+ * they are in the pool for all of them, but following the World is nobody's personal interest.
+ */
+export const followsItself = (sourceId: string, mine: ReadonlySet<string>, world: ReadonlySet<string>) => mine.has(sourceId) && !world.has(sourceId);
+
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const STOP = new Set(["the", "and", "of", "in", "on", "for", "a", "an", "to", "news", "about"]);
 
