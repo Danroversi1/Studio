@@ -1,6 +1,6 @@
 # Round 83: can the learner learn to listen?
 
-**Passed, 104 of 104 marks**, on 600 new worlds (111800 to 112399). A test of the learning method with invented numbers. It says nothing about Armand.
+**Passed, 104 of 104 marks**, on 600 new worlds (111800 to 112399). Repeated from scratch with the same result (2c11cf30f11926d8). A test of the learning method with invented numbers. It says nothing about Armand.
 
 **Result.** The new learner finds almost all that a weak signal is worth, whichever way it points, in four of four starts. It leaves noise alone.
 
