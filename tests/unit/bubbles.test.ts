@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanTerms, eligible, localDate, localTime, mentions, nextDaily, preferredSupported, selectFor, storyKey, summarize, type CandidateItem } from "../../lib/bubbles/select";
+import { cleanTerms, eligible, followsItself, localDate, localTime, mentions, nextDaily, preferredSupported, selectFor, storyKey, summarize, type CandidateItem } from "../../lib/bubbles/select";
 import { fetchRetry, sharedFetch, type FetchCache } from "../../lib/knowledge/shared-fetch";
 import { FetchError, type Fetched } from "../../lib/knowledge/fetch";
 
@@ -144,6 +144,21 @@ test("what a character follows directly counts as one of their interests", () =>
   assert.deepEqual(out.map((e) => [e.item_id, e.matched]), [["f", ["chess tournaments"]]]);
   const avoided = selectFor([{ ...followed, title: "Chess gossip roundup" }], { topics: ["AI"], avoid: ["gossip"], attention: 5 });
   assert.equal(avoided.length, 0, "avoid still wins");
+});
+
+test("a World watch linked to everyone is nobody's own interest", () => {
+  const world = new Set(["w"]);
+  const pool = (mine: Set<string>) => [
+    { ...item("shared", "Unrelated city council story"), source_id: "w" },
+    { ...item("chess", "Grandmaster wins the candidates final"), source_id: "c" },
+    { ...item("ai", "AI lab opens in Paris"), source_id: "w" },
+  ].filter((i) => world.has(i.source_id) || mine.has(i.source_id))
+    .map((i) => (followsItself(i.source_id, mine, world) ? { ...i, own: "chess" } : i));
+  const ids = (topics: string[], mine: Set<string>) => selectFor(pool(mine), { topics, avoid: [], attention: 5 }).map((e) => e.item_id).sort();
+  assert.deepEqual(ids(["AI"], new Set(["w", "c"])), ["ai", "chess"], "their own feed and what they follow, not the rest of the World");
+  assert.deepEqual(ids(["opera"], new Set(["w"])), [], "different interests no longer get the same World stories");
+  assert.deepEqual(ids([], new Set(["w"])), ["ai", "shared"], "without interests the World is still all they have");
+  assert.match(readFileSync("lib/bubbles/run.ts", "utf8"), /followsItself\(i\.source_id, mine, worldIds\)/);
 });
 
 test("interest labels are short search phrases", async () => {
