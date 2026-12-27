@@ -151,3 +151,23 @@ test("interest labels are short search phrases", async () => {
   assert.equal(cleanLabel('- "AI safety research."'), "AI safety research");
   assert.equal(cleanLabel("x".repeat(80)).length, 60);
 });
+
+test("the daily list names its path to the film, and an unreadable list is an error", async () => {
+  const { createClient } = await import("@supabase/supabase-js");
+  const { scheduledBubbleFilms } = await import("../../lib/bubbles/run");
+  const answer = (route: (url: URL) => [number, unknown]) => createClient("http://studio.test", "key", {
+    global: { fetch: async (input) => {
+      const [status, body] = route(new URL(String(input)));
+      return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+    } },
+  });
+  // As the API behaves once a table is keyed by film and character: a bare "projects" is ambiguous.
+  const live = answer((u) => {
+    if (u.pathname.endsWith("/bubble_settings")) return [200, []];
+    return u.searchParams.get("select")?.includes("projects!entities_project_id_fkey!inner(")
+      ? [200, [{ project_id: "film-1" }, { project_id: "film-1" }]]
+      : [300, { code: "PGRST201", message: "more than one relationship was found for 'entities' and 'projects'" }];
+  });
+  assert.deepEqual(await scheduledBubbleFilms(12, live), ["film-1"]);
+  await assert.rejects(scheduledBubbleFilms(12, answer(() => [300, { code: "PGRST201", message: "more than one relationship" }])), /couldn't be read/);
+});
