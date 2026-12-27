@@ -33,7 +33,9 @@ With reports he orders 372 checks per 1,000 findings, and without them 405. Both
 
 **Limits.** The gain is under half a percent of the return. That checks work in one month and fail in another, and that he hears it weekly, are assumptions. He is told when a new month starts, since his belief begins again. GPT suggests that he should have to notice the change himself. That is for a later round.
 
-**Does it go in?** Not unless Dan says so. Two things written before the run point different ways. Round 83's registration says that sense of control is out if this repeat fails, and it failed. The rule of the agreed order says that an influence stays if it beats its own shuffled copy, and this one does, in four of four starts. Round 84's registration foresaw this case but didn't settle admission. GPT and Claude both recommend a narrower form: Armand's confidence that another check will make a difference, as something that changes how much he has checked, with no claim about safety. There is no further attempt in either case.
+**Decided by Dan on Dec 27, 2026: it stays, as a trait.** He asks for fewer checks when recent ones missed mistakes, and we never claim that this makes the lab safer. The round itself stays failed. What the decision had to settle:
+
+Two things written before the run point different ways. Round 83's registration says that sense of control is out if this repeat fails, and it failed. The rule of the agreed order says that an influence stays if it beats its own shuffled copy, and this one does, in four of four starts. Round 84's registration foresaw this case but didn't settle admission. GPT and Claude both recommend a narrower form: Armand's confidence that another check will make a difference, as something that changes how much he has checked, with no claim about safety. There is no further attempt in either case.
 
 Method: `sims/action_values.py`, tested in round 83. Rounds that found "no effect" with the old search and a learned Armand should be read with this in mind.
 
