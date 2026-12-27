@@ -186,3 +186,25 @@ test("the daily list names its path to the film, and an unreadable list is an er
   assert.deepEqual(await scheduledBubbleFilms(12, live), ["film-1"]);
   await assert.rejects(scheduledBubbleFilms(12, answer(() => [300, { code: "PGRST201", message: "more than one relationship" }])), /couldn't be read/);
 });
+
+test("news after the story's day can't crowd out the story's own days", async () => {
+  const { createClient } = await import("@supabase/supabase-js");
+  const { storyNews } = await import("../../lib/bubbles/run");
+  let asked: URL | null = null;
+  const client = (status: number, body: unknown) => createClient("http://studio.test", "key", {
+    global: { fetch: async (input) => {
+      asked = new URL(String(input));
+      return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+    } },
+  });
+  const window = { from: "2026-12-18", until: "2026-12-20", since: "2026-12-25T09:17:00.000Z" };
+  assert.deepEqual(await storyNews(client(200, [{ id: "a" }]), ["s"], window), [{ id: "a" }]);
+  const query = asked!.searchParams;
+  // Both limits must hold, so they are two filters and not two choices in one.
+  assert.deepEqual(query.getAll("or"), [
+    "(published_at.lt.2026-12-20,and(published_at.is.null,retrieved_at.lt.2026-12-20))",
+    "(published_at.gte.2026-12-18,and(published_at.is.null,retrieved_at.gte.2026-12-18),updated_at.gte.2026-12-25T09:17:00.000Z)",
+  ]);
+  assert.equal(query.get("order"), "published_at.desc.nullslast");
+  await assert.rejects(storyNews(client(400, { message: "bad filter" }), ["s"], window), /couldn't be read/);
+});
