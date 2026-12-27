@@ -1,6 +1,6 @@
 # Round 82: does Armand learn when a check is worth ordering? (sense of control)
 
-**Failed, 7 of 19.** 1,600 new worlds (105302 to 106901). By the rule set beforehand the dial does not go in now. But the round doesn't show that the dial is worthless. It shows that our way of learning is too weak to find it.
+**Failed, 7 of 19.** 1,600 new worlds (105302 to 106901). Repeated from scratch with the same result (f40d16b59bdc0dab). By the rule set beforehand the dial does not go in now. But the round doesn't show that the dial is worthless. It shows that our way of learning is too weak to find it.
 
 **What he learned.** Three of the four searches ended on the same habit: check every finding that Jacques warned about, in every week, whether or not checks work that month. It meets the mandate (65 wrong findings in use per 1,000, limit 70). The fourth checks nearly everything and does 60 per 1,000 worse. All four hear the weekly reports and hardly use them: another report changes 0.2% of his choices, where 5% was asked, and better news about checks makes him check slightly less, not more.
 

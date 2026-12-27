@@ -1,6 +1,6 @@
 # Round 84: sense of control, once more
 
-**Failed, 18 of 19.** 1,600 new worlds (113000 to 114599). Only mark 2 failed, fewer wrong findings in use than without reports. It was expected to, and the reading was written down before the run (registration.md, case 2). So the round has failed, and as a separate finding, Armand does learn to use the reports. Round 82 stays failed.
+**Failed, 18 of 19.** 1,600 new worlds (113000 to 114599). Repeated from scratch with the same result (4a714e7ab11b49e9). Only mark 2 failed, fewer wrong findings in use than without reports. It was expected to, and the reading was written down before the run (registration.md, case 2). So the round has failed, and as a separate finding, Armand does learn to use the reports. Round 82 stays failed.
 
 **What he learned, in all four starts.** He checks findings that Jacques warned about and no others, with or without reports. The reports decide how many of those. On 200 used worlds (110000 to 110199, start 0, a description and not a result):
 
