@@ -54,3 +54,4 @@
 {"round": "r77-calm-costs", "at": "2026-12-27T02:21:48+00:00", "registration_id": "07ddf324ef7da54e", "python": "3.12.3", "results_sha256": "c6da3ba3dabdb5cde0c0fb7c5b8a54cce2233a5ba435b0f86bef44d86ab64aec", "passed": true}
 {"round": "r78-who-he-serves", "at": "2026-12-27T02:57:49+00:00", "registration_id": "6f6ce299820c0fb5", "python": "3.12.3", "results_sha256": "7eccdeb792210865459259ceddad81b3e1e63523a87ea6dd5280b5031d6a27e6", "passed": false}
 {"round": "r79-whom-he-serves", "at": "2026-12-27T03:12:40+00:00", "registration_id": "742d49906a93a0f1", "python": "3.12.3", "results_sha256": "ccc76be8f5fe281ed3545c1d9e7a02ab120cca4752bded94fc2b557db75fef05", "passed": false}
+{"round": "r80-angry-weeks", "at": "2026-12-27T03:37:15+00:00", "registration_id": "e7ad9cee1ea67c3e", "python": "3.12.3", "results_sha256": "27ab11f13b0e9fbcdea4e9a1a2f572d676a94c4e9d63dd5dcdf9cb138e7c7a1f", "passed": true}

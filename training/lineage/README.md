@@ -112,4 +112,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 97500 to 98699: round 77, scored. Nothing was learned beforehand.
 - 98700 to 99899: round 78, scored, its costs void by a mistake in the ledger. 99900 to 100099: kept back, never used.
 - 100100 to 101299: round 79, scored. Nothing was learned beforehand.
+- 101300 to 102899: round 80, scored. Nothing was learned beforehand.
 - 90000 to 90599: used to try out the builder. Do not score them.
