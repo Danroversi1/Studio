@@ -49,3 +49,4 @@
 {"round": "r73-tiny-slip", "at": "2026-12-26T15:09:21+00:00", "registration_id": "5e466cf6aed80e38", "python": "3.12.3", "results_sha256": "eb7fba917395de41ef0b8e25df539374c9a834ae44790ddf22b75aea53eae204", "passed": true}
 {"round": "r72-ceo-mind", "at": "2026-12-26T15:29:20+00:00", "registration_id": "bc719d0503e029ec", "python": "3.12.3", "results_sha256": "d7c517aeb1ba9480c58e18c77173372b60e07c8f90cb4d3d3ba56bb9f0f09dee", "passed": true}
 {"round": "r74-marie-decides", "at": "2026-12-26T16:00:40+00:00", "registration_id": "c2aa484fcbe2f627", "python": "3.12.3", "results_sha256": "4c39aa6167568545ceb40c98b947a5ef58cf3c1e1be368e8e7c37fbcd92110be", "passed": false}
+{"round": "r75-the-gap", "at": "2026-12-27T01:59:18+00:00", "registration_id": "7e6204c6f932444d", "python": "3.12.3", "results_sha256": "9e07250f74f793c2f56575bdd402bb829e9e31cb9ed3cdf9e505c21572425f3a", "passed": false}
