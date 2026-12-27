@@ -45,6 +45,22 @@ async function bubbleSources(db: Db, projectId: string) {
   return { sources: [...all.values()], worldIds, charSources };
 }
 
+/**
+ * Stored news a bubble may draw on: dated before "until" (the day after the story's current day),
+ * and either dated from "from" on or updated since "since". The date limits belong in the query:
+ * when the story runs behind the real calendar, the newest rows are all news it can't show yet,
+ * and taking those first would leave none of its own days within the limit.
+ */
+export async function storyNews(db: Db, sourceIds: string[], { from, until, since }: { from: string; until: string; since: string }): Promise<unknown[]> {
+  const { data, error } = await db.from("knowledge_items").select("id, version, title, url, content, published_at, retrieved_at, updated_at, source_id")
+    .in("source_id", sourceIds).is("archived_at", null)
+    .or(`published_at.lt.${until},and(published_at.is.null,retrieved_at.lt.${until})`)
+    .or(`published_at.gte.${from},and(published_at.is.null,retrieved_at.gte.${from}),updated_at.gte.${since}`)
+    .order("published_at", { ascending: false, nullsFirst: false }).limit(1000);
+  if (error) throw new Error(`The stored news couldn't be read: ${error.message}`);
+  return data ?? [];
+}
+
 async function pool<T, R>(xs: T[], n: number, f: (x: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(xs.length);
   let i = 0;
@@ -96,12 +112,9 @@ export async function refreshBubbles(input: { projectId: string; trigger: "manua
     const tl = await loadTimeline(db, input.projectId);
     const reachOf = new Map(tl.characters.map((c) => [c.id, Math.min(c.reach, tl.worldDay)]));
     const minReach = Math.min(tl.worldDay, ...active.map((c) => reachOf.get(c.id) ?? tl.worldDay));
-    const storySince = realDateOf(minReach - 1, tl.anchor);
-    const qSince = storySince < since.slice(0, 10) ? storySince : since;
-    const { data: rows } = srcIds.length ? await db.from("knowledge_items").select("id, version, title, url, content, published_at, retrieved_at, updated_at, source_id")
-      .in("source_id", srcIds).is("archived_at", null).or(`retrieved_at.gte.${qSince},updated_at.gte.${since},published_at.gte.${qSince}`).order("retrieved_at", { ascending: false }).limit(800) : { data: [] };
+    const rows = srcIds.length ? await storyNews(db, srcIds, { from: realDateOf(minReach - 1, tl.anchor), until: realDateOf(tl.worldDay + 1, tl.anchor), since }) : [];
     const title = new Map(sources.map((s) => [s.id, s.title.replace(/^(Stopped: )?/, "")]));
-    const items: CandidateItem[] = ((rows ?? []) as unknown as (Omit<CandidateItem, "source" | "content"> & { content: string | null })[]).map((r) => ({ ...r, content: r.content ?? "", source: title.get(r.source_id) ?? "A source" }));
+    const items: CandidateItem[] = (rows as (Omit<CandidateItem, "source" | "content"> & { content: string | null })[]).map((r) => ({ ...r, content: r.content ?? "", source: title.get(r.source_id) ?? "A source" }));
     const seenSince = new Date(Date.now() - SEEN_DAYS * 86400_000).toISOString().slice(0, 10);
     const { data: prior } = active.length ? await db.from("bubble_snapshots").select("character_id, run_date, items").in("character_id", active.map((c) => c.id)).gte("run_date", seenSince) : { data: [] };
     // The attention limit is per day: a second refresh the same day only tops up to it.
