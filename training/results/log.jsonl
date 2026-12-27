@@ -61,3 +61,4 @@
 {"round": "r84-control-again", "at": "2026-12-27T10:39:03+00:00", "registration_id": "98a9939c7d09eb38", "python": "3.12.3", "results_sha256": "4a714e7ab11b49e910eb8fcfc711ad01a3c6a54875c6676ceabe9de81c5a5d90", "passed": false}
 {"round": "r86-looks-ahead", "at": "2026-12-27T14:13:16+00:00", "registration_id": "ac5f9b75ea9c6746", "python": "3.12.3", "results_sha256": "28cfb07bdd9e55f6ed4c69542f12c804678f87a847218f3edb7ae4c122d95c3c", "passed": true}
 {"round": "r85-who-read-it", "at": "2026-12-27T15:05:28+00:00", "registration_id": "61fb726b8a74058d", "python": "3.12.3", "results_sha256": "001cff2a94623cb6067a38919a6ee874ae98cd349e690999f7eb3affaf3b590a", "passed": false}
+{"round": "r88-the-shared-blind-spot", "at": "2026-12-27T15:15:39+00:00", "registration_id": "54b98520f6a08a70", "python": "3.12.3", "results_sha256": "93e233d23786abbcfe856f9cdd7781b70c31972eeb188c772d77cbe771b73050", "passed": true}
