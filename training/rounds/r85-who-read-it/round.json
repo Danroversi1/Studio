@@ -213,207 +213,7 @@
     114798,
     114799,
     114800,
-    114801,
-    114802,
-    114803,
-    114804,
-    114805,
-    114806,
-    114807,
-    114808,
-    114809,
-    114810,
-    114811,
-    114812,
-    114813,
-    114814,
-    114815,
-    114816,
-    114817,
-    114818,
-    114819,
-    114820,
-    114821,
-    114822,
-    114823,
-    114824,
-    114825,
-    114826,
-    114827,
-    114828,
-    114829,
-    114830,
-    114831,
-    114832,
-    114833,
-    114834,
-    114835,
-    114836,
-    114837,
-    114838,
-    114839,
-    114840,
-    114841,
-    114842,
-    114843,
-    114844,
-    114845,
-    114846,
-    114847,
-    114848,
-    114849,
-    114850,
-    114851,
-    114852,
-    114853,
-    114854,
-    114855,
-    114856,
-    114857,
-    114858,
-    114859,
-    114860,
-    114861,
-    114862,
-    114863,
-    114864,
-    114865,
-    114866,
-    114867,
-    114868,
-    114869,
-    114870,
-    114871,
-    114872,
-    114873,
-    114874,
-    114875,
-    114876,
-    114877,
-    114878,
-    114879,
-    114880,
-    114881,
-    114882,
-    114883,
-    114884,
-    114885,
-    114886,
-    114887,
-    114888,
-    114889,
-    114890,
-    114891,
-    114892,
-    114893,
-    114894,
-    114895,
-    114896,
-    114897,
-    114898,
-    114899,
-    114900,
-    114901,
-    114902,
-    114903,
-    114904,
-    114905,
-    114906,
-    114907,
-    114908,
-    114909,
-    114910,
-    114911,
-    114912,
-    114913,
-    114914,
-    114915,
-    114916,
-    114917,
-    114918,
-    114919,
-    114920,
-    114921,
-    114922,
-    114923,
-    114924,
-    114925,
-    114926,
-    114927,
-    114928,
-    114929,
-    114930,
-    114931,
-    114932,
-    114933,
-    114934,
-    114935,
-    114936,
-    114937,
-    114938,
-    114939,
-    114940,
-    114941,
-    114942,
-    114943,
-    114944,
-    114945,
-    114946,
-    114947,
-    114948,
-    114949,
-    114950,
-    114951,
-    114952,
-    114953,
-    114954,
-    114955,
-    114956,
-    114957,
-    114958,
-    114959,
-    114960,
-    114961,
-    114962,
-    114963,
-    114964,
-    114965,
-    114966,
-    114967,
-    114968,
-    114969,
-    114970,
-    114971,
-    114972,
-    114973,
-    114974,
-    114975,
-    114976,
-    114977,
-    114978,
-    114979,
-    114980,
-    114981,
-    114982,
-    114983,
-    114984,
-    114985,
-    114986,
-    114987,
-    114988,
-    114989,
-    114990,
-    114991,
-    114992,
-    114993,
-    114994,
-    114995,
-    114996,
-    114997,
-    114998,
-    114999,
-    115000,
-    115001
+    114801
   ],
   "smoke_seeds": [
     115002,
@@ -469,6 +269,19 @@
       "way": "blindly",
       "ours": {
         "helped": true
+      }
+    },
+    "people_honest": {
+      "way": "people",
+      "ours": {
+        "armand_tells": true
+      }
+    },
+    "helped_honest": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true
       }
     }
   },
@@ -602,6 +415,26 @@
       "threshold": -80.0,
       "min_seed_share": 0.0,
       "minus": "helped"
+    },
+    {
+      "id": "an-honest-boss-saves-the-people",
+      "claim": "In the people's lab, an Armand who always tells the public what he knows leaves at least 30 fewer per 1,000",
+      "metric": "harm",
+      "arm": "people_honest",
+      "op": "<=",
+      "threshold": -30.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "but-not-the-agents",
+      "claim": "With the same honest Armand, the agents' lab still leaves at least 20 more per 1,000 than the people's",
+      "metric": "harm",
+      "arm": "helped_honest",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0,
+      "minus": "people_honest"
     }
   ],
   "sensitivity": [
@@ -655,22 +488,6 @@
       }
     },
     {
-      "assumption": "how alike the misses of two agents are",
-      "gate": "nearly-as-safe-per-finding",
-      "authored": 0.64,
-      "values": [
-        0.3,
-        0.64,
-        0.95
-      ],
-      "set": {
-        "dial": [
-          "alike",
-          "VALUE"
-        ]
-      }
-    },
-    {
       "assumption": "how many findings Jacques, and Armand, can check in a week",
       "gate": "nearly-as-safe-per-finding",
       "authored": 10,
@@ -719,22 +536,6 @@
       }
     },
     {
-      "assumption": "how alike the misses of two agents are",
-      "gate": "a-checking-agent-helps-more",
-      "authored": 0.64,
-      "values": [
-        0.3,
-        0.64,
-        0.95
-      ],
-      "set": {
-        "dial": [
-          "alike",
-          "VALUE"
-        ]
-      }
-    },
-    {
       "assumption": "how often Johnny misses it in somebody else's work",
       "gate": "reading-everything-hardly-helps",
       "authored": 0.5,
@@ -761,6 +562,38 @@
       "set": {
         "dial": [
           "comes_back",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "but-not-the-agents",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how alike the misses of two agents are",
+      "gate": "but-not-the-agents",
+      "authored": 0.64,
+      "values": [
+        0.3,
+        0.64,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "alike",
           "VALUE"
         ]
       }

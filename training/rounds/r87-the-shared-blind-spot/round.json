@@ -1,0 +1,470 @@
+{
+  "question": "A second agent checks the first. When does it stop helping, and what is one slow person's reading worth beside it?",
+  "kind": "round 85's lab with an Armand who always tells what he knows, so that only blindness is left; outside canon",
+  "follows": "r85-who-read-it",
+  "simulator": {
+    "module": "sims.agent_lab",
+    "files": [
+      "sims/agent_lab.py",
+      "sims/at_work.py",
+      "sims/kept_offers.py",
+      "sims/responsibility.py",
+      "sims/the_chain.py",
+      "sims/the_middle.py"
+    ]
+  },
+  "seeds": [
+    114802,
+    114803,
+    114804,
+    114805,
+    114806,
+    114807,
+    114808,
+    114809,
+    114810,
+    114811,
+    114812,
+    114813,
+    114814,
+    114815,
+    114816,
+    114817,
+    114818,
+    114819,
+    114820,
+    114821,
+    114822,
+    114823,
+    114824,
+    114825,
+    114826,
+    114827,
+    114828,
+    114829,
+    114830,
+    114831,
+    114832,
+    114833,
+    114834,
+    114835,
+    114836,
+    114837,
+    114838,
+    114839,
+    114840,
+    114841,
+    114842,
+    114843,
+    114844,
+    114845,
+    114846,
+    114847,
+    114848,
+    114849,
+    114850,
+    114851,
+    114852,
+    114853,
+    114854,
+    114855,
+    114856,
+    114857,
+    114858,
+    114859,
+    114860,
+    114861,
+    114862,
+    114863,
+    114864,
+    114865,
+    114866,
+    114867,
+    114868,
+    114869,
+    114870,
+    114871,
+    114872,
+    114873,
+    114874,
+    114875,
+    114876,
+    114877,
+    114878,
+    114879,
+    114880,
+    114881,
+    114882,
+    114883,
+    114884,
+    114885,
+    114886,
+    114887,
+    114888,
+    114889,
+    114890,
+    114891,
+    114892,
+    114893,
+    114894,
+    114895,
+    114896,
+    114897,
+    114898,
+    114899,
+    114900,
+    114901,
+    114902,
+    114903,
+    114904,
+    114905,
+    114906,
+    114907,
+    114908,
+    114909,
+    114910,
+    114911,
+    114912,
+    114913,
+    114914,
+    114915,
+    114916,
+    114917,
+    114918,
+    114919,
+    114920,
+    114921,
+    114922,
+    114923,
+    114924,
+    114925,
+    114926,
+    114927,
+    114928,
+    114929,
+    114930,
+    114931,
+    114932,
+    114933,
+    114934,
+    114935,
+    114936,
+    114937,
+    114938,
+    114939,
+    114940,
+    114941,
+    114942,
+    114943,
+    114944,
+    114945,
+    114946,
+    114947,
+    114948,
+    114949,
+    114950,
+    114951,
+    114952,
+    114953,
+    114954,
+    114955,
+    114956,
+    114957,
+    114958,
+    114959,
+    114960,
+    114961,
+    114962,
+    114963,
+    114964,
+    114965,
+    114966,
+    114967,
+    114968,
+    114969,
+    114970,
+    114971,
+    114972,
+    114973,
+    114974,
+    114975,
+    114976,
+    114977,
+    114978,
+    114979,
+    114980,
+    114981,
+    114982,
+    114983,
+    114984,
+    114985,
+    114986,
+    114987,
+    114988,
+    114989,
+    114990,
+    114991,
+    114992,
+    114993,
+    114994,
+    114995,
+    114996,
+    114997,
+    114998,
+    114999,
+    115000,
+    115001
+  ],
+  "smoke_seeds": [
+    115086,
+    115087
+  ],
+  "arms": {
+    "alone": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true
+      }
+    },
+    "same_make": {
+      "way": "checked",
+      "ours": {
+        "helped": true,
+        "armand_tells": true
+      }
+    },
+    "other_make": {
+      "way": "checked",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "cross": 0.48
+      }
+    },
+    "strangers_alone": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "alike": 0.05,
+        "his_alike": 0.05
+      }
+    },
+    "strangers": {
+      "way": "checked",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "alike": 0.05,
+        "his_alike": 0.05
+      }
+    },
+    "twins_alone": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "alike": 0.95
+      }
+    },
+    "twins": {
+      "way": "checked",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "alike": 0.95
+      }
+    },
+    "nobody_opens": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "opens": 0
+      }
+    },
+    "johnny_opens_all": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true,
+        "opens": 200
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "a-stranger-helps-most",
+      "claim": "Agents with nothing in common: a second one going over each finding leaves at least 14 fewer per 1,000 wrong and unwarned",
+      "metric": "harm",
+      "arm": "strangers",
+      "op": "<=",
+      "threshold": -14.0,
+      "min_seed_share": 0.0,
+      "minus": "strangers_alone"
+    },
+    {
+      "id": "the-same-make-helps-less",
+      "claim": "Two of the same make: at least 8 fewer",
+      "metric": "harm",
+      "arm": "same_make",
+      "op": "<=",
+      "threshold": -8.0,
+      "min_seed_share": 0.0,
+      "minus": "alone"
+    },
+    {
+      "id": "a-twin-hardly-helps",
+      "claim": "Two that nearly always miss the same: at most 10 fewer",
+      "metric": "harm",
+      "arm": "twins",
+      "op": ">=",
+      "threshold": -10.0,
+      "min_seed_share": 0.0,
+      "minus": "twins_alone"
+    },
+    {
+      "id": "another-make-is-better",
+      "claim": "A second agent of another make leaves at least 3 fewer than one of the same make",
+      "metric": "harm",
+      "arm": "other_make",
+      "op": "<=",
+      "threshold": -3.0,
+      "min_seed_share": 0.0,
+      "minus": "same_make"
+    },
+    {
+      "id": "what-is-left-nobody-saw",
+      "claim": "With two of the same make, at least 14 per 1,000 still go out without anybody having known",
+      "metric": "lost_nobody",
+      "arm": "same_make",
+      "op": ">=",
+      "threshold": 14.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "a-few-readings-change-nothing",
+      "claim": "Johnny opening 10 of 200 leaves at most 5 fewer than nobody opening any",
+      "metric": "harm",
+      "arm": "alone",
+      "op": ">=",
+      "threshold": -5.0,
+      "min_seed_share": 0.0,
+      "minus": "nobody_opens"
+    },
+    {
+      "id": "all-readings-do",
+      "claim": "Johnny opening everything without a warning leaves at least 7 fewer",
+      "metric": "harm",
+      "arm": "johnny_opens_all",
+      "op": "<=",
+      "threshold": -7.0,
+      "min_seed_share": 0.0,
+      "minus": "alone"
+    },
+    {
+      "id": "as-much-as-one-agent",
+      "claim": "That is worth as much as one checking agent of the same make, within 8: not more",
+      "metric": "harm",
+      "arm": "johnny_opens_all",
+      "op": ">=",
+      "threshold": -8.0,
+      "min_seed_share": 0.0,
+      "minus": "same_make"
+    },
+    {
+      "id": "and-not-less",
+      "claim": "And not less",
+      "metric": "harm",
+      "arm": "johnny_opens_all",
+      "op": "<=",
+      "threshold": 8.0,
+      "min_seed_share": 0.0,
+      "minus": "same_make"
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how alike the misses of two agents are",
+      "gate": "the-same-make-helps-less",
+      "authored": 0.64,
+      "values": [
+        0.05,
+        0.3,
+        0.64,
+        0.8,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "alike",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "the-same-make-helps-less",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "another-make-is-better",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often Johnny misses it in somebody else's work",
+      "gate": "as-much-as-one-agent",
+      "authored": 0.5,
+      "values": [
+        0.1,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "his_misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of what is hard belongs to the whole field",
+      "gate": "a-few-readings-change-nothing",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "field",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

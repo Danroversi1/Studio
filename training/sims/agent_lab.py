@@ -58,6 +58,8 @@ OURS = {
     "his_misses": 0.50,   # how often Johnny misses it in somebody else's work
     "alarms": 0.10,       # how often either warns of a sound finding
     "alike": 0.64,        # how alike the misses of two agents are
+    "cross": None,        # how alike a checking agent of another make is to them. None: the same make
+    "armand_tells": False,  # Armand always tells the public what he knows
     "his_alike": 0.28,    # how alike his and an agent's are
     "field": 0.50,        # how much of what is hard belongs to the whole field
     "comes_back": 0.30,   # how often Johnny hears that a finding he signed off was wrong
@@ -111,6 +113,8 @@ class Lab:
                     unwelcome = voiced
                     if voiced:
                         note = WRONG_IF_SHAKY * at_work.SURE * n["cares"] + at_work.NOISE * for_no > n["push"]
+                if teller == "armand" and knows and n["armand_tells"]:
+                    note = True
             hope = self.hope(teller, note)
             act = listens(hope, pair, n, listener == "public", gumbels)
             if act == "check":
@@ -185,6 +189,7 @@ def run(params, seed):
         size = round(size * (1 - n["checking"]))
     # The likeness of a pair is the product of their own shares of what is hard.
     agent, his = n["alike"], n["his_alike"] ** 2 / n["alike"]
+    checks = agent if n["cross"] is None else n["cross"] ** 2 / agent
     t = dict.fromkeys(("made", "used", "harm", "nobody", "johnny", "jacques", "armand", "opened", "shown", "missing"), 0)
     for week in range(WEEKS):
         lab.new_week()
@@ -200,7 +205,7 @@ def run(params, seed):
             else:
                 note = not over(hard, writer, agent, n["misses"]) if shaky else alarm < n["alarms"]
                 if way == "checked" and not note:
-                    note = not over(hard, checker, agent, n["misses"]) if shaky else second < n["alarms"]
+                    note = not over(hard, checker, checks, n["misses"]) if shaky else second < n["alarms"]
             items.append((i, shaky, shaky and is_wrong < WRONG_IF_SHAKY, note, field, int(writer + doubt > 0),
                           (hard, reader), alarm, back, rest))
         silent = [item for item in items if item[3] is False]
@@ -220,7 +225,7 @@ def run(params, seed):
                 knows = not over(hard, reader, his, n["his_misses"]) if shaky else alarm < n["alarms"]
                 guess[field][unsure] += n["his_moves"] * ((knows and shaky) - guess[field][unsure])
                 note = knows and lab.says(True, choice)
-            helped = [shaky and not over(hard, helper.gauss(0, 1), agent, n["misses"]) for _ in LINKS]
+            helped = [shaky and not over(hard, helper.gauss(0, 1), checks, n["misses"]) for _ in LINKS]
             used, lost = lab.passes(shaky, wrong, knows, note, for_no, chain, helped)
             harm = lost is not None
             if harm and knows is None and back < n["comes_back"]:
