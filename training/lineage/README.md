@@ -107,4 +107,6 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 94500 to 94799: round 74, practice. Never scored.
 - 94900 to 95299: round 74, scored.
 - 95300 to 96499: round 75, scored. Nothing was learned beforehand.
+- 96500 to 96799: round 76, practice. Never scored.
+- 96900 to 97499: round 76, scored.
 - 90000 to 90599: used to try out the builder. Do not score them.
