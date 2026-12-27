@@ -16,6 +16,8 @@ export interface CandidateItem {
   published_at: string | null; retrieved_at: string; source_id: string; source: string;
   /** Set when it comes from a source this character follows (their interest search or a feed): the label. */
   own?: string;
+  /** Set when it is older than the day the character reaches and the day before. */
+  earlier?: boolean;
 }
 export interface BubbleEntry {
   key: string; item_id: string; version: number; title: string; url: string | null; source: string; source_id: string;
@@ -52,22 +54,26 @@ const when = (i: Pick<CandidateItem, "published_at" | "retrieved_at">) => Date.p
 /**
  * The day's selection for one character. `seen` holds earlier entries (item id → newest version
  * already offered), so a day shows new coverage, and a changed report comes back as an update.
+ * `told` holds the stories already offered, so another outlet's copy isn't offered as new.
+ * Earlier news only fills the places the newest two days leave, and is never put forward as an event.
  */
-export function selectFor(items: CandidateItem[], p: BubbleProfile, seen: Map<string, number> = new Map()): BubbleEntry[] {
+export function selectFor(items: CandidateItem[], p: BubbleProfile, seen: Map<string, number> = new Map(), told: ReadonlySet<string> = new Set()): BubbleEntry[] {
   const limit = Math.max(1, Math.min(15, p.attention || DEFAULT_ATTENTION));
   const topics = p.topics.filter((t) => norm(t));
   const scored = items.flatMap((i) => {
     const prev = seen.get(i.id);
     if (prev !== undefined && prev >= i.version) return [];
+    if (prev === undefined && told.has(storyKey(i))) return [];
     const text = `${i.title} ${i.content.slice(0, 600)}`;
     if (p.avoid.some((a) => mentions(text, a))) return [];
     const hits = topics.filter((t) => mentions(text, t));
     const matched = hits.length ? hits : i.own ? [i.own] : [];
     if (topics.length && !matched.length) return [];
     return [{ i, matched, prev }];
-  }).sort((a, b) => b.matched.length - a.matched.length || when(b.i) - when(a.i) || a.i.id.localeCompare(b.i.id));
+  }).sort((a, b) => Number(a.i.earlier ?? false) - Number(b.i.earlier ?? false) || b.matched.length - a.matched.length || when(b.i) - when(a.i) || a.i.id.localeCompare(b.i.id));
   const stories = new Set<string>();
   const out: BubbleEntry[] = [];
+  const earlier = new Set<string>();
   for (const { i, matched, prev } of scored) {
     const k = storyKey(i);
     if (stories.has(k)) continue;
@@ -76,10 +82,11 @@ export function selectFor(items: CandidateItem[], p: BubbleProfile, seen: Map<st
       key: `${i.id}:${i.version}`, item_id: i.id, version: i.version, title: i.title, url: i.url, source: i.source, source_id: i.source_id,
       published_at: i.published_at, retrieved_at: i.retrieved_at, matched, propose: false, ...(prev !== undefined ? { update_of: prev } : {}),
     });
+    if (i.earlier) earlier.add(i.id);
     if (out.length >= limit) break;
   }
   // Only coverage that matches something they follow is offered to the event review.
-  out.filter((e) => e.matched.length || !topics.length).slice(0, MAX_PROPOSED).forEach((e) => { e.propose = true; });
+  out.filter((e) => !earlier.has(e.item_id) && (e.matched.length || !topics.length)).slice(0, MAX_PROPOSED).forEach((e) => { e.propose = true; });
   return out;
 }
 
