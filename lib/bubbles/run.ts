@@ -147,10 +147,13 @@ export async function refreshBubbles(input: { projectId: string; trigger: "manua
 }
 
 /** Films the daily job refreshes: not deleted, not paused, with at least one main character. */
-export async function scheduledBubbleFilms(limit = 12): Promise<string[]> {
-  const db = supabaseService();
-  const { data } = await db.from("entities").select("project_id, metadata, projects!inner(status)").eq("kind", "character").neq("projects.status", "deleted")
+export async function scheduledBubbleFilms(limit = 12, db: Db = supabaseService()): Promise<string[]> {
+  // Name the relationship: tables keyed by both film and character (character_temperaments)
+  // give the API a second path from entities to projects, and it refuses to guess (HTTP 300).
+  const { data, error } = await db.from("entities").select("project_id, metadata, projects!entities_project_id_fkey!inner(status)").eq("kind", "character").neq("projects.status", "deleted")
     .in("metadata->>cast_role", ["protagonist", "antagonist", "supporting"]).limit(500);
+  // An unreadable list is a failure, not "no films today".
+  if (error) throw new Error(`The films to refresh couldn't be read: ${error.message}`);
   const ids = [...new Set(((data ?? []) as { project_id: string }[]).map((r) => r.project_id))];
   if (!ids.length) return [];
   const { data: paused } = await db.from("bubble_settings").select("project_id").in("project_id", ids).eq("paused", true);
