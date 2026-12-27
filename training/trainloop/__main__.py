@@ -90,7 +90,7 @@ def show(spec, outcome):
         print(f"\n{entry['gate']} if we change: {entry['assumption']} (authored {entry['authored']})")
         for p in entry["points"]:
             low, high = p["interval_95"]
-            print(f"      {p['value']:<8} {p['mean']:+.3f} [{low:+.3f}, {high:+.3f}]  {p['verdict']}")
+            print(f"      {p['value']!s:<8} {p['mean']:+.3f} [{low:+.3f}, {high:+.3f}]  {p['verdict']}")
     print("ROUND", "PASSED" if outcome["score"]["passed"] else "FAILED")
 
 
