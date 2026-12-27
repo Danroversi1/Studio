@@ -9,7 +9,7 @@ import { roleOf } from "../characters/roles";
 import { queueMoods } from "../mood/run";
 import { loadTimeline } from "../knowledge/timeline-data";
 import { itemDay, realDateOf } from "../knowledge/timeline";
-import { DEFAULT_ATTENTION, eligible, selectFor, summarize, type BubbleEntry, type BubbleProfile, type CandidateItem } from "./select";
+import { DEFAULT_ATTENTION, eligible, followsItself, selectFor, summarize, type BubbleEntry, type BubbleProfile, type CandidateItem } from "./select";
 
 type Db = SupabaseClient;
 export interface SourceResult { ok: boolean; added: number; error: string | null; stale: boolean; title: string }
@@ -119,7 +119,7 @@ export async function refreshBubbles(input: { projectId: string; trigger: "manua
           const d = itemDay(i, tl.anchor);
           return d <= reach && (d >= reach - 1 || String((i as { updated_at?: string }).updated_at ?? "") >= since);
         })
-        .map((i) => (mine.has(i.source_id) ? { ...i, own: label.get(i.source_id) } : i));
+        .map((i) => (followsItself(i.source_id, mine, worldIds) ? { ...i, own: label.get(i.source_id) } : i));
       const seen = new Map<string, number>();
       let todays: BubbleEntry[] = [];
       for (const s of ((prior ?? []) as { character_id: string; run_date: string; items: { item_id: string; version: number }[] }[]).filter((s) => s.character_id === c.id)) {
