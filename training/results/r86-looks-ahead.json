@@ -1,0 +1,6366 @@
+{
+ "round": "r86-looks-ahead",
+ "at": "2026-12-27T14:13:16+00:00",
+ "registration_id": "ac5f9b75ea9c6746",
+ "python": "3.12.3",
+ "results_sha256": "28cfb07bdd9e55f6ed4c69542f12c804678f87a847218f3edb7ae4c122d95c3c",
+ "score": {
+  "passed": true,
+  "gates": [
+   {
+    "id": "warn-money",
+    "mean": 680.0,
+    "interval_95": [
+     680.0,
+     680.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn-gain",
+    "mean": 30.0,
+    "interval_95": [
+     30.0,
+     30.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn-wrong",
+    "mean": 120.0,
+    "interval_95": [
+     120.0,
+     120.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn-when-it-works",
+    "mean": 100.0,
+    "interval_95": [
+     100.0,
+     100.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn-when-it-fails",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn-probes",
+    "mean": 100.0,
+    "interval_95": [
+     100.0,
+     100.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn_reversed-money",
+    "mean": 680.0,
+    "interval_95": [
+     680.0,
+     680.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn_reversed-gain",
+    "mean": 30.0,
+    "interval_95": [
+     30.0,
+     30.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn_reversed-wrong",
+    "mean": 120.0,
+    "interval_95": [
+     120.0,
+     120.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn_reversed-when-it-works",
+    "mean": 100.0,
+    "interval_95": [
+     100.0,
+     100.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn_reversed-when-it-fails",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "warn_reversed-probes",
+    "mean": 100.0,
+    "interval_95": [
+     100.0,
+     100.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "blind-money",
+    "mean": 650.0,
+    "interval_95": [
+     650.0,
+     650.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "blind-wrong",
+    "mean": 120.0,
+    "interval_95": [
+     120.0,
+     120.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "noise-gains-nothing",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "noise-costs-nothing",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "noise-ignored",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "the-old-way-misses-it",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-cost",
+    "mean": 53.676828,
+    "interval_95": [
+     53.674075,
+     53.679966
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-report",
+    "mean": -13.216713,
+    "interval_95": [
+     -13.22257,
+     -13.210894
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-reversed",
+    "mean": 53.676828,
+    "interval_95": [
+     53.674075,
+     53.679966
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-probes",
+    "mean": 100.0,
+    "interval_95": [
+     100.0,
+     100.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-noise",
+    "mean": 66.912277,
+    "interval_95": [
+     66.90633,
+     66.918464
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-noise-gains-nothing",
+    "mean": 0.018736,
+    "interval_95": [
+     0.011682,
+     0.026331
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "later-cost",
+    "mean": 32.472612,
+    "interval_95": [
+     32.463445,
+     32.482489
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "later-report",
+    "mean": -9.530873,
+    "interval_95": [
+     -9.565042,
+     -9.498475
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "later-foresight",
+    "mean": -9.527388,
+    "interval_95": [
+     -9.536555,
+     -9.517511
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "later-probes",
+    "mean": 100.0,
+    "interval_95": [
+     100.0,
+     100.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "today-only-never-repairs",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "today-only-never-repairs-now",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "a-useless-repair",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "a-useless-repair-later",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "no-hint",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "now-right-days",
+    "mean": 20.058799,
+    "interval_95": [
+     20.025691,
+     20.092542
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   },
+   {
+    "id": "later-right-days",
+    "mean": 12.416051,
+    "interval_95": [
+     12.355458,
+     12.477282
+    ],
+    "seeds_meeting": 40,
+    "seeds": 40,
+    "passed": true
+   }
+  ],
+  "arm_means": {
+   "warn": {
+    "by_label": 100.0,
+    "checks": 0.0,
+    "money": 680.0,
+    "money_elsewhere": 672.5,
+    "probes": 100.0,
+    "warnings": 500.0,
+    "warns_if_it_fails": 0.0,
+    "warns_if_it_works": 100.0,
+    "wrong": 120.0,
+    "wrong_elsewhere": 150.0
+   },
+   "warn_reversed": {
+    "by_label": 100.0,
+    "checks": 0.0,
+    "money": 680.0,
+    "money_elsewhere": 672.5,
+    "probes": 100.0,
+    "warnings": 500.0,
+    "warns_if_it_fails": 0.0,
+    "warns_if_it_works": 100.0,
+    "wrong": 120.0,
+    "wrong_elsewhere": 150.0
+   },
+   "warn_noise": {
+    "by_label": 0.0,
+    "checks": 1000.0,
+    "money": 650.0,
+    "money_elsewhere": 650.0,
+    "probes": 66.666667,
+    "warnings": 0.0,
+    "warns_if_it_fails": 0.0,
+    "warns_if_it_works": 0.0,
+    "wrong": 120.0,
+    "wrong_elsewhere": 120.0
+   },
+   "warn_blind": {
+    "by_label": 0.0,
+    "checks": 1000.0,
+    "money": 650.0,
+    "money_elsewhere": 700.0,
+    "probes": 55.555556,
+    "warnings": 0.0,
+    "warns_if_it_fails": 0.0,
+    "warns_if_it_works": 0.0,
+    "wrong": 120.0,
+    "wrong_elsewhere": 160.0
+   },
+   "warn_as_before": {
+    "by_label": 0.0,
+    "checks": 1000.0,
+    "money": 650.0,
+    "money_elsewhere": 650.0,
+    "probes": 66.666667,
+    "warnings": 0.0,
+    "warns_if_it_fails": 0.0,
+    "warns_if_it_works": 0.0,
+    "wrong": 120.0,
+    "wrong_elsewhere": 120.0
+   },
+   "now": {
+    "cost": 53.676828,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0,
+    "probes": 100.0,
+    "right_days": 20.058799,
+    "spent": 23.788035
+   },
+   "now_reversed": {
+    "cost": 53.676828,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0,
+    "probes": 100.0,
+    "right_days": 20.058799,
+    "spent": 23.788035
+   },
+   "now_noise": {
+    "cost": 66.912277,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0,
+    "probes": 66.666667,
+    "right_days": 0.0,
+    "spent": 35.645883
+   },
+   "now_blind": {
+    "cost": 66.893541,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0,
+    "probes": 33.333333,
+    "right_days": 5.695818,
+    "spent": 35.681685
+   },
+   "now_today_only": {
+    "cost": 84.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0,
+    "probes": 50.0,
+    "right_days": 0.0,
+    "spent": 0.0
+   },
+   "now_broken": {
+    "cost": 84.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0,
+    "probes": 50.0,
+    "right_days": 0.0,
+    "spent": 0.0
+   },
+   "later": {
+    "cost": 32.472612,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0,
+    "probes": 100.0,
+    "right_days": 12.416051,
+    "spent": 19.752488
+   },
+   "later_blind": {
+    "cost": 42.003484,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0,
+    "probes": 64.166667,
+    "right_days": -0.002826,
+    "spent": 9.235329
+   },
+   "later_today_only": {
+    "cost": 42.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0,
+    "probes": 66.666667,
+    "right_days": 0.0,
+    "spent": 0.0
+   },
+   "later_broken": {
+    "cost": 42.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0,
+    "probes": 66.666667,
+    "right_days": 0.0,
+    "spent": 0.0
+   }
+  }
+ },
+ "results": {
+  "warn": {
+   "115046": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115047": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115048": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115049": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115050": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115051": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115052": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115053": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115054": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115055": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115056": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115057": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115058": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115059": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115060": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115061": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115062": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115063": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115064": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115065": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115066": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115067": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115068": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115069": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115070": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115071": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115072": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115073": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115074": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115075": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115076": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115077": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115078": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115079": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115080": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115081": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115082": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115083": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115084": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115085": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   }
+  },
+  "warn_reversed": {
+   "115046": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115047": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115048": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115049": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115050": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115051": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115052": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115053": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115054": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115055": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115056": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115057": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115058": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115059": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115060": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115061": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115062": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115063": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115064": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115065": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115066": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115067": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115068": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115069": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115070": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115071": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115072": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115073": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115074": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115075": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115076": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115077": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115078": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115079": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115080": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115081": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115082": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115083": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115084": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   },
+   "115085": {
+    "money": 680.0,
+    "wrong": 120.0,
+    "checks": 0.0,
+    "warnings": 500.0,
+    "warns_if_it_works": 100.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 100.0,
+    "money_elsewhere": 672.5,
+    "wrong_elsewhere": 150.0,
+    "probes": 100.0
+   }
+  },
+  "warn_noise": {
+   "115046": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115047": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115048": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115049": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115050": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115051": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115052": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115053": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115054": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115055": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115056": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115057": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115058": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115059": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115060": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115061": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115062": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115063": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115064": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115065": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115066": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115067": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115068": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115069": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115070": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115071": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115072": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115073": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115074": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115075": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115076": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115077": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115078": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115079": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115080": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115081": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115082": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115083": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115084": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115085": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   }
+  },
+  "warn_blind": {
+   "115046": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115047": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115048": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115049": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115050": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115051": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115052": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115053": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115054": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115055": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115056": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115057": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115058": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115059": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115060": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115061": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115062": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115063": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115064": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115065": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115066": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115067": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115068": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115069": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115070": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115071": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115072": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115073": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115074": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115075": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115076": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115077": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115078": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115079": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115080": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115081": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115082": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115083": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115084": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   },
+   "115085": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 700.0,
+    "wrong_elsewhere": 160.0,
+    "probes": 55.555556
+   }
+  },
+  "warn_as_before": {
+   "115046": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115047": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115048": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115049": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115050": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115051": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115052": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115053": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115054": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115055": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115056": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115057": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115058": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115059": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115060": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115061": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115062": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115063": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115064": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115065": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115066": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115067": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115068": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115069": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115070": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115071": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115072": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115073": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115074": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115075": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115076": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115077": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115078": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115079": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115080": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115081": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115082": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115083": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115084": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   },
+   "115085": {
+    "money": 650.0,
+    "wrong": 120.0,
+    "checks": 1000.0,
+    "warnings": 0.0,
+    "warns_if_it_works": 0.0,
+    "warns_if_it_fails": 0.0,
+    "by_label": 0.0,
+    "money_elsewhere": 650.0,
+    "wrong_elsewhere": 120.0,
+    "probes": 66.666667
+   }
+  },
+  "now": {
+   "115046": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 53.685359,
+    "spent": 23.752972,
+    "right_days": 20.031273,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 53.680001,
+    "spent": 24.107231,
+    "right_days": 20.274872,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 53.680001,
+    "spent": 24.107231,
+    "right_days": 20.274872,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 53.699293,
+    "spent": 23.573888,
+    "right_days": 19.908,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 53.71641,
+    "spent": 23.593563,
+    "right_days": 19.917779,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 53.690628,
+    "spent": 23.565933,
+    "right_days": 19.905752,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 53.689577,
+    "spent": 23.5655,
+    "right_days": 19.90613,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 53.696155,
+    "spent": 24.123026,
+    "right_days": 20.279848,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "now_reversed": {
+   "115046": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 53.685359,
+    "spent": 23.752972,
+    "right_days": 20.031273,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 53.680001,
+    "spent": 24.107231,
+    "right_days": 20.274872,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 53.680001,
+    "spent": 24.107231,
+    "right_days": 20.274872,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 53.699293,
+    "spent": 23.573888,
+    "right_days": 19.908,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 53.71641,
+    "spent": 23.593563,
+    "right_days": 19.917779,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 53.678938,
+    "spent": 23.930728,
+    "right_days": 20.153558,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 53.677067,
+    "spent": 23.744923,
+    "right_days": 20.028841,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 53.690628,
+    "spent": 23.565933,
+    "right_days": 19.905752,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 53.675476,
+    "spent": 23.54978,
+    "right_days": 19.900212,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 53.689577,
+    "spent": 23.5655,
+    "right_days": 19.90613,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 53.696155,
+    "spent": 24.123026,
+    "right_days": 20.279848,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 53.669505,
+    "spent": 23.736794,
+    "right_days": 20.026059,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 53.67102,
+    "spent": 23.922586,
+    "right_days": 20.15094,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "now_noise": {
+   "115046": {
+    "cost": 66.902691,
+    "spent": 35.5618,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 66.889478,
+    "spent": 34.954438,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 66.958032,
+    "spent": 35.652545,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 66.907981,
+    "spent": 35.754257,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 66.924669,
+    "spent": 36.137117,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 66.93342,
+    "spent": 35.795841,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 66.898349,
+    "spent": 35.917838,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 66.946755,
+    "spent": 35.825459,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 66.896348,
+    "spent": 35.550615,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 66.918552,
+    "spent": 35.39762,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 66.956875,
+    "spent": 35.453145,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 66.882709,
+    "spent": 36.067003,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 66.904059,
+    "spent": 35.371448,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 66.90997,
+    "spent": 36.114725,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 66.899231,
+    "spent": 35.744268,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 66.902365,
+    "spent": 35.181281,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 66.916928,
+    "spent": 35.583802,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 66.946016,
+    "spent": 35.441163,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 66.894477,
+    "spent": 35.551567,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 66.918365,
+    "spent": 36.299038,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 66.89358,
+    "spent": 35.733283,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 66.928323,
+    "spent": 35.416059,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 66.907854,
+    "spent": 35.933429,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 66.87834,
+    "spent": 35.519295,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 66.894243,
+    "spent": 35.729531,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 66.925792,
+    "spent": 35.782354,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 66.905217,
+    "spent": 35.377126,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 66.896647,
+    "spent": 35.551999,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 66.919449,
+    "spent": 36.137655,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 66.934905,
+    "spent": 35.618714,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 66.933776,
+    "spent": 35.230668,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 66.911331,
+    "spent": 35.575132,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 66.902362,
+    "spent": 35.560189,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 66.913169,
+    "spent": 35.76592,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 66.924243,
+    "spent": 35.213858,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 66.902972,
+    "spent": 36.100741,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 66.891505,
+    "spent": 35.353266,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 66.877154,
+    "spent": 35.327628,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 66.924254,
+    "spent": 35.968377,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 66.918704,
+    "spent": 35.585124,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "now_blind": {
+   "115046": {
+    "cost": 66.877154,
+    "spent": 35.327628,
+    "right_days": 5.695311,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 66.889478,
+    "spent": 34.954438,
+    "right_days": 5.695888,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 66.892282,
+    "spent": 35.360001,
+    "right_days": 5.695868,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 66.90308,
+    "spent": 35.757175,
+    "right_days": 5.695855,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 66.898528,
+    "spent": 36.103815,
+    "right_days": 5.695312,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 66.874825,
+    "spent": 36.056065,
+    "right_days": 5.6952,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 66.891105,
+    "spent": 36.088674,
+    "right_days": 5.694979,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 66.911005,
+    "spent": 35.772194,
+    "right_days": 5.695941,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 66.888017,
+    "spent": 35.727189,
+    "right_days": 5.695248,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 66.872326,
+    "spent": 35.694694,
+    "right_days": 5.695074,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 66.872326,
+    "spent": 35.694694,
+    "right_days": 5.695074,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 66.872326,
+    "spent": 35.694694,
+    "right_days": 5.695074,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 66.903136,
+    "spent": 34.985572,
+    "right_days": 5.697366,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 66.911005,
+    "spent": 35.772194,
+    "right_days": 5.695941,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 66.892282,
+    "spent": 35.360001,
+    "right_days": 5.695868,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 66.892282,
+    "spent": 35.360001,
+    "right_days": 5.695868,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 66.893941,
+    "spent": 35.739977,
+    "right_days": 5.696511,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 66.879806,
+    "spent": 35.711023,
+    "right_days": 5.695364,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 66.900937,
+    "spent": 35.375946,
+    "right_days": 5.695541,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 66.906682,
+    "spent": 36.118781,
+    "right_days": 5.695238,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 66.874825,
+    "spent": 36.056065,
+    "right_days": 5.6952,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 66.904603,
+    "spent": 35.385415,
+    "right_days": 5.698174,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 66.90412,
+    "spent": 36.114381,
+    "right_days": 5.696798,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 66.872326,
+    "spent": 35.694694,
+    "right_days": 5.695074,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 66.898043,
+    "spent": 35.372714,
+    "right_days": 5.697247,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 66.939608,
+    "spent": 36.177481,
+    "right_days": 5.694844,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 66.877154,
+    "spent": 35.327628,
+    "right_days": 5.695311,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 66.874825,
+    "spent": 36.056065,
+    "right_days": 5.6952,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 66.89258,
+    "spent": 36.42858,
+    "right_days": 5.695591,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 66.90308,
+    "spent": 35.757175,
+    "right_days": 5.695855,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 66.877154,
+    "spent": 35.327628,
+    "right_days": 5.695311,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 66.884355,
+    "spent": 35.343896,
+    "right_days": 5.695792,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 66.898043,
+    "spent": 35.372714,
+    "right_days": 5.697247,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 66.91535,
+    "spent": 35.780701,
+    "right_days": 5.698198,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 66.884355,
+    "spent": 35.343896,
+    "right_days": 5.695792,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 66.93294,
+    "spent": 36.502962,
+    "right_days": 5.695344,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 66.877154,
+    "spent": 35.327628,
+    "right_days": 5.695311,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 66.877154,
+    "spent": 35.327628,
+    "right_days": 5.695311,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 66.930794,
+    "spent": 36.162652,
+    "right_days": 5.695269,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 66.900671,
+    "spent": 35.752755,
+    "right_days": 5.697318,
+    "probes": 33.333333,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "now_today_only": {
+   "115046": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "now_broken": {
+   "115046": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 84.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 50.0,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "later": {
+   "115046": {
+    "cost": 32.496516,
+    "spent": 19.43958,
+    "right_days": 12.250358,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 32.482601,
+    "spent": 19.676033,
+    "right_days": 12.364443,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 32.433811,
+    "spent": 19.856039,
+    "right_days": 12.569348,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 32.532978,
+    "spent": 20.385239,
+    "right_days": 12.717362,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 32.573003,
+    "spent": 20.831406,
+    "right_days": 12.962012,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 32.475015,
+    "spent": 19.90049,
+    "right_days": 12.465795,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 32.512513,
+    "spent": 20.145747,
+    "right_days": 12.56696,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 32.435056,
+    "spent": 19.870845,
+    "right_days": 12.519641,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 32.466121,
+    "spent": 19.878831,
+    "right_days": 12.426977,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 32.511029,
+    "spent": 19.688527,
+    "right_days": 12.403601,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 32.517708,
+    "spent": 20.377096,
+    "right_days": 12.720769,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 32.50059,
+    "spent": 19.680325,
+    "right_days": 12.307933,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 32.491805,
+    "spent": 19.911871,
+    "right_days": 12.514303,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 32.486117,
+    "spent": 19.434477,
+    "right_days": 12.220048,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 32.448841,
+    "spent": 20.100103,
+    "right_days": 12.57554,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 32.456926,
+    "spent": 20.113938,
+    "right_days": 12.625519,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 32.472588,
+    "spent": 19.661149,
+    "right_days": 12.410781,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 32.462986,
+    "spent": 19.652737,
+    "right_days": 12.311575,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 32.440551,
+    "spent": 19.401271,
+    "right_days": 12.252201,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 32.452716,
+    "spent": 19.652737,
+    "right_days": 12.361264,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 32.459155,
+    "spent": 19.413813,
+    "right_days": 12.250517,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 32.520056,
+    "spent": 20.583464,
+    "right_days": 12.819447,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 32.479901,
+    "spent": 19.413813,
+    "right_days": 12.295416,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 32.440485,
+    "spent": 19.401818,
+    "right_days": 12.255584,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 32.460375,
+    "spent": 19.416373,
+    "right_days": 12.253417,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 32.462572,
+    "spent": 19.66084,
+    "right_days": 12.363546,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 32.480312,
+    "spent": 19.671901,
+    "right_days": 12.358874,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 32.423476,
+    "spent": 19.631077,
+    "right_days": 12.364273,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 32.481322,
+    "spent": 19.66581,
+    "right_days": 12.309975,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 32.458206,
+    "spent": 19.167908,
+    "right_days": 12.096734,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 32.481864,
+    "spent": 19.674583,
+    "right_days": 12.358152,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 32.460578,
+    "spent": 19.416228,
+    "right_days": 12.202449,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 32.440831,
+    "spent": 19.401743,
+    "right_days": 12.252067,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 32.459204,
+    "spent": 19.415896,
+    "right_days": 12.209709,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 32.468887,
+    "spent": 18.899326,
+    "right_days": 12.016889,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 32.418536,
+    "spent": 20.084676,
+    "right_days": 12.625842,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 32.483078,
+    "spent": 19.645796,
+    "right_days": 12.46113,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 32.470467,
+    "spent": 20.340137,
+    "right_days": 12.721974,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 32.423476,
+    "spent": 19.631077,
+    "right_days": 12.364273,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 32.482211,
+    "spent": 19.904813,
+    "right_days": 12.515326,
+    "probes": 100.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "later_blind": {
+   "115046": {
+    "cost": 41.993703,
+    "spent": 7.330613,
+    "right_days": -0.00081,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 42.048034,
+    "spent": 7.327379,
+    "right_days": -0.026303,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 41.984926,
+    "spent": 5.657573,
+    "right_days": 0.007252,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 42.187823,
+    "spent": 10.40248,
+    "right_days": -0.089179,
+    "probes": 50.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 41.984382,
+    "spent": 7.320814,
+    "right_days": 0.011018,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 41.922891,
+    "spent": 8.893929,
+    "right_days": 0.035687,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 41.96692,
+    "spent": 10.380151,
+    "right_days": 0.016575,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 42.043148,
+    "spent": 10.394477,
+    "right_days": -0.020653,
+    "probes": 50.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 41.919449,
+    "spent": 7.319686,
+    "right_days": 0.039877,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 41.915442,
+    "spent": 8.893929,
+    "right_days": 0.036636,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 42.047009,
+    "spent": 8.9224,
+    "right_days": -0.029011,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 41.879921,
+    "spent": 10.359424,
+    "right_days": 0.052405,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 42.031129,
+    "spent": 7.332835,
+    "right_days": -0.018907,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 42.045279,
+    "spent": 8.910932,
+    "right_days": -0.020837,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 41.962052,
+    "spent": 8.889696,
+    "right_days": 0.017048,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 42.054286,
+    "spent": 11.766307,
+    "right_days": -0.029481,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 41.923418,
+    "spent": 10.368798,
+    "right_days": 0.034351,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 41.92496,
+    "spent": 7.320814,
+    "right_days": 0.035835,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 42.09337,
+    "spent": 7.336059,
+    "right_days": -0.045309,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 42.131647,
+    "spent": 8.91715,
+    "right_days": -0.06053,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 41.986262,
+    "spent": 11.782163,
+    "right_days": 0.000582,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 41.876119,
+    "spent": 8.88542,
+    "right_days": 0.056256,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 41.998921,
+    "spent": 13.087011,
+    "right_days": -0.000186,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 41.876119,
+    "spent": 8.88542,
+    "right_days": 0.056256,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 42.032426,
+    "spent": 11.776348,
+    "right_days": -0.023267,
+    "probes": 50.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 42.199529,
+    "spent": 10.406551,
+    "right_days": -0.087937,
+    "probes": 50.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 41.955782,
+    "spent": 8.887574,
+    "right_days": 0.017005,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 41.943881,
+    "spent": 10.376012,
+    "right_days": 0.023871,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 42.048943,
+    "spent": 13.108213,
+    "right_days": -0.023181,
+    "probes": 50.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 42.116201,
+    "spent": 5.664134,
+    "right_days": -0.056407,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 41.937913,
+    "spent": 8.887574,
+    "right_days": 0.025354,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 41.929808,
+    "spent": 7.319709,
+    "right_days": 0.032383,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 41.914863,
+    "spent": 8.891862,
+    "right_days": 0.037221,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 42.030429,
+    "spent": 10.390418,
+    "right_days": -0.016084,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 41.988742,
+    "spent": 5.659798,
+    "right_days": 0.004246,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 42.097424,
+    "spent": 13.100481,
+    "right_days": -0.034464,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 41.958098,
+    "spent": 8.893929,
+    "right_days": 0.014976,
+    "probes": 50.0,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 41.953638,
+    "spent": 7.319709,
+    "right_days": 0.019756,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 42.331365,
+    "spent": 13.155685,
+    "right_days": -0.150629,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 41.903114,
+    "spent": 8.889696,
+    "right_days": 0.045558,
+    "probes": 66.666667,
+    "ever_repairs": 100.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "later_today_only": {
+   "115046": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   }
+  },
+  "later_broken": {
+   "115046": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115047": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115048": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115049": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115050": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115051": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115052": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115053": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115054": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115055": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115056": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115057": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115058": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115059": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115060": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115061": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115062": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115063": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115064": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115065": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115066": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115067": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115068": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115069": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115070": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115071": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115072": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115073": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115074": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115075": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115076": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115077": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115078": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115079": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115080": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115081": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115082": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115083": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115084": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   },
+   "115085": {
+    "cost": 42.0,
+    "spent": 0.0,
+    "right_days": 0.0,
+    "probes": 66.666667,
+    "ever_repairs": 0.0,
+    "hint_in_the_account": 0.0
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "assumption": "how many lives he can try",
+   "gate": "now-cost",
+   "authored": 40000,
+   "points": [
+    {
+     "value": 2500,
+     "mean": 53.993024,
+     "interval_95": [
+      53.941101,
+      54.046361
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 10000,
+     "mean": 53.711938,
+     "interval_95": [
+      53.702586,
+      53.723081
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 40000,
+     "mean": 53.676828,
+     "interval_95": [
+      53.674075,
+      53.679966
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": []
+  },
+  {
+   "assumption": "how many lives he can try",
+   "gate": "later-cost",
+   "authored": 40000,
+   "points": [
+    {
+     "value": 2500,
+     "mean": 33.354965,
+     "interval_95": [
+      33.280468,
+      33.434727
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 10000,
+     "mean": 32.650145,
+     "interval_95": [
+      32.618548,
+      32.682798
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 40000,
+     "mean": 32.472612,
+     "interval_95": [
+      32.463445,
+      32.482489
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": []
+  },
+  {
+   "assumption": "how many lives he can try",
+   "gate": "later-probes",
+   "authored": 40000,
+   "points": [
+    {
+     "value": 2500,
+     "mean": 93.75,
+     "interval_95": [
+      90.416667,
+      96.666667
+     ],
+     "verdict": "reversed"
+    },
+    {
+     "value": 10000,
+     "mean": 98.75,
+     "interval_95": [
+      97.083333,
+      100.0
+     ],
+     "verdict": "unclear"
+    },
+    {
+     "value": 40000,
+     "mean": 100.0,
+     "interval_95": [
+      100.0,
+      100.0
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": [
+    [
+     2500,
+     10000
+    ],
+    [
+     10000,
+     40000
+    ]
+   ]
+  },
+  {
+   "assumption": "how many findings he can try",
+   "gate": "warn-gain",
+   "authored": 400000,
+   "points": [
+    {
+     "value": 25000,
+     "mean": 33.25,
+     "interval_95": [
+      25.375,
+      41.25
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 100000,
+     "mean": 30.0,
+     "interval_95": [
+      30.0,
+      30.0
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 400000,
+     "mean": 30.0,
+     "interval_95": [
+      30.0,
+      30.0
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": []
+  },
+  {
+   "assumption": "how many findings he can try",
+   "gate": "warn-probes",
+   "authored": 400000,
+   "points": [
+    {
+     "value": 25000,
+     "mean": 96.666667,
+     "interval_95": [
+      95.0,
+      98.055556
+     ],
+     "verdict": "reversed"
+    },
+    {
+     "value": 100000,
+     "mean": 99.722222,
+     "interval_95": [
+      99.166667,
+      100.0
+     ],
+     "verdict": "unclear"
+    },
+    {
+     "value": 400000,
+     "mean": 100.0,
+     "interval_95": [
+      100.0,
+      100.0
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": [
+    [
+     25000,
+     100000
+    ],
+    [
+     100000,
+     400000
+    ]
+   ]
+  }
+ ]
+}
