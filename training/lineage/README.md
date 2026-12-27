@@ -123,7 +123,7 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 111800 to 112399: round 83, scored.
 - 112400 to 112999: round 84, practice. Never scored.
 - 113000 to 114599: round 84, scored. 114600 and 114601: its rehearsal.
-- 114602 to 114801: round 85, scored. 114802 to 115001: round 87, scored. 115086 and 115087: its rehearsal. 115002 and 115003: round 85's rehearsal.
+- 114602 to 114801: round 85, scored. 114802 to 115001: round 88, scored (87 was registered with a setting that cannot run, and never ran). 115086 and 115087: its rehearsal. 115002 and 115003: round 85's rehearsal.
 - 115004 to 115006: used while building round 86. 115044 and 115045: its rehearsal. 115007 to 115043: free.
 - 115046 to 115085: round 86, scored. Each is one start of the learner.
 - 90000 to 90599: used to try out the builder. Do not score them.
