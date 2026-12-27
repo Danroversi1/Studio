@@ -22,9 +22,9 @@
 | The same rule with the reports shuffled | 69.2 | 756.3 |
 | Check a fixed share of warned findings, reports ignored | 65.9 | 753.2 |
 
-At the same safety, listening is worth about 4 per 1,000, half a percent. The habit he learned leaves 4 wrong findings of the mandate unused, and the search never found out what to do with them.
+At the same safety, listening is worth about 4 per 1,000, half a percent. The habit he learned leaves 3 wrong findings of the mandate unused, and the search never found out what to do with them.
 
-**Why the search missed it.** It starts from zero with 39 weights, 10 generations and 40 candidates. Always checking warned findings is a large, easy gain that nearly fills the mandate. What the reports add on top is about a hundred times smaller, and four weights that do nothing for most candidates are drowned out by the other 35.
+**Why the search missed it.** It starts from zero with 39 weights, 10 generations and 40 candidates. Always checking warned findings is a large, easy gain that nearly fills the mandate. What the reports add on top is half a percent, and four weights that do nothing for most candidates are drowned out by the other 35.
 
 **The other two objectives.** Without a mandate he doesn't use the reports at all (0). With credit for wrong findings the money effect turns slightly negative (-0.04) and the safety effect slightly positive (0.07), the directions that the arithmetic had predicted, but far too small to matter.
 
