@@ -14,6 +14,19 @@ def interval(values):
     return means[int(BOOTSTRAP * 0.025)], means[int(BOOTSTRAP * 0.975) - 1]
 
 
+def beyond_shuffles(rows, mean, draws=1000):
+    """Is the mean above the 95th percentile of what shuffled copies give?
+
+    Every history carries a few shuffled copies of the metric ("shuffled_0", "shuffled_1", ...), each lived with
+    its exposures dealt out at random. One draw takes one copy from every history, with either sign, because which
+    side of a shuffled pair is called exposed is chance too.
+    """
+    rng = random.Random(20261227)
+    copies = [[row[name] for name in row if name.startswith("shuffled_")] for row in rows]
+    means = sorted(statistics.fmean(rng.choice((-1, 1)) * rng.choice(row) for row in copies) for _ in range(draws))
+    return means[int(draws * 0.95) - 1], mean > means[int(draws * 0.95) - 1]
+
+
 def score_gate(gate, results):
     """Compare one metric with a threshold, or with another arm on the same seeds."""
     arm = results[gate["arm"]]
@@ -28,9 +41,17 @@ def score_gate(gate, results):
     share = sum(met) / len(met)
     # The whole interval must clear the threshold, not only the mean.
     clears = low >= threshold if up else high <= threshold
+    # A round may register another test: "mean" asks only the mean, "shuffles" compares it with shuffled copies.
+    mean, extra = statistics.fmean(values), {}
+    if gate.get("test") == "mean":
+        clears = mean >= threshold if up else mean <= threshold
+    elif gate.get("test") == "shuffles":
+        extra["shuffled_95"], clears = beyond_shuffles([arm[seed] for seed in sorted(arm, key=int)], mean)
+        extra["shuffled_95"] = round(extra["shuffled_95"], 6)
     return {
         "id": gate["id"],
-        "mean": round(statistics.fmean(values), 6),
+        "mean": round(mean, 6),
+        **extra,
         "interval_95": [round(low, 6), round(high, 6)],
         "seeds_meeting": sum(met),
         "seeds": len(met),
