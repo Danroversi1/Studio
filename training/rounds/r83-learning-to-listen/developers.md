@@ -22,6 +22,7 @@
 **Limits.**
 
 - In this test each finding stands alone. In the full lab a choice also changes later days. The learner ignores that, except where it shows in the same finding's result. Round 84 tests it there.
+- The scale of his weights isn't learned. It is set so that the largest is 1,000, which makes his own chance matter little.
 - It learns straight-line values over 11 inputs and four products with belief. A use of a signal that needs another shape would be missed.
 - It learns from random tries in a simulator, where bad tries cost nothing. This is how we find a policy. It isn't a story of how Armand comes to learn it.
 - Rounds 69 to 81 that say a learned Armand ignores something used the old kind of search. They may have missed weak effects.
