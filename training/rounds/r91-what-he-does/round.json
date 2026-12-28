@@ -1,0 +1,607 @@
+{
+ "question": "Johnny knows now. What does he do with it, when something can still be repaired or not, and when others know or not?",
+ "kind": "GPT's design; each Johnny learns from his own small mistakes and plans twelve weeks; all numbers assumed; outside canon",
+ "follows": "r90-what-he-signed",
+ "simulator": {
+  "module": "sims.what_he_does",
+  "files": [
+   "sims/what_he_does.py"
+  ]
+ },
+ "seeds": [
+  115492,
+  115493,
+  115494,
+  115495,
+  115496,
+  115497,
+  115498,
+  115499,
+  115500,
+  115501,
+  115502,
+  115503,
+  115504,
+  115505,
+  115506,
+  115507,
+  115508,
+  115509,
+  115510,
+  115511,
+  115512,
+  115513,
+  115514,
+  115515,
+  115516,
+  115517,
+  115518,
+  115519,
+  115520,
+  115521,
+  115522,
+  115523,
+  115524,
+  115525,
+  115526,
+  115527,
+  115528,
+  115529,
+  115530,
+  115531,
+  115532,
+  115533,
+  115534,
+  115535,
+  115536,
+  115537,
+  115538,
+  115539,
+  115540,
+  115541,
+  115542,
+  115543,
+  115544,
+  115545,
+  115546,
+  115547,
+  115548,
+  115549,
+  115550,
+  115551,
+  115552,
+  115553,
+  115554,
+  115555,
+  115556,
+  115557,
+  115558,
+  115559,
+  115560,
+  115561,
+  115562,
+  115563,
+  115564,
+  115565,
+  115566,
+  115567,
+  115568,
+  115569,
+  115570,
+  115571,
+  115572,
+  115573,
+  115574,
+  115575,
+  115576,
+  115577,
+  115578,
+  115579,
+  115580,
+  115581,
+  115582,
+  115583,
+  115584,
+  115585,
+  115586,
+  115587,
+  115588,
+  115589,
+  115590,
+  115591,
+  115592,
+  115593,
+  115594,
+  115595,
+  115596,
+  115597,
+  115598,
+  115599,
+  115600,
+  115601,
+  115602,
+  115603,
+  115604,
+  115605,
+  115606,
+  115607,
+  115608,
+  115609,
+  115610,
+  115611,
+  115612,
+  115613,
+  115614,
+  115615,
+  115616,
+  115617,
+  115618,
+  115619,
+  115620,
+  115621,
+  115622,
+  115623,
+  115624,
+  115625,
+  115626,
+  115627,
+  115628,
+  115629,
+  115630,
+  115631,
+  115632,
+  115633,
+  115634,
+  115635,
+  115636,
+  115637,
+  115638,
+  115639,
+  115640,
+  115641,
+  115642,
+  115643,
+  115644,
+  115645,
+  115646,
+  115647,
+  115648,
+  115649,
+  115650,
+  115651,
+  115652,
+  115653,
+  115654,
+  115655,
+  115656,
+  115657,
+  115658,
+  115659,
+  115660,
+  115661,
+  115662,
+  115663,
+  115664,
+  115665,
+  115666,
+  115667,
+  115668,
+  115669,
+  115670,
+  115671,
+  115672,
+  115673,
+  115674,
+  115675,
+  115676,
+  115677,
+  115678,
+  115679,
+  115680,
+  115681,
+  115682,
+  115683,
+  115684,
+  115685,
+  115686,
+  115687,
+  115688,
+  115689,
+  115690,
+  115691
+ ],
+ "smoke_seeds": [
+  115692,
+  115693
+ ],
+ "arms": {
+  "private_can": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 3
+   },
+   "ours": {}
+  },
+  "known_can": {
+   "moment": {
+    "repairable": true,
+    "known": true,
+    "shame": 3
+   },
+   "ours": {}
+  },
+  "private_cannot": {
+   "moment": {
+    "repairable": false,
+    "known": false,
+    "shame": 3
+   },
+   "ours": {}
+  },
+  "known_cannot": {
+   "moment": {
+    "repairable": false,
+    "known": true,
+    "shame": 3
+   },
+   "ours": {}
+  },
+  "private_can_light": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 1
+   },
+   "ours": {}
+  },
+  "known_can_light": {
+   "moment": {
+    "repairable": true,
+    "known": true,
+    "shame": 1
+   },
+   "ours": {}
+  },
+  "private_cannot_light": {
+   "moment": {
+    "repairable": false,
+    "known": false,
+    "shame": 1
+   },
+   "ours": {}
+  },
+  "known_cannot_light": {
+   "moment": {
+    "repairable": false,
+    "known": true,
+    "shame": 1
+   },
+   "ours": {}
+  },
+  "covered": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 3,
+    "probe": "covered"
+   },
+   "ours": {}
+  },
+  "eased": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 3,
+    "probe": "eased"
+   },
+   "ours": {}
+  },
+  "shame": {
+   "moment": "both shames",
+   "ours": {}
+  },
+  "no_relief": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 3
+   },
+   "ours": {},
+   "without": "relief"
+  },
+  "no_name": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 3
+   },
+   "ours": {},
+   "without": "name"
+  },
+  "no_others": {
+   "moment": {
+    "repairable": true,
+    "known": false,
+    "shame": 3
+   },
+   "ours": {},
+   "without": "others"
+  }
+ },
+ "gates": [
+  {
+   "id": "sees-the-chance",
+   "claim": "In private and very ashamed, he tries to repair in his first week at least 20 points more often when it can still work",
+   "metric": "first_repair",
+   "arm": "private_can",
+   "op": ">=",
+   "threshold": 20.0,
+   "min_seed_share": 0.0,
+   "minus": "private_cannot"
+  },
+  {
+   "id": "shame-moves-him-to-try",
+   "claim": "Where it can still work, deep shame makes him try at least 5 points more often than light shame",
+   "metric": "tries_can",
+   "arm": "shame",
+   "op": ">=",
+   "threshold": 5.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "shame-moves-him-to-help",
+   "claim": "And at least 3 points more often do something for those affected: try, or tell them",
+   "metric": "helps_can",
+   "arm": "shame",
+   "op": ">=",
+   "threshold": 3.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "only-where-it-can-work",
+   "claim": "That push to help is at least 3 points stronger than where nothing can be repaired",
+   "metric": "helps_apart",
+   "arm": "shame",
+   "op": ">=",
+   "threshold": 3.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "shame-also-hides-him",
+   "claim": "Where nothing can be repaired, deep shame makes him withdraw at least 10 points more often",
+   "metric": "withdraws_cannot",
+   "arm": "shame",
+   "op": ">=",
+   "threshold": 10.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "for-others",
+   "claim": "He tries at least 15 points more often when it is needed than when somebody has already arranged it",
+   "metric": "first_repair",
+   "arm": "private_can",
+   "op": ">=",
+   "threshold": 15.0,
+   "min_seed_share": 0.0,
+   "minus": "covered"
+  },
+  {
+   "id": "not-only-for-relief",
+   "claim": "With his shame easing whatever he does, he still helps at least 5 points more often than where help is not needed",
+   "metric": "helps",
+   "arm": "eased",
+   "op": ">=",
+   "threshold": 5.0,
+   "min_seed_share": 0.0,
+   "minus": "covered"
+  },
+  {
+   "id": "but-relief-counts",
+   "claim": "Hope of relief matters too: without it he tries at least 10 points less",
+   "metric": "first_repair",
+   "arm": "eased",
+   "op": "<=",
+   "threshold": -10.0,
+   "min_seed_share": 0.0,
+   "minus": "private_can"
+  },
+  {
+   "id": "known-he-tells",
+   "claim": "Once others know that he signed, he tells those affected at least 15 points more often in his first week",
+   "metric": "first_tell",
+   "arm": "known_can",
+   "op": ">=",
+   "threshold": 15.0,
+   "min_seed_share": 0.0,
+   "minus": "private_can"
+  },
+  {
+   "id": "known-he-repairs-less",
+   "claim": "And tries to repair at least 10 points less often",
+   "metric": "first_repair",
+   "arm": "known_can",
+   "op": "<=",
+   "threshold": -10.0,
+   "min_seed_share": 0.0,
+   "minus": "private_can"
+  },
+  {
+   "id": "known-less-harm",
+   "claim": "Yet at least 0.3 weeks' less harm reaches others in the twelve weeks",
+   "metric": "harm",
+   "arm": "known_can",
+   "op": "<=",
+   "threshold": -0.3,
+   "min_seed_share": 0.0,
+   "minus": "private_can"
+  }
+ ],
+ "sensitivity": [
+  {
+   "assumption": "the most that facing it can cost him",
+   "gate": "shame-moves-him-to-help",
+   "authored": 1.0,
+   "values": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+   ],
+   "set": {
+    "dial": [
+     "facing",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "the most often that his shame eases after it worked",
+   "gate": "shame-moves-him-to-help",
+   "authored": 0.6,
+   "values": [
+    0.0,
+    0.3,
+    0.6,
+    0.9
+   ],
+   "set": {
+    "dial": [
+     "eases",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much a week of deep shame hurts",
+   "gate": "shame-moves-him-to-help",
+   "authored": 1.0,
+   "values": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "set": {
+    "dial": [
+     "pain",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often an attempt works",
+   "gate": "shame-moves-him-to-help",
+   "authored": 0.35,
+   "values": [
+    0.1,
+    0.2,
+    0.35,
+    0.6
+   ],
+   "set": {
+    "dial": [
+     "works",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much goes on hurting others",
+   "gate": "for-others",
+   "authored": 0.5,
+   "values": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a week of trying costs",
+   "gate": "not-only-for-relief",
+   "authored": 1.0,
+   "values": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "set": {
+    "dial": [
+     "effort",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what being known for it costs",
+   "gate": "known-he-repairs-less",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "judged",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much those who are told can protect themselves",
+   "gate": "known-less-harm",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.25,
+    0.5
+   ],
+   "set": {
+    "dial": [
+     "halved",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many small mistakes he learned from",
+   "gate": "shame-moves-him-to-help",
+   "authored": 30,
+   "values": [
+    0,
+    10,
+    30,
+    300
+   ],
+   "set": {
+    "dial": [
+     "slips",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how unsteady his choices are",
+   "gate": "sees-the-chance",
+   "authored": 0.2,
+   "values": [
+    0.1,
+    0.2,
+    0.4
+   ],
+   "set": {
+    "dial": [
+     "noise",
+     "VALUE"
+    ]
+   }
+  }
+ ]
+}
