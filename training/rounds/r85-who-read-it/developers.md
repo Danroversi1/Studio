@@ -1,5 +1,9 @@
 # Round 85: who read it? The lab with teams of AI agents
 
+> **Correction, December 28. Don't quote this round as the effect of volume or of nobody reading.** GPT read the lab
+> after the round had run and found faults that hold up against the code. The result stays as it ran. The corrected lab
+> is `sims/who_read_it.py`. A trial of it (100 labs, seeds 110000 to 110099, not registered) is below.
+
 **Failed, 14 of 15 marks.** Dan, December 27: "We need to make this true to what its happening on frontier labs". The chain of rounds 40 to 84 stays from Jacques on. New is where a finding comes from: agents write 200 a week where people wrote 20, and Johnny can open 10. The code is `sims/agent_lab.py`, on 200 new labs.
 
 | Lab | Findings made a week | Wrong and unwarned, per 1,000 | A week | Of the per 1,000: nobody ever knew | Somebody knew and let it go |
@@ -36,3 +40,33 @@
 - Armand's silence is learned as in the old lab. Real CEOs differ.
 - GPT's criticism of this design hasn't been read yet: ChatGPT couldn't be reached. The marks were fixed without it.
 - Agents here are tools. They fear nobody and hide nothing. METR's worry about agents that could work around their monitors isn't in it.
+
+## What GPT found, and what a trial of the corrected lab says
+
+| Fault in `agent_lab.py` | In the corrected lab |
+| --- | --- |
+| Agents miss 28.1% and people 10%, so much of "nobody ever knew" is there before anybody reads | Both miss by the same draw, each at its own rate |
+| Jacques still asks Johnny to take warnings out, which Dan has replaced | Off. `asks` brings it back |
+| A warning found and a warning lost are one event | The agent's log and its summary are separate (`drops`) |
+| `waits` never brings anything back | Renamed `withheld` |
+| Johnny and the agent share a draw for false alarms, and he learns from the truth | His own draw. He learns from what he believes |
+| Agents' warnings teach Johnny about speaking up | Only his own do |
+| 133 checked findings are set against 200 | 133 against 133 |
+| The people's lab had no helping agents (our own find) | Both labs have them |
+
+Wrong and unwarned per 1,000 in the trial, with nothing dropped from summaries:
+
+| Lab | Each misses | In all | Nobody ever knew |
+| --- | --- | --- | --- |
+| People, 20 a week | 10% | 33.9 | 3.9 |
+| People, 20 a week | 28.1% | 41.3 | 9.4 |
+| Agents, 200 a week | 10% | 23.7 | 9.8 |
+| Agents, 200 a week | 28.1% | 49.5 | 30.1 |
+
+- **Neither cause does it alone.** More misses alone add 6, more work and agents alone add 6, and both together add 26.
+- **"Nearly as safe per finding" doesn't hold.** It leaned on a people's lab without help. It is 24 or 50 against 34, by how much agents miss.
+- An always-honest Armand still helps people far more: 33.9 to 4.1, and 41.3 to 9.6 when people miss 28.1%. With agents who drop one warning in ten it is 53.0 to 35.9, and 28.8 to 16.4 when they miss 10%.
+- With one warning in ten dropped, 5.8 of the 35.9 that nobody knew of stood in an agent's log. That rate is our guess. According to PubMed, summaries by language models are nearly five times as likely as people's to claim more than a study supports (Peters and Chin-Yee 2025, [DOI](https://doi.org/10.1098/rsos.241776)), which gives a direction and no rate.
+- A second agent, 133 against 133: 51.1 to 44.0, and "nobody knew" 34.5 to 19.2.
+
+The rest of GPT's answer is still to be read. No round on the corrected lab is registered before that.

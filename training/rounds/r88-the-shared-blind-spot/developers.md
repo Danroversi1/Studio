@@ -1,5 +1,9 @@
 # Round 88: the shared blind spot
 
+> **Correction, December 28.** This round ran on `sims/agent_lab.py`, in which GPT has since found faults
+> (`rounds/r85-who-read-it/developers.md`). The rows with a second agent make 133 findings a week and the others 200,
+> so part of a difference between them can come from that. The comparisons between two checked labs don't have this fault.
+
 **Passed, 9 of 9.** Round 85's lab, on 200 new labs, with an Armand who always tells what he knows. So nearly everything that still goes wrong is something nobody saw. (Round 87 was the same design with a setting that can't run. It never ran.)
 
 | Who goes over it | Wrong and unwarned, per 1,000 | Nobody ever knew |
