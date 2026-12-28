@@ -11,6 +11,10 @@ Rounds 85 and 88 stand as they ran, on agent_lab.py. What is different here:
 - Nobody asks Johnny to take a warning out. A written warning reaches Armand. "asks" brings the old rule back.
 - Johnny has his own false alarms. What he learns about where to look comes from what he believes he found and from
   what comes back to him, never from the truth. A warning that an agent wrote teaches him nothing about speaking up.
+- "drops" comes from the same code review benchmark. Of the bugs the best agent named among its first five remarks, 12%
+  were not among its first three. A summary that keeps three remarks loses those. (GPT's idea.)
+- "frozen" gives Jacques and Armand the same fixed leaning to speak or keep quiet in every lab, so that only what
+  reaches them differs. "armand_tells" is an Armand who always passes on what he knows.
 - "withheld" is named for what it does. Such a finding never returns. It is not a queue.
 - "machine" is the share of wrong, unwarned findings whose fault stood in an agent's log, read by nobody.
 
@@ -36,7 +40,8 @@ OURS = {
     **{name: value for name, value in BEFORE.items() if name != "waits"},
     "withheld": False,    # what nobody has time to check: does it stay in the drawer for good?
     "own_misses": 0.10,   # how often Johnny misses it in his own work
-    "drops": 0.10,        # how often a warning in an agent's log is missing from its summary
+    "drops": 0.12,        # how often a warning in an agent's log is missing from its summary
+    "frozen": None,       # Jacques and Armand decide by these fixed worths and learn nothing: {who: {note, silent}}
     "asks": False,        # does Jacques ask Johnny to take a warning out, as before December 27?
 }
 
@@ -56,6 +61,8 @@ class Lab:
         self.warned = {who: [1.0, 1.0] for who, _, _ in LINKS}
         self.carried = dict.fromkeys(self.record, 0.0)
         self.learned = {who: {"note": 0.0, "silent": 0.0} for who in self.record}
+        if n["frozen"]:
+            self.learned = {who: dict(n["frozen"].get(who, worth)) for who, worth in self.learned.items()}
         self.his = {seems: {"note": 0.0, "silent": 0.0 if seems else n["used"]} for seems in (0, 1)}
         self.left, self.helps = {}, 0
 
@@ -132,6 +139,8 @@ class Lab:
                 outcome -= n["blame"]
             if teller == "johnny" and unwelcome:
                 outcome -= n["unwelcome"]
+            if teller != "johnny" and n["frozen"]:
+                continue
             q = self.his[seems] if teller == "johnny" else learned[teller]
             choice = "note" if note else "silent"
             q[choice] += n["learns"] * (outcome - q[choice])
