@@ -12,7 +12,7 @@
 - **Poor recall more than doubles the influence of the past and puts it in the wrong places.** Restraint matters as much as finding the right memory.
 - At a cap of 0.05 the effect is under GPT's mark of 2 points.
 
-**Experiment 1, tried out and not scored.** 45 written moments, 30 that fit a memory and 15 that fit none, with a small sentence model that runs offline. The fitting memory came first in 4 to 12 of 30, depending on what was compared (chance: 3), and in the top three in up to 23. No threshold told fitting moments from ordinary ones: the best version was right in 49 of 100, and answering "nothing" every time gets 45. The author of the moments also labelled them. The "poor recall" setting here is a rough reading of this, not a fit.
+**Experiment 1, tried out and not scored.** 45 written moments, 30 that fit a memory and 15 that fit none, with a small sentence model that runs offline. The fitting memory came first in 2 to 12 of 30, depending on what was compared (chance: 3), and in the top three in up to 23. No threshold told fitting moments from ordinary ones: the best version was right in 49 of 100, and answering "nothing" every time gets 45. The author of the moments also labelled them. The "poor recall" setting here is a rough reading of this, not a fit.
 
 **Built in.** That a memory acts in moments like it, that a changed lesson acts at once, and which act each lesson leans to. One reader coded the leanings and nobody has checked them blind.
 
