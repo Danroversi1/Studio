@@ -128,6 +128,10 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 115046 to 115085: round 86, scored. Each is one start of the learner.
 - 115088 to 115287: round 89, scored. 115288 and 115289: its rehearsal. 110000 to 110419: also used to try out the corrected agent lab and `what_he_signed.py`.
 - 115290 to 115489: round 90, scored. 115490 and 115491: its rehearsal. 110000 to 110199 and 110500 to 110599: its trials.
+- 115492 to 115691: round 91, scored. 115692 and 115693: its rehearsal. 110600 to 110999: its trials.
+- 115694 to 115893: round 92, scored. 115894 and 115895: its rehearsal. 111000 to 111499: its trials.
+- 115896 to 116295: round 93, scored. 116296 and 116297: its rehearsal. 111500 to 111999: its trials.
+- 116298 to 116597: round 94, scored. 116598 and 116599: its rehearsal. 112000 to 112599: also used for its trials.
 - 120000 to 127999: kept for the rounds on Johnny's memories (100 to 109).
 - 90000 to 90599: used to try out the builder. Do not score them.
 

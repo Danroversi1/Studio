@@ -1,0 +1,7 @@
+{
+  "round_sha256": "f90caf25e04abe73e6fd787faeb3d56ff834fb6e807fa889ead6e515170b220f",
+  "simulator_sha256": {
+    "sims/he_tells_marie.py": "aeaaad9c67d4f8d3714bf253aeeee08c08e58712951635b9460ced7bca6801bf"
+  },
+  "registration_id": "f27ff2393bdb48a0"
+}
