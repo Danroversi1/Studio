@@ -62,3 +62,14 @@ After a week, half is lighter than nothing where she hasn't seen it (−0.010). 
 - He knows how she tends to decide. He can't be wrong about her here.
 - Whether she comforts him, and what it does to them later, is not in here. Round 74 has some of that.
 - The marks were set after trials on seeds 111000 to 111499.
+
+## Added after GPT's review (December 28)
+
+The verdict stands. GPT asked for four checks and a better reading of one result. We ran the checks on 200 trial couples, not on the scored ones.
+
+- **"Half now beats all of it later" mixes two things**, how much she hears and when. Nearly all of the difference comes from steps she didn't take (0.32 × 1.75 = 0.56 of 0.60). The cleaner results are that notice alone does as well as telling in stages, and that hiding that there is more costs her 0.37. What counts is whether she still has a choice when he speaks.
+- **She can't recognise a half passed off as all**, and until he speaks "late" is silence to her. Both are tests in `tests/test_he_tells_marie.py`.
+- **How she learned.** In the round she learned the truth behind 80% of the small matters at random. If she learns only what he told her in full or what came out, and takes every other silence for nothing, she trusts silence more: 65% and not 62% have decided after two weeks. If little ever came out, 75% and not 65%. Every order between the ways stays the same.
+- **The −0.015 once she has seen his approval is her unsteadiness.** With nearly steady choices it is +0.010.
+- **What her caution costs when nothing happened:** she ends at 0.91 where 1 was possible.
+- It is one telling. If he used "there is something" often, she would learn to give it less weight. That needs a round where both keep learning.
