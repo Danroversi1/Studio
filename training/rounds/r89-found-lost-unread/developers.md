@@ -16,7 +16,7 @@ Wrong findings used without a warning, per 1,000 made. In the first six rows sum
 
 ## Findings
 
-- **It takes both.** Worse eyes alone add 5.3 to "nobody ever knew", ten times the work with agents alone adds 7.7, both add 25.5. Within the agents' own lab, going from 20 to 200 a week costs 7.3 [6.8, 7.8] more when writers miss 28.1% than when they miss 10%.
+- **It takes both.** Worse eyes alone add 5.3 to "nobody ever knew", ten times the work with agents alone adds 7.7, both add 25.5. Within the agents' own lab, going from 20 to 200 a week costs 7.3 [6.7, 7.9] more when writers miss 28.1% than when they miss 10%.
 - **One in five of those stood in a log.** 6.9 of the 36.5 had been found by the agent, left out of the summary, and signed off without the log being opened. That is the story as Dan chose it. Logs that Johnny opened and misread are under 0.1.
 - **Good writers aren't enough.** If the writers miss as little as people but the agents who help Jacques and Armand still miss 28.1%, the lab is worse than the people's (+9.1). It is better (−9.9) only if both are good.
 - **A second agent moves the problem.** At 133 findings each, "nobody knew" falls from 35.1 to 19.3, and "somebody knew and let it go" rises from 15.5 to 24.7. A second agent of another make finds more still, and the total doesn't change. That the found ones are the ones let go hasn't been traced finding by finding.

@@ -63,3 +63,4 @@
 {"round": "r85-who-read-it", "at": "2026-12-27T15:05:28+00:00", "registration_id": "61fb726b8a74058d", "python": "3.12.3", "results_sha256": "001cff2a94623cb6067a38919a6ee874ae98cd349e690999f7eb3affaf3b590a", "passed": false}
 {"round": "r88-the-shared-blind-spot", "at": "2026-12-27T15:15:39+00:00", "registration_id": "54b98520f6a08a70", "python": "3.12.3", "results_sha256": "93e233d23786abbcfe856f9cdd7781b70c31972eeb188c772d77cbe771b73050", "passed": true}
 {"round": "r89-found-lost-unread", "at": "2026-12-28T14:57:54+00:00", "registration_id": "26790544a9ad4075", "python": "3.12.3", "results_sha256": "fb736adc5884c9b5a0be1bea4b005cb856a934f88fbcab7cb26f604248d4c1f4", "passed": true}
+{"round": "r90-what-he-signed", "at": "2026-12-28T15:00:36+00:00", "registration_id": "449e86850ee57af7", "python": "3.12.3", "results_sha256": "d580df479d3a4ad705a0c1542dc1388cecd8fd3c92c728d8096ccecf8287e3d2", "passed": true}
