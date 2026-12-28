@@ -18,11 +18,18 @@ Forecast error (Brier times 100, lower is better).
 | The mix | 5.9 | 4.3 | 2.6 | 2.1 | 2.0 | 1.8 |
 | The mix, if nobody he knew ever changed | 5.9 | 5.5 | 3.1 | 3.2 | **1.9** | 4.6 |
 
-- **He can learn it.** After a lasting change it takes about six times until he expects the new and not the old. Fifteen to twenty times on, hardly any error is left (1.9).
+- **He can learn it.** After a lasting change he first expects the new and not the old after about six times, and for good after about twelve. Fifteen to twenty times on, hardly any error is left (1.9).
 - **By GPT's own rule the richer learner has lost.** Letting old times fade does as well as weighing three forecasts or working out the chance of a change (0.1 and 0.3 behind).
-- **A steady life blinds him.** If nobody he knew ever changed, it takes about 24 times and not 6. Working out the chances is hit hardest: he has learned that people don't change. Weighing is hardly touched, since he always keeps a second opinion.
+- **A steady life blinds him.** If nobody he knew ever changed, he first comes round after about 24 times and not 6, and in 29% of the cases never within 35. Working out the chances is hit hardest: he has learned that people don't change. Weighing is hardly touched, since he always keeps a second opinion.
 - **It costs a little doubt.** If nothing changes he is slightly further off (1.1, not 0.5).
 - **More gets done.** After a change 34% stays undone, not 37%.
+
+## Corrections, December 28, after GPT's review
+
+- **"Six times" was only the first moment** in which he expects the new. Worked out afterwards on the scored worlds, letting old times fade: for good after 12 times (half the cases), and in 9% not by the end. After a steady life: 28 times, and 33% not by the end.
+- **Weighing comes round sooner and wavers longer.** First after 4 times and for good after 21, in half the cases.
+- **Part of its strength after a steady life is built in.** One of its three forecasts always fades at the same rate, which no life can change. Fading alone may learn not to fade at all.
+- **Which of the two is better hangs on how often people change.** GPT works out from our results that weighing wins if more than about 10% of the stories hold a change. Our mix has 40%, which is a guess.
 
 ## The canon line
 
