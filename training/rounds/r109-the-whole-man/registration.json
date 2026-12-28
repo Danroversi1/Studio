@@ -1,0 +1,8 @@
+{
+  "round_sha256": "9f260d025e377d90c22706ad4df0ed63283d6bf15f6ca22626d55a82b25eeb22",
+  "simulator_sha256": {
+    "sims/formative.py": "cd465c1005dc75cdd04ab2e3fb5008d44aa997d7fc9db8a7136fd2a3c4d53396",
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54"
+  },
+  "registration_id": "44a788187be70f85"
+}

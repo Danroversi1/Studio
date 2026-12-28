@@ -128,3 +128,11 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 115046 to 115085: round 86, scored. Each is one start of the learner.
 - 115088 to 115287: round 89, scored. 115288 and 115289: its rehearsal. 110000 to 110419: also used to try out the corrected agent lab and `what_he_signed.py`.
 - 90000 to 90599: used to try out the builder. Do not score them.
+
+## A remembered past
+
+Rounds 101 to 109, `sims/formative.py`. Experiment 1, on recall by meaning, uses private text and was only tried out, so there is no round 100.
+
+- 120000 to 121799: rounds 101 to 109, scored, 200 each in that order. 127990 and 127991: their rehearsal.
+- 121800 to 126999: free.
+- 127000 to 127399: two trials before registration, on which the pass marks were set. Never score them.
