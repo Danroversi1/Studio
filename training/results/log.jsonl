@@ -68,3 +68,4 @@
 {"round": "r92-he-tells-marie", "at": "2026-12-28T15:39:12+00:00", "registration_id": "f27ff2393bdb48a0", "python": "3.12.3", "results_sha256": "d7a200d469f57cb40638d384c2b132cae18f81f5d39df065d91c8aa94fc08b24", "passed": true}
 {"round": "r93-who-asks-for-a-name", "at": "2026-12-28T15:56:25+00:00", "registration_id": "90b0681f78c3762a", "python": "3.12.3", "results_sha256": "c12f0a9bad1e77b19095c989783c131e19592e9237073d9ceeed531efadcd12c", "passed": true}
 {"round": "r94-the-days-between", "at": "2026-12-28T17:03:05+00:00", "registration_id": "be29ab0fda615d9d", "python": "3.12.3", "results_sha256": "b1a46650b00fa97bea58b2e1d9e89d4cfb71cad56656b4621e85b61ed496c932", "passed": true}
+{"round": "r95-reads-the-silence", "at": "2026-12-28T18:06:41+00:00", "registration_id": "12bb716a3d1618dd", "python": "3.12.3", "results_sha256": "d84a3ab010fbc025b31fdfa07038c1735c43f05ebe3d401b187ee9c933ee7939", "passed": true}
