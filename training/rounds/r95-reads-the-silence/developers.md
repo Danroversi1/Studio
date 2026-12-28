@@ -1,6 +1,6 @@
 # Round 95: reads the silence
 
-**Passed, 8 of 8.** Somebody is said to be looking into the harm, and Johnny hears nothing. In round 94 he never learned from what doesn't happen. Here he does (`sims/reads_the_silence.py`, 400 new worlds). The design is GPT's.
+**Passed, 8 of 8, and reproduced (d84a3ab010fbc025).** Somebody is said to be looking into the harm, and Johnny hears nothing. In round 94 he never learned from what doesn't happen. Here he does (`sims/reads_the_silence.py`, 400 new worlds). The design is GPT's.
 
 A review is quick (it ends the harm in 40% of the weeks), slow (3%) or taken on by nobody. He can't see which. Every week that the harm goes on, a message may come. What silence means depends on the office, and he knows its ways from 40 earlier cases: one reports when somebody is on it, one writes just as often whatever happens, one writes only when it is stuck. He plans exactly, over his belief. Marie and the questions for a name are left out, since round 94 found that they hardly touch when he starts.
 
