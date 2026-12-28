@@ -1,6 +1,6 @@
 # Round 94: the days between
 
-**Passed, 10 of 10.** Rounds 89 to 93 were single scenes. Here they share one Johnny, one clock and one amount of harm that can still be prevented (`sims/the_days_between.py`, 300 new worlds). The design is GPT's.
+**Passed, 10 of 10, and reproduced (b1a46650b00fa97b).** Rounds 89 to 93 were single scenes. Here they share one Johnny, one clock and one amount of harm that can still be prevented (`sims/the_days_between.py`, 300 new worlds). The design is GPT's.
 
 Each week Johnny has one block of time: try to end the harm, find out why the warning was missing, or neither. A talk with Marie takes no block. After that Marie decides, a review by somebody else may end the harm (3% of the weeks if it is slow, 40% if it is quick), and somebody may ask him for a name. No day is fixed on which it all comes out. Marie, Armand, the Newscaster and the families are those of rounds 92 and 93, and his shame moves as in round 91.
 
@@ -46,3 +46,11 @@ All five expectations in `separately.md` held. The continuing Johnny ignores the
 - "Separate" would give a name in nearly every world sooner or later, because he never brings along that the harm is over.
 - In the first version a name could be given again every week. That was changed before any mark was set.
 - The marks were set after trials on seeds 112000 to 112599.
+
+## Added after GPT's review
+
+- **Which comparison shows what.** 30% against 10% is the clean evidence that the expected review changes today. The fall from 90% holds everything else that he expects as well, such as being asked.
+- **Two separate sources of harm.** Expecting others correctly adds 3.2 weeks. Trusting a slow review too much adds another 3.3. Noticing the silence could win back some of the second, not of the first.
+- **The name after a repair is compared in matched moments:** the same person, the same shame, the same knowledge, the same questions by the same people. Only the result differs. Part of the gap is there because a repair that worked leaves a name little to do.
+- What the four links are worth doesn't add up to 1.01, because one can stand in for another.
+- We call it a divergence of interests and not selfishness, until we know what his aims leave out.
