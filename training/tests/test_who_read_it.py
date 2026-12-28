@@ -15,18 +15,34 @@ class WhoReadItTest(unittest.TestCase):
         for seed in range(4):
             for rate in (0.10, 0.281):
                 people = lab("people", seed, own_misses=rate)
-                agents = lab("agents", seed, agents=OURS["people"], misses=rate)
+                agents = lab("agents", seed, agents=OURS["people"], writer_misses=rate)
                 self.assertEqual(people["missed"], agents["missed"])
 
     def test_nothing_is_dropped_when_agents_drop_nothing(self):
         result = lab("agents", drops=0.0)
-        self.assertEqual((result["dropped"], result["machine"]), (0, 0))
-        self.assertGreater(lab("agents", drops=0.3)["dropped"], 0)
+        self.assertEqual((result["omitted"], result["machine"]), (0, 0))
+        self.assertGreater(lab("agents", drops=0.3)["omitted"], 0)
 
     def test_every_loss_is_counted_once(self):
         result = lab("agents")
         self.assertAlmostEqual(result["harm"], result["nobody"] + result["knowing"])
+        self.assertAlmostEqual(result["machine"], result["unopened"] + result["misread"])
         self.assertLessEqual(result["machine"], result["nobody"])
+
+    def test_better_writers_leave_reviewers_and_helpers_as_they_were(self):
+        """Reviewers and helpers have rates of their own, so with no review and no help nothing but the writer counts."""
+        sharp, blunt = (lab("agents", helped=False, writer_misses=0.1, helper_misses=rate) for rate in (0.001, 0.999))
+        self.assertEqual(sharp, blunt)
+        self.assertNotEqual(lab("agents", helper_misses=0.001), lab("agents", helper_misses=0.999))
+
+    def test_a_warning_that_is_missing_from_the_summary_as_often_as_the_benchmark_says(self):
+        missing = [lab("agents", seed, agents=400)["missed"] + lab("agents", seed, agents=400)["omitted"]
+                   for seed in range(12)]
+        self.assertAlmostEqual(sum(missing) / len(missing) / 150, 0.367, delta=0.03)
+
+    def test_a_second_agent_puts_some_back(self):
+        self.assertEqual(lab("agents")["restored"], 0)
+        self.assertGreater(lab("checked")["restored"], 0)
 
     def test_a_written_warning_reaches_armand_when_nobody_asks(self):
         def reaches(asks):

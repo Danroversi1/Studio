@@ -1,0 +1,13 @@
+{
+  "round_sha256": "83bf0fb0aa2d39f709c2e8504cd54028eb03915c87fa485c8ab36c6b39be1806",
+  "simulator_sha256": {
+    "sims/agent_lab.py": "a1c311482f3767446488a2319a740d889848d51dacf65ae14f23a85e88f45f89",
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/responsibility.py": "fd156030ab1eae0df03c06cef232ddd24be29190f22684bde1f18958877f7cd6",
+    "sims/the_chain.py": "22a71130fc2c0056177a7749d0f9fe9ace196b5e6df1bb35538f6fe385ba9bb4",
+    "sims/the_middle.py": "b0ddd353cbd3f729aa011a76c0637370604e9f3a6ff164865161208fa2e294ae",
+    "sims/who_read_it.py": "c4f7af93852c313dc46cf67a8bd671cd025076fc7ed68651d88972826d83fc02"
+  },
+  "registration_id": "26790544a9ad4075"
+}

@@ -126,4 +126,5 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 114602 to 114801: round 85, scored. 114802 to 115001: round 88, scored (87 was registered with a setting that cannot run, and never ran). 115086 and 115087: its rehearsal. 115002 and 115003: round 85's rehearsal.
 - 115004 to 115006: used while building round 86. 115044 and 115045: its rehearsal. 115007 to 115043: free.
 - 115046 to 115085: round 86, scored. Each is one start of the learner.
+- 115088 to 115287: round 89, scored. 115288 and 115289: its rehearsal. 110000 to 110419: also used to try out the corrected agent lab and `what_he_signed.py`.
 - 90000 to 90599: used to try out the builder. Do not score them.

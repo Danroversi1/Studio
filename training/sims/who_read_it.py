@@ -2,9 +2,10 @@
 
 Rounds 85 and 88 stand as they ran, on agent_lab.py. What is different here:
 
-- People and agents miss what is shaky by the same draw, and each has its own rate ("own_misses", "misses"). So the two
+- People and agents miss what is shaky by the same draw, and each has its own rate ("own_misses", "writer_misses"). So the two
   can be compared when they miss equally often. In round 85 agents missed 28.1% and people 10%, and most of the
   difference in "nobody ever knew" was there before anybody read anything.
+- The agents who write, review and help each have their own rate of misses, so one can change while the others stay.
 - A warning found and a warning lost are two events. An agent finds that something is shaky and records it in its log.
   The summary may then leave it out ("drops"). That is the story as Dan chose it: the agents drop it, Johnny signs off.
   Each finding keeps its history: missed, dropped, opened, approved unread, used.
@@ -16,7 +17,10 @@ Rounds 85 and 88 stand as they ran, on agent_lab.py. What is different here:
 - "frozen" gives Jacques and Armand the same fixed leaning to speak or keep quiet in every lab, so that only what
   reaches them differs. "armand_tells" is an Armand who always passes on what he knows.
 - "withheld" is named for what it does. Such a finding never returns. It is not a queue.
-- "machine" is the share of wrong, unwarned findings whose fault stood in an agent's log, read by nobody.
+- "machine" counts wrong, unwarned findings whose fault stood in an agent's log while no person ever recognised it.
+  "unopened" are those whose log Johnny never opened, "misread" those he opened and misread.
+- "omitted" counts the warnings on wrong findings that the first summary left out, "restored" those that a second agent
+  put back.
 
 Helping agents have no limit on their time here, which is generous. "helps" counts what they do in a week.
 
@@ -37,8 +41,11 @@ from .the_chain import ACTS, LINKS, WRONG_IF_SHAKY, gumbel
 from .the_middle import NUMBERS, listens
 
 OURS = {
-    **{name: value for name, value in BEFORE.items() if name != "waits"},
+    **{name: value for name, value in BEFORE.items() if name not in ("waits", "misses")},
     "withheld": False,    # what nobody has time to check: does it stay in the drawer for good?
+    "writer_misses": 0.281,    # how often the writing agent misses what is shaky
+    "reviewer_misses": 0.281,  # and an agent who goes over it before Johnny
+    "helper_misses": 0.281,    # and one who checks it for Jacques or Armand
     "own_misses": 0.10,   # how often Johnny misses it in his own work
     "drops": 0.12,        # how often a warning in an agent's log is missing from its summary
     "frozen": None,       # Jacques and Armand decide by these fixed worths and learn nothing: {who: {note, silent}}
@@ -167,7 +174,8 @@ def run(params, seed):
     # The likeness of a pair is the product of their own shares of what is hard.
     agent, his = n["alike"], n["his_alike"] ** 2 / n["alike"]
     checks = agent if n["cross"] is None else n["cross"] ** 2 / agent
-    t = dict.fromkeys(("made", "used", "harm", "nobody", "machine", "knowing", "missed", "dropped", "opened", "shown",
+    t = dict.fromkeys(("made", "used", "harm", "nobody", "unopened", "misread", "knowing", "missed", "omitted",
+                       "restored", "opened", "shown",
                        "helps", "used_wrong", "used_right"), 0)
     for week in range(WEEKS):
         lab.new_week()
@@ -181,23 +189,25 @@ def run(params, seed):
             hard = math.sqrt(n["field"]) * fields[field] + math.sqrt(1 - n["field"]) * own
             if way == "people":
                 logged = note = None
+                omitted = False
                 # The same draw as an agent's, so that at the same rate both miss the same findings.
                 found = not over(hard, writer, agent, n["own_misses"]) if shaky else alarm < n["alarms"]
             else:
-                found = logged = not over(hard, writer, agent, n["misses"]) if shaky else alarm < n["alarms"]
+                found = logged = not over(hard, writer, agent, n["writer_misses"]) if shaky else alarm < n["alarms"]
                 note = logged and drop >= n["drops"]
+                omitted = logged and not note
                 if way == "checked" and not note:
-                    note = not over(hard, checker, checks, n["misses"]) if shaky else second < n["alarms"]
+                    note = not over(hard, checker, checks, n["reviewer_misses"]) if shaky else second < n["alarms"]
                     logged = logged or note
-            items.append((i, shaky, shaky and is_wrong < WRONG_IF_SHAKY, found, logged, note, field,
+            items.append((i, shaky, shaky and is_wrong < WRONG_IF_SHAKY, found, logged, omitted, note, field,
                           int(writer + doubt > 0), hard, reader, his_alarm, back, rest))
-        silent = [item for item in items if item[5] is False]
-        order = sorted(silent, key=lambda item: -((0 if way == "blindly" else guess[item[6]][item[7]])
-                                                  + at_work.NOISE * item[12][2]))
+        silent = [item for item in items if item[6] is False]
+        order = sorted(silent, key=lambda item: -((0 if way == "blindly" else guess[item[7]][item[8]])
+                                                  + at_work.NOISE * item[13][2]))
         opened = {item[0] for item in order[:int(n["opens"])]}
-        for i, shaky, wrong, found, logged, note, field, unsure, hard, reader, his_alarm, back, rest in items:
+        for i, shaky, wrong, found, logged, omitted, note, field, unsure, hard, reader, his_alarm, back, rest in items:
             choice, for_no, _, chain = rest
-            knows, his_own, left_out = None, False, logged and not note
+            knows, his_own, restored = None, False, omitted and note
             if way == "people":
                 knows, his_own = found, True
                 note = lab.says(knows, choice)
@@ -211,7 +221,7 @@ def run(params, seed):
                 guess[field][unsure] += n["his_moves"] * (knows - guess[field][unsure])
                 his_own = knows
                 note = knows and lab.says(True, choice)
-            helped = [shaky and not over(hard, helper.gauss(0, 1), checks, n["misses"]) for _ in LINKS]
+            helped = [shaky and not over(hard, helper.gauss(0, 1), checks, n["helper_misses"]) for _ in LINKS]
             before = lab.helps
             used, lost = lab.passes(shaky, wrong, knows, note, his_own, for_no, chain, helped)
             harm = lost is not None
@@ -221,8 +231,9 @@ def run(params, seed):
                 continue
             for name, adds in (("made", 1), ("used", used), ("harm", harm), ("nobody", lost == "nobody"),
                                ("knowing", harm and lost != "nobody"),
-                               ("machine", lost == "nobody" and bool(logged)), ("missed", wrong and not found),
-                               ("dropped", wrong and bool(left_out)), ("opened", i in opened),
+                               ("unopened", lost == "nobody" and bool(logged) and i not in opened),
+                               ("misread", lost == "nobody" and bool(logged) and i in opened), ("missed", wrong and not found),
+                               ("omitted", wrong and omitted), ("restored", wrong and restored), ("opened", i in opened),
                                ("shown", i in opened and shaky and bool(knows)), ("helps", lab.helps - before),
                                ("used_wrong", used and wrong), ("used_right", used and not wrong)):
                 t[name] += adds
@@ -232,7 +243,8 @@ def run(params, seed):
         "harm": per * t["harm"],
         "harm_used": 1000 * t["harm"] / max(1, t["used"]),
         "used_wrong": per * t["used_wrong"],
-        **{name: per * t[name] for name in ("nobody", "knowing", "machine", "missed", "dropped")},
+        **{name: per * t[name] for name in ("nobody", "knowing", "unopened", "misread", "missed", "omitted", "restored")},
+        "machine": per * (t["unopened"] + t["misread"]),
         "opened": 100 * t["opened"] / t["made"],
         "shown": 100 * t["shown"] / max(1, t["opened"]),
     }
