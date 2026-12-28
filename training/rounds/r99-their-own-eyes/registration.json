@@ -1,0 +1,7 @@
+{
+  "round_sha256": "a46d06e8365953f3ec4a38aca1a97964e41f4911f7e3f0465cb15c14769a7364",
+  "simulator_sha256": {
+    "sims/their_own_eyes.py": "355373de7808f7df978551b9aa5648ee2aceed3a41992b41f0f63843788c7026"
+  },
+  "registration_id": "386236d1ed3f766c"
+}
