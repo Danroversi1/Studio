@@ -30,9 +30,16 @@ It became canon on December 28 that Johnny has learned that others may understan
 - **He sees them:** holds. 26 points closer than by his own past where he has seen how they read a sign.
 - **He has a limit:** holds, and has moved. He now doubts what he never saw. He doesn't doubt what he once knew.
 
+## Corrections, December 28, after GPT read the code
+
+- **The same partner, with and without forty people before.** Worked out afterwards on the 600 trial pairs with separate random streams, so no scored result. Over the natural mix of blanks: 2.82 without and 2.90 with (no difference, ±0.22). Where they read the sign as he does, his past helps (1.87 to 1.43). Where they read it the opposite way, it hurts (9.02 to 10.10). **Knowing many people makes him surer, not more right.**
+- **"Changed" shows what outdated knowledge costs, not whether he can notice.** He is scored right after the change, before anything could have told him, and every change went from alike to opposite.
+- **An unanswered question still gets more done** (35.0% to 33.1% undone). Johnny pays for it: 0.5 of his 0.7 loss is the price of asking.
+- **Doubt lowers the large misses and raises the small ones.** In plain points he is 12.5 off with doubt and 11.3 without.
+
 ## Written down before the run
 
-- **What he learned from forty others adds nothing.** Without them the third mark comes out at 5.3 and not 4.0, and the seventh at 0.34 and not 0.26. Eight signs with this person teach him enough. So this round gives no reason to carry his general experience forward.
+- **What he learned from forty others adds nothing on average.** In the registered runs the partner differed too when the forty were left out, as GPT pointed out, so they couldn't show this. See the correction below, where the partner is the same.
 - The rest held. With people 95% alike, doubt buys little.
 
 ## What it depends on
