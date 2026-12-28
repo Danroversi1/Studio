@@ -1,0 +1,8 @@
+{
+  "round_sha256": "6a333eb5b8cc1fd162c928714dc51ec03d96115cd899bd0898615f7457ae604c",
+  "simulator_sha256": {
+    "sims/reads_the_silence.py": "f18cf81a76db5629253396c626d246c453ec765517fbbc1fbdbda05af36dd1c9",
+    "sims/what_he_does.py": "2306438cea832434917ce05584bf78dad70ed27b2086b4d299228fb5fa977683"
+  },
+  "registration_id": "12bb716a3d1618dd"
+}
