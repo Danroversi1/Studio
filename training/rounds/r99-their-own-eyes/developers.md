@@ -24,8 +24,20 @@ Points off, and in brackets how often it stays undone.
 - **He can escape his own reading,** if he has seen how signs turned out for the other person. 90% come to go by the other's past, and nobody told them to.
 - **It matters whose past it was.** The same evidence pooled is as wrong as projection.
 - **It gets more done in one direction only.** If they think that he has it, it stays undone in 42% and not 54%. If they feel alone, he leaves it to them, and slightly more stays undone (25%, not 20%).
-- **Knowing somebody well makes him worse where something was hidden.** He is 19 points further off than one who only counts, because he trusts his reading and has only his own past to read from. It stays undone in 57%, not 48%.
+- **Where the sign means the opposite to them and he never saw that, he is worse than one who only counts,** by 19 points. He trusts his reading and has only his own past to read from. It stays undone in 57%, not 48%. This holds for that case alone, see the correction below.
 - **Where every sign means the same to both,** 41% go by themselves alone.
+
+## Correction, December 28
+
+The hidden signs in this round were all ones on which the two differ. GPT asked for the others. Worked out afterwards on the trial pairs, so this is no scored result:
+
+| He never saw their past with the sign | Counting is off by | Learns is off by |
+| --- | --- | --- |
+| It means the same to both | 19 | 5 |
+| It means the opposite | 19 | 38 |
+| As often as in his life (80% the same) | 19 | 11 |
+
+**So trusting his reading pays on average, also where something is hidden.** It fails badly in the rare case. An earlier version of this page, and the brief, made it sound as if hidden things made him worse in general.
 
 ## Written down before the run
 
