@@ -65,3 +65,4 @@
 {"round": "r89-found-lost-unread", "at": "2026-12-28T14:57:54+00:00", "registration_id": "26790544a9ad4075", "python": "3.12.3", "results_sha256": "fb736adc5884c9b5a0be1bea4b005cb856a934f88fbcab7cb26f604248d4c1f4", "passed": true}
 {"round": "r90-what-he-signed", "at": "2026-12-28T15:00:36+00:00", "registration_id": "449e86850ee57af7", "python": "3.12.3", "results_sha256": "d580df479d3a4ad705a0c1542dc1388cecd8fd3c92c728d8096ccecf8287e3d2", "passed": true}
 {"round": "r91-what-he-does", "at": "2026-12-28T15:19:11+00:00", "registration_id": "991d9a543f21a062", "python": "3.12.3", "results_sha256": "4e212055e1d9ef40fcbaedb56ec9edc7a95da528caa77bcce789048ae756642c", "passed": true}
+{"round": "r92-he-tells-marie", "at": "2026-12-28T15:39:12+00:00", "registration_id": "f27ff2393bdb48a0", "python": "3.12.3", "results_sha256": "d7a200d469f57cb40638d384c2b132cae18f81f5d39df065d91c8aa94fc08b24", "passed": true}
