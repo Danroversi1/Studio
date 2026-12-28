@@ -22,6 +22,13 @@ A volunteer service has said that it will bring a neighbour's groceries. Marie c
 - **His error can do good.** If the service got worse, he goes because he thinks she won't. Understanding her saves double work, and 2 more deliveries in 100 are left undone.
 - **He needn't see her to understand her.** Asking himself how the service must look to her by now takes nearly all of the lean out. By how far off he is, it is about as good as having seen some of her recent choices (1.5 against 1.4, from 3.8).
 
+## Corrections, December 28, after GPT's review
+
+- **"How it must look to her" was the wrong name.** The code takes how much it matters to her times *his own* view of the service. That is what she would do if she knew what he knows. He never asks what she has seen. Round 113 tests that.
+- **It isn't as good as seeing her in general.** Error after bad months 2.4 against 1.6 for seeing some of her recent choices, after good months 0.9 against 1.6.
+- **Understanding her can cost her.** After bad months he then goes less often, she goes as often as before, and more is left undone. Her balance falls from 43.5 to 41.8, and his rises from 56.7 to 57.2.
+- **"One couple out of five" hangs on where the line is drawn.** GPT counts 10% within 5 points and 51% within 20.
+
 ## The canon line
 
 Dan decided on December 28 that the simulator shall say when it changes. **Here it holds.** What Johnny saw of her once is no longer true, and nothing in him says so. In four couples out of five he is off by more than 10 points if the service changed. The way out exists, in asking how it looks to her. This round hands it to him. Whether he would come to it by himself isn't tested.
