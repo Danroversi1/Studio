@@ -1,0 +1,4170 @@
+{
+ "round": "r104-untold-news",
+ "at": "2026-12-28T15:05:38+00:00",
+ "registration_id": "04cfe56ccda061e5",
+ "python": "3.12.3",
+ "results_sha256": "e50ad90162b4a6c3c5570b6148b2c06667d4108c2fd5fcc2e2edb773300446ca",
+ "score": {
+  "passed": true,
+  "gates": [
+   {
+    "id": "he-waits-longer",
+    "mean": 0.361667,
+    "interval_95": [
+     0.292083,
+     0.42875
+    ],
+    "seeds_meeting": 143,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "she-hears-it-elsewhere",
+    "mean": 1.625,
+    "interval_95": [
+     1.166667,
+     2.083333
+    ],
+    "seeds_meeting": 38,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "the-same-event-read-differently",
+    "mean": -1.021667,
+    "interval_95": [
+     -1.1275,
+     -0.914167
+    ],
+    "seeds_meeting": 154,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "and-she-hears-it-from-him",
+    "mean": -4.416667,
+    "interval_95": [
+     -5.083333,
+     -3.75
+    ],
+    "seeds_meeting": 98,
+    "seeds": 200,
+    "passed": true
+   }
+  ],
+  "arm_means": {
+   "none": {
+    "days": 3.770417,
+    "heard_elsewhere": 15.583333,
+    "within_two_days": 43.458333
+   },
+   "prepare": {
+    "days": 4.132083,
+    "heard_elsewhere": 17.208333,
+    "within_two_days": 39.458333
+   },
+   "closeness": {
+    "days": 3.110417,
+    "heard_elsewhere": 12.791667,
+    "within_two_days": 50.833333
+   },
+   "scrambled": {
+    "days": 3.609167,
+    "heard_elsewhere": 14.708333,
+    "within_two_days": 44.958333
+   }
+  }
+ },
+ "results": {
+  "none": {
+   "120600": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120601": {
+    "days": 2.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120602": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120603": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120604": {
+    "days": 4.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 25.0
+   },
+   "120605": {
+    "days": 3.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120606": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120607": {
+    "days": 5.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120608": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120609": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120610": {
+    "days": 3.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120611": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120612": {
+    "days": 4.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120613": {
+    "days": 2.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120614": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120615": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120616": {
+    "days": 1.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120617": {
+    "days": 6.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120618": {
+    "days": 2.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120619": {
+    "days": 5.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120620": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120621": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120622": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120623": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120624": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120625": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120626": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120627": {
+    "days": 3.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120628": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120629": {
+    "days": 2.166667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120630": {
+    "days": 5.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120631": {
+    "days": 2.0,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120632": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120633": {
+    "days": 4.5,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120634": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120635": {
+    "days": 2.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120636": {
+    "days": 2.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120637": {
+    "days": 2.416667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120638": {
+    "days": 3.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120639": {
+    "days": 6.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120640": {
+    "days": 3.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120641": {
+    "days": 5.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120642": {
+    "days": 2.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120643": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120644": {
+    "days": 2.583333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120645": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120646": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120647": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120648": {
+    "days": 2.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120649": {
+    "days": 4.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120650": {
+    "days": 2.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120651": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120652": {
+    "days": 5.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120653": {
+    "days": 4.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120654": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120655": {
+    "days": 1.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 91.666667
+   },
+   "120656": {
+    "days": 3.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120657": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120658": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120659": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120660": {
+    "days": 4.583333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 50.0
+   },
+   "120661": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120662": {
+    "days": 6.25,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 16.666667
+   },
+   "120663": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120664": {
+    "days": 5.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120665": {
+    "days": 3.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120666": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120667": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120668": {
+    "days": 4.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120669": {
+    "days": 2.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120670": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120671": {
+    "days": 4.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120672": {
+    "days": 2.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120673": {
+    "days": 5.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120674": {
+    "days": 2.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120675": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120676": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120677": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120678": {
+    "days": 1.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120679": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120680": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120681": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120682": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120683": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120684": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120685": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120686": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120687": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120688": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120689": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120690": {
+    "days": 4.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120691": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120692": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120693": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120694": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120695": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120696": {
+    "days": 2.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 75.0
+   },
+   "120697": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120698": {
+    "days": 3.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120699": {
+    "days": 3.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120700": {
+    "days": 4.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120701": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120702": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120703": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120704": {
+    "days": 4.916667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120705": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120706": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120707": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120708": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120709": {
+    "days": 5.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120710": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120711": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120712": {
+    "days": 2.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120713": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120714": {
+    "days": 5.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120715": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120716": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120717": {
+    "days": 3.166667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120718": {
+    "days": 2.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120719": {
+    "days": 3.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120720": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120721": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120722": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120723": {
+    "days": 4.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120724": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120725": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 83.333333
+   },
+   "120726": {
+    "days": 8.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 8.333333
+   },
+   "120727": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120728": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120729": {
+    "days": 2.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120730": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120731": {
+    "days": 5.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120732": {
+    "days": 5.25,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120733": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120734": {
+    "days": 5.5,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120735": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120736": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120737": {
+    "days": 2.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120738": {
+    "days": 3.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120739": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120740": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120741": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120742": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120743": {
+    "days": 1.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120744": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120745": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120746": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120747": {
+    "days": 2.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120748": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120749": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120750": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120751": {
+    "days": 4.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120752": {
+    "days": 2.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120753": {
+    "days": 1.5,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 83.333333
+   },
+   "120754": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120755": {
+    "days": 2.833333,
+    "heard_elsewhere": 41.666667,
+    "within_two_days": 50.0
+   },
+   "120756": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120757": {
+    "days": 1.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120758": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120759": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120760": {
+    "days": 5.5,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120761": {
+    "days": 6.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120762": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120763": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120764": {
+    "days": 7.583333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 8.333333
+   },
+   "120765": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120766": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120767": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120768": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120769": {
+    "days": 4.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120770": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120771": {
+    "days": 3.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120772": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120773": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120774": {
+    "days": 2.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120775": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120776": {
+    "days": 4.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120777": {
+    "days": 5.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120778": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120779": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120780": {
+    "days": 7.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120781": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120782": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120783": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120784": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120785": {
+    "days": 5.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120786": {
+    "days": 2.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120787": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120788": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120789": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120790": {
+    "days": 3.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120791": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120792": {
+    "days": 4.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120793": {
+    "days": 3.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120794": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120795": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120796": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120797": {
+    "days": 3.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120798": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120799": {
+    "days": 3.583333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   }
+  },
+  "prepare": {
+   "120600": {
+    "days": 5.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120601": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120602": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120603": {
+    "days": 6.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120604": {
+    "days": 5.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 25.0
+   },
+   "120605": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120606": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120607": {
+    "days": 5.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120608": {
+    "days": 5.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120609": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120610": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120611": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120612": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120613": {
+    "days": 2.25,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120614": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120615": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120616": {
+    "days": 1.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120617": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120618": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120619": {
+    "days": 5.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120620": {
+    "days": 4.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120621": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120622": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120623": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120624": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120625": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120626": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120627": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120628": {
+    "days": 5.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120629": {
+    "days": 2.166667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120630": {
+    "days": 4.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 16.666667
+   },
+   "120631": {
+    "days": 2.0,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120632": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120633": {
+    "days": 5.333333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120634": {
+    "days": 4.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120635": {
+    "days": 3.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120636": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120637": {
+    "days": 2.583333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 50.0
+   },
+   "120638": {
+    "days": 3.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120639": {
+    "days": 5.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120640": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120641": {
+    "days": 6.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120642": {
+    "days": 2.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120643": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120644": {
+    "days": 2.833333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 50.0
+   },
+   "120645": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120646": {
+    "days": 5.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120647": {
+    "days": 5.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 25.0
+   },
+   "120648": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120649": {
+    "days": 4.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120650": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120651": {
+    "days": 4.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120652": {
+    "days": 5.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120653": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120654": {
+    "days": 3.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120655": {
+    "days": 1.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 91.666667
+   },
+   "120656": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120657": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120658": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120659": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120660": {
+    "days": 4.916667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 41.666667
+   },
+   "120661": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120662": {
+    "days": 7.666667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 16.666667
+   },
+   "120663": {
+    "days": 3.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120664": {
+    "days": 5.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120665": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120666": {
+    "days": 4.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120667": {
+    "days": 4.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120668": {
+    "days": 6.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 8.333333
+   },
+   "120669": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120670": {
+    "days": 3.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120671": {
+    "days": 5.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120672": {
+    "days": 2.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120673": {
+    "days": 6.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120674": {
+    "days": 2.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120675": {
+    "days": 3.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 25.0
+   },
+   "120676": {
+    "days": 4.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120677": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120678": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120679": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120680": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120681": {
+    "days": 4.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120682": {
+    "days": 3.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120683": {
+    "days": 5.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120684": {
+    "days": 3.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120685": {
+    "days": 4.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 25.0
+   },
+   "120686": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120687": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120688": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120689": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120690": {
+    "days": 4.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120691": {
+    "days": 5.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120692": {
+    "days": 4.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120693": {
+    "days": 3.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120694": {
+    "days": 2.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120695": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120696": {
+    "days": 2.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120697": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120698": {
+    "days": 4.083333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 33.333333
+   },
+   "120699": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120700": {
+    "days": 4.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120701": {
+    "days": 4.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120702": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120703": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120704": {
+    "days": 5.416667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120705": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120706": {
+    "days": 5.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120707": {
+    "days": 2.333333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120708": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120709": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120710": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120711": {
+    "days": 2.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120712": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120713": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120714": {
+    "days": 5.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120715": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120716": {
+    "days": 4.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120717": {
+    "days": 3.166667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120718": {
+    "days": 2.583333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120719": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120720": {
+    "days": 4.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120721": {
+    "days": 5.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 8.333333
+   },
+   "120722": {
+    "days": 3.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120723": {
+    "days": 4.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120724": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120725": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120726": {
+    "days": 9.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 8.333333
+   },
+   "120727": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120728": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120729": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120730": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120731": {
+    "days": 5.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120732": {
+    "days": 5.833333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120733": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120734": {
+    "days": 7.5,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 16.666667
+   },
+   "120735": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120736": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120737": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120738": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120739": {
+    "days": 4.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120740": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120741": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120742": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120743": {
+    "days": 1.75,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120744": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120745": {
+    "days": 3.166667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120746": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120747": {
+    "days": 3.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120748": {
+    "days": 4.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120749": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120750": {
+    "days": 3.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120751": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120752": {
+    "days": 2.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120753": {
+    "days": 1.5,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 83.333333
+   },
+   "120754": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120755": {
+    "days": 2.916667,
+    "heard_elsewhere": 41.666667,
+    "within_two_days": 50.0
+   },
+   "120756": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120757": {
+    "days": 2.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120758": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120759": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120760": {
+    "days": 5.666667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120761": {
+    "days": 7.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120762": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120763": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120764": {
+    "days": 7.75,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 8.333333
+   },
+   "120765": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120766": {
+    "days": 4.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120767": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120768": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120769": {
+    "days": 4.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120770": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120771": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120772": {
+    "days": 5.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120773": {
+    "days": 5.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120774": {
+    "days": 3.083333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 50.0
+   },
+   "120775": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120776": {
+    "days": 5.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120777": {
+    "days": 5.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120778": {
+    "days": 3.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120779": {
+    "days": 4.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120780": {
+    "days": 7.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120781": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120782": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120783": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120784": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120785": {
+    "days": 5.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120786": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120787": {
+    "days": 4.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120788": {
+    "days": 4.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120789": {
+    "days": 3.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120790": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120791": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120792": {
+    "days": 5.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120793": {
+    "days": 3.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120794": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120795": {
+    "days": 4.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120796": {
+    "days": 4.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120797": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120798": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120799": {
+    "days": 4.25,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   }
+  },
+  "closeness": {
+   "120600": {
+    "days": 5.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120601": {
+    "days": 1.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120602": {
+    "days": 3.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120603": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120604": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120605": {
+    "days": 2.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120606": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120607": {
+    "days": 4.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120608": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120609": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120610": {
+    "days": 2.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120611": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120612": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120613": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120614": {
+    "days": 4.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120615": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120616": {
+    "days": 1.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120617": {
+    "days": 3.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120618": {
+    "days": 1.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120619": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120620": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120621": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120622": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120623": {
+    "days": 3.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120624": {
+    "days": 4.583333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120625": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120626": {
+    "days": 2.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 75.0
+   },
+   "120627": {
+    "days": 2.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120628": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120629": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120630": {
+    "days": 5.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120631": {
+    "days": 1.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120632": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120633": {
+    "days": 4.25,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120634": {
+    "days": 2.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120635": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120636": {
+    "days": 2.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120637": {
+    "days": 1.833333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120638": {
+    "days": 1.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120639": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120640": {
+    "days": 2.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120641": {
+    "days": 5.0,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120642": {
+    "days": 1.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120643": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120644": {
+    "days": 1.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120645": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120646": {
+    "days": 3.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120647": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120648": {
+    "days": 1.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120649": {
+    "days": 2.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120650": {
+    "days": 1.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120651": {
+    "days": 3.166667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 50.0
+   },
+   "120652": {
+    "days": 4.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120653": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120654": {
+    "days": 2.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120655": {
+    "days": 1.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 91.666667
+   },
+   "120656": {
+    "days": 2.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120657": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120658": {
+    "days": 3.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120659": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120660": {
+    "days": 3.666667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120661": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120662": {
+    "days": 4.916667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120663": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120664": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120665": {
+    "days": 2.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120666": {
+    "days": 2.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120667": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120668": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120669": {
+    "days": 1.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120670": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120671": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120672": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120673": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120674": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120675": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120676": {
+    "days": 3.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120677": {
+    "days": 2.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120678": {
+    "days": 1.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120679": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120680": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120681": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120682": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120683": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120684": {
+    "days": 2.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 83.333333
+   },
+   "120685": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120686": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120687": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120688": {
+    "days": 2.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120689": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120690": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120691": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120692": {
+    "days": 2.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120693": {
+    "days": 2.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120694": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120695": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120696": {
+    "days": 1.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 75.0
+   },
+   "120697": {
+    "days": 2.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 75.0
+   },
+   "120698": {
+    "days": 3.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120699": {
+    "days": 2.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120700": {
+    "days": 3.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120701": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120702": {
+    "days": 2.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120703": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120704": {
+    "days": 4.333333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120705": {
+    "days": 5.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120706": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120707": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120708": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120709": {
+    "days": 4.916667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120710": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120711": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120712": {
+    "days": 2.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120713": {
+    "days": 2.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120714": {
+    "days": 4.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120715": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120716": {
+    "days": 2.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120717": {
+    "days": 2.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120718": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120719": {
+    "days": 2.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120720": {
+    "days": 3.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120721": {
+    "days": 4.416667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120722": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120723": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120724": {
+    "days": 2.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120725": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 83.333333
+   },
+   "120726": {
+    "days": 5.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120727": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120728": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120729": {
+    "days": 1.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 83.333333
+   },
+   "120730": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120731": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120732": {
+    "days": 4.833333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120733": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120734": {
+    "days": 3.666667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120735": {
+    "days": 3.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120736": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120737": {
+    "days": 1.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 83.333333
+   },
+   "120738": {
+    "days": 4.083333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 50.0
+   },
+   "120739": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120740": {
+    "days": 1.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120741": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120742": {
+    "days": 3.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120743": {
+    "days": 1.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 83.333333
+   },
+   "120744": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120745": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120746": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120747": {
+    "days": 2.416667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120748": {
+    "days": 1.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 83.333333
+   },
+   "120749": {
+    "days": 2.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120750": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120751": {
+    "days": 4.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120752": {
+    "days": 1.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120753": {
+    "days": 1.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 91.666667
+   },
+   "120754": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120755": {
+    "days": 2.25,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120756": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120757": {
+    "days": 1.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120758": {
+    "days": 2.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120759": {
+    "days": 1.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120760": {
+    "days": 3.833333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120761": {
+    "days": 5.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120762": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120763": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120764": {
+    "days": 4.333333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120765": {
+    "days": 2.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120766": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120767": {
+    "days": 4.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120768": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120769": {
+    "days": 4.416667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120770": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120771": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120772": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120773": {
+    "days": 4.75,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120774": {
+    "days": 1.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 83.333333
+   },
+   "120775": {
+    "days": 3.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120776": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120777": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120778": {
+    "days": 3.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120779": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120780": {
+    "days": 5.333333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120781": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120782": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120783": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120784": {
+    "days": 2.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120785": {
+    "days": 4.833333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120786": {
+    "days": 2.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120787": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120788": {
+    "days": 3.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120789": {
+    "days": 2.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120790": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120791": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120792": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120793": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120794": {
+    "days": 3.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120795": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120796": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120797": {
+    "days": 3.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120798": {
+    "days": 2.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120799": {
+    "days": 3.166667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   }
+  },
+  "scrambled": {
+   "120600": {
+    "days": 5.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120601": {
+    "days": 1.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120602": {
+    "days": 4.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120603": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120604": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120605": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120606": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120607": {
+    "days": 4.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120608": {
+    "days": 5.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120609": {
+    "days": 3.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120610": {
+    "days": 3.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120611": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120612": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120613": {
+    "days": 3.166667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120614": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120615": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120616": {
+    "days": 1.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120617": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120618": {
+    "days": 2.166667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120619": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120620": {
+    "days": 4.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120621": {
+    "days": 3.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120622": {
+    "days": 3.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120623": {
+    "days": 3.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120624": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120625": {
+    "days": 3.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120626": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120627": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120628": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120629": {
+    "days": 1.833333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120630": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120631": {
+    "days": 1.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120632": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120633": {
+    "days": 4.333333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120634": {
+    "days": 2.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120635": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120636": {
+    "days": 3.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120637": {
+    "days": 1.916667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120638": {
+    "days": 2.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120639": {
+    "days": 5.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120640": {
+    "days": 3.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120641": {
+    "days": 6.916667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 16.666667
+   },
+   "120642": {
+    "days": 1.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 75.0
+   },
+   "120643": {
+    "days": 3.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120644": {
+    "days": 2.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120645": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120646": {
+    "days": 3.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120647": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120648": {
+    "days": 2.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120649": {
+    "days": 2.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120650": {
+    "days": 2.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120651": {
+    "days": 3.583333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120652": {
+    "days": 5.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120653": {
+    "days": 5.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120654": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120655": {
+    "days": 1.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 91.666667
+   },
+   "120656": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120657": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120658": {
+    "days": 3.0,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120659": {
+    "days": 4.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120660": {
+    "days": 4.083333,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 58.333333
+   },
+   "120661": {
+    "days": 4.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120662": {
+    "days": 5.5,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 16.666667
+   },
+   "120663": {
+    "days": 3.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120664": {
+    "days": 5.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120665": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120666": {
+    "days": 2.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120667": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120668": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120669": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120670": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120671": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120672": {
+    "days": 2.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120673": {
+    "days": 4.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120674": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120675": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120676": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120677": {
+    "days": 2.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120678": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120679": {
+    "days": 4.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120680": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120681": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120682": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120683": {
+    "days": 6.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120684": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120685": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120686": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120687": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120688": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120689": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120690": {
+    "days": 3.5,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120691": {
+    "days": 4.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 16.666667
+   },
+   "120692": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120693": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120694": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120695": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120696": {
+    "days": 2.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120697": {
+    "days": 2.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120698": {
+    "days": 3.916667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120699": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120700": {
+    "days": 4.083333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120701": {
+    "days": 3.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120702": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120703": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120704": {
+    "days": 4.416667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120705": {
+    "days": 6.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120706": {
+    "days": 5.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120707": {
+    "days": 2.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120708": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120709": {
+    "days": 4.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120710": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120711": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120712": {
+    "days": 2.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120713": {
+    "days": 3.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120714": {
+    "days": 4.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 41.666667
+   },
+   "120715": {
+    "days": 3.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120716": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120717": {
+    "days": 2.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120718": {
+    "days": 2.166667,
+    "heard_elsewhere": 33.333333,
+    "within_two_days": 66.666667
+   },
+   "120719": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120720": {
+    "days": 4.0,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120721": {
+    "days": 4.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120722": {
+    "days": 3.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120723": {
+    "days": 4.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120724": {
+    "days": 2.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120725": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 83.333333
+   },
+   "120726": {
+    "days": 7.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120727": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120728": {
+    "days": 3.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120729": {
+    "days": 2.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 50.0
+   },
+   "120730": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120731": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120732": {
+    "days": 5.25,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 41.666667
+   },
+   "120733": {
+    "days": 3.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120734": {
+    "days": 5.083333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120735": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120736": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120737": {
+    "days": 2.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 75.0
+   },
+   "120738": {
+    "days": 3.666667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120739": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120740": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120741": {
+    "days": 2.833333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120742": {
+    "days": 3.916667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120743": {
+    "days": 1.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120744": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120745": {
+    "days": 2.666667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120746": {
+    "days": 4.833333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120747": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120748": {
+    "days": 2.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120749": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120750": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120751": {
+    "days": 5.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120752": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120753": {
+    "days": 1.833333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 83.333333
+   },
+   "120754": {
+    "days": 2.75,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120755": {
+    "days": 2.416667,
+    "heard_elsewhere": 41.666667,
+    "within_two_days": 58.333333
+   },
+   "120756": {
+    "days": 3.0,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120757": {
+    "days": 1.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120758": {
+    "days": 2.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 50.0
+   },
+   "120759": {
+    "days": 3.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120760": {
+    "days": 4.75,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   },
+   "120761": {
+    "days": 6.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120762": {
+    "days": 3.25,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120763": {
+    "days": 5.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120764": {
+    "days": 6.416667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120765": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120766": {
+    "days": 4.166667,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120767": {
+    "days": 4.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120768": {
+    "days": 3.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120769": {
+    "days": 5.166667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120770": {
+    "days": 2.583333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120771": {
+    "days": 3.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 58.333333
+   },
+   "120772": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120773": {
+    "days": 5.25,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120774": {
+    "days": 2.333333,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 58.333333
+   },
+   "120775": {
+    "days": 4.166667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120776": {
+    "days": 5.083333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120777": {
+    "days": 5.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120778": {
+    "days": 2.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 83.333333
+   },
+   "120779": {
+    "days": 2.5,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120780": {
+    "days": 4.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120781": {
+    "days": 2.333333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 66.666667
+   },
+   "120782": {
+    "days": 2.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 58.333333
+   },
+   "120783": {
+    "days": 4.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120784": {
+    "days": 2.583333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 66.666667
+   },
+   "120785": {
+    "days": 5.166667,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 25.0
+   },
+   "120786": {
+    "days": 2.25,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 66.666667
+   },
+   "120787": {
+    "days": 3.583333,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120788": {
+    "days": 4.416667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 33.333333
+   },
+   "120789": {
+    "days": 3.416667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 33.333333
+   },
+   "120790": {
+    "days": 3.166667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 41.666667
+   },
+   "120791": {
+    "days": 4.5,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120792": {
+    "days": 4.666667,
+    "heard_elsewhere": 16.666667,
+    "within_two_days": 25.0
+   },
+   "120793": {
+    "days": 3.75,
+    "heard_elsewhere": 25.0,
+    "within_two_days": 33.333333
+   },
+   "120794": {
+    "days": 4.083333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120795": {
+    "days": 3.25,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 41.666667
+   },
+   "120796": {
+    "days": 5.75,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 16.666667
+   },
+   "120797": {
+    "days": 3.916667,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 25.0
+   },
+   "120798": {
+    "days": 2.333333,
+    "heard_elsewhere": 8.333333,
+    "within_two_days": 50.0
+   },
+   "120799": {
+    "days": 3.833333,
+    "heard_elsewhere": 0.0,
+    "within_two_days": 33.333333
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "assumption": "the most a memory can add",
+   "gate": "the-same-event-read-differently",
+   "authored": 0.15,
+   "points": [
+    {
+     "value": 0.05,
+     "mean": -0.339583,
+     "interval_95": [
+      -0.4075,
+      -0.272083
+     ],
+     "verdict": "reversed"
+    },
+    {
+     "value": 0.15,
+     "mean": -1.021667,
+     "interval_95": [
+      -1.1275,
+      -0.914167
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 0.3,
+     "mean": -1.91,
+     "interval_95": [
+      -2.059583,
+      -1.768333
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": [
+    [
+     0.05,
+     0.15
+    ]
+   ]
+  },
+  {
+   "assumption": "chance each day that somebody else tells her",
+   "gate": "and-she-hears-it-from-him",
+   "authored": 0.04,
+   "points": [
+    {
+     "value": 0.01,
+     "mean": -1.5,
+     "interval_95": [
+      -1.958333,
+      -1.041667
+     ],
+     "verdict": "reversed"
+    },
+    {
+     "value": 0.04,
+     "mean": -4.416667,
+     "interval_95": [
+      -5.083333,
+      -3.75
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 0.1,
+     "mean": -5.791667,
+     "interval_95": [
+      -6.541667,
+      -5.041667
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": [
+    [
+     0.01,
+     0.04
+    ]
+   ]
+  }
+ ]
+}

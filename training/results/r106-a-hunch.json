@@ -1,0 +1,6188 @@
+{
+ "round": "r106-a-hunch",
+ "at": "2026-12-28T15:06:01+00:00",
+ "registration_id": "83202f5871d08be4",
+ "python": "3.12.3",
+ "results_sha256": "5fadbd84fb0e4f5c1cefe0431f7a0535ce73f2549c8e79aa6426e690fce0cce5",
+ "score": {
+  "passed": true,
+  "gates": [
+   {
+    "id": "speaking-costs",
+    "mean": 2.59375,
+    "interval_95": [
+     2.4075,
+     2.78625
+    ],
+    "seeds_meeting": 187,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "looking-saves-right-ones",
+    "mean": -3.493002,
+    "interval_95": [
+     -3.794815,
+     -3.213737
+    ],
+    "seeds_meeting": 150,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "and-says-fewer-wrong",
+    "mean": -0.8975,
+    "interval_95": [
+     -1.0675,
+     -0.73125
+    ],
+    "seeds_meeting": 128,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "one-steadies-the-other",
+    "mean": -1.2075,
+    "interval_95": [
+     -1.38125,
+     -1.035
+    ],
+    "seeds_meeting": 146,
+    "seeds": 200,
+    "passed": true
+   },
+   {
+    "id": "both-do-no-harm",
+    "mean": 0.619625,
+    "interval_95": [
+     0.427125,
+     0.820312
+    ],
+    "seeds_meeting": 134,
+    "seeds": 200,
+    "passed": true
+   }
+  ],
+  "arm_means": {
+   "none": {
+    "checked": 46.34625,
+    "right_lost": 19.907775,
+    "said_wrong": 15.61125,
+    "worth": 17.748688
+   },
+   "says": {
+    "checked": 40.08,
+    "right_lost": 18.027475,
+    "said_wrong": 18.205,
+    "worth": 17.7505
+   },
+   "looks": {
+    "checked": 55.38125,
+    "right_lost": 16.414774,
+    "said_wrong": 14.71375,
+    "worth": 18.423437
+   },
+   "both": {
+    "checked": 49.64875,
+    "right_lost": 14.999725,
+    "said_wrong": 16.9975,
+    "worth": 18.368312
+   },
+   "scrambled": {
+    "checked": 46.54,
+    "right_lost": 20.302548,
+    "said_wrong": 15.34125,
+    "worth": 17.680875
+   }
+  }
+ },
+ "results": {
+  "none": {
+   "121000": {
+    "said_wrong": 14.5,
+    "right_lost": 16.299559,
+    "checked": 53.0,
+    "worth": 20.3
+   },
+   "121001": {
+    "said_wrong": 18.25,
+    "right_lost": 13.617021,
+    "checked": 53.75,
+    "worth": 18.8125
+   },
+   "121002": {
+    "said_wrong": 12.25,
+    "right_lost": 17.488789,
+    "checked": 53.5,
+    "worth": 21.225
+   },
+   "121003": {
+    "said_wrong": 15.5,
+    "right_lost": 29.468599,
+    "checked": 49.5,
+    "worth": 8.95
+   },
+   "121004": {
+    "said_wrong": 13.0,
+    "right_lost": 20.952381,
+    "checked": 60.25,
+    "worth": 13.7125
+   },
+   "121005": {
+    "said_wrong": 15.0,
+    "right_lost": 21.105528,
+    "checked": 45.5,
+    "worth": 13.8
+   },
+   "121006": {
+    "said_wrong": 13.25,
+    "right_lost": 18.614719,
+    "checked": 59.5,
+    "worth": 17.825
+   },
+   "121007": {
+    "said_wrong": 16.25,
+    "right_lost": 16.901408,
+    "checked": 49.5,
+    "worth": 15.7
+   },
+   "121008": {
+    "said_wrong": 17.25,
+    "right_lost": 13.364055,
+    "checked": 42.5,
+    "worth": 20.5
+   },
+   "121009": {
+    "said_wrong": 18.0,
+    "right_lost": 23.00885,
+    "checked": 37.75,
+    "worth": 16.7125
+   },
+   "121010": {
+    "said_wrong": 14.5,
+    "right_lost": 18.181818,
+    "checked": 51.0,
+    "worth": 17.6
+   },
+   "121011": {
+    "said_wrong": 15.0,
+    "right_lost": 27.038627,
+    "checked": 45.25,
+    "worth": 16.3375
+   },
+   "121012": {
+    "said_wrong": 15.5,
+    "right_lost": 18.571429,
+    "checked": 41.25,
+    "worth": 18.5625
+   },
+   "121013": {
+    "said_wrong": 13.75,
+    "right_lost": 20.535714,
+    "checked": 49.0,
+    "worth": 20.025
+   },
+   "121014": {
+    "said_wrong": 15.5,
+    "right_lost": 19.823789,
+    "checked": 51.5,
+    "worth": 15.775
+   },
+   "121015": {
+    "said_wrong": 17.25,
+    "right_lost": 15.044248,
+    "checked": 45.25,
+    "worth": 20.0875
+   },
+   "121016": {
+    "said_wrong": 17.25,
+    "right_lost": 17.535545,
+    "checked": 34.75,
+    "worth": 18.5375
+   },
+   "121017": {
+    "said_wrong": 17.0,
+    "right_lost": 21.875,
+    "checked": 41.75,
+    "worth": 16.4875
+   },
+   "121018": {
+    "said_wrong": 14.0,
+    "right_lost": 21.585903,
+    "checked": 53.0,
+    "worth": 16.8
+   },
+   "121019": {
+    "said_wrong": 15.5,
+    "right_lost": 20.833333,
+    "checked": 44.25,
+    "worth": 17.4875
+   },
+   "121020": {
+    "said_wrong": 17.75,
+    "right_lost": 20.27027,
+    "checked": 47.5,
+    "worth": 15.75
+   },
+   "121021": {
+    "said_wrong": 12.0,
+    "right_lost": 12.017167,
+    "checked": 56.25,
+    "worth": 26.0625
+   },
+   "121022": {
+    "said_wrong": 16.0,
+    "right_lost": 22.009569,
+    "checked": 38.0,
+    "worth": 15.925
+   },
+   "121023": {
+    "said_wrong": 18.5,
+    "right_lost": 22.119816,
+    "checked": 37.25,
+    "worth": 15.6625
+   },
+   "121024": {
+    "said_wrong": 17.5,
+    "right_lost": 19.148936,
+    "checked": 43.25,
+    "worth": 19.3875
+   },
+   "121025": {
+    "said_wrong": 13.25,
+    "right_lost": 30.092593,
+    "checked": 35.0,
+    "worth": 15.875
+   },
+   "121026": {
+    "said_wrong": 15.0,
+    "right_lost": 21.5,
+    "checked": 53.25,
+    "worth": 12.8875
+   },
+   "121027": {
+    "said_wrong": 16.75,
+    "right_lost": 12.844037,
+    "checked": 37.0,
+    "worth": 22.95
+   },
+   "121028": {
+    "said_wrong": 16.0,
+    "right_lost": 18.981481,
+    "checked": 42.0,
+    "worth": 17.825
+   },
+   "121029": {
+    "said_wrong": 18.25,
+    "right_lost": 27.44186,
+    "checked": 41.75,
+    "worth": 11.6125
+   },
+   "121030": {
+    "said_wrong": 15.25,
+    "right_lost": 15.789474,
+    "checked": 42.25,
+    "worth": 23.0375
+   },
+   "121031": {
+    "said_wrong": 16.0,
+    "right_lost": 17.840376,
+    "checked": 33.25,
+    "worth": 20.0125
+   },
+   "121032": {
+    "said_wrong": 15.75,
+    "right_lost": 21.12069,
+    "checked": 50.25,
+    "worth": 17.0875
+   },
+   "121033": {
+    "said_wrong": 13.75,
+    "right_lost": 17.021277,
+    "checked": 59.25,
+    "worth": 20.4875
+   },
+   "121034": {
+    "said_wrong": 17.0,
+    "right_lost": 18.552036,
+    "checked": 46.25,
+    "worth": 17.1875
+   },
+   "121035": {
+    "said_wrong": 15.75,
+    "right_lost": 19.38326,
+    "checked": 37.25,
+    "worth": 20.7875
+   },
+   "121036": {
+    "said_wrong": 17.0,
+    "right_lost": 12.017167,
+    "checked": 39.25,
+    "worth": 25.3625
+   },
+   "121037": {
+    "said_wrong": 16.75,
+    "right_lost": 17.5,
+    "checked": 52.0,
+    "worth": 20.825
+   },
+   "121038": {
+    "said_wrong": 15.0,
+    "right_lost": 15.744681,
+    "checked": 46.0,
+    "worth": 23.975
+   },
+   "121039": {
+    "said_wrong": 15.75,
+    "right_lost": 26.976744,
+    "checked": 40.0,
+    "worth": 14.125
+   },
+   "121040": {
+    "said_wrong": 16.25,
+    "right_lost": 13.362069,
+    "checked": 50.75,
+    "worth": 20.8875
+   },
+   "121041": {
+    "said_wrong": 16.25,
+    "right_lost": 25.592417,
+    "checked": 37.25,
+    "worth": 14.2875
+   },
+   "121042": {
+    "said_wrong": 16.0,
+    "right_lost": 16.438356,
+    "checked": 50.75,
+    "worth": 18.0125
+   },
+   "121043": {
+    "said_wrong": 19.5,
+    "right_lost": 15.909091,
+    "checked": 29.5,
+    "worth": 20.075
+   },
+   "121044": {
+    "said_wrong": 15.0,
+    "right_lost": 26.008969,
+    "checked": 42.25,
+    "worth": 15.9125
+   },
+   "121045": {
+    "said_wrong": 20.75,
+    "right_lost": 17.79661,
+    "checked": 26.25,
+    "worth": 21.9375
+   },
+   "121046": {
+    "said_wrong": 14.0,
+    "right_lost": 18.584071,
+    "checked": 52.0,
+    "worth": 20.075
+   },
+   "121047": {
+    "said_wrong": 12.75,
+    "right_lost": 20.81448,
+    "checked": 61.5,
+    "worth": 16.15
+   },
+   "121048": {
+    "said_wrong": 15.0,
+    "right_lost": 20.982143,
+    "checked": 43.0,
+    "worth": 19.675
+   },
+   "121049": {
+    "said_wrong": 16.5,
+    "right_lost": 19.282511,
+    "checked": 47.75,
+    "worth": 18.0875
+   },
+   "121050": {
+    "said_wrong": 14.0,
+    "right_lost": 29.207921,
+    "checked": 43.75,
+    "worth": 11.3125
+   },
+   "121051": {
+    "said_wrong": 15.5,
+    "right_lost": 19.834711,
+    "checked": 55.75,
+    "worth": 18.5125
+   },
+   "121052": {
+    "said_wrong": 17.0,
+    "right_lost": 14.693878,
+    "checked": 49.0,
+    "worth": 23.275
+   },
+   "121053": {
+    "said_wrong": 19.75,
+    "right_lost": 21.875,
+    "checked": 34.5,
+    "worth": 16.575
+   },
+   "121054": {
+    "said_wrong": 18.0,
+    "right_lost": 15.859031,
+    "checked": 41.0,
+    "worth": 21.85
+   },
+   "121055": {
+    "said_wrong": 16.25,
+    "right_lost": 19.823789,
+    "checked": 47.5,
+    "worth": 17.875
+   },
+   "121056": {
+    "said_wrong": 16.5,
+    "right_lost": 18.918919,
+    "checked": 51.75,
+    "worth": 16.1125
+   },
+   "121057": {
+    "said_wrong": 15.75,
+    "right_lost": 14.545455,
+    "checked": 50.75,
+    "worth": 20.2625
+   },
+   "121058": {
+    "said_wrong": 17.75,
+    "right_lost": 16.513761,
+    "checked": 42.0,
+    "worth": 18.325
+   },
+   "121059": {
+    "said_wrong": 16.5,
+    "right_lost": 21.395349,
+    "checked": 41.75,
+    "worth": 16.2375
+   },
+   "121060": {
+    "said_wrong": 12.0,
+    "right_lost": 20.689655,
+    "checked": 55.0,
+    "worth": 20.375
+   },
+   "121061": {
+    "said_wrong": 15.0,
+    "right_lost": 18.222222,
+    "checked": 41.0,
+    "worth": 22.225
+   },
+   "121062": {
+    "said_wrong": 16.25,
+    "right_lost": 22.123894,
+    "checked": 39.5,
+    "worth": 18.7
+   },
+   "121063": {
+    "said_wrong": 17.25,
+    "right_lost": 27.44186,
+    "checked": 32.5,
+    "worth": 14.5
+   },
+   "121064": {
+    "said_wrong": 11.25,
+    "right_lost": 22.065728,
+    "checked": 53.0,
+    "worth": 17.675
+   },
+   "121065": {
+    "said_wrong": 16.75,
+    "right_lost": 16.513761,
+    "checked": 41.5,
+    "worth": 19.775
+   },
+   "121066": {
+    "said_wrong": 14.75,
+    "right_lost": 17.699115,
+    "checked": 45.0,
+    "worth": 21.125
+   },
+   "121067": {
+    "said_wrong": 15.25,
+    "right_lost": 21.461187,
+    "checked": 45.25,
+    "worth": 17.5875
+   },
+   "121068": {
+    "said_wrong": 15.5,
+    "right_lost": 15.289256,
+    "checked": 50.75,
+    "worth": 24.5125
+   },
+   "121069": {
+    "said_wrong": 14.5,
+    "right_lost": 21.5311,
+    "checked": 45.0,
+    "worth": 15.75
+   },
+   "121070": {
+    "said_wrong": 16.0,
+    "right_lost": 23.557692,
+    "checked": 40.0,
+    "worth": 14.375
+   },
+   "121071": {
+    "said_wrong": 15.25,
+    "right_lost": 24.186047,
+    "checked": 48.75,
+    "worth": 15.1875
+   },
+   "121072": {
+    "said_wrong": 15.5,
+    "right_lost": 19.907407,
+    "checked": 44.25,
+    "worth": 17.1125
+   },
+   "121073": {
+    "said_wrong": 19.25,
+    "right_lost": 21.559633,
+    "checked": 29.75,
+    "worth": 16.4125
+   },
+   "121074": {
+    "said_wrong": 13.0,
+    "right_lost": 23.148148,
+    "checked": 52.0,
+    "worth": 15.95
+   },
+   "121075": {
+    "said_wrong": 18.0,
+    "right_lost": 20.0,
+    "checked": 40.75,
+    "worth": 15.8875
+   },
+   "121076": {
+    "said_wrong": 15.25,
+    "right_lost": 22.748815,
+    "checked": 50.5,
+    "worth": 14.675
+   },
+   "121077": {
+    "said_wrong": 13.25,
+    "right_lost": 17.647059,
+    "checked": 52.75,
+    "worth": 19.0875
+   },
+   "121078": {
+    "said_wrong": 14.0,
+    "right_lost": 20.089286,
+    "checked": 49.75,
+    "worth": 19.0375
+   },
+   "121079": {
+    "said_wrong": 13.5,
+    "right_lost": 14.40678,
+    "checked": 45.75,
+    "worth": 26.7625
+   },
+   "121080": {
+    "said_wrong": 12.25,
+    "right_lost": 19.130435,
+    "checked": 47.25,
+    "worth": 23.6625
+   },
+   "121081": {
+    "said_wrong": 14.75,
+    "right_lost": 17.258883,
+    "checked": 45.25,
+    "worth": 15.0875
+   },
+   "121082": {
+    "said_wrong": 17.75,
+    "right_lost": 18.348624,
+    "checked": 42.5,
+    "worth": 16.75
+   },
+   "121083": {
+    "said_wrong": 14.5,
+    "right_lost": 20.909091,
+    "checked": 51.75,
+    "worth": 16.8625
+   },
+   "121084": {
+    "said_wrong": 16.5,
+    "right_lost": 18.932039,
+    "checked": 32.5,
+    "worth": 17.75
+   },
+   "121085": {
+    "said_wrong": 19.25,
+    "right_lost": 18.141593,
+    "checked": 38.25,
+    "worth": 18.0125
+   },
+   "121086": {
+    "said_wrong": 15.75,
+    "right_lost": 18.807339,
+    "checked": 42.75,
+    "worth": 19.3375
+   },
+   "121087": {
+    "said_wrong": 11.75,
+    "right_lost": 19.196429,
+    "checked": 59.25,
+    "worth": 19.4875
+   },
+   "121088": {
+    "said_wrong": 20.0,
+    "right_lost": 17.840376,
+    "checked": 37.75,
+    "worth": 14.9625
+   },
+   "121089": {
+    "said_wrong": 15.5,
+    "right_lost": 14.096916,
+    "checked": 48.0,
+    "worth": 21.675
+   },
+   "121090": {
+    "said_wrong": 15.0,
+    "right_lost": 23.004695,
+    "checked": 41.75,
+    "worth": 16.7375
+   },
+   "121091": {
+    "said_wrong": 15.0,
+    "right_lost": 10.683761,
+    "checked": 40.75,
+    "worth": 26.8875
+   },
+   "121092": {
+    "said_wrong": 15.5,
+    "right_lost": 19.711538,
+    "checked": 44.0,
+    "worth": 16.775
+   },
+   "121093": {
+    "said_wrong": 16.25,
+    "right_lost": 25.446429,
+    "checked": 39.0,
+    "worth": 16.65
+   },
+   "121094": {
+    "said_wrong": 15.75,
+    "right_lost": 17.105263,
+    "checked": 43.5,
+    "worth": 20.475
+   },
+   "121095": {
+    "said_wrong": 12.0,
+    "right_lost": 15.384615,
+    "checked": 60.25,
+    "worth": 20.7125
+   },
+   "121096": {
+    "said_wrong": 19.5,
+    "right_lost": 13.445378,
+    "checked": 27.25,
+    "worth": 26.5375
+   },
+   "121097": {
+    "said_wrong": 15.0,
+    "right_lost": 23.318386,
+    "checked": 49.25,
+    "worth": 16.3625
+   },
+   "121098": {
+    "said_wrong": 16.0,
+    "right_lost": 26.395939,
+    "checked": 47.5,
+    "worth": 9.0
+   },
+   "121099": {
+    "said_wrong": 11.5,
+    "right_lost": 22.368421,
+    "checked": 60.25,
+    "worth": 18.8375
+   },
+   "121100": {
+    "said_wrong": 16.75,
+    "right_lost": 20.093458,
+    "checked": 40.75,
+    "worth": 16.3875
+   },
+   "121101": {
+    "said_wrong": 14.25,
+    "right_lost": 23.555556,
+    "checked": 52.5,
+    "worth": 16.375
+   },
+   "121102": {
+    "said_wrong": 16.5,
+    "right_lost": 19.534884,
+    "checked": 36.75,
+    "worth": 18.4875
+   },
+   "121103": {
+    "said_wrong": 17.0,
+    "right_lost": 31.578947,
+    "checked": 43.5,
+    "worth": 8.1
+   },
+   "121104": {
+    "said_wrong": 15.75,
+    "right_lost": 24.336283,
+    "checked": 41.5,
+    "worth": 17.025
+   },
+   "121105": {
+    "said_wrong": 15.25,
+    "right_lost": 20.258621,
+    "checked": 57.75,
+    "worth": 17.2125
+   },
+   "121106": {
+    "said_wrong": 14.5,
+    "right_lost": 22.119816,
+    "checked": 40.25,
+    "worth": 18.8375
+   },
+   "121107": {
+    "said_wrong": 12.25,
+    "right_lost": 20.093458,
+    "checked": 62.0,
+    "worth": 16.2
+   },
+   "121108": {
+    "said_wrong": 13.75,
+    "right_lost": 19.502075,
+    "checked": 46.25,
+    "worth": 24.8125
+   },
+   "121109": {
+    "said_wrong": 15.5,
+    "right_lost": 17.180617,
+    "checked": 50.5,
+    "worth": 20.425
+   },
+   "121110": {
+    "said_wrong": 15.75,
+    "right_lost": 21.126761,
+    "checked": 48.0,
+    "worth": 15.3
+   },
+   "121111": {
+    "said_wrong": 14.5,
+    "right_lost": 24.651163,
+    "checked": 52.0,
+    "worth": 14.45
+   },
+   "121112": {
+    "said_wrong": 14.25,
+    "right_lost": 25.688073,
+    "checked": 40.5,
+    "worth": 16.425
+   },
+   "121113": {
+    "said_wrong": 12.0,
+    "right_lost": 21.73913,
+    "checked": 55.25,
+    "worth": 19.7125
+   },
+   "121114": {
+    "said_wrong": 21.5,
+    "right_lost": 20.0,
+    "checked": 29.5,
+    "worth": 17.575
+   },
+   "121115": {
+    "said_wrong": 14.25,
+    "right_lost": 25.675676,
+    "checked": 52.75,
+    "worth": 13.8375
+   },
+   "121116": {
+    "said_wrong": 15.0,
+    "right_lost": 17.45283,
+    "checked": 52.5,
+    "worth": 16.25
+   },
+   "121117": {
+    "said_wrong": 15.25,
+    "right_lost": 16.371681,
+    "checked": 50.5,
+    "worth": 19.675
+   },
+   "121118": {
+    "said_wrong": 13.5,
+    "right_lost": 23.300971,
+    "checked": 46.75,
+    "worth": 15.3625
+   },
+   "121119": {
+    "said_wrong": 15.0,
+    "right_lost": 16.22807,
+    "checked": 50.5,
+    "worth": 20.3
+   },
+   "121120": {
+    "said_wrong": 16.5,
+    "right_lost": 18.552036,
+    "checked": 50.5,
+    "worth": 15.425
+   },
+   "121121": {
+    "said_wrong": 16.5,
+    "right_lost": 27.894737,
+    "checked": 36.75,
+    "worth": 8.7375
+   },
+   "121122": {
+    "said_wrong": 17.0,
+    "right_lost": 18.987342,
+    "checked": 48.5,
+    "worth": 20.35
+   },
+   "121123": {
+    "said_wrong": 14.25,
+    "right_lost": 18.721461,
+    "checked": 45.25,
+    "worth": 19.3375
+   },
+   "121124": {
+    "said_wrong": 13.5,
+    "right_lost": 15.111111,
+    "checked": 59.5,
+    "worth": 19.075
+   },
+   "121125": {
+    "said_wrong": 18.25,
+    "right_lost": 22.272727,
+    "checked": 35.25,
+    "worth": 15.7125
+   },
+   "121126": {
+    "said_wrong": 13.75,
+    "right_lost": 18.43318,
+    "checked": 57.5,
+    "worth": 16.875
+   },
+   "121127": {
+    "said_wrong": 13.75,
+    "right_lost": 28.078818,
+    "checked": 55.5,
+    "worth": 9.925
+   },
+   "121128": {
+    "said_wrong": 19.0,
+    "right_lost": 12.875536,
+    "checked": 45.5,
+    "worth": 21.175
+   },
+   "121129": {
+    "said_wrong": 11.0,
+    "right_lost": 28.384279,
+    "checked": 58.0,
+    "worth": 16.8
+   },
+   "121130": {
+    "said_wrong": 17.0,
+    "right_lost": 18.584071,
+    "checked": 42.5,
+    "worth": 19.25
+   },
+   "121131": {
+    "said_wrong": 18.25,
+    "right_lost": 18.018018,
+    "checked": 43.75,
+    "worth": 16.6875
+   },
+   "121132": {
+    "said_wrong": 15.0,
+    "right_lost": 19.900498,
+    "checked": 38.0,
+    "worth": 16.675
+   },
+   "121133": {
+    "said_wrong": 14.5,
+    "right_lost": 13.963964,
+    "checked": 57.5,
+    "worth": 19.0
+   },
+   "121134": {
+    "said_wrong": 18.5,
+    "right_lost": 18.303571,
+    "checked": 36.0,
+    "worth": 18.475
+   },
+   "121135": {
+    "said_wrong": 16.5,
+    "right_lost": 23.333333,
+    "checked": 45.5,
+    "worth": 12.425
+   },
+   "121136": {
+    "said_wrong": 19.25,
+    "right_lost": 20.673077,
+    "checked": 46.5,
+    "worth": 11.4
+   },
+   "121137": {
+    "said_wrong": 14.0,
+    "right_lost": 25.925926,
+    "checked": 56.0,
+    "worth": 11.6
+   },
+   "121138": {
+    "said_wrong": 18.0,
+    "right_lost": 18.181818,
+    "checked": 44.0,
+    "worth": 17.4
+   },
+   "121139": {
+    "said_wrong": 18.25,
+    "right_lost": 20.675105,
+    "checked": 41.5,
+    "worth": 19.025
+   },
+   "121140": {
+    "said_wrong": 13.25,
+    "right_lost": 15.695067,
+    "checked": 60.25,
+    "worth": 18.8375
+   },
+   "121141": {
+    "said_wrong": 15.0,
+    "right_lost": 14.285714,
+    "checked": 49.75,
+    "worth": 25.1625
+   },
+   "121142": {
+    "said_wrong": 21.0,
+    "right_lost": 16.981132,
+    "checked": 38.0,
+    "worth": 14.8
+   },
+   "121143": {
+    "said_wrong": 15.25,
+    "right_lost": 21.461187,
+    "checked": 56.75,
+    "worth": 14.4875
+   },
+   "121144": {
+    "said_wrong": 19.25,
+    "right_lost": 15.789474,
+    "checked": 37.5,
+    "worth": 20.5
+   },
+   "121145": {
+    "said_wrong": 13.25,
+    "right_lost": 16.877637,
+    "checked": 46.25,
+    "worth": 25.1875
+   },
+   "121146": {
+    "said_wrong": 13.5,
+    "right_lost": 17.45283,
+    "checked": 53.5,
+    "worth": 17.475
+   },
+   "121147": {
+    "said_wrong": 14.5,
+    "right_lost": 23.611111,
+    "checked": 49.0,
+    "worth": 14.4
+   },
+   "121148": {
+    "said_wrong": 17.0,
+    "right_lost": 23.706897,
+    "checked": 34.75,
+    "worth": 19.7875
+   },
+   "121149": {
+    "said_wrong": 18.25,
+    "right_lost": 21.363636,
+    "checked": 33.0,
+    "worth": 18.175
+   },
+   "121150": {
+    "said_wrong": 13.25,
+    "right_lost": 22.374429,
+    "checked": 55.25,
+    "worth": 15.5875
+   },
+   "121151": {
+    "said_wrong": 15.25,
+    "right_lost": 18.26484,
+    "checked": 51.0,
+    "worth": 18.475
+   },
+   "121152": {
+    "said_wrong": 21.75,
+    "right_lost": 14.718615,
+    "checked": 33.0,
+    "worth": 20.05
+   },
+   "121153": {
+    "said_wrong": 18.25,
+    "right_lost": 21.363636,
+    "checked": 35.75,
+    "worth": 17.6375
+   },
+   "121154": {
+    "said_wrong": 13.5,
+    "right_lost": 15.88785,
+    "checked": 55.75,
+    "worth": 17.7625
+   },
+   "121155": {
+    "said_wrong": 14.5,
+    "right_lost": 19.534884,
+    "checked": 42.75,
+    "worth": 18.9625
+   },
+   "121156": {
+    "said_wrong": 16.75,
+    "right_lost": 21.596244,
+    "checked": 52.25,
+    "worth": 13.2875
+   },
+   "121157": {
+    "said_wrong": 15.0,
+    "right_lost": 21.860465,
+    "checked": 49.25,
+    "worth": 15.3625
+   },
+   "121158": {
+    "said_wrong": 14.75,
+    "right_lost": 22.272727,
+    "checked": 51.25,
+    "worth": 16.5625
+   },
+   "121159": {
+    "said_wrong": 15.25,
+    "right_lost": 21.719457,
+    "checked": 36.0,
+    "worth": 18.725
+   },
+   "121160": {
+    "said_wrong": 15.5,
+    "right_lost": 19.650655,
+    "checked": 59.0,
+    "worth": 15.775
+   },
+   "121161": {
+    "said_wrong": 15.5,
+    "right_lost": 22.374429,
+    "checked": 49.75,
+    "worth": 15.1625
+   },
+   "121162": {
+    "said_wrong": 14.0,
+    "right_lost": 16.363636,
+    "checked": 58.5,
+    "worth": 17.725
+   },
+   "121163": {
+    "said_wrong": 14.25,
+    "right_lost": 15.677966,
+    "checked": 57.5,
+    "worth": 21.125
+   },
+   "121164": {
+    "said_wrong": 17.5,
+    "right_lost": 12.0,
+    "checked": 38.75,
+    "worth": 22.6875
+   },
+   "121165": {
+    "said_wrong": 11.25,
+    "right_lost": 17.596567,
+    "checked": 64.25,
+    "worth": 18.8625
+   },
+   "121166": {
+    "said_wrong": 15.5,
+    "right_lost": 17.370892,
+    "checked": 44.75,
+    "worth": 18.7875
+   },
+   "121167": {
+    "said_wrong": 15.5,
+    "right_lost": 21.860465,
+    "checked": 51.25,
+    "worth": 14.0625
+   },
+   "121168": {
+    "said_wrong": 19.5,
+    "right_lost": 17.351598,
+    "checked": 29.0,
+    "worth": 19.025
+   },
+   "121169": {
+    "said_wrong": 10.75,
+    "right_lost": 17.488789,
+    "checked": 61.0,
+    "worth": 21.6
+   },
+   "121170": {
+    "said_wrong": 16.75,
+    "right_lost": 20.083682,
+    "checked": 43.5,
+    "worth": 19.6
+   },
+   "121171": {
+    "said_wrong": 16.75,
+    "right_lost": 20.779221,
+    "checked": 45.75,
+    "worth": 16.8875
+   },
+   "121172": {
+    "said_wrong": 14.25,
+    "right_lost": 15.486726,
+    "checked": 54.5,
+    "worth": 21.075
+   },
+   "121173": {
+    "said_wrong": 14.75,
+    "right_lost": 21.818182,
+    "checked": 41.75,
+    "worth": 18.2375
+   },
+   "121174": {
+    "said_wrong": 17.5,
+    "right_lost": 20.642202,
+    "checked": 45.5,
+    "worth": 15.3
+   },
+   "121175": {
+    "said_wrong": 13.25,
+    "right_lost": 29.353234,
+    "checked": 55.5,
+    "worth": 9.425
+   },
+   "121176": {
+    "said_wrong": 18.75,
+    "right_lost": 22.815534,
+    "checked": 38.25,
+    "worth": 12.5125
+   },
+   "121177": {
+    "said_wrong": 14.0,
+    "right_lost": 23.660714,
+    "checked": 45.0,
+    "worth": 17.0
+   },
+   "121178": {
+    "said_wrong": 18.0,
+    "right_lost": 25.0,
+    "checked": 43.25,
+    "worth": 12.0125
+   },
+   "121179": {
+    "said_wrong": 14.25,
+    "right_lost": 19.026549,
+    "checked": 57.25,
+    "worth": 18.0375
+   },
+   "121180": {
+    "said_wrong": 16.75,
+    "right_lost": 23.963134,
+    "checked": 43.25,
+    "worth": 14.2625
+   },
+   "121181": {
+    "said_wrong": 14.5,
+    "right_lost": 24.774775,
+    "checked": 37.5,
+    "worth": 18.5
+   },
+   "121182": {
+    "said_wrong": 11.5,
+    "right_lost": 19.213974,
+    "checked": 55.5,
+    "worth": 21.675
+   },
+   "121183": {
+    "said_wrong": 16.5,
+    "right_lost": 18.26484,
+    "checked": 48.0,
+    "worth": 16.425
+   },
+   "121184": {
+    "said_wrong": 13.75,
+    "right_lost": 15.695067,
+    "checked": 52.75,
+    "worth": 21.0875
+   },
+   "121185": {
+    "said_wrong": 13.25,
+    "right_lost": 18.834081,
+    "checked": 44.5,
+    "worth": 20.95
+   },
+   "121186": {
+    "said_wrong": 16.5,
+    "right_lost": 16.956522,
+    "checked": 40.75,
+    "worth": 21.3875
+   },
+   "121187": {
+    "said_wrong": 12.75,
+    "right_lost": 21.860465,
+    "checked": 54.25,
+    "worth": 16.8625
+   },
+   "121188": {
+    "said_wrong": 15.5,
+    "right_lost": 14.953271,
+    "checked": 46.75,
+    "worth": 19.1125
+   },
+   "121189": {
+    "said_wrong": 13.0,
+    "right_lost": 24.423963,
+    "checked": 54.5,
+    "worth": 15.45
+   },
+   "121190": {
+    "said_wrong": 19.25,
+    "right_lost": 13.888889,
+    "checked": 45.5,
+    "worth": 15.175
+   },
+   "121191": {
+    "said_wrong": 16.25,
+    "right_lost": 21.860465,
+    "checked": 43.75,
+    "worth": 15.5625
+   },
+   "121192": {
+    "said_wrong": 16.75,
+    "right_lost": 18.442623,
+    "checked": 42.5,
+    "worth": 22.625
+   },
+   "121193": {
+    "said_wrong": 14.0,
+    "right_lost": 17.326733,
+    "checked": 42.25,
+    "worth": 18.1625
+   },
+   "121194": {
+    "said_wrong": 14.0,
+    "right_lost": 21.256039,
+    "checked": 48.5,
+    "worth": 15.35
+   },
+   "121195": {
+    "said_wrong": 15.0,
+    "right_lost": 18.502203,
+    "checked": 42.0,
+    "worth": 20.575
+   },
+   "121196": {
+    "said_wrong": 15.5,
+    "right_lost": 21.363636,
+    "checked": 40.5,
+    "worth": 18.675
+   },
+   "121197": {
+    "said_wrong": 14.75,
+    "right_lost": 27.314815,
+    "checked": 50.0,
+    "worth": 13.25
+   },
+   "121198": {
+    "said_wrong": 15.5,
+    "right_lost": 23.115578,
+    "checked": 54.25,
+    "worth": 10.7375
+   },
+   "121199": {
+    "said_wrong": 18.5,
+    "right_lost": 21.495327,
+    "checked": 44.75,
+    "worth": 12.9125
+   }
+  },
+  "says": {
+   "121000": {
+    "said_wrong": 19.0,
+    "right_lost": 16.740088,
+    "checked": 32.25,
+    "worth": 20.6625
+   },
+   "121001": {
+    "said_wrong": 21.75,
+    "right_lost": 11.489362,
+    "checked": 40.0,
+    "worth": 19.75
+   },
+   "121002": {
+    "said_wrong": 18.5,
+    "right_lost": 17.040359,
+    "checked": 33.25,
+    "worth": 20.1375
+   },
+   "121003": {
+    "said_wrong": 18.75,
+    "right_lost": 28.019324,
+    "checked": 41.25,
+    "worth": 8.4375
+   },
+   "121004": {
+    "said_wrong": 15.75,
+    "right_lost": 20.47619,
+    "checked": 56.5,
+    "worth": 12.15
+   },
+   "121005": {
+    "said_wrong": 17.0,
+    "right_lost": 18.592965,
+    "checked": 41.75,
+    "worth": 14.2375
+   },
+   "121006": {
+    "said_wrong": 18.0,
+    "right_lost": 15.584416,
+    "checked": 45.5,
+    "worth": 18.8
+   },
+   "121007": {
+    "said_wrong": 16.25,
+    "right_lost": 19.248826,
+    "checked": 47.5,
+    "worth": 15.0
+   },
+   "121008": {
+    "said_wrong": 20.25,
+    "right_lost": 12.903226,
+    "checked": 34.5,
+    "worth": 19.7
+   },
+   "121009": {
+    "said_wrong": 21.5,
+    "right_lost": 19.911504,
+    "checked": 29.75,
+    "worth": 17.1625
+   },
+   "121010": {
+    "said_wrong": 18.0,
+    "right_lost": 15.0,
+    "checked": 47.25,
+    "worth": 16.7875
+   },
+   "121011": {
+    "said_wrong": 17.5,
+    "right_lost": 27.896996,
+    "checked": 36.0,
+    "worth": 15.6
+   },
+   "121012": {
+    "said_wrong": 17.75,
+    "right_lost": 17.619048,
+    "checked": 33.75,
+    "worth": 18.8125
+   },
+   "121013": {
+    "said_wrong": 16.75,
+    "right_lost": 19.196429,
+    "checked": 41.75,
+    "worth": 19.2375
+   },
+   "121014": {
+    "said_wrong": 17.25,
+    "right_lost": 17.621145,
+    "checked": 42.75,
+    "worth": 18.5875
+   },
+   "121015": {
+    "said_wrong": 19.5,
+    "right_lost": 14.159292,
+    "checked": 41.5,
+    "worth": 19.775
+   },
+   "121016": {
+    "said_wrong": 20.0,
+    "right_lost": 18.483412,
+    "checked": 29.0,
+    "worth": 16.775
+   },
+   "121017": {
+    "said_wrong": 20.25,
+    "right_lost": 18.75,
+    "checked": 34.0,
+    "worth": 17.025
+   },
+   "121018": {
+    "said_wrong": 18.25,
+    "right_lost": 18.502203,
+    "checked": 43.0,
+    "worth": 17.175
+   },
+   "121019": {
+    "said_wrong": 16.25,
+    "right_lost": 18.981481,
+    "checked": 47.25,
+    "worth": 17.1625
+   },
+   "121020": {
+    "said_wrong": 21.25,
+    "right_lost": 19.369369,
+    "checked": 28.75,
+    "worth": 17.5625
+   },
+   "121021": {
+    "said_wrong": 14.5,
+    "right_lost": 11.587983,
+    "checked": 45.5,
+    "worth": 26.3
+   },
+   "121022": {
+    "said_wrong": 21.75,
+    "right_lost": 15.311005,
+    "checked": 20.0,
+    "worth": 18.125
+   },
+   "121023": {
+    "said_wrong": 20.5,
+    "right_lost": 21.198157,
+    "checked": 32.25,
+    "worth": 15.1625
+   },
+   "121024": {
+    "said_wrong": 20.25,
+    "right_lost": 18.723404,
+    "checked": 36.0,
+    "worth": 18.1
+   },
+   "121025": {
+    "said_wrong": 14.75,
+    "right_lost": 30.092593,
+    "checked": 36.25,
+    "worth": 14.0625
+   },
+   "121026": {
+    "said_wrong": 18.25,
+    "right_lost": 19.0,
+    "checked": 47.5,
+    "worth": 12.125
+   },
+   "121027": {
+    "said_wrong": 18.0,
+    "right_lost": 12.844037,
+    "checked": 36.75,
+    "worth": 21.1125
+   },
+   "121028": {
+    "said_wrong": 18.25,
+    "right_lost": 17.12963,
+    "checked": 38.0,
+    "worth": 17.55
+   },
+   "121029": {
+    "said_wrong": 22.75,
+    "right_lost": 20.930233,
+    "checked": 34.75,
+    "worth": 12.2875
+   },
+   "121030": {
+    "said_wrong": 18.0,
+    "right_lost": 18.421053,
+    "checked": 33.5,
+    "worth": 20.6
+   },
+   "121031": {
+    "said_wrong": 17.25,
+    "right_lost": 16.901408,
+    "checked": 30.0,
+    "worth": 20.0
+   },
+   "121032": {
+    "said_wrong": 19.0,
+    "right_lost": 18.534483,
+    "checked": 35.25,
+    "worth": 19.0875
+   },
+   "121033": {
+    "said_wrong": 17.0,
+    "right_lost": 13.191489,
+    "checked": 48.5,
+    "worth": 22.1
+   },
+   "121034": {
+    "said_wrong": 21.0,
+    "right_lost": 15.837104,
+    "checked": 29.25,
+    "worth": 19.1125
+   },
+   "121035": {
+    "said_wrong": 17.5,
+    "right_lost": 17.180617,
+    "checked": 29.5,
+    "worth": 22.2
+   },
+   "121036": {
+    "said_wrong": 17.25,
+    "right_lost": 12.017167,
+    "checked": 36.5,
+    "worth": 25.525
+   },
+   "121037": {
+    "said_wrong": 18.5,
+    "right_lost": 15.416667,
+    "checked": 42.75,
+    "worth": 22.9625
+   },
+   "121038": {
+    "said_wrong": 18.0,
+    "right_lost": 12.765957,
+    "checked": 41.0,
+    "worth": 23.725
+   },
+   "121039": {
+    "said_wrong": 19.25,
+    "right_lost": 22.325581,
+    "checked": 33.25,
+    "worth": 14.8875
+   },
+   "121040": {
+    "said_wrong": 20.0,
+    "right_lost": 9.913793,
+    "checked": 42.5,
+    "worth": 21.875
+   },
+   "121041": {
+    "said_wrong": 18.0,
+    "right_lost": 25.118483,
+    "checked": 37.0,
+    "worth": 12.2
+   },
+   "121042": {
+    "said_wrong": 18.0,
+    "right_lost": 15.525114,
+    "checked": 45.0,
+    "worth": 17.75
+   },
+   "121043": {
+    "said_wrong": 22.0,
+    "right_lost": 16.363636,
+    "checked": 20.75,
+    "worth": 19.0125
+   },
+   "121044": {
+    "said_wrong": 21.75,
+    "right_lost": 18.38565,
+    "checked": 30.25,
+    "worth": 16.4625
+   },
+   "121045": {
+    "said_wrong": 21.0,
+    "right_lost": 15.254237,
+    "checked": 29.75,
+    "worth": 22.5375
+   },
+   "121046": {
+    "said_wrong": 15.0,
+    "right_lost": 17.699115,
+    "checked": 50.25,
+    "worth": 19.9625
+   },
+   "121047": {
+    "said_wrong": 15.0,
+    "right_lost": 18.552036,
+    "checked": 51.75,
+    "worth": 17.7375
+   },
+   "121048": {
+    "said_wrong": 16.75,
+    "right_lost": 20.089286,
+    "checked": 42.75,
+    "worth": 18.3375
+   },
+   "121049": {
+    "said_wrong": 18.0,
+    "right_lost": 18.38565,
+    "checked": 40.75,
+    "worth": 18.3875
+   },
+   "121050": {
+    "said_wrong": 20.25,
+    "right_lost": 23.762376,
+    "checked": 33.75,
+    "worth": 10.8125
+   },
+   "121051": {
+    "said_wrong": 17.75,
+    "right_lost": 16.528926,
+    "checked": 52.0,
+    "worth": 19.325
+   },
+   "121052": {
+    "said_wrong": 18.5,
+    "right_lost": 11.836735,
+    "checked": 45.0,
+    "worth": 24.5
+   },
+   "121053": {
+    "said_wrong": 21.5,
+    "right_lost": 21.428571,
+    "checked": 29.0,
+    "worth": 16.65
+   },
+   "121054": {
+    "said_wrong": 19.0,
+    "right_lost": 13.215859,
+    "checked": 42.5,
+    "worth": 22.0
+   },
+   "121055": {
+    "said_wrong": 18.25,
+    "right_lost": 15.418502,
+    "checked": 40.5,
+    "worth": 19.675
+   },
+   "121056": {
+    "said_wrong": 19.0,
+    "right_lost": 18.468468,
+    "checked": 43.5,
+    "worth": 15.975
+   },
+   "121057": {
+    "said_wrong": 18.25,
+    "right_lost": 15.0,
+    "checked": 42.5,
+    "worth": 19.75
+   },
+   "121058": {
+    "said_wrong": 18.75,
+    "right_lost": 16.513761,
+    "checked": 42.25,
+    "worth": 17.1625
+   },
+   "121059": {
+    "said_wrong": 17.75,
+    "right_lost": 20.0,
+    "checked": 41.75,
+    "worth": 15.7375
+   },
+   "121060": {
+    "said_wrong": 14.75,
+    "right_lost": 15.086207,
+    "checked": 53.5,
+    "worth": 21.1
+   },
+   "121061": {
+    "said_wrong": 16.25,
+    "right_lost": 17.333333,
+    "checked": 38.5,
+    "worth": 22.1
+   },
+   "121062": {
+    "said_wrong": 19.75,
+    "right_lost": 20.79646,
+    "checked": 30.5,
+    "worth": 18.425
+   },
+   "121063": {
+    "said_wrong": 19.75,
+    "right_lost": 23.72093,
+    "checked": 30.5,
+    "worth": 14.55
+   },
+   "121064": {
+    "said_wrong": 13.5,
+    "right_lost": 20.187793,
+    "checked": 54.5,
+    "worth": 16.575
+   },
+   "121065": {
+    "said_wrong": 19.5,
+    "right_lost": 13.761468,
+    "checked": 36.0,
+    "worth": 19.35
+   },
+   "121066": {
+    "said_wrong": 16.25,
+    "right_lost": 19.911504,
+    "checked": 48.75,
+    "worth": 18.1875
+   },
+   "121067": {
+    "said_wrong": 19.5,
+    "right_lost": 14.611872,
+    "checked": 36.75,
+    "worth": 19.2375
+   },
+   "121068": {
+    "said_wrong": 16.75,
+    "right_lost": 14.46281,
+    "checked": 48.5,
+    "worth": 23.975
+   },
+   "121069": {
+    "said_wrong": 16.0,
+    "right_lost": 17.703349,
+    "checked": 43.0,
+    "worth": 16.425
+   },
+   "121070": {
+    "said_wrong": 21.25,
+    "right_lost": 19.230769,
+    "checked": 28.5,
+    "worth": 14.35
+   },
+   "121071": {
+    "said_wrong": 16.75,
+    "right_lost": 21.860465,
+    "checked": 43.5,
+    "worth": 16.35
+   },
+   "121072": {
+    "said_wrong": 20.0,
+    "right_lost": 18.981481,
+    "checked": 33.5,
+    "worth": 16.1
+   },
+   "121073": {
+    "said_wrong": 20.25,
+    "right_lost": 19.724771,
+    "checked": 32.25,
+    "worth": 15.7875
+   },
+   "121074": {
+    "said_wrong": 15.75,
+    "right_lost": 19.907407,
+    "checked": 46.5,
+    "worth": 16.15
+   },
+   "121075": {
+    "said_wrong": 20.5,
+    "right_lost": 20.0,
+    "checked": 40.25,
+    "worth": 13.3375
+   },
+   "121076": {
+    "said_wrong": 15.5,
+    "right_lost": 22.274882,
+    "checked": 51.25,
+    "worth": 14.1875
+   },
+   "121077": {
+    "said_wrong": 14.5,
+    "right_lost": 16.289593,
+    "checked": 48.25,
+    "worth": 20.1375
+   },
+   "121078": {
+    "said_wrong": 13.5,
+    "right_lost": 17.410714,
+    "checked": 54.75,
+    "worth": 19.9125
+   },
+   "121079": {
+    "said_wrong": 16.75,
+    "right_lost": 11.864407,
+    "checked": 39.75,
+    "worth": 26.2875
+   },
+   "121080": {
+    "said_wrong": 15.25,
+    "right_lost": 18.695652,
+    "checked": 32.25,
+    "worth": 24.4125
+   },
+   "121081": {
+    "said_wrong": 19.25,
+    "right_lost": 13.19797,
+    "checked": 36.0,
+    "worth": 14.975
+   },
+   "121082": {
+    "said_wrong": 20.0,
+    "right_lost": 13.761468,
+    "checked": 40.0,
+    "worth": 17.875
+   },
+   "121083": {
+    "said_wrong": 19.25,
+    "right_lost": 14.090909,
+    "checked": 39.5,
+    "worth": 18.575
+   },
+   "121084": {
+    "said_wrong": 19.0,
+    "right_lost": 17.475728,
+    "checked": 29.75,
+    "worth": 16.9125
+   },
+   "121085": {
+    "said_wrong": 21.25,
+    "right_lost": 18.584071,
+    "checked": 36.25,
+    "worth": 15.5625
+   },
+   "121086": {
+    "said_wrong": 18.25,
+    "right_lost": 16.513761,
+    "checked": 40.5,
+    "worth": 18.925
+   },
+   "121087": {
+    "said_wrong": 15.5,
+    "right_lost": 17.857143,
+    "checked": 51.0,
+    "worth": 18.35
+   },
+   "121088": {
+    "said_wrong": 20.5,
+    "right_lost": 16.901408,
+    "checked": 37.5,
+    "worth": 14.875
+   },
+   "121089": {
+    "said_wrong": 17.0,
+    "right_lost": 12.77533,
+    "checked": 45.5,
+    "worth": 21.55
+   },
+   "121090": {
+    "said_wrong": 18.0,
+    "right_lost": 20.657277,
+    "checked": 34.25,
+    "worth": 16.9875
+   },
+   "121091": {
+    "said_wrong": 17.5,
+    "right_lost": 9.401709,
+    "checked": 33.25,
+    "worth": 27.3875
+   },
+   "121092": {
+    "said_wrong": 19.5,
+    "right_lost": 17.788462,
+    "checked": 36.0,
+    "worth": 15.225
+   },
+   "121093": {
+    "said_wrong": 19.25,
+    "right_lost": 18.75,
+    "checked": 34.5,
+    "worth": 18.575
+   },
+   "121094": {
+    "said_wrong": 17.5,
+    "right_lost": 17.982456,
+    "checked": 38.25,
+    "worth": 19.8875
+   },
+   "121095": {
+    "said_wrong": 15.75,
+    "right_lost": 14.932127,
+    "checked": 50.75,
+    "worth": 19.6375
+   },
+   "121096": {
+    "said_wrong": 21.0,
+    "right_lost": 12.184874,
+    "checked": 22.75,
+    "worth": 26.5875
+   },
+   "121097": {
+    "said_wrong": 16.75,
+    "right_lost": 22.421525,
+    "checked": 40.5,
+    "worth": 17.05
+   },
+   "121098": {
+    "said_wrong": 17.25,
+    "right_lost": 18.274112,
+    "checked": 48.5,
+    "worth": 11.6
+   },
+   "121099": {
+    "said_wrong": 13.5,
+    "right_lost": 22.807018,
+    "checked": 59.5,
+    "worth": 16.7
+   },
+   "121100": {
+    "said_wrong": 21.0,
+    "right_lost": 18.224299,
+    "checked": 32.25,
+    "worth": 15.2875
+   },
+   "121101": {
+    "said_wrong": 15.25,
+    "right_lost": 21.777778,
+    "checked": 50.25,
+    "worth": 16.9625
+   },
+   "121102": {
+    "said_wrong": 17.25,
+    "right_lost": 19.069767,
+    "checked": 38.25,
+    "worth": 17.8875
+   },
+   "121103": {
+    "said_wrong": 20.25,
+    "right_lost": 25.358852,
+    "checked": 34.75,
+    "worth": 10.0375
+   },
+   "121104": {
+    "said_wrong": 18.5,
+    "right_lost": 19.026549,
+    "checked": 39.5,
+    "worth": 17.2
+   },
+   "121105": {
+    "said_wrong": 18.75,
+    "right_lost": 17.241379,
+    "checked": 35.25,
+    "worth": 20.9625
+   },
+   "121106": {
+    "said_wrong": 17.0,
+    "right_lost": 20.276498,
+    "checked": 35.5,
+    "worth": 18.3
+   },
+   "121107": {
+    "said_wrong": 14.5,
+    "right_lost": 18.224299,
+    "checked": 58.25,
+    "worth": 15.7625
+   },
+   "121108": {
+    "said_wrong": 14.5,
+    "right_lost": 19.502075,
+    "checked": 46.0,
+    "worth": 23.85
+   },
+   "121109": {
+    "said_wrong": 19.0,
+    "right_lost": 16.740088,
+    "checked": 32.5,
+    "worth": 21.125
+   },
+   "121110": {
+    "said_wrong": 18.25,
+    "right_lost": 19.71831,
+    "checked": 45.0,
+    "worth": 14.5
+   },
+   "121111": {
+    "said_wrong": 17.5,
+    "right_lost": 24.186047,
+    "checked": 42.0,
+    "worth": 13.7
+   },
+   "121112": {
+    "said_wrong": 15.0,
+    "right_lost": 18.348624,
+    "checked": 46.0,
+    "worth": 18.1
+   },
+   "121113": {
+    "said_wrong": 15.5,
+    "right_lost": 20.434783,
+    "checked": 44.75,
+    "worth": 19.4125
+   },
+   "121114": {
+    "said_wrong": 23.5,
+    "right_lost": 16.521739,
+    "checked": 27.5,
+    "worth": 18.125
+   },
+   "121115": {
+    "said_wrong": 15.25,
+    "right_lost": 22.972973,
+    "checked": 48.75,
+    "worth": 16.3125
+   },
+   "121116": {
+    "said_wrong": 17.5,
+    "right_lost": 19.811321,
+    "checked": 45.0,
+    "worth": 13.875
+   },
+   "121117": {
+    "said_wrong": 20.0,
+    "right_lost": 17.256637,
+    "checked": 40.0,
+    "worth": 16.625
+   },
+   "121118": {
+    "said_wrong": 16.5,
+    "right_lost": 18.932039,
+    "checked": 38.75,
+    "worth": 16.5625
+   },
+   "121119": {
+    "said_wrong": 18.0,
+    "right_lost": 14.473684,
+    "checked": 40.5,
+    "worth": 20.55
+   },
+   "121120": {
+    "said_wrong": 17.75,
+    "right_lost": 17.19457,
+    "checked": 46.5,
+    "worth": 16.025
+   },
+   "121121": {
+    "said_wrong": 19.0,
+    "right_lost": 28.421053,
+    "checked": 34.75,
+    "worth": 6.2875
+   },
+   "121122": {
+    "said_wrong": 21.0,
+    "right_lost": 15.611814,
+    "checked": 34.25,
+    "worth": 21.8625
+   },
+   "121123": {
+    "said_wrong": 16.0,
+    "right_lost": 19.178082,
+    "checked": 40.25,
+    "worth": 18.9625
+   },
+   "121124": {
+    "said_wrong": 16.25,
+    "right_lost": 15.111111,
+    "checked": 48.0,
+    "worth": 20.05
+   },
+   "121125": {
+    "said_wrong": 18.75,
+    "right_lost": 21.818182,
+    "checked": 37.75,
+    "worth": 14.9625
+   },
+   "121126": {
+    "said_wrong": 15.75,
+    "right_lost": 18.894009,
+    "checked": 52.75,
+    "worth": 15.7125
+   },
+   "121127": {
+    "said_wrong": 18.25,
+    "right_lost": 25.123153,
+    "checked": 35.75,
+    "worth": 11.7625
+   },
+   "121128": {
+    "said_wrong": 21.75,
+    "right_lost": 12.875536,
+    "checked": 43.75,
+    "worth": 18.4375
+   },
+   "121129": {
+    "said_wrong": 15.5,
+    "right_lost": 24.454148,
+    "checked": 49.0,
+    "worth": 16.525
+   },
+   "121130": {
+    "said_wrong": 23.0,
+    "right_lost": 15.044248,
+    "checked": 25.5,
+    "worth": 19.425
+   },
+   "121131": {
+    "said_wrong": 20.0,
+    "right_lost": 16.216216,
+    "checked": 42.0,
+    "worth": 16.7
+   },
+   "121132": {
+    "said_wrong": 16.5,
+    "right_lost": 17.910448,
+    "checked": 30.0,
+    "worth": 18.5
+   },
+   "121133": {
+    "said_wrong": 17.5,
+    "right_lost": 14.414414,
+    "checked": 46.0,
+    "worth": 19.225
+   },
+   "121134": {
+    "said_wrong": 19.75,
+    "right_lost": 17.410714,
+    "checked": 32.75,
+    "worth": 18.7125
+   },
+   "121135": {
+    "said_wrong": 20.0,
+    "right_lost": 21.904762,
+    "checked": 39.0,
+    "worth": 11.65
+   },
+   "121136": {
+    "said_wrong": 21.25,
+    "right_lost": 17.788462,
+    "checked": 42.25,
+    "worth": 12.1625
+   },
+   "121137": {
+    "said_wrong": 19.0,
+    "right_lost": 18.981481,
+    "checked": 36.0,
+    "worth": 15.85
+   },
+   "121138": {
+    "said_wrong": 20.5,
+    "right_lost": 19.545455,
+    "checked": 37.25,
+    "worth": 15.2875
+   },
+   "121139": {
+    "said_wrong": 19.75,
+    "right_lost": 18.14346,
+    "checked": 42.75,
+    "worth": 18.5875
+   },
+   "121140": {
+    "said_wrong": 17.0,
+    "right_lost": 15.695067,
+    "checked": 47.75,
+    "worth": 18.2125
+   },
+   "121141": {
+    "said_wrong": 17.5,
+    "right_lost": 11.764706,
+    "checked": 42.5,
+    "worth": 26.125
+   },
+   "121142": {
+    "said_wrong": 23.25,
+    "right_lost": 14.622642,
+    "checked": 31.0,
+    "worth": 15.475
+   },
+   "121143": {
+    "said_wrong": 20.5,
+    "right_lost": 14.611872,
+    "checked": 38.75,
+    "worth": 18.0625
+   },
+   "121144": {
+    "said_wrong": 22.0,
+    "right_lost": 17.982456,
+    "checked": 29.75,
+    "worth": 18.1625
+   },
+   "121145": {
+    "said_wrong": 16.75,
+    "right_lost": 15.189873,
+    "checked": 36.75,
+    "worth": 25.1125
+   },
+   "121146": {
+    "said_wrong": 16.25,
+    "right_lost": 15.09434,
+    "checked": 45.0,
+    "worth": 18.25
+   },
+   "121147": {
+    "said_wrong": 16.5,
+    "right_lost": 26.388889,
+    "checked": 45.75,
+    "worth": 11.3875
+   },
+   "121148": {
+    "said_wrong": 20.0,
+    "right_lost": 22.413793,
+    "checked": 29.25,
+    "worth": 19.3625
+   },
+   "121149": {
+    "said_wrong": 19.25,
+    "right_lost": 19.090909,
+    "checked": 33.75,
+    "worth": 18.3125
+   },
+   "121150": {
+    "said_wrong": 15.75,
+    "right_lost": 18.721461,
+    "checked": 49.75,
+    "worth": 16.5375
+   },
+   "121151": {
+    "said_wrong": 17.0,
+    "right_lost": 17.808219,
+    "checked": 41.5,
+    "worth": 19.4
+   },
+   "121152": {
+    "said_wrong": 23.0,
+    "right_lost": 17.748918,
+    "checked": 28.5,
+    "worth": 17.85
+   },
+   "121153": {
+    "said_wrong": 21.25,
+    "right_lost": 14.545455,
+    "checked": 34.5,
+    "worth": 18.7
+   },
+   "121154": {
+    "said_wrong": 15.0,
+    "right_lost": 15.88785,
+    "checked": 52.0,
+    "worth": 17.575
+   },
+   "121155": {
+    "said_wrong": 17.0,
+    "right_lost": 13.953488,
+    "checked": 40.75,
+    "worth": 19.8875
+   },
+   "121156": {
+    "said_wrong": 18.25,
+    "right_lost": 18.309859,
+    "checked": 52.0,
+    "worth": 13.575
+   },
+   "121157": {
+    "said_wrong": 18.5,
+    "right_lost": 19.534884,
+    "checked": 46.25,
+    "worth": 13.9375
+   },
+   "121158": {
+    "said_wrong": 18.25,
+    "right_lost": 17.727273,
+    "checked": 37.75,
+    "worth": 18.8375
+   },
+   "121159": {
+    "said_wrong": 18.25,
+    "right_lost": 19.004525,
+    "checked": 31.75,
+    "worth": 19.1125
+   },
+   "121160": {
+    "said_wrong": 17.25,
+    "right_lost": 17.467249,
+    "checked": 56.25,
+    "worth": 16.0625
+   },
+   "121161": {
+    "said_wrong": 17.25,
+    "right_lost": 19.178082,
+    "checked": 44.75,
+    "worth": 16.0375
+   },
+   "121162": {
+    "said_wrong": 17.25,
+    "right_lost": 13.181818,
+    "checked": 48.75,
+    "worth": 18.3125
+   },
+   "121163": {
+    "said_wrong": 15.5,
+    "right_lost": 14.830508,
+    "checked": 53.25,
+    "worth": 21.8875
+   },
+   "121164": {
+    "said_wrong": 19.75,
+    "right_lost": 10.666667,
+    "checked": 32.5,
+    "worth": 23.0
+   },
+   "121165": {
+    "said_wrong": 17.25,
+    "right_lost": 18.025751,
+    "checked": 45.25,
+    "worth": 17.7125
+   },
+   "121166": {
+    "said_wrong": 16.5,
+    "right_lost": 16.431925,
+    "checked": 50.5,
+    "worth": 16.3
+   },
+   "121167": {
+    "said_wrong": 18.25,
+    "right_lost": 20.930233,
+    "checked": 47.25,
+    "worth": 12.7875
+   },
+   "121168": {
+    "said_wrong": 21.5,
+    "right_lost": 15.525114,
+    "checked": 31.5,
+    "worth": 17.15
+   },
+   "121169": {
+    "said_wrong": 12.25,
+    "right_lost": 16.143498,
+    "checked": 57.5,
+    "worth": 21.625
+   },
+   "121170": {
+    "said_wrong": 19.25,
+    "right_lost": 19.665272,
+    "checked": 32.5,
+    "worth": 20.25
+   },
+   "121171": {
+    "said_wrong": 19.75,
+    "right_lost": 17.748918,
+    "checked": 41.5,
+    "worth": 16.4
+   },
+   "121172": {
+    "said_wrong": 16.5,
+    "right_lost": 15.929204,
+    "checked": 48.75,
+    "worth": 20.1875
+   },
+   "121173": {
+    "said_wrong": 16.25,
+    "right_lost": 17.727273,
+    "checked": 42.25,
+    "worth": 18.7875
+   },
+   "121174": {
+    "said_wrong": 20.5,
+    "right_lost": 17.431193,
+    "checked": 33.25,
+    "worth": 17.5125
+   },
+   "121175": {
+    "said_wrong": 19.25,
+    "right_lost": 21.890547,
+    "checked": 39.25,
+    "worth": 11.4875
+   },
+   "121176": {
+    "said_wrong": 19.75,
+    "right_lost": 24.271845,
+    "checked": 30.25,
+    "worth": 12.4625
+   },
+   "121177": {
+    "said_wrong": 14.25,
+    "right_lost": 23.660714,
+    "checked": 46.5,
+    "worth": 16.525
+   },
+   "121178": {
+    "said_wrong": 20.75,
+    "right_lost": 22.222222,
+    "checked": 38.0,
+    "worth": 12.3
+   },
+   "121179": {
+    "said_wrong": 16.25,
+    "right_lost": 18.584071,
+    "checked": 49.0,
+    "worth": 18.525
+   },
+   "121180": {
+    "said_wrong": 20.25,
+    "right_lost": 17.511521,
+    "checked": 32.0,
+    "worth": 17.075
+   },
+   "121181": {
+    "said_wrong": 16.75,
+    "right_lost": 21.621622,
+    "checked": 34.75,
+    "worth": 18.5375
+   },
+   "121182": {
+    "said_wrong": 15.75,
+    "right_lost": 16.593886,
+    "checked": 41.25,
+    "worth": 22.1875
+   },
+   "121183": {
+    "said_wrong": 18.75,
+    "right_lost": 16.438356,
+    "checked": 46.25,
+    "worth": 15.6875
+   },
+   "121184": {
+    "said_wrong": 15.75,
+    "right_lost": 12.556054,
+    "checked": 46.25,
+    "worth": 22.3125
+   },
+   "121185": {
+    "said_wrong": 18.0,
+    "right_lost": 18.834081,
+    "checked": 35.5,
+    "worth": 19.175
+   },
+   "121186": {
+    "said_wrong": 19.5,
+    "right_lost": 16.086957,
+    "checked": 32.25,
+    "worth": 21.4125
+   },
+   "121187": {
+    "said_wrong": 17.0,
+    "right_lost": 20.465116,
+    "checked": 42.25,
+    "worth": 16.2875
+   },
+   "121188": {
+    "said_wrong": 18.0,
+    "right_lost": 14.953271,
+    "checked": 40.25,
+    "worth": 17.8375
+   },
+   "121189": {
+    "said_wrong": 16.25,
+    "right_lost": 23.041475,
+    "checked": 42.25,
+    "worth": 15.9125
+   },
+   "121190": {
+    "said_wrong": 22.75,
+    "right_lost": 16.666667,
+    "checked": 32.5,
+    "worth": 14.0
+   },
+   "121191": {
+    "said_wrong": 17.5,
+    "right_lost": 22.325581,
+    "checked": 44.25,
+    "worth": 14.1125
+   },
+   "121192": {
+    "said_wrong": 18.5,
+    "right_lost": 15.983607,
+    "checked": 39.75,
+    "worth": 23.1625
+   },
+   "121193": {
+    "said_wrong": 16.75,
+    "right_lost": 15.346535,
+    "checked": 38.25,
+    "worth": 17.5125
+   },
+   "121194": {
+    "said_wrong": 15.5,
+    "right_lost": 19.806763,
+    "checked": 46.25,
+    "worth": 15.0625
+   },
+   "121195": {
+    "said_wrong": 19.0,
+    "right_lost": 16.740088,
+    "checked": 35.25,
+    "worth": 18.4625
+   },
+   "121196": {
+    "said_wrong": 17.25,
+    "right_lost": 22.272727,
+    "checked": 37.0,
+    "worth": 17.325
+   },
+   "121197": {
+    "said_wrong": 20.75,
+    "right_lost": 23.611111,
+    "checked": 34.0,
+    "worth": 12.775
+   },
+   "121198": {
+    "said_wrong": 17.5,
+    "right_lost": 21.105528,
+    "checked": 47.75,
+    "worth": 10.5875
+   },
+   "121199": {
+    "said_wrong": 19.0,
+    "right_lost": 19.158879,
+    "checked": 44.5,
+    "worth": 14.075
+   }
+  },
+  "looks": {
+   "121000": {
+    "said_wrong": 12.75,
+    "right_lost": 11.453744,
+    "checked": 62.75,
+    "worth": 22.8375
+   },
+   "121001": {
+    "said_wrong": 17.0,
+    "right_lost": 11.914894,
+    "checked": 57.75,
+    "worth": 19.9625
+   },
+   "121002": {
+    "said_wrong": 13.5,
+    "right_lost": 15.246637,
+    "checked": 57.5,
+    "worth": 20.625
+   },
+   "121003": {
+    "said_wrong": 15.0,
+    "right_lost": 24.637681,
+    "checked": 57.5,
+    "worth": 10.125
+   },
+   "121004": {
+    "said_wrong": 14.0,
+    "right_lost": 19.047619,
+    "checked": 59.25,
+    "worth": 14.3625
+   },
+   "121005": {
+    "said_wrong": 14.75,
+    "right_lost": 16.080402,
+    "checked": 52.5,
+    "worth": 14.5
+   },
+   "121006": {
+    "said_wrong": 12.0,
+    "right_lost": 16.017316,
+    "checked": 66.0,
+    "worth": 18.975
+   },
+   "121007": {
+    "said_wrong": 11.75,
+    "right_lost": 14.084507,
+    "checked": 71.75,
+    "worth": 16.9875
+   },
+   "121008": {
+    "said_wrong": 16.5,
+    "right_lost": 11.520737,
+    "checked": 50.25,
+    "worth": 20.4625
+   },
+   "121009": {
+    "said_wrong": 18.25,
+    "right_lost": 19.469027,
+    "checked": 44.0,
+    "worth": 16.525
+   },
+   "121010": {
+    "said_wrong": 15.75,
+    "right_lost": 11.363636,
+    "checked": 57.5,
+    "worth": 18.375
+   },
+   "121011": {
+    "said_wrong": 13.25,
+    "right_lost": 20.171674,
+    "checked": 60.25,
+    "worth": 18.5875
+   },
+   "121012": {
+    "said_wrong": 15.25,
+    "right_lost": 16.666667,
+    "checked": 47.25,
+    "worth": 18.4125
+   },
+   "121013": {
+    "said_wrong": 12.25,
+    "right_lost": 16.517857,
+    "checked": 63.0,
+    "worth": 20.3
+   },
+   "121014": {
+    "said_wrong": 13.75,
+    "right_lost": 14.977974,
+    "checked": 62.25,
+    "worth": 17.6625
+   },
+   "121015": {
+    "said_wrong": 17.5,
+    "right_lost": 13.274336,
+    "checked": 52.0,
+    "worth": 18.95
+   },
+   "121016": {
+    "said_wrong": 16.0,
+    "right_lost": 17.061611,
+    "checked": 46.75,
+    "worth": 16.8625
+   },
+   "121017": {
+    "said_wrong": 17.0,
+    "right_lost": 19.196429,
+    "checked": 42.5,
+    "worth": 17.875
+   },
+   "121018": {
+    "said_wrong": 15.25,
+    "right_lost": 17.621145,
+    "checked": 55.5,
+    "worth": 17.3
+   },
+   "121019": {
+    "said_wrong": 15.25,
+    "right_lost": 15.740741,
+    "checked": 49.75,
+    "worth": 19.2875
+   },
+   "121020": {
+    "said_wrong": 15.75,
+    "right_lost": 19.81982,
+    "checked": 57.25,
+    "worth": 15.7875
+   },
+   "121021": {
+    "said_wrong": 13.0,
+    "right_lost": 12.017167,
+    "checked": 57.75,
+    "worth": 24.5875
+   },
+   "121022": {
+    "said_wrong": 15.5,
+    "right_lost": 18.181818,
+    "checked": 48.25,
+    "worth": 16.0125
+   },
+   "121023": {
+    "said_wrong": 17.0,
+    "right_lost": 16.589862,
+    "checked": 49.75,
+    "worth": 16.9125
+   },
+   "121024": {
+    "said_wrong": 14.75,
+    "right_lost": 16.170213,
+    "checked": 54.0,
+    "worth": 21.025
+   },
+   "121025": {
+    "said_wrong": 12.5,
+    "right_lost": 24.074074,
+    "checked": 42.5,
+    "worth": 18.5
+   },
+   "121026": {
+    "said_wrong": 13.5,
+    "right_lost": 15.0,
+    "checked": 64.75,
+    "worth": 14.7875
+   },
+   "121027": {
+    "said_wrong": 12.75,
+    "right_lost": 8.715596,
+    "checked": 66.0,
+    "worth": 21.35
+   },
+   "121028": {
+    "said_wrong": 15.75,
+    "right_lost": 12.5,
+    "checked": 51.25,
+    "worth": 19.0625
+   },
+   "121029": {
+    "said_wrong": 16.0,
+    "right_lost": 22.325581,
+    "checked": 56.75,
+    "worth": 12.8625
+   },
+   "121030": {
+    "said_wrong": 15.0,
+    "right_lost": 13.596491,
+    "checked": 52.5,
+    "worth": 21.75
+   },
+   "121031": {
+    "said_wrong": 15.75,
+    "right_lost": 14.553991,
+    "checked": 39.5,
+    "worth": 19.95
+   },
+   "121032": {
+    "said_wrong": 14.75,
+    "right_lost": 18.534483,
+    "checked": 59.5,
+    "worth": 17.45
+   },
+   "121033": {
+    "said_wrong": 12.75,
+    "right_lost": 14.042553,
+    "checked": 65.25,
+    "worth": 21.9625
+   },
+   "121034": {
+    "said_wrong": 16.5,
+    "right_lost": 15.837104,
+    "checked": 63.0,
+    "worth": 14.675
+   },
+   "121035": {
+    "said_wrong": 15.25,
+    "right_lost": 16.299559,
+    "checked": 47.25,
+    "worth": 20.6625
+   },
+   "121036": {
+    "said_wrong": 16.5,
+    "right_lost": 9.871245,
+    "checked": 43.0,
+    "worth": 26.175
+   },
+   "121037": {
+    "said_wrong": 14.75,
+    "right_lost": 13.75,
+    "checked": 57.75,
+    "worth": 23.5875
+   },
+   "121038": {
+    "said_wrong": 13.75,
+    "right_lost": 12.765957,
+    "checked": 58.5,
+    "worth": 24.35
+   },
+   "121039": {
+    "said_wrong": 16.5,
+    "right_lost": 20.0,
+    "checked": 49.25,
+    "worth": 15.7375
+   },
+   "121040": {
+    "said_wrong": 15.25,
+    "right_lost": 12.931034,
+    "checked": 58.0,
+    "worth": 20.55
+   },
+   "121041": {
+    "said_wrong": 16.0,
+    "right_lost": 23.696682,
+    "checked": 44.5,
+    "worth": 14.2
+   },
+   "121042": {
+    "said_wrong": 15.5,
+    "right_lost": 14.155251,
+    "checked": 58.0,
+    "worth": 17.675
+   },
+   "121043": {
+    "said_wrong": 17.0,
+    "right_lost": 11.363636,
+    "checked": 49.25,
+    "worth": 18.8625
+   },
+   "121044": {
+    "said_wrong": 13.75,
+    "right_lost": 20.627803,
+    "checked": 55.75,
+    "worth": 17.1375
+   },
+   "121045": {
+    "said_wrong": 16.0,
+    "right_lost": 12.288136,
+    "checked": 58.25,
+    "worth": 21.5125
+   },
+   "121046": {
+    "said_wrong": 12.25,
+    "right_lost": 16.371681,
+    "checked": 60.25,
+    "worth": 21.3375
+   },
+   "121047": {
+    "said_wrong": 12.25,
+    "right_lost": 16.742081,
+    "checked": 66.0,
+    "worth": 17.975
+   },
+   "121048": {
+    "said_wrong": 14.0,
+    "right_lost": 16.517857,
+    "checked": 52.0,
+    "worth": 20.325
+   },
+   "121049": {
+    "said_wrong": 14.0,
+    "right_lost": 14.798206,
+    "checked": 60.5,
+    "worth": 19.8
+   },
+   "121050": {
+    "said_wrong": 13.75,
+    "right_lost": 25.247525,
+    "checked": 52.5,
+    "worth": 11.375
+   },
+   "121051": {
+    "said_wrong": 12.25,
+    "right_lost": 12.809917,
+    "checked": 72.5,
+    "worth": 21.625
+   },
+   "121052": {
+    "said_wrong": 15.5,
+    "right_lost": 11.020408,
+    "checked": 59.25,
+    "worth": 24.4875
+   },
+   "121053": {
+    "said_wrong": 17.25,
+    "right_lost": 17.857143,
+    "checked": 49.25,
+    "worth": 18.4875
+   },
+   "121054": {
+    "said_wrong": 17.5,
+    "right_lost": 13.656388,
+    "checked": 44.0,
+    "worth": 22.9
+   },
+   "121055": {
+    "said_wrong": 15.5,
+    "right_lost": 13.215859,
+    "checked": 60.0,
+    "worth": 19.125
+   },
+   "121056": {
+    "said_wrong": 14.75,
+    "right_lost": 17.117117,
+    "checked": 57.75,
+    "worth": 17.3375
+   },
+   "121057": {
+    "said_wrong": 16.5,
+    "right_lost": 13.181818,
+    "checked": 57.75,
+    "worth": 19.2125
+   },
+   "121058": {
+    "said_wrong": 15.75,
+    "right_lost": 15.59633,
+    "checked": 49.25,
+    "worth": 19.9875
+   },
+   "121059": {
+    "said_wrong": 15.5,
+    "right_lost": 20.0,
+    "checked": 46.5,
+    "worth": 16.525
+   },
+   "121060": {
+    "said_wrong": 11.0,
+    "right_lost": 14.655172,
+    "checked": 62.75,
+    "worth": 23.3375
+   },
+   "121061": {
+    "said_wrong": 14.25,
+    "right_lost": 17.333333,
+    "checked": 50.5,
+    "worth": 20.8
+   },
+   "121062": {
+    "said_wrong": 13.75,
+    "right_lost": 17.256637,
+    "checked": 54.25,
+    "worth": 20.3625
+   },
+   "121063": {
+    "said_wrong": 17.25,
+    "right_lost": 18.604651,
+    "checked": 50.5,
+    "worth": 15.55
+   },
+   "121064": {
+    "said_wrong": 11.75,
+    "right_lost": 16.901408,
+    "checked": 59.75,
+    "worth": 18.6625
+   },
+   "121065": {
+    "said_wrong": 15.0,
+    "right_lost": 11.926606,
+    "checked": 49.0,
+    "worth": 22.4
+   },
+   "121066": {
+    "said_wrong": 13.0,
+    "right_lost": 16.814159,
+    "checked": 64.25,
+    "worth": 19.1125
+   },
+   "121067": {
+    "said_wrong": 14.0,
+    "right_lost": 18.26484,
+    "checked": 54.25,
+    "worth": 18.3625
+   },
+   "121068": {
+    "said_wrong": 12.5,
+    "right_lost": 12.396694,
+    "checked": 65.0,
+    "worth": 26.0
+   },
+   "121069": {
+    "said_wrong": 12.75,
+    "right_lost": 19.138756,
+    "checked": 54.25,
+    "worth": 16.1125
+   },
+   "121070": {
+    "said_wrong": 15.5,
+    "right_lost": 19.230769,
+    "checked": 45.5,
+    "worth": 15.925
+   },
+   "121071": {
+    "said_wrong": 15.0,
+    "right_lost": 21.395349,
+    "checked": 50.75,
+    "worth": 16.5125
+   },
+   "121072": {
+    "said_wrong": 13.75,
+    "right_lost": 15.740741,
+    "checked": 56.0,
+    "worth": 18.85
+   },
+   "121073": {
+    "said_wrong": 18.25,
+    "right_lost": 18.348624,
+    "checked": 40.75,
+    "worth": 16.8875
+   },
+   "121074": {
+    "said_wrong": 12.0,
+    "right_lost": 20.833333,
+    "checked": 60.25,
+    "worth": 16.4625
+   },
+   "121075": {
+    "said_wrong": 18.0,
+    "right_lost": 17.209302,
+    "checked": 52.25,
+    "worth": 14.4125
+   },
+   "121076": {
+    "said_wrong": 13.75,
+    "right_lost": 19.905213,
+    "checked": 60.25,
+    "worth": 15.4625
+   },
+   "121077": {
+    "said_wrong": 12.25,
+    "right_lost": 14.479638,
+    "checked": 62.75,
+    "worth": 19.8375
+   },
+   "121078": {
+    "said_wrong": 12.75,
+    "right_lost": 17.857143,
+    "checked": 59.0,
+    "worth": 19.4
+   },
+   "121079": {
+    "said_wrong": 14.75,
+    "right_lost": 8.474576,
+    "checked": 51.25,
+    "worth": 27.4375
+   },
+   "121080": {
+    "said_wrong": 11.0,
+    "right_lost": 15.652174,
+    "checked": 61.5,
+    "worth": 23.775
+   },
+   "121081": {
+    "said_wrong": 15.0,
+    "right_lost": 12.690355,
+    "checked": 53.75,
+    "worth": 14.9375
+   },
+   "121082": {
+    "said_wrong": 17.75,
+    "right_lost": 14.220183,
+    "checked": 47.0,
+    "worth": 18.2
+   },
+   "121083": {
+    "said_wrong": 15.75,
+    "right_lost": 15.909091,
+    "checked": 57.25,
+    "worth": 17.4125
+   },
+   "121084": {
+    "said_wrong": 14.5,
+    "right_lost": 17.475728,
+    "checked": 44.5,
+    "worth": 16.325
+   },
+   "121085": {
+    "said_wrong": 19.5,
+    "right_lost": 19.026549,
+    "checked": 44.25,
+    "worth": 15.9875
+   },
+   "121086": {
+    "said_wrong": 16.25,
+    "right_lost": 15.59633,
+    "checked": 48.0,
+    "worth": 20.05
+   },
+   "121087": {
+    "said_wrong": 12.0,
+    "right_lost": 15.625,
+    "checked": 63.75,
+    "worth": 20.3125
+   },
+   "121088": {
+    "said_wrong": 17.75,
+    "right_lost": 12.676056,
+    "checked": 53.0,
+    "worth": 16.175
+   },
+   "121089": {
+    "said_wrong": 14.0,
+    "right_lost": 13.656388,
+    "checked": 56.5,
+    "worth": 21.15
+   },
+   "121090": {
+    "said_wrong": 13.75,
+    "right_lost": 19.248826,
+    "checked": 51.0,
+    "worth": 17.6
+   },
+   "121091": {
+    "said_wrong": 14.0,
+    "right_lost": 7.692308,
+    "checked": 47.25,
+    "worth": 28.1625
+   },
+   "121092": {
+    "said_wrong": 14.5,
+    "right_lost": 16.826923,
+    "checked": 52.25,
+    "worth": 17.4125
+   },
+   "121093": {
+    "said_wrong": 15.75,
+    "right_lost": 20.535714,
+    "checked": 47.0,
+    "worth": 18.075
+   },
+   "121094": {
+    "said_wrong": 13.5,
+    "right_lost": 17.54386,
+    "checked": 56.25,
+    "worth": 19.6875
+   },
+   "121095": {
+    "said_wrong": 11.75,
+    "right_lost": 13.574661,
+    "checked": 64.5,
+    "worth": 21.325
+   },
+   "121096": {
+    "said_wrong": 17.25,
+    "right_lost": 12.184874,
+    "checked": 37.0,
+    "worth": 26.95
+   },
+   "121097": {
+    "said_wrong": 13.5,
+    "right_lost": 21.076233,
+    "checked": 57.25,
+    "worth": 17.1625
+   },
+   "121098": {
+    "said_wrong": 16.0,
+    "right_lost": 21.319797,
+    "checked": 56.5,
+    "worth": 9.9
+   },
+   "121099": {
+    "said_wrong": 11.75,
+    "right_lost": 17.982456,
+    "checked": 69.5,
+    "worth": 19.2
+   },
+   "121100": {
+    "said_wrong": 17.0,
+    "right_lost": 13.551402,
+    "checked": 48.0,
+    "worth": 17.925
+   },
+   "121101": {
+    "said_wrong": 14.25,
+    "right_lost": 21.333333,
+    "checked": 58.0,
+    "worth": 16.55
+   },
+   "121102": {
+    "said_wrong": 14.5,
+    "right_lost": 15.813953,
+    "checked": 47.25,
+    "worth": 20.6625
+   },
+   "121103": {
+    "said_wrong": 18.25,
+    "right_lost": 25.358852,
+    "checked": 46.0,
+    "worth": 9.85
+   },
+   "121104": {
+    "said_wrong": 13.75,
+    "right_lost": 22.123894,
+    "checked": 56.25,
+    "worth": 16.6875
+   },
+   "121105": {
+    "said_wrong": 15.25,
+    "right_lost": 16.37931,
+    "checked": 63.0,
+    "worth": 18.175
+   },
+   "121106": {
+    "said_wrong": 13.5,
+    "right_lost": 19.815668,
+    "checked": 52.75,
+    "worth": 17.9625
+   },
+   "121107": {
+    "said_wrong": 12.25,
+    "right_lost": 14.953271,
+    "checked": 70.25,
+    "worth": 17.0875
+   },
+   "121108": {
+    "said_wrong": 13.5,
+    "right_lost": 15.352697,
+    "checked": 57.0,
+    "worth": 24.825
+   },
+   "121109": {
+    "said_wrong": 11.25,
+    "right_lost": 12.77533,
+    "checked": 70.0,
+    "worth": 22.625
+   },
+   "121110": {
+    "said_wrong": 15.5,
+    "right_lost": 19.248826,
+    "checked": 56.0,
+    "worth": 14.35
+   },
+   "121111": {
+    "said_wrong": 13.5,
+    "right_lost": 20.0,
+    "checked": 58.0,
+    "worth": 16.425
+   },
+   "121112": {
+    "said_wrong": 11.5,
+    "right_lost": 19.724771,
+    "checked": 69.25,
+    "worth": 14.4875
+   },
+   "121113": {
+    "said_wrong": 11.75,
+    "right_lost": 18.695652,
+    "checked": 62.0,
+    "worth": 19.7
+   },
+   "121114": {
+    "said_wrong": 20.25,
+    "right_lost": 17.826087,
+    "checked": 37.25,
+    "worth": 18.5375
+   },
+   "121115": {
+    "said_wrong": 12.5,
+    "right_lost": 18.918919,
+    "checked": 64.0,
+    "worth": 17.15
+   },
+   "121116": {
+    "said_wrong": 12.75,
+    "right_lost": 16.037736,
+    "checked": 64.25,
+    "worth": 16.2375
+   },
+   "121117": {
+    "said_wrong": 15.75,
+    "right_lost": 15.929204,
+    "checked": 53.5,
+    "worth": 18.975
+   },
+   "121118": {
+    "said_wrong": 13.75,
+    "right_lost": 21.359223,
+    "checked": 53.25,
+    "worth": 14.6375
+   },
+   "121119": {
+    "said_wrong": 13.25,
+    "right_lost": 11.842105,
+    "checked": 58.0,
+    "worth": 22.8
+   },
+   "121120": {
+    "said_wrong": 17.0,
+    "right_lost": 16.742081,
+    "checked": 51.25,
+    "worth": 15.8125
+   },
+   "121121": {
+    "said_wrong": 15.25,
+    "right_lost": 25.789474,
+    "checked": 49.25,
+    "worth": 8.1125
+   },
+   "121122": {
+    "said_wrong": 17.75,
+    "right_lost": 15.189873,
+    "checked": 50.75,
+    "worth": 21.2625
+   },
+   "121123": {
+    "said_wrong": 13.25,
+    "right_lost": 14.155251,
+    "checked": 56.0,
+    "worth": 20.725
+   },
+   "121124": {
+    "said_wrong": 13.5,
+    "right_lost": 14.222222,
+    "checked": 60.25,
+    "worth": 20.0875
+   },
+   "121125": {
+    "said_wrong": 17.75,
+    "right_lost": 18.636364,
+    "checked": 39.25,
+    "worth": 16.8625
+   },
+   "121126": {
+    "said_wrong": 14.0,
+    "right_lost": 17.050691,
+    "checked": 60.75,
+    "worth": 16.7625
+   },
+   "121127": {
+    "said_wrong": 11.0,
+    "right_lost": 25.123153,
+    "checked": 64.0,
+    "worth": 12.775
+   },
+   "121128": {
+    "said_wrong": 17.5,
+    "right_lost": 12.017167,
+    "checked": 57.0,
+    "worth": 20.2
+   },
+   "121129": {
+    "said_wrong": 11.5,
+    "right_lost": 17.467249,
+    "checked": 62.75,
+    "worth": 21.4625
+   },
+   "121130": {
+    "said_wrong": 12.5,
+    "right_lost": 13.274336,
+    "checked": 69.0,
+    "worth": 21.4
+   },
+   "121131": {
+    "said_wrong": 17.25,
+    "right_lost": 13.963964,
+    "checked": 51.5,
+    "worth": 18.025
+   },
+   "121132": {
+    "said_wrong": 15.25,
+    "right_lost": 15.920398,
+    "checked": 42.75,
+    "worth": 16.9625
+   },
+   "121133": {
+    "said_wrong": 13.75,
+    "right_lost": 12.612613,
+    "checked": 63.0,
+    "worth": 19.175
+   },
+   "121134": {
+    "said_wrong": 16.75,
+    "right_lost": 15.625,
+    "checked": 43.25,
+    "worth": 20.8875
+   },
+   "121135": {
+    "said_wrong": 16.25,
+    "right_lost": 20.0,
+    "checked": 51.75,
+    "worth": 12.8625
+   },
+   "121136": {
+    "said_wrong": 17.25,
+    "right_lost": 18.75,
+    "checked": 58.25,
+    "worth": 11.6375
+   },
+   "121137": {
+    "said_wrong": 15.0,
+    "right_lost": 21.759259,
+    "checked": 55.75,
+    "worth": 13.2625
+   },
+   "121138": {
+    "said_wrong": 17.5,
+    "right_lost": 18.181818,
+    "checked": 49.75,
+    "worth": 16.4125
+   },
+   "121139": {
+    "said_wrong": 15.75,
+    "right_lost": 16.033755,
+    "checked": 58.75,
+    "worth": 19.3125
+   },
+   "121140": {
+    "said_wrong": 11.0,
+    "right_lost": 13.004484,
+    "checked": 70.5,
+    "worth": 20.8
+   },
+   "121141": {
+    "said_wrong": 12.25,
+    "right_lost": 12.605042,
+    "checked": 62.0,
+    "worth": 25.95
+   },
+   "121142": {
+    "said_wrong": 18.25,
+    "right_lost": 14.622642,
+    "checked": 53.0,
+    "worth": 14.675
+   },
+   "121143": {
+    "said_wrong": 14.0,
+    "right_lost": 15.525114,
+    "checked": 67.0,
+    "worth": 16.825
+   },
+   "121144": {
+    "said_wrong": 15.0,
+    "right_lost": 17.54386,
+    "checked": 59.75,
+    "worth": 17.7875
+   },
+   "121145": {
+    "said_wrong": 15.0,
+    "right_lost": 13.080169,
+    "checked": 49.25,
+    "worth": 24.4875
+   },
+   "121146": {
+    "said_wrong": 12.5,
+    "right_lost": 16.981132,
+    "checked": 58.25,
+    "worth": 17.3875
+   },
+   "121147": {
+    "said_wrong": 14.0,
+    "right_lost": 20.37037,
+    "checked": 55.25,
+    "worth": 15.5875
+   },
+   "121148": {
+    "said_wrong": 14.5,
+    "right_lost": 18.965517,
+    "checked": 56.0,
+    "worth": 19.475
+   },
+   "121149": {
+    "said_wrong": 16.0,
+    "right_lost": 18.636364,
+    "checked": 41.0,
+    "worth": 20.475
+   },
+   "121150": {
+    "said_wrong": 13.0,
+    "right_lost": 16.438356,
+    "checked": 62.5,
+    "worth": 17.0
+   },
+   "121151": {
+    "said_wrong": 14.75,
+    "right_lost": 13.69863,
+    "checked": 53.0,
+    "worth": 20.425
+   },
+   "121152": {
+    "said_wrong": 18.75,
+    "right_lost": 13.852814,
+    "checked": 50.75,
+    "worth": 19.1375
+   },
+   "121153": {
+    "said_wrong": 16.25,
+    "right_lost": 15.0,
+    "checked": 48.0,
+    "worth": 20.3
+   },
+   "121154": {
+    "said_wrong": 13.25,
+    "right_lost": 14.018692,
+    "checked": 59.5,
+    "worth": 18.45
+   },
+   "121155": {
+    "said_wrong": 14.5,
+    "right_lost": 14.418605,
+    "checked": 56.5,
+    "worth": 18.275
+   },
+   "121156": {
+    "said_wrong": 16.25,
+    "right_lost": 15.492958,
+    "checked": 63.25,
+    "worth": 14.8875
+   },
+   "121157": {
+    "said_wrong": 12.25,
+    "right_lost": 19.534884,
+    "checked": 65.25,
+    "worth": 15.3375
+   },
+   "121158": {
+    "said_wrong": 14.5,
+    "right_lost": 16.818182,
+    "checked": 55.75,
+    "worth": 18.6375
+   },
+   "121159": {
+    "said_wrong": 15.0,
+    "right_lost": 17.647059,
+    "checked": 42.75,
+    "worth": 19.8375
+   },
+   "121160": {
+    "said_wrong": 14.5,
+    "right_lost": 16.593886,
+    "checked": 64.5,
+    "worth": 17.7
+   },
+   "121161": {
+    "said_wrong": 13.25,
+    "right_lost": 13.242009,
+    "checked": 59.75,
+    "worth": 19.6625
+   },
+   "121162": {
+    "said_wrong": 13.0,
+    "right_lost": 15.0,
+    "checked": 63.75,
+    "worth": 18.0625
+   },
+   "121163": {
+    "said_wrong": 13.0,
+    "right_lost": 14.40678,
+    "checked": 65.75,
+    "worth": 21.2625
+   },
+   "121164": {
+    "said_wrong": 17.25,
+    "right_lost": 10.222222,
+    "checked": 44.25,
+    "worth": 22.7375
+   },
+   "121165": {
+    "said_wrong": 11.25,
+    "right_lost": 16.309013,
+    "checked": 67.25,
+    "worth": 19.0375
+   },
+   "121166": {
+    "said_wrong": 14.5,
+    "right_lost": 12.676056,
+    "checked": 59.75,
+    "worth": 18.2875
+   },
+   "121167": {
+    "said_wrong": 14.25,
+    "right_lost": 16.744186,
+    "checked": 62.75,
+    "worth": 15.2125
+   },
+   "121168": {
+    "said_wrong": 20.0,
+    "right_lost": 12.785388,
+    "checked": 41.5,
+    "worth": 18.525
+   },
+   "121169": {
+    "said_wrong": 11.0,
+    "right_lost": 16.143498,
+    "checked": 64.75,
+    "worth": 20.9125
+   },
+   "121170": {
+    "said_wrong": 16.25,
+    "right_lost": 15.899582,
+    "checked": 51.0,
+    "worth": 20.35
+   },
+   "121171": {
+    "said_wrong": 15.75,
+    "right_lost": 17.748918,
+    "checked": 55.5,
+    "worth": 17.175
+   },
+   "121172": {
+    "said_wrong": 13.75,
+    "right_lost": 15.486726,
+    "checked": 62.0,
+    "worth": 19.575
+   },
+   "121173": {
+    "said_wrong": 15.25,
+    "right_lost": 17.727273,
+    "checked": 50.0,
+    "worth": 17.875
+   },
+   "121174": {
+    "said_wrong": 16.75,
+    "right_lost": 17.431193,
+    "checked": 49.25,
+    "worth": 17.4875
+   },
+   "121175": {
+    "said_wrong": 15.5,
+    "right_lost": 20.895522,
+    "checked": 54.5,
+    "worth": 12.075
+   },
+   "121176": {
+    "said_wrong": 17.5,
+    "right_lost": 18.932039,
+    "checked": 50.0,
+    "worth": 12.625
+   },
+   "121177": {
+    "said_wrong": 13.0,
+    "right_lost": 21.875,
+    "checked": 52.0,
+    "worth": 17.45
+   },
+   "121178": {
+    "said_wrong": 17.75,
+    "right_lost": 20.37037,
+    "checked": 47.25,
+    "worth": 14.1625
+   },
+   "121179": {
+    "said_wrong": 15.0,
+    "right_lost": 15.044248,
+    "checked": 58.0,
+    "worth": 19.05
+   },
+   "121180": {
+    "said_wrong": 15.0,
+    "right_lost": 17.97235,
+    "checked": 56.25,
+    "worth": 16.4375
+   },
+   "121181": {
+    "said_wrong": 12.75,
+    "right_lost": 23.423423,
+    "checked": 53.5,
+    "worth": 16.475
+   },
+   "121182": {
+    "said_wrong": 11.0,
+    "right_lost": 15.283843,
+    "checked": 62.25,
+    "worth": 22.9125
+   },
+   "121183": {
+    "said_wrong": 15.0,
+    "right_lost": 12.785388,
+    "checked": 61.0,
+    "worth": 17.85
+   },
+   "121184": {
+    "said_wrong": 13.25,
+    "right_lost": 11.210762,
+    "checked": 60.0,
+    "worth": 22.5
+   },
+   "121185": {
+    "said_wrong": 11.75,
+    "right_lost": 14.798206,
+    "checked": 57.75,
+    "worth": 22.0875
+   },
+   "121186": {
+    "said_wrong": 16.25,
+    "right_lost": 14.347826,
+    "checked": 46.25,
+    "worth": 21.5625
+   },
+   "121187": {
+    "said_wrong": 12.0,
+    "right_lost": 16.744186,
+    "checked": 63.75,
+    "worth": 17.8125
+   },
+   "121188": {
+    "said_wrong": 15.75,
+    "right_lost": 14.953271,
+    "checked": 48.75,
+    "worth": 18.6875
+   },
+   "121189": {
+    "said_wrong": 13.25,
+    "right_lost": 21.658986,
+    "checked": 60.5,
+    "worth": 15.425
+   },
+   "121190": {
+    "said_wrong": 19.0,
+    "right_lost": 14.814815,
+    "checked": 50.5,
+    "worth": 13.8
+   },
+   "121191": {
+    "said_wrong": 15.25,
+    "right_lost": 21.395349,
+    "checked": 55.75,
+    "worth": 13.8875
+   },
+   "121192": {
+    "said_wrong": 15.5,
+    "right_lost": 13.52459,
+    "checked": 52.25,
+    "worth": 24.9125
+   },
+   "121193": {
+    "said_wrong": 14.0,
+    "right_lost": 15.841584,
+    "checked": 51.25,
+    "worth": 16.8125
+   },
+   "121194": {
+    "said_wrong": 13.5,
+    "right_lost": 14.009662,
+    "checked": 61.0,
+    "worth": 16.85
+   },
+   "121195": {
+    "said_wrong": 13.5,
+    "right_lost": 15.859031,
+    "checked": 50.0,
+    "worth": 21.875
+   },
+   "121196": {
+    "said_wrong": 16.25,
+    "right_lost": 16.363636,
+    "checked": 46.0,
+    "worth": 19.6
+   },
+   "121197": {
+    "said_wrong": 17.0,
+    "right_lost": 16.666667,
+    "checked": 52.25,
+    "worth": 15.6625
+   },
+   "121198": {
+    "said_wrong": 15.25,
+    "right_lost": 16.080402,
+    "checked": 59.0,
+    "worth": 12.775
+   },
+   "121199": {
+    "said_wrong": 16.75,
+    "right_lost": 18.691589,
+    "checked": 54.25,
+    "worth": 13.8625
+   }
+  },
+  "both": {
+   "121000": {
+    "said_wrong": 15.25,
+    "right_lost": 9.69163,
+    "checked": 57.5,
+    "worth": 23.0
+   },
+   "121001": {
+    "said_wrong": 20.0,
+    "right_lost": 8.510638,
+    "checked": 49.75,
+    "worth": 20.6625
+   },
+   "121002": {
+    "said_wrong": 17.25,
+    "right_lost": 11.659193,
+    "checked": 49.75,
+    "worth": 20.1625
+   },
+   "121003": {
+    "said_wrong": 17.0,
+    "right_lost": 22.705314,
+    "checked": 55.0,
+    "worth": 9.625
+   },
+   "121004": {
+    "said_wrong": 14.5,
+    "right_lost": 19.047619,
+    "checked": 61.25,
+    "worth": 12.8125
+   },
+   "121005": {
+    "said_wrong": 16.0,
+    "right_lost": 16.080402,
+    "checked": 48.5,
+    "worth": 14.475
+   },
+   "121006": {
+    "said_wrong": 17.75,
+    "right_lost": 13.419913,
+    "checked": 51.5,
+    "worth": 18.775
+   },
+   "121007": {
+    "said_wrong": 13.75,
+    "right_lost": 11.267606,
+    "checked": 72.0,
+    "worth": 16.45
+   },
+   "121008": {
+    "said_wrong": 19.0,
+    "right_lost": 10.599078,
+    "checked": 41.25,
+    "worth": 21.1875
+   },
+   "121009": {
+    "said_wrong": 21.0,
+    "right_lost": 19.469027,
+    "checked": 40.5,
+    "worth": 14.55
+   },
+   "121010": {
+    "said_wrong": 17.0,
+    "right_lost": 10.454545,
+    "checked": 55.5,
+    "worth": 18.05
+   },
+   "121011": {
+    "said_wrong": 17.0,
+    "right_lost": 17.596567,
+    "checked": 48.25,
+    "worth": 19.0125
+   },
+   "121012": {
+    "said_wrong": 15.5,
+    "right_lost": 13.333333,
+    "checked": 45.5,
+    "worth": 20.175
+   },
+   "121013": {
+    "said_wrong": 16.5,
+    "right_lost": 15.625,
+    "checked": 48.0,
+    "worth": 20.175
+   },
+   "121014": {
+    "said_wrong": 16.25,
+    "right_lost": 14.096916,
+    "checked": 54.0,
+    "worth": 18.15
+   },
+   "121015": {
+    "said_wrong": 18.75,
+    "right_lost": 13.716814,
+    "checked": 47.75,
+    "worth": 18.8375
+   },
+   "121016": {
+    "said_wrong": 18.25,
+    "right_lost": 14.691943,
+    "checked": 40.5,
+    "worth": 17.3
+   },
+   "121017": {
+    "said_wrong": 19.25,
+    "right_lost": 16.964286,
+    "checked": 41.0,
+    "worth": 17.35
+   },
+   "121018": {
+    "said_wrong": 16.5,
+    "right_lost": 17.180617,
+    "checked": 52.25,
+    "worth": 17.2875
+   },
+   "121019": {
+    "said_wrong": 15.25,
+    "right_lost": 14.814815,
+    "checked": 53.5,
+    "worth": 18.85
+   },
+   "121020": {
+    "said_wrong": 18.75,
+    "right_lost": 16.216216,
+    "checked": 49.5,
+    "worth": 16.7
+   },
+   "121021": {
+    "said_wrong": 15.5,
+    "right_lost": 11.158798,
+    "checked": 48.25,
+    "worth": 25.0125
+   },
+   "121022": {
+    "said_wrong": 18.25,
+    "right_lost": 14.354067,
+    "checked": 43.5,
+    "worth": 16.225
+   },
+   "121023": {
+    "said_wrong": 17.75,
+    "right_lost": 17.050691,
+    "checked": 48.25,
+    "worth": 16.8875
+   },
+   "121024": {
+    "said_wrong": 16.5,
+    "right_lost": 13.617021,
+    "checked": 50.75,
+    "worth": 21.7625
+   },
+   "121025": {
+    "said_wrong": 13.5,
+    "right_lost": 23.148148,
+    "checked": 47.25,
+    "worth": 16.9125
+   },
+   "121026": {
+    "said_wrong": 17.25,
+    "right_lost": 13.5,
+    "checked": 57.0,
+    "worth": 13.2
+   },
+   "121027": {
+    "said_wrong": 18.5,
+    "right_lost": 9.633028,
+    "checked": 40.25,
+    "worth": 21.7125
+   },
+   "121028": {
+    "said_wrong": 16.5,
+    "right_lost": 12.5,
+    "checked": 52.5,
+    "worth": 17.875
+   },
+   "121029": {
+    "said_wrong": 20.75,
+    "right_lost": 20.930233,
+    "checked": 41.75,
+    "worth": 12.6125
+   },
+   "121030": {
+    "said_wrong": 16.0,
+    "right_lost": 13.596491,
+    "checked": 43.75,
+    "worth": 23.0625
+   },
+   "121031": {
+    "said_wrong": 17.25,
+    "right_lost": 13.615023,
+    "checked": 35.25,
+    "worth": 20.2125
+   },
+   "121032": {
+    "said_wrong": 18.5,
+    "right_lost": 16.37931,
+    "checked": 44.75,
+    "worth": 18.5375
+   },
+   "121033": {
+    "said_wrong": 16.75,
+    "right_lost": 13.617021,
+    "checked": 53.25,
+    "worth": 21.1375
+   },
+   "121034": {
+    "said_wrong": 19.0,
+    "right_lost": 15.837104,
+    "checked": 43.75,
+    "worth": 16.9375
+   },
+   "121035": {
+    "said_wrong": 16.0,
+    "right_lost": 15.859031,
+    "checked": 44.0,
+    "worth": 21.4
+   },
+   "121036": {
+    "said_wrong": 18.5,
+    "right_lost": 8.154506,
+    "checked": 36.0,
+    "worth": 26.85
+   },
+   "121037": {
+    "said_wrong": 17.75,
+    "right_lost": 12.5,
+    "checked": 53.0,
+    "worth": 22.8
+   },
+   "121038": {
+    "said_wrong": 16.5,
+    "right_lost": 10.212766,
+    "checked": 52.5,
+    "worth": 24.25
+   },
+   "121039": {
+    "said_wrong": 18.75,
+    "right_lost": 17.209302,
+    "checked": 45.75,
+    "worth": 15.2625
+   },
+   "121040": {
+    "said_wrong": 17.25,
+    "right_lost": 10.344828,
+    "checked": 54.75,
+    "worth": 20.7875
+   },
+   "121041": {
+    "said_wrong": 17.0,
+    "right_lost": 21.800948,
+    "checked": 46.0,
+    "worth": 12.975
+   },
+   "121042": {
+    "said_wrong": 18.0,
+    "right_lost": 11.872146,
+    "checked": 48.75,
+    "worth": 19.1875
+   },
+   "121043": {
+    "said_wrong": 19.25,
+    "right_lost": 10.0,
+    "checked": 35.75,
+    "worth": 21.5125
+   },
+   "121044": {
+    "said_wrong": 18.75,
+    "right_lost": 16.591928,
+    "checked": 46.5,
+    "worth": 16.65
+   },
+   "121045": {
+    "said_wrong": 19.75,
+    "right_lost": 10.59322,
+    "checked": 38.5,
+    "worth": 24.1
+   },
+   "121046": {
+    "said_wrong": 14.0,
+    "right_lost": 16.371681,
+    "checked": 53.75,
+    "worth": 21.1875
+   },
+   "121047": {
+    "said_wrong": 12.75,
+    "right_lost": 15.837104,
+    "checked": 66.25,
+    "worth": 17.3125
+   },
+   "121048": {
+    "said_wrong": 16.5,
+    "right_lost": 16.071429,
+    "checked": 49.75,
+    "worth": 18.9125
+   },
+   "121049": {
+    "said_wrong": 14.75,
+    "right_lost": 13.901345,
+    "checked": 56.25,
+    "worth": 21.0625
+   },
+   "121050": {
+    "said_wrong": 17.5,
+    "right_lost": 21.287129,
+    "checked": 47.5,
+    "worth": 10.75
+   },
+   "121051": {
+    "said_wrong": 16.75,
+    "right_lost": 10.743802,
+    "checked": 58.0,
+    "worth": 21.925
+   },
+   "121052": {
+    "said_wrong": 17.25,
+    "right_lost": 10.612245,
+    "checked": 51.5,
+    "worth": 24.9
+   },
+   "121053": {
+    "said_wrong": 18.75,
+    "right_lost": 17.857143,
+    "checked": 44.25,
+    "worth": 18.6125
+   },
+   "121054": {
+    "said_wrong": 17.25,
+    "right_lost": 10.572687,
+    "checked": 50.75,
+    "worth": 23.1375
+   },
+   "121055": {
+    "said_wrong": 17.0,
+    "right_lost": 11.013216,
+    "checked": 50.25,
+    "worth": 21.3375
+   },
+   "121056": {
+    "said_wrong": 16.5,
+    "right_lost": 13.513514,
+    "checked": 56.0,
+    "worth": 18.6
+   },
+   "121057": {
+    "said_wrong": 18.5,
+    "right_lost": 9.090909,
+    "checked": 49.0,
+    "worth": 21.525
+   },
+   "121058": {
+    "said_wrong": 17.5,
+    "right_lost": 13.761468,
+    "checked": 49.0,
+    "worth": 18.9
+   },
+   "121059": {
+    "said_wrong": 17.25,
+    "right_lost": 19.534884,
+    "checked": 42.25,
+    "worth": 16.0375
+   },
+   "121060": {
+    "said_wrong": 12.5,
+    "right_lost": 13.793103,
+    "checked": 59.75,
+    "worth": 23.1625
+   },
+   "121061": {
+    "said_wrong": 16.0,
+    "right_lost": 16.0,
+    "checked": 45.0,
+    "worth": 21.625
+   },
+   "121062": {
+    "said_wrong": 17.0,
+    "right_lost": 16.371681,
+    "checked": 46.0,
+    "worth": 19.85
+   },
+   "121063": {
+    "said_wrong": 19.25,
+    "right_lost": 19.069767,
+    "checked": 42.25,
+    "worth": 15.4125
+   },
+   "121064": {
+    "said_wrong": 12.75,
+    "right_lost": 16.431925,
+    "checked": 61.75,
+    "worth": 16.9875
+   },
+   "121065": {
+    "said_wrong": 18.25,
+    "right_lost": 10.550459,
+    "checked": 42.5,
+    "worth": 20.75
+   },
+   "121066": {
+    "said_wrong": 14.5,
+    "right_lost": 13.274336,
+    "checked": 59.25,
+    "worth": 20.8625
+   },
+   "121067": {
+    "said_wrong": 17.25,
+    "right_lost": 14.611872,
+    "checked": 51.5,
+    "worth": 18.025
+   },
+   "121068": {
+    "said_wrong": 15.0,
+    "right_lost": 11.157025,
+    "checked": 51.25,
+    "worth": 27.4375
+   },
+   "121069": {
+    "said_wrong": 16.0,
+    "right_lost": 15.311005,
+    "checked": 48.75,
+    "worth": 16.0625
+   },
+   "121070": {
+    "said_wrong": 17.5,
+    "right_lost": 16.346154,
+    "checked": 42.0,
+    "worth": 16.45
+   },
+   "121071": {
+    "said_wrong": 16.5,
+    "right_lost": 18.604651,
+    "checked": 47.5,
+    "worth": 17.125
+   },
+   "121072": {
+    "said_wrong": 17.5,
+    "right_lost": 18.981481,
+    "checked": 48.75,
+    "worth": 14.3125
+   },
+   "121073": {
+    "said_wrong": 19.75,
+    "right_lost": 15.137615,
+    "checked": 42.0,
+    "worth": 16.575
+   },
+   "121074": {
+    "said_wrong": 13.75,
+    "right_lost": 18.981481,
+    "checked": 55.75,
+    "worth": 16.6375
+   },
+   "121075": {
+    "said_wrong": 18.25,
+    "right_lost": 16.744186,
+    "checked": 51.5,
+    "worth": 14.65
+   },
+   "121076": {
+    "said_wrong": 14.75,
+    "right_lost": 20.379147,
+    "checked": 58.75,
+    "worth": 14.5625
+   },
+   "121077": {
+    "said_wrong": 14.25,
+    "right_lost": 14.479638,
+    "checked": 57.5,
+    "worth": 19.125
+   },
+   "121078": {
+    "said_wrong": 13.75,
+    "right_lost": 16.071429,
+    "checked": 57.75,
+    "worth": 19.7125
+   },
+   "121079": {
+    "said_wrong": 15.25,
+    "right_lost": 7.627119,
+    "checked": 47.25,
+    "worth": 28.6625
+   },
+   "121080": {
+    "said_wrong": 14.0,
+    "right_lost": 15.217391,
+    "checked": 49.25,
+    "worth": 23.7375
+   },
+   "121081": {
+    "said_wrong": 18.5,
+    "right_lost": 12.690355,
+    "checked": 46.5,
+    "worth": 13.15
+   },
+   "121082": {
+    "said_wrong": 20.75,
+    "right_lost": 12.385321,
+    "checked": 41.75,
+    "worth": 17.4875
+   },
+   "121083": {
+    "said_wrong": 16.75,
+    "right_lost": 10.454545,
+    "checked": 60.0,
+    "worth": 18.5
+   },
+   "121084": {
+    "said_wrong": 18.0,
+    "right_lost": 15.533981,
+    "checked": 36.75,
+    "worth": 16.4875
+   },
+   "121085": {
+    "said_wrong": 21.25,
+    "right_lost": 19.469027,
+    "checked": 36.75,
+    "worth": 15.6125
+   },
+   "121086": {
+    "said_wrong": 18.25,
+    "right_lost": 14.220183,
+    "checked": 45.0,
+    "worth": 19.5
+   },
+   "121087": {
+    "said_wrong": 14.5,
+    "right_lost": 14.732143,
+    "checked": 57.0,
+    "worth": 19.825
+   },
+   "121088": {
+    "said_wrong": 17.5,
+    "right_lost": 10.798122,
+    "checked": 58.0,
+    "worth": 16.925
+   },
+   "121089": {
+    "said_wrong": 16.25,
+    "right_lost": 11.453744,
+    "checked": 54.0,
+    "worth": 21.15
+   },
+   "121090": {
+    "said_wrong": 16.75,
+    "right_lost": 19.248826,
+    "checked": 40.0,
+    "worth": 17.625
+   },
+   "121091": {
+    "said_wrong": 15.75,
+    "right_lost": 7.692308,
+    "checked": 43.5,
+    "worth": 27.6
+   },
+   "121092": {
+    "said_wrong": 17.25,
+    "right_lost": 16.826923,
+    "checked": 45.5,
+    "worth": 15.925
+   },
+   "121093": {
+    "said_wrong": 18.25,
+    "right_lost": 16.517857,
+    "checked": 40.0,
+    "worth": 19.875
+   },
+   "121094": {
+    "said_wrong": 16.25,
+    "right_lost": 15.789474,
+    "checked": 49.25,
+    "worth": 19.4875
+   },
+   "121095": {
+    "said_wrong": 14.75,
+    "right_lost": 11.764706,
+    "checked": 59.25,
+    "worth": 20.4875
+   },
+   "121096": {
+    "said_wrong": 18.75,
+    "right_lost": 12.184874,
+    "checked": 32.75,
+    "worth": 26.2125
+   },
+   "121097": {
+    "said_wrong": 15.75,
+    "right_lost": 19.730942,
+    "checked": 49.5,
+    "worth": 17.45
+   },
+   "121098": {
+    "said_wrong": 17.0,
+    "right_lost": 15.228426,
+    "checked": 53.25,
+    "worth": 12.8875
+   },
+   "121099": {
+    "said_wrong": 12.5,
+    "right_lost": 17.105263,
+    "checked": 67.75,
+    "worth": 19.2125
+   },
+   "121100": {
+    "said_wrong": 18.25,
+    "right_lost": 13.084112,
+    "checked": 44.25,
+    "worth": 18.1125
+   },
+   "121101": {
+    "said_wrong": 15.5,
+    "right_lost": 21.333333,
+    "checked": 54.75,
+    "worth": 16.1625
+   },
+   "121102": {
+    "said_wrong": 18.5,
+    "right_lost": 16.744186,
+    "checked": 37.25,
+    "worth": 18.2875
+   },
+   "121103": {
+    "said_wrong": 19.5,
+    "right_lost": 22.488038,
+    "checked": 44.5,
+    "worth": 10.575
+   },
+   "121104": {
+    "said_wrong": 17.25,
+    "right_lost": 19.026549,
+    "checked": 49.0,
+    "worth": 16.775
+   },
+   "121105": {
+    "said_wrong": 19.25,
+    "right_lost": 15.948276,
+    "checked": 46.0,
+    "worth": 18.6
+   },
+   "121106": {
+    "said_wrong": 16.5,
+    "right_lost": 17.97235,
+    "checked": 42.5,
+    "worth": 18.625
+   },
+   "121107": {
+    "said_wrong": 13.5,
+    "right_lost": 13.551402,
+    "checked": 69.5,
+    "worth": 16.7
+   },
+   "121108": {
+    "said_wrong": 15.75,
+    "right_lost": 17.012448,
+    "checked": 50.5,
+    "worth": 23.175
+   },
+   "121109": {
+    "said_wrong": 16.25,
+    "right_lost": 11.453744,
+    "checked": 55.5,
+    "worth": 21.675
+   },
+   "121110": {
+    "said_wrong": 16.75,
+    "right_lost": 16.431925,
+    "checked": 52.5,
+    "worth": 15.5
+   },
+   "121111": {
+    "said_wrong": 15.25,
+    "right_lost": 20.0,
+    "checked": 53.75,
+    "worth": 15.6875
+   },
+   "121112": {
+    "said_wrong": 14.0,
+    "right_lost": 16.055046,
+    "checked": 56.5,
+    "worth": 17.525
+   },
+   "121113": {
+    "said_wrong": 14.75,
+    "right_lost": 16.086957,
+    "checked": 54.25,
+    "worth": 19.9875
+   },
+   "121114": {
+    "said_wrong": 22.0,
+    "right_lost": 13.478261,
+    "checked": 34.5,
+    "worth": 19.825
+   },
+   "121115": {
+    "said_wrong": 15.5,
+    "right_lost": 16.216216,
+    "checked": 56.25,
+    "worth": 17.1875
+   },
+   "121116": {
+    "said_wrong": 14.75,
+    "right_lost": 15.566038,
+    "checked": 61.25,
+    "worth": 14.8125
+   },
+   "121117": {
+    "said_wrong": 19.0,
+    "right_lost": 13.274336,
+    "checked": 46.5,
+    "worth": 18.9
+   },
+   "121118": {
+    "said_wrong": 16.5,
+    "right_lost": 15.048544,
+    "checked": 46.75,
+    "worth": 16.9875
+   },
+   "121119": {
+    "said_wrong": 16.5,
+    "right_lost": 10.964912,
+    "checked": 49.25,
+    "worth": 22.1125
+   },
+   "121120": {
+    "said_wrong": 18.75,
+    "right_lost": 16.289593,
+    "checked": 48.25,
+    "worth": 15.0125
+   },
+   "121121": {
+    "said_wrong": 18.0,
+    "right_lost": 24.210526,
+    "checked": 43.5,
+    "worth": 7.6
+   },
+   "121122": {
+    "said_wrong": 17.25,
+    "right_lost": 16.455696,
+    "checked": 53.5,
+    "worth": 20.35
+   },
+   "121123": {
+    "said_wrong": 15.75,
+    "right_lost": 14.611872,
+    "checked": 49.0,
+    "worth": 19.275
+   },
+   "121124": {
+    "said_wrong": 14.75,
+    "right_lost": 13.333333,
+    "checked": 55.75,
+    "worth": 20.3875
+   },
+   "121125": {
+    "said_wrong": 18.75,
+    "right_lost": 19.090909,
+    "checked": 41.25,
+    "worth": 15.1875
+   },
+   "121126": {
+    "said_wrong": 15.5,
+    "right_lost": 15.668203,
+    "checked": 57.75,
+    "worth": 16.7125
+   },
+   "121127": {
+    "said_wrong": 14.75,
+    "right_lost": 21.182266,
+    "checked": 53.0,
+    "worth": 13.8
+   },
+   "121128": {
+    "said_wrong": 18.25,
+    "right_lost": 9.871245,
+    "checked": 55.75,
+    "worth": 20.8875
+   },
+   "121129": {
+    "said_wrong": 13.5,
+    "right_lost": 18.777293,
+    "checked": 60.5,
+    "worth": 19.55
+   },
+   "121130": {
+    "said_wrong": 18.0,
+    "right_lost": 11.061947,
+    "checked": 48.75,
+    "worth": 21.5625
+   },
+   "121131": {
+    "said_wrong": 18.25,
+    "right_lost": 11.711712,
+    "checked": 48.0,
+    "worth": 19.175
+   },
+   "121132": {
+    "said_wrong": 17.0,
+    "right_lost": 14.925373,
+    "checked": 41.0,
+    "worth": 16.225
+   },
+   "121133": {
+    "said_wrong": 16.75,
+    "right_lost": 11.261261,
+    "checked": 54.25,
+    "worth": 19.6125
+   },
+   "121134": {
+    "said_wrong": 17.5,
+    "right_lost": 13.392857,
+    "checked": 44.25,
+    "worth": 20.8625
+   },
+   "121135": {
+    "said_wrong": 17.5,
+    "right_lost": 19.047619,
+    "checked": 51.5,
+    "worth": 12.4
+   },
+   "121136": {
+    "said_wrong": 19.75,
+    "right_lost": 14.903846,
+    "checked": 53.25,
+    "worth": 12.6375
+   },
+   "121137": {
+    "said_wrong": 18.0,
+    "right_lost": 19.444444,
+    "checked": 45.5,
+    "worth": 14.05
+   },
+   "121138": {
+    "said_wrong": 19.0,
+    "right_lost": 14.545455,
+    "checked": 48.5,
+    "worth": 16.85
+   },
+   "121139": {
+    "said_wrong": 18.75,
+    "right_lost": 13.924051,
+    "checked": 52.25,
+    "worth": 19.1625
+   },
+   "121140": {
+    "said_wrong": 15.0,
+    "right_lost": 12.107623,
+    "checked": 58.5,
+    "worth": 19.975
+   },
+   "121141": {
+    "said_wrong": 15.75,
+    "right_lost": 10.084034,
+    "checked": 55.5,
+    "worth": 25.3
+   },
+   "121142": {
+    "said_wrong": 21.0,
+    "right_lost": 11.792453,
+    "checked": 50.25,
+    "worth": 14.2125
+   },
+   "121143": {
+    "said_wrong": 18.75,
+    "right_lost": 11.872146,
+    "checked": 47.25,
+    "worth": 19.6625
+   },
+   "121144": {
+    "said_wrong": 19.75,
+    "right_lost": 15.789474,
+    "checked": 42.25,
+    "worth": 18.6625
+   },
+   "121145": {
+    "said_wrong": 15.75,
+    "right_lost": 13.50211,
+    "checked": 47.25,
+    "worth": 24.6625
+   },
+   "121146": {
+    "said_wrong": 15.75,
+    "right_lost": 14.622642,
+    "checked": 50.5,
+    "worth": 17.925
+   },
+   "121147": {
+    "said_wrong": 16.25,
+    "right_lost": 20.37037,
+    "checked": 53.75,
+    "worth": 13.6875
+   },
+   "121148": {
+    "said_wrong": 17.0,
+    "right_lost": 17.672414,
+    "checked": 42.0,
+    "worth": 21.45
+   },
+   "121149": {
+    "said_wrong": 20.0,
+    "right_lost": 17.272727,
+    "checked": 35.0,
+    "worth": 18.375
+   },
+   "121150": {
+    "said_wrong": 15.5,
+    "right_lost": 15.525114,
+    "checked": 55.75,
+    "worth": 16.7625
+   },
+   "121151": {
+    "said_wrong": 16.5,
+    "right_lost": 14.155251,
+    "checked": 55.75,
+    "worth": 17.7625
+   },
+   "121152": {
+    "said_wrong": 20.0,
+    "right_lost": 13.419913,
+    "checked": 43.25,
+    "worth": 20.3875
+   },
+   "121153": {
+    "said_wrong": 20.5,
+    "right_lost": 12.727273,
+    "checked": 38.75,
+    "worth": 19.4375
+   },
+   "121154": {
+    "said_wrong": 14.75,
+    "right_lost": 13.551402,
+    "checked": 54.5,
+    "worth": 18.825
+   },
+   "121155": {
+    "said_wrong": 17.5,
+    "right_lost": 13.488372,
+    "checked": 43.5,
+    "worth": 19.225
+   },
+   "121156": {
+    "said_wrong": 19.25,
+    "right_lost": 14.553991,
+    "checked": 55.25,
+    "worth": 14.2125
+   },
+   "121157": {
+    "said_wrong": 13.25,
+    "right_lost": 19.069767,
+    "checked": 62.75,
+    "worth": 15.0875
+   },
+   "121158": {
+    "said_wrong": 16.25,
+    "right_lost": 13.636364,
+    "checked": 49.5,
+    "worth": 20.575
+   },
+   "121159": {
+    "said_wrong": 18.0,
+    "right_lost": 16.289593,
+    "checked": 40.25,
+    "worth": 18.3375
+   },
+   "121160": {
+    "said_wrong": 15.75,
+    "right_lost": 14.847162,
+    "checked": 63.75,
+    "worth": 17.4375
+   },
+   "121161": {
+    "said_wrong": 15.75,
+    "right_lost": 13.242009,
+    "checked": 55.5,
+    "worth": 18.05
+   },
+   "121162": {
+    "said_wrong": 15.25,
+    "right_lost": 12.272727,
+    "checked": 59.75,
+    "worth": 18.4125
+   },
+   "121163": {
+    "said_wrong": 14.5,
+    "right_lost": 14.40678,
+    "checked": 63.75,
+    "worth": 20.3125
+   },
+   "121164": {
+    "said_wrong": 18.75,
+    "right_lost": 8.888889,
+    "checked": 43.25,
+    "worth": 22.1375
+   },
+   "121165": {
+    "said_wrong": 14.25,
+    "right_lost": 14.592275,
+    "checked": 59.0,
+    "worth": 19.15
+   },
+   "121166": {
+    "said_wrong": 15.5,
+    "right_lost": 12.676056,
+    "checked": 61.25,
+    "worth": 16.8125
+   },
+   "121167": {
+    "said_wrong": 17.0,
+    "right_lost": 16.27907,
+    "checked": 57.5,
+    "worth": 14.0
+   },
+   "121168": {
+    "said_wrong": 21.25,
+    "right_lost": 11.872146,
+    "checked": 35.5,
+    "worth": 19.05
+   },
+   "121169": {
+    "said_wrong": 12.0,
+    "right_lost": 16.143498,
+    "checked": 60.5,
+    "worth": 21.175
+   },
+   "121170": {
+    "said_wrong": 18.0,
+    "right_lost": 13.807531,
+    "checked": 41.0,
+    "worth": 22.85
+   },
+   "121171": {
+    "said_wrong": 19.25,
+    "right_lost": 12.121212,
+    "checked": 47.25,
+    "worth": 19.2875
+   },
+   "121172": {
+    "said_wrong": 14.0,
+    "right_lost": 14.159292,
+    "checked": 58.25,
+    "worth": 20.7625
+   },
+   "121173": {
+    "said_wrong": 16.25,
+    "right_lost": 17.272727,
+    "checked": 47.5,
+    "worth": 17.875
+   },
+   "121174": {
+    "said_wrong": 18.75,
+    "right_lost": 16.055046,
+    "checked": 42.25,
+    "worth": 18.1625
+   },
+   "121175": {
+    "said_wrong": 17.5,
+    "right_lost": 19.402985,
+    "checked": 48.25,
+    "worth": 12.7625
+   },
+   "121176": {
+    "said_wrong": 19.75,
+    "right_lost": 16.990291,
+    "checked": 41.0,
+    "worth": 13.85
+   },
+   "121177": {
+    "said_wrong": 14.5,
+    "right_lost": 20.535714,
+    "checked": 55.75,
+    "worth": 15.8875
+   },
+   "121178": {
+    "said_wrong": 20.75,
+    "right_lost": 19.907407,
+    "checked": 41.75,
+    "worth": 12.7375
+   },
+   "121179": {
+    "said_wrong": 17.75,
+    "right_lost": 15.486726,
+    "checked": 48.25,
+    "worth": 19.1375
+   },
+   "121180": {
+    "said_wrong": 17.0,
+    "right_lost": 17.050691,
+    "checked": 51.75,
+    "worth": 16.4875
+   },
+   "121181": {
+    "said_wrong": 17.0,
+    "right_lost": 22.072072,
+    "checked": 44.0,
+    "worth": 15.4
+   },
+   "121182": {
+    "said_wrong": 13.25,
+    "right_lost": 15.720524,
+    "checked": 54.75,
+    "worth": 22.9125
+   },
+   "121183": {
+    "said_wrong": 17.75,
+    "right_lost": 12.328767,
+    "checked": 52.5,
+    "worth": 17.5
+   },
+   "121184": {
+    "said_wrong": 16.0,
+    "right_lost": 9.41704,
+    "checked": 57.25,
+    "worth": 21.2875
+   },
+   "121185": {
+    "said_wrong": 15.75,
+    "right_lost": 15.695067,
+    "checked": 46.0,
+    "worth": 20.6
+   },
+   "121186": {
+    "said_wrong": 19.25,
+    "right_lost": 13.043478,
+    "checked": 38.0,
+    "worth": 21.675
+   },
+   "121187": {
+    "said_wrong": 13.0,
+    "right_lost": 15.348837,
+    "checked": 60.75,
+    "worth": 18.6375
+   },
+   "121188": {
+    "said_wrong": 17.0,
+    "right_lost": 13.551402,
+    "checked": 49.75,
+    "worth": 17.6625
+   },
+   "121189": {
+    "said_wrong": 15.75,
+    "right_lost": 18.894009,
+    "checked": 51.0,
+    "worth": 16.85
+   },
+   "121190": {
+    "said_wrong": 22.5,
+    "right_lost": 17.12963,
+    "checked": 39.0,
+    "worth": 11.9
+   },
+   "121191": {
+    "said_wrong": 17.75,
+    "right_lost": 19.534884,
+    "checked": 49.25,
+    "worth": 13.8625
+   },
+   "121192": {
+    "said_wrong": 17.5,
+    "right_lost": 13.52459,
+    "checked": 48.5,
+    "worth": 23.975
+   },
+   "121193": {
+    "said_wrong": 17.0,
+    "right_lost": 15.841584,
+    "checked": 45.0,
+    "worth": 15.75
+   },
+   "121194": {
+    "said_wrong": 15.5,
+    "right_lost": 12.077295,
+    "checked": 57.75,
+    "worth": 16.4625
+   },
+   "121195": {
+    "said_wrong": 17.5,
+    "right_lost": 14.537445,
+    "checked": 43.0,
+    "worth": 19.8
+   },
+   "121196": {
+    "said_wrong": 18.5,
+    "right_lost": 15.454545,
+    "checked": 44.5,
+    "worth": 18.2
+   },
+   "121197": {
+    "said_wrong": 19.5,
+    "right_lost": 17.592593,
+    "checked": 49.75,
+    "worth": 13.6625
+   },
+   "121198": {
+    "said_wrong": 18.5,
+    "right_lost": 15.577889,
+    "checked": 52.5,
+    "worth": 11.375
+   },
+   "121199": {
+    "said_wrong": 18.75,
+    "right_lost": 17.28972,
+    "checked": 50.0,
+    "worth": 14.0
+   }
+  },
+  "scrambled": {
+   "121000": {
+    "said_wrong": 20.25,
+    "right_lost": 26.442308,
+    "checked": 27.0,
+    "worth": 11.7
+   },
+   "121001": {
+    "said_wrong": 16.0,
+    "right_lost": 17.333333,
+    "checked": 53.5,
+    "worth": 16.975
+   },
+   "121002": {
+    "said_wrong": 20.75,
+    "right_lost": 17.45283,
+    "checked": 40.25,
+    "worth": 13.9625
+   },
+   "121003": {
+    "said_wrong": 14.25,
+    "right_lost": 24.074074,
+    "checked": 40.75,
+    "worth": 17.8875
+   },
+   "121004": {
+    "said_wrong": 15.0,
+    "right_lost": 17.592593,
+    "checked": 48.75,
+    "worth": 18.3125
+   },
+   "121005": {
+    "said_wrong": 17.5,
+    "right_lost": 26.457399,
+    "checked": 35.0,
+    "worth": 15.0
+   },
+   "121006": {
+    "said_wrong": 9.75,
+    "right_lost": 19.354839,
+    "checked": 60.75,
+    "worth": 19.1375
+   },
+   "121007": {
+    "said_wrong": 17.5,
+    "right_lost": 18.38565,
+    "checked": 32.5,
+    "worth": 20.5
+   },
+   "121008": {
+    "said_wrong": 14.0,
+    "right_lost": 12.785388,
+    "checked": 44.75,
+    "worth": 23.9125
+   },
+   "121009": {
+    "said_wrong": 14.0,
+    "right_lost": 21.973094,
+    "checked": 55.25,
+    "worth": 16.9625
+   },
+   "121010": {
+    "said_wrong": 17.5,
+    "right_lost": 21.698113,
+    "checked": 46.0,
+    "worth": 13.6
+   },
+   "121011": {
+    "said_wrong": 13.25,
+    "right_lost": 34.361233,
+    "checked": 44.75,
+    "worth": 13.7875
+   },
+   "121012": {
+    "said_wrong": 18.5,
+    "right_lost": 27.906977,
+    "checked": 39.75,
+    "worth": 12.4125
+   },
+   "121013": {
+    "said_wrong": 16.25,
+    "right_lost": 24.782609,
+    "checked": 45.0,
+    "worth": 16.25
+   },
+   "121014": {
+    "said_wrong": 14.0,
+    "right_lost": 13.389121,
+    "checked": 42.25,
+    "worth": 27.0375
+   },
+   "121015": {
+    "said_wrong": 13.0,
+    "right_lost": 23.004695,
+    "checked": 55.75,
+    "worth": 15.3875
+   },
+   "121016": {
+    "said_wrong": 18.0,
+    "right_lost": 28.217822,
+    "checked": 40.5,
+    "worth": 9.05
+   },
+   "121017": {
+    "said_wrong": 16.5,
+    "right_lost": 18.834081,
+    "checked": 45.25,
+    "worth": 17.8375
+   },
+   "121018": {
+    "said_wrong": 16.0,
+    "right_lost": 22.767857,
+    "checked": 52.25,
+    "worth": 14.1625
+   },
+   "121019": {
+    "said_wrong": 17.25,
+    "right_lost": 15.765766,
+    "checked": 48.25,
+    "worth": 18.1375
+   },
+   "121020": {
+    "said_wrong": 15.5,
+    "right_lost": 19.444444,
+    "checked": 43.5,
+    "worth": 17.225
+   },
+   "121021": {
+    "said_wrong": 17.5,
+    "right_lost": 15.714286,
+    "checked": 41.25,
+    "worth": 16.8125
+   },
+   "121022": {
+    "said_wrong": 15.0,
+    "right_lost": 19.823789,
+    "checked": 35.75,
+    "worth": 21.8875
+   },
+   "121023": {
+    "said_wrong": 15.75,
+    "right_lost": 23.144105,
+    "checked": 43.0,
+    "worth": 18.425
+   },
+   "121024": {
+    "said_wrong": 15.0,
+    "right_lost": 24.299065,
+    "checked": 50.25,
+    "worth": 13.8375
+   },
+   "121025": {
+    "said_wrong": 12.5,
+    "right_lost": 17.167382,
+    "checked": 57.25,
+    "worth": 21.6625
+   },
+   "121026": {
+    "said_wrong": 15.75,
+    "right_lost": 27.536232,
+    "checked": 44.75,
+    "worth": 11.5375
+   },
+   "121027": {
+    "said_wrong": 16.5,
+    "right_lost": 13.274336,
+    "checked": 50.0,
+    "worth": 21.5
+   },
+   "121028": {
+    "said_wrong": 14.25,
+    "right_lost": 14.056225,
+    "checked": 48.25,
+    "worth": 27.6375
+   },
+   "121029": {
+    "said_wrong": 13.75,
+    "right_lost": 22.335025,
+    "checked": 51.75,
+    "worth": 11.6125
+   },
+   "121030": {
+    "said_wrong": 17.0,
+    "right_lost": 20.175439,
+    "checked": 40.75,
+    "worth": 18.3875
+   },
+   "121031": {
+    "said_wrong": 16.5,
+    "right_lost": 27.488152,
+    "checked": 39.75,
+    "worth": 13.7875
+   },
+   "121032": {
+    "said_wrong": 13.5,
+    "right_lost": 26.244344,
+    "checked": 44.0,
+    "worth": 16.9
+   },
+   "121033": {
+    "said_wrong": 17.0,
+    "right_lost": 17.488789,
+    "checked": 46.0,
+    "worth": 17.725
+   },
+   "121034": {
+    "said_wrong": 14.25,
+    "right_lost": 18.333333,
+    "checked": 47.5,
+    "worth": 24.25
+   },
+   "121035": {
+    "said_wrong": 13.5,
+    "right_lost": 19.213974,
+    "checked": 48.5,
+    "worth": 21.725
+   },
+   "121036": {
+    "said_wrong": 13.5,
+    "right_lost": 18.38565,
+    "checked": 49.5,
+    "worth": 20.325
+   },
+   "121037": {
+    "said_wrong": 15.0,
+    "right_lost": 23.275862,
+    "checked": 47.75,
+    "worth": 19.0875
+   },
+   "121038": {
+    "said_wrong": 15.75,
+    "right_lost": 18.340611,
+    "checked": 49.25,
+    "worth": 19.2375
+   },
+   "121039": {
+    "said_wrong": 13.5,
+    "right_lost": 19.313305,
+    "checked": 60.5,
+    "worth": 19.425
+   },
+   "121040": {
+    "said_wrong": 16.25,
+    "right_lost": 28.431373,
+    "checked": 48.0,
+    "worth": 7.8
+   },
+   "121041": {
+    "said_wrong": 14.75,
+    "right_lost": 24.657534,
+    "checked": 53.25,
+    "worth": 14.2625
+   },
+   "121042": {
+    "said_wrong": 17.5,
+    "right_lost": 17.22488,
+    "checked": 44.5,
+    "worth": 15.575
+   },
+   "121043": {
+    "said_wrong": 14.0,
+    "right_lost": 21.296296,
+    "checked": 49.0,
+    "worth": 16.525
+   },
+   "121044": {
+    "said_wrong": 16.5,
+    "right_lost": 14.46281,
+    "checked": 40.0,
+    "worth": 25.25
+   },
+   "121045": {
+    "said_wrong": 12.5,
+    "right_lost": 18.454936,
+    "checked": 54.25,
+    "worth": 21.1125
+   },
+   "121046": {
+    "said_wrong": 15.0,
+    "right_lost": 24.537037,
+    "checked": 44.25,
+    "worth": 15.7375
+   },
+   "121047": {
+    "said_wrong": 15.5,
+    "right_lost": 22.46696,
+    "checked": 45.25,
+    "worth": 17.2125
+   },
+   "121048": {
+    "said_wrong": 17.75,
+    "right_lost": 23.11828,
+    "checked": 38.0,
+    "worth": 9.55
+   },
+   "121049": {
+    "said_wrong": 14.5,
+    "right_lost": 30.046948,
+    "checked": 44.0,
+    "worth": 11.9
+   },
+   "121050": {
+    "said_wrong": 13.5,
+    "right_lost": 22.058824,
+    "checked": 48.25,
+    "worth": 16.2625
+   },
+   "121051": {
+    "said_wrong": 13.5,
+    "right_lost": 13.807531,
+    "checked": 49.75,
+    "worth": 25.9125
+   },
+   "121052": {
+    "said_wrong": 13.5,
+    "right_lost": 27.699531,
+    "checked": 44.75,
+    "worth": 15.0375
+   },
+   "121053": {
+    "said_wrong": 16.75,
+    "right_lost": 19.81982,
+    "checked": 48.75,
+    "worth": 16.0625
+   },
+   "121054": {
+    "said_wrong": 19.25,
+    "right_lost": 19.090909,
+    "checked": 39.25,
+    "worth": 16.7375
+   },
+   "121055": {
+    "said_wrong": 17.5,
+    "right_lost": 14.60177,
+    "checked": 51.75,
+    "worth": 19.2375
+   },
+   "121056": {
+    "said_wrong": 16.5,
+    "right_lost": 17.757009,
+    "checked": 39.25,
+    "worth": 18.2375
+   },
+   "121057": {
+    "said_wrong": 14.75,
+    "right_lost": 24.137931,
+    "checked": 48.75,
+    "worth": 16.1875
+   },
+   "121058": {
+    "said_wrong": 15.75,
+    "right_lost": 21.658986,
+    "checked": 39.0,
+    "worth": 18.025
+   },
+   "121059": {
+    "said_wrong": 16.25,
+    "right_lost": 28.780488,
+    "checked": 48.0,
+    "worth": 10.175
+   },
+   "121060": {
+    "said_wrong": 13.75,
+    "right_lost": 19.617225,
+    "checked": 49.5,
+    "worth": 18.2
+   },
+   "121061": {
+    "said_wrong": 15.0,
+    "right_lost": 21.860465,
+    "checked": 56.5,
+    "worth": 13.15
+   },
+   "121062": {
+    "said_wrong": 15.25,
+    "right_lost": 16.0,
+    "checked": 47.25,
+    "worth": 15.4125
+   },
+   "121063": {
+    "said_wrong": 15.75,
+    "right_lost": 22.119816,
+    "checked": 37.5,
+    "worth": 17.75
+   },
+   "121064": {
+    "said_wrong": 15.75,
+    "right_lost": 21.076233,
+    "checked": 44.5,
+    "worth": 18.575
+   },
+   "121065": {
+    "said_wrong": 14.5,
+    "right_lost": 22.374429,
+    "checked": 49.0,
+    "worth": 17.4
+   },
+   "121066": {
+    "said_wrong": 16.5,
+    "right_lost": 18.918919,
+    "checked": 47.5,
+    "worth": 17.875
+   },
+   "121067": {
+    "said_wrong": 18.0,
+    "right_lost": 24.090909,
+    "checked": 36.25,
+    "worth": 16.3125
+   },
+   "121068": {
+    "said_wrong": 13.5,
+    "right_lost": 16.438356,
+    "checked": 42.25,
+    "worth": 22.0375
+   },
+   "121069": {
+    "said_wrong": 15.75,
+    "right_lost": 18.297872,
+    "checked": 48.25,
+    "worth": 21.1375
+   },
+   "121070": {
+    "said_wrong": 16.5,
+    "right_lost": 18.666667,
+    "checked": 35.0,
+    "worth": 21.25
+   },
+   "121071": {
+    "said_wrong": 16.5,
+    "right_lost": 14.746544,
+    "checked": 45.25,
+    "worth": 19.7125
+   },
+   "121072": {
+    "said_wrong": 13.0,
+    "right_lost": 20.192308,
+    "checked": 55.25,
+    "worth": 15.0875
+   },
+   "121073": {
+    "said_wrong": 16.0,
+    "right_lost": 21.495327,
+    "checked": 39.25,
+    "worth": 16.4875
+   },
+   "121074": {
+    "said_wrong": 15.25,
+    "right_lost": 24.154589,
+    "checked": 48.5,
+    "worth": 12.35
+   },
+   "121075": {
+    "said_wrong": 15.25,
+    "right_lost": 24.186047,
+    "checked": 55.75,
+    "worth": 12.6375
+   },
+   "121076": {
+    "said_wrong": 12.5,
+    "right_lost": 20.627803,
+    "checked": 55.75,
+    "worth": 17.2625
+   },
+   "121077": {
+    "said_wrong": 14.5,
+    "right_lost": 16.513761,
+    "checked": 53.5,
+    "worth": 17.6
+   },
+   "121078": {
+    "said_wrong": 14.25,
+    "right_lost": 23.111111,
+    "checked": 53.75,
+    "worth": 15.5625
+   },
+   "121079": {
+    "said_wrong": 12.5,
+    "right_lost": 14.224138,
+    "checked": 54.75,
+    "worth": 23.5375
+   },
+   "121080": {
+    "said_wrong": 12.75,
+    "right_lost": 17.030568,
+    "checked": 55.25,
+    "worth": 22.2125
+   },
+   "121081": {
+    "said_wrong": 18.75,
+    "right_lost": 19.907407,
+    "checked": 37.0,
+    "worth": 16.2
+   },
+   "121082": {
+    "said_wrong": 14.0,
+    "right_lost": 23.555556,
+    "checked": 46.0,
+    "worth": 18.85
+   },
+   "121083": {
+    "said_wrong": 21.75,
+    "right_lost": 19.196429,
+    "checked": 35.0,
+    "worth": 15.125
+   },
+   "121084": {
+    "said_wrong": 10.5,
+    "right_lost": 20.091324,
+    "checked": 56.25,
+    "worth": 20.4375
+   },
+   "121085": {
+    "said_wrong": 16.25,
+    "right_lost": 15.486726,
+    "checked": 39.5,
+    "worth": 23.075
+   },
+   "121086": {
+    "said_wrong": 15.75,
+    "right_lost": 25.688073,
+    "checked": 45.5,
+    "worth": 14.175
+   },
+   "121087": {
+    "said_wrong": 15.25,
+    "right_lost": 20.487805,
+    "checked": 51.0,
+    "worth": 13.6
+   },
+   "121088": {
+    "said_wrong": 17.75,
+    "right_lost": 24.778761,
+    "checked": 39.25,
+    "worth": 15.3625
+   },
+   "121089": {
+    "said_wrong": 17.0,
+    "right_lost": 18.918919,
+    "checked": 44.25,
+    "worth": 18.4875
+   },
+   "121090": {
+    "said_wrong": 16.0,
+    "right_lost": 20.0,
+    "checked": 43.0,
+    "worth": 20.425
+   },
+   "121091": {
+    "said_wrong": 12.5,
+    "right_lost": 18.918919,
+    "checked": 55.5,
+    "worth": 18.925
+   },
+   "121092": {
+    "said_wrong": 17.25,
+    "right_lost": 18.04878,
+    "checked": 46.5,
+    "worth": 13.65
+   },
+   "121093": {
+    "said_wrong": 13.75,
+    "right_lost": 19.090909,
+    "checked": 54.0,
+    "worth": 17.525
+   },
+   "121094": {
+    "said_wrong": 12.25,
+    "right_lost": 18.103448,
+    "checked": 55.5,
+    "worth": 21.05
+   },
+   "121095": {
+    "said_wrong": 18.25,
+    "right_lost": 22.488038,
+    "checked": 37.0,
+    "worth": 13.075
+   },
+   "121096": {
+    "said_wrong": 13.25,
+    "right_lost": 25.388601,
+    "checked": 49.25,
+    "worth": 11.3625
+   },
+   "121097": {
+    "said_wrong": 15.75,
+    "right_lost": 23.555556,
+    "checked": 34.5,
+    "worth": 19.075
+   },
+   "121098": {
+    "said_wrong": 16.5,
+    "right_lost": 19.004525,
+    "checked": 41.75,
+    "worth": 19.2375
+   },
+   "121099": {
+    "said_wrong": 17.0,
+    "right_lost": 19.178082,
+    "checked": 36.75,
+    "worth": 18.6125
+   },
+   "121100": {
+    "said_wrong": 18.5,
+    "right_lost": 22.058824,
+    "checked": 43.75,
+    "worth": 11.5625
+   },
+   "121101": {
+    "said_wrong": 14.0,
+    "right_lost": 17.391304,
+    "checked": 47.0,
+    "worth": 21.7
+   },
+   "121102": {
+    "said_wrong": 13.75,
+    "right_lost": 14.351852,
+    "checked": 51.75,
+    "worth": 20.1125
+   },
+   "121103": {
+    "said_wrong": 14.75,
+    "right_lost": 26.976744,
+    "checked": 49.5,
+    "worth": 12.575
+   },
+   "121104": {
+    "said_wrong": 14.25,
+    "right_lost": 12.556054,
+    "checked": 51.25,
+    "worth": 22.8125
+   },
+   "121105": {
+    "said_wrong": 15.75,
+    "right_lost": 18.859649,
+    "checked": 46.0,
+    "worth": 19.6
+   },
+   "121106": {
+    "said_wrong": 17.0,
+    "right_lost": 13.445378,
+    "checked": 40.75,
+    "worth": 24.2625
+   },
+   "121107": {
+    "said_wrong": 17.0,
+    "right_lost": 18.376068,
+    "checked": 32.5,
+    "worth": 22.625
+   },
+   "121108": {
+    "said_wrong": 19.0,
+    "right_lost": 21.888412,
+    "checked": 39.75,
+    "worth": 17.0375
+   },
+   "121109": {
+    "said_wrong": 13.0,
+    "right_lost": 19.730942,
+    "checked": 60.0,
+    "worth": 16.625
+   },
+   "121110": {
+    "said_wrong": 13.75,
+    "right_lost": 13.901345,
+    "checked": 53.5,
+    "worth": 21.35
+   },
+   "121111": {
+    "said_wrong": 14.0,
+    "right_lost": 18.565401,
+    "checked": 52.0,
+    "worth": 22.2
+   },
+   "121112": {
+    "said_wrong": 11.0,
+    "right_lost": 27.312775,
+    "checked": 55.75,
+    "worth": 14.3875
+   },
+   "121113": {
+    "said_wrong": 15.0,
+    "right_lost": 17.256637,
+    "checked": 43.75,
+    "worth": 21.8125
+   },
+   "121114": {
+    "said_wrong": 15.5,
+    "right_lost": 16.591928,
+    "checked": 50.0,
+    "worth": 19.25
+   },
+   "121115": {
+    "said_wrong": 13.75,
+    "right_lost": 17.094017,
+    "checked": 51.5,
+    "worth": 22.65
+   },
+   "121116": {
+    "said_wrong": 14.25,
+    "right_lost": 22.051282,
+    "checked": 52.75,
+    "worth": 11.4625
+   },
+   "121117": {
+    "said_wrong": 14.0,
+    "right_lost": 22.869955,
+    "checked": 47.25,
+    "worth": 17.7875
+   },
+   "121118": {
+    "said_wrong": 16.25,
+    "right_lost": 18.614719,
+    "checked": 49.5,
+    "worth": 18.95
+   },
+   "121119": {
+    "said_wrong": 19.5,
+    "right_lost": 13.247863,
+    "checked": 31.0,
+    "worth": 23.975
+   },
+   "121120": {
+    "said_wrong": 12.0,
+    "right_lost": 16.521739,
+    "checked": 65.0,
+    "worth": 20.25
+   },
+   "121121": {
+    "said_wrong": 15.0,
+    "right_lost": 17.256637,
+    "checked": 39.75,
+    "worth": 21.6625
+   },
+   "121122": {
+    "said_wrong": 14.75,
+    "right_lost": 14.159292,
+    "checked": 51.5,
+    "worth": 21.525
+   },
+   "121123": {
+    "said_wrong": 13.25,
+    "right_lost": 12.227074,
+    "checked": 53.5,
+    "worth": 24.1
+   },
+   "121124": {
+    "said_wrong": 15.25,
+    "right_lost": 22.666667,
+    "checked": 47.5,
+    "worth": 17.5
+   },
+   "121125": {
+    "said_wrong": 12.5,
+    "right_lost": 20.379147,
+    "checked": 52.5,
+    "worth": 15.75
+   },
+   "121126": {
+    "said_wrong": 17.25,
+    "right_lost": 22.374429,
+    "checked": 37.25,
+    "worth": 16.6625
+   },
+   "121127": {
+    "said_wrong": 14.5,
+    "right_lost": 18.807339,
+    "checked": 48.75,
+    "worth": 18.6875
+   },
+   "121128": {
+    "said_wrong": 16.5,
+    "right_lost": 32.835821,
+    "checked": 42.25,
+    "worth": 8.0375
+   },
+   "121129": {
+    "said_wrong": 15.25,
+    "right_lost": 21.276596,
+    "checked": 49.75,
+    "worth": 20.0375
+   },
+   "121130": {
+    "said_wrong": 15.0,
+    "right_lost": 17.777778,
+    "checked": 58.25,
+    "worth": 16.8875
+   },
+   "121131": {
+    "said_wrong": 16.5,
+    "right_lost": 25.114155,
+    "checked": 40.0,
+    "worth": 16.0
+   },
+   "121132": {
+    "said_wrong": 14.0,
+    "right_lost": 17.777778,
+    "checked": 54.0,
+    "worth": 19.65
+   },
+   "121133": {
+    "said_wrong": 13.5,
+    "right_lost": 10.330579,
+    "checked": 45.5,
+    "worth": 30.8
+   },
+   "121134": {
+    "said_wrong": 15.75,
+    "right_lost": 20.093458,
+    "checked": 43.25,
+    "worth": 16.7625
+   },
+   "121135": {
+    "said_wrong": 16.5,
+    "right_lost": 21.962617,
+    "checked": 35.75,
+    "worth": 17.6375
+   },
+   "121136": {
+    "said_wrong": 17.0,
+    "right_lost": 16.517857,
+    "checked": 42.75,
+    "worth": 19.9625
+   },
+   "121137": {
+    "said_wrong": 16.75,
+    "right_lost": 22.058824,
+    "checked": 49.0,
+    "worth": 11.9
+   },
+   "121138": {
+    "said_wrong": 16.5,
+    "right_lost": 12.5,
+    "checked": 50.0,
+    "worth": 24.875
+   },
+   "121139": {
+    "said_wrong": 16.5,
+    "right_lost": 20.704846,
+    "checked": 45.0,
+    "worth": 17.25
+   },
+   "121140": {
+    "said_wrong": 11.5,
+    "right_lost": 18.061674,
+    "checked": 56.25,
+    "worth": 19.9375
+   },
+   "121141": {
+    "said_wrong": 16.5,
+    "right_lost": 20.353982,
+    "checked": 38.0,
+    "worth": 19.8
+   },
+   "121142": {
+    "said_wrong": 16.25,
+    "right_lost": 17.142857,
+    "checked": 42.0,
+    "worth": 17.075
+   },
+   "121143": {
+    "said_wrong": 16.75,
+    "right_lost": 18.777293,
+    "checked": 50.75,
+    "worth": 17.1375
+   },
+   "121144": {
+    "said_wrong": 15.5,
+    "right_lost": 20.833333,
+    "checked": 50.0,
+    "worth": 16.25
+   },
+   "121145": {
+    "said_wrong": 13.25,
+    "right_lost": 26.804124,
+    "checked": 46.5,
+    "worth": 12.275
+   },
+   "121146": {
+    "said_wrong": 15.5,
+    "right_lost": 15.384615,
+    "checked": 44.5,
+    "worth": 22.7
+   },
+   "121147": {
+    "said_wrong": 13.25,
+    "right_lost": 18.43318,
+    "checked": 55.25,
+    "worth": 18.2125
+   },
+   "121148": {
+    "said_wrong": 17.5,
+    "right_lost": 17.592593,
+    "checked": 46.5,
+    "worth": 17.025
+   },
+   "121149": {
+    "said_wrong": 19.25,
+    "right_lost": 22.966507,
+    "checked": 35.0,
+    "worth": 13.375
+   },
+   "121150": {
+    "said_wrong": 15.25,
+    "right_lost": 20.737327,
+    "checked": 45.5,
+    "worth": 16.675
+   },
+   "121151": {
+    "said_wrong": 13.25,
+    "right_lost": 25.0,
+    "checked": 48.0,
+    "worth": 14.55
+   },
+   "121152": {
+    "said_wrong": 16.25,
+    "right_lost": 28.780488,
+    "checked": 46.25,
+    "worth": 10.3125
+   },
+   "121153": {
+    "said_wrong": 14.75,
+    "right_lost": 14.414414,
+    "checked": 52.25,
+    "worth": 20.7875
+   },
+   "121154": {
+    "said_wrong": 13.5,
+    "right_lost": 24.528302,
+    "checked": 43.25,
+    "worth": 16.8875
+   },
+   "121155": {
+    "said_wrong": 12.75,
+    "right_lost": 28.318584,
+    "checked": 53.5,
+    "worth": 14.85
+   },
+   "121156": {
+    "said_wrong": 17.0,
+    "right_lost": 16.82243,
+    "checked": 39.75,
+    "worth": 19.0375
+   },
+   "121157": {
+    "said_wrong": 15.5,
+    "right_lost": 18.859649,
+    "checked": 45.75,
+    "worth": 20.3875
+   },
+   "121158": {
+    "said_wrong": 12.5,
+    "right_lost": 20.34632,
+    "checked": 52.25,
+    "worth": 20.4125
+   },
+   "121159": {
+    "said_wrong": 14.25,
+    "right_lost": 15.151515,
+    "checked": 57.25,
+    "worth": 21.5375
+   },
+   "121160": {
+    "said_wrong": 13.75,
+    "right_lost": 18.38565,
+    "checked": 55.0,
+    "worth": 18.5
+   },
+   "121161": {
+    "said_wrong": 16.5,
+    "right_lost": 15.189873,
+    "checked": 50.5,
+    "worth": 22.05
+   },
+   "121162": {
+    "said_wrong": 16.75,
+    "right_lost": 17.592593,
+    "checked": 41.0,
+    "worth": 19.35
+   },
+   "121163": {
+    "said_wrong": 18.5,
+    "right_lost": 18.894009,
+    "checked": 45.75,
+    "worth": 15.5125
+   },
+   "121164": {
+    "said_wrong": 17.25,
+    "right_lost": 27.18894,
+    "checked": 31.0,
+    "worth": 16.1
+   },
+   "121165": {
+    "said_wrong": 14.25,
+    "right_lost": 21.719457,
+    "checked": 40.25,
+    "worth": 18.7125
+   },
+   "121166": {
+    "said_wrong": 17.5,
+    "right_lost": 22.966507,
+    "checked": 43.25,
+    "worth": 12.0125
+   },
+   "121167": {
+    "said_wrong": 18.25,
+    "right_lost": 22.270742,
+    "checked": 34.5,
+    "worth": 18.2
+   },
+   "121168": {
+    "said_wrong": 17.0,
+    "right_lost": 24.423963,
+    "checked": 39.25,
+    "worth": 14.7375
+   },
+   "121169": {
+    "said_wrong": 15.5,
+    "right_lost": 24.537037,
+    "checked": 37.75,
+    "worth": 16.7125
+   },
+   "121170": {
+    "said_wrong": 12.5,
+    "right_lost": 20.197044,
+    "checked": 52.0,
+    "worth": 16.075
+   },
+   "121171": {
+    "said_wrong": 13.75,
+    "right_lost": 26.785714,
+    "checked": 48.75,
+    "worth": 16.1875
+   },
+   "121172": {
+    "said_wrong": 15.75,
+    "right_lost": 20.642202,
+    "checked": 44.5,
+    "worth": 17.325
+   },
+   "121173": {
+    "said_wrong": 15.75,
+    "right_lost": 15.021459,
+    "checked": 47.5,
+    "worth": 23.125
+   },
+   "121174": {
+    "said_wrong": 14.5,
+    "right_lost": 23.181818,
+    "checked": 39.75,
+    "worth": 19.1625
+   },
+   "121175": {
+    "said_wrong": 13.5,
+    "right_lost": 11.374408,
+    "checked": 56.75,
+    "worth": 20.4875
+   },
+   "121176": {
+    "said_wrong": 17.5,
+    "right_lost": 15.207373,
+    "checked": 43.25,
+    "worth": 18.5125
+   },
+   "121177": {
+    "said_wrong": 13.0,
+    "right_lost": 19.090909,
+    "checked": 55.5,
+    "worth": 18.425
+   },
+   "121178": {
+    "said_wrong": 13.75,
+    "right_lost": 17.567568,
+    "checked": 48.5,
+    "worth": 20.6
+   },
+   "121179": {
+    "said_wrong": 15.25,
+    "right_lost": 20.304569,
+    "checked": 48.0,
+    "worth": 12.675
+   },
+   "121180": {
+    "said_wrong": 15.5,
+    "right_lost": 24.056604,
+    "checked": 47.75,
+    "worth": 13.2125
+   },
+   "121181": {
+    "said_wrong": 11.5,
+    "right_lost": 16.0,
+    "checked": 61.5,
+    "worth": 21.775
+   },
+   "121182": {
+    "said_wrong": 16.25,
+    "right_lost": 18.660287,
+    "checked": 38.5,
+    "worth": 17.35
+   },
+   "121183": {
+    "said_wrong": 18.25,
+    "right_lost": 17.5,
+    "checked": 35.25,
+    "worth": 15.5875
+   },
+   "121184": {
+    "said_wrong": 14.5,
+    "right_lost": 17.621145,
+    "checked": 51.75,
+    "worth": 20.3625
+   },
+   "121185": {
+    "said_wrong": 17.25,
+    "right_lost": 17.97235,
+    "checked": 45.75,
+    "worth": 16.3875
+   },
+   "121186": {
+    "said_wrong": 14.75,
+    "right_lost": 19.047619,
+    "checked": 54.0,
+    "worth": 18.4
+   },
+   "121187": {
+    "said_wrong": 14.5,
+    "right_lost": 23.394495,
+    "checked": 43.75,
+    "worth": 17.0625
+   },
+   "121188": {
+    "said_wrong": 15.0,
+    "right_lost": 21.212121,
+    "checked": 51.5,
+    "worth": 19.15
+   },
+   "121189": {
+    "said_wrong": 15.25,
+    "right_lost": 28.292683,
+    "checked": 45.25,
+    "worth": 10.8375
+   },
+   "121190": {
+    "said_wrong": 16.5,
+    "right_lost": 19.555556,
+    "checked": 41.5,
+    "worth": 19.275
+   },
+   "121191": {
+    "said_wrong": 19.0,
+    "right_lost": 28.909953,
+    "checked": 30.5,
+    "worth": 11.55
+   },
+   "121192": {
+    "said_wrong": 16.75,
+    "right_lost": 23.113208,
+    "checked": 45.0,
+    "worth": 13.125
+   },
+   "121193": {
+    "said_wrong": 14.75,
+    "right_lost": 23.902439,
+    "checked": 51.75,
+    "worth": 12.7375
+   },
+   "121194": {
+    "said_wrong": 14.5,
+    "right_lost": 17.475728,
+    "checked": 51.75,
+    "worth": 16.2375
+   },
+   "121195": {
+    "said_wrong": 11.75,
+    "right_lost": 20.833333,
+    "checked": 56.25,
+    "worth": 17.0625
+   },
+   "121196": {
+    "said_wrong": 14.75,
+    "right_lost": 17.699115,
+    "checked": 38.75,
+    "worth": 23.5625
+   },
+   "121197": {
+    "said_wrong": 14.75,
+    "right_lost": 16.4,
+    "checked": 52.0,
+    "worth": 23.825
+   },
+   "121198": {
+    "said_wrong": 19.5,
+    "right_lost": 24.413146,
+    "checked": 36.5,
+    "worth": 11.9
+   },
+   "121199": {
+    "said_wrong": 10.25,
+    "right_lost": 16.740088,
+    "checked": 63.75,
+    "worth": 22.8125
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "assumption": "the most a memory can add",
+   "gate": "one-steadies-the-other",
+   "authored": 0.15,
+   "points": [
+    {
+     "value": 0.05,
+     "mean": -0.40625,
+     "interval_95": [
+      -0.52625,
+      -0.2825
+     ],
+     "verdict": "unclear"
+    },
+    {
+     "value": 0.15,
+     "mean": -1.2075,
+     "interval_95": [
+      -1.38125,
+      -1.035
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 0.3,
+     "mean": -2.6075,
+     "interval_95": [
+      -2.8175,
+      -2.40375
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": [
+    [
+     0.05,
+     0.15
+    ]
+   ]
+  },
+  {
+   "assumption": "the most a memory can add",
+   "gate": "both-do-no-harm",
+   "authored": 0.15,
+   "points": [
+    {
+     "value": 0.05,
+     "mean": 0.18775,
+     "interval_95": [
+      0.044812,
+      0.333688
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 0.15,
+     "mean": 0.619625,
+     "interval_95": [
+      0.427125,
+      0.820312
+     ],
+     "verdict": "holds"
+    },
+    {
+     "value": 0.3,
+     "mean": 0.992438,
+     "interval_95": [
+      0.739062,
+      1.2495
+     ],
+     "verdict": "holds"
+    }
+   ],
+   "verdict_changes_between": []
+  }
+ ]
+}
