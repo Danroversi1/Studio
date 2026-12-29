@@ -1,0 +1,12 @@
+{
+  "round_sha256": "1cb7a94f9ecc70f8a02c496398f0b5d067dd276e25194d32285c574856642aa5",
+  "simulator_sha256": {
+    "sims/it_could_tell.py": "512045319cb84cf9617c8aa104ae86edda751b92b9a509f4bf4f1a35d4ac1904",
+    "sims/nobody_could.py": "befdbb9de628064a6c49d7c521dc924082ed32b025905fd031cadf0bc3310f4e",
+    "sims/he_read_it.py": "218b76cf6d60372b1b06c633effdb316b6d5f5ec67e8513a3bed7ed2194a7b46",
+    "sims/show_me_what_failed.py": "a84fbf7d666997227b73ef39ad06c9ac7d14646e02f871dacd09e8b3c63f01f0",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f",
+    "sims/the_president_decides.py": "997832ac8104119c809c937c45342225a5254a3922e4f986f4144da9f85b6f90"
+  },
+  "registration_id": "45ccb00561bd21d5"
+}
