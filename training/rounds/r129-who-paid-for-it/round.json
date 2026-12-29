@@ -1,0 +1,444 @@
+{
+  "question": "Mr X is mostly right and was badly wrong once. What does one sentence of Johnny's bring to his mind, and does it matter who paid for the disaster?",
+  "kind": "Claude's design and numbers for Dan's Mr X of December 29; he goes by the few earlier cases that come to mind; who paid and Johnny's sentence are set by hand, everything else follows; only harm done by Mr X is counted; all numbers assumed; outside canon except that he is mostly right and has been badly wrong",
+  "follows": "r128-who-could-have",
+  "simulator": {
+    "module": "sims.who_paid_for_it",
+    "files": [
+      "sims/who_paid_for_it.py",
+      "sims/it_reaches_mr_x.py"
+    ]
+  },
+  "seeds": [
+    139734,
+    139735,
+    139736,
+    139737,
+    139738,
+    139739,
+    139740,
+    139741,
+    139742,
+    139743,
+    139744,
+    139745,
+    139746,
+    139747,
+    139748,
+    139749,
+    139750,
+    139751,
+    139752,
+    139753,
+    139754,
+    139755,
+    139756,
+    139757,
+    139758,
+    139759,
+    139760,
+    139761,
+    139762,
+    139763,
+    139764,
+    139765,
+    139766,
+    139767,
+    139768,
+    139769,
+    139770,
+    139771,
+    139772,
+    139773,
+    139774,
+    139775,
+    139776,
+    139777,
+    139778,
+    139779,
+    139780,
+    139781,
+    139782,
+    139783,
+    139784,
+    139785,
+    139786,
+    139787,
+    139788,
+    139789,
+    139790,
+    139791,
+    139792,
+    139793,
+    139794,
+    139795,
+    139796,
+    139797,
+    139798,
+    139799,
+    139800,
+    139801,
+    139802,
+    139803,
+    139804,
+    139805,
+    139806,
+    139807,
+    139808,
+    139809,
+    139810,
+    139811,
+    139812,
+    139813,
+    139814,
+    139815,
+    139816,
+    139817,
+    139818,
+    139819,
+    139820,
+    139821,
+    139822,
+    139823,
+    139824,
+    139825,
+    139826,
+    139827,
+    139828,
+    139829,
+    139830,
+    139831,
+    139832,
+    139833,
+    139834,
+    139835,
+    139836,
+    139837,
+    139838,
+    139839,
+    139840,
+    139841,
+    139842,
+    139843,
+    139844,
+    139845,
+    139846,
+    139847,
+    139848,
+    139849,
+    139850,
+    139851,
+    139852,
+    139853,
+    139854,
+    139855,
+    139856,
+    139857,
+    139858,
+    139859,
+    139860,
+    139861,
+    139862,
+    139863,
+    139864,
+    139865,
+    139866,
+    139867,
+    139868,
+    139869,
+    139870,
+    139871,
+    139872,
+    139873,
+    139874,
+    139875,
+    139876,
+    139877,
+    139878,
+    139879,
+    139880,
+    139881,
+    139882,
+    139883,
+    139884,
+    139885,
+    139886,
+    139887,
+    139888,
+    139889,
+    139890,
+    139891,
+    139892,
+    139893,
+    139894,
+    139895,
+    139896,
+    139897,
+    139898,
+    139899,
+    139900,
+    139901,
+    139902,
+    139903,
+    139904,
+    139905,
+    139906,
+    139907,
+    139908,
+    139909,
+    139910,
+    139911,
+    139912,
+    139913,
+    139914,
+    139915,
+    139916,
+    139917,
+    139918,
+    139919,
+    139920,
+    139921,
+    139922,
+    139923,
+    139924,
+    139925,
+    139926,
+    139927,
+    139928,
+    139929,
+    139930,
+    139931,
+    139932,
+    139933
+  ],
+  "smoke_seeds": [
+    139934,
+    139935
+  ],
+  "arms": {
+    "main": {}
+  },
+  "gates": [
+    {
+      "id": "mostly-right",
+      "claim": "At most 20 in 100 of his earlier repairs failed",
+      "metric": "failed",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "it-rarely-comes-by-itself",
+      "claim": "If he paid for the disaster, it comes to his mind by itself in at most 35 of 100",
+      "metric": "thinks_of_it_he_paid_nothing",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 35.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "facts-alone",
+      "claim": "If he paid and Johnny adds nothing to the facts, at least 48 of 100 end in harm",
+      "metric": "harm_he_paid_nothing_race",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 48.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "asked-about-it",
+      "claim": "If Johnny asks about the one that went wrong, at most 16",
+      "metric": "harm_he_paid_wrong_race",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 16.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "asking-helps",
+      "claim": "So asking prevents at least 38",
+      "metric": "asking_helps_race",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 38.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "asking-hurts",
+      "claim": "If others paid, the same question adds at least 2",
+      "metric": "asking_hurts_race",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "who-paid",
+      "claim": "After the same question, at least 55 more end in harm if others paid than if he did",
+      "metric": "who_paid_race",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 55.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "worth-asking-anyway",
+      "claim": "If Johnny doesn't know who paid and both are equally likely, asking still prevents at least 15",
+      "metric": "not_knowing_race",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 15.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "only-you",
+      "claim": "'Only you can do this' adds at least 2, even if he paid",
+      "metric": "flattery_race",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "without-armand",
+      "claim": "If Armand isn't behind him, asking still prevents at least 14",
+      "metric": "asking_helps_alone",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 14.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how much more easily something comes to mind if somebody speaks of it",
+      "gate": "asking-helps",
+      "authored": 4.0,
+      "values": [
+        0.0,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "set": {
+        "dial": [
+          "speaks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more easily something comes to mind if somebody speaks of it",
+      "gate": "asking-hurts",
+      "authored": 4.0,
+      "values": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "set": {
+        "dial": [
+          "speaks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more easily something comes to mind the more it meant to him",
+      "gate": "it-rarely-comes-by-itself",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "stirs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more easily something comes to mind the more it meant to him",
+      "gate": "asking-helps",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "stirs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what the disaster cost him",
+      "gate": "asking-helps",
+      "authored": 10.0,
+      "values": [
+        3.0,
+        10.0,
+        30.0
+      ],
+      "set": {
+        "dial": [
+          "terrible",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what it cost him if others paid",
+      "gate": "asking-hurts",
+      "authored": 0.0,
+      "values": [
+        0.0,
+        1.0,
+        3.0
+      ],
+      "set": {
+        "dial": [
+          "felt",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many cases come to mind",
+      "gate": "asking-helps",
+      "authored": 8,
+      "values": [
+        4,
+        8,
+        16
+      ],
+      "set": {
+        "dial": [
+          "recalls",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many cases he has behind him",
+      "gate": "it-rarely-comes-by-itself",
+      "authored": 200,
+      "values": [
+        50,
+        200,
+        800
+      ],
+      "set": {
+        "dial": [
+          "career",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}
