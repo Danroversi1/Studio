@@ -8,7 +8,7 @@ from unittest import mock
 
 from sims import carried_trust, fresh_years, he_changes, his_word, kept_offers, more_chances
 from trainloop import __main__ as cli
-from trainloop import checkpoint, memories, score, scorecard, simulate, spec
+from trainloop import again, checkpoint, memories, score, scorecard, simulate, spec
 
 SIM = 'def run(params, seed):\n    return {"x": params["lift"] + (seed % 3) * 0.1}\n'
 
@@ -95,7 +95,7 @@ class LoopTest(unittest.TestCase):
         def same(change):
             new = json.loads(json.dumps(base))
             change(new)
-            return bool(cli.same_but_for_rounding(base, new))
+            return bool(again.same_but_for_rounding(base, new))
 
         def add(new, life, metric, by):
             new["results"]["on"][str(life)][metric] += by

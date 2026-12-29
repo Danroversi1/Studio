@@ -40,7 +40,7 @@ jobs:
             number=$((number + 1))
             [ $((number % 4)) -eq "$PART" ] || continue
             code=0
-            python3 -m trainloop verify "$(basename "$result" .json)" || code=$?
+            python3 -m trainloop.again "$(basename "$result" .json)" || code=$?
             # 3 means the round uses files that are not in this public repository.
             if [ "$code" -eq 3 ]; then echo "::notice::$result was not rerun here"; continue; fi
             [ "$code" -eq 0 ] || exit "$code"
