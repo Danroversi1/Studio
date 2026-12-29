@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3]
+        part: [0, 1, 2, 3, 4, 5]
     defaults:
       run:
         working-directory: training
@@ -36,9 +36,9 @@ jobs:
           number=0
           for result in results/r*.json; do
             [ -e "$result" ] || continue
-            # Every fourth result is this job's. The other three jobs take the rest.
+            # Every sixth result is this job's. The other five jobs take the rest.
             number=$((number + 1))
-            [ $((number % 4)) -eq "$PART" ] || continue
+            [ $((number % 6)) -eq "$PART" ] || continue
             code=0
             python3 -m trainloop.again "$(basename "$result" .json)" || code=$?
             # 3 means the round uses files that are not in this public repository.
