@@ -90,3 +90,4 @@
 {"round": "r126-wrong-before", "at": "2026-12-29T10:55:44+00:00", "registration_id": "8114f8b364e86890", "python": "3.12.3", "results_sha256": "1524690ffe6d4f4b3b0f939246547da2c76e69bdb39efcd80e418059ae4f0cd7", "passed": true}
 {"round": "r127-stand-down", "at": "2026-12-29T12:21:21+00:00", "registration_id": "a3a21a6efb530a8b", "python": "3.12.3", "results_sha256": "4353ba9fe12ea1487f9c86392e1da99d75903363b01050010d9928a7fe3e5c6a", "passed": true}
 {"round": "r128-who-could-have", "at": "2026-12-29T13:42:58+00:00", "registration_id": "d405a72cb99b9b4b", "python": "3.12.3", "results_sha256": "0dc09fd185c0684bb35b0293c98c650fa8c05adf0e39739c3b4c756be450adff", "passed": true}
+{"round": "r129-who-paid-for-it", "at": "2026-12-29T17:34:40+00:00", "registration_id": "d1befe069c199f54", "python": "3.12.3", "results_sha256": "5a47e145daf1a7aa9a9b528903aa69ea6a5aaa41880bee6ced7612032838c6a7", "passed": true}
