@@ -81,3 +81,4 @@
 {"round": "r117-ilya-is-told", "at": "2026-12-29T00:54:14+00:00", "registration_id": "af92f3693973a951", "python": "3.12.3", "results_sha256": "5defa235bfa4ccff68200ce5035e80eccbedc171c2e0de5564bf56c247c117d4", "passed": true}
 {"round": "r118-it-reaches-mr-x", "at": "2026-12-29T01:06:30+00:00", "registration_id": "e6d5640977779400", "python": "3.12.3", "results_sha256": "8a7d8c0aa39fb07150a21f48f40ad82863e8f0f0de77c1fd9a9975734bd93fd6", "passed": true}
 {"round": "r119-the-president-decides", "at": "2026-12-29T01:48:05+00:00", "registration_id": "a7897221c9ba6ab0", "python": "3.12.3", "results_sha256": "2bdb4b1dd5b9f34d0d14c7707fb8d2a18c18d820387420b5871cd349ce04b963", "passed": true}
+{"round": "r120-they-all-agreed", "at": "2026-12-29T02:11:17+00:00", "registration_id": "f7987e0e63669cd8", "python": "3.12.3", "results_sha256": "02f3b99e8a48885d6474fba6fc08db85a2892ed3bcebfef2ba339ae1724df2af", "passed": true}
