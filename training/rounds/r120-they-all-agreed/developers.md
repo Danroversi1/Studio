@@ -31,6 +31,16 @@ Harm in his hands, after he looked for the flaw and mended what he found:
 - **That they had read an earlier version is no false alarm here:** 20% harm. GPT expected little information in it. In our world a change often brings a new flaw.
 - **Silence isn't good news.** If he has heard nothing, harm is 3 points likelier than if he knows that it worked, and he learns that.
 
+## Corrected after GPT's review (December 29, UTC)
+
+- **Asking is free and always answered rightly here.** The 41% is for a page of the same version whose failure had to do with it; the 50% of the man who joins pools all kinds. GPT worked out the others from our saved lives: earlier version 42%, unrelated failure 88%.
+- **What failed matters more than which version they read.** GPT withdrew its expectation about the earlier version.
+- **"He sees all that they see" is too strong a name.** They have no special knowledge there, but each still misses things by chance.
+- **We pick how he learns, he doesn't.** "He hardly notices" means that his overall record hardly shows it. Whether he could notice by looking at his own mistakes on such pages (about 35 in 600) isn't tested.
+- **The new fields are of the same sort as the old ones.** A quite different kind of mind behind the page isn't tested.
+- **The man who joins is almost undecided:** he expects 18.15%, and above 17.82% trying it out first is worth more. So small changes move many lives.
+- **The 90% is ours, not canon.** Canon is that nobody could understand it and that a small trial would have shown it. In this world no page can do harm in more than 71.5%.
+
 ## What it depends on
 
 | Assumption | If it changes |
@@ -43,7 +53,7 @@ Harm in his hands, after he looked for the flaw and mended what he found:
 
 ## Limits
 
-- **A flaw that nobody can see is far worse than the average flaw here.** By canon the page of the film does harm in about 90% of tries. The best of these learners expects 24%. Learning this lesson makes him careful; it doesn't tell him what he holds.
+- **A flaw that nobody can see is far worse than the average flaw here.** In rounds 118 and 119 we let the page of the film do harm in 90% of tries. The best of these learners expects 24%. Learning this lesson makes him careful; it doesn't tell him what he holds.
 - That a flaw which good readers passed lies deeper is true by construction. How much that is worth to him, and what it does to his choice, isn't.
 - That adding up can't learn a turn is arithmetic.
 - There is no rival in it. In round 118 the race made him go at once with higher odds of harm than these. The two aren't joined yet.
