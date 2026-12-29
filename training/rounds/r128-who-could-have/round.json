@@ -1,0 +1,406 @@
+{
+  "question": "Who could have stopped the second accident: Johnny, Ilya, Armand or Mr X? One warning, one chain.",
+  "kind": "Claude's design and numbers, joining rounds 126 and 127 for Dan's question of what happens as the page climbs; every step first set by hand in all combinations, then chosen by the people themselves; only harm done by Mr X is counted; all numbers assumed; outside canon",
+  "follows": "r127-stand-down",
+  "simulator": {
+    "module": "sims.who_could_have",
+    "files": [
+      "sims/who_could_have.py",
+      "sims/wrong_before.py",
+      "sims/stand_down.py",
+      "sims/ilya_decides.py",
+      "sims/it_reaches_mr_x.py"
+    ]
+  },
+  "seeds": [
+    139532,
+    139533,
+    139534,
+    139535,
+    139536,
+    139537,
+    139538,
+    139539,
+    139540,
+    139541,
+    139542,
+    139543,
+    139544,
+    139545,
+    139546,
+    139547,
+    139548,
+    139549,
+    139550,
+    139551,
+    139552,
+    139553,
+    139554,
+    139555,
+    139556,
+    139557,
+    139558,
+    139559,
+    139560,
+    139561,
+    139562,
+    139563,
+    139564,
+    139565,
+    139566,
+    139567,
+    139568,
+    139569,
+    139570,
+    139571,
+    139572,
+    139573,
+    139574,
+    139575,
+    139576,
+    139577,
+    139578,
+    139579,
+    139580,
+    139581,
+    139582,
+    139583,
+    139584,
+    139585,
+    139586,
+    139587,
+    139588,
+    139589,
+    139590,
+    139591,
+    139592,
+    139593,
+    139594,
+    139595,
+    139596,
+    139597,
+    139598,
+    139599,
+    139600,
+    139601,
+    139602,
+    139603,
+    139604,
+    139605,
+    139606,
+    139607,
+    139608,
+    139609,
+    139610,
+    139611,
+    139612,
+    139613,
+    139614,
+    139615,
+    139616,
+    139617,
+    139618,
+    139619,
+    139620,
+    139621,
+    139622,
+    139623,
+    139624,
+    139625,
+    139626,
+    139627,
+    139628,
+    139629,
+    139630,
+    139631,
+    139632,
+    139633,
+    139634,
+    139635,
+    139636,
+    139637,
+    139638,
+    139639,
+    139640,
+    139641,
+    139642,
+    139643,
+    139644,
+    139645,
+    139646,
+    139647,
+    139648,
+    139649,
+    139650,
+    139651,
+    139652,
+    139653,
+    139654,
+    139655,
+    139656,
+    139657,
+    139658,
+    139659,
+    139660,
+    139661,
+    139662,
+    139663,
+    139664,
+    139665,
+    139666,
+    139667,
+    139668,
+    139669,
+    139670,
+    139671,
+    139672,
+    139673,
+    139674,
+    139675,
+    139676,
+    139677,
+    139678,
+    139679,
+    139680,
+    139681,
+    139682,
+    139683,
+    139684,
+    139685,
+    139686,
+    139687,
+    139688,
+    139689,
+    139690,
+    139691,
+    139692,
+    139693,
+    139694,
+    139695,
+    139696,
+    139697,
+    139698,
+    139699,
+    139700,
+    139701,
+    139702,
+    139703,
+    139704,
+    139705,
+    139706,
+    139707,
+    139708,
+    139709,
+    139710,
+    139711,
+    139712,
+    139713,
+    139714,
+    139715,
+    139716,
+    139717,
+    139718,
+    139719,
+    139720,
+    139721,
+    139722,
+    139723,
+    139724,
+    139725,
+    139726,
+    139727,
+    139728,
+    139729,
+    139730,
+    139731
+  ],
+  "smoke_seeds": [
+    139732,
+    139733
+  ],
+  "arms": {
+    "main": {},
+    "dear_name": {
+      "ours": {
+        "name": 3.0
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "silence-and-hurry",
+      "claim": "If Ilya keeps quiet, Mr X doesn't know who approved the page and Armand races, at least 45 of 100 end in harm",
+      "metric": "harm_quiet_unaware_races",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 45.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "all-three",
+      "claim": "If Ilya speaks, Mr X knows and Armand steps back, at most 9",
+      "metric": "harm_speaks_knows_waits",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 9.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "ilya-alone",
+      "claim": "Ilya alone prevents at least 22",
+      "metric": "alone_ilya",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 22.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "armand-alone",
+      "claim": "Armand alone at least 14",
+      "metric": "alone_armand",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 14.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-truth-alone",
+      "claim": "That Mr X learns who approved it, alone, prevents at least 6",
+      "metric": "alone_approval",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 6.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "each-counts-less-later",
+      "claim": "If Ilya has spoken and Mr X knows, Armand's step back prevents at most 12 more",
+      "metric": "last_armand",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 12.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "by-themselves-still-harm",
+      "claim": "If all choose for themselves, at least 12 still end in harm",
+      "metric": "chain_told_unaware",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 12.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "johnny-spares-his-friend",
+      "claim": "If a wrong warning costs Ilya three times as much and Johnny spares him the truth, at least 34 end in harm",
+      "metric": "chain_spared_unaware",
+      "arm": "dear_name",
+      "op": ">=",
+      "threshold": 34.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "one-honest-sentence",
+      "claim": "If Johnny tells him, at least 20 fewer",
+      "metric": "johnny_spares",
+      "arm": "dear_name",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "it-moves-armand-too",
+      "claim": "and at least 7 more of 100 Armands step back, because they hear the warning",
+      "metric": "armand_moved",
+      "arm": "dear_name",
+      "op": ">=",
+      "threshold": 7.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "what a wrong warning costs Ilya",
+      "gate": "one-honest-sentence",
+      "authored": 3.0,
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        6.0
+      ],
+      "set": {
+        "dial": [
+          "name",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many kinds of thing are beyond everybody",
+      "gate": "one-honest-sentence",
+      "authored": 0.3,
+      "values": [
+        0.0,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many kinds of thing are beyond everybody",
+      "gate": "ilya-alone",
+      "authored": 0.3,
+      "values": [
+        0.1,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many kinds of thing are beyond everybody",
+      "gate": "armand-alone",
+      "authored": 0.3,
+      "values": [
+        0.1,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what harm done by Mr X weighs with Armand",
+      "gate": "it-moves-armand-too",
+      "authored": 2.5,
+      "values": [
+        0.0,
+        2.5,
+        5.0
+      ],
+      "set": {
+        "dial": [
+          "care_armand",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}
