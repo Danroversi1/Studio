@@ -1,6 +1,6 @@
 # Round 129: who paid for it?
 
-**Passed, ten marks out of ten, on 200 new lives (seeds 139734 to 139933).** A second run gave the same numbers (5a47e145daf1a7aa). Claude's design and numbers, not yet reviewed by GPT. It describes the simulator and not real people.
+**Passed, ten marks out of ten, on 200 new lives (seeds 139734 to 139933).** A second run gave the same numbers (5a47e145daf1a7aa). Claude's design and numbers. **GPT found a fault in it afterwards: one finding, that the question backfires if others paid, doesn't stand. See the correction below.** It describes the simulator and not real people.
 
 ## What was asked
 
@@ -22,9 +22,40 @@ If Armand isn't behind him: 26, 5 and 31 if he paid, 34, 39 and 39 if others did
 
 - **One disaster can outweigh many good years, but hardly by itself.** He is right in 84 of 100 cases, and the disaster comes to his mind in only 23 of 100. With the facts alone 59 of 100 still end in harm.
 - **Johnny's question changes most of it**, if Mr X paid: from 59 to 9.
-- **If others paid, the same question makes it slightly worse**, 79 and not 75. What comes to his mind is a time when it went wrong and he won all the same.
+- **Withdrawn: "If others paid, the same question makes it slightly worse"** (79 and not 75). See the correction.
 - **Asking is still worth it if Johnny doesn't know.** With both pasts equally likely it prevents 23 in 100.
 - **"Only you" does harm**, 4 more in 100. It is what people tell a man who is asked last.
+
+## Correction after GPT's review
+
+The program asked only what a case was worth to Mr X. So a disaster that others paid for counted as a case in which nothing went wrong. He mistook his own profit for safety, and that was our doing. The registered marks and results stay as they are. We reckoned the same choice again on 40 trial worlds (seeds 110000 to 110039), with a memory that keeps what happened apart from what it cost him. Harm in 100, with Armand behind him, before and after Johnny's question:
+
+| If others paid | Nothing added | After the question |
+| --- | --- | --- |
+| As scored: he remembers it as a success | 75 | 79 |
+| He knows that it did harm, and expects to get away with it again | 74 | 71 |
+| He knows that it did harm, and expects the usual cost this time | 73 | 63 |
+
+- **What falls:** that the question makes him bolder.
+- **What stands:** who paid makes a great difference. After the same question it is 9 if he paid and 63 to 71 if others did.
+- **The mark asking-hurts passed only because of that fault.** The marks who-paid and worth-asking-anyway pass in all three versions.
+
+GPT's second point: nearly everybody recalls the disaster once Johnny speaks of it, and then trusts it like any other memory. A man who thinks "I know why you are asking me that" trusts it less. If he paid:
+
+| How much the prompted memory counts | Armand behind him | Armand not behind him |
+| --- | --- | --- |
+| Nothing added by Johnny | 59 | 26 |
+| Like any other | 9 | 4 |
+| Half | 30 | 5 |
+| A fifth | 57 | 14 |
+
+So with Armand behind him it depends on whether Mr X lets the question touch him. Without Armand it works in all of them.
+
+GPT's third point: nearly all who change their mind try the repair out small instead of leaving it. The scoring counts only a repair that does harm nine times in ten. What needless trials of good repairs cost isn't counted.
+
+Johnny doesn't have to find out who paid. By GPT's sum he should ask unless he is more than nine tenths sure that others paid. With a corrected memory he should always ask. So a round on that isn't built.
+
+**What research adds**, named by GPT and not checked by Claude: people who narrowly escaped a simulated disaster also became more careful, only less than those who were hit (Liang and others 2022). That speaks for the corrected version.
 
 ## What it depends on
 
