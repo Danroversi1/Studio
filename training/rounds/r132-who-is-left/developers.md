@@ -10,7 +10,7 @@ In round 131 anybody could take the thing out within a day, everywhere. Here tha
 
 All of it is beyond everybody.
 
-| | The same hands are needed twice | A crew of its own, as large |
+| | The same hands are needed twice | A crew of its own, on top |
 | --- | --- | --- |
 | Months of harm | 16.3 | 9.3 |
 | With the good counted | 9.9 | 3.8 |
@@ -31,6 +31,13 @@ All of it is beyond everybody.
 - **Now repairing does lose, with the good counted**: 9.9 against 3.0 for doing nothing. In round 131 the two were close.
 - In ordinary kinds repairing is still 9.7 months better than doing nothing.
 
+## Corrected after GPT's review (gpt-who-is-left.md)
+
+- **The rival isn't quite fair.** We called it "as many hands". But its crew comes on top of whoever holds up the people who are hit, so that world has more hands in all. The 7.0 months are the price of being needed twice against having additional people, not against organizing the same ones better. That needs one workforce to share out, with the best fixed reserve as rival.
+- **What is built in and what is learned.** That helping leaves fewer hands is built in. That they expect it, and so no longer order it out, is learned.
+- **Does the order expire?** No, it stands until somebody orders a repair, and it costs nothing by itself. But whoever gives it can't also order a repair in his four months. On six practice lives, making every Armand order it out spared 0.9 months, and making every Mr X do so cost 2.0. So for Mr X not ordering it was right by the calendar we count, which ends eight months after his turn.
+- **Not the same people are asked.** 34 of 100 histories reach Mr X in one world and 15 in the other, so the 1 and the 95 don't describe the same situations.
+
 ## What it depends on
 
 | | Needed twice adds | Governments that order it out | Repairing loses |
@@ -50,7 +57,7 @@ All of it is beyond everybody.
 
 So it takes three things together: too few hands, growing reliance, and repairs that reach nearly everywhere. Without either of the last two the difference even turns round. That comes from how they choose: with a crew they take it out in cases where, beyond everybody, leaving it to be repaired would have cost less. "Repairing loses" is the most fragile finding. How many hands there are is our number and rests on nothing.
 
-"They can still learn better in time" also falls quickly: with hands for everybody as at the beginning, full weight on others' failures spares 4.9 months.
+That knowing better comes too late also falls quickly: with hands for everybody as at the beginning, full weight on others' failures spares 4.9 months.
 
 ## Tried first and not built
 

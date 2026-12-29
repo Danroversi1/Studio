@@ -1,0 +1,560 @@
+{
+  "question": "Mr X solves it and later something happens that nobody can explain, or he doesn't solve it. What becomes of the same world?",
+  "kind": "Dan's two questions of December 29, Claude's program and numbers, on rounds 131 and 132; where the event comes from is reported apart and never told; who chooses what follows from what they learned from many earlier histories; all numbers assumed; outside canon except that Mr X's repair works",
+  "follows": "r132-who-is-left",
+  "simulator": {
+    "module": "sims.another_event",
+    "files": [
+      "sims/another_event.py",
+      "sims/who_is_left.py",
+      "sims/each_fix.py"
+    ]
+  },
+  "seeds": [
+    140342,
+    140343,
+    140344,
+    140345,
+    140346,
+    140347,
+    140348,
+    140349,
+    140350,
+    140351,
+    140352,
+    140353,
+    140354,
+    140355,
+    140356,
+    140357,
+    140358,
+    140359,
+    140360,
+    140361,
+    140362,
+    140363,
+    140364,
+    140365,
+    140366,
+    140367,
+    140368,
+    140369,
+    140370,
+    140371,
+    140372,
+    140373,
+    140374,
+    140375,
+    140376,
+    140377,
+    140378,
+    140379,
+    140380,
+    140381,
+    140382,
+    140383,
+    140384,
+    140385,
+    140386,
+    140387,
+    140388,
+    140389,
+    140390,
+    140391,
+    140392,
+    140393,
+    140394,
+    140395,
+    140396,
+    140397,
+    140398,
+    140399,
+    140400,
+    140401,
+    140402,
+    140403,
+    140404,
+    140405,
+    140406,
+    140407,
+    140408,
+    140409,
+    140410,
+    140411,
+    140412,
+    140413,
+    140414,
+    140415,
+    140416,
+    140417,
+    140418,
+    140419,
+    140420,
+    140421,
+    140422,
+    140423,
+    140424,
+    140425,
+    140426,
+    140427,
+    140428,
+    140429,
+    140430,
+    140431,
+    140432,
+    140433,
+    140434,
+    140435,
+    140436,
+    140437,
+    140438,
+    140439,
+    140440,
+    140441
+  ],
+  "smoke_seeds": [
+    140442,
+    140443
+  ],
+  "arms": {
+    "main": {}
+  },
+  "gates": [
+    {
+      "id": "right-to-solve-it",
+      "claim": "If nothing more happens, solving it leaves them at least 55 months better, with the good counted",
+      "metric": "solving_pays_if_quiet",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 55.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "solved-is-worse-if-it-comes",
+      "claim": "If something comes later, there are at least 40 more months of harm than if he had never solved it and nothing else had come",
+      "metric": "worse_than_unsolved",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 40.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-same-event-hurts-more",
+      "claim": "The same event from somewhere else does at least 35 more months of harm where he had solved it than where he hadn't",
+      "metric": "same_event_worse",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 35.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-longer-quiet-the-larger",
+      "claim": "After two quiet years it hits at least 1.6 times as hard as in the first half year",
+      "metric": "quiet_makes_it_larger",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 1.6,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "suspected-early",
+      "claim": "In the first half year his repair was the cause in at least 38 of 100 such events they had known",
+      "metric": "suspects_early",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 38.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "hardly-suspected-late",
+      "claim": "After two quiet years in at most 25",
+      "metric": "suspects_late",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 25.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "nobody-can-tell",
+      "claim": "How many order it out differs by at most 3 in 100, whichever it was",
+      "metric": "looks_alike",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 3.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "they-order-it-out",
+      "claim": "At least 65 of 100 order it out at some time after the event",
+      "metric": "ordered_out",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 65.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "still-there",
+      "claim": "and at the end at least 55 of 100 places still have it",
+      "metric": "still_there",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 55.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "keep-a-way-thing",
+      "claim": "Had a fifth of the places been kept able to do without it, that would have spared at least 25 months if it came from the thing",
+      "metric": "keeping_spares_thing",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 25.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "keep-a-way-else",
+      "claim": "and at least 8 if it came from somewhere else",
+      "metric": "keeping_spares_else",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 8.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "keeping-costs",
+      "claim": "If nothing happens, keeping them costs at most 13 months of good",
+      "metric": "keeping_costs_if_quiet",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 13.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 0.5,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 0.5,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much they can come to rely on it at most",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 3.0,
+      "values": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "set": {
+        "dial": [
+          "most",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much they can come to rely on it at most",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 3.0,
+      "values": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "set": {
+        "dial": [
+          "most",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often it comes again",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 0.1,
+      "values": [
+        0.02,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "again",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often it comes again",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 0.1,
+      "values": [
+        0.02,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "again",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often something like it comes from somewhere else",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 0.003,
+      "values": [
+        0.003,
+        0.01
+      ],
+      "set": {
+        "dial": [
+          "elsewhere",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often something like it comes from somewhere else",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 0.003,
+      "values": [
+        0.003,
+        0.01
+      ],
+      "set": {
+        "dial": [
+          "elsewhere",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much worse it is to be hit when nobody does without it",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 1.0,
+      "values": [
+        0.0,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much worse it is to be hit when nobody does without it",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 1.0,
+      "values": [
+        0.0,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often the thing holds something that shows late",
+      "gate": "solved-is-worse-if-it-comes",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "slow_deep",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often the thing holds something that shows late",
+      "gate": "the-longer-quiet-the-larger",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "slow_deep",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "still-there",
+      "authored": 0.5,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "still-there",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "keep-a-way-thing",
+      "authored": 0.5,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "keep-a-way-thing",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much they can come to rely on it at most",
+      "gate": "keep-a-way-thing",
+      "authored": 3.0,
+      "values": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "set": {
+        "dial": [
+          "most",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}
