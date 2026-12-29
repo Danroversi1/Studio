@@ -77,3 +77,4 @@
 {"round": "r112-she-has-changed", "at": "2026-12-28T22:42:07+00:00", "registration_id": "a3ffa8a77ed13ea4", "python": "3.12.3", "results_sha256": "8ea133344b58770b5e1e2041cd959b95c07061154c5f1aed9b127050c92479a9", "passed": true}
 {"round": "r113-what-she-saw", "at": "2026-12-28T23:19:46+00:00", "registration_id": "5720a153d09a2c72", "python": "3.12.3", "results_sha256": "f475e8ab6f5dee60e7f16ea50c218cc221b6e47db734b694ba1464e7cb040776", "passed": true}
 {"round": "r114-he-read-it", "at": "2026-12-28T23:43:42+00:00", "registration_id": "75403726fdf82732", "python": "3.12.3", "results_sha256": "902c3911330d2f91048f2084363507bab60c0231d6e0882c938cbf0f971098c2", "passed": true}
+{"round": "r115-nobody-could", "at": "2026-12-29T00:08:21+00:00", "registration_id": "ff4092b2039a2168", "python": "3.12.3", "results_sha256": "6f2932b4d945b2a12b2474f8d02009122cb21679ce2b717e2ca975e8faed8374", "passed": true}
