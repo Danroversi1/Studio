@@ -20,6 +20,18 @@ Three things can reach Mr X: what the finding can do, that it did harm, and that
 - **Armand always tries it out first if he is alone with it.** That Mr X has it makes him rush in 9.5% of the lives.
 - **The trial together is taken up in 23%** and spares 5 points.
 
+## Corrected after GPT's review (December 29, UTC)
+
+- **The 90% is ours, not a finding.** That mending fails in 90% is assumed, and the 4.5% is just 0.90 times a trial that misses 5%. What was found is that he uses it at once.
+- **Keeping it is only as safe as he is far from it.** If he finds it by himself with chance p, a second accident comes in about 0.045 + 0.855 p. Telling him everything is then better only if p is above about 84% (77% with the trial together). Round 119 takes this up.
+- **Johnny's telling is perfect here.** Everything arrives and Mr X believes all of it. Whether he would believe Johnny isn't tested.
+- **Over seven retellings** one thing survives in 16%, all three in 0.4%, none in 59%. What the finding can do is always taken to arrive, also by word alone.
+- **That everybody's yes is a bad sign is partly given:** he learns only from failures, never from the pages that good people passed and that worked.
+- **Each judges the other by his own expectation of harm.** Mr X takes Armand to be as sure as he is, and the other way round.
+- **"He is the exception" can't change what he does,** by construction. It only shows what comes of it.
+- **The second accidents aren't split** into Mr X's and Armand's in the table.
+- **Checked:** with 40, 80 or 320 steps of answering each other the results are the same (120 of the lives).
+
 ## What it depends on
 
 | Assumption | If it changes |
