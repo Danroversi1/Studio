@@ -61,3 +61,13 @@ The plain table that GPT named as the strongest rival is what our Mr X uses.
 ## The canon
 
 "Nobody could have understood it" holds: he never understands it, he only learns that his repair isn't new. The line about Johnny's limits with people isn't tested.
+
+## Corrected after GPT's review
+
+The registered result stays as it is. These points change what may be said about it.
+
+- **A fault in the scoring of the trial, and it is ours.** If Mr X declined the trial, the second accident was reckoned from what he does on average over all he might have been shown, not from the very evidence that made him decline. Whether he goes on although the trial failed was left out too. Done rightly, on the same 600 lives, the trial leaves 17.3 second accidents in 100 instead of 16.4 if his repair had failed, and 8.0 instead of 7.8 over all. It still beats sharing (54.7) by 37 points instead of 38, and the president picks it in 83% instead of 84%. No mark changes its verdict.
+- **The race had settled.** We had tested that on one made-up population with 400 steps, while the scored lives use 80. On 90 of the scored lives 400 steps give the same numbers to two decimals.
+- **The reason to share is mostly our input.** Papers that settle nothing in 40% against 5% for the page give the page its advantage. That his repair fails in 90% while such ones failed in 50% makes him so easy to surprise. What was learned is how much that difference changes what he does under a race.
+- **The president knows Mr X too well here:** what he believes, how he reacts to proof, and which repair failed. That the president shares only with men who would listen comes from that. Say "if the president understands Mr X very well". Round 119 gives reason to doubt it.
+- **More than one way stops the same man.** Of the 74, having no rival stops 45 and being sure stops 36. 28 of them are the same people.

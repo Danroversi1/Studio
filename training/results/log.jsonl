@@ -83,3 +83,4 @@
 {"round": "r119-the-president-decides", "at": "2026-12-29T01:48:05+00:00", "registration_id": "a7897221c9ba6ab0", "python": "3.12.3", "results_sha256": "2bdb4b1dd5b9f34d0d14c7707fb8d2a18c18d820387420b5871cd349ce04b963", "passed": true}
 {"round": "r120-they-all-agreed", "at": "2026-12-29T02:11:17+00:00", "registration_id": "f7987e0e63669cd8", "python": "3.12.3", "results_sha256": "02f3b99e8a48885d6474fba6fc08db85a2892ed3bcebfef2ba339ae1724df2af", "passed": true}
 {"round": "r121-show-me-what-failed", "at": "2026-12-29T02:39:40+00:00", "registration_id": "cbe1556dc9f5cd18", "python": "3.12.3", "results_sha256": "14dd58f1aadbae7bf4a1f2aafebf2c98a7fef378aa482f758225cb0682c85490", "passed": true}
+{"round": "r122-it-could-tell", "at": "2026-12-29T03:06:16+00:00", "registration_id": "45ccb00561bd21d5", "python": "3.12.3", "results_sha256": "55e28a881f35693259d9a23ba39e9d39775cde559696db91ac5b450cd45655e4", "passed": true}
