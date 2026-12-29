@@ -1,0 +1,13 @@
+{
+  "round_sha256": "e720cee86c3c4fd6d6f88a98800b0f9abb52336c5299f0f5c0f35cef629376bb",
+  "simulator_sha256": {
+    "sims/the_last_resort.py": "70dfb15615d83803c25c98b254e0ba135490a60978bf0e6906fb7ddb1e471a2e",
+    "sims/who_paid_for_it.py": "1a075de762cbeff0353b57ad4213b37ff47ba298171a4181d29a62109942673c",
+    "sims/who_could_have.py": "b15e934f3ec96067a7e83c3d37f0dfef1a5f3ad25e8f62dcf953b52e72257ff7",
+    "sims/wrong_before.py": "0848242129ac7f86682a14a847504925b3d12ca33aaa36c62db8c891370bb173",
+    "sims/stand_down.py": "279915dd1560f5ac0d3d56d9ce4c23282cd9894d5bf3458ca6898804bd937581",
+    "sims/ilya_decides.py": "68f1463463325bc2b474259b5de8eb72170fb956db4c4f368465e1388ba6cc81",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f"
+  },
+  "registration_id": "6188d7346c8680f7"
+}
