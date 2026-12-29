@@ -1,6 +1,6 @@
 # Round 126: Ilya was wrong before
 
-**Passed, ten marks out of ten, on 300 new lives (seeds 139028 to 139327).** GPT's idea, Claude's numbers and program, not yet reviewed by GPT. It describes the simulator and not real people.
+**Passed, ten marks out of ten, on 300 new lives (seeds 139028 to 139327).** GPT's idea, Claude's numbers and program, reviewed by GPT afterwards (last section). It describes the simulator and not real people.
 
 ## What was asked
 
@@ -56,3 +56,13 @@ Harm in 100 warnings:
 ## The canon
 
 It uses the canon (nobody could have understood the page, and Ilya honestly said that it looked right) and changes nothing in it. What Ilya learns after the crash, and when, is still for Dan to decide. The line about Johnny's limits with people isn't tested.
+
+## Corrected after GPT's review
+
+The registered result stays as it is. The checks below were made afterwards on 60 of the scored lives and aren't registered.
+
+- **The turn needs two assumptions together.** Things beyond everybody look right, and they fail more often. Without the first, "it looks right to me" holds back 15 fewer than "it looks wrong", though Mr X knows. Without the second, 35 fewer. So the turn is no general rule about people who have been wrong.
+- **What stays without them:** knowing the past still makes "it looks right to me" more frightening than before, by 25 without the first, 7 without the second and 15 without both.
+- **It isn't only a matter of who stands near the line.** The share that was really harmful turns round as well: after "it looks right to me" 60 in 100 if Mr X knows only of the crash and 72 if he knows of Ilya, after "it looks wrong to me" 71 and 69.
+- **The turn in two parts:** 19 of 28 points come from the fact that some good reader had approved the page, 9 from the fact that it was Ilya. The 9 needn't be blame. Two looks by the same eyes tell less than two looks by different ones.
+- **"Dear name" is a price and nothing more.** Shame, standing and the fear of misleading somebody again can't be told apart here.
