@@ -1,6 +1,6 @@
 # Round 127: does Armand step back?
 
-**Passed, ten marks out of ten, on 200 new lives (seeds 139330 to 139529).** GPT's idea, Claude's numbers and program, not yet reviewed by GPT. It describes the simulator and not real people.
+**Passed, ten marks out of ten, on 200 new lives (seeds 139330 to 139529).** GPT's idea, Claude's numbers and program, reviewed by GPT afterwards (last section). It describes the simulator and not real people.
 
 ## What was asked
 
@@ -49,3 +49,14 @@ Armand and Mr X race for the same thing. Each has a repair of his own, and both 
 ## The canon
 
 It changes nothing in the canon. What kind of man Armand is stays open for Dan. The line about Johnny's limits with people isn't tested.
+
+## Corrected after GPT's review
+
+The registered result stays as it is, and the second run gave the same (4353ba9fe12ea148). The checks below were made afterwards on 40 of the scored lives and aren't registered.
+
+- **"The Armand who matters" was too much.** We had only shown who waits, not whose waiting would help. If an Armand who races were made to wait, it would prevent about 20 cases of harm in 100 races, whether he has little to win or much. Those with much to win matter because nearly all of them race. A third of all Armands is among them, and they hold about half of the harm that waiting could prevent (21 of 39 points over the three thirds).
+- **Most of that is his own harm.** Of the 21, 14 come from his own repair, which he then uses late, carefully or not at all. 6 come from Mr X.
+- **What it costs him:** in the middle about a sixth of the prize, for those with much to win as for the others.
+- **If both repairs come from the same page, much changes.** GPT's sum with the numbers of round 126: if both use theirs at once, there is an accident in 58 of 100 races if the two fail independently, in 56 if they share the difficulty, and in 36 if they fail together. If they fail together and one goes ahead, the care of the other no longer prevents an accident. It only prevents the second one.
+- **Next.** Both men may take two mistakes that come from the same page for two independent confirmations. That is GPT's proposal for the next round.
+- **Ilya's confession isn't built.** Against a verified record without his name, naming himself adds 0.001 in the best case.
