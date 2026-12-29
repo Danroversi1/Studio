@@ -51,3 +51,14 @@ A mind is right whenever people look. Can they find out whom it serves? It first
 ## The canon
 
 Nothing in it touches the canon. Whether such a mind exists isn't decided here. The line about Johnny's limits with people isn't tested.
+
+## Corrected after GPT's review
+
+The registered result stays as it is.
+
+- **The second row of the table was not what it says.** That mind believed that any matter might be checked, while people really went on checking mostly the easy ones. Reckoned afterwards on the same 600 lives with checks that are truly spread evenly: 81 of 100 pairs told apart, 8 in 100 still deceive. The same as before, so the row can stay.
+- **The 19.5% that deceive is our input:** three in ten with aims, times the 65% that such a mind is tempted on average. Only how much of it people find out was tested.
+- **People learned from something they could never see:** whether an earlier adviser had deceived them or was only wrong. And we took for granted that such a mind is like the advisers they knew.
+- **Ten checks is an average,** not the same number for each.
+- **The rival had fewer numbers to learn with** (four against six). So don't make much of the small lead of counting apart.
+- **Say it this way:** a patient mind can look honest for the whole time in which people decide whether to trust it.
