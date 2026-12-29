@@ -1,0 +1,677 @@
+{
+  "question": "Those who remember the disaster leave, and every year the others vote on the one safe place in five. Does it matter more what they remember, or what they are asked?",
+  "kind": "GPT's question about the good years and its objections (gpt-twice-review.md, gpt-good-years-review.md), Claude's program, numbers and the two wordings; people, world and dice are the same for every wording; all numbers assumed; outside canon except that Mr X's repair works",
+  "follows": "r134-twice",
+  "simulator": {
+    "module": "sims.good_years",
+    "files": [
+      "sims/good_years.py",
+      "sims/another_event.py",
+      "sims/who_is_left.py",
+      "sims/each_fix.py"
+    ]
+  },
+  "seeds": [
+    140546,
+    140547,
+    140548,
+    140549,
+    140550,
+    140551,
+    140552,
+    140553,
+    140554,
+    140555,
+    140556,
+    140557,
+    140558,
+    140559,
+    140560,
+    140561,
+    140562,
+    140563,
+    140564,
+    140565,
+    140566,
+    140567,
+    140568,
+    140569,
+    140570,
+    140571,
+    140572,
+    140573,
+    140574,
+    140575,
+    140576,
+    140577,
+    140578,
+    140579,
+    140580,
+    140581,
+    140582,
+    140583,
+    140584,
+    140585,
+    140586,
+    140587,
+    140588,
+    140589,
+    140590,
+    140591,
+    140592,
+    140593
+  ],
+  "smoke_seeds": [
+    140646,
+    140647
+  ],
+  "arms": {
+    "main": {},
+    "unsure": {
+      "ours": {
+        "often": 0.2
+      }
+    },
+    "slow": {
+      "ours": {
+        "leans": 0.02
+      }
+    },
+    "no_growth": {
+      "ours": {
+        "leans": 0.0
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "one-more-year-keeps",
+      "claim": "Where the danger is real and they are asked for one more year, at least 85 of 100 still keep the fifth after four years",
+      "metric": "kept_one_year_4",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 85.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "for-good-gives-up",
+      "claim": "Asked whether they keep it for good, at most 50",
+      "metric": "kept_for_good_4",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 50.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-wording",
+      "claim": "so that the wording moves at least 40 of 100",
+      "metric": "wording",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 40.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-wording-saves",
+      "claim": "Being asked for one more year spares at least 5 months over all histories, real danger or not",
+      "metric": "wording_saves",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 5.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "better-than-always",
+      "claim": "It is at least 4 months better than keeping the fifth for all time",
+      "metric": "beats_always",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "better-than-never",
+      "claim": "and at least 10 months better than giving it up on the first day",
+      "metric": "beats_never",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "one-year-is-enough",
+      "claim": "Thinking through every later date spares at most 1 month more",
+      "metric": "any_time_saves",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 1.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "a-calendar-does-nearly-as-well",
+      "claim": "Keeping it just as long by the calendar, without a vote, is at most 1.5 months worse (GPT's rival)",
+      "metric": "calendar_costs",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 1.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "telling-hardly-matters",
+      "claim": "If the impression is only retold, and not handed over whole, it costs at most 0.5 months",
+      "metric": "handover_for_good",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "a-lock-helps-the-wrong-question",
+      "claim": "No vote for six years spares at least 2 months where they are asked for good",
+      "metric": "six_saves_for_good",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "and-not-the-right-one",
+      "claim": "and at most 0.5 where they are asked for one more year",
+      "metric": "six_saves_one_year",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "it-has-a-price",
+      "claim": "Where there was no danger, at least 55 of 100 still keep it after four years when asked for one more",
+      "metric": "kept_ordinary_one_year_4",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 55.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "also-if-unsure",
+      "claim": "If they are only one fifth sure, the wording still moves at least 20 of 100",
+      "metric": "wording",
+      "arm": "unsure",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "also-if-slow",
+      "claim": "If need grows as slowly as smartphones spread, it still spares at least 4 months",
+      "metric": "wording_saves",
+      "arm": "slow",
+      "op": ">=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "it-needs-growing-need",
+      "claim": "If need doesn't grow at all, at most 4",
+      "metric": "wording_saves",
+      "arm": "no_growth",
+      "op": "<=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how sure they are at the start",
+      "gate": "the-wording",
+      "authored": 0.5,
+      "values": [
+        0.2,
+        0.35,
+        0.5,
+        0.65
+      ],
+      "set": {
+        "dial": [
+          "often",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how sure they are at the start",
+      "gate": "the-wording-saves",
+      "authored": 0.5,
+      "values": [
+        0.2,
+        0.35,
+        0.5,
+        0.65
+      ],
+      "set": {
+        "dial": [
+          "often",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how sure they are at the start",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 0.5,
+      "values": [
+        0.2,
+        0.35,
+        0.5,
+        0.65
+      ],
+      "set": {
+        "dial": [
+          "often",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how sure they are at the start",
+      "gate": "telling-hardly-matters",
+      "authored": 0.5,
+      "values": [
+        0.2,
+        0.35,
+        0.5,
+        0.65
+      ],
+      "set": {
+        "dial": [
+          "often",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "the-wording",
+      "authored": 0.03,
+      "values": [
+        0.0,
+        0.02,
+        0.03,
+        0.05,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "the-wording-saves",
+      "authored": 0.03,
+      "values": [
+        0.0,
+        0.02,
+        0.03,
+        0.05,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 0.03,
+      "values": [
+        0.0,
+        0.02,
+        0.03,
+        0.05,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "telling-hardly-matters",
+      "authored": 0.03,
+      "values": [
+        0.0,
+        0.02,
+        0.03,
+        0.05,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many years they look ahead",
+      "gate": "the-wording",
+      "authored": 15,
+      "values": [
+        8,
+        11,
+        15
+      ],
+      "set": {
+        "dial": [
+          "ahead",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many years they look ahead",
+      "gate": "the-wording-saves",
+      "authored": 15,
+      "values": [
+        8,
+        11,
+        15
+      ],
+      "set": {
+        "dial": [
+          "ahead",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many years they look ahead",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 15,
+      "values": [
+        8,
+        11,
+        15
+      ],
+      "set": {
+        "dial": [
+          "ahead",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many years they look ahead",
+      "gate": "telling-hardly-matters",
+      "authored": 15,
+      "values": [
+        8,
+        11,
+        15
+      ],
+      "set": {
+        "dial": [
+          "ahead",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many of them leave every year",
+      "gate": "the-wording",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.33
+      ],
+      "set": {
+        "dial": [
+          "leave",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many of them leave every year",
+      "gate": "the-wording-saves",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.33
+      ],
+      "set": {
+        "dial": [
+          "leave",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many of them leave every year",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.33
+      ],
+      "set": {
+        "dial": [
+          "leave",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many of them leave every year",
+      "gate": "telling-hardly-matters",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.33
+      ],
+      "set": {
+        "dial": [
+          "leave",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "whether it can be built again",
+      "gate": "the-wording",
+      "authored": 0,
+      "values": [
+        0,
+        1
+      ],
+      "set": {
+        "dial": [
+          "rebuild",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "whether it can be built again",
+      "gate": "the-wording-saves",
+      "authored": 0,
+      "values": [
+        0,
+        1
+      ],
+      "set": {
+        "dial": [
+          "rebuild",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "whether it can be built again",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 0,
+      "values": [
+        0,
+        1
+      ],
+      "set": {
+        "dial": [
+          "rebuild",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "whether it can be built again",
+      "gate": "telling-hardly-matters",
+      "authored": 0,
+      "values": [
+        0,
+        1
+      ],
+      "set": {
+        "dial": [
+          "rebuild",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "the-wording",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "the-wording-saves",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "telling-hardly-matters",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far apart the impressions of the two kinds are",
+      "gate": "the-wording",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "strength",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far apart the impressions of the two kinds are",
+      "gate": "the-wording-saves",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "strength",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far apart the impressions of the two kinds are",
+      "gate": "a-lock-helps-the-wrong-question",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "strength",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far apart the impressions of the two kinds are",
+      "gate": "telling-hardly-matters",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "strength",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}
