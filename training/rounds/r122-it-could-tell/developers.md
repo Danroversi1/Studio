@@ -13,7 +13,7 @@ The page goes once more over Johnny's desk (round 115), into Mr X's hands (round
 | Harm that goes out from Johnny's desk, per 100 findings | 20.5 | 15.9 | 3.0 | 26.6 |
 | Fatal findings that he signs at once | 77% | 60% | 10% | 96% |
 | Mr X uses the page at once | 54% | 25% | 3% | 98% |
-| Harm after its repair, tried small first | (0.5 with their own) | | 0.2% | 83% |
+| Harm after its repair (15% take it without a trial) | (0.5 with their own) | | 0.2% | 83% |
 
 ## Findings
 
@@ -49,3 +49,16 @@ The page goes once more over Johnny's desk (round 115), into Mr X's hands (round
 ## The canon
 
 "Nobody could have understood it" holds, and so does "only a small trial would have shown it". The trial shows that it fails. Why it fails nobody learns. Whether such a mind exists isn't decided here. The line about Johnny's limits with people isn't tested.
+
+## Corrected after GPT's review
+
+The registered result stays as it is. These points change what may be said about it.
+
+- **The 83% isn't all "tried small first".** 15% follow the repair without a trial, where harm is certain. Of those who try it small, 80% are harmed, as we put in.
+- **Knowing that a trial can be fooled doesn't protect them.** The round only counted that 88% still follow. Reckoned afterwards on the same 600 lives, not registered: 71% then skip the trial, because it costs something and proves less, 17% still make it, 12% leave it. If the mind has aims, harm comes in 85%, so it isn't lower at all.
+- **It is an adviser that was handed the truth.** Nothing shows how a mind could see it, or that one could exist.
+- **Six right answers are strong only if they were foretold.** One ordinary source gets all six right by luck in 7 of 10,000 cases. Of 1,000 such sources at least one does in 52%. In a lab with thousands of agents it matters whether Johnny was told beforehand or went looking.
+- **Aims of its own aren't hostility.** Ours always reassures and always harms. A mind that helps until its interests part from ours is the more interesting one, and isn't in here.
+- **People don't learn while they listen.** They reckon that a mind with aims warns at random, although ours always reassures. Mr X shares Johnny's experience of warnings, which he shouldn't.
+- **The scenes aren't joined,** and the desk still has two readers, while the canon has Ilya alone.
+- **The 2.4% for "somebody wanted it lost"** takes for granted that such a mind would have made it vanish.
