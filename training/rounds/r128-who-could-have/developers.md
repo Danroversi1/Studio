@@ -71,6 +71,8 @@ GPT's points, each checked by Claude on 40 trial worlds (seeds 110100 to 110139)
 
 **Johnny's own choice isn't built.** GPT asked for a sum by hand first. If a harm weighs 5 with him, telling is worth 1.5 in the narrow place where it works. Before there is a warning it is worth 0.45, because a warning follows in only 30 of 100 cases. If he doesn't know whether he is in that place (two of the five prices we tried, one of the four shares of things beyond everybody, all taken as equally likely), about 0.04 is left. Knowing Ilya perfectly would then gain at most about 0.02, and GPT's own mark was 0.06. So Johnny can't reckon his way to telling his friend. Round 117 said the same.
 
+**Marie's own step isn't built either.** GPT proposed that she, a physicist, could give up a scarce experiment of her own to try the repair out small. That is a new circumstance and Dan's to decide. By hand we asked whether it matters that it is Marie: she may see whether Johnny's fear comes from the repair or from his shame, which a stranger can't. If she reads him rightly three times in four, she stops 53 of 100 harmful repairs, a stranger 51. At nine in ten it is 57. It is worth 0.01 to 0.04 to her, about our least mark of 0.03. What decides is how much the experiment costs her: at half the price she stops 87, at twice the price 17. So knowing him changes little here, and what she gives up changes a lot. All of these numbers are assumed.
+
 ## Limits
 
 - Ilya learned his choice in the world of round 126, where Armand's hurry is fixed. He doesn't know that his warning also reaches Armand.
