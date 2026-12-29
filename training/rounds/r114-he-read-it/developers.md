@@ -33,6 +33,14 @@ What he learns from in 800 of the agents' findings:
 - **Checks by lot teach more than checks on what he doubts.** He is most sure of the ones he should doubt. In the honest world it is the other way round.
 - **"Do I understand this?" brings nothing over "is this dangerous?"** (-0.9 per 100 findings). By GPT's own rule the simpler question is kept.
 
+## Corrections, December 28, after GPT's review
+
+- **"Past a strain nobody tested" was wrong for half of the reports.** In 49.8% at least one measured point lies past the strain, and the bend begins earlier. Often something could be seen there. He is as sure of those findings (92%) as of the others (91%), and right in 60% against 46%.
+- **"The signs don't show which is which" holds for his four signs, not for the report.** A line that also sees where the raw numbers leave the straight line does a little better (error 13.8 against 14.8 for the best line on his signs, 100 trial lives), and still can hardly tell the two apart (79% sure of the known, 74% of the new).
+- **"Do I understand this?" was no real rival.** Once he has said what he expects, being right and doing harm are the same fact. So the comparison says nothing about what understanding is worth. We take that finding back and keep the simpler question.
+- **"Holds back something good" is counted in 100 findings, of which 56 are good.** With only bad news coming back he holds three in four of the good ones.
+- **Learning anew from his career alone,** with the smaller weight that the other ways give it, changes nothing (error 18.7 against 18.9). So the gains come from what he learned later.
+
 ## What it changes in round 90
 
 Round 90 stands as a result about warnings that get lost. Its lesson, that work with the full record teaches him, needs a Johnny who recognises a warning. This one has the full record every time.
@@ -49,7 +57,7 @@ Round 90 stands as a result about warnings that get lost. Its lesson, that work 
 
 ## Limits
 
-- He can't learn to think in the new kind. Whether Marie, Ilya, a second agent or nobody could is not in here. Dan has been asked what stood on the page.
+- He can't learn to think in the new kind. Whether anybody else could is not in here. Dan has since decided that nobody could (December 28); round 115 takes that up.
 - That new things come in familiar words is how we wrote the agents' time. The finding is what it does to a man who learned to trust them.
 - Two of GPT's proposed marks were turned around after the first trial, because even the best possible line couldn't meet them. The file written before the run says which.
 - Published work shows only that it can happen, and gives none of these numbers. How well people feel they understood a text goes with how well they did by r = 0.18 (Yang and others, 115 studies). Reviewers passed 48% of an AI's wrong programs, not 30%, after it had been trained to please reviewers (Wen and others, [arXiv 2409.12822](https://arxiv.org/abs/2409.12822), ten reviewers).
