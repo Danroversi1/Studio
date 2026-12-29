@@ -1,6 +1,6 @@
 # Round 118: it reaches Mr X
 
-**Passed, 10 of 10, and reproduced (with).** Dan's question of December 28: the page climbs from Johnny to Armand, Ilya, Marie, the government, and is finally shared with Mr X, the feared rival. What happens (`sims/it_reaches_mr_x.py`, 600 new lives)? The design is Claude's.
+**Passed, 10 of 10, and reproduced (8a7d8c0aa39fb071).** Dan's question of December 28: the page climbs from Johnny to Armand, Ilya, Marie, the government, and is finally shared with Mr X, the feared rival. What happens (`sims/it_reaches_mr_x.py`, 600 new lives)? The design is Claude's.
 
 Three things can reach Mr X: what the finding can do, that it did harm, and that good people had read it and said it looked right. Each survives a retelling in 77%, and there are seven. He and Armand each leave it, mend it and use it at once, or try it out small first. Each has learned the odds from failures of others that he took over. Mr X could mend nearly all of them. The two answer each other's choices, among 300 such pairs, until nobody changes.
 
