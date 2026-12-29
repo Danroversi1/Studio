@@ -1,6 +1,6 @@
 # Round 132: who is left
 
-**Passed, twelve marks out of twelve, on 100 new lives (seeds 140240 to 140339).** GPT's idea, on Dan's direction; Claude's program and numbers. It describes the simulator and not real people.
+**Passed, twelve marks out of twelve, on 100 new lives (seeds 140240 to 140339).** GPT's idea, on Dan's direction; Claude's program and numbers. A second run gave the same numbers (5a4c372f55a04a97). It describes the simulator and not real people.
 
 ## What was asked
 
