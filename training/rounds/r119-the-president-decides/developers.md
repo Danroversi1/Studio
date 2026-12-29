@@ -17,8 +17,18 @@ The president has to foretell Mr X, and takes him for a man like Armand, who see
 - **A bare warning cuts both ways.** It tells him of the harm, and that there is something to find. For a man who is far from it, it makes things 10 points worse. For a man who has been beaten often it takes off 34.
 - **The trial is best, and most of what is left is a Mr X who says no.** He declines in 20%.
 - **The president is wrong about Mr X and it hardly matters, until the watch is bad.** The president expects a second accident in 20% after handing it over; it comes in 76%. With a good watch that costs 0.5 points, since the trial is right either way. If Mr X is hardly ever caught it costs 23: this president still chooses the trial in 90%, and Mr X uses it in secret in 72%.
-- **Nobody hands it over,** also not with the trial off the table. Then this president warns in 98%.
+- **Nobody hands it over, but we built that in** (see below). With the trial off the table this president warns in 98%.
 - **How good the agent is doesn't matter here,** because the trial wins whatever the agent says.
+
+## Corrected after GPT's review (December 29, UTC)
+
+- **Handing it over could never win.** In our sums a bare warning tells Mr X all that the page would tell him, so it is at least as safe whenever hearing about it makes him go on more than Armand would alone. The difference is 0.8 times (1 - p) times that gap. So the tenth mark is no finding. To make it one, the page has to do something that a warning can't, such as prove that both speak of the same discovery.
+- **This president makes two mistakes, not one:** how much danger Mr X sees, and that he would learn from a warning at all. They aren't separated.
+- **The blame is a second motive.** An accident counts half as much again if a warning was held back. Without it this president would keep the secret, not warn, if the trial is off the table (all of 200 trial lives). The first choice is the trial either way.
+- **The watch only deters.** Catching him early, stopping him and finding out later are different things and are one number here.
+- **"Uses it in secret" and "goes on although it failed" are what he would do,** also in lives in which he declines the trial.
+- **The president learned how good the agent is from the true odds,** which nobody would ever see. That the agent doesn't matter rests on the trial winning anyway, not on this.
+- **What stands:** being wrong about Mr X costs little under a good watch and much under a bad one.
 
 ## What it depends on
 

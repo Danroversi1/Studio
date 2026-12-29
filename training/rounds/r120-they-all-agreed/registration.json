@@ -1,0 +1,7 @@
+{
+  "round_sha256": "f22643abec02128ae5b1d4b1ac0412f53cbb881e48f091cda5a967a4f3072d05",
+  "simulator_sha256": {
+    "sims/they_all_agreed.py": "f4d917943d1e7db69d373f6c570ad4721cb8f5b4e47f3efd83a622dfd369b147"
+  },
+  "registration_id": "f7987e0e63669cd8"
+}
