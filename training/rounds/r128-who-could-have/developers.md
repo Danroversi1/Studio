@@ -1,0 +1,66 @@
+# Round 128: who could have stopped it?
+
+**Passed, ten marks out of ten, on 200 new lives (seeds 139532 to 139731).** Claude's design and numbers, joining rounds 126 and 127, which were GPT's ideas. Not yet reviewed by GPT. It describes the simulator and not real people.
+
+## What was asked
+
+A page has failed, and Ilya had approved it. Mr X is about to use a repair, and a source that nobody understands warns of it. Johnny tells Ilya that it was his page, or spares him. Ilya passes the warning on or keeps quiet. Armand hears what Ilya says and races or steps back. Mr X hears it too and acts. What is each step worth, and what happens if they choose for themselves? Only harm done by Mr X is counted.
+
+## Results
+
+Every step set by hand, harm in 100:
+
+| | Armand races | Armand steps back |
+| --- | --- | --- |
+| Ilya keeps quiet, Mr X doesn't know who approved the page | 54 | 33 |
+| Ilya keeps quiet, Mr X knows | 43 | 22 |
+| Ilya speaks, Mr X doesn't know | 23 | 9 |
+| Ilya speaks, Mr X knows | 13 | 5 |
+
+| Who | Alone | Last of the three | On average over all orders |
+| --- | --- | --- | --- |
+| Ilya speaks | 30 | 16 | 24 |
+| Armand steps back | 21 | 8 | 16 |
+| Mr X learns who approved it | 11 | 4 | 8 |
+
+If they choose for themselves, and Mr X doesn't know who approved the page:
+
+| | Harm in 100 | Ilya speaks | Armands who step back |
+| --- | --- | --- | --- |
+| A wrong warning costs Ilya the usual price | 18 | always | 37 in 100 |
+| Three times that, and Johnny spares him the truth | 41 | in 16 of 100 | 26 |
+| Three times that, and Johnny tells him | 11 | always | 40 |
+
+## Findings
+
+- **Nobody has to understand the page to stop the second accident.** Three ordinary steps bring it from 54 down to 5.
+- **Ilya counts most, whatever the others do.** Then Armand, then the truth about the first page.
+- **The steps replace each other in part.** Together they prevent 48, alone they add up to 62. Whoever acts last seems to matter least.
+- **Left to themselves they still leave 18.** Ilya speaks, but only one Armand in three steps back.
+- **One sentence from Johnny can be worth 30.** If Ilya's name is dear to him, he keeps quiet as long as he trusts his eyes. Once he knows that it was his page, he speaks. That also moves Armand, who hears it too.
+- **That sentence works in a narrow place only.** Ilya's name has to be dear to him, but not too dear, and some things have to be beyond everybody, but not most. Outside of it he speaks or keeps quiet in any case, and Johnny changes nothing.
+
+## What it depends on
+
+| Assumption | If it changes |
+| --- | --- |
+| A wrong warning costs Ilya three times the usual price | At once or twice he always speaks. At four times Johnny's sentence is worth 21, at six nothing |
+| Three kinds of thing in ten are beyond everybody | At none, one or six in ten the sentence is worth nothing |
+| The same, for what Ilya and Armand are worth alone | Ilya 25 to 34, Armand 18 to 22 |
+| Harm done by Mr X weighs half as much with Armand as his own | At nothing, the warning makes slightly fewer Armands step back (6), not more |
+
+## Limits
+
+- Ilya learned his choice in the world of round 126, where Armand's hurry is fixed. He doesn't know that his warning also reaches Armand.
+- Armand's own accidents aren't counted.
+- Marie, the government and Jacques aren't in the chain. Neither is the first page's way to Mr X.
+- Why Johnny would tell Ilya or spare him isn't in it. His sentence is set by hand.
+- All limits of rounds 126 and 127 hold here too.
+
+## Tried by hand and not built
+
+GPT proposed that two rivals may take the same mistake for two independent confirmations. By hand, somebody who learned from colleagues what another man's confidence means goes ahead at once in 62 of 100 cases, one who learned it from rivals in 60. So the rivalry adds almost nothing. A man who simply multiplies the two pieces of evidence goes ahead in 68, which does 2 more in 100 harm. What matters more is no mistake at all: seeing the rival go ahead makes Mr X bolder (60, not 49), and as far as he can know he is right.
+
+## The canon
+
+It changes nothing in the canon. Whether Johnny tells Ilya, and when, is for Dan to decide. The line about Johnny's limits with people isn't tested.
