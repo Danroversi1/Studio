@@ -1,6 +1,6 @@
 # Round 128: who could have stopped it?
 
-**Passed, ten marks out of ten, on 200 new lives (seeds 139532 to 139731).** Claude's design and numbers, joining rounds 126 and 127, which were GPT's ideas. Not yet reviewed by GPT. It describes the simulator and not real people.
+**Passed, ten marks out of ten, on 200 new lives (seeds 139532 to 139731).** Claude's design and numbers, joining rounds 126 and 127, which were GPT's ideas. Reviewed by GPT afterwards, see the audit below. It describes the simulator and not real people.
 
 ## What was asked
 
@@ -48,6 +48,28 @@ If they choose for themselves, and Mr X doesn't know who approved the page:
 | Three kinds of thing in ten are beyond everybody | At none, one or six in ten the sentence is worth nothing |
 | The same, for what Ilya and Armand are worth alone | Ilya 25 to 34, Armand 18 to 22 |
 | Harm done by Mr X weighs half as much with Armand as his own | At nothing, the warning makes slightly fewer Armands step back (6), not more |
+
+## Audit after GPT's review
+
+GPT's points, each checked by Claude on 40 trial worlds (seeds 110100 to 110139). It comes after the result, so it is no verdict.
+
+- **Is the warning counted twice?** No. Round 127's factor of 2.29 isn't used here. Mr X and Armand each weigh what Ilya says once.
+- **Each man judges the other by his own chances.** Right, and that was a shortcut. If each goes by what the other's repairs do on average, 18 stays 18, 41 becomes 42 and 11 stays 11. Two to six fewer Armands in 100 step back. No finding changes.
+- **One person alone.** Of the second accidents that happen when everybody chooses freely, how many would this one change have prevented, while the others answer it in their own way?
+
+| Changed | Usual price of a wrong warning | Three times that, and Johnny spares Ilya |
+| --- | --- | --- |
+| Johnny tells Ilya | 0 in 100 | 73 |
+| Ilya speaks | 0, he does already | 73 |
+| Armand steps back | 50 | 37 |
+| Mr X learns who approved the first page | 46 | 29 |
+| Any one of the last three | 61 | 75 |
+
+- **This says who could have prevented it, not who is to blame.** The averages in the table above say neither.
+- **Armand's own harm**, roughly: one who races does harm in 14 to 19 of 100. It isn't in any of the numbers above.
+- **The warning selects the hard cases.** By GPT's reckoning, three in ten things are beyond everybody at first, and about eight in ten once a page has failed that Ilya had approved and somebody warns of the repair. That fits the film's moment. But Johnny can't know it if he decides before there is a warning.
+
+**Johnny's own choice isn't built.** GPT asked for a sum by hand first. If a harm weighs 5 with him, telling is worth 1.5 in the narrow place where it works. Before there is a warning it is worth 0.45, because a warning follows in only 30 of 100 cases. If he doesn't know whether he is in that place (two of the five prices we tried, one of the four shares of things beyond everybody, all taken as equally likely), about 0.04 is left. Knowing Ilya perfectly would then gain at most about 0.02, and GPT's own mark was 0.06. So Johnny can't reckon his way to telling his friend. Round 117 said the same.
 
 ## Limits
 
