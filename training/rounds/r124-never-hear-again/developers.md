@@ -48,3 +48,14 @@ GPT reckoned from round 118 that what Armand believes about Mr X's word could ch
 ## The canon
 
 Nothing in it touches the canon. Whether such a mind exists isn't decided here. The line about Johnny's limits with people isn't tested.
+
+## Corrected after GPT's review
+
+The registered result stays as it is. The checks below were made afterwards on 80 of the scored lives and aren't registered.
+
+- **What people think of a group that nobody has joined was ours, and it decides one finding.** We let them expect 3 in 10 deceivers there. "If they start out doubting, nobody goes" holds with that and with 2 in 10. If they expect fewer than about 1 in 20, honest minds go in half of the lives without any trust to begin with. So the doubt is a number that we chose.
+- **The other findings stand.** Whatever people expect there, no honest mind goes while harm is traced back. With trust to begin with, the promise works in 60 of 100 lives.
+- **The trusting start also touched the versions without an offer.** With the same start for all, asking is still worth 41 points more. In 68 lives where nobody goes the round still counts the offer as best. Don't use that count.
+- **The promise doesn't make minds honest.** 8 in 100 deceive with it and without it. It changes whom people listen to: harm falls from 6.2 to 4.6, and the page gets mended in 69 lives instead of 77.
+- **What it costs later isn't counted.** Some 37 honest minds in 100 are gone for good. If each would have been worth 1.1 more to people later on, the whole gain is lost.
+- **The penalty knows who lied.** An honest mind that errs keeps its influence, and one that lied loses it even if only the trial fails. People could hardly tell the two apart.
