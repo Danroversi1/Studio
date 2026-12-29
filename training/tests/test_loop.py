@@ -88,6 +88,26 @@ class LoopTest(unittest.TestCase):
         path.write_text(json.dumps(saved))
         self.assertEqual(self.cli("verify"), 1)
 
+    def test_only_a_rare_and_small_difference_counts_as_rounding(self):
+        base = {"results": {"on": {str(i): {"x": float(i % 7), "won": 100.0 * (i % 2)} for i in range(1000)}},
+                "score": {"passed": True, "mean": 1.0}}
+
+        def same(change):
+            new = json.loads(json.dumps(base))
+            change(new)
+            return bool(cli.same_but_for_rounding(base, new))
+
+        def add(new, life, metric, by):
+            new["results"]["on"][str(life)][metric] += by
+
+        self.assertTrue(same(lambda new: add(new, 5, "x", 0.0003)))
+        self.assertTrue(same(lambda new: add(new, 4, "won", 100.0)))           # one tie falls the other way
+        self.assertFalse(same(lambda new: add(new, 4, "x", 50.0)))             # one life that moves the average
+        self.assertFalse(same(lambda new: [add(new, i, "x", 0.0003) for i in range(3)]))
+        self.assertFalse(same(lambda new: new["score"].update(passed=False)))
+        self.assertFalse(same(lambda new: new["score"].update(mean=1.01)))
+        self.assertFalse(same(lambda new: new.pop("score")))
+
     def test_reports_where_the_conclusion_flips(self):
         self.spec["sensitivity"][0]["set"] = {"lift": 0, "extra": "VALUE"}
         self.spec["sensitivity"][0]["values"] = [-1, 0.5, 1, 2]

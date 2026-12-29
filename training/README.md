@@ -19,6 +19,7 @@ python3 -m unittest
 - **The pass mark comes first.** `run` refuses until the registration is committed, and refuses again if the round or the simulator changed afterwards.
 - **One result per round.** Passes and failures both go into `results/log.jsonl`. To try again, start a new round.
 - **Paired seeds.** Each seed is a separate training run. Every arm uses the same seeds, and a gate compares arms seed by seed. It passes only if the whole 95% interval clears the mark and enough seeds agree.
+- **Rounding is named.** Another processor can round the last digit differently and swap two neighbours in a ranking. `verify` then says `REPRODUCED EXCEPT FOR ROUNDING` with how many numbers differ and by how much. That needs the same verdicts, at most one number in a thousand off, no score off by more than 0.001, and no average over all lives off by more than a tenth of its standard error. Anything else is a different result.
 - **Offline.** Python simulators cannot open a connection. Outside programs start without your environment, so they get no API keys, but their network is not blocked: read one before you register it.
 
 - **Held-out histories stay held out.** A round can train first and save what was learned in `checkpoints/`. The checkpoint lists every history it learned from, including those of the checkpoint it started from. A round that would score any of them is refused.
