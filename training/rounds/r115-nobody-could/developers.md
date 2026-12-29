@@ -1,6 +1,6 @@
 # Round 115: nobody could
 
-**Passed, 11 of 11, and reproduced (6f2932b4d945b2a1).** Dan's canon of December 28: what stood on the page was beyond every human, only a small trial would have shown it, and nobody made one. What do two people he trusts change when they agree with him (`sims/nobody_could.py`, 1,000 new lives)? The design is Claude's, using two points of GPT's review of round 114. GPT hasn't reviewed it.
+**Passed, 11 of 11, and reproduced (6f2932b4d945b2a1).** Dan's canon of December 28: what stood on the page was beyond every human, only a small trial would have shown it, and nobody made one. What do two people he trusts change when they agree with him (`sims/nobody_could.py`, 1,000 new lives)? The design is Claude's, using two points of GPT's review of round 114. GPT reviewed it afterwards; its corrections are below.
 
 A finding of the new kind gives the very same numbers as one that he knows, until a strain that nobody has tested. Johnny reads, and can show the report to two people. In his career one of them could sometimes think in what was new to him, and from that he learned what their word is worth. Then he signs, holds back, or tries it out small first, whatever pays by what he believes.
 
@@ -18,7 +18,7 @@ When nobody could have understood it:
 
 - **Both agree with him on 90% of the fatal ones.** They look at the same report, and it shows nothing.
 - **He learned to trust that.** When both agreed in his career he was right in 92%. With the agents' findings it is 71%, and he is 21 points too sure.
-- **Their yes makes him only 2.7 points surer.** That is enough, because a trial is just worth its price to him at 87% and no longer at 89%.
+- **Their yes makes him only 2.7 points surer.** That is enough. He holds back below 71%, tries out from 71 to 86.5%, and signs above that. Alone he stands at 86.5% on the fatal ones, right on the line; with one yes at 88%, with two at 89%.
 - **It is their agreement that does it.** Words that belong to other findings change nothing (0.4 points fewer trials).
 - **Where the two can think in some of it, asking is the best thing he can do:** worth 51 more per 100 findings. The rule to try everything out adds only 2 there.
 
@@ -36,6 +36,14 @@ When nobody could have understood it:
 | 4 in 10 of the agents' findings are new to him | At 1 in 10 asking costs nothing, and trying everything out costs more than it saves (-13) |
 | In his career the others could think in half of what was new to him | At 1 in 10 their yes stops only 7 points of trials |
 | A trial tells the truth in 95% | At 70% he never makes one |
+
+## Corrections, December 28, after GPT's review
+
+- **The size of the effect on trials hangs on their price.** Their yes stops 27 points of trials at a price of 0.3, 31 at 0.45, 23 at 0.6 and none from 0.75 on, where he makes no trials at all.
+- **Two things made agreement worth less.** From 92% to 88%, because more of the work is new. From 88% to 71%, because nobody can see into it any more. He is right in 70% overall, so their yes says almost nothing now.
+- **"Can think in some of it" means that they are simply given the right answer half of the time.** So the 51 is what somebody is worth who sometimes knows what he can't. It says nothing about independent scientists.
+- **The rule also cancels some trials that he would have made,** 5% of the fatal ones here and 21% where the two can see. A cleaner rule keeps those and turns only his direct sign-offs into trials: as few harmful ones get out (1.2), and it is worth -3.2.
+- **The forty learning trials were free and always told the truth.** At 0.6 each they would cost about 6 per 100 findings. The 46 that they bring is far more.
 
 ## The canon
 
