@@ -38,7 +38,7 @@ The program asked only what a case was worth to Mr X. So a disaster that others 
 
 - **What falls:** that the question makes him bolder.
 - **What stands:** who paid makes a great difference. After the same question it is 9 if he paid and 63 to 71 if others did.
-- **The mark asking-hurts passed only because of that fault.** The marks who-paid and worth-asking-anyway pass in all three versions.
+- **The mark asking-hurts passed only because of that fault.** The mark worth-asking-anyway passes in all three versions. The mark who-paid (at least 55) passes in the second and just misses in the third (54).
 
 GPT's second point: nearly everybody recalls the disaster once Johnny speaks of it, and then trusts it like any other memory. A man who thinks "I know why you are asking me that" trusts it less. If he paid:
 
@@ -53,7 +53,7 @@ So with Armand behind him it depends on whether Mr X lets the question touch him
 
 GPT's third point: nearly all who change their mind try the repair out small instead of leaving it. The scoring counts only a repair that does harm nine times in ten. What needless trials of good repairs cost isn't counted.
 
-Johnny doesn't have to find out who paid. By GPT's sum he should ask unless he is more than nine tenths sure that others paid. With a corrected memory he should always ask. So a round on that isn't built.
+Johnny doesn't have to find out who paid. By GPT's sum he should ask unless he is more than nine tenths sure that others paid. With a corrected memory asking helps on average in every version we tried with Armand behind him. So a round on that isn't built.
 
 **What research adds**, named by GPT and not checked by Claude: people who narrowly escaped a simulated disaster also became more careful, only less than those who were hit (Liang and others 2022). That speaks for the corrected version.
 
