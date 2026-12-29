@@ -1,6 +1,6 @@
 # Round 128: who could have stopped it?
 
-**Passed, ten marks out of ten, on 200 new lives (seeds 139532 to 139731).** Claude's design and numbers, joining rounds 126 and 127, which were GPT's ideas. Reviewed by GPT afterwards, see the audit below. It describes the simulator and not real people.
+**Passed, ten marks out of ten, on 200 new lives (seeds 139532 to 139731).** A second run gave the same numbers (0dc09fd185c0684b). Claude's design and numbers, joining rounds 126 and 127, which were GPT's ideas. Reviewed by GPT afterwards, see the audit below. It describes the simulator and not real people.
 
 ## What was asked
 
