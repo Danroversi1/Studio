@@ -1,6 +1,6 @@
 # Round 133: another event
 
-**Passed, twelve marks out of twelve, on 100 new lives (seeds 140342 to 140441).** Dan's question, Claude's program and numbers. It describes the simulator and not real people.
+**Passed, twelve marks out of twelve, on 100 new lives (seeds 140342 to 140441).** Dan's question, Claude's program and numbers. A second run gave the same numbers (43851d401f5cd5b6). It describes the simulator and not real people.
 
 ## What was asked
 
