@@ -87,3 +87,4 @@
 {"round": "r123-still-tell-us", "at": "2026-12-29T03:29:03+00:00", "registration_id": "d05fb203c5308923", "python": "3.12.3", "results_sha256": "20094e85c5e1ff36f0e12aa0ef9dfe5825f6f274f3e41948892eba2096f1f022", "passed": true}
 {"round": "r124-never-hear-again", "at": "2026-12-29T04:01:22+00:00", "registration_id": "32013930c5ea2f27", "python": "3.12.3", "results_sha256": "616ea9a6d8c609312e539ce5573e47e479986bfc2cf185b7935f6978adf327d1", "passed": true}
 {"round": "r125-ilya-decides", "at": "2026-12-29T09:14:38+00:00", "registration_id": "c45b226f60984b31", "python": "3.12.3", "results_sha256": "c8d23821cb9988523c0061273427d7d3461562388d0084520a44975bf2cfe33a", "passed": true}
+{"round": "r126-wrong-before", "at": "2026-12-29T10:55:44+00:00", "registration_id": "8114f8b364e86890", "python": "3.12.3", "results_sha256": "1524690ffe6d4f4b3b0f939246547da2c76e69bdb39efcd80e418059ae4f0cd7", "passed": true}
