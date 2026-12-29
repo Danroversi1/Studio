@@ -1,6 +1,6 @@
 # Round 134: would you trust him twice?
 
-**Passed, thirteen marks out of thirteen, on 100 new lives (seeds 140444 to 140543).** GPT's question and comparison of three pasts, Claude's program and numbers. It describes the simulator and not real people. Two of the marks say that something GPT hoped for is small, and it is.
+**Passed, thirteen marks out of thirteen, on 100 new lives (seeds 140444 to 140543).** GPT's question and comparison of three pasts, Claude's program and numbers. A second run gave the same numbers (010ccf9bbd06fd45). It describes the simulator and not real people. Two of the marks say that something GPT hoped for is small, and it is.
 
 ## What was asked
 
@@ -65,3 +65,13 @@ The five characters, a Mr X who declines, his view of himself, and the same reco
 ## Research
 
 Dillon and Tinsley (2008, Management Science, "How Near-Misses Influence Decision Making Under Risk"): NASA staff and students rated a manager whose project was saved by luck about as highly as one who succeeded, and those who knew of a near miss then chose the riskier way. Baron and Hershey (1988, Journal of Personality and Social Psychology, "Outcome bias in decision evaluation"): after a good outcome people found the decider more competent and were more willing to let them decide for them. Read as abstracts. Both would make his own name matter more than it does here, since our people don't overrate luck. Neither supports our numbers.
+
+## Correction, December 29: people come to rely on it too fast here
+Reliance grows by 15% a month in this round. GPT pointed out that real cases are far slower, and it is so: hospital records in the United States (9% in 2008, 76% in 2014, healthit.gov) and smartphones (35% in 2011, 81% in 2019, Pew) give about 1.6 to 4.8% a month. The marks and the comparisons inside the round stand, but its four years are not four real years. On 4 practice lives, harm in the 24 months after an event from elsewhere, had he solved it:
+
+| growth a month | 1 year | 2 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|
+| 2% | 41 | 48 | 58 | 67 | 74 | 83 |
+| 3% | 44 | 53 | 67 | 77 | 83 | 89 |
+| 5% | 50 | 62 | 80 | 86 | 89 | 90 |
+| 15% (this round) | 73 | 87 | 90 | 90 | | |

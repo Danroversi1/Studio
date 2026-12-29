@@ -71,3 +71,13 @@ The finding needs growing reliance above all. If such events are common, people 
 - All of them decide as one careful person. There is no Johnny, Armand, Marie or Ilya in this round.
 
 What was changed in the trials before registration is in separately.md.
+
+## Correction, December 29: people come to rely on it too fast here
+Reliance grows by 15% a month in this round. GPT pointed out that real cases are far slower, and it is so: hospital records in the United States (9% in 2008, 76% in 2014, healthit.gov) and smartphones (35% in 2011, 81% in 2019, Pew) give about 1.6 to 4.8% a month. The marks and the comparisons inside the round stand, but its four years are not four real years. On 4 practice lives, harm in the 24 months after an event from elsewhere, had he solved it:
+
+| growth a month | 1 year | 2 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|
+| 2% | 41 | 48 | 58 | 67 | 74 | 83 |
+| 3% | 44 | 53 | 67 | 77 | 83 | 89 |
+| 5% | 50 | 62 | 80 | 86 | 89 | 90 |
+| 15% (this round) | 73 | 87 | 90 | 90 | | |
