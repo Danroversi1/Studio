@@ -95,3 +95,4 @@
 {"round": "r131-each-fix", "at": "2026-12-29T19:10:00+00:00", "registration_id": "259fb29cb1836085", "python": "3.12.3", "results_sha256": "adb688bc94d7a8e1ca3f6cfccd8c905bda9e301cafd078a1b8063e2d27429a1b", "passed": true}
 {"round": "r132-who-is-left", "at": "2026-12-29T20:10:53+00:00", "registration_id": "a8749ab5c48c15af", "python": "3.12.3", "results_sha256": "5a4c372f55a04a97ba60669ccf25ee31d3b63fc72006f55842b8accaa682f707", "passed": true}
 {"round": "r133-another-event", "at": "2026-12-29T20:57:35+00:00", "registration_id": "e87e49df010a2dfc", "python": "3.12.3", "results_sha256": "43851d401f5cd5b64e64a15e1f7ad464ebb42edff8cdcee5c83582fb23116ba1", "passed": true}
+{"round": "r134-twice", "at": "2026-12-29T21:51:56+00:00", "registration_id": "234334dad7f44b63", "python": "3.12.3", "results_sha256": "010ccf9bbd06fd4593ea712a1bb9e7a0c092db38678fddda5914a21ecbd9fa2e", "passed": true}
