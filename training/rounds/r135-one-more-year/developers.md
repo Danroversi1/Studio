@@ -38,3 +38,11 @@ The first version compared kinds of handover and was stopped by GPT's rule. Clau
 The five characters; anybody who picks the wording to get what they want; a fifth that hides the danger by working (GPT's third world).
 
 48 lives instead of the usual 100 because of the time it takes, decided before scoring. With 100 the failed mark might have passed or not; it isn't run again to find out.
+
+## Checked afterwards (GPT's three questions)
+Done on 48 practice lives (110000 to 110047) after the round was scored, so these are leads and not marks.
+
+- **A calendar chosen beforehand.** The best fixed length on the first 24 lives is 11 years. On the other 24 it is 1.41 months worse than voting year by year (standard error 0.38). So it doesn't tie, and judging helps a little: about 1.4 of the 23 to 25 months that lie between never keeping the fifth and voting year by year.
+- **The same spread of lengths, dealt out blindly.** 1.42 worse (0.12).
+- **Quiet years count for nothing after the first vote.** 0.03 worse (0.06), so nothing. What the judging adds comes from the first impressions, and none of it from learning during the good years.
+- **Imagined retirement.** They do assume each time that they will close it next year, and in fact keep it almost nine years. That error costs next to nothing here: thinking through every later date is only 0.2 better in the scored round.
