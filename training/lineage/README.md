@@ -162,5 +162,6 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 140342 to 140441: round 133, scored. 140442 and 140443: its rehearsal. 110000 to 110031: also used for its trials.
 - 140444 to 140543: round 134, scored. 140544 and 140545: its rehearsal. 110000 to 110023: also used for its trials.
 - 140546 to 140593: round 135, scored. 140594 to 140645: not used. 140646 and 140647: its rehearsal. 110000 to 110007: also used for its trials.
+- 140648 to 140687: round 136, scored. 140688 to 140747: not used. 140748 and 140749: its rehearsal. 110000 to 110013: also used for its trials.
 - 120000 to 127999: kept for the rounds on Johnny's memories (100 to 109).
 - 90000 to 90599: used to try out the builder. Do not score them.
