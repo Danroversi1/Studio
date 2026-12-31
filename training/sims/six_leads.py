@@ -174,7 +174,7 @@ def live(w, n, state, minds, ways, until, people, shift=0.0, new_until=None, cha
         held, _ = willing(b[:, :, None], s[:, :, None], x)
         flat, _ = willing(people["middle"][None, :, None], people["wide"][None, :, None], x)
         flat = odds(logit(np.clip(flat, 1e-9, 1 - 1e-9)) + shift)
-        views = {"knowing": likely, "rule": flat}
+        views = {"knowing": odds(logit(np.clip(likely, 1e-9, 1 - 1e-9)) + shift) if shift else likely, "rule": flat}
         if not given:
             views |= {"days": odds(logit(np.clip(flat, 1e-9, 1 - 1e-9)) + day_only) * theirs, "all": true * theirs}
         p = np.stack([views.get(ways[i], held)[:, i] for i in range(count)], axis=1)
