@@ -102,3 +102,4 @@
 {"round": "r138-partly-the-same", "at": "2026-12-31T15:10:37+00:00", "registration_id": "4986d2b300d94c0d", "python": "3.12.3", "results_sha256": "767fee3c8de467def45873ec0e2c8ea667600975d1a1d7523ac047f9987b89f9", "passed": false}
 {"round": "r139-longer-lives", "at": "2026-12-31T15:56:18+00:00", "registration_id": "eb806992b64b4b80", "python": "3.12.3", "results_sha256": "c7b3e7b3413694c986ba4584f5157b2f8f282909b3390ac9bf0f941750aaf0a4", "passed": true}
 {"round": "r140-how-consistent-she-is", "at": "2026-12-31T16:09:15+00:00", "registration_id": "8cacd1520d31e83d", "python": "3.12.3", "results_sha256": "50370f15365fdbc94f86806d54fad3e5d9169c257299dd37a67963fd63e5c3d2", "passed": false}
+{"round": "r141-a-season", "at": "2026-12-31T19:05:29+00:00", "registration_id": "01a816f3058a90a1", "python": "3.12.3", "results_sha256": "026306ccbc3402424435464e03df369bb39fed9e820b9301d3ed8de70619142e", "passed": true}

@@ -11,7 +11,7 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 240  # rounds that learn many policies take an hour or more each
+    timeout-minutes: 350  # rounds that learn many policies take an hour or more each, and one part can hold two of them
     strategy:
       fail-fast: false
       matrix:
