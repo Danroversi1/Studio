@@ -35,3 +35,13 @@ node --import tsx --test tests/unit/daily-route-learning.test.ts tests/unit/film
 ```
 
 The permission and generation tests are in db/test/99zz_rehearsal_route_settings.sql. The repository database suite recreates a test database and belongs only on a throwaway local instance.
+
+## Rules for new opted-in histories (version 2)
+
+Only an opted-in fresh start picks up version 2. A parent pins both the switch and the rule version, including across a profile restart. An older active history with no version keeps the original two-proposal and two-reading rules described above. No migration, new trial, extra reading or change to a film setting is needed to ship this code.
+
+- **Answering a suggestion.** When a home visitor asks or offers and the other person proposes a time, the visitor has a closing turn. The existing v8 choices let them accept or leave the offer open. Strain, a conflicting separate plan or unavailability can prevent acceptance. A mutually chosen time is still eligible. Acceptance makes a reservation and earns no credit.
+- **Keeping a date.** The v9 rule gives each person a choice on the due day even when work wins their agenda. The booking identifies the other person. No one needs a new model reading to attend. They can agree to move an evening once. A second conflict can lead to a delivered cancellation. Attendance by both earns credit. A delivered cancellation costs both original choices. A pause, a missing participant, blocked delivery or a declined move supplies no evidence that they attended or cancelled. Watch and the morning summary distinguish each stage. The rule gives no penalty for having to ask again and introduces no new way to initiate a conversation.
+- **Finishing a check.** Only a witnessed verification of an evaluation report qualifies for closure. A usable result delivered to the requester frees that person's agenda the following day, whether the answers match or differ. The underlying concern and its effects on mood remain. A later cue, a linked director event or mail about the concern can put it back on the agenda. A declined slot, incomplete comparison, proposal alone or someone else's result cannot close it. The offline v11 assumption that a spoken suggestion files a request is excluded.
+
+All of these decisions remain private rehearsal fiction. The evidence rules are assumptions available for director review. None of the changes authorizes a story event or changes the approved clock.

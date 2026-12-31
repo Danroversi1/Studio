@@ -22,7 +22,7 @@ test("the worker uses only the current generation's policy while the panel shows
   for (const current of [true, false]) for (const next of [true, false]) {
     const result = { data: { ...off, enabled: next, current_enabled: current }, error: null };
     assert.deepEqual(routeSetting(result, 2), { current, next, version: 1 });
-    assert.deepEqual(scheduledRoutes(result), current ? { routeLearning: true } : {});
+    assert.deepEqual(scheduledRoutes(result), current ? { routeLearning: true, routeVersion: 2 } : {});
     assert.equal(routeSetting(result, 1), null);
   }
 });
