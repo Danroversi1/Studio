@@ -6,18 +6,27 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from trainloop.lives import REPO, Broken, Lives
+from trainloop.lives import REPO, Broken, Lives, Outdated
 
 
 def pair(saw):
     return {"johnny": {"saw": saw}, "marie": {"saw": saw}}
 
 
+class Tried(Lives):
+    """Works every night out from the last one, unless told otherwise."""
+
+    def save(self, line, *args, **more):
+        if "since" not in more and self.numbers(line):
+            more["since"] = self.read(line)[1]["sum"]
+        return super().save(line, *args, **more)
+
+
 class LivesAreKept(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.lives = Lives(self.root / "worlds")
+        self.lives = Tried(self.root / "worlds", self.root / "notes")
         self.lives.save("main", "2027-01-01", pair([]), "start", "v1")
         self.lives.save("main", "2027-01-02", pair([1]))
         self.lives.save("main", "2027-01-03", pair([1, 2]))
@@ -71,7 +80,8 @@ class LivesAreKept(unittest.TestCase):
 
     def test_a_backup_goes_on_alike(self):
         shutil.copytree(self.root / "worlds", self.root / "backup")
-        copy = Lives(self.root / "backup")
+        shutil.copytree(self.root / "notes", self.root / "notes2")
+        copy = Tried(self.root / "backup", self.root / "notes2")
         for each in (self.lives, copy):
             each.save("main", "2027-01-04", pair([4]))
         self.assertEqual(copy.read("main"), self.lives.read("main"))
@@ -79,12 +89,48 @@ class LivesAreKept(unittest.TestCase):
 
     def test_stays_out_of_the_repository_and_inside_its_folder(self):
         with self.assertRaises(ValueError):
-            Lives(REPO / "lives")
+            Lives(REPO / "lives", self.root / "notes")
+        with self.assertRaises(ValueError):
+            Lives(self.root / "worlds", self.root / "worlds/notes")
         for name in ("../out", "night", "A b", ""):
             with self.assertRaises(ValueError):
                 self.lives.save(name, "2027-01-01", pair([]), "start")
         with self.assertRaises(ValueError):
             self.lives.save("other", "2027-01-01", {os.pardir: {}}, "start")
+
+    def test_a_correction_during_the_night_stops_that_night(self):
+        lives, night = self.lives.read("main")
+        self.lives.save("main", "2027-01-03", pair([1, 3]), "correction", why="Dan")
+        with self.assertRaises(Outdated):
+            self.lives.save("main", "2027-01-04", pair([*lives["johnny"]["saw"], 4]), since=night["sum"])
+        self.assertEqual(self.lives.read("main")[0], pair([1, 3]))
+
+    def test_notices_that_the_last_night_is_gone(self):
+        shutil.rmtree(self.root / "worlds/main/000002")
+        with self.assertRaises(Broken):
+            self.lives.check("main")
+
+    def test_power_fails_between_a_night_and_its_note(self):
+        with mock.patch("trainloop.lives._put", side_effect=OSError("power")), self.assertRaises(OSError):
+            self.lives.save("main", "2027-01-04", pair([4]))
+        self.assertEqual(self.lives.check("main"), 4)
+        self.assertEqual(self.lives.save("main", "2027-01-05", pair([5])), 4)
+        self.assertEqual(self.lives.check("main"), 5)
+
+    def test_a_brief_whose_answer_was_lost_arrives_once(self):
+        studio, answers = {}, [ConnectionError("gone"), None, None]
+
+        def send(name, brief):
+            studio[name] = brief
+            if problem := answers.pop(0):
+                raise problem
+
+        with self.assertRaises(ConnectionError):
+            self.lives.deliver("main", 2, "what happened", send)
+        self.assertTrue(self.lives.deliver("main", 2, "what happened", send))
+        self.assertFalse(self.lives.deliver("main", 2, "what happened", send))
+        self.assertEqual(list(studio.values()), ["what happened"])
+        self.assertEqual(self.lives.numbers("main"), [0, 1, 2])
 
 
 if __name__ == "__main__":

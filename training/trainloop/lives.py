@@ -6,6 +6,11 @@
 A night is saved for everybody at once or not at all. Nothing saved is ever changed: a correction, something new in a life and an
 alternative story are all further nights, and an alternative starts a story line of its own. Lives hold character text, so no root may
 lie inside the repository.
+
+    <root>/<story line>/sent.json                     which briefs have arrived, by the night they tell of
+
+Losing the last night leaves a shorter story that looks whole. So the last one of every story line is also noted in a second place, on
+another disk if possible, and `check` compares the two.
 """
 
 import hashlib
@@ -47,9 +52,32 @@ def _settle(path):
         os.close(handle)
 
 
+class Outdated(Exception):
+    """Something was saved after this night was begun, so it was worked out from lives that are no longer the last ones."""
+
+
+def _put(path, what):
+    """Write a small file so that it is either the old one or the new one, whatever happens."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, half = tempfile.mkstemp(prefix="half-", dir=path.parent)
+    try:
+        with os.fdopen(handle, "wb") as out:
+            out.write(_text(what))
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(half, path)
+    except BaseException:
+        Path(half).unlink(missing_ok=True)
+        raise
+    _settle(path.parent)
+
+
 class Lives:
-    def __init__(self, root):
-        self.root = Path(root).resolve()
+    def __init__(self, root, notes):
+        """`notes`: the second place, where the last night of every story line is noted."""
+        self.root, self.notes = Path(root).resolve(), Path(notes).resolve()
+        if self.notes == self.root or self.root in self.notes.parents:
+            raise ValueError("the notes must lie outside the lives, or both are lost together")
         if self.root == REPO or REPO in self.root.parents:
             raise ValueError("lives don't belong in the repository, which is public")
 
@@ -80,8 +108,8 @@ class Lives:
             raise Broken(f"{line} {number}: {problem}") from problem
         return lives, {**night, "sum": _sum(raw)}
 
-    def save(self, line, day, lives, kind="night", engine="", why=""):
-        """Add a night to a story line. The same day can't be lived twice."""
+    def save(self, line, day, lives, kind="night", engine="", why="", since=None):
+        """Add a night to a story line. The same day can't be lived twice. `since`: the sum of the night it was worked out from."""
         if kind not in KINDS or kind == "branch":
             raise ValueError(f"not a kind of night: {kind}")
         numbers = self.numbers(line)
@@ -90,6 +118,8 @@ class Lives:
         came_from = None
         if numbers:
             before, last = self.read(line, numbers[-1])
+            if since != last["sum"]:
+                raise Outdated(f"{line} has gone on since this was begun; work it out again from night {numbers[-1]}")
             if day < last["day"] or (kind == "night" and day == last["day"]):
                 raise ValueError(f"{line} has already lived {last['day']}")
             if missing := set(before) - set(lives):
@@ -125,7 +155,20 @@ class Lives:
             shutil.rmtree(half, ignore_errors=True)
             raise
         _settle(folder)
+        _put(self.notes / f"{line}.json", [number, _sum(night)])
         return number
+
+    def deliver(self, line, number, brief, send):
+        """Send the brief of a night, once. `send` gets a name that stays the same however often it is tried, and returns once it has
+        arrived; whoever receives it must take the same name twice as one. Nothing is lived again."""
+        _, night = self.read(line, number)
+        path = self.root / line / "sent.json"
+        sent = json.loads(path.read_bytes()) if path.is_file() else {}
+        if str(number) in sent:
+            return False
+        send(f"{line}-{number:06d}-{night['sum'][:16]}", brief)
+        _put(path, {**sent, str(number): night["sum"]})
+        return True
 
     def check(self, line):
         """Read a story line back to its start, over every branch. Says how many nights that is, or raises Broken."""
@@ -135,6 +178,14 @@ class Lives:
         if numbers != list(range(len(numbers))):
             raise Broken(f"{line}: a night is missing")
         _, night = self.read(line, numbers[-1])
+        note = self.notes / f"{line}.json"
+        if not note.is_file():
+            raise Broken(f"{line}: nothing is noted of its last night")
+        noted, wanted = json.loads(note.read_bytes())
+        # Power may fail between the night and its note. Then the note is of the night before, and that one must still be there.
+        behind = noted == numbers[-1] - 1 and night["came_from"] == [line, noted, wanted]
+        if not behind and [noted, wanted] != [numbers[-1], night["sum"]]:
+            raise Broken(f"{line}: the last night should be {noted}, and is {numbers[-1]}")
         count = 1
         while night["came_from"]:
             line, number, wanted = night["came_from"]
