@@ -96,6 +96,18 @@ def again_from(store, line, day, into, why):
     raise KeyError(f"{line} has no evening before day {day}")
 
 
+def after_an_edit(edit, last):
+    """What a change to a character's profile means for lives that stand at the evening of day `last`. No answer is to begin anew.
+
+    `edit`: {"changes": does it change how the character lives, or only the words, "since": the first day it holds, or None if nobody said}.
+    Returns None if the lives simply go on (with the new profile, if it changes anything), or the day from which they are lived again."""
+    if not edit["changes"]:
+        return None
+    if edit["since"] is None:
+        raise Wait("since when is it so?")
+    return edit["since"] if edit["since"] <= last else None
+
+
 class Desk:
     """Studio's side, as far as the exchange needs it: it takes accounts, and says which version of the story is the present one."""
 
@@ -124,4 +136,4 @@ def kept_in(lives, account):
     return [f["id"] for life in people(lives).values() for f in life.get("private", []) if f["id"] in told or f["words"] in told]
 
 
-__all__ = ["Desk", "Outdated", "Refused", "Wait", "again_from", "begin", "fits", "hand_in", "kept_in", "night", "people", "sealed", "summed"]
+__all__ = ["Desk", "Outdated", "Refused", "Wait", "after_an_edit", "again_from", "begin", "fits", "hand_in", "kept_in", "night", "people", "sealed", "summed"]

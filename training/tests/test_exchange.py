@@ -37,6 +37,9 @@ class Six:
         w = {**self.w, "free": self.w["free"].copy()}
         for e in world["events"]:
             w["free"][0, WHO.index(e["who"]), day] = 0               # the only thing a director's event does here: somebody has no hour
+        for who, ready in world.get("ready", {}).items():               # from the profiles: how ready somebody is to help
+            w["is"] = w["is"].copy()
+            w["is"][0, WHO.index(who), :, 0] += ready
         out = z.live(w, N, {"day": day, **parts}, minds, ["learning"] * 6, day + 1, self.people, new_until=self.first + 7)
         private = {who: lives[who]["private"] + [r for r in world["reached"].get(who, []) if r["private"]] for who in WHO}
         reach = z.ties("leads")[0]
@@ -193,6 +196,54 @@ class Week(unittest.TestCase):
         x.night(store, "week-2", self.world(store, desk, 1, "week-2"), self.six.live, ENGINE)
         with self.assertRaises(ValueError):
             x.again_from(store, "week", 1, "week-2", "another correction")
+
+    def test_no_edit_of_a_profile_wipes_what_somebody_learned(self):
+        good, _ = self.plain("good")
+
+        def week(name, edit, ready):
+            """Dan edits Marie's profile on the evening of day 4."""
+            store, desk = self.place(name)
+            for day in range(1, 5):
+                x.night(store, "week", self.world(store, desk, day), self.six.live, ENGINE)
+            again, line, day = x.after_an_edit(edit, 4), "week", 5
+            if again:
+                desk.corrected("week-2")
+                x.again_from(store, "week", again, "week-2", "Marie's profile")
+                line, day = "week-2", again
+            for d in range(day, 8):
+                x.night(store, line, self.world(store, desk, d, line, ready={"marie": ready}), self.six.live, ENGINE)
+            store.check(line)
+            return store, line
+
+        words, line = week("words", {"changes": False, "since": None}, 0.0)                    # other words: nothing changes at all
+        self.assertEqual(line, "week")
+        self.assertEqual(self.lives(words, line, 7), self.lives(good, "week", 7))
+
+        today, line = week("today", {"changes": True, "since": 5}, 3.0)                        # from tomorrow on she is readier
+        self.assertEqual(line, "week")
+        before = self.lives(good, "week", 4)
+        self.assertEqual(self.lives(today, line, 4), before)
+        self.assertTrue(any(before[who]["parts"]["b"] != self.six.start[who]["parts"]["b"] for who in WHO))            # there was something to lose
+        moved = []
+        for day in range(5, 8):
+            after = self.lives(today, line, day)
+            told = {(a["who"], a["asks"]) for a in today.read(line, day)[0]["the-account"]["acts"] if a["answer"] != "no time"}
+            for i, who in enumerate(WHO):
+                for k, other in enumerate(z.ties("leads")[0][i]):
+                    if other >= 0 and (who, WHO[other]) not in told:                           # nobody told them anything new: they hold what they held
+                        self.assertEqual(after[who]["parts"]["b"][k], before[who]["parts"]["b"][k])
+                        moved.append(who)
+            before = after
+        self.assertTrue(moved)
+        self.assertEqual(before["marie"]["private"], [SECRET])
+
+        always, line = week("always", {"changes": True, "since": 3}, 3.0)                      # it was so since day 3: those days are lived again
+        self.assertEqual(line, "week-2")
+        for day in (1, 2, 3, 4):
+            self.assertEqual(self.lives(always, "week", day), self.lives(good, "week", day))
+        self.assertEqual(self.lives(always, line, 7)["marie"]["private"], [SECRET])
+        with self.assertRaises(x.Wait):                                                        # nobody said since when: nothing is guessed
+            x.after_an_edit({"changes": True, "since": None}, 4)
 
     def test_a_private_fact_in_an_account_is_found(self):
         lives = {"marie": {"private": [SECRET]}}
