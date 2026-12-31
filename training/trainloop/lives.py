@@ -128,10 +128,12 @@ class Lives:
         return self._add(line, (numbers or [-1])[-1] + 1, day, lives, kind, engine, why, came_from)
 
     def branch(self, line, number, into, why):
-        """Start another story line from a night of this one, which stays as it is."""
-        if self.numbers(into):
-            raise ValueError(f"{into} exists already")
+        """Start another story line from a night of this one, which stays as it is. Asked again after a power cut, it is the same one."""
         lives, night = self.read(line, number)
+        if self.numbers(into):
+            if self.read(into, 0)[1]["came_from"] == [line, number, night["sum"]] and self.numbers(into) == [0]:
+                return 0
+            raise ValueError(f"{into} exists already")
         return self._add(into, 0, night["day"], lives, "branch", night["engine"], why, [line, number, night["sum"]])
 
     def _add(self, line, number, day, lives, kind, engine, why, came_from):
@@ -150,6 +152,8 @@ class Lives:
                     out.flush()
                     os.fsync(out.fileno())
             _settle(half)
+            if number == 0:            # noted first, or a power cut just now would leave a story line that nothing vouches for
+                _put(self.notes / f"{line}.json", [number, _sum(night)])
             os.rename(half, self._night(line, number))      # fails if that night exists, because it isn't empty
         except BaseException:
             shutil.rmtree(half, ignore_errors=True)

@@ -4,11 +4,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
 from sims import six_leads as z
 from trainloop import exchange as x
+from trainloop import lives as lives_file
 from trainloop.lives import Lives
 
 WHO = z.LEADS
@@ -167,6 +169,30 @@ class Week(unittest.TestCase):
         with self.assertRaises(x.Refused):
             x.night(store, "week", world, self.six.live, "six-leads-2")
         self.assertEqual(store.numbers("week"), [0])
+
+    def test_a_power_cut_while_a_new_version_begins(self):
+        store, desk = self.place("cut")
+        x.night(store, "week", self.world(store, desk, 1), self.six.live, ENGINE)
+        rename = lives_file.os.rename
+
+        def cut(*_):
+            raise KeyboardInterrupt
+
+        with mock.patch.object(lives_file.os, "rename", cut), self.assertRaises(KeyboardInterrupt):        # before it is there
+            x.again_from(store, "week", 1, "week-2", "a correction")
+        self.assertEqual(store.numbers("week-2"), [])
+
+        def there_then_cut(half, whole):                                                                    # just after
+            rename(half, whole)
+            raise KeyboardInterrupt
+
+        with mock.patch.object(lives_file.os, "rename", there_then_cut), self.assertRaises(KeyboardInterrupt):
+            x.again_from(store, "week", 1, "week-2", "a correction")
+        self.assertEqual(store.check("week-2"), 2)
+        self.assertEqual(x.again_from(store, "week", 1, "week-2", "a correction"), 0)
+        x.night(store, "week-2", self.world(store, desk, 1, "week-2"), self.six.live, ENGINE)
+        with self.assertRaises(ValueError):
+            x.again_from(store, "week", 1, "week-2", "another correction")
 
     def test_a_private_fact_in_an_account_is_found(self):
         lives = {"marie": {"private": [SECRET]}}
