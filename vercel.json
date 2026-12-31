@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "review/night-exchange-01": false } },
   "crons": [
     { "path": "/api/cron/knowledge", "schedule": "17 9 * * *" },
     { "path": "/api/cron/simulation", "schedule": "37 9 * * *" },
