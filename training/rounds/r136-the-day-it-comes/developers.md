@@ -44,3 +44,8 @@ Every direction holds in all 17 variations; some sizes fall under their mark.
 The five characters and who decides; people who push in; readings that come late instead of never; Mr X changing the place while it runs; guests who have to leave again. The canon line on Johnny's limits with people isn't touched by this round.
 
 Two earlier sums (who comes first; learning when to test) were stopped before a round. GPT pointed out that "deaths" in the first one included other suffering; here they are counted apart.
+
+## Checked afterwards (GPT's objection, gpt-at-the-door.md)
+12 practice lives (110020 to 110031), readings that always show the usual, nine levels of care from one in a million to 0.4 a week, and the fragile dying half or twice as fast.
+- From 0.001 to 0.1 deaths differ by at most 0.09. Still more care makes it worse, and so does much less. So care doesn't help **as long as it is care in reading the screen**.
+- **A number fixed beforehand, which the screen can't change, does help:** with two to three guests 0.22 to 0.65 fewer deaths than the best level of care.
