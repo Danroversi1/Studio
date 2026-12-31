@@ -1,0 +1,148 @@
+"""Where lives are kept: plain files that only ever grow.
+
+    <root>/<story line>/<number>/<character>.json     what each of them saw and believes after that night
+    <root>/<story line>/<number>/night.json           the day, what it came from, and a checksum for every life in it
+
+A night is saved for everybody at once or not at all. Nothing saved is ever changed: a correction, something new in a life and an
+alternative story are all further nights, and an alternative starts a story line of its own. Lives hold character text, so no root may
+lie inside the repository.
+"""
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+KINDS = ("start", "night", "correction", "new in their life", "branch")
+NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,63}\Z")
+
+
+class Broken(Exception):
+    """What is stored isn't what was saved."""
+
+
+def _text(what):
+    return (json.dumps(what, ensure_ascii=False, sort_keys=True, indent=1, allow_nan=False) + "\n").encode()
+
+
+def _sum(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _named(name):
+    if not NAME.match(name) or name == "night":
+        raise ValueError(f"not a name for a folder or a life: {name!r}")
+    return name
+
+
+def _settle(path):
+    handle = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(handle)
+    finally:
+        os.close(handle)
+
+
+class Lives:
+    def __init__(self, root):
+        self.root = Path(root).resolve()
+        if self.root == REPO or REPO in self.root.parents:
+            raise ValueError("lives don't belong in the repository, which is public")
+
+    def numbers(self, line):
+        """The complete nights of a story line. What a crash left half done has another kind of name, and doesn't count."""
+        folder = self.root / _named(line)
+        return sorted(int(p.name) for p in folder.iterdir() if re.fullmatch(r"\d{6}", p.name)) if folder.is_dir() else []
+
+    def _night(self, line, number):
+        return self.root / _named(line) / f"{number:06d}"
+
+    def read(self, line, number=None):
+        """The lives after a night (the last one if none is named), and what is known of the night. Checked against its sums."""
+        if number is None:
+            number = (self.numbers(line) or [None])[-1]
+        if number is None or not (self._night(line, number) / "night.json").is_file():
+            raise KeyError(f"no such night: {line} {number}")
+        folder = self._night(line, number)
+        raw = (folder / "night.json").read_bytes()
+        try:
+            night, lives = json.loads(raw), {}
+            for who, wanted in night["sums"].items():
+                data = (folder / f"{who}.json").read_bytes()
+                if _sum(data) != wanted:
+                    raise Broken(f"{line} {number}: {who} has been changed")
+                lives[who] = json.loads(data)
+        except (ValueError, KeyError, FileNotFoundError) as problem:
+            raise Broken(f"{line} {number}: {problem}") from problem
+        return lives, {**night, "sum": _sum(raw)}
+
+    def save(self, line, day, lives, kind="night", engine="", why=""):
+        """Add a night to a story line. The same day can't be lived twice."""
+        if kind not in KINDS or kind == "branch":
+            raise ValueError(f"not a kind of night: {kind}")
+        numbers = self.numbers(line)
+        if (kind == "start") != (not numbers):
+            raise ValueError("a story line has one start, and it comes first")
+        came_from = None
+        if numbers:
+            before, last = self.read(line, numbers[-1])
+            if day < last["day"] or (kind == "night" and day == last["day"]):
+                raise ValueError(f"{line} has already lived {last['day']}")
+            if missing := set(before) - set(lives):
+                raise ValueError(f"nobody may drop out: {', '.join(sorted(missing))}")
+            came_from = [line, numbers[-1], last["sum"]]
+        return self._add(line, (numbers or [-1])[-1] + 1, day, lives, kind, engine, why, came_from)
+
+    def branch(self, line, number, into, why):
+        """Start another story line from a night of this one, which stays as it is."""
+        if self.numbers(into):
+            raise ValueError(f"{into} exists already")
+        lives, night = self.read(line, number)
+        return self._add(into, 0, night["day"], lives, "branch", night["engine"], why, [line, number, night["sum"]])
+
+    def _add(self, line, number, day, lives, kind, engine, why, came_from):
+        files = {_named(who): _text(life) for who, life in lives.items()}
+        if not files:
+            raise ValueError("a night without lives")
+        night = _text({"day": day, "kind": kind, "engine": engine, "why": why, "came_from": came_from,
+                       "sums": {who: _sum(data) for who, data in files.items()}})
+        folder = self.root / _named(line)
+        folder.mkdir(parents=True, exist_ok=True)
+        half = Path(tempfile.mkdtemp(prefix="half-", dir=folder))
+        try:
+            for name, data in [*files.items(), ("night", night)]:
+                with open(half / f"{name}.json", "wb") as out:
+                    out.write(data)
+                    out.flush()
+                    os.fsync(out.fileno())
+            _settle(half)
+            os.rename(half, self._night(line, number))      # fails if that night exists, because it isn't empty
+        except BaseException:
+            shutil.rmtree(half, ignore_errors=True)
+            raise
+        _settle(folder)
+        return number
+
+    def check(self, line):
+        """Read a story line back to its start, over every branch. Says how many nights that is, or raises Broken."""
+        numbers = self.numbers(line)
+        if not numbers:
+            raise KeyError(f"no such story line: {line}")
+        if numbers != list(range(len(numbers))):
+            raise Broken(f"{line}: a night is missing")
+        _, night = self.read(line, numbers[-1])
+        count = 1
+        while night["came_from"]:
+            line, number, wanted = night["came_from"]
+            try:
+                _, night = self.read(line, number)
+            except KeyError as problem:
+                raise Broken(str(problem)) from problem
+            if night["sum"] != wanted:
+                raise Broken(f"{line} {number}: not the night the next one came from")
+            count += 1
+        return count
