@@ -1,0 +1,1005 @@
+{
+  "cold_copies": 2,
+  "controls": {
+    "double_hours": 0,
+    "identity": true,
+    "pre_intervention": 0,
+    "premature_changes": 0,
+    "unwitnessed": 0
+  },
+  "exact_johnny_d3": {
+    "any_later": {
+      "count": 158,
+      "pct": 79.0,
+      "total": 200,
+      "wilson95_pct": [
+        72.835,
+        84.072
+      ]
+    },
+    "belief_0_to_6": [
+      38,
+      55,
+      61,
+      32,
+      8,
+      6,
+      0
+    ],
+    "final_0_to_6": [
+      4,
+      41,
+      65,
+      54,
+      23,
+      10,
+      3
+    ],
+    "first_day_counts": [
+      37,
+      0,
+      0,
+      138,
+      7,
+      7,
+      5,
+      6
+    ],
+    "intervention_day_received_request": {
+      "count": 138,
+      "pct": 69.0,
+      "total": 200,
+      "wilson95_pct": [
+        62.283,
+        75.001
+      ]
+    },
+    "mean_participants": 2.485,
+    "mean_saved": 2.56,
+    "only_internal": {
+      "count": 33,
+      "pct": 16.5,
+      "total": 200,
+      "wilson95_pct": [
+        11.997,
+        22.266
+      ]
+    },
+    "other_to_other": {
+      "count": 35,
+      "pct": 17.5,
+      "total": 200,
+      "wilson95_pct": [
+        12.861,
+        23.364
+      ]
+    },
+    "others_saved": {
+      "count": 159,
+      "pct": 79.5,
+      "total": 200,
+      "wilson95_pct": [
+        73.374,
+        84.514
+      ]
+    },
+    "participants_0_to_6": [
+      37,
+      0,
+      58,
+      61,
+      27,
+      12,
+      5
+    ],
+    "request_added_removed_or_redirected": {
+      "count": 154,
+      "pct": 77.0,
+      "total": 200,
+      "wilson95_pct": [
+        70.692,
+        82.291
+      ]
+    },
+    "saved_0_to_6": [
+      4,
+      37,
+      60,
+      59,
+      26,
+      10,
+      4
+    ],
+    "three_plus": {
+      "count": 105,
+      "pct": 52.5,
+      "total": 200,
+      "wilson95_pct": [
+        45.597,
+        59.308
+      ]
+    },
+    "visible": {
+      "count": 163,
+      "pct": 81.5,
+      "total": 200,
+      "wilson95_pct": [
+        75.543,
+        86.27
+      ]
+    }
+  },
+  "johnny_minus_others_pp": 20.6,
+  "matched": {
+    "armand": {
+      "any_later": {
+        "count": 82,
+        "pct": 41.0,
+        "total": 200,
+        "wilson95_pct": [
+          34.416,
+          47.924
+        ]
+      },
+      "belief_0_to_6": [
+        115,
+        63,
+        20,
+        2,
+        0,
+        0,
+        0
+      ],
+      "final_0_to_6": [
+        40,
+        91,
+        62,
+        4,
+        3,
+        0,
+        0
+      ],
+      "first_day_counts": [
+        118,
+        16,
+        11,
+        13,
+        20,
+        7,
+        10,
+        5
+      ],
+      "intervention_day_received_request": {
+        "count": 62,
+        "pct": 31.0,
+        "total": 200,
+        "wilson95_pct": [
+          24.999,
+          37.717
+        ]
+      },
+      "mean_participants": 0.95,
+      "mean_saved": 1.245,
+      "only_internal": {
+        "count": 86,
+        "pct": 43.0,
+        "total": 200,
+        "wilson95_pct": [
+          36.334,
+          49.93
+        ]
+      },
+      "other_to_other": {
+        "count": 11,
+        "pct": 5.5,
+        "total": 200,
+        "wilson95_pct": [
+          3.099,
+          9.579
+        ]
+      },
+      "others_saved": {
+        "count": 71,
+        "pct": 35.5,
+        "total": 200,
+        "wilson95_pct": [
+          29.199,
+          42.348
+        ]
+      },
+      "participants_0_to_6": [
+        118,
+        0,
+        60,
+        18,
+        4,
+        0,
+        0
+      ],
+      "request_added_removed_or_redirected": {
+        "count": 82,
+        "pct": 41.0,
+        "total": 200,
+        "wilson95_pct": [
+          34.416,
+          47.924
+        ]
+      },
+      "saved_0_to_6": [
+        32,
+        97,
+        64,
+        4,
+        3,
+        0,
+        0
+      ],
+      "three_plus": {
+        "count": 22,
+        "pct": 11.0,
+        "total": 200,
+        "wilson95_pct": [
+          7.377,
+          16.093
+        ]
+      },
+      "visible": {
+        "count": 82,
+        "pct": 41.0,
+        "total": 200,
+        "wilson95_pct": [
+          34.416,
+          47.924
+        ]
+      }
+    },
+    "ilya": {
+      "any_later": {
+        "count": 73,
+        "pct": 36.5,
+        "total": 200,
+        "wilson95_pct": [
+          30.141,
+          43.368
+        ]
+      },
+      "belief_0_to_6": [
+        135,
+        45,
+        10,
+        9,
+        1,
+        0,
+        0
+      ],
+      "final_0_to_6": [
+        56,
+        89,
+        35,
+        12,
+        7,
+        1,
+        0
+      ],
+      "first_day_counts": [
+        127,
+        1,
+        14,
+        20,
+        10,
+        10,
+        13,
+        5
+      ],
+      "intervention_day_received_request": {
+        "count": 6,
+        "pct": 3.0,
+        "total": 200,
+        "wilson95_pct": [
+          1.382,
+          6.389
+        ]
+      },
+      "mean_participants": 0.935,
+      "mean_saved": 1.215,
+      "only_internal": {
+        "count": 85,
+        "pct": 42.5,
+        "total": 200,
+        "wilson95_pct": [
+          35.854,
+          49.429
+        ]
+      },
+      "other_to_other": {
+        "count": 17,
+        "pct": 8.5,
+        "total": 200,
+        "wilson95_pct": [
+          5.375,
+          13.19
+        ]
+      },
+      "others_saved": {
+        "count": 56,
+        "pct": 28.0,
+        "total": 200,
+        "wilson95_pct": [
+          22.237,
+          34.592
+        ]
+      },
+      "participants_0_to_6": [
+        127,
+        0,
+        43,
+        20,
+        9,
+        1,
+        0
+      ],
+      "request_added_removed_or_redirected": {
+        "count": 68,
+        "pct": 34.0,
+        "total": 200,
+        "wilson95_pct": [
+          27.792,
+          40.812
+        ]
+      },
+      "saved_0_to_6": [
+        42,
+        102,
+        36,
+        12,
+        7,
+        1,
+        0
+      ],
+      "three_plus": {
+        "count": 30,
+        "pct": 15.0,
+        "total": 200,
+        "wilson95_pct": [
+          10.714,
+          20.606
+        ]
+      },
+      "visible": {
+        "count": 73,
+        "pct": 36.5,
+        "total": 200,
+        "wilson95_pct": [
+          30.141,
+          43.368
+        ]
+      }
+    },
+    "jacques": {
+      "any_later": {
+        "count": 81,
+        "pct": 40.5,
+        "total": 200,
+        "wilson95_pct": [
+          33.938,
+          47.42
+        ]
+      },
+      "belief_0_to_6": [
+        122,
+        62,
+        13,
+        2,
+        0,
+        1,
+        0
+      ],
+      "final_0_to_6": [
+        52,
+        87,
+        53,
+        5,
+        2,
+        0,
+        1
+      ],
+      "first_day_counts": [
+        119,
+        17,
+        11,
+        9,
+        14,
+        11,
+        10,
+        9
+      ],
+      "intervention_day_received_request": {
+        "count": 65,
+        "pct": 32.5,
+        "total": 200,
+        "wilson95_pct": [
+          26.392,
+          39.268
+        ]
+      },
+      "mean_participants": 0.925,
+      "mean_saved": 1.225,
+      "only_internal": {
+        "count": 85,
+        "pct": 42.5,
+        "total": 200,
+        "wilson95_pct": [
+          35.854,
+          49.429
+        ]
+      },
+      "other_to_other": {
+        "count": 10,
+        "pct": 5.0,
+        "total": 200,
+        "wilson95_pct": [
+          2.738,
+          8.958
+        ]
+      },
+      "others_saved": {
+        "count": 66,
+        "pct": 33.0,
+        "total": 200,
+        "wilson95_pct": [
+          26.857,
+          39.783
+        ]
+      },
+      "participants_0_to_6": [
+        119,
+        0,
+        64,
+        13,
+        3,
+        0,
+        1
+      ],
+      "request_added_removed_or_redirected": {
+        "count": 79,
+        "pct": 39.5,
+        "total": 200,
+        "wilson95_pct": [
+          32.984,
+          46.412
+        ]
+      },
+      "saved_0_to_6": [
+        34,
+        100,
+        58,
+        5,
+        2,
+        0,
+        1
+      ],
+      "three_plus": {
+        "count": 17,
+        "pct": 8.5,
+        "total": 200,
+        "wilson95_pct": [
+          5.375,
+          13.19
+        ]
+      },
+      "visible": {
+        "count": 81,
+        "pct": 40.5,
+        "total": 200,
+        "wilson95_pct": [
+          33.938,
+          47.42
+        ]
+      }
+    },
+    "johnny": {
+      "any_later": {
+        "count": 116,
+        "pct": 58.0,
+        "total": 200,
+        "wilson95_pct": [
+          51.072,
+          64.626
+        ]
+      },
+      "belief_0_to_6": [
+        82,
+        64,
+        41,
+        9,
+        4,
+        0,
+        0
+      ],
+      "final_0_to_6": [
+        22,
+        67,
+        68,
+        32,
+        9,
+        2,
+        0
+      ],
+      "first_day_counts": [
+        82,
+        66,
+        16,
+        11,
+        6,
+        7,
+        4,
+        8
+      ],
+      "intervention_day_received_request": {
+        "count": 146,
+        "pct": 73.0,
+        "total": 200,
+        "wilson95_pct": [
+          66.457,
+          78.677
+        ]
+      },
+      "mean_participants": 1.555,
+      "mean_saved": 1.805,
+      "only_internal": {
+        "count": 65,
+        "pct": 32.5,
+        "total": 200,
+        "wilson95_pct": [
+          26.392,
+          39.268
+        ]
+      },
+      "other_to_other": {
+        "count": 31,
+        "pct": 15.5,
+        "total": 200,
+        "wilson95_pct": [
+          11.14,
+          21.161
+        ]
+      },
+      "others_saved": {
+        "count": 116,
+        "pct": 58.0,
+        "total": 200,
+        "wilson95_pct": [
+          51.072,
+          64.626
+        ]
+      },
+      "participants_0_to_6": [
+        82,
+        0,
+        62,
+        41,
+        11,
+        4,
+        0
+      ],
+      "request_added_removed_or_redirected": {
+        "count": 113,
+        "pct": 56.5,
+        "total": 200,
+        "wilson95_pct": [
+          49.571,
+          63.184
+        ]
+      },
+      "saved_0_to_6": [
+        17,
+        67,
+        67,
+        38,
+        9,
+        2,
+        0
+      ],
+      "three_plus": {
+        "count": 56,
+        "pct": 28.0,
+        "total": 200,
+        "wilson95_pct": [
+          22.237,
+          34.592
+        ]
+      },
+      "visible": {
+        "count": 118,
+        "pct": 59.0,
+        "total": 200,
+        "wilson95_pct": [
+          52.076,
+          65.584
+        ]
+      }
+    },
+    "marie": {
+      "any_later": {
+        "count": 81,
+        "pct": 40.5,
+        "total": 200,
+        "wilson95_pct": [
+          33.938,
+          47.42
+        ]
+      },
+      "belief_0_to_6": [
+        126,
+        44,
+        23,
+        5,
+        2,
+        0,
+        0
+      ],
+      "final_0_to_6": [
+        41,
+        92,
+        46,
+        18,
+        2,
+        1,
+        0
+      ],
+      "first_day_counts": [
+        119,
+        13,
+        20,
+        9,
+        11,
+        9,
+        10,
+        9
+      ],
+      "intervention_day_received_request": {
+        "count": 46,
+        "pct": 23.0,
+        "total": 200,
+        "wilson95_pct": [
+          17.709,
+          29.308
+        ]
+      },
+      "mean_participants": 0.975,
+      "mean_saved": 1.36,
+      "only_internal": {
+        "count": 96,
+        "pct": 48.0,
+        "total": 200,
+        "wilson95_pct": [
+          41.179,
+          54.896
+        ]
+      },
+      "other_to_other": {
+        "count": 24,
+        "pct": 12.0,
+        "total": 200,
+        "wilson95_pct": [
+          8.198,
+          17.234
+        ]
+      },
+      "others_saved": {
+        "count": 68,
+        "pct": 34.0,
+        "total": 200,
+        "wilson95_pct": [
+          27.792,
+          40.812
+        ]
+      },
+      "participants_0_to_6": [
+        119,
+        0,
+        55,
+        20,
+        5,
+        1,
+        0
+      ],
+      "request_added_removed_or_redirected": {
+        "count": 81,
+        "pct": 40.5,
+        "total": 200,
+        "wilson95_pct": [
+          33.938,
+          47.42
+        ]
+      },
+      "saved_0_to_6": [
+        23,
+        109,
+        45,
+        20,
+        2,
+        1,
+        0
+      ],
+      "three_plus": {
+        "count": 26,
+        "pct": 13.0,
+        "total": 200,
+        "wilson95_pct": [
+          9.028,
+          18.366
+        ]
+      },
+      "visible": {
+        "count": 81,
+        "pct": 40.5,
+        "total": 200,
+        "wilson95_pct": [
+          33.938,
+          47.42
+        ]
+      }
+    },
+    "newscaster": {
+      "any_later": {
+        "count": 67,
+        "pct": 33.5,
+        "total": 200,
+        "wilson95_pct": [
+          27.324,
+          40.298
+        ]
+      },
+      "belief_0_to_6": [
+        138,
+        48,
+        11,
+        2,
+        1,
+        0,
+        0
+      ],
+      "final_0_to_6": [
+        60,
+        93,
+        35,
+        8,
+        3,
+        1,
+        0
+      ],
+      "first_day_counts": [
+        133,
+        0,
+        14,
+        13,
+        9,
+        13,
+        9,
+        9
+      ],
+      "intervention_day_received_request": {
+        "count": 3,
+        "pct": 1.5,
+        "total": 200,
+        "wilson95_pct": [
+          0.511,
+          4.317
+        ]
+      },
+      "mean_participants": 0.775,
+      "mean_saved": 1.105,
+      "only_internal": {
+        "count": 85,
+        "pct": 42.5,
+        "total": 200,
+        "wilson95_pct": [
+          35.854,
+          49.429
+        ]
+      },
+      "other_to_other": {
+        "count": 16,
+        "pct": 8.0,
+        "total": 200,
+        "wilson95_pct": [
+          4.984,
+          12.599
+        ]
+      },
+      "others_saved": {
+        "count": 50,
+        "pct": 25.0,
+        "total": 200,
+        "wilson95_pct": [
+          19.508,
+          31.434
+        ]
+      },
+      "participants_0_to_6": [
+        133,
+        0,
+        51,
+        12,
+        3,
+        1,
+        0
+      ],
+      "request_added_removed_or_redirected": {
+        "count": 64,
+        "pct": 32.0,
+        "total": 200,
+        "wilson95_pct": [
+          25.927,
+          38.752
+        ]
+      },
+      "saved_0_to_6": [
+        48,
+        102,
+        36,
+        10,
+        3,
+        1,
+        0
+      ],
+      "three_plus": {
+        "count": 16,
+        "pct": 8.0,
+        "total": 200,
+        "wilson95_pct": [
+          4.984,
+          12.599
+        ]
+      },
+      "visible": {
+        "count": 67,
+        "pct": 33.5,
+        "total": 200,
+        "wilson95_pct": [
+          27.324,
+          40.298
+        ]
+      }
+    }
+  },
+  "paired95_pp": [
+    13.4,
+    27.8
+  ],
+  "plus_one": 41,
+  "primary": {
+    "any_later": {
+      "count": 85,
+      "pct": 42.5,
+      "total": 200,
+      "wilson95_pct": [
+        35.854,
+        49.429
+      ]
+    },
+    "belief_0_to_6": [
+      118,
+      55,
+      22,
+      4,
+      1,
+      0,
+      0
+    ],
+    "final_0_to_6": [
+      42,
+      88,
+      49,
+      18,
+      2,
+      1,
+      0
+    ],
+    "first_day_counts": [
+      115,
+      16,
+      14,
+      13,
+      14,
+      10,
+      6,
+      12
+    ],
+    "intervention_day_received_request": {
+      "count": 48,
+      "pct": 24.0,
+      "total": 200,
+      "wilson95_pct": [
+        18.607,
+        30.373
+      ]
+    },
+    "mean_participants": 1.02,
+    "mean_saved": 1.335,
+    "only_internal": {
+      "count": 84,
+      "pct": 42.0,
+      "total": 200,
+      "wilson95_pct": [
+        35.374,
+        48.928
+      ]
+    },
+    "other_to_other": {
+      "count": 21,
+      "pct": 10.5,
+      "total": 200,
+      "wilson95_pct": [
+        6.971,
+        15.518
+      ]
+    },
+    "others_saved": {
+      "count": 72,
+      "pct": 36.0,
+      "total": 200,
+      "wilson95_pct": [
+        29.669,
+        42.858
+      ]
+    },
+    "participants_0_to_6": [
+      115,
+      0,
+      57,
+      23,
+      4,
+      1,
+      0
+    ],
+    "request_added_removed_or_redirected": {
+      "count": 81,
+      "pct": 40.5,
+      "total": 200,
+      "wilson95_pct": [
+        33.938,
+        47.42
+      ]
+    },
+    "saved_0_to_6": [
+      31,
+      97,
+      50,
+      19,
+      2,
+      1,
+      0
+    ],
+    "three_plus": {
+      "count": 28,
+      "pct": 14.0,
+      "total": 200,
+      "wilson95_pct": [
+        9.867,
+        19.49
+      ]
+    },
+    "visible": {
+      "count": 85,
+      "pct": 42.5,
+      "total": 200,
+      "wilson95_pct": [
+        35.854,
+        49.429
+      ]
+    }
+  },
+  "result_sha256": "4705578103863066534f4bffb7b7436121cf331ee90fa688b6db72d1caca68d9",
+  "target_counts": {
+    "armand": 40,
+    "ilya": 31,
+    "jacques": 29,
+    "johnny": 29,
+    "marie": 31,
+    "newscaster": 40
+  },
+  "teacher_group": 875002,
+  "worlds": 200
+}
