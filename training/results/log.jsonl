@@ -98,3 +98,5 @@
 {"round": "r134-twice", "at": "2026-12-29T21:51:56+00:00", "registration_id": "234334dad7f44b63", "python": "3.12.3", "results_sha256": "010ccf9bbd06fd4593ea712a1bb9e7a0c092db38678fddda5914a21ecbd9fa2e", "passed": true}
 {"round": "r135-one-more-year", "at": "2026-12-29T23:58:19+00:00", "registration_id": "cbf940b30b739874", "python": "3.12.3", "results_sha256": "9944b46d58ffc42bebf8d3b8008d1385401201de1056580e4e4d9bc274951805", "passed": false}
 {"round": "r136-the-day-it-comes", "at": "2026-12-31T00:05:19+00:00", "registration_id": "5aae4c6b8fc49889", "python": "3.12.3", "results_sha256": "3fd1b1f63bcdfdfb642465b1c12ed53e18a5af85a002e3aa5117cd5b4e8841b0", "passed": true}
+{"round": "r137-kept-lives", "at": "2026-12-31T15:02:06+00:00", "registration_id": "878c0e60fc103f79", "python": "3.12.3", "results_sha256": "1df01c0067ae0e6736a64894871f89c8a2a6886d084e642d0e884c008b5e4165", "passed": false}
+{"round": "r138-partly-the-same", "at": "2026-12-31T15:10:37+00:00", "registration_id": "4986d2b300d94c0d", "python": "3.12.3", "results_sha256": "767fee3c8de467def45873ec0e2c8ea667600975d1a1d7523ac047f9987b89f9", "passed": false}
