@@ -1,0 +1,54 @@
+diff --git a/fixture.py b/fixture.py
+index ca141ad..c294e53 100644
+--- a/fixture.py
++++ b/fixture.py
+@@ -56,7 +56,7 @@ class Fixture:
+         np.savez(self.file,**w,**{'group_'+k:v for k,v in people.items()})
+         self.opening = encode(state,minds)
+         self.native_start = (state,minds,people)
+-        require(model.saved(state,minds)==model.saved(*decode(self.opening)),'initial codec')
++        require(compared(state,minds)==compared(*decode(self.opening)),'initial codec')
+         self.lived = 0
+ 
+     def frozen(self):
+@@ -78,7 +78,7 @@ class Fixture:
+         require(model.hours_twice(w,out,PARAMS['cast'])==0,'double hour')
+         self.lived += 1
+         result = encode(out['state'],out['minds'],lives,inp)
+-        require(model.saved(out['state'],out['minds'])==model.saved(*decode(result)),'night codec')
++        require(compared(out['state'],out['minds'])==compared(*decode(result)),'night codec')
+         return result,events_for(out['answers'],inp['day']),out['answers'].tolist()
+ 
+     def reference(self, revised):
+@@ -89,3 +89,9 @@ class Fixture:
+         require(model.unwitnessed(out,self.native_start,PARAMS['cast'])==0,'native witnesses')
+         require(model.hours_twice(w,out,PARAMS['cast'])==0,'native hours')
+         return out
++
++def compared(state,minds):
++    # The PR's saved() preserves dict insertion order. Lives writes sorted keys.
++    # Normalize only JSON object key order, never round floats, reorder lists or drop fields.
++    from exchange import raw
++    return raw(json.loads(model.saved(state,minds)))
+diff --git a/week.py b/week.py
+index 31bf89d..9b68ae1 100644
+--- a/week.py
++++ b/week.py
+@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
+ 
+ from exchange import (ENGINE, PROJECT, PRIVATE, ROOT, Reject, Studio, branch_record, db, deliver,
+                       digest, expected, issue, local, prepare, raw, require, run_writer, scene, stage, verify)
+-from fixture import CAST, FIRST, GROUP, WORLD, Fixture, decode, events_for, model, np
++from fixture import compared, CAST, FIRST, GROUP, WORLD, Fixture, decode, events_for, model, np
+ 
+ 
+ def rejected(code, func, *a, **kw):
+@@ -227,7 +227,7 @@ class Week:
+ 
+ def confirm(w,ref):
+     last,mind=decode(w.store.read(w.line)[0])
+-    require(model.saved(last,mind)==model.saved(ref['state'],ref['minds']),'native end')
++    require(compared(last,mind)==compared(ref['state'],ref['minds']),'native end')
+     answers=[]
+     checkpoints=[]
+     for day,p in enumerate(w.active,1):
