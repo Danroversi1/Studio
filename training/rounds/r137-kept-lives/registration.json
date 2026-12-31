@@ -1,0 +1,7 @@
+{
+  "round_sha256": "225f24425000b68e37326e8ec92724cca733ca058478673c759d12e37c57bce7",
+  "simulator_sha256": {
+    "sims/kept_lives.py": "282aeb3e04e0f3b64c0294a495e53d45df815ee9e175823a8bda40f9170eec40"
+  },
+  "registration_id": "878c0e60fc103f79"
+}
