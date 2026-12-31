@@ -56,8 +56,10 @@ class SoFar(unittest.TestCase):
     def test_refusals_in_a_row_and_stopping(self):
         log = so_far.events([(d, 0, 1, "no") for d in (3, 9, 20)], [], NAMES)
         self.assertIn("Marie has said no to Johnny 3 times in a row.", [s["words"] for s in so_far.tell(log, "Johnny", NAMES, 0, 30)])
-        self.assertIn("Johnny has stopped asking Marie. The last time, on day 20, Marie said no.",
-                      [s["words"] for s in so_far.tell(log, "Marie", NAMES, 30, 60)])
+        self.assertIn("Johnny hasn't asked Marie since day 20, when Marie said no. In the 30 days before day 30 it was 3 times. "
+                      "Johnny has asked nobody since, so perhaps nothing was needed.", [s["words"] for s in so_far.tell(log, "Marie", NAMES, 30, 60)])
+        log = so_far.events([(d, 0, 1, "no") for d in (3, 9, 20)] + [(40, 0, 2, "yes")], [], NAMES)
+        self.assertTrue(any(s["words"].endswith("Since then Johnny has asked Ilya once.") for s in so_far.tell(log, "Marie", NAMES, 30, 60)))
 
 
 if __name__ == "__main__":

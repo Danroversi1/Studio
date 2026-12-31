@@ -47,8 +47,15 @@ def _stopped(log, who, whom, start, stop):
     before = [e for e in pair if start - 30 <= e["day"] < start]
     if len(before) < 3 or any(e["day"] >= start for e in pair):
         return None
-    last = pair[-1]["answer"]
-    return f"{who} has stopped asking {whom}. The last time, on day {pair[-1]['day']}, {whom} {WHAT[last]}.", before
+    last = pair[-1]
+    since = [e for e in log if e["kind"] == "asked" and e["who"] == who and last["day"] < e["day"] < stop]
+    others = sorted({e["whom"] for e in since})
+    instead = "; ".join(f"{o} {_times(sum(e['whom'] == o for e in since))}" for o in others)
+    # Not having asked can mean that nothing was needed. So say what is known of that, and leave it open.
+    rest = f"Since then {who} has asked {instead}." if since else f"{who} has asked nobody since, so perhaps nothing was needed."
+    words = f"{who} hasn't asked {whom} since day {last['day']}, when {whom} {WHAT[last['answer']]}. " \
+            f"In the {min(30, start)} days before day {start} it was {_times(len(before))}. {rest}"
+    return words, before + since
 
 
 def _in_a_row(log, who, whom, start, stop):
