@@ -32,5 +32,8 @@ Every interval lies wholly on the right side. Nobody knew anything too early, le
 ## Given by us
 How willing somebody is; when something new comes up; the sums by which everybody decides; the idea that people have a core that situations bend. So this shows neither wishes of their own, nor kindness chosen freely, nor characters who differ by their approved pasts.
 
+## Corrected afterwards
+GPT found a flaw in what counts as caring: whoever helped gets 30% of what the thing was worth once it is done, even if it would have been done without them. That is too kind to help nobody needed. It doesn't decide this round, because nobody here chooses whether to help. Counted again on the same worlds without caring at all, the season alone adds 0.80 to 0.92 (mild) and 1.32 to 1.49 (wide), and the lead over the rule is 3.46 to 3.96. The next program must count what the help changed.
+
 ## Next
 The one who is asked decides, with their own things in the balance and what came back earlier in mind.
