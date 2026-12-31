@@ -165,3 +165,11 @@ One check was narrower than the original. The registration notes for rounds 12, 
 - 140648 to 140687: round 136, scored. 140688 to 140747: not used. 140748 and 140749: its rehearsal. 110000 to 110013: also used for its trials.
 - 120000 to 127999: kept for the rounds on Johnny's memories (100 to 109).
 - 90000 to 90599: used to try out the builder. Do not score them.
+
+## A remembered past
+
+Rounds 101 to 109, `sims/formative.py`. Experiment 1, on recall by meaning, uses private text and was only tried out, so there is no round 100.
+
+- 120000 to 121799: rounds 101 to 109, scored, 200 each in that order. 127990 and 127991: their rehearsal.
+- 121800 to 126999: free.
+- 127000 to 127399: two trials before registration, on which the pass marks were set. Never score them.
