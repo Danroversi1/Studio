@@ -1,0 +1,5 @@
+[
+  {"role":"Johnny","probe":9,"day":46,"parent":"608-B","source":"assumption","label":"Experimental assumption"},
+  {"role":"Marie","probe":2,"day":46,"parent":"608-B","source":"assumption","label":"Experimental assumption"},
+  {"role":"Newscaster","probe":1,"day":46,"parent":"608-B","source":"assumption","label":"Experimental assumption"}
+]

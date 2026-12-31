@@ -1,0 +1,15 @@
+{
+  "date": "2025-11-24",
+  "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+  "decision": "expand",
+  "publicFacts": [
+    "Anthropic moved the extension from research preview to beta for all Max subscribers, citing improved resistance to prompt injection.",
+    "It reported improved classifiers for untrusted content, model training and continuing expert tests.",
+    "In the November internal evaluation, attack success against Opus 4.5 was 7.6% with the old safeguards and 1.4% with the improved safeguards."
+  ],
+  "caveats": [
+    "Anthropic said even a 1% success rate would pose meaningful risk.",
+    "The November evaluation allowed 100 attempts per environment. Its results cannot establish the rate of harm in actual use."
+  ],
+  "notes": "The August source now contains dated updates above the original post. Only the original pilot text informed the input. The November comparison uses a single model within that test, avoiding a comparison across test designs. The announced plan already indicated the direction of change."
+}

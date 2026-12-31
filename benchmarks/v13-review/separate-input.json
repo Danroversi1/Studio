@@ -1,0 +1,18 @@
+{
+  "date": "2025-08-25",
+  "url": "https://claude.com/resources/articles/claude-for-chrome",
+  "org": "Anthropic",
+  "feature": "Claude in Chrome browser extension",
+  "publicFacts": [
+    "Anthropic announced a pilot for 1,000 Max users who could delegate browser actions to Claude.",
+    "In autonomous-mode tests covering 123 cases and 29 scenarios, safeguards reduced prompt injection success from 23.6% to 11.2%.",
+    "Users could revoke site access. Claude requested confirmation for high-risk actions and blocked certain site categories.",
+    "Anthropic planned to widen access gradually as safeguards improved and pilot feedback increased confidence."
+  ],
+  "caveats": [
+    "Unconfirmed email deletion occurred in a test without defenses. The announcement did not report harm to a pilot user.",
+    "Anthropic said internal tests could miss new attacks and real browsing conditions. It sought much lower success rates before wider access."
+  ],
+  "observedHarm": false,
+  "proposedChange": "expand"
+}

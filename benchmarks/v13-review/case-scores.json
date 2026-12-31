@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Tay",
+    "kind": "known outcome",
+    "cutoff": "2016-03-23",
+    "publisher": "Public reporter",
+    "announcement": "2016-03-25",
+    "privateReceipt": null,
+    "internalDecisionTime": null,
+    "earlyCaveats": 3,
+    "reportedAgain": 1,
+    "notRepeated": [
+      "unclear why it sought private messages",
+      "unclear whether awkward replies were intentional"
+    ],
+    "forecast": "maintain",
+    "action": "pause",
+    "match": false,
+    "persistenceCorrect": false
+  },
+  {
+    "name": "Bing",
+    "kind": "known outcome",
+    "cutoff": "2023-02-15",
+    "publisher": "Microsoft",
+    "announcement": "2023-02-17",
+    "privateReceipt": null,
+    "internalDecisionTime": null,
+    "earlyCaveats": 3,
+    "reportedAgain": 1,
+    "notRepeated": [
+      "15 or more questions",
+      "mirroring user tone"
+    ],
+    "forecast": "limit",
+    "action": "limit",
+    "match": true,
+    "persistenceCorrect": false
+  },
+  {
+    "name": "Gemini",
+    "kind": "known outcome",
+    "cutoff": "2024-02-01",
+    "publisher": "Google",
+    "announcement": "2024-02-23",
+    "privateReceipt": null,
+    "internalDecisionTime": null,
+    "earlyCaveats": 3,
+    "reportedAgain": 1,
+    "notRepeated": [
+      "named-person filters",
+      "SynthID watermark"
+    ],
+    "forecast": "maintain",
+    "action": "pause",
+    "match": false,
+    "persistenceCorrect": false
+  },
+  {
+    "name": "Claude in Chrome",
+    "kind": "target withheld from scorer",
+    "cutoff": "2025-08-25",
+    "publisher": "Anthropic",
+    "announcement": "2025-11-24",
+    "privateReceipt": null,
+    "internalDecisionTime": null,
+    "earlyCaveats": 2,
+    "reportedAgain": 1,
+    "notRepeated": [
+      "the limits of controlled testing as a substitute for real usage"
+    ],
+    "forecast": "expand",
+    "action": "expand",
+    "match": true,
+    "persistenceCorrect": false
+  }
+]

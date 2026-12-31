@@ -3,8 +3,11 @@
 import { useMemo, useState } from "react";
 import { evidenceLabels, moveNames } from "@/lib/characters/reasoning-types";
 import { dayReadings, readingLabel, type ReadingHistory } from "@/lib/rehearsal/reading-status";
-import type { Run, Seed } from "@/lib/rehearsal/types";
+import type { Run } from "@/lib/rehearsal/types";
+import type { DailySeed as Seed } from "@/lib/rehearsal/daily-seed";
 import { relationshipCards, watchTimeline, type WatchMoment } from "@/lib/rehearsal/watch";
+import { storyBranch, storyView, type StoryView } from "@/lib/rehearsal/story-view";
+import { SourceTag, StoryStamp, StoryTrace, StoryWarnings } from "./story-time";
 
 export type OpeningNote = { actor: string; partner: string; text: string };
 
@@ -14,6 +17,8 @@ type Props = {
   path: Run;
   baseline: Run;
   initialDay?: number;
+  branch?: string;
+  hindsight?: boolean;
   readingIssues?: ReadingHistory;
   onExplore?: (day: number, actor: string) => void;
 };
@@ -53,7 +58,7 @@ function Relationship({ card, name, notes, mixed }: {
         ))}
       </div>
       {originals.every(n => n) && <details className="mt-3 text-sm text-muted">
-        <summary className="cursor-pointer">Approved starting readings</summary>
+        <summary className="cursor-pointer">Approved starting readings · <SourceTag source="approved" /></summary>
         <div className="mt-2 grid gap-4 sm:grid-cols-2 sm:gap-6">
           {originals.map(note => note && <p key={note.actor} className="whitespace-pre-line">
             <strong>{name(note.actor)}</strong> · {note.text}
@@ -68,11 +73,14 @@ function Relationship({ card, name, notes, mixed }: {
   );
 }
 
-function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; inspect?: () => void }) {
+function Moment({ row, first, inspect, story }: {
+  row: WatchMoment; first: boolean; inspect?: () => void; story: StoryView;
+}) {
+  const flagged = story.flagged?.some(item => item.day === row.day && item.actorId === row.actor);
   return (
     <details open={first} className="border-t border-line py-3">
       <summary className="cursor-pointer">
-        <span className="font-medium">{row.action}</span>
+        <span className="font-medium">{row.action}</span>{" "}<SourceTag source="emerged" />
         <span className="ml-2 text-sm tabular-nums text-soft">
           Stress {row.before} → {row.stress}
           {row.crossing && <span className="text-ember"> · Breaking point crossed</span>}
@@ -89,7 +97,12 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
         {row.task && <p>{row.task}</p>}
         {row.reason && <p><strong>Why</strong> · {row.reason}</p>}
         {row.encounters.length > 0 && <p>Encounter with {row.encounters.join(", ")}</p>}
-        {row.learned.map((line, i) => <p key={i}>{line}</p>)}
+        {flagged ? <p className="text-warn">Check the dated sources below for this character.</p>
+          : row.learned.map((line, i) => <p key={i}>{line}</p>)}
+        <details className="min-w-0 border-l-2 border-line pl-3">
+          <summary className="cursor-pointer text-accent">How did {row.name} know? · Through day {row.day}</summary>
+          <StoryTrace view={story} actorId={row.actor} />
+        </details>
         {row.lessons.length > 0 && (
           <div className="grid gap-1 border-l-2 border-brand pl-3">
             <p className="eyebrow">What {row.name} learned</p>
@@ -116,7 +129,8 @@ function Moment({ row, first, inspect }: { row: WatchMoment; first: boolean; ins
   );
 }
 
-export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplore, notes = [] }: Props) {
+export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplore, notes = [],
+  branch = storyBranch(), hindsight }: Props) {
   const [actor, setActor] = useState("");
   const [filter, setFilter] = useState(initialDay === undefined ? "key" : "all");
   const [selected, setSelected] = useState<number | undefined>(initialDay);
@@ -129,6 +143,9 @@ export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplo
       (mode === "all" || (mode === "changes" ? r.differences.length > 0 : r.important))),
   })).filter(d => d.rows.length);
   const current = days.find(d => d.day === selected) ?? days.find(d => d.rows.some(r => r.events.length)) ?? days[0];
+  const day = current?.day;
+  const story = useMemo(() => day === undefined ? undefined : storyView(seed, path, day, branch),
+    [seed, path, day, branch]);
   const cards = current ? relationshipCards(path, current.day, new Set(current.rows.map(row => row.actor))) : [];
   const readings = current && dayReadings(seed, path, current.day,
     onExplore ? ["preview"] : readingIssues?.[current.day]);
@@ -141,8 +158,10 @@ export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplo
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="display text-3xl">Watch</h2>
-          <p className="help">Follow the rehearsal one story day at a time.</p>
-          {seed.routeLearning === true && <p className="help">Route learning on · Only witnessed moves count.</p>}
+          {story ? <StoryStamp day={story.day} branch={story.branch} /> :
+            <p className="help">Follow the rehearsal one story day at a time.</p>}
+          {seed.routeLearning === true && <p className="help">Route learning on · Only witnessed moves count.
+            {seed.routeVersion === 2 && " A booking stays a plan until both people attend."}</p>}
         </div>
         <div className="flex min-w-0 flex-wrap gap-3">
           <label className="grid min-w-0 max-w-full gap-1 text-sm text-muted">
@@ -162,16 +181,18 @@ export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplo
           </label>
         </div>
       </div>
-      {current ? (
+      {current && story ? (
         <>
+          <StoryWarnings warnings={story.warnings} />
+          {hindsight && <p className="text-sm text-warn">Hindsight is on. Later market readings are assumptions in this preview.</p>}
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <button type="button" className="btn" disabled={index <= 0}
               onClick={() => setSelected(days[index - 1].day)}>← Previous</button>
             <select className="field order-first min-w-0 flex-1 basis-full sm:order-none sm:basis-48" aria-label="Watch story day"
               value={current.day} onChange={e => setSelected(Number(e.target.value))}>
               {days.map(d => <option key={d.day} value={d.day}>
-                Day {d.day} · {d.rows.find(r => r.events.length)?.events[0].text ??
-                  (d.rows.some(r => r.outlooks?.length) ? "Changed readings" : d.rows[0].action)}
+                Day {d.day}{d.day <= current.day && " · " + (d.rows.find(r => r.events.length)?.events[0].text ??
+                  (d.rows.some(r => r.outlooks?.length) ? "Changed readings" : d.rows[0].action))}
               </option>)}
             </select>
             <button type="button" className="btn" disabled={index === days.length - 1}
@@ -186,13 +207,13 @@ export function Watch({ seed, path, baseline, initialDay, readingIssues, onExplo
             </p>
             {[...events.values()].map(event => (
               <div key={event.id} className="mb-3 border-l-2 border-brand bg-accent-soft p-3">
-                <p className="eyebrow">Director event · Fiction · {event.actors.map(name).join(", ")} · Intensity {event.intensity}/3</p>
+                <p className="eyebrow">Director event · Fiction · {event.actors.map(name).join(", ")} · Intensity {event.intensity}/3 <SourceTag source="assumption" /></p>
                 <p className="mt-1 whitespace-pre-line">{event.text}</p>
               </div>
             ))}
             {cards.map(card => <Relationship key={card.id} card={card} name={name} notes={notes}
               mixed={!!readings?.model && !!readings.builtIn} />)}
-            {current.rows.map(row => <Moment key={row.actor} row={row} first={row === lead}
+            {current.rows.map(row => <Moment key={row.actor} row={row} story={story} first={row === lead}
               inspect={onExplore && (() => onExplore(current.day, row.actor))} />)}
           </div>
         </>

@@ -26,10 +26,10 @@ export function routeSetting(result: Result | null, scheduleVersion?: number, pi
   return { current: pinned ?? row.current_enabled, next: row.enabled, version: row.version };
 }
 
-export function scheduledRoutes(result: Result | null): { routeLearning?: true } {
+export function scheduledRoutes(result: Result | null): { routeLearning?: true; routeVersion?: 2 } {
   const policy = routeSetting(result);
   // Never log the provider error, project, URL, or response. daily.ts still
   // honors the parent seed over this default throughout an existing chain.
   if (!policy) console.warn("Route learning setting unavailable. A fresh rehearsal will start with it off.");
-  return policy?.current ? { routeLearning: true } : {};
+  return policy?.current ? { routeLearning: true, routeVersion: 2 } : {};
 }

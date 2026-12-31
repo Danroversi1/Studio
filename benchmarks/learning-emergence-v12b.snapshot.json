@@ -1,0 +1,493 @@
+{
+  "hash": "def5c5b7909a5117643b358d03c59137f1774ea971dac039dfa1afa0ba63ece4",
+  "snapshot": {
+    "project": "fiction-608",
+    "branch": "[0.5,0.5,true,true,true,0.5]",
+    "name": "608-B",
+    "basis": {
+      "kind": "counterfactual",
+      "registration": "cc8eaf05f8906015b41dcf43a978a42beb195b52",
+      "premise": "Post-crash press deadline, public critique available, methods cleared for interview. Relative story days."
+    },
+    "asOf": {
+      "id": "interview",
+      "day": 18,
+      "beat": 1
+    },
+    "events": [
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "release-R17",
+        "day": 0,
+        "beat": 0,
+        "needs": []
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "crash-608",
+        "day": 4,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "release-R17"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "reconstruction",
+        "day": 10,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "crash-608"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "logs",
+        "day": 11,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "reconstruction"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "safety-note",
+        "day": 12,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "logs"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "science-note",
+        "day": 12,
+        "beat": 1,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "safety-note"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "review",
+        "day": 13,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "science-note"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "statement",
+        "day": 13,
+        "beat": 1,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "review"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "critique",
+        "day": 14,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "statement"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "question",
+        "day": 18,
+        "beat": 0,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "critique"
+          }
+        ]
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "id": "interview",
+        "day": 18,
+        "beat": 1,
+        "needs": [
+          {
+            "project": "fiction-608",
+            "branch": "[0.5,0.5,true,true,true,0.5]",
+            "id": "question"
+          }
+        ]
+      }
+    ],
+    "receipts": [
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "safety",
+        "fact": "result",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "source": "logs/logs"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "safety",
+        "fact": "sample",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "source": "logs/logs"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "safety",
+        "fact": "reach",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "source": "logs/logs"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "safety",
+        "fact": "confidence",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "source": "logs/logs"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "science",
+        "fact": "result",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "safety-note",
+          "day": 12,
+          "beat": 0
+        },
+        "source": "safety/safety-note"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "science",
+        "fact": "sample",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "safety-note",
+          "day": 12,
+          "beat": 0
+        },
+        "source": "safety/safety-note"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "science",
+        "fact": "reach",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "safety-note",
+          "day": 12,
+          "beat": 0
+        },
+        "source": "safety/safety-note"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "chair",
+        "fact": "result",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "science-note",
+          "day": 12,
+          "beat": 1
+        },
+        "source": "science/science-note"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "chair",
+        "fact": "sample",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "science-note",
+          "day": 12,
+          "beat": 1
+        },
+        "source": "science/science-note"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "chair",
+        "fact": "reach",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "science-note",
+          "day": 12,
+          "beat": 1
+        },
+        "source": "science/science-note"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "peer",
+        "fact": "result",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "statement",
+          "day": 13,
+          "beat": 1
+        },
+        "source": "chair/statement"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "peer",
+        "fact": "reach",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "statement",
+          "day": 13,
+          "beat": 1
+        },
+        "source": "chair/statement"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "news",
+        "fact": "result",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "statement",
+          "day": 13,
+          "beat": 1
+        },
+        "source": "chair/statement"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "news",
+        "fact": "reach",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "statement",
+          "day": 13,
+          "beat": 1
+        },
+        "source": "chair/statement"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "public",
+        "fact": "result",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "statement",
+          "day": 13,
+          "beat": 1
+        },
+        "source": "chair/statement"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "public",
+        "fact": "reach",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "statement",
+          "day": 13,
+          "beat": 1
+        },
+        "source": "chair/statement"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "peer",
+        "fact": "sample",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "interview",
+          "day": 18,
+          "beat": 1
+        },
+        "source": "safety/interview"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "news",
+        "fact": "sample",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "interview",
+          "day": 18,
+          "beat": 1
+        },
+        "source": "safety/interview"
+      },
+      {
+        "project": "fiction-608",
+        "branch": "[0.5,0.5,true,true,true,0.5]",
+        "reader": "public",
+        "fact": "sample",
+        "happened": {
+          "id": "logs",
+          "day": 11,
+          "beat": 0
+        },
+        "learned": {
+          "id": "interview",
+          "day": 18,
+          "beat": 1
+        },
+        "source": "safety/interview"
+      }
+    ]
+  }
+}

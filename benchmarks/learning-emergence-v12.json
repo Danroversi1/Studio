@@ -1,0 +1,15 @@
+{
+  "experiment": "v12",
+  "input": "910c231df8ade3a966109ac87f3a0b0f22cec364fa541c00aaf88ab83bb34991",
+  "files": {
+    "benchmarks/learning-emergence-v12.md": "eec30e0e2d487f1c06fe35554280ff2c0cf4e118005a6760c83a97f82c8ffe84",
+    "scripts/uncertainty-benchmark.ts": "643daecea8b0596da90c51cf8284f7a84535978282a65cca014997c7d02c68ff",
+    "lib/rehearsal/uncertainty.ts": "2f87936af30d82ca40f61ef46559232b944a8699225ee043d91d6842f423ee39",
+    "lib/rehearsal/uncertainty-score.ts": "205be4baf0ede11d25e3b4082ad9cbf60a9a3d3768577809094e405a32dd43a6",
+    "lib/rehearsal/pressure-decision.ts": "2721cb39f2251cf31f9f9a4cbbd59db84ee8c8e2c9ccc1ca61e179c35fb9144e",
+    "lib/rehearsal/launch-pressure.ts": "8339f3a73f244f3d1c5c4afb726dae04f24d38ccb443e1b22fb9699244f02006",
+    "lib/rehearsal/release-charter.ts": "9c017c8368a7a93a277a88791075831cf5cf879567b725cdcaff15a06043e532",
+    "lib/rehearsal/learning.ts": "b25e1baae59ca40d6a25fa9c66ee2d810a8e6b5e7b1206dfee874c8b28e9cd01",
+    "lib/rehearsal/silence.ts": "feebc7bc59344e0aad5b7dd3285d1ddef54871d1b8c66edf782db82a3f45d957"
+  }
+}
