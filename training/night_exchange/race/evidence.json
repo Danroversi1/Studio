@@ -1,0 +1,23 @@
+{
+  "active_receipts": 15,
+  "archived_receipts": 3,
+  "branch_anchor": 11,
+  "changed_event_and_matching_brief": "conflict",
+  "changed_text_only": "conflict",
+  "conflict_day": 1,
+  "corrected_day": 12,
+  "edit_during": "D15 first willingness evaluation",
+  "engine": "620269c14924abb4c864fc10556a672c255acab0",
+  "identical_cold_runs": 2,
+  "identical_delivery_id": true,
+  "matched_character_nights": 24,
+  "matched_corrected_packets": 4,
+  "matched_native_histories": 2,
+  "obsolete_D15": "retained locally, stale at revised D11 and revised D15",
+  "original_head": 14,
+  "plan_sha256": "bad7b54a6e40e4e09e5bfb7522a2080eba99d6bc6cf142fc9bcd933909b93104",
+  "receiver_sha256": "e364b1770034407b413ef6071947f880b1720dd36987cb20a9698e4c1caaf08e",
+  "revised_head": 15,
+  "script_sha256": "4443359ab8321db20a852d3cea7f01b70dab9757580e99ae73fb219d0bb99501",
+  "unchanged_receipt": true
+}

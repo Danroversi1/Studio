@@ -1,0 +1,17 @@
+{
+  "evidence_sha256": "7df71b732b90db502cdce94e616a5114861a024efb91ece5e1c9fa5479f3511b",
+  "repeated_identically": true,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "node": "v24.24.0",
+  "source": {
+    "PLAN.md": "411660bcd2f924cc342fd2a99a3e3d8f5f6204f541cfa3fe827c9765024a4b2d",
+    "upstream.sha256": "90406f9a2ce9784ddc17b6d90fb2b68007d75c7b2e14f5d451edec677e56f31a",
+    "run.py": "083ee06ba38899b4cab0d1d358a117da37fa7a1cf0dad445cab63d4d8634189a",
+    "exchange.py": "8079c0b7b6aa1879593c75ebf8173fb620dbca6f09cfe9737bd6849637fc73e4",
+    "fixture.py": "ee4f292951a29d451f5d06d2842e69978f5bfc9a79d8ba263ba55e23d030caf1",
+    "receiver.ts": "42d7f77b4ffd3e17eb8632e88b8173c08e19c318af376c050410633037e36727",
+    "week.py": "445048c5840f8a1da93190c60b9fdf613fcec82a49860adf41e0e5bc7adad7cc"
+  }
+}

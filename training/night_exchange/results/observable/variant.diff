@@ -1,0 +1,85 @@
+--- a/exchange.py
++++ b/exchange.py
+@@ -67,7 +67,7 @@
+ 
+ 
+ def issue(line, parent, day):
+-    events = [] if day != 3 else [dict(type='hours', to=['johnny'], hours=0 if line=='main' else 2)]
++    events = [] if day != 3 else [dict(type='hours', to=['armand'], hours=0 if line=='main' else 2)]
+     item = dict(project=PROJECT, line=line, revision={'main':1, 'revised':2}[line],
+                 day=day, parent=parent, engine=ENGINE, complete=True, events=events)
+     return dict(item, id=digest(item))
+--- a/week.py
++++ b/week.py
+@@ -115,6 +115,13 @@
+             self.audit.append('Lost acknowledgement recovered; changed retry refused')
+         else:
+             deliver(self.studio,path)
++        if self.stress and p['day']==3 and self.line=='revised':
++            obsolete = verify(journal(self.root,'main',3))[2]
++            require(scene(obsolete)!=scene(p),'obsolete scene was identical')
++            head = self.status()
++            rejected('invalid',self.studio.call,'scene',id=p['id'],text=scene(obsolete))
++            require(head==self.status(),'obsolete scene changed corrected day')
++            self.audit.append('Old D3 scene refused for the corrected D3 account')
+         if self.stress and p['day']==6:
+             before=self.status()
+             frozen=self.store.read(self.line)
+@@ -242,7 +249,7 @@
+         answers.extend(a)
+         for name,x in s.items():
+             obs=x['observations']
+-            if day>=3 and name=='johnny':
++            if day>=3 and name=='armand':
+                 require(len(obs)==1 and obs[0]['day']==3 and obs[0]['event']['to']==[name]
+                         and obs[0]['event']['hours']==(0 if line=='main' else 2),'correction')
+             else:
+@@ -258,7 +265,7 @@
+     original,clean,interrupted=[Week(root/k,f,k).run() for k in ('original','clean','interrupted')]
+     r=f.reference(False)
+     c=f.reference(True)
+-    require(model.too_early(r,c,FIRST,PARAMS_CAST,0)==0,'knowledge spill')
++    require(model.too_early(r,c,FIRST,PARAMS_CAST,3)==0,'knowledge spill')
+     seen=[confirm(original,r),confirm(clean,c),confirm(interrupted,c)]
+     require(seen[1]==seen[2] and clean.active==interrupted.active,'corrected path')
+     require(seen[0][:2]==seen[1][:2],'prefix')
+@@ -270,7 +277,7 @@
+         require(clean.store.read('revised',n)==interrupted.store.read('revised',n),'new path')
+     before=original.store.read('main',3)[0]
+     after=clean.store.read('revised',1)[0]
+-    require(before['johnny']!=after['johnny'],'no correction')
++    require(before['armand']!=after['armand'],'no correction')
+     # Independent comparison of the consequences beyond the input record.
+     delta=[]
+     for d in range(3,8):
+@@ -295,7 +302,7 @@
+     else:
+         raise AssertionError('undetected lost life')
+     interrupted.audit.append('Changed journal and missing life rejected in final disposable fault probes')
+-    return dict(fixture='studio-exchange-fixture-01',engine=ENGINE,world=str(WORLD),teacher_group=GROUP,
++    return dict(fixture='studio-exchange-fixture-01/armand-posthoc',engine=ENGINE,world=str(WORLD),teacher_group=GROUP,
+                 training_days=FIRST,opening=digest(f.opening),cast=list(CAST),
+                 checks={'accepted_active':len(interrupted.active),'accepted_superseded':1,
+                         'retained_offline_unaccepted':1,'matched_active_character_nights':len(CAST)*len(clean.active),
+--- a/fixture.py
++++ b/fixture.py
+@@ -71,8 +71,8 @@
+         t = state['day']
+         require(t==FIRST+inp['day']-1,'clock')
+         for event in inp['events']:
+-            require(event['type']=='hours' and event['to']==['johnny'],'witness')
+-            w['free'][0,0,t] = event['hours']
++            require(event['type']=='hours' and event['to']==['armand'],'witness')
++            w['free'][0,3,t] = event['hours']
+         out = model.live(w,PARAMS,state,minds,WAYS,t+1,people)
+         require(model.unwitnessed(out,(state,minds,people),PARAMS['cast'])==0, 'unwitnessed')
+         require(model.hours_twice(w,out,PARAMS['cast'])==0,'double hour')
+@@ -84,7 +84,7 @@
+     def reference(self, revised):
+         w,_ = self.frozen()
+         state,minds,people = self.native_start
+-        w['free'][0,0,FIRST+2] = 2 if revised else 0
++        w['free'][0,3,FIRST+2] = 2 if revised else 0
+         out = model.live(w,PARAMS,state,minds,WAYS,FIRST+7,people,changed=model.notes)
+         require(model.unwitnessed(out,self.native_start,PARAMS['cast'])==0,'native witnesses')
+         require(model.hours_twice(w,out,PARAMS['cast'])==0,'native hours')
