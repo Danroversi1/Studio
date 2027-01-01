@@ -1,0 +1,66 @@
+[
+  {
+    "case": "Piper Alpha, 1988",
+    "voiced": "yes",
+    "lost_at": "top",
+    "asked": "yes",
+    "why": "A report about a year earlier told management that a large gas fire could seriously threaten safe evacuation. Management discounted it.",
+    "source": "https://www.aiche.org/sites/default/files/docs/embedded-pdf/Piper_Alpha-case-history.pdf"
+  },
+  {
+    "case": "King's Cross, 1987",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "The Fire Brigade and internal inquiries had warned. Recommendations did not reach the right people or were not acted on, and fires were called smoulderings.",
+    "source": "https://humanfactors101.com/incidents/kings-cross-fire-1987/"
+  },
+  {
+    "case": "Nimrod XV230, 2006",
+    "voiced": "no",
+    "lost_at": "source",
+    "asked": "no",
+    "why": "BAE Systems deliberately did not disclose the scale of the hazards it had left open. The customer's adviser asked no intelligent questions.",
+    "source": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/229037/1025.pdf"
+  },
+  {
+    "case": "Grenfell Tower, 2017",
+    "voiced": "no",
+    "lost_at": "source",
+    "asked": "no",
+    "why": "Arconic had a test in which its panel did badly, and withheld it from the body that certified it.",
+    "source": "https://insidehousing.co.uk/news/systematic-dishonesty-by-product-manufacturers-very-significant-reason-for-grenfells-deadly-cladding-inquiry-concludes-88334"
+  },
+  {
+    "case": "Upper Big Branch, 2010",
+    "voiced": "yes",
+    "lost_at": "middle",
+    "asked": "no",
+    "why": "Miners told managers again and again that there was too little air. The managers did not fix it.",
+    "source": "https://www.npr.org/2011/05/19/136426906/report-blasts-massey-for-deviance-in-safety-culture"
+  },
+  {
+    "case": "Lac-Mégantic, 2013",
+    "voiced": "yes",
+    "lost_at": "top",
+    "asked": "no",
+    "why": "The engineer told the traffic controller about the smoke. They agreed to leave the train as it was until morning.",
+    "source": "https://bst-tsb.gc.ca/eng/rapports-reports/rail/2013/r13d0054/r13d0054-r-es.html"
+  },
+  {
+    "case": "Vajont dam, 1963",
+    "voiced": "yes",
+    "lost_at": "top",
+    "asked": "yes",
+    "why": "Three experts warned the company that the mountainside was unstable. It filled the reservoir.",
+    "source": "https://en.wikipedia.org/wiki/Vajont_Dam"
+  },
+  {
+    "case": "Sewol ferry, 2014",
+    "voiced": "yes",
+    "lost_at": "top",
+    "asked": "no",
+    "why": "A captain says he warned the owners that the ship was unstable with too much cargo, and was ignored.",
+    "source": "https://cbsnews.com/news/off-duty-south-korea-ferry-captain-says-he-warned-sewol-was-unstable-after-modifications"
+  }
+]

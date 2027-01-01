@@ -1,0 +1,9 @@
+{
+  "round_sha256": "6b646a414280ca49e71788544b3c455489b8a53aa3596caef4090cf34f01dd72",
+  "simulator_sha256": {
+    "sims/wrong_before.py": "0848242129ac7f86682a14a847504925b3d12ca33aaa36c62db8c891370bb173",
+    "sims/ilya_decides.py": "68f1463463325bc2b474259b5de8eb72170fb956db4c4f368465e1388ba6cc81",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f"
+  },
+  "registration_id": "8114f8b364e86890"
+}

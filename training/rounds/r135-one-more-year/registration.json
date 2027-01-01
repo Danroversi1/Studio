@@ -1,0 +1,10 @@
+{
+  "round_sha256": "e2cf18fdffb1009e75ec00193944df1afb1e3ba593d9449bf6ae7ff57e93781a",
+  "simulator_sha256": {
+    "sims/good_years.py": "a976fb3c882b5e73c3f7bf8e865916a54f3b76f4c1e2feebf17b45a6055b3b03",
+    "sims/another_event.py": "8b226ff5b8c0f5fcaf682a42c3a92bf1400598f1e936ba751d42e9534046e65f",
+    "sims/who_is_left.py": "0db1ee3adc272725fbb6ca9399ae42d2db85140346eb6b6083517fd4f00aca2b",
+    "sims/each_fix.py": "3bca64ca4840e7bbc23acbf0dccd50e1bdf09d4a395d60c20fd275b230b8a647"
+  },
+  "registration_id": "cbf940b30b739874"
+}

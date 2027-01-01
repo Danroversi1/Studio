@@ -1,0 +1,7 @@
+{
+  "round_sha256": "fa0c1a3eac77e1654a271af5129bf428f442b7d1247665f283e49adb7f1dcff8",
+  "simulator_sha256": {
+    "sims/people_change.py": "9abf78b0a65a43cecb78f44a736b914189cd10afb6331fa431740e8a299b8541"
+  },
+  "registration_id": "96be7f3f09afca98"
+}

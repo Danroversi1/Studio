@@ -1,0 +1,6111 @@
+{
+ "round": "r30-his-word",
+ "at": "2026-12-25T17:11:33+00:00",
+ "registration_id": "28f072f5351a5682",
+ "python": "3.12.3",
+ "results_sha256": "c210d9adcb4622cfd9a3e10477a7735d47a6724cf11b11e9eeefc17e2e852513",
+ "score": {
+  "passed": false,
+  "gates": [
+   {
+    "id": "he-gains-anyway",
+    "mean": 0.366429,
+    "interval_95": [
+     0.042001,
+     0.757868
+    ],
+    "seeds_meeting": 147,
+    "seeds": 300,
+    "passed": true
+   },
+   {
+    "id": "she-pays",
+    "mean": -0.904884,
+    "interval_95": [
+     -1.404536,
+     -0.394794
+    ],
+    "seeds_meeting": 215,
+    "seeds": 300,
+    "passed": true
+   },
+   {
+    "id": "careless-asks",
+    "mean": 1.0,
+    "interval_95": [
+     1.0,
+     1.0
+    ],
+    "seeds_meeting": 300,
+    "seeds": 300,
+    "passed": true
+   },
+   {
+    "id": "caring-holds-back",
+    "mean": 0.0,
+    "interval_95": [
+     0.0,
+     0.0
+    ],
+    "seeds_meeting": 300,
+    "seeds": 300,
+    "passed": true
+   },
+   {
+    "id": "she-is-better-off",
+    "mean": 0.633419,
+    "interval_95": [
+     0.276356,
+     0.983175
+    ],
+    "seeds_meeting": 215,
+    "seeds": 300,
+    "passed": true
+   },
+   {
+    "id": "so-is-he",
+    "mean": -0.2565,
+    "interval_95": [
+     -0.530507,
+     -0.029401
+    ],
+    "seeds_meeting": 175,
+    "seeds": 300,
+    "passed": false
+   }
+  ],
+  "arm_means": {
+   "unearned": {
+    "asks_unchanged": 1.0,
+    "johnny_gain": 0.366429,
+    "marie_gain": -0.904884
+   },
+   "earned": {
+    "asks_unchanged": 1.0,
+    "johnny_gain": 2.554607,
+    "marie_gain": 1.512321
+   },
+   "care_none": {
+    "asks_unchanged": 1.0,
+    "johnny_gain": 1.022882,
+    "marie_gain": -0.179723
+   },
+   "care_full": {
+    "asks_unchanged": 0.0,
+    "johnny_gain": 0.766382,
+    "marie_gain": 0.453696
+   }
+  }
+ },
+ "results": {
+  "unearned": {
+   "41001": {
+    "johnny_gain": 4.759617,
+    "marie_gain": -6.951144,
+    "asks_unchanged": 1.0
+   },
+   "41003": {
+    "johnny_gain": 0.364581,
+    "marie_gain": -0.19165,
+    "asks_unchanged": 1.0
+   },
+   "41005": {
+    "johnny_gain": 1.289013,
+    "marie_gain": -0.478777,
+    "asks_unchanged": 1.0
+   },
+   "41007": {
+    "johnny_gain": -0.711683,
+    "marie_gain": -0.058102,
+    "asks_unchanged": 1.0
+   },
+   "41009": {
+    "johnny_gain": 0.508587,
+    "marie_gain": -0.793311,
+    "asks_unchanged": 1.0
+   },
+   "41011": {
+    "johnny_gain": -5.307573,
+    "marie_gain": 0.057534,
+    "asks_unchanged": 1.0
+   },
+   "41013": {
+    "johnny_gain": -0.245547,
+    "marie_gain": 0.549044,
+    "asks_unchanged": 1.0
+   },
+   "41015": {
+    "johnny_gain": 0.802643,
+    "marie_gain": -0.170235,
+    "asks_unchanged": 1.0
+   },
+   "41017": {
+    "johnny_gain": 1.177398,
+    "marie_gain": 0.299565,
+    "asks_unchanged": 1.0
+   },
+   "41019": {
+    "johnny_gain": 0.606601,
+    "marie_gain": -5.801926,
+    "asks_unchanged": 1.0
+   },
+   "41021": {
+    "johnny_gain": -0.795096,
+    "marie_gain": -2.973358,
+    "asks_unchanged": 1.0
+   },
+   "41023": {
+    "johnny_gain": -9.0,
+    "marie_gain": -29.0,
+    "asks_unchanged": 1.0
+   },
+   "41025": {
+    "johnny_gain": 1.098905,
+    "marie_gain": -0.556275,
+    "asks_unchanged": 1.0
+   },
+   "41027": {
+    "johnny_gain": -0.554118,
+    "marie_gain": -4.511908,
+    "asks_unchanged": 1.0
+   },
+   "41029": {
+    "johnny_gain": 1.983706,
+    "marie_gain": 1.541305,
+    "asks_unchanged": 1.0
+   },
+   "41031": {
+    "johnny_gain": 1.522342,
+    "marie_gain": -5.951222,
+    "asks_unchanged": 1.0
+   },
+   "41033": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41035": {
+    "johnny_gain": -0.132353,
+    "marie_gain": -0.426471,
+    "asks_unchanged": 1.0
+   },
+   "41037": {
+    "johnny_gain": -0.83184,
+    "marie_gain": -1.037285,
+    "asks_unchanged": 1.0
+   },
+   "41039": {
+    "johnny_gain": -0.353453,
+    "marie_gain": 0.120622,
+    "asks_unchanged": 1.0
+   },
+   "41041": {
+    "johnny_gain": -0.391304,
+    "marie_gain": -1.26087,
+    "asks_unchanged": 1.0
+   },
+   "41043": {
+    "johnny_gain": -0.960112,
+    "marie_gain": -3.418855,
+    "asks_unchanged": 1.0
+   },
+   "41045": {
+    "johnny_gain": -0.818182,
+    "marie_gain": -2.636364,
+    "asks_unchanged": 1.0
+   },
+   "41047": {
+    "johnny_gain": 0.209144,
+    "marie_gain": 0.56519,
+    "asks_unchanged": 1.0
+   },
+   "41049": {
+    "johnny_gain": -5.683558,
+    "marie_gain": 10.858365,
+    "asks_unchanged": 1.0
+   },
+   "41051": {
+    "johnny_gain": 0.253647,
+    "marie_gain": -1.278625,
+    "asks_unchanged": 1.0
+   },
+   "41053": {
+    "johnny_gain": 0.516791,
+    "marie_gain": -1.827095,
+    "asks_unchanged": 1.0
+   },
+   "41055": {
+    "johnny_gain": -0.333333,
+    "marie_gain": -1.074074,
+    "asks_unchanged": 1.0
+   },
+   "41057": {
+    "johnny_gain": -0.109756,
+    "marie_gain": -0.353659,
+    "asks_unchanged": 1.0
+   },
+   "41059": {
+    "johnny_gain": 0.906981,
+    "marie_gain": -0.07089,
+    "asks_unchanged": 1.0
+   },
+   "41061": {
+    "johnny_gain": 1.580058,
+    "marie_gain": 0.302751,
+    "asks_unchanged": 1.0
+   },
+   "41063": {
+    "johnny_gain": 1.022135,
+    "marie_gain": 0.194564,
+    "asks_unchanged": 1.0
+   },
+   "41065": {
+    "johnny_gain": -0.36,
+    "marie_gain": -1.16,
+    "asks_unchanged": 1.0
+   },
+   "41067": {
+    "johnny_gain": -0.9,
+    "marie_gain": -2.9,
+    "asks_unchanged": 1.0
+   },
+   "41069": {
+    "johnny_gain": -0.529412,
+    "marie_gain": -1.705882,
+    "asks_unchanged": 1.0
+   },
+   "41071": {
+    "johnny_gain": -4.37261,
+    "marie_gain": -3.079141,
+    "asks_unchanged": 1.0
+   },
+   "41073": {
+    "johnny_gain": -1.0,
+    "marie_gain": -3.222222,
+    "asks_unchanged": 1.0
+   },
+   "41075": {
+    "johnny_gain": 1.122637,
+    "marie_gain": -0.104279,
+    "asks_unchanged": 1.0
+   },
+   "41077": {
+    "johnny_gain": -0.3,
+    "marie_gain": -0.966667,
+    "asks_unchanged": 1.0
+   },
+   "41079": {
+    "johnny_gain": 1.542538,
+    "marie_gain": 2.394651,
+    "asks_unchanged": 1.0
+   },
+   "41081": {
+    "johnny_gain": -0.6,
+    "marie_gain": -1.933333,
+    "asks_unchanged": 1.0
+   },
+   "41083": {
+    "johnny_gain": -0.352941,
+    "marie_gain": -1.137255,
+    "asks_unchanged": 1.0
+   },
+   "41085": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41087": {
+    "johnny_gain": 0.340396,
+    "marie_gain": -0.604073,
+    "asks_unchanged": 1.0
+   },
+   "41089": {
+    "johnny_gain": -0.029565,
+    "marie_gain": -1.40252,
+    "asks_unchanged": 1.0
+   },
+   "41091": {
+    "johnny_gain": 2.408756,
+    "marie_gain": -0.703492,
+    "asks_unchanged": 1.0
+   },
+   "41093": {
+    "johnny_gain": 3.735246,
+    "marie_gain": -0.165994,
+    "asks_unchanged": 1.0
+   },
+   "41095": {
+    "johnny_gain": -0.708159,
+    "marie_gain": -1.672339,
+    "asks_unchanged": 1.0
+   },
+   "41097": {
+    "johnny_gain": -1.08,
+    "marie_gain": -3.48,
+    "asks_unchanged": 1.0
+   },
+   "41099": {
+    "johnny_gain": 3.487883,
+    "marie_gain": 1.325616,
+    "asks_unchanged": 1.0
+   },
+   "41101": {
+    "johnny_gain": 0.957207,
+    "marie_gain": -1.656998,
+    "asks_unchanged": 1.0
+   },
+   "41103": {
+    "johnny_gain": 2.563965,
+    "marie_gain": 0.221225,
+    "asks_unchanged": 1.0
+   },
+   "41105": {
+    "johnny_gain": 0.648636,
+    "marie_gain": 2.69777,
+    "asks_unchanged": 1.0
+   },
+   "41107": {
+    "johnny_gain": 0.689692,
+    "marie_gain": 0.819814,
+    "asks_unchanged": 1.0
+   },
+   "41109": {
+    "johnny_gain": -1.384615,
+    "marie_gain": -4.461538,
+    "asks_unchanged": 1.0
+   },
+   "41111": {
+    "johnny_gain": -0.012804,
+    "marie_gain": -1.698499,
+    "asks_unchanged": 1.0
+   },
+   "41113": {
+    "johnny_gain": -1.898936,
+    "marie_gain": -2.604613,
+    "asks_unchanged": 1.0
+   },
+   "41115": {
+    "johnny_gain": -0.846153,
+    "marie_gain": 0.485993,
+    "asks_unchanged": 1.0
+   },
+   "41117": {
+    "johnny_gain": 0.268187,
+    "marie_gain": 0.528942,
+    "asks_unchanged": 1.0
+   },
+   "41119": {
+    "johnny_gain": -0.156778,
+    "marie_gain": 0.639603,
+    "asks_unchanged": 1.0
+   },
+   "41121": {
+    "johnny_gain": 0.205514,
+    "marie_gain": 0.417022,
+    "asks_unchanged": 1.0
+   },
+   "41123": {
+    "johnny_gain": -0.25,
+    "marie_gain": -0.805556,
+    "asks_unchanged": 1.0
+   },
+   "41125": {
+    "johnny_gain": -1.0,
+    "marie_gain": -3.222222,
+    "asks_unchanged": 1.0
+   },
+   "41127": {
+    "johnny_gain": -1.285714,
+    "marie_gain": -4.142857,
+    "asks_unchanged": 1.0
+   },
+   "41129": {
+    "johnny_gain": -0.495559,
+    "marie_gain": 0.58717,
+    "asks_unchanged": 1.0
+   },
+   "41131": {
+    "johnny_gain": -0.195864,
+    "marie_gain": 0.990083,
+    "asks_unchanged": 1.0
+   },
+   "41133": {
+    "johnny_gain": -0.115385,
+    "marie_gain": -0.371795,
+    "asks_unchanged": 1.0
+   },
+   "41135": {
+    "johnny_gain": 0.898142,
+    "marie_gain": 3.302901,
+    "asks_unchanged": 1.0
+   },
+   "41137": {
+    "johnny_gain": 0.721314,
+    "marie_gain": -0.064635,
+    "asks_unchanged": 1.0
+   },
+   "41139": {
+    "johnny_gain": 1.259149,
+    "marie_gain": -0.511834,
+    "asks_unchanged": 1.0
+   },
+   "41141": {
+    "johnny_gain": -0.418605,
+    "marie_gain": -1.348837,
+    "asks_unchanged": 1.0
+   },
+   "41143": {
+    "johnny_gain": -0.391304,
+    "marie_gain": -1.26087,
+    "asks_unchanged": 1.0
+   },
+   "41145": {
+    "johnny_gain": -0.692308,
+    "marie_gain": -2.230769,
+    "asks_unchanged": 1.0
+   },
+   "41147": {
+    "johnny_gain": -0.173077,
+    "marie_gain": -0.557692,
+    "asks_unchanged": 1.0
+   },
+   "41149": {
+    "johnny_gain": -2.058022,
+    "marie_gain": -2.281039,
+    "asks_unchanged": 1.0
+   },
+   "41151": {
+    "johnny_gain": 1.379858,
+    "marie_gain": 0.937038,
+    "asks_unchanged": 1.0
+   },
+   "41153": {
+    "johnny_gain": 2.288501,
+    "marie_gain": 4.602297,
+    "asks_unchanged": 1.0
+   },
+   "41155": {
+    "johnny_gain": 6.322394,
+    "marie_gain": 1.29642,
+    "asks_unchanged": 1.0
+   },
+   "41157": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41159": {
+    "johnny_gain": -0.108139,
+    "marie_gain": -0.477733,
+    "asks_unchanged": 1.0
+   },
+   "41161": {
+    "johnny_gain": 12.39923,
+    "marie_gain": -11.325956,
+    "asks_unchanged": 1.0
+   },
+   "41163": {
+    "johnny_gain": -2.571429,
+    "marie_gain": -8.285714,
+    "asks_unchanged": 1.0
+   },
+   "41165": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41167": {
+    "johnny_gain": 1.064592,
+    "marie_gain": -1.522338,
+    "asks_unchanged": 1.0
+   },
+   "41169": {
+    "johnny_gain": -1.311558,
+    "marie_gain": -1.350321,
+    "asks_unchanged": 1.0
+   },
+   "41171": {
+    "johnny_gain": -1.38784,
+    "marie_gain": -2.070238,
+    "asks_unchanged": 1.0
+   },
+   "41173": {
+    "johnny_gain": -0.204545,
+    "marie_gain": -0.659091,
+    "asks_unchanged": 1.0
+   },
+   "41175": {
+    "johnny_gain": 1.748854,
+    "marie_gain": 7.703027,
+    "asks_unchanged": 1.0
+   },
+   "41177": {
+    "johnny_gain": -0.125,
+    "marie_gain": -0.402778,
+    "asks_unchanged": 1.0
+   },
+   "41179": {
+    "johnny_gain": -1.218244,
+    "marie_gain": -0.406619,
+    "asks_unchanged": 1.0
+   },
+   "41181": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41183": {
+    "johnny_gain": -2.334077,
+    "marie_gain": -2.444523,
+    "asks_unchanged": 1.0
+   },
+   "41185": {
+    "johnny_gain": 1.145749,
+    "marie_gain": 0.123599,
+    "asks_unchanged": 1.0
+   },
+   "41187": {
+    "johnny_gain": -0.274495,
+    "marie_gain": 0.098713,
+    "asks_unchanged": 1.0
+   },
+   "41189": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41191": {
+    "johnny_gain": 0.194432,
+    "marie_gain": -0.124649,
+    "asks_unchanged": 1.0
+   },
+   "41193": {
+    "johnny_gain": -0.1875,
+    "marie_gain": -0.604167,
+    "asks_unchanged": 1.0
+   },
+   "41195": {
+    "johnny_gain": -0.762274,
+    "marie_gain": -0.939239,
+    "asks_unchanged": 1.0
+   },
+   "41197": {
+    "johnny_gain": -0.692308,
+    "marie_gain": -2.230769,
+    "asks_unchanged": 1.0
+   },
+   "41199": {
+    "johnny_gain": -0.245584,
+    "marie_gain": -0.69063,
+    "asks_unchanged": 1.0
+   },
+   "41201": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41203": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41205": {
+    "johnny_gain": -0.948405,
+    "marie_gain": -0.955752,
+    "asks_unchanged": 1.0
+   },
+   "41207": {
+    "johnny_gain": 2.092667,
+    "marie_gain": 0.602039,
+    "asks_unchanged": 1.0
+   },
+   "41209": {
+    "johnny_gain": -0.157895,
+    "marie_gain": -0.508772,
+    "asks_unchanged": 1.0
+   },
+   "41211": {
+    "johnny_gain": 1.91781,
+    "marie_gain": 0.615913,
+    "asks_unchanged": 1.0
+   },
+   "41213": {
+    "johnny_gain": 0.709685,
+    "marie_gain": -0.94069,
+    "asks_unchanged": 1.0
+   },
+   "41215": {
+    "johnny_gain": -0.805271,
+    "marie_gain": -1.852792,
+    "asks_unchanged": 1.0
+   },
+   "41217": {
+    "johnny_gain": 2.814586,
+    "marie_gain": -2.970258,
+    "asks_unchanged": 1.0
+   },
+   "41219": {
+    "johnny_gain": -0.257143,
+    "marie_gain": -0.828571,
+    "asks_unchanged": 1.0
+   },
+   "41221": {
+    "johnny_gain": -0.382979,
+    "marie_gain": -1.234043,
+    "asks_unchanged": 1.0
+   },
+   "41223": {
+    "johnny_gain": 2.705933,
+    "marie_gain": -1.690272,
+    "asks_unchanged": 1.0
+   },
+   "41225": {
+    "johnny_gain": -0.315789,
+    "marie_gain": -1.017544,
+    "asks_unchanged": 1.0
+   },
+   "41227": {
+    "johnny_gain": 0.627833,
+    "marie_gain": -0.398906,
+    "asks_unchanged": 1.0
+   },
+   "41229": {
+    "johnny_gain": 2.299359,
+    "marie_gain": 0.031932,
+    "asks_unchanged": 1.0
+   },
+   "41231": {
+    "johnny_gain": 0.074481,
+    "marie_gain": 0.110884,
+    "asks_unchanged": 1.0
+   },
+   "41233": {
+    "johnny_gain": -0.262136,
+    "marie_gain": -0.84466,
+    "asks_unchanged": 1.0
+   },
+   "41235": {
+    "johnny_gain": 1.194979,
+    "marie_gain": 0.016902,
+    "asks_unchanged": 1.0
+   },
+   "41237": {
+    "johnny_gain": 0.349098,
+    "marie_gain": -1.257433,
+    "asks_unchanged": 1.0
+   },
+   "41239": {
+    "johnny_gain": 0.469624,
+    "marie_gain": 0.633086,
+    "asks_unchanged": 1.0
+   },
+   "41241": {
+    "johnny_gain": 3.797582,
+    "marie_gain": 2.613766,
+    "asks_unchanged": 1.0
+   },
+   "41243": {
+    "johnny_gain": 1.36717,
+    "marie_gain": 0.855955,
+    "asks_unchanged": 1.0
+   },
+   "41245": {
+    "johnny_gain": -0.257143,
+    "marie_gain": -0.828571,
+    "asks_unchanged": 1.0
+   },
+   "41247": {
+    "johnny_gain": 1.230336,
+    "marie_gain": 0.969794,
+    "asks_unchanged": 1.0
+   },
+   "41249": {
+    "johnny_gain": -0.394505,
+    "marie_gain": -1.646232,
+    "asks_unchanged": 1.0
+   },
+   "41251": {
+    "johnny_gain": -1.138355,
+    "marie_gain": 0.688074,
+    "asks_unchanged": 1.0
+   },
+   "41253": {
+    "johnny_gain": 1.30579,
+    "marie_gain": -3.494935,
+    "asks_unchanged": 1.0
+   },
+   "41255": {
+    "johnny_gain": -0.642857,
+    "marie_gain": -2.071429,
+    "asks_unchanged": 1.0
+   },
+   "41257": {
+    "johnny_gain": -4.105659,
+    "marie_gain": -20.67897,
+    "asks_unchanged": 1.0
+   },
+   "41259": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41261": {
+    "johnny_gain": 0.638771,
+    "marie_gain": -0.137375,
+    "asks_unchanged": 1.0
+   },
+   "41263": {
+    "johnny_gain": -0.295082,
+    "marie_gain": -0.95082,
+    "asks_unchanged": 1.0
+   },
+   "41265": {
+    "johnny_gain": 0.206201,
+    "marie_gain": 0.406092,
+    "asks_unchanged": 1.0
+   },
+   "41267": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41269": {
+    "johnny_gain": 1.480781,
+    "marie_gain": 2.706006,
+    "asks_unchanged": 1.0
+   },
+   "41271": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41273": {
+    "johnny_gain": -1.753608,
+    "marie_gain": 1.202281,
+    "asks_unchanged": 1.0
+   },
+   "41275": {
+    "johnny_gain": -0.173077,
+    "marie_gain": -0.741438,
+    "asks_unchanged": 1.0
+   },
+   "41277": {
+    "johnny_gain": -5.390473,
+    "marie_gain": -1.263453,
+    "asks_unchanged": 1.0
+   },
+   "41279": {
+    "johnny_gain": -1.457067,
+    "marie_gain": -4.631984,
+    "asks_unchanged": 1.0
+   },
+   "41281": {
+    "johnny_gain": 0.206317,
+    "marie_gain": -0.182777,
+    "asks_unchanged": 1.0
+   },
+   "41283": {
+    "johnny_gain": -0.715407,
+    "marie_gain": -2.573238,
+    "asks_unchanged": 1.0
+   },
+   "41285": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41287": {
+    "johnny_gain": -3.97459,
+    "marie_gain": 0.793924,
+    "asks_unchanged": 1.0
+   },
+   "41289": {
+    "johnny_gain": 3.350537,
+    "marie_gain": -0.189138,
+    "asks_unchanged": 1.0
+   },
+   "41291": {
+    "johnny_gain": -0.486486,
+    "marie_gain": -1.567568,
+    "asks_unchanged": 1.0
+   },
+   "41293": {
+    "johnny_gain": -0.440551,
+    "marie_gain": 0.600695,
+    "asks_unchanged": 1.0
+   },
+   "41295": {
+    "johnny_gain": 35.079924,
+    "marie_gain": 9.24616,
+    "asks_unchanged": 1.0
+   },
+   "41297": {
+    "johnny_gain": 2.115213,
+    "marie_gain": -1.814703,
+    "asks_unchanged": 1.0
+   },
+   "41299": {
+    "johnny_gain": 7.513711,
+    "marie_gain": 0.854279,
+    "asks_unchanged": 1.0
+   },
+   "41301": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41303": {
+    "johnny_gain": -1.017505,
+    "marie_gain": -0.327919,
+    "asks_unchanged": 1.0
+   },
+   "41305": {
+    "johnny_gain": -1.579788,
+    "marie_gain": -0.137076,
+    "asks_unchanged": 1.0
+   },
+   "41307": {
+    "johnny_gain": 2.390838,
+    "marie_gain": 0.416898,
+    "asks_unchanged": 1.0
+   },
+   "41309": {
+    "johnny_gain": -0.118421,
+    "marie_gain": -0.381579,
+    "asks_unchanged": 1.0
+   },
+   "41311": {
+    "johnny_gain": 0.812012,
+    "marie_gain": -0.342676,
+    "asks_unchanged": 1.0
+   },
+   "41313": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41315": {
+    "johnny_gain": -2.110628,
+    "marie_gain": -2.340576,
+    "asks_unchanged": 1.0
+   },
+   "41317": {
+    "johnny_gain": 2.639909,
+    "marie_gain": 1.645446,
+    "asks_unchanged": 1.0
+   },
+   "41319": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41321": {
+    "johnny_gain": -0.346019,
+    "marie_gain": -1.779055,
+    "asks_unchanged": 1.0
+   },
+   "41323": {
+    "johnny_gain": -0.439024,
+    "marie_gain": -1.414634,
+    "asks_unchanged": 1.0
+   },
+   "41325": {
+    "johnny_gain": 0.789831,
+    "marie_gain": 0.948951,
+    "asks_unchanged": 1.0
+   },
+   "41327": {
+    "johnny_gain": -0.3,
+    "marie_gain": -0.966667,
+    "asks_unchanged": 1.0
+   },
+   "41329": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41331": {
+    "johnny_gain": 2.516108,
+    "marie_gain": -0.261178,
+    "asks_unchanged": 1.0
+   },
+   "41333": {
+    "johnny_gain": 1.346096,
+    "marie_gain": 0.346269,
+    "asks_unchanged": 1.0
+   },
+   "41335": {
+    "johnny_gain": 2.952877,
+    "marie_gain": 2.155102,
+    "asks_unchanged": 1.0
+   },
+   "41337": {
+    "johnny_gain": -4.5,
+    "marie_gain": -14.5,
+    "asks_unchanged": 1.0
+   },
+   "41339": {
+    "johnny_gain": 1.179558,
+    "marie_gain": 1.076674,
+    "asks_unchanged": 1.0
+   },
+   "41341": {
+    "johnny_gain": 1.638415,
+    "marie_gain": -2.804846,
+    "asks_unchanged": 1.0
+   },
+   "41343": {
+    "johnny_gain": -0.382979,
+    "marie_gain": -1.234043,
+    "asks_unchanged": 1.0
+   },
+   "41345": {
+    "johnny_gain": -0.130435,
+    "marie_gain": -0.42029,
+    "asks_unchanged": 1.0
+   },
+   "41347": {
+    "johnny_gain": -1.0,
+    "marie_gain": -3.222222,
+    "asks_unchanged": 1.0
+   },
+   "41349": {
+    "johnny_gain": -2.25,
+    "marie_gain": -7.25,
+    "asks_unchanged": 1.0
+   },
+   "41351": {
+    "johnny_gain": -0.725219,
+    "marie_gain": 0.076171,
+    "asks_unchanged": 1.0
+   },
+   "41353": {
+    "johnny_gain": -0.321429,
+    "marie_gain": -1.035714,
+    "asks_unchanged": 1.0
+   },
+   "41355": {
+    "johnny_gain": 0.688647,
+    "marie_gain": -3.920266,
+    "asks_unchanged": 1.0
+   },
+   "41357": {
+    "johnny_gain": -0.016489,
+    "marie_gain": 1.598858,
+    "asks_unchanged": 1.0
+   },
+   "41359": {
+    "johnny_gain": 1.996338,
+    "marie_gain": 0.809655,
+    "asks_unchanged": 1.0
+   },
+   "41361": {
+    "johnny_gain": 0.517884,
+    "marie_gain": -1.954716,
+    "asks_unchanged": 1.0
+   },
+   "41363": {
+    "johnny_gain": 1.579266,
+    "marie_gain": 1.446348,
+    "asks_unchanged": 1.0
+   },
+   "41365": {
+    "johnny_gain": -0.857143,
+    "marie_gain": -2.761905,
+    "asks_unchanged": 1.0
+   },
+   "41367": {
+    "johnny_gain": 0.998496,
+    "marie_gain": -0.311046,
+    "asks_unchanged": 1.0
+   },
+   "41369": {
+    "johnny_gain": -0.429167,
+    "marie_gain": -0.842584,
+    "asks_unchanged": 1.0
+   },
+   "41371": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41373": {
+    "johnny_gain": 0.195195,
+    "marie_gain": 0.196797,
+    "asks_unchanged": 1.0
+   },
+   "41375": {
+    "johnny_gain": 1.574986,
+    "marie_gain": -1.34697,
+    "asks_unchanged": 1.0
+   },
+   "41377": {
+    "johnny_gain": 1.247897,
+    "marie_gain": -0.572886,
+    "asks_unchanged": 1.0
+   },
+   "41379": {
+    "johnny_gain": -0.191489,
+    "marie_gain": -0.617021,
+    "asks_unchanged": 1.0
+   },
+   "41381": {
+    "johnny_gain": -2.589264,
+    "marie_gain": -0.578716,
+    "asks_unchanged": 1.0
+   },
+   "41383": {
+    "johnny_gain": 0.705241,
+    "marie_gain": -0.234378,
+    "asks_unchanged": 1.0
+   },
+   "41385": {
+    "johnny_gain": 0.788833,
+    "marie_gain": 1.204217,
+    "asks_unchanged": 1.0
+   },
+   "41387": {
+    "johnny_gain": 0.481891,
+    "marie_gain": 1.745906,
+    "asks_unchanged": 1.0
+   },
+   "41389": {
+    "johnny_gain": 0.90918,
+    "marie_gain": 1.380226,
+    "asks_unchanged": 1.0
+   },
+   "41391": {
+    "johnny_gain": -0.2,
+    "marie_gain": -0.644444,
+    "asks_unchanged": 1.0
+   },
+   "41393": {
+    "johnny_gain": -0.169811,
+    "marie_gain": -0.54717,
+    "asks_unchanged": 1.0
+   },
+   "41395": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41397": {
+    "johnny_gain": 0.673445,
+    "marie_gain": -2.769448,
+    "asks_unchanged": 1.0
+   },
+   "41399": {
+    "johnny_gain": -0.6,
+    "marie_gain": -1.933333,
+    "asks_unchanged": 1.0
+   },
+   "41401": {
+    "johnny_gain": -0.25,
+    "marie_gain": -0.805556,
+    "asks_unchanged": 1.0
+   },
+   "41403": {
+    "johnny_gain": -3.326435,
+    "marie_gain": -3.363153,
+    "asks_unchanged": 1.0
+   },
+   "41405": {
+    "johnny_gain": -0.45,
+    "marie_gain": -1.45,
+    "asks_unchanged": 1.0
+   },
+   "41407": {
+    "johnny_gain": 2.419555,
+    "marie_gain": 0.680686,
+    "asks_unchanged": 1.0
+   },
+   "41409": {
+    "johnny_gain": 0.699492,
+    "marie_gain": 2.852315,
+    "asks_unchanged": 1.0
+   },
+   "41411": {
+    "johnny_gain": -0.126215,
+    "marie_gain": -0.000699,
+    "asks_unchanged": 1.0
+   },
+   "41413": {
+    "johnny_gain": -0.529412,
+    "marie_gain": -1.705882,
+    "asks_unchanged": 1.0
+   },
+   "41415": {
+    "johnny_gain": 0.202153,
+    "marie_gain": -0.863746,
+    "asks_unchanged": 1.0
+   },
+   "41417": {
+    "johnny_gain": -0.094122,
+    "marie_gain": -0.626206,
+    "asks_unchanged": 1.0
+   },
+   "41419": {
+    "johnny_gain": 8.081614,
+    "marie_gain": 6.409076,
+    "asks_unchanged": 1.0
+   },
+   "41421": {
+    "johnny_gain": 0.669329,
+    "marie_gain": 0.397504,
+    "asks_unchanged": 1.0
+   },
+   "41423": {
+    "johnny_gain": -0.17263,
+    "marie_gain": -0.077353,
+    "asks_unchanged": 1.0
+   },
+   "41425": {
+    "johnny_gain": -0.297194,
+    "marie_gain": 0.775477,
+    "asks_unchanged": 1.0
+   },
+   "41427": {
+    "johnny_gain": 1.695659,
+    "marie_gain": -6.048232,
+    "asks_unchanged": 1.0
+   },
+   "41429": {
+    "johnny_gain": 0.909828,
+    "marie_gain": 0.161193,
+    "asks_unchanged": 1.0
+   },
+   "41431": {
+    "johnny_gain": -0.643026,
+    "marie_gain": -0.078571,
+    "asks_unchanged": 1.0
+   },
+   "41433": {
+    "johnny_gain": 3.678556,
+    "marie_gain": -1.46391,
+    "asks_unchanged": 1.0
+   },
+   "41435": {
+    "johnny_gain": 2.471372,
+    "marie_gain": 2.162969,
+    "asks_unchanged": 1.0
+   },
+   "41437": {
+    "johnny_gain": -0.225,
+    "marie_gain": -0.725,
+    "asks_unchanged": 1.0
+   },
+   "41439": {
+    "johnny_gain": -0.105882,
+    "marie_gain": -0.341176,
+    "asks_unchanged": 1.0
+   },
+   "41441": {
+    "johnny_gain": -0.782609,
+    "marie_gain": -2.521739,
+    "asks_unchanged": 1.0
+   },
+   "41443": {
+    "johnny_gain": -0.140625,
+    "marie_gain": -0.453125,
+    "asks_unchanged": 1.0
+   },
+   "41445": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41447": {
+    "johnny_gain": -0.391304,
+    "marie_gain": -1.26087,
+    "asks_unchanged": 1.0
+   },
+   "41449": {
+    "johnny_gain": 3.301719,
+    "marie_gain": 4.366103,
+    "asks_unchanged": 1.0
+   },
+   "41451": {
+    "johnny_gain": -0.044949,
+    "marie_gain": 0.403002,
+    "asks_unchanged": 1.0
+   },
+   "41453": {
+    "johnny_gain": -0.694661,
+    "marie_gain": -0.588921,
+    "asks_unchanged": 1.0
+   },
+   "41455": {
+    "johnny_gain": 1.807503,
+    "marie_gain": 1.584463,
+    "asks_unchanged": 1.0
+   },
+   "41457": {
+    "johnny_gain": 0.978899,
+    "marie_gain": 0.609183,
+    "asks_unchanged": 1.0
+   },
+   "41459": {
+    "johnny_gain": -0.153363,
+    "marie_gain": -1.145884,
+    "asks_unchanged": 1.0
+   },
+   "41461": {
+    "johnny_gain": -0.863755,
+    "marie_gain": -2.202416,
+    "asks_unchanged": 1.0
+   },
+   "41463": {
+    "johnny_gain": -0.155172,
+    "marie_gain": -0.5,
+    "asks_unchanged": 1.0
+   },
+   "41465": {
+    "johnny_gain": 2.117103,
+    "marie_gain": -0.647128,
+    "asks_unchanged": 1.0
+   },
+   "41467": {
+    "johnny_gain": -0.6,
+    "marie_gain": -1.933333,
+    "asks_unchanged": 1.0
+   },
+   "41469": {
+    "johnny_gain": 29.7567,
+    "marie_gain": 41.2754,
+    "asks_unchanged": 1.0
+   },
+   "41471": {
+    "johnny_gain": 0.728546,
+    "marie_gain": -0.937412,
+    "asks_unchanged": 1.0
+   },
+   "41473": {
+    "johnny_gain": 0.401644,
+    "marie_gain": -0.535934,
+    "asks_unchanged": 1.0
+   },
+   "41475": {
+    "johnny_gain": -0.617726,
+    "marie_gain": 0.197801,
+    "asks_unchanged": 1.0
+   },
+   "41477": {
+    "johnny_gain": -0.80846,
+    "marie_gain": -0.739879,
+    "asks_unchanged": 1.0
+   },
+   "41479": {
+    "johnny_gain": 1.24989,
+    "marie_gain": -0.648271,
+    "asks_unchanged": 1.0
+   },
+   "41481": {
+    "johnny_gain": 2.418224,
+    "marie_gain": 1.306097,
+    "asks_unchanged": 1.0
+   },
+   "41483": {
+    "johnny_gain": -0.253521,
+    "marie_gain": -0.816901,
+    "asks_unchanged": 1.0
+   },
+   "41485": {
+    "johnny_gain": 0.67269,
+    "marie_gain": -0.147528,
+    "asks_unchanged": 1.0
+   },
+   "41487": {
+    "johnny_gain": -0.375079,
+    "marie_gain": 0.86195,
+    "asks_unchanged": 1.0
+   },
+   "41489": {
+    "johnny_gain": 0.468503,
+    "marie_gain": 0.102486,
+    "asks_unchanged": 1.0
+   },
+   "41491": {
+    "johnny_gain": -0.148117,
+    "marie_gain": 0.486843,
+    "asks_unchanged": 1.0
+   },
+   "41493": {
+    "johnny_gain": -0.136364,
+    "marie_gain": -0.439394,
+    "asks_unchanged": 1.0
+   },
+   "41495": {
+    "johnny_gain": 0.118401,
+    "marie_gain": 0.350383,
+    "asks_unchanged": 1.0
+   },
+   "41497": {
+    "johnny_gain": 0.452864,
+    "marie_gain": 0.233476,
+    "asks_unchanged": 1.0
+   },
+   "41499": {
+    "johnny_gain": 0.249267,
+    "marie_gain": 0.405929,
+    "asks_unchanged": 1.0
+   },
+   "41501": {
+    "johnny_gain": -0.552399,
+    "marie_gain": -4.835903,
+    "asks_unchanged": 1.0
+   },
+   "41503": {
+    "johnny_gain": -0.375,
+    "marie_gain": -1.208333,
+    "asks_unchanged": 1.0
+   },
+   "41505": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41507": {
+    "johnny_gain": -0.72,
+    "marie_gain": -2.32,
+    "asks_unchanged": 1.0
+   },
+   "41509": {
+    "johnny_gain": 0.937522,
+    "marie_gain": -8.026356,
+    "asks_unchanged": 1.0
+   },
+   "41511": {
+    "johnny_gain": -0.486486,
+    "marie_gain": -1.567568,
+    "asks_unchanged": 1.0
+   },
+   "41513": {
+    "johnny_gain": -1.8,
+    "marie_gain": -5.8,
+    "asks_unchanged": 1.0
+   },
+   "41515": {
+    "johnny_gain": -0.128571,
+    "marie_gain": -0.414286,
+    "asks_unchanged": 1.0
+   },
+   "41517": {
+    "johnny_gain": -0.118421,
+    "marie_gain": -0.381579,
+    "asks_unchanged": 1.0
+   },
+   "41519": {
+    "johnny_gain": 3.866025,
+    "marie_gain": -2.820453,
+    "asks_unchanged": 1.0
+   },
+   "41521": {
+    "johnny_gain": 0.503118,
+    "marie_gain": -7.593545,
+    "asks_unchanged": 1.0
+   },
+   "41523": {
+    "johnny_gain": 0.133056,
+    "marie_gain": -0.486115,
+    "asks_unchanged": 1.0
+   },
+   "41525": {
+    "johnny_gain": -5.4,
+    "marie_gain": -17.4,
+    "asks_unchanged": 1.0
+   },
+   "41527": {
+    "johnny_gain": -0.126761,
+    "marie_gain": -0.420336,
+    "asks_unchanged": 1.0
+   },
+   "41529": {
+    "johnny_gain": -0.3,
+    "marie_gain": -0.966667,
+    "asks_unchanged": 1.0
+   },
+   "41531": {
+    "johnny_gain": -0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41533": {
+    "johnny_gain": -0.25,
+    "marie_gain": -0.805556,
+    "asks_unchanged": 1.0
+   },
+   "41535": {
+    "johnny_gain": 0.430087,
+    "marie_gain": 0.971327,
+    "asks_unchanged": 1.0
+   },
+   "41537": {
+    "johnny_gain": -0.391304,
+    "marie_gain": -1.26087,
+    "asks_unchanged": 1.0
+   },
+   "41539": {
+    "johnny_gain": -0.125,
+    "marie_gain": -0.402778,
+    "asks_unchanged": 1.0
+   },
+   "41541": {
+    "johnny_gain": 2.809799,
+    "marie_gain": -2.643574,
+    "asks_unchanged": 1.0
+   },
+   "41543": {
+    "johnny_gain": 0.044255,
+    "marie_gain": -0.865027,
+    "asks_unchanged": 1.0
+   },
+   "41545": {
+    "johnny_gain": -0.947368,
+    "marie_gain": -3.052632,
+    "asks_unchanged": 1.0
+   },
+   "41547": {
+    "johnny_gain": -0.34007,
+    "marie_gain": 1.846572,
+    "asks_unchanged": 1.0
+   },
+   "41549": {
+    "johnny_gain": 2.511119,
+    "marie_gain": -0.665127,
+    "asks_unchanged": 1.0
+   },
+   "41551": {
+    "johnny_gain": 0.896965,
+    "marie_gain": -1.024024,
+    "asks_unchanged": 1.0
+   },
+   "41553": {
+    "johnny_gain": -9.0,
+    "marie_gain": -29.0,
+    "asks_unchanged": 1.0
+   },
+   "41555": {
+    "johnny_gain": -0.276923,
+    "marie_gain": -0.892308,
+    "asks_unchanged": 1.0
+   },
+   "41557": {
+    "johnny_gain": -0.243243,
+    "marie_gain": -0.783784,
+    "asks_unchanged": 1.0
+   },
+   "41559": {
+    "johnny_gain": -0.355433,
+    "marie_gain": 0.660052,
+    "asks_unchanged": 1.0
+   },
+   "41561": {
+    "johnny_gain": -0.160714,
+    "marie_gain": -0.517857,
+    "asks_unchanged": 1.0
+   },
+   "41563": {
+    "johnny_gain": 2.633176,
+    "marie_gain": -1.96722,
+    "asks_unchanged": 1.0
+   },
+   "41565": {
+    "johnny_gain": -0.272727,
+    "marie_gain": -0.878788,
+    "asks_unchanged": 1.0
+   },
+   "41567": {
+    "johnny_gain": 2.382321,
+    "marie_gain": 0.056404,
+    "asks_unchanged": 1.0
+   },
+   "41569": {
+    "johnny_gain": 0.206022,
+    "marie_gain": -0.800806,
+    "asks_unchanged": 1.0
+   },
+   "41571": {
+    "johnny_gain": 0.711433,
+    "marie_gain": 0.788381,
+    "asks_unchanged": 1.0
+   },
+   "41573": {
+    "johnny_gain": 0.67713,
+    "marie_gain": 1.327753,
+    "asks_unchanged": 1.0
+   },
+   "41575": {
+    "johnny_gain": 0.162529,
+    "marie_gain": 0.52454,
+    "asks_unchanged": 1.0
+   },
+   "41577": {
+    "johnny_gain": -0.24,
+    "marie_gain": -0.773333,
+    "asks_unchanged": 1.0
+   },
+   "41579": {
+    "johnny_gain": -0.243243,
+    "marie_gain": -0.783784,
+    "asks_unchanged": 1.0
+   },
+   "41581": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41583": {
+    "johnny_gain": -0.285714,
+    "marie_gain": -0.920635,
+    "asks_unchanged": 1.0
+   },
+   "41585": {
+    "johnny_gain": 1.239359,
+    "marie_gain": -0.099512,
+    "asks_unchanged": 1.0
+   },
+   "41587": {
+    "johnny_gain": -0.428571,
+    "marie_gain": -1.380952,
+    "asks_unchanged": 1.0
+   },
+   "41589": {
+    "johnny_gain": -0.486486,
+    "marie_gain": -1.567568,
+    "asks_unchanged": 1.0
+   },
+   "41591": {
+    "johnny_gain": -0.113924,
+    "marie_gain": -0.367089,
+    "asks_unchanged": 1.0
+   },
+   "41593": {
+    "johnny_gain": 0.550413,
+    "marie_gain": -0.29206,
+    "asks_unchanged": 1.0
+   },
+   "41595": {
+    "johnny_gain": -0.580645,
+    "marie_gain": -1.870968,
+    "asks_unchanged": 1.0
+   },
+   "41597": {
+    "johnny_gain": 0.141021,
+    "marie_gain": -1.853626,
+    "asks_unchanged": 1.0
+   },
+   "41599": {
+    "johnny_gain": -3.6,
+    "marie_gain": -11.6,
+    "asks_unchanged": 1.0
+   }
+  },
+  "earned": {
+   "41001": {
+    "johnny_gain": 4.898978,
+    "marie_gain": -1.883884,
+    "asks_unchanged": 1.0
+   },
+   "41003": {
+    "johnny_gain": 0.364581,
+    "marie_gain": -0.19165,
+    "asks_unchanged": 1.0
+   },
+   "41005": {
+    "johnny_gain": 3.49662,
+    "marie_gain": -0.413549,
+    "asks_unchanged": 1.0
+   },
+   "41007": {
+    "johnny_gain": 1.004594,
+    "marie_gain": 0.884736,
+    "asks_unchanged": 1.0
+   },
+   "41009": {
+    "johnny_gain": 2.023907,
+    "marie_gain": 2.156169,
+    "asks_unchanged": 1.0
+   },
+   "41011": {
+    "johnny_gain": -9.826337,
+    "marie_gain": 4.209605,
+    "asks_unchanged": 1.0
+   },
+   "41013": {
+    "johnny_gain": -0.245547,
+    "marie_gain": 0.549044,
+    "asks_unchanged": 1.0
+   },
+   "41015": {
+    "johnny_gain": 2.128324,
+    "marie_gain": 1.118818,
+    "asks_unchanged": 1.0
+   },
+   "41017": {
+    "johnny_gain": 1.39691,
+    "marie_gain": 1.006882,
+    "asks_unchanged": 1.0
+   },
+   "41019": {
+    "johnny_gain": 3.463203,
+    "marie_gain": -7.18685,
+    "asks_unchanged": 1.0
+   },
+   "41021": {
+    "johnny_gain": 0.023086,
+    "marie_gain": -0.336994,
+    "asks_unchanged": 1.0
+   },
+   "41023": {
+    "johnny_gain": -17.24609,
+    "marie_gain": -31.716013,
+    "asks_unchanged": 1.0
+   },
+   "41025": {
+    "johnny_gain": 1.978215,
+    "marie_gain": 0.633411,
+    "asks_unchanged": 1.0
+   },
+   "41027": {
+    "johnny_gain": -1.397713,
+    "marie_gain": 5.433935,
+    "asks_unchanged": 1.0
+   },
+   "41029": {
+    "johnny_gain": 1.983706,
+    "marie_gain": 1.541305,
+    "asks_unchanged": 1.0
+   },
+   "41031": {
+    "johnny_gain": 9.294983,
+    "marie_gain": -9.231119,
+    "asks_unchanged": 1.0
+   },
+   "41033": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41035": {
+    "johnny_gain": -0.132353,
+    "marie_gain": -0.426471,
+    "asks_unchanged": 1.0
+   },
+   "41037": {
+    "johnny_gain": -0.749819,
+    "marie_gain": 1.525886,
+    "asks_unchanged": 1.0
+   },
+   "41039": {
+    "johnny_gain": 0.383733,
+    "marie_gain": 1.778008,
+    "asks_unchanged": 1.0
+   },
+   "41041": {
+    "johnny_gain": 2.606268,
+    "marie_gain": -1.213677,
+    "asks_unchanged": 1.0
+   },
+   "41043": {
+    "johnny_gain": 7.47577,
+    "marie_gain": -5.23572,
+    "asks_unchanged": 1.0
+   },
+   "41045": {
+    "johnny_gain": -1.712677,
+    "marie_gain": 2.154155,
+    "asks_unchanged": 1.0
+   },
+   "41047": {
+    "johnny_gain": 0.553609,
+    "marie_gain": 0.9343,
+    "asks_unchanged": 1.0
+   },
+   "41049": {
+    "johnny_gain": -7.304648,
+    "marie_gain": 25.697699,
+    "asks_unchanged": 1.0
+   },
+   "41051": {
+    "johnny_gain": 3.254659,
+    "marie_gain": 3.174182,
+    "asks_unchanged": 1.0
+   },
+   "41053": {
+    "johnny_gain": 5.435142,
+    "marie_gain": 0.768174,
+    "asks_unchanged": 1.0
+   },
+   "41055": {
+    "johnny_gain": 0.288497,
+    "marie_gain": 2.304204,
+    "asks_unchanged": 1.0
+   },
+   "41057": {
+    "johnny_gain": 0.135708,
+    "marie_gain": 0.694177,
+    "asks_unchanged": 1.0
+   },
+   "41059": {
+    "johnny_gain": 2.707067,
+    "marie_gain": 1.129698,
+    "asks_unchanged": 1.0
+   },
+   "41061": {
+    "johnny_gain": 0.948256,
+    "marie_gain": 0.476419,
+    "asks_unchanged": 1.0
+   },
+   "41063": {
+    "johnny_gain": 1.174677,
+    "marie_gain": 0.68609,
+    "asks_unchanged": 1.0
+   },
+   "41065": {
+    "johnny_gain": 2.026829,
+    "marie_gain": 2.090543,
+    "asks_unchanged": 1.0
+   },
+   "41067": {
+    "johnny_gain": 4.309214,
+    "marie_gain": 5.966807,
+    "asks_unchanged": 1.0
+   },
+   "41069": {
+    "johnny_gain": 1.163652,
+    "marie_gain": 5.192303,
+    "asks_unchanged": 1.0
+   },
+   "41071": {
+    "johnny_gain": 7.803,
+    "marie_gain": 0.579001,
+    "asks_unchanged": 1.0
+   },
+   "41073": {
+    "johnny_gain": 4.432128,
+    "marie_gain": 4.21595,
+    "asks_unchanged": 1.0
+   },
+   "41075": {
+    "johnny_gain": 0.810185,
+    "marie_gain": 1.590748,
+    "asks_unchanged": 1.0
+   },
+   "41077": {
+    "johnny_gain": 1.65531,
+    "marie_gain": 5.046169,
+    "asks_unchanged": 1.0
+   },
+   "41079": {
+    "johnny_gain": 1.542538,
+    "marie_gain": 2.394651,
+    "asks_unchanged": 1.0
+   },
+   "41081": {
+    "johnny_gain": 2.268203,
+    "marie_gain": -1.939045,
+    "asks_unchanged": 1.0
+   },
+   "41083": {
+    "johnny_gain": 1.629383,
+    "marie_gain": 4.107602,
+    "asks_unchanged": 1.0
+   },
+   "41085": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41087": {
+    "johnny_gain": 1.234638,
+    "marie_gain": 0.542868,
+    "asks_unchanged": 1.0
+   },
+   "41089": {
+    "johnny_gain": 2.859807,
+    "marie_gain": 1.315451,
+    "asks_unchanged": 1.0
+   },
+   "41091": {
+    "johnny_gain": 4.525338,
+    "marie_gain": 2.200722,
+    "asks_unchanged": 1.0
+   },
+   "41093": {
+    "johnny_gain": 4.261182,
+    "marie_gain": 0.683794,
+    "asks_unchanged": 1.0
+   },
+   "41095": {
+    "johnny_gain": 0.604464,
+    "marie_gain": -0.38959,
+    "asks_unchanged": 1.0
+   },
+   "41097": {
+    "johnny_gain": 5.780037,
+    "marie_gain": 10.617109,
+    "asks_unchanged": 1.0
+   },
+   "41099": {
+    "johnny_gain": 2.744202,
+    "marie_gain": 1.013677,
+    "asks_unchanged": 1.0
+   },
+   "41101": {
+    "johnny_gain": 6.695596,
+    "marie_gain": 0.191548,
+    "asks_unchanged": 1.0
+   },
+   "41103": {
+    "johnny_gain": 2.563965,
+    "marie_gain": 0.221225,
+    "asks_unchanged": 1.0
+   },
+   "41105": {
+    "johnny_gain": 0.821713,
+    "marie_gain": 3.255462,
+    "asks_unchanged": 1.0
+   },
+   "41107": {
+    "johnny_gain": 6.183257,
+    "marie_gain": 5.046279,
+    "asks_unchanged": 1.0
+   },
+   "41109": {
+    "johnny_gain": 1.27431,
+    "marie_gain": -0.336432,
+    "asks_unchanged": 1.0
+   },
+   "41111": {
+    "johnny_gain": 0.156457,
+    "marie_gain": 1.783871,
+    "asks_unchanged": 1.0
+   },
+   "41113": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41115": {
+    "johnny_gain": 0.514144,
+    "marie_gain": 1.109571,
+    "asks_unchanged": 1.0
+   },
+   "41117": {
+    "johnny_gain": 1.376614,
+    "marie_gain": 1.482248,
+    "asks_unchanged": 1.0
+   },
+   "41119": {
+    "johnny_gain": 1.617539,
+    "marie_gain": 5.967736,
+    "asks_unchanged": 1.0
+   },
+   "41121": {
+    "johnny_gain": 1.498674,
+    "marie_gain": 0.820505,
+    "asks_unchanged": 1.0
+   },
+   "41123": {
+    "johnny_gain": -0.60698,
+    "marie_gain": 1.492916,
+    "asks_unchanged": 1.0
+   },
+   "41125": {
+    "johnny_gain": 1.057736,
+    "marie_gain": -1.533692,
+    "asks_unchanged": 1.0
+   },
+   "41127": {
+    "johnny_gain": 9.180487,
+    "marie_gain": 6.939542,
+    "asks_unchanged": 1.0
+   },
+   "41129": {
+    "johnny_gain": 0.561877,
+    "marie_gain": 5.941619,
+    "asks_unchanged": 1.0
+   },
+   "41131": {
+    "johnny_gain": 1.501411,
+    "marie_gain": 3.985561,
+    "asks_unchanged": 1.0
+   },
+   "41133": {
+    "johnny_gain": -0.115385,
+    "marie_gain": -0.371795,
+    "asks_unchanged": 1.0
+   },
+   "41135": {
+    "johnny_gain": 0.655426,
+    "marie_gain": 1.870523,
+    "asks_unchanged": 1.0
+   },
+   "41137": {
+    "johnny_gain": 1.558243,
+    "marie_gain": 0.937563,
+    "asks_unchanged": 1.0
+   },
+   "41139": {
+    "johnny_gain": 9.435195,
+    "marie_gain": 2.777945,
+    "asks_unchanged": 1.0
+   },
+   "41141": {
+    "johnny_gain": 1.235264,
+    "marie_gain": 0.677407,
+    "asks_unchanged": 1.0
+   },
+   "41143": {
+    "johnny_gain": -0.391304,
+    "marie_gain": -1.26087,
+    "asks_unchanged": 1.0
+   },
+   "41145": {
+    "johnny_gain": 1.408597,
+    "marie_gain": 1.886819,
+    "asks_unchanged": 1.0
+   },
+   "41147": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41149": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41151": {
+    "johnny_gain": 1.145606,
+    "marie_gain": 2.143878,
+    "asks_unchanged": 1.0
+   },
+   "41153": {
+    "johnny_gain": 3.145233,
+    "marie_gain": 9.718919,
+    "asks_unchanged": 1.0
+   },
+   "41155": {
+    "johnny_gain": 16.238656,
+    "marie_gain": 21.415893,
+    "asks_unchanged": 1.0
+   },
+   "41157": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41159": {
+    "johnny_gain": -0.216058,
+    "marie_gain": -0.049798,
+    "asks_unchanged": 1.0
+   },
+   "41161": {
+    "johnny_gain": 33.798459,
+    "marie_gain": 10.851391,
+    "asks_unchanged": 1.0
+   },
+   "41163": {
+    "johnny_gain": 7.005128,
+    "marie_gain": 15.790133,
+    "asks_unchanged": 1.0
+   },
+   "41165": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41167": {
+    "johnny_gain": 1.208977,
+    "marie_gain": -1.281424,
+    "asks_unchanged": 1.0
+   },
+   "41169": {
+    "johnny_gain": 1.241876,
+    "marie_gain": 0.563886,
+    "asks_unchanged": 1.0
+   },
+   "41171": {
+    "johnny_gain": 4.505223,
+    "marie_gain": -3.593507,
+    "asks_unchanged": 1.0
+   },
+   "41173": {
+    "johnny_gain": -0.869233,
+    "marie_gain": 0.628574,
+    "asks_unchanged": 1.0
+   },
+   "41175": {
+    "johnny_gain": 3.267868,
+    "marie_gain": 4.431385,
+    "asks_unchanged": 1.0
+   },
+   "41177": {
+    "johnny_gain": -0.125,
+    "marie_gain": -0.402778,
+    "asks_unchanged": 1.0
+   },
+   "41179": {
+    "johnny_gain": 1.442522,
+    "marie_gain": 0.286288,
+    "asks_unchanged": 1.0
+   },
+   "41181": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41183": {
+    "johnny_gain": 0.279333,
+    "marie_gain": 0.302718,
+    "asks_unchanged": 1.0
+   },
+   "41185": {
+    "johnny_gain": 2.113755,
+    "marie_gain": 0.928012,
+    "asks_unchanged": 1.0
+   },
+   "41187": {
+    "johnny_gain": -0.568248,
+    "marie_gain": -1.271092,
+    "asks_unchanged": 1.0
+   },
+   "41189": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41191": {
+    "johnny_gain": 0.194432,
+    "marie_gain": -0.124649,
+    "asks_unchanged": 1.0
+   },
+   "41193": {
+    "johnny_gain": 0.63473,
+    "marie_gain": -0.772962,
+    "asks_unchanged": 1.0
+   },
+   "41195": {
+    "johnny_gain": -0.557382,
+    "marie_gain": -1.114882,
+    "asks_unchanged": 1.0
+   },
+   "41197": {
+    "johnny_gain": -0.692308,
+    "marie_gain": -2.230769,
+    "asks_unchanged": 1.0
+   },
+   "41199": {
+    "johnny_gain": 1.417774,
+    "marie_gain": 0.096506,
+    "asks_unchanged": 1.0
+   },
+   "41201": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41203": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41205": {
+    "johnny_gain": 1.335072,
+    "marie_gain": 2.610147,
+    "asks_unchanged": 1.0
+   },
+   "41207": {
+    "johnny_gain": 1.12073,
+    "marie_gain": 1.173682,
+    "asks_unchanged": 1.0
+   },
+   "41209": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41211": {
+    "johnny_gain": 2.805383,
+    "marie_gain": 0.924526,
+    "asks_unchanged": 1.0
+   },
+   "41213": {
+    "johnny_gain": 5.545687,
+    "marie_gain": 3.811181,
+    "asks_unchanged": 1.0
+   },
+   "41215": {
+    "johnny_gain": 0.652763,
+    "marie_gain": 0.215543,
+    "asks_unchanged": 1.0
+   },
+   "41217": {
+    "johnny_gain": 6.153849,
+    "marie_gain": -0.060628,
+    "asks_unchanged": 1.0
+   },
+   "41219": {
+    "johnny_gain": 1.577024,
+    "marie_gain": 1.354057,
+    "asks_unchanged": 1.0
+   },
+   "41221": {
+    "johnny_gain": 0.740476,
+    "marie_gain": 0.723894,
+    "asks_unchanged": 1.0
+   },
+   "41223": {
+    "johnny_gain": 9.911865,
+    "marie_gain": 14.504382,
+    "asks_unchanged": 1.0
+   },
+   "41225": {
+    "johnny_gain": -2.535985,
+    "marie_gain": 2.529355,
+    "asks_unchanged": 1.0
+   },
+   "41227": {
+    "johnny_gain": 2.989613,
+    "marie_gain": 4.204859,
+    "asks_unchanged": 1.0
+   },
+   "41229": {
+    "johnny_gain": 3.368574,
+    "marie_gain": 2.915367,
+    "asks_unchanged": 1.0
+   },
+   "41231": {
+    "johnny_gain": 1.196079,
+    "marie_gain": 1.133279,
+    "asks_unchanged": 1.0
+   },
+   "41233": {
+    "johnny_gain": 3.133495,
+    "marie_gain": -0.630095,
+    "asks_unchanged": 1.0
+   },
+   "41235": {
+    "johnny_gain": 1.600818,
+    "marie_gain": -0.052186,
+    "asks_unchanged": 1.0
+   },
+   "41237": {
+    "johnny_gain": 3.169808,
+    "marie_gain": 2.752216,
+    "asks_unchanged": 1.0
+   },
+   "41239": {
+    "johnny_gain": 1.46866,
+    "marie_gain": 2.175449,
+    "asks_unchanged": 1.0
+   },
+   "41241": {
+    "johnny_gain": 8.082087,
+    "marie_gain": 6.553688,
+    "asks_unchanged": 1.0
+   },
+   "41243": {
+    "johnny_gain": 2.912025,
+    "marie_gain": 1.835622,
+    "asks_unchanged": 1.0
+   },
+   "41245": {
+    "johnny_gain": 0.316207,
+    "marie_gain": 1.842377,
+    "asks_unchanged": 1.0
+   },
+   "41247": {
+    "johnny_gain": 2.774488,
+    "marie_gain": 3.199597,
+    "asks_unchanged": 1.0
+   },
+   "41249": {
+    "johnny_gain": 0.731,
+    "marie_gain": 1.482601,
+    "asks_unchanged": 1.0
+   },
+   "41251": {
+    "johnny_gain": -0.320173,
+    "marie_gain": 5.918213,
+    "asks_unchanged": 1.0
+   },
+   "41253": {
+    "johnny_gain": 0.009781,
+    "marie_gain": 1.345962,
+    "asks_unchanged": 1.0
+   },
+   "41255": {
+    "johnny_gain": -4.51921,
+    "marie_gain": 4.761069,
+    "asks_unchanged": 1.0
+   },
+   "41257": {
+    "johnny_gain": -12.658013,
+    "marie_gain": -37.088445,
+    "asks_unchanged": 1.0
+   },
+   "41259": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41261": {
+    "johnny_gain": 1.428053,
+    "marie_gain": 0.074373,
+    "asks_unchanged": 1.0
+   },
+   "41263": {
+    "johnny_gain": 2.81668,
+    "marie_gain": -2.661423,
+    "asks_unchanged": 1.0
+   },
+   "41265": {
+    "johnny_gain": 0.465394,
+    "marie_gain": 0.734977,
+    "asks_unchanged": 1.0
+   },
+   "41267": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41269": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41271": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41273": {
+    "johnny_gain": -1.753608,
+    "marie_gain": 1.202281,
+    "asks_unchanged": 1.0
+   },
+   "41275": {
+    "johnny_gain": 0.382777,
+    "marie_gain": 2.431288,
+    "asks_unchanged": 1.0
+   },
+   "41277": {
+    "johnny_gain": 6.194986,
+    "marie_gain": -3.983668,
+    "asks_unchanged": 1.0
+   },
+   "41279": {
+    "johnny_gain": 5.009188,
+    "marie_gain": -6.333851,
+    "asks_unchanged": 1.0
+   },
+   "41281": {
+    "johnny_gain": -0.507874,
+    "marie_gain": 1.757066,
+    "asks_unchanged": 1.0
+   },
+   "41283": {
+    "johnny_gain": 3.614552,
+    "marie_gain": 2.167747,
+    "asks_unchanged": 1.0
+   },
+   "41285": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41287": {
+    "johnny_gain": -3.916362,
+    "marie_gain": 43.937091,
+    "asks_unchanged": 1.0
+   },
+   "41289": {
+    "johnny_gain": 2.821473,
+    "marie_gain": 0.229561,
+    "asks_unchanged": 1.0
+   },
+   "41291": {
+    "johnny_gain": 1.927946,
+    "marie_gain": -0.058387,
+    "asks_unchanged": 1.0
+   },
+   "41293": {
+    "johnny_gain": -0.440551,
+    "marie_gain": 0.600695,
+    "asks_unchanged": 1.0
+   },
+   "41295": {
+    "johnny_gain": 79.159849,
+    "marie_gain": 41.897877,
+    "asks_unchanged": 1.0
+   },
+   "41297": {
+    "johnny_gain": 1.645638,
+    "marie_gain": -0.956301,
+    "asks_unchanged": 1.0
+   },
+   "41299": {
+    "johnny_gain": 16.779458,
+    "marie_gain": 8.402578,
+    "asks_unchanged": 1.0
+   },
+   "41301": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41303": {
+    "johnny_gain": -1.77091,
+    "marie_gain": 0.227843,
+    "asks_unchanged": 1.0
+   },
+   "41305": {
+    "johnny_gain": 0.546896,
+    "marie_gain": -0.243661,
+    "asks_unchanged": 1.0
+   },
+   "41307": {
+    "johnny_gain": 2.390838,
+    "marie_gain": 0.416898,
+    "asks_unchanged": 1.0
+   },
+   "41309": {
+    "johnny_gain": 0.178458,
+    "marie_gain": 0.77476,
+    "asks_unchanged": 1.0
+   },
+   "41311": {
+    "johnny_gain": 0.812012,
+    "marie_gain": -0.342676,
+    "asks_unchanged": 1.0
+   },
+   "41313": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41315": {
+    "johnny_gain": -2.733387,
+    "marie_gain": 3.135227,
+    "asks_unchanged": 1.0
+   },
+   "41317": {
+    "johnny_gain": 4.479094,
+    "marie_gain": 3.991078,
+    "asks_unchanged": 1.0
+   },
+   "41319": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41321": {
+    "johnny_gain": 1.924358,
+    "marie_gain": 4.104747,
+    "asks_unchanged": 1.0
+   },
+   "41323": {
+    "johnny_gain": 2.968672,
+    "marie_gain": -1.346494,
+    "asks_unchanged": 1.0
+   },
+   "41325": {
+    "johnny_gain": 1.254877,
+    "marie_gain": 3.242554,
+    "asks_unchanged": 1.0
+   },
+   "41327": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41329": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41331": {
+    "johnny_gain": 3.217197,
+    "marie_gain": -0.303035,
+    "asks_unchanged": 1.0
+   },
+   "41333": {
+    "johnny_gain": 2.010271,
+    "marie_gain": 1.926522,
+    "asks_unchanged": 1.0
+   },
+   "41335": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41337": {
+    "johnny_gain": 25.392108,
+    "marie_gain": 21.271524,
+    "asks_unchanged": 1.0
+   },
+   "41339": {
+    "johnny_gain": 1.179558,
+    "marie_gain": 1.076674,
+    "asks_unchanged": 1.0
+   },
+   "41341": {
+    "johnny_gain": 4.17683,
+    "marie_gain": -3.192092,
+    "asks_unchanged": 1.0
+   },
+   "41343": {
+    "johnny_gain": -0.00383,
+    "marie_gain": 1.857577,
+    "asks_unchanged": 1.0
+   },
+   "41345": {
+    "johnny_gain": 0.771026,
+    "marie_gain": 0.606512,
+    "asks_unchanged": 1.0
+   },
+   "41347": {
+    "johnny_gain": 6.415452,
+    "marie_gain": 0.284281,
+    "asks_unchanged": 1.0
+   },
+   "41349": {
+    "johnny_gain": -2.25,
+    "marie_gain": -7.25,
+    "asks_unchanged": 1.0
+   },
+   "41351": {
+    "johnny_gain": 8.441739,
+    "marie_gain": -1.700969,
+    "asks_unchanged": 1.0
+   },
+   "41353": {
+    "johnny_gain": 2.782303,
+    "marie_gain": -0.947255,
+    "asks_unchanged": 1.0
+   },
+   "41355": {
+    "johnny_gain": 1.348747,
+    "marie_gain": -4.165127,
+    "asks_unchanged": 1.0
+   },
+   "41357": {
+    "johnny_gain": 0.316844,
+    "marie_gain": 2.672932,
+    "asks_unchanged": 1.0
+   },
+   "41359": {
+    "johnny_gain": 1.16431,
+    "marie_gain": 0.527296,
+    "asks_unchanged": 1.0
+   },
+   "41361": {
+    "johnny_gain": 3.138723,
+    "marie_gain": -1.538063,
+    "asks_unchanged": 1.0
+   },
+   "41363": {
+    "johnny_gain": 1.579266,
+    "marie_gain": 1.446348,
+    "asks_unchanged": 1.0
+   },
+   "41365": {
+    "johnny_gain": 0.896465,
+    "marie_gain": -0.390886,
+    "asks_unchanged": 1.0
+   },
+   "41367": {
+    "johnny_gain": 2.965109,
+    "marie_gain": 0.676415,
+    "asks_unchanged": 1.0
+   },
+   "41369": {
+    "johnny_gain": 1.008468,
+    "marie_gain": 0.800934,
+    "asks_unchanged": 1.0
+   },
+   "41371": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41373": {
+    "johnny_gain": 0.716148,
+    "marie_gain": 3.366527,
+    "asks_unchanged": 1.0
+   },
+   "41375": {
+    "johnny_gain": 2.662233,
+    "marie_gain": -1.316368,
+    "asks_unchanged": 1.0
+   },
+   "41377": {
+    "johnny_gain": 3.133389,
+    "marie_gain": 0.974133,
+    "asks_unchanged": 1.0
+   },
+   "41379": {
+    "johnny_gain": 2.885109,
+    "marie_gain": 0.247518,
+    "asks_unchanged": 1.0
+   },
+   "41381": {
+    "johnny_gain": 5.756318,
+    "marie_gain": 0.036688,
+    "asks_unchanged": 1.0
+   },
+   "41383": {
+    "johnny_gain": 2.531873,
+    "marie_gain": -0.177874,
+    "asks_unchanged": 1.0
+   },
+   "41385": {
+    "johnny_gain": 2.64972,
+    "marie_gain": 5.879434,
+    "asks_unchanged": 1.0
+   },
+   "41387": {
+    "johnny_gain": 0.79817,
+    "marie_gain": 2.410982,
+    "asks_unchanged": 1.0
+   },
+   "41389": {
+    "johnny_gain": 1.026063,
+    "marie_gain": 1.756849,
+    "asks_unchanged": 1.0
+   },
+   "41391": {
+    "johnny_gain": 4.836091,
+    "marie_gain": -1.139074,
+    "asks_unchanged": 1.0
+   },
+   "41393": {
+    "johnny_gain": 0.462033,
+    "marie_gain": 1.506033,
+    "asks_unchanged": 1.0
+   },
+   "41395": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41397": {
+    "johnny_gain": 2.439166,
+    "marie_gain": -1.401444,
+    "asks_unchanged": 1.0
+   },
+   "41399": {
+    "johnny_gain": -0.579412,
+    "marie_gain": 3.849966,
+    "asks_unchanged": 1.0
+   },
+   "41401": {
+    "johnny_gain": -1.420528,
+    "marie_gain": 1.162233,
+    "asks_unchanged": 1.0
+   },
+   "41403": {
+    "johnny_gain": -0.333333,
+    "marie_gain": -1.074074,
+    "asks_unchanged": 1.0
+   },
+   "41405": {
+    "johnny_gain": 1.104089,
+    "marie_gain": 1.760715,
+    "asks_unchanged": 1.0
+   },
+   "41407": {
+    "johnny_gain": 1.164844,
+    "marie_gain": 0.099059,
+    "asks_unchanged": 1.0
+   },
+   "41409": {
+    "johnny_gain": 2.209025,
+    "marie_gain": 5.413957,
+    "asks_unchanged": 1.0
+   },
+   "41411": {
+    "johnny_gain": -0.950081,
+    "marie_gain": 2.599973,
+    "asks_unchanged": 1.0
+   },
+   "41413": {
+    "johnny_gain": 1.236504,
+    "marie_gain": -0.403972,
+    "asks_unchanged": 1.0
+   },
+   "41415": {
+    "johnny_gain": -0.041439,
+    "marie_gain": 0.081414,
+    "asks_unchanged": 1.0
+   },
+   "41417": {
+    "johnny_gain": 2.74976,
+    "marie_gain": 1.915528,
+    "asks_unchanged": 1.0
+   },
+   "41419": {
+    "johnny_gain": 8.081614,
+    "marie_gain": 6.409076,
+    "asks_unchanged": 1.0
+   },
+   "41421": {
+    "johnny_gain": 0.669329,
+    "marie_gain": 0.397504,
+    "asks_unchanged": 1.0
+   },
+   "41423": {
+    "johnny_gain": 1.270761,
+    "marie_gain": 1.565268,
+    "asks_unchanged": 1.0
+   },
+   "41425": {
+    "johnny_gain": 0.861222,
+    "marie_gain": 2.633941,
+    "asks_unchanged": 1.0
+   },
+   "41427": {
+    "johnny_gain": 5.641317,
+    "marie_gain": -5.351144,
+    "asks_unchanged": 1.0
+   },
+   "41429": {
+    "johnny_gain": 2.64479,
+    "marie_gain": 2.945146,
+    "asks_unchanged": 1.0
+   },
+   "41431": {
+    "johnny_gain": -0.643026,
+    "marie_gain": -0.078571,
+    "asks_unchanged": 1.0
+   },
+   "41433": {
+    "johnny_gain": 1.652603,
+    "marie_gain": 0.921788,
+    "asks_unchanged": 1.0
+   },
+   "41435": {
+    "johnny_gain": 2.471372,
+    "marie_gain": 2.14265,
+    "asks_unchanged": 1.0
+   },
+   "41437": {
+    "johnny_gain": 1.545906,
+    "marie_gain": 1.006795,
+    "asks_unchanged": 1.0
+   },
+   "41439": {
+    "johnny_gain": 0.742363,
+    "marie_gain": 0.166991,
+    "asks_unchanged": 1.0
+   },
+   "41441": {
+    "johnny_gain": 10.152477,
+    "marie_gain": 2.36506,
+    "asks_unchanged": 1.0
+   },
+   "41443": {
+    "johnny_gain": 0.829209,
+    "marie_gain": 0.115553,
+    "asks_unchanged": 1.0
+   },
+   "41445": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41447": {
+    "johnny_gain": 2.866808,
+    "marie_gain": -0.19087,
+    "asks_unchanged": 1.0
+   },
+   "41449": {
+    "johnny_gain": 0.641599,
+    "marie_gain": 1.897367,
+    "asks_unchanged": 1.0
+   },
+   "41451": {
+    "johnny_gain": -0.044949,
+    "marie_gain": 0.403002,
+    "asks_unchanged": 1.0
+   },
+   "41453": {
+    "johnny_gain": -0.856002,
+    "marie_gain": 1.579828,
+    "asks_unchanged": 1.0
+   },
+   "41455": {
+    "johnny_gain": 19.345537,
+    "marie_gain": 34.11234,
+    "asks_unchanged": 1.0
+   },
+   "41457": {
+    "johnny_gain": 1.178899,
+    "marie_gain": 1.253627,
+    "asks_unchanged": 1.0
+   },
+   "41459": {
+    "johnny_gain": 1.555412,
+    "marie_gain": 1.470678,
+    "asks_unchanged": 1.0
+   },
+   "41461": {
+    "johnny_gain": 1.740261,
+    "marie_gain": 2.54568,
+    "asks_unchanged": 1.0
+   },
+   "41463": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41465": {
+    "johnny_gain": 2.269645,
+    "marie_gain": -0.155603,
+    "asks_unchanged": 1.0
+   },
+   "41467": {
+    "johnny_gain": 6.795737,
+    "marie_gain": -6.007402,
+    "asks_unchanged": 1.0
+   },
+   "41469": {
+    "johnny_gain": 29.7567,
+    "marie_gain": 41.2754,
+    "asks_unchanged": 1.0
+   },
+   "41471": {
+    "johnny_gain": 2.366849,
+    "marie_gain": -0.276591,
+    "asks_unchanged": 1.0
+   },
+   "41473": {
+    "johnny_gain": 2.110993,
+    "marie_gain": -0.610224,
+    "asks_unchanged": 1.0
+   },
+   "41475": {
+    "johnny_gain": 0.840893,
+    "marie_gain": 1.788633,
+    "asks_unchanged": 1.0
+   },
+   "41477": {
+    "johnny_gain": -0.927566,
+    "marie_gain": 0.368052,
+    "asks_unchanged": 1.0
+   },
+   "41479": {
+    "johnny_gain": 4.493132,
+    "marie_gain": 1.211048,
+    "asks_unchanged": 1.0
+   },
+   "41481": {
+    "johnny_gain": 6.638829,
+    "marie_gain": 5.570724,
+    "asks_unchanged": 1.0
+   },
+   "41483": {
+    "johnny_gain": 0.643524,
+    "marie_gain": -0.421661,
+    "asks_unchanged": 1.0
+   },
+   "41485": {
+    "johnny_gain": 0.582817,
+    "marie_gain": 0.433318,
+    "asks_unchanged": 1.0
+   },
+   "41487": {
+    "johnny_gain": 1.407523,
+    "marie_gain": 1.652097,
+    "asks_unchanged": 1.0
+   },
+   "41489": {
+    "johnny_gain": 0.896137,
+    "marie_gain": 1.127796,
+    "asks_unchanged": 1.0
+   },
+   "41491": {
+    "johnny_gain": 2.302397,
+    "marie_gain": 5.916007,
+    "asks_unchanged": 1.0
+   },
+   "41493": {
+    "johnny_gain": 0.697535,
+    "marie_gain": -0.782113,
+    "asks_unchanged": 1.0
+   },
+   "41495": {
+    "johnny_gain": 0.519681,
+    "marie_gain": 1.0875,
+    "asks_unchanged": 1.0
+   },
+   "41497": {
+    "johnny_gain": -2.40492,
+    "marie_gain": 3.423541,
+    "asks_unchanged": 1.0
+   },
+   "41499": {
+    "johnny_gain": 0.370888,
+    "marie_gain": 0.79782,
+    "asks_unchanged": 1.0
+   },
+   "41501": {
+    "johnny_gain": -1.817022,
+    "marie_gain": 1.757859,
+    "asks_unchanged": 1.0
+   },
+   "41503": {
+    "johnny_gain": 0.21917,
+    "marie_gain": 1.819919,
+    "asks_unchanged": 1.0
+   },
+   "41505": {
+    "johnny_gain": 0.247196,
+    "marie_gain": 1.566144,
+    "asks_unchanged": 1.0
+   },
+   "41507": {
+    "johnny_gain": -0.347276,
+    "marie_gain": 0.684519,
+    "asks_unchanged": 1.0
+   },
+   "41509": {
+    "johnny_gain": 0.937522,
+    "marie_gain": -8.026356,
+    "asks_unchanged": 1.0
+   },
+   "41511": {
+    "johnny_gain": 1.388994,
+    "marie_gain": -0.657114,
+    "asks_unchanged": 1.0
+   },
+   "41513": {
+    "johnny_gain": 15.313247,
+    "marie_gain": -0.480438,
+    "asks_unchanged": 1.0
+   },
+   "41515": {
+    "johnny_gain": 0.774144,
+    "marie_gain": 1.544728,
+    "asks_unchanged": 1.0
+   },
+   "41517": {
+    "johnny_gain": 0.851097,
+    "marie_gain": 0.026599,
+    "asks_unchanged": 1.0
+   },
+   "41519": {
+    "johnny_gain": 8.053974,
+    "marie_gain": 0.692088,
+    "asks_unchanged": 1.0
+   },
+   "41521": {
+    "johnny_gain": 2.974842,
+    "marie_gain": -6.13902,
+    "asks_unchanged": 1.0
+   },
+   "41523": {
+    "johnny_gain": 5.64969,
+    "marie_gain": -5.981056,
+    "asks_unchanged": 1.0
+   },
+   "41525": {
+    "johnny_gain": 20.288953,
+    "marie_gain": 2.871517,
+    "asks_unchanged": 1.0
+   },
+   "41527": {
+    "johnny_gain": 0.896532,
+    "marie_gain": 2.463625,
+    "asks_unchanged": 1.0
+   },
+   "41529": {
+    "johnny_gain": 5.763696,
+    "marie_gain": -0.675267,
+    "asks_unchanged": 1.0
+   },
+   "41531": {
+    "johnny_gain": -0.189259,
+    "marie_gain": 0.791644,
+    "asks_unchanged": 1.0
+   },
+   "41533": {
+    "johnny_gain": 3.266311,
+    "marie_gain": 3.798099,
+    "asks_unchanged": 1.0
+   },
+   "41535": {
+    "johnny_gain": 0.430087,
+    "marie_gain": 0.971327,
+    "asks_unchanged": 1.0
+   },
+   "41537": {
+    "johnny_gain": 4.825882,
+    "marie_gain": 2.937758,
+    "asks_unchanged": 1.0
+   },
+   "41539": {
+    "johnny_gain": 0.172837,
+    "marie_gain": -0.453863,
+    "asks_unchanged": 1.0
+   },
+   "41541": {
+    "johnny_gain": 3.408558,
+    "marie_gain": 7.964056,
+    "asks_unchanged": 1.0
+   },
+   "41543": {
+    "johnny_gain": 0.795321,
+    "marie_gain": 1.97377,
+    "asks_unchanged": 1.0
+   },
+   "41545": {
+    "johnny_gain": 6.737279,
+    "marie_gain": -6.248699,
+    "asks_unchanged": 1.0
+   },
+   "41547": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41549": {
+    "johnny_gain": 7.629316,
+    "marie_gain": 2.022071,
+    "asks_unchanged": 1.0
+   },
+   "41551": {
+    "johnny_gain": 2.488414,
+    "marie_gain": -1.038837,
+    "asks_unchanged": 1.0
+   },
+   "41553": {
+    "johnny_gain": 19.621563,
+    "marie_gain": -41.414397,
+    "asks_unchanged": 1.0
+   },
+   "41555": {
+    "johnny_gain": 1.924983,
+    "marie_gain": 1.84976,
+    "asks_unchanged": 1.0
+   },
+   "41557": {
+    "johnny_gain": -0.834499,
+    "marie_gain": 2.459541,
+    "asks_unchanged": 1.0
+   },
+   "41559": {
+    "johnny_gain": -0.21907,
+    "marie_gain": 1.099446,
+    "asks_unchanged": 1.0
+   },
+   "41561": {
+    "johnny_gain": 5.685337,
+    "marie_gain": 2.869913,
+    "asks_unchanged": 1.0
+   },
+   "41563": {
+    "johnny_gain": 8.433696,
+    "marie_gain": -0.411472,
+    "asks_unchanged": 1.0
+   },
+   "41565": {
+    "johnny_gain": 2.554858,
+    "marie_gain": 3.153327,
+    "asks_unchanged": 1.0
+   },
+   "41567": {
+    "johnny_gain": 2.715654,
+    "marie_gain": 1.130479,
+    "asks_unchanged": 1.0
+   },
+   "41569": {
+    "johnny_gain": 2.306661,
+    "marie_gain": 5.754828,
+    "asks_unchanged": 1.0
+   },
+   "41571": {
+    "johnny_gain": 1.763981,
+    "marie_gain": 12.800691,
+    "asks_unchanged": 1.0
+   },
+   "41573": {
+    "johnny_gain": 0.846942,
+    "marie_gain": 1.874923,
+    "asks_unchanged": 1.0
+   },
+   "41575": {
+    "johnny_gain": 7.169766,
+    "marie_gain": 6.721405,
+    "asks_unchanged": 1.0
+   },
+   "41577": {
+    "johnny_gain": 1.167715,
+    "marie_gain": -0.737811,
+    "asks_unchanged": 1.0
+   },
+   "41579": {
+    "johnny_gain": -0.978978,
+    "marie_gain": 0.754508,
+    "asks_unchanged": 1.0
+   },
+   "41581": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41583": {
+    "johnny_gain": 1.404317,
+    "marie_gain": 1.765506,
+    "asks_unchanged": 1.0
+   },
+   "41585": {
+    "johnny_gain": 6.177848,
+    "marie_gain": 5.035875,
+    "asks_unchanged": 1.0
+   },
+   "41587": {
+    "johnny_gain": 2.497784,
+    "marie_gain": -0.623296,
+    "asks_unchanged": 1.0
+   },
+   "41589": {
+    "johnny_gain": 2.825849,
+    "marie_gain": 4.439575,
+    "asks_unchanged": 1.0
+   },
+   "41591": {
+    "johnny_gain": 1.764929,
+    "marie_gain": -1.189376,
+    "asks_unchanged": 1.0
+   },
+   "41593": {
+    "johnny_gain": 3.736183,
+    "marie_gain": 3.126764,
+    "asks_unchanged": 1.0
+   },
+   "41595": {
+    "johnny_gain": 2.428514,
+    "marie_gain": 1.179087,
+    "asks_unchanged": 1.0
+   },
+   "41597": {
+    "johnny_gain": 6.33674,
+    "marie_gain": 1.655244,
+    "asks_unchanged": 1.0
+   },
+   "41599": {
+    "johnny_gain": 16.906922,
+    "marie_gain": 1.310036,
+    "asks_unchanged": 1.0
+   }
+  },
+  "care_none": {
+   "41001": {
+    "johnny_gain": 4.801425,
+    "marie_gain": -5.430966,
+    "asks_unchanged": 1.0
+   },
+   "41003": {
+    "johnny_gain": 0.364581,
+    "marie_gain": -0.19165,
+    "asks_unchanged": 1.0
+   },
+   "41005": {
+    "johnny_gain": 1.951295,
+    "marie_gain": -0.459209,
+    "asks_unchanged": 1.0
+   },
+   "41007": {
+    "johnny_gain": -0.1968,
+    "marie_gain": 0.22475,
+    "asks_unchanged": 1.0
+   },
+   "41009": {
+    "johnny_gain": 0.963183,
+    "marie_gain": 0.091533,
+    "asks_unchanged": 1.0
+   },
+   "41011": {
+    "johnny_gain": -6.663202,
+    "marie_gain": 1.303155,
+    "asks_unchanged": 1.0
+   },
+   "41013": {
+    "johnny_gain": -0.245547,
+    "marie_gain": 0.549044,
+    "asks_unchanged": 1.0
+   },
+   "41015": {
+    "johnny_gain": 1.200347,
+    "marie_gain": 0.21648,
+    "asks_unchanged": 1.0
+   },
+   "41017": {
+    "johnny_gain": 1.243251,
+    "marie_gain": 0.51176,
+    "asks_unchanged": 1.0
+   },
+   "41019": {
+    "johnny_gain": 1.463582,
+    "marie_gain": -6.217403,
+    "asks_unchanged": 1.0
+   },
+   "41021": {
+    "johnny_gain": -0.549642,
+    "marie_gain": -2.182449,
+    "asks_unchanged": 1.0
+   },
+   "41023": {
+    "johnny_gain": -11.473827,
+    "marie_gain": -29.814804,
+    "asks_unchanged": 1.0
+   },
+   "41025": {
+    "johnny_gain": 1.362698,
+    "marie_gain": -0.19937,
+    "asks_unchanged": 1.0
+   },
+   "41027": {
+    "johnny_gain": -0.807197,
+    "marie_gain": -1.528155,
+    "asks_unchanged": 1.0
+   },
+   "41029": {
+    "johnny_gain": 1.983706,
+    "marie_gain": 1.541305,
+    "asks_unchanged": 1.0
+   },
+   "41031": {
+    "johnny_gain": 3.854134,
+    "marie_gain": -6.935191,
+    "asks_unchanged": 1.0
+   },
+   "41033": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41035": {
+    "johnny_gain": -0.132353,
+    "marie_gain": -0.426471,
+    "asks_unchanged": 1.0
+   },
+   "41037": {
+    "johnny_gain": -0.807234,
+    "marie_gain": -0.268334,
+    "asks_unchanged": 1.0
+   },
+   "41039": {
+    "johnny_gain": -0.132297,
+    "marie_gain": 0.617838,
+    "asks_unchanged": 1.0
+   },
+   "41041": {
+    "johnny_gain": 0.507967,
+    "marie_gain": -1.246712,
+    "asks_unchanged": 1.0
+   },
+   "41043": {
+    "johnny_gain": 1.570652,
+    "marie_gain": -3.963914,
+    "asks_unchanged": 1.0
+   },
+   "41045": {
+    "johnny_gain": -1.08653,
+    "marie_gain": -1.199208,
+    "asks_unchanged": 1.0
+   },
+   "41047": {
+    "johnny_gain": 0.312483,
+    "marie_gain": 0.675923,
+    "asks_unchanged": 1.0
+   },
+   "41049": {
+    "johnny_gain": -6.169885,
+    "marie_gain": 15.310165,
+    "asks_unchanged": 1.0
+   },
+   "41051": {
+    "johnny_gain": 1.15395,
+    "marie_gain": 0.057217,
+    "asks_unchanged": 1.0
+   },
+   "41053": {
+    "johnny_gain": 1.992297,
+    "marie_gain": -1.048514,
+    "asks_unchanged": 1.0
+   },
+   "41055": {
+    "johnny_gain": -0.146784,
+    "marie_gain": -0.060591,
+    "asks_unchanged": 1.0
+   },
+   "41057": {
+    "johnny_gain": -0.036117,
+    "marie_gain": -0.039308,
+    "asks_unchanged": 1.0
+   },
+   "41059": {
+    "johnny_gain": 1.447007,
+    "marie_gain": 0.289286,
+    "asks_unchanged": 1.0
+   },
+   "41061": {
+    "johnny_gain": 1.390518,
+    "marie_gain": 0.354852,
+    "asks_unchanged": 1.0
+   },
+   "41063": {
+    "johnny_gain": 1.067897,
+    "marie_gain": 0.342022,
+    "asks_unchanged": 1.0
+   },
+   "41065": {
+    "johnny_gain": 0.356049,
+    "marie_gain": -0.184837,
+    "asks_unchanged": 1.0
+   },
+   "41067": {
+    "johnny_gain": 0.662764,
+    "marie_gain": -0.239958,
+    "asks_unchanged": 1.0
+   },
+   "41069": {
+    "johnny_gain": -0.021493,
+    "marie_gain": 0.363573,
+    "asks_unchanged": 1.0
+   },
+   "41071": {
+    "johnny_gain": -0.719927,
+    "marie_gain": -1.981698,
+    "asks_unchanged": 1.0
+   },
+   "41073": {
+    "johnny_gain": 0.629638,
+    "marie_gain": -0.99077,
+    "asks_unchanged": 1.0
+   },
+   "41075": {
+    "johnny_gain": 1.028901,
+    "marie_gain": 0.404229,
+    "asks_unchanged": 1.0
+   },
+   "41077": {
+    "johnny_gain": 0.286593,
+    "marie_gain": 0.837184,
+    "asks_unchanged": 1.0
+   },
+   "41079": {
+    "johnny_gain": 1.542538,
+    "marie_gain": 2.394651,
+    "asks_unchanged": 1.0
+   },
+   "41081": {
+    "johnny_gain": 0.260461,
+    "marie_gain": -1.935047,
+    "asks_unchanged": 1.0
+   },
+   "41083": {
+    "johnny_gain": 0.241756,
+    "marie_gain": 0.436202,
+    "asks_unchanged": 1.0
+   },
+   "41085": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41087": {
+    "johnny_gain": 0.608669,
+    "marie_gain": -0.259991,
+    "asks_unchanged": 1.0
+   },
+   "41089": {
+    "johnny_gain": 0.837247,
+    "marie_gain": -0.587129,
+    "asks_unchanged": 1.0
+   },
+   "41091": {
+    "johnny_gain": 3.04373,
+    "marie_gain": 0.167772,
+    "asks_unchanged": 1.0
+   },
+   "41093": {
+    "johnny_gain": 3.893027,
+    "marie_gain": 0.088942,
+    "asks_unchanged": 1.0
+   },
+   "41095": {
+    "johnny_gain": -0.314372,
+    "marie_gain": -1.287515,
+    "asks_unchanged": 1.0
+   },
+   "41097": {
+    "johnny_gain": 0.978011,
+    "marie_gain": 0.749133,
+    "asks_unchanged": 1.0
+   },
+   "41099": {
+    "johnny_gain": 3.264779,
+    "marie_gain": 1.232035,
+    "asks_unchanged": 1.0
+   },
+   "41101": {
+    "johnny_gain": 2.678724,
+    "marie_gain": -1.102434,
+    "asks_unchanged": 1.0
+   },
+   "41103": {
+    "johnny_gain": 2.563965,
+    "marie_gain": 0.221225,
+    "asks_unchanged": 1.0
+   },
+   "41105": {
+    "johnny_gain": 0.700559,
+    "marie_gain": 2.865078,
+    "asks_unchanged": 1.0
+   },
+   "41107": {
+    "johnny_gain": 2.337761,
+    "marie_gain": 2.087754,
+    "asks_unchanged": 1.0
+   },
+   "41109": {
+    "johnny_gain": -0.586938,
+    "marie_gain": -3.224007,
+    "asks_unchanged": 1.0
+   },
+   "41111": {
+    "johnny_gain": 0.037974,
+    "marie_gain": -0.653788,
+    "asks_unchanged": 1.0
+   },
+   "41113": {
+    "johnny_gain": -1.329255,
+    "marie_gain": -1.823229,
+    "asks_unchanged": 1.0
+   },
+   "41115": {
+    "johnny_gain": -0.438064,
+    "marie_gain": 0.673067,
+    "asks_unchanged": 1.0
+   },
+   "41117": {
+    "johnny_gain": 0.600715,
+    "marie_gain": 0.814934,
+    "asks_unchanged": 1.0
+   },
+   "41119": {
+    "johnny_gain": 0.375517,
+    "marie_gain": 2.238043,
+    "asks_unchanged": 1.0
+   },
+   "41121": {
+    "johnny_gain": 0.593462,
+    "marie_gain": 0.538067,
+    "asks_unchanged": 1.0
+   },
+   "41123": {
+    "johnny_gain": -0.357094,
+    "marie_gain": -0.116014,
+    "asks_unchanged": 1.0
+   },
+   "41125": {
+    "johnny_gain": -0.382679,
+    "marie_gain": -2.715663,
+    "asks_unchanged": 1.0
+   },
+   "41127": {
+    "johnny_gain": 1.854146,
+    "marie_gain": -0.818138,
+    "asks_unchanged": 1.0
+   },
+   "41129": {
+    "johnny_gain": -0.178328,
+    "marie_gain": 2.193505,
+    "asks_unchanged": 1.0
+   },
+   "41131": {
+    "johnny_gain": 0.313318,
+    "marie_gain": 1.888726,
+    "asks_unchanged": 1.0
+   },
+   "41133": {
+    "johnny_gain": -0.115385,
+    "marie_gain": -0.371795,
+    "asks_unchanged": 1.0
+   },
+   "41135": {
+    "johnny_gain": 0.825327,
+    "marie_gain": 2.873188,
+    "asks_unchanged": 1.0
+   },
+   "41137": {
+    "johnny_gain": 0.972393,
+    "marie_gain": 0.236024,
+    "asks_unchanged": 1.0
+   },
+   "41139": {
+    "johnny_gain": 3.711963,
+    "marie_gain": 0.475099,
+    "asks_unchanged": 1.0
+   },
+   "41141": {
+    "johnny_gain": 0.077556,
+    "marie_gain": -0.740964,
+    "asks_unchanged": 1.0
+   },
+   "41143": {
+    "johnny_gain": -0.391304,
+    "marie_gain": -1.26087,
+    "asks_unchanged": 1.0
+   },
+   "41145": {
+    "johnny_gain": -0.062036,
+    "marie_gain": -0.995493,
+    "asks_unchanged": 1.0
+   },
+   "41147": {
+    "johnny_gain": -0.121154,
+    "marie_gain": -0.390385,
+    "asks_unchanged": 1.0
+   },
+   "41149": {
+    "johnny_gain": -1.440615,
+    "marie_gain": -1.596727,
+    "asks_unchanged": 1.0
+   },
+   "41151": {
+    "johnny_gain": 1.309582,
+    "marie_gain": 1.29909,
+    "asks_unchanged": 1.0
+   },
+   "41153": {
+    "johnny_gain": 2.54552,
+    "marie_gain": 6.137284,
+    "asks_unchanged": 1.0
+   },
+   "41155": {
+    "johnny_gain": 9.297272,
+    "marie_gain": 7.332262,
+    "asks_unchanged": 1.0
+   },
+   "41157": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41159": {
+    "johnny_gain": -0.140515,
+    "marie_gain": -0.349352,
+    "asks_unchanged": 1.0
+   },
+   "41161": {
+    "johnny_gain": 18.818999,
+    "marie_gain": -4.672751,
+    "asks_unchanged": 1.0
+   },
+   "41163": {
+    "johnny_gain": 0.301538,
+    "marie_gain": -1.06296,
+    "asks_unchanged": 1.0
+   },
+   "41165": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41167": {
+    "johnny_gain": 1.107907,
+    "marie_gain": -1.450064,
+    "asks_unchanged": 1.0
+   },
+   "41169": {
+    "johnny_gain": -0.545528,
+    "marie_gain": -0.776059,
+    "asks_unchanged": 1.0
+   },
+   "41171": {
+    "johnny_gain": 0.380079,
+    "marie_gain": -2.527219,
+    "asks_unchanged": 1.0
+   },
+   "41173": {
+    "johnny_gain": -0.403952,
+    "marie_gain": -0.272791,
+    "asks_unchanged": 1.0
+   },
+   "41175": {
+    "johnny_gain": 2.204558,
+    "marie_gain": 6.721534,
+    "asks_unchanged": 1.0
+   },
+   "41177": {
+    "johnny_gain": -0.125,
+    "marie_gain": -0.402778,
+    "asks_unchanged": 1.0
+   },
+   "41179": {
+    "johnny_gain": -0.420014,
+    "marie_gain": -0.198747,
+    "asks_unchanged": 1.0
+   },
+   "41181": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41183": {
+    "johnny_gain": -1.550054,
+    "marie_gain": -1.620351,
+    "asks_unchanged": 1.0
+   },
+   "41185": {
+    "johnny_gain": 1.43615,
+    "marie_gain": 0.364922,
+    "asks_unchanged": 1.0
+   },
+   "41187": {
+    "johnny_gain": -0.362621,
+    "marie_gain": -0.312228,
+    "asks_unchanged": 1.0
+   },
+   "41189": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41191": {
+    "johnny_gain": 0.194432,
+    "marie_gain": -0.124649,
+    "asks_unchanged": 1.0
+   },
+   "41193": {
+    "johnny_gain": 0.059169,
+    "marie_gain": -0.654805,
+    "asks_unchanged": 1.0
+   },
+   "41195": {
+    "johnny_gain": -0.700806,
+    "marie_gain": -0.991932,
+    "asks_unchanged": 1.0
+   },
+   "41197": {
+    "johnny_gain": -0.692308,
+    "marie_gain": -2.230769,
+    "asks_unchanged": 1.0
+   },
+   "41199": {
+    "johnny_gain": 0.253423,
+    "marie_gain": -0.454489,
+    "asks_unchanged": 1.0
+   },
+   "41201": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41203": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41205": {
+    "johnny_gain": -0.263362,
+    "marie_gain": 0.114017,
+    "asks_unchanged": 1.0
+   },
+   "41207": {
+    "johnny_gain": 1.801086,
+    "marie_gain": 0.773532,
+    "asks_unchanged": 1.0
+   },
+   "41209": {
+    "johnny_gain": -0.110526,
+    "marie_gain": -0.35614,
+    "asks_unchanged": 1.0
+   },
+   "41211": {
+    "johnny_gain": 2.184082,
+    "marie_gain": 0.708497,
+    "asks_unchanged": 1.0
+   },
+   "41213": {
+    "johnny_gain": 2.160486,
+    "marie_gain": 0.484871,
+    "asks_unchanged": 1.0
+   },
+   "41215": {
+    "johnny_gain": -0.367861,
+    "marie_gain": -1.232291,
+    "asks_unchanged": 1.0
+   },
+   "41217": {
+    "johnny_gain": 3.816365,
+    "marie_gain": -2.097369,
+    "asks_unchanged": 1.0
+   },
+   "41219": {
+    "johnny_gain": 0.293107,
+    "marie_gain": -0.173783,
+    "asks_unchanged": 1.0
+   },
+   "41221": {
+    "johnny_gain": -0.045942,
+    "marie_gain": -0.646662,
+    "asks_unchanged": 1.0
+   },
+   "41223": {
+    "johnny_gain": 4.867712,
+    "marie_gain": 3.168124,
+    "asks_unchanged": 1.0
+   },
+   "41225": {
+    "johnny_gain": -0.981848,
+    "marie_gain": 0.046526,
+    "asks_unchanged": 1.0
+   },
+   "41227": {
+    "johnny_gain": 1.336367,
+    "marie_gain": 0.982224,
+    "asks_unchanged": 1.0
+   },
+   "41229": {
+    "johnny_gain": 2.620123,
+    "marie_gain": 0.896963,
+    "asks_unchanged": 1.0
+   },
+   "41231": {
+    "johnny_gain": 0.41096,
+    "marie_gain": 0.417602,
+    "asks_unchanged": 1.0
+   },
+   "41233": {
+    "johnny_gain": 0.756553,
+    "marie_gain": -0.78029,
+    "asks_unchanged": 1.0
+   },
+   "41235": {
+    "johnny_gain": 1.316731,
+    "marie_gain": -0.003824,
+    "asks_unchanged": 1.0
+   },
+   "41237": {
+    "johnny_gain": 1.195311,
+    "marie_gain": -0.054538,
+    "asks_unchanged": 1.0
+   },
+   "41239": {
+    "johnny_gain": 0.769335,
+    "marie_gain": 1.095795,
+    "asks_unchanged": 1.0
+   },
+   "41241": {
+    "johnny_gain": 5.082933,
+    "marie_gain": 3.795743,
+    "asks_unchanged": 1.0
+   },
+   "41243": {
+    "johnny_gain": 1.830626,
+    "marie_gain": 1.149855,
+    "asks_unchanged": 1.0
+   },
+   "41245": {
+    "johnny_gain": -0.085138,
+    "marie_gain": -0.027287,
+    "asks_unchanged": 1.0
+   },
+   "41247": {
+    "johnny_gain": 1.693582,
+    "marie_gain": 1.638735,
+    "asks_unchanged": 1.0
+   },
+   "41249": {
+    "johnny_gain": -0.056853,
+    "marie_gain": -0.707582,
+    "asks_unchanged": 1.0
+   },
+   "41251": {
+    "johnny_gain": -0.892901,
+    "marie_gain": 2.257116,
+    "asks_unchanged": 1.0
+   },
+   "41253": {
+    "johnny_gain": 0.916987,
+    "marie_gain": -2.042666,
+    "asks_unchanged": 1.0
+   },
+   "41255": {
+    "johnny_gain": -1.805763,
+    "marie_gain": -0.021679,
+    "asks_unchanged": 1.0
+   },
+   "41257": {
+    "johnny_gain": -6.671365,
+    "marie_gain": -25.601813,
+    "asks_unchanged": 1.0
+   },
+   "41259": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41261": {
+    "johnny_gain": 0.875556,
+    "marie_gain": -0.07385,
+    "asks_unchanged": 1.0
+   },
+   "41263": {
+    "johnny_gain": 0.638447,
+    "marie_gain": -1.464001,
+    "asks_unchanged": 1.0
+   },
+   "41265": {
+    "johnny_gain": 0.283959,
+    "marie_gain": 0.504757,
+    "asks_unchanged": 1.0
+   },
+   "41267": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41269": {
+    "johnny_gain": 1.036546,
+    "marie_gain": 1.894204,
+    "asks_unchanged": 1.0
+   },
+   "41271": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41273": {
+    "johnny_gain": -1.753608,
+    "marie_gain": 1.202281,
+    "asks_unchanged": 1.0
+   },
+   "41275": {
+    "johnny_gain": -0.006321,
+    "marie_gain": 0.21038,
+    "asks_unchanged": 1.0
+   },
+   "41277": {
+    "johnny_gain": -1.914835,
+    "marie_gain": -2.079517,
+    "asks_unchanged": 1.0
+   },
+   "41279": {
+    "johnny_gain": 0.482809,
+    "marie_gain": -5.142544,
+    "asks_unchanged": 1.0
+   },
+   "41281": {
+    "johnny_gain": -0.00794,
+    "marie_gain": 0.399176,
+    "asks_unchanged": 1.0
+   },
+   "41283": {
+    "johnny_gain": 0.583581,
+    "marie_gain": -1.150943,
+    "asks_unchanged": 1.0
+   },
+   "41285": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41287": {
+    "johnny_gain": -3.957121,
+    "marie_gain": 13.736874,
+    "asks_unchanged": 1.0
+   },
+   "41289": {
+    "johnny_gain": 3.191818,
+    "marie_gain": -0.063528,
+    "asks_unchanged": 1.0
+   },
+   "41291": {
+    "johnny_gain": 0.237843,
+    "marie_gain": -1.114814,
+    "asks_unchanged": 1.0
+   },
+   "41293": {
+    "johnny_gain": -0.440551,
+    "marie_gain": 0.600695,
+    "asks_unchanged": 1.0
+   },
+   "41295": {
+    "johnny_gain": 48.303902,
+    "marie_gain": 19.041675,
+    "asks_unchanged": 1.0
+   },
+   "41297": {
+    "johnny_gain": 1.97434,
+    "marie_gain": -1.557182,
+    "asks_unchanged": 1.0
+   },
+   "41299": {
+    "johnny_gain": 10.293435,
+    "marie_gain": 3.118768,
+    "asks_unchanged": 1.0
+   },
+   "41301": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41303": {
+    "johnny_gain": -1.243527,
+    "marie_gain": -0.16119,
+    "asks_unchanged": 1.0
+   },
+   "41305": {
+    "johnny_gain": -0.941783,
+    "marie_gain": -0.169052,
+    "asks_unchanged": 1.0
+   },
+   "41307": {
+    "johnny_gain": 2.390838,
+    "marie_gain": 0.416898,
+    "asks_unchanged": 1.0
+   },
+   "41309": {
+    "johnny_gain": -0.029357,
+    "marie_gain": -0.034677,
+    "asks_unchanged": 1.0
+   },
+   "41311": {
+    "johnny_gain": 0.812012,
+    "marie_gain": -0.342676,
+    "asks_unchanged": 1.0
+   },
+   "41313": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41315": {
+    "johnny_gain": -2.297456,
+    "marie_gain": -0.697835,
+    "asks_unchanged": 1.0
+   },
+   "41317": {
+    "johnny_gain": 3.191664,
+    "marie_gain": 2.349136,
+    "asks_unchanged": 1.0
+   },
+   "41319": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41321": {
+    "johnny_gain": 0.335095,
+    "marie_gain": -0.013914,
+    "asks_unchanged": 1.0
+   },
+   "41323": {
+    "johnny_gain": 0.583285,
+    "marie_gain": -1.394192,
+    "asks_unchanged": 1.0
+   },
+   "41325": {
+    "johnny_gain": 0.929344,
+    "marie_gain": 1.637032,
+    "asks_unchanged": 1.0
+   },
+   "41327": {
+    "johnny_gain": -0.21,
+    "marie_gain": -0.676667,
+    "asks_unchanged": 1.0
+   },
+   "41329": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41331": {
+    "johnny_gain": 2.726434,
+    "marie_gain": -0.273735,
+    "asks_unchanged": 1.0
+   },
+   "41333": {
+    "johnny_gain": 1.545348,
+    "marie_gain": 0.820345,
+    "asks_unchanged": 1.0
+   },
+   "41335": {
+    "johnny_gain": 2.067014,
+    "marie_gain": 1.508571,
+    "asks_unchanged": 1.0
+   },
+   "41337": {
+    "johnny_gain": 4.467633,
+    "marie_gain": -3.768543,
+    "asks_unchanged": 1.0
+   },
+   "41339": {
+    "johnny_gain": 1.179558,
+    "marie_gain": 1.076674,
+    "asks_unchanged": 1.0
+   },
+   "41341": {
+    "johnny_gain": 2.399939,
+    "marie_gain": -2.92102,
+    "asks_unchanged": 1.0
+   },
+   "41343": {
+    "johnny_gain": -0.269234,
+    "marie_gain": -0.306557,
+    "asks_unchanged": 1.0
+   },
+   "41345": {
+    "johnny_gain": 0.140004,
+    "marie_gain": -0.112249,
+    "asks_unchanged": 1.0
+   },
+   "41347": {
+    "johnny_gain": 1.224636,
+    "marie_gain": -2.170271,
+    "asks_unchanged": 1.0
+   },
+   "41349": {
+    "johnny_gain": -2.25,
+    "marie_gain": -7.25,
+    "asks_unchanged": 1.0
+   },
+   "41351": {
+    "johnny_gain": 2.024868,
+    "marie_gain": -0.456971,
+    "asks_unchanged": 1.0
+   },
+   "41353": {
+    "johnny_gain": 0.609691,
+    "marie_gain": -1.009177,
+    "asks_unchanged": 1.0
+   },
+   "41355": {
+    "johnny_gain": 0.886677,
+    "marie_gain": -3.993724,
+    "asks_unchanged": 1.0
+   },
+   "41357": {
+    "johnny_gain": 0.083511,
+    "marie_gain": 1.921081,
+    "asks_unchanged": 1.0
+   },
+   "41359": {
+    "johnny_gain": 1.746729,
+    "marie_gain": 0.724947,
+    "asks_unchanged": 1.0
+   },
+   "41361": {
+    "johnny_gain": 1.304135,
+    "marie_gain": -1.82972,
+    "asks_unchanged": 1.0
+   },
+   "41363": {
+    "johnny_gain": 1.579266,
+    "marie_gain": 1.446348,
+    "asks_unchanged": 1.0
+   },
+   "41365": {
+    "johnny_gain": -0.331061,
+    "marie_gain": -2.050599,
+    "asks_unchanged": 1.0
+   },
+   "41367": {
+    "johnny_gain": 1.58848,
+    "marie_gain": -0.014808,
+    "asks_unchanged": 1.0
+   },
+   "41369": {
+    "johnny_gain": 0.002124,
+    "marie_gain": -0.349529,
+    "asks_unchanged": 1.0
+   },
+   "41371": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41373": {
+    "johnny_gain": 0.351481,
+    "marie_gain": 1.147716,
+    "asks_unchanged": 1.0
+   },
+   "41375": {
+    "johnny_gain": 1.90116,
+    "marie_gain": -1.337789,
+    "asks_unchanged": 1.0
+   },
+   "41377": {
+    "johnny_gain": 1.813545,
+    "marie_gain": -0.108781,
+    "asks_unchanged": 1.0
+   },
+   "41379": {
+    "johnny_gain": 0.73149,
+    "marie_gain": -0.35766,
+    "asks_unchanged": 1.0
+   },
+   "41381": {
+    "johnny_gain": -0.085589,
+    "marie_gain": -0.394095,
+    "asks_unchanged": 1.0
+   },
+   "41383": {
+    "johnny_gain": 1.253231,
+    "marie_gain": -0.217427,
+    "asks_unchanged": 1.0
+   },
+   "41385": {
+    "johnny_gain": 1.347099,
+    "marie_gain": 2.606782,
+    "asks_unchanged": 1.0
+   },
+   "41387": {
+    "johnny_gain": 0.576775,
+    "marie_gain": 1.945428,
+    "asks_unchanged": 1.0
+   },
+   "41389": {
+    "johnny_gain": 0.944245,
+    "marie_gain": 1.493213,
+    "asks_unchanged": 1.0
+   },
+   "41391": {
+    "johnny_gain": 1.310827,
+    "marie_gain": -0.792833,
+    "asks_unchanged": 1.0
+   },
+   "41393": {
+    "johnny_gain": 0.019742,
+    "marie_gain": 0.068791,
+    "asks_unchanged": 1.0
+   },
+   "41395": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41397": {
+    "johnny_gain": 1.203162,
+    "marie_gain": -2.359047,
+    "asks_unchanged": 1.0
+   },
+   "41399": {
+    "johnny_gain": -0.593824,
+    "marie_gain": -0.198344,
+    "asks_unchanged": 1.0
+   },
+   "41401": {
+    "johnny_gain": -0.601158,
+    "marie_gain": -0.215219,
+    "asks_unchanged": 1.0
+   },
+   "41403": {
+    "johnny_gain": -2.428505,
+    "marie_gain": -2.676429,
+    "asks_unchanged": 1.0
+   },
+   "41405": {
+    "johnny_gain": 0.016227,
+    "marie_gain": -0.486785,
+    "asks_unchanged": 1.0
+   },
+   "41407": {
+    "johnny_gain": 2.043142,
+    "marie_gain": 0.506198,
+    "asks_unchanged": 1.0
+   },
+   "41409": {
+    "johnny_gain": 1.152352,
+    "marie_gain": 3.620808,
+    "asks_unchanged": 1.0
+   },
+   "41411": {
+    "johnny_gain": -0.373375,
+    "marie_gain": 0.779502,
+    "asks_unchanged": 1.0
+   },
+   "41413": {
+    "johnny_gain": 0.000363,
+    "marie_gain": -1.315309,
+    "asks_unchanged": 1.0
+   },
+   "41415": {
+    "johnny_gain": 0.129075,
+    "marie_gain": -0.580198,
+    "asks_unchanged": 1.0
+   },
+   "41417": {
+    "johnny_gain": 0.759043,
+    "marie_gain": 0.136314,
+    "asks_unchanged": 1.0
+   },
+   "41419": {
+    "johnny_gain": 8.081614,
+    "marie_gain": 6.409076,
+    "asks_unchanged": 1.0
+   },
+   "41421": {
+    "johnny_gain": 0.669329,
+    "marie_gain": 0.397504,
+    "asks_unchanged": 1.0
+   },
+   "41423": {
+    "johnny_gain": 0.260387,
+    "marie_gain": 0.415433,
+    "asks_unchanged": 1.0
+   },
+   "41425": {
+    "johnny_gain": 0.050331,
+    "marie_gain": 1.333017,
+    "asks_unchanged": 1.0
+   },
+   "41427": {
+    "johnny_gain": 2.879356,
+    "marie_gain": -5.839106,
+    "asks_unchanged": 1.0
+   },
+   "41429": {
+    "johnny_gain": 1.430317,
+    "marie_gain": 0.996379,
+    "asks_unchanged": 1.0
+   },
+   "41431": {
+    "johnny_gain": -0.643026,
+    "marie_gain": -0.078571,
+    "asks_unchanged": 1.0
+   },
+   "41433": {
+    "johnny_gain": 3.07077,
+    "marie_gain": -0.748201,
+    "asks_unchanged": 1.0
+   },
+   "41435": {
+    "johnny_gain": 2.471372,
+    "marie_gain": 2.156874,
+    "asks_unchanged": 1.0
+   },
+   "41437": {
+    "johnny_gain": 0.306272,
+    "marie_gain": -0.205461,
+    "asks_unchanged": 1.0
+   },
+   "41439": {
+    "johnny_gain": 0.148591,
+    "marie_gain": -0.188726,
+    "asks_unchanged": 1.0
+   },
+   "41441": {
+    "johnny_gain": 2.497917,
+    "marie_gain": -1.055699,
+    "asks_unchanged": 1.0
+   },
+   "41443": {
+    "johnny_gain": 0.150325,
+    "marie_gain": -0.282522,
+    "asks_unchanged": 1.0
+   },
+   "41445": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41447": {
+    "johnny_gain": 0.586129,
+    "marie_gain": -0.93987,
+    "asks_unchanged": 1.0
+   },
+   "41449": {
+    "johnny_gain": 2.503683,
+    "marie_gain": 3.625483,
+    "asks_unchanged": 1.0
+   },
+   "41451": {
+    "johnny_gain": -0.044949,
+    "marie_gain": 0.403002,
+    "asks_unchanged": 1.0
+   },
+   "41453": {
+    "johnny_gain": -0.743063,
+    "marie_gain": 0.061703,
+    "asks_unchanged": 1.0
+   },
+   "41455": {
+    "johnny_gain": 7.068914,
+    "marie_gain": 11.342826,
+    "asks_unchanged": 1.0
+   },
+   "41457": {
+    "johnny_gain": 1.038899,
+    "marie_gain": 0.802516,
+    "asks_unchanged": 1.0
+   },
+   "41459": {
+    "johnny_gain": 0.35927,
+    "marie_gain": -0.360916,
+    "asks_unchanged": 1.0
+   },
+   "41461": {
+    "johnny_gain": -0.08255,
+    "marie_gain": -0.777987,
+    "asks_unchanged": 1.0
+   },
+   "41463": {
+    "johnny_gain": -0.108621,
+    "marie_gain": -0.35,
+    "asks_unchanged": 1.0
+   },
+   "41465": {
+    "johnny_gain": 2.162866,
+    "marie_gain": -0.499671,
+    "asks_unchanged": 1.0
+   },
+   "41467": {
+    "johnny_gain": 1.618721,
+    "marie_gain": -3.155554,
+    "asks_unchanged": 1.0
+   },
+   "41469": {
+    "johnny_gain": 29.7567,
+    "marie_gain": 41.2754,
+    "asks_unchanged": 1.0
+   },
+   "41471": {
+    "johnny_gain": 1.220037,
+    "marie_gain": -0.739166,
+    "asks_unchanged": 1.0
+   },
+   "41473": {
+    "johnny_gain": 0.914449,
+    "marie_gain": -0.558221,
+    "asks_unchanged": 1.0
+   },
+   "41475": {
+    "johnny_gain": -0.18014,
+    "marie_gain": 0.675051,
+    "asks_unchanged": 1.0
+   },
+   "41477": {
+    "johnny_gain": -0.844192,
+    "marie_gain": -0.4075,
+    "asks_unchanged": 1.0
+   },
+   "41479": {
+    "johnny_gain": 2.222863,
+    "marie_gain": -0.090476,
+    "asks_unchanged": 1.0
+   },
+   "41481": {
+    "johnny_gain": 3.684405,
+    "marie_gain": 2.585485,
+    "asks_unchanged": 1.0
+   },
+   "41483": {
+    "johnny_gain": 0.015593,
+    "marie_gain": -0.698329,
+    "asks_unchanged": 1.0
+   },
+   "41485": {
+    "johnny_gain": 0.645728,
+    "marie_gain": 0.026726,
+    "asks_unchanged": 1.0
+   },
+   "41487": {
+    "johnny_gain": 0.159701,
+    "marie_gain": 1.098994,
+    "asks_unchanged": 1.0
+   },
+   "41489": {
+    "johnny_gain": 0.596793,
+    "marie_gain": 0.410079,
+    "asks_unchanged": 1.0
+   },
+   "41491": {
+    "johnny_gain": 0.587037,
+    "marie_gain": 2.115592,
+    "asks_unchanged": 1.0
+   },
+   "41493": {
+    "johnny_gain": 0.113806,
+    "marie_gain": -0.54221,
+    "asks_unchanged": 1.0
+   },
+   "41495": {
+    "johnny_gain": 0.238785,
+    "marie_gain": 0.571518,
+    "asks_unchanged": 1.0
+   },
+   "41497": {
+    "johnny_gain": -0.404471,
+    "marie_gain": 1.190496,
+    "asks_unchanged": 1.0
+   },
+   "41499": {
+    "johnny_gain": 0.285753,
+    "marie_gain": 0.523496,
+    "asks_unchanged": 1.0
+   },
+   "41501": {
+    "johnny_gain": -0.931786,
+    "marie_gain": -2.857775,
+    "asks_unchanged": 1.0
+   },
+   "41503": {
+    "johnny_gain": -0.196749,
+    "marie_gain": -0.299858,
+    "asks_unchanged": 1.0
+   },
+   "41505": {
+    "johnny_gain": 0.074159,
+    "marie_gain": 0.469843,
+    "asks_unchanged": 1.0
+   },
+   "41507": {
+    "johnny_gain": -0.608183,
+    "marie_gain": -1.418644,
+    "asks_unchanged": 1.0
+   },
+   "41509": {
+    "johnny_gain": 0.937522,
+    "marie_gain": -8.026356,
+    "asks_unchanged": 1.0
+   },
+   "41511": {
+    "johnny_gain": 0.076158,
+    "marie_gain": -1.294431,
+    "asks_unchanged": 1.0
+   },
+   "41513": {
+    "johnny_gain": 3.333974,
+    "marie_gain": -4.204131,
+    "asks_unchanged": 1.0
+   },
+   "41515": {
+    "johnny_gain": 0.142243,
+    "marie_gain": 0.173419,
+    "asks_unchanged": 1.0
+   },
+   "41517": {
+    "johnny_gain": 0.172434,
+    "marie_gain": -0.259126,
+    "asks_unchanged": 1.0
+   },
+   "41519": {
+    "johnny_gain": 5.12241,
+    "marie_gain": -1.766691,
+    "asks_unchanged": 1.0
+   },
+   "41521": {
+    "johnny_gain": 1.244635,
+    "marie_gain": -7.157187,
+    "asks_unchanged": 1.0
+   },
+   "41523": {
+    "johnny_gain": 1.788046,
+    "marie_gain": -2.134597,
+    "asks_unchanged": 1.0
+   },
+   "41525": {
+    "johnny_gain": 2.306686,
+    "marie_gain": -11.318545,
+    "asks_unchanged": 1.0
+   },
+   "41527": {
+    "johnny_gain": 0.180227,
+    "marie_gain": 0.444852,
+    "asks_unchanged": 1.0
+   },
+   "41529": {
+    "johnny_gain": 1.519109,
+    "marie_gain": -0.879247,
+    "asks_unchanged": 1.0
+   },
+   "41531": {
+    "johnny_gain": -0.056778,
+    "marie_gain": 0.237493,
+    "asks_unchanged": 1.0
+   },
+   "41533": {
+    "johnny_gain": 0.804893,
+    "marie_gain": 0.575541,
+    "asks_unchanged": 1.0
+   },
+   "41535": {
+    "johnny_gain": 0.430087,
+    "marie_gain": 0.971327,
+    "asks_unchanged": 1.0
+   },
+   "41537": {
+    "johnny_gain": 1.173851,
+    "marie_gain": -0.001281,
+    "asks_unchanged": 1.0
+   },
+   "41539": {
+    "johnny_gain": -0.035649,
+    "marie_gain": -0.418103,
+    "asks_unchanged": 1.0
+   },
+   "41541": {
+    "johnny_gain": 2.989427,
+    "marie_gain": 0.538715,
+    "asks_unchanged": 1.0
+   },
+   "41543": {
+    "johnny_gain": 0.269575,
+    "marie_gain": -0.013388,
+    "asks_unchanged": 1.0
+   },
+   "41545": {
+    "johnny_gain": 1.358026,
+    "marie_gain": -4.011452,
+    "asks_unchanged": 1.0
+   },
+   "41547": {
+    "johnny_gain": -0.238049,
+    "marie_gain": 1.2926,
+    "asks_unchanged": 1.0
+   },
+   "41549": {
+    "johnny_gain": 4.046578,
+    "marie_gain": 0.141032,
+    "asks_unchanged": 1.0
+   },
+   "41551": {
+    "johnny_gain": 1.3744,
+    "marie_gain": -1.028468,
+    "asks_unchanged": 1.0
+   },
+   "41553": {
+    "johnny_gain": -0.413531,
+    "marie_gain": -32.724319,
+    "asks_unchanged": 1.0
+   },
+   "41555": {
+    "johnny_gain": 0.383649,
+    "marie_gain": -0.069687,
+    "asks_unchanged": 1.0
+   },
+   "41557": {
+    "johnny_gain": -0.42062,
+    "marie_gain": 0.189214,
+    "asks_unchanged": 1.0
+   },
+   "41559": {
+    "johnny_gain": -0.314524,
+    "marie_gain": 0.79187,
+    "asks_unchanged": 1.0
+   },
+   "41561": {
+    "johnny_gain": 1.593101,
+    "marie_gain": 0.498474,
+    "asks_unchanged": 1.0
+   },
+   "41563": {
+    "johnny_gain": 4.373332,
+    "marie_gain": -1.500496,
+    "asks_unchanged": 1.0
+   },
+   "41565": {
+    "johnny_gain": 0.575548,
+    "marie_gain": 0.330847,
+    "asks_unchanged": 1.0
+   },
+   "41567": {
+    "johnny_gain": 2.482321,
+    "marie_gain": 0.378627,
+    "asks_unchanged": 1.0
+   },
+   "41569": {
+    "johnny_gain": 0.836214,
+    "marie_gain": 1.165884,
+    "asks_unchanged": 1.0
+   },
+   "41571": {
+    "johnny_gain": 1.027197,
+    "marie_gain": 4.392074,
+    "asks_unchanged": 1.0
+   },
+   "41573": {
+    "johnny_gain": 0.728074,
+    "marie_gain": 1.491904,
+    "asks_unchanged": 1.0
+   },
+   "41575": {
+    "johnny_gain": 2.2647,
+    "marie_gain": 2.3836,
+    "asks_unchanged": 1.0
+   },
+   "41577": {
+    "johnny_gain": 0.182314,
+    "marie_gain": -0.762677,
+    "asks_unchanged": 1.0
+   },
+   "41579": {
+    "johnny_gain": -0.463964,
+    "marie_gain": -0.322296,
+    "asks_unchanged": 1.0
+   },
+   "41581": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 1.0
+   },
+   "41583": {
+    "johnny_gain": 0.221295,
+    "marie_gain": -0.114793,
+    "asks_unchanged": 1.0
+   },
+   "41585": {
+    "johnny_gain": 2.720905,
+    "marie_gain": 1.441104,
+    "asks_unchanged": 1.0
+   },
+   "41587": {
+    "johnny_gain": 0.449335,
+    "marie_gain": -1.153656,
+    "asks_unchanged": 1.0
+   },
+   "41589": {
+    "johnny_gain": 0.507214,
+    "marie_gain": 0.234575,
+    "asks_unchanged": 1.0
+   },
+   "41591": {
+    "johnny_gain": 0.449732,
+    "marie_gain": -0.613775,
+    "asks_unchanged": 1.0
+   },
+   "41593": {
+    "johnny_gain": 1.506144,
+    "marie_gain": 0.733587,
+    "asks_unchanged": 1.0
+   },
+   "41595": {
+    "johnny_gain": 0.322103,
+    "marie_gain": -0.955951,
+    "asks_unchanged": 1.0
+   },
+   "41597": {
+    "johnny_gain": 1.999736,
+    "marie_gain": -0.800965,
+    "asks_unchanged": 1.0
+   },
+   "41599": {
+    "johnny_gain": 2.552077,
+    "marie_gain": -7.726989,
+    "asks_unchanged": 1.0
+   }
+  },
+  "care_full": {
+   "41001": {
+    "johnny_gain": 1.469693,
+    "marie_gain": -0.565165,
+    "asks_unchanged": 0.0
+   },
+   "41003": {
+    "johnny_gain": 0.109374,
+    "marie_gain": -0.057495,
+    "asks_unchanged": 0.0
+   },
+   "41005": {
+    "johnny_gain": 1.048986,
+    "marie_gain": -0.124065,
+    "asks_unchanged": 0.0
+   },
+   "41007": {
+    "johnny_gain": 0.301378,
+    "marie_gain": 0.265421,
+    "asks_unchanged": 0.0
+   },
+   "41009": {
+    "johnny_gain": 0.607172,
+    "marie_gain": 0.646851,
+    "asks_unchanged": 0.0
+   },
+   "41011": {
+    "johnny_gain": -2.947901,
+    "marie_gain": 1.262881,
+    "asks_unchanged": 0.0
+   },
+   "41013": {
+    "johnny_gain": -0.073664,
+    "marie_gain": 0.164713,
+    "asks_unchanged": 0.0
+   },
+   "41015": {
+    "johnny_gain": 0.638497,
+    "marie_gain": 0.335645,
+    "asks_unchanged": 0.0
+   },
+   "41017": {
+    "johnny_gain": 0.419073,
+    "marie_gain": 0.302065,
+    "asks_unchanged": 0.0
+   },
+   "41019": {
+    "johnny_gain": 1.038961,
+    "marie_gain": -2.156055,
+    "asks_unchanged": 0.0
+   },
+   "41021": {
+    "johnny_gain": 0.006926,
+    "marie_gain": -0.101098,
+    "asks_unchanged": 0.0
+   },
+   "41023": {
+    "johnny_gain": -5.173827,
+    "marie_gain": -9.514804,
+    "asks_unchanged": 0.0
+   },
+   "41025": {
+    "johnny_gain": 0.593464,
+    "marie_gain": 0.190023,
+    "asks_unchanged": 0.0
+   },
+   "41027": {
+    "johnny_gain": -0.419314,
+    "marie_gain": 1.63018,
+    "asks_unchanged": 0.0
+   },
+   "41029": {
+    "johnny_gain": 0.595112,
+    "marie_gain": 0.462392,
+    "asks_unchanged": 0.0
+   },
+   "41031": {
+    "johnny_gain": 2.788495,
+    "marie_gain": -2.769336,
+    "asks_unchanged": 0.0
+   },
+   "41033": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41035": {
+    "johnny_gain": -0.039706,
+    "marie_gain": -0.127941,
+    "asks_unchanged": 0.0
+   },
+   "41037": {
+    "johnny_gain": -0.224946,
+    "marie_gain": 0.457766,
+    "asks_unchanged": 0.0
+   },
+   "41039": {
+    "johnny_gain": 0.11512,
+    "marie_gain": 0.533402,
+    "asks_unchanged": 0.0
+   },
+   "41041": {
+    "johnny_gain": 0.78188,
+    "marie_gain": -0.364103,
+    "asks_unchanged": 0.0
+   },
+   "41043": {
+    "johnny_gain": 2.242731,
+    "marie_gain": -1.570716,
+    "asks_unchanged": 0.0
+   },
+   "41045": {
+    "johnny_gain": -0.513803,
+    "marie_gain": 0.646246,
+    "asks_unchanged": 0.0
+   },
+   "41047": {
+    "johnny_gain": 0.166083,
+    "marie_gain": 0.28029,
+    "asks_unchanged": 0.0
+   },
+   "41049": {
+    "johnny_gain": -2.191394,
+    "marie_gain": 7.70931,
+    "asks_unchanged": 0.0
+   },
+   "41051": {
+    "johnny_gain": 0.976398,
+    "marie_gain": 0.952255,
+    "asks_unchanged": 0.0
+   },
+   "41053": {
+    "johnny_gain": 1.630543,
+    "marie_gain": 0.230452,
+    "asks_unchanged": 0.0
+   },
+   "41055": {
+    "johnny_gain": 0.086549,
+    "marie_gain": 0.691261,
+    "asks_unchanged": 0.0
+   },
+   "41057": {
+    "johnny_gain": 0.040712,
+    "marie_gain": 0.208253,
+    "asks_unchanged": 0.0
+   },
+   "41059": {
+    "johnny_gain": 0.81212,
+    "marie_gain": 0.338909,
+    "asks_unchanged": 0.0
+   },
+   "41061": {
+    "johnny_gain": 0.284477,
+    "marie_gain": 0.142926,
+    "asks_unchanged": 0.0
+   },
+   "41063": {
+    "johnny_gain": 0.352403,
+    "marie_gain": 0.205827,
+    "asks_unchanged": 0.0
+   },
+   "41065": {
+    "johnny_gain": 0.608049,
+    "marie_gain": 0.627163,
+    "asks_unchanged": 0.0
+   },
+   "41067": {
+    "johnny_gain": 1.292764,
+    "marie_gain": 1.790042,
+    "asks_unchanged": 0.0
+   },
+   "41069": {
+    "johnny_gain": 0.349096,
+    "marie_gain": 1.557691,
+    "asks_unchanged": 0.0
+   },
+   "41071": {
+    "johnny_gain": 2.3409,
+    "marie_gain": 0.1737,
+    "asks_unchanged": 0.0
+   },
+   "41073": {
+    "johnny_gain": 1.329638,
+    "marie_gain": 1.264785,
+    "asks_unchanged": 0.0
+   },
+   "41075": {
+    "johnny_gain": 0.243056,
+    "marie_gain": 0.477225,
+    "asks_unchanged": 0.0
+   },
+   "41077": {
+    "johnny_gain": 0.496593,
+    "marie_gain": 1.513851,
+    "asks_unchanged": 0.0
+   },
+   "41079": {
+    "johnny_gain": 0.462762,
+    "marie_gain": 0.718395,
+    "asks_unchanged": 0.0
+   },
+   "41081": {
+    "johnny_gain": 0.680461,
+    "marie_gain": -0.581713,
+    "asks_unchanged": 0.0
+   },
+   "41083": {
+    "johnny_gain": 0.488815,
+    "marie_gain": 1.232281,
+    "asks_unchanged": 0.0
+   },
+   "41085": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41087": {
+    "johnny_gain": 0.370391,
+    "marie_gain": 0.16286,
+    "asks_unchanged": 0.0
+   },
+   "41089": {
+    "johnny_gain": 0.857942,
+    "marie_gain": 0.394635,
+    "asks_unchanged": 0.0
+   },
+   "41091": {
+    "johnny_gain": 1.357601,
+    "marie_gain": 0.660217,
+    "asks_unchanged": 0.0
+   },
+   "41093": {
+    "johnny_gain": 1.278355,
+    "marie_gain": 0.205138,
+    "asks_unchanged": 0.0
+   },
+   "41095": {
+    "johnny_gain": 0.181339,
+    "marie_gain": -0.116877,
+    "asks_unchanged": 0.0
+   },
+   "41097": {
+    "johnny_gain": 1.734011,
+    "marie_gain": 3.185133,
+    "asks_unchanged": 0.0
+   },
+   "41099": {
+    "johnny_gain": 0.823261,
+    "marie_gain": 0.304103,
+    "asks_unchanged": 0.0
+   },
+   "41101": {
+    "johnny_gain": 2.008679,
+    "marie_gain": 0.057464,
+    "asks_unchanged": 0.0
+   },
+   "41103": {
+    "johnny_gain": 0.769189,
+    "marie_gain": 0.066368,
+    "asks_unchanged": 0.0
+   },
+   "41105": {
+    "johnny_gain": 0.246514,
+    "marie_gain": 0.976639,
+    "asks_unchanged": 0.0
+   },
+   "41107": {
+    "johnny_gain": 1.854977,
+    "marie_gain": 1.513884,
+    "asks_unchanged": 0.0
+   },
+   "41109": {
+    "johnny_gain": 0.382293,
+    "marie_gain": -0.10093,
+    "asks_unchanged": 0.0
+   },
+   "41111": {
+    "johnny_gain": 0.046937,
+    "marie_gain": 0.535161,
+    "asks_unchanged": 0.0
+   },
+   "41113": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41115": {
+    "johnny_gain": 0.154243,
+    "marie_gain": 0.332871,
+    "asks_unchanged": 0.0
+   },
+   "41117": {
+    "johnny_gain": 0.412984,
+    "marie_gain": 0.444674,
+    "asks_unchanged": 0.0
+   },
+   "41119": {
+    "johnny_gain": 0.485262,
+    "marie_gain": 1.790321,
+    "asks_unchanged": 0.0
+   },
+   "41121": {
+    "johnny_gain": 0.449602,
+    "marie_gain": 0.246152,
+    "asks_unchanged": 0.0
+   },
+   "41123": {
+    "johnny_gain": -0.182094,
+    "marie_gain": 0.447875,
+    "asks_unchanged": 0.0
+   },
+   "41125": {
+    "johnny_gain": 0.317321,
+    "marie_gain": -0.460108,
+    "asks_unchanged": 0.0
+   },
+   "41127": {
+    "johnny_gain": 2.754146,
+    "marie_gain": 2.081862,
+    "asks_unchanged": 0.0
+   },
+   "41129": {
+    "johnny_gain": 0.168563,
+    "marie_gain": 1.782486,
+    "asks_unchanged": 0.0
+   },
+   "41131": {
+    "johnny_gain": 0.450423,
+    "marie_gain": 1.195668,
+    "asks_unchanged": 0.0
+   },
+   "41133": {
+    "johnny_gain": -0.034615,
+    "marie_gain": -0.111538,
+    "asks_unchanged": 0.0
+   },
+   "41135": {
+    "johnny_gain": 0.196628,
+    "marie_gain": 0.561157,
+    "asks_unchanged": 0.0
+   },
+   "41137": {
+    "johnny_gain": 0.467473,
+    "marie_gain": 0.281269,
+    "asks_unchanged": 0.0
+   },
+   "41139": {
+    "johnny_gain": 2.830559,
+    "marie_gain": 0.833383,
+    "asks_unchanged": 0.0
+   },
+   "41141": {
+    "johnny_gain": 0.370579,
+    "marie_gain": 0.203222,
+    "asks_unchanged": 0.0
+   },
+   "41143": {
+    "johnny_gain": -0.117391,
+    "marie_gain": -0.378261,
+    "asks_unchanged": 0.0
+   },
+   "41145": {
+    "johnny_gain": 0.422579,
+    "marie_gain": 0.566046,
+    "asks_unchanged": 0.0
+   },
+   "41147": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41149": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41151": {
+    "johnny_gain": 0.343682,
+    "marie_gain": 0.643163,
+    "asks_unchanged": 0.0
+   },
+   "41153": {
+    "johnny_gain": 0.94357,
+    "marie_gain": 2.915676,
+    "asks_unchanged": 0.0
+   },
+   "41155": {
+    "johnny_gain": 4.871597,
+    "marie_gain": 6.424768,
+    "asks_unchanged": 0.0
+   },
+   "41157": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41159": {
+    "johnny_gain": -0.064817,
+    "marie_gain": -0.014939,
+    "asks_unchanged": 0.0
+   },
+   "41161": {
+    "johnny_gain": 10.139538,
+    "marie_gain": 3.255417,
+    "asks_unchanged": 0.0
+   },
+   "41163": {
+    "johnny_gain": 2.101538,
+    "marie_gain": 4.73704,
+    "asks_unchanged": 0.0
+   },
+   "41165": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41167": {
+    "johnny_gain": 0.362693,
+    "marie_gain": -0.384427,
+    "asks_unchanged": 0.0
+   },
+   "41169": {
+    "johnny_gain": 0.372563,
+    "marie_gain": 0.169166,
+    "asks_unchanged": 0.0
+   },
+   "41171": {
+    "johnny_gain": 1.351567,
+    "marie_gain": -1.078052,
+    "asks_unchanged": 0.0
+   },
+   "41173": {
+    "johnny_gain": -0.26077,
+    "marie_gain": 0.188572,
+    "asks_unchanged": 0.0
+   },
+   "41175": {
+    "johnny_gain": 0.980361,
+    "marie_gain": 1.329415,
+    "asks_unchanged": 0.0
+   },
+   "41177": {
+    "johnny_gain": -0.0375,
+    "marie_gain": -0.120833,
+    "asks_unchanged": 0.0
+   },
+   "41179": {
+    "johnny_gain": 0.432757,
+    "marie_gain": 0.085886,
+    "asks_unchanged": 0.0
+   },
+   "41181": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41183": {
+    "johnny_gain": 0.0838,
+    "marie_gain": 0.090815,
+    "asks_unchanged": 0.0
+   },
+   "41185": {
+    "johnny_gain": 0.634126,
+    "marie_gain": 0.278403,
+    "asks_unchanged": 0.0
+   },
+   "41187": {
+    "johnny_gain": -0.170474,
+    "marie_gain": -0.381328,
+    "asks_unchanged": 0.0
+   },
+   "41189": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41191": {
+    "johnny_gain": 0.058329,
+    "marie_gain": -0.037395,
+    "asks_unchanged": 0.0
+   },
+   "41193": {
+    "johnny_gain": 0.190419,
+    "marie_gain": -0.231889,
+    "asks_unchanged": 0.0
+   },
+   "41195": {
+    "johnny_gain": -0.167215,
+    "marie_gain": -0.334465,
+    "asks_unchanged": 0.0
+   },
+   "41197": {
+    "johnny_gain": -0.207692,
+    "marie_gain": -0.669231,
+    "asks_unchanged": 0.0
+   },
+   "41199": {
+    "johnny_gain": 0.425332,
+    "marie_gain": 0.028952,
+    "asks_unchanged": 0.0
+   },
+   "41201": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41203": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41205": {
+    "johnny_gain": 0.400521,
+    "marie_gain": 0.783044,
+    "asks_unchanged": 0.0
+   },
+   "41207": {
+    "johnny_gain": 0.336219,
+    "marie_gain": 0.352105,
+    "asks_unchanged": 0.0
+   },
+   "41209": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41211": {
+    "johnny_gain": 0.841615,
+    "marie_gain": 0.277358,
+    "asks_unchanged": 0.0
+   },
+   "41213": {
+    "johnny_gain": 1.663706,
+    "marie_gain": 1.143354,
+    "asks_unchanged": 0.0
+   },
+   "41215": {
+    "johnny_gain": 0.195829,
+    "marie_gain": 0.064663,
+    "asks_unchanged": 0.0
+   },
+   "41217": {
+    "johnny_gain": 1.846155,
+    "marie_gain": -0.018188,
+    "asks_unchanged": 0.0
+   },
+   "41219": {
+    "johnny_gain": 0.473107,
+    "marie_gain": 0.406217,
+    "asks_unchanged": 0.0
+   },
+   "41221": {
+    "johnny_gain": 0.222143,
+    "marie_gain": 0.217168,
+    "asks_unchanged": 0.0
+   },
+   "41223": {
+    "johnny_gain": 2.97356,
+    "marie_gain": 4.351315,
+    "asks_unchanged": 0.0
+   },
+   "41225": {
+    "johnny_gain": -0.760796,
+    "marie_gain": 0.758806,
+    "asks_unchanged": 0.0
+   },
+   "41227": {
+    "johnny_gain": 0.896884,
+    "marie_gain": 1.261458,
+    "asks_unchanged": 0.0
+   },
+   "41229": {
+    "johnny_gain": 1.010572,
+    "marie_gain": 0.87461,
+    "asks_unchanged": 0.0
+   },
+   "41231": {
+    "johnny_gain": 0.358824,
+    "marie_gain": 0.339984,
+    "asks_unchanged": 0.0
+   },
+   "41233": {
+    "johnny_gain": 0.940048,
+    "marie_gain": -0.189028,
+    "asks_unchanged": 0.0
+   },
+   "41235": {
+    "johnny_gain": 0.480246,
+    "marie_gain": -0.015656,
+    "asks_unchanged": 0.0
+   },
+   "41237": {
+    "johnny_gain": 0.950942,
+    "marie_gain": 0.825665,
+    "asks_unchanged": 0.0
+   },
+   "41239": {
+    "johnny_gain": 0.440598,
+    "marie_gain": 0.652635,
+    "asks_unchanged": 0.0
+   },
+   "41241": {
+    "johnny_gain": 2.424626,
+    "marie_gain": 1.966106,
+    "asks_unchanged": 0.0
+   },
+   "41243": {
+    "johnny_gain": 0.873607,
+    "marie_gain": 0.550686,
+    "asks_unchanged": 0.0
+   },
+   "41245": {
+    "johnny_gain": 0.094862,
+    "marie_gain": 0.552713,
+    "asks_unchanged": 0.0
+   },
+   "41247": {
+    "johnny_gain": 0.832346,
+    "marie_gain": 0.959879,
+    "asks_unchanged": 0.0
+   },
+   "41249": {
+    "johnny_gain": 0.2193,
+    "marie_gain": 0.44478,
+    "asks_unchanged": 0.0
+   },
+   "41251": {
+    "johnny_gain": -0.096052,
+    "marie_gain": 1.775464,
+    "asks_unchanged": 0.0
+   },
+   "41253": {
+    "johnny_gain": 0.002934,
+    "marie_gain": 0.403788,
+    "asks_unchanged": 0.0
+   },
+   "41255": {
+    "johnny_gain": -1.355763,
+    "marie_gain": 1.428321,
+    "asks_unchanged": 0.0
+   },
+   "41257": {
+    "johnny_gain": -3.797404,
+    "marie_gain": -11.126534,
+    "asks_unchanged": 0.0
+   },
+   "41259": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41261": {
+    "johnny_gain": 0.428416,
+    "marie_gain": 0.022312,
+    "asks_unchanged": 0.0
+   },
+   "41263": {
+    "johnny_gain": 0.845004,
+    "marie_gain": -0.798427,
+    "asks_unchanged": 0.0
+   },
+   "41265": {
+    "johnny_gain": 0.139618,
+    "marie_gain": 0.220493,
+    "asks_unchanged": 0.0
+   },
+   "41267": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41269": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41271": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41273": {
+    "johnny_gain": -0.526082,
+    "marie_gain": 0.360684,
+    "asks_unchanged": 0.0
+   },
+   "41275": {
+    "johnny_gain": 0.114833,
+    "marie_gain": 0.729387,
+    "asks_unchanged": 0.0
+   },
+   "41277": {
+    "johnny_gain": 1.858496,
+    "marie_gain": -1.1951,
+    "asks_unchanged": 0.0
+   },
+   "41279": {
+    "johnny_gain": 1.502756,
+    "marie_gain": -1.900155,
+    "asks_unchanged": 0.0
+   },
+   "41281": {
+    "johnny_gain": -0.152362,
+    "marie_gain": 0.52712,
+    "asks_unchanged": 0.0
+   },
+   "41283": {
+    "johnny_gain": 1.084366,
+    "marie_gain": 0.650324,
+    "asks_unchanged": 0.0
+   },
+   "41285": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41287": {
+    "johnny_gain": -1.174908,
+    "marie_gain": 13.181127,
+    "asks_unchanged": 0.0
+   },
+   "41289": {
+    "johnny_gain": 0.846442,
+    "marie_gain": 0.068868,
+    "asks_unchanged": 0.0
+   },
+   "41291": {
+    "johnny_gain": 0.578384,
+    "marie_gain": -0.017516,
+    "asks_unchanged": 0.0
+   },
+   "41293": {
+    "johnny_gain": -0.132165,
+    "marie_gain": 0.180208,
+    "asks_unchanged": 0.0
+   },
+   "41295": {
+    "johnny_gain": 23.747955,
+    "marie_gain": 12.569363,
+    "asks_unchanged": 0.0
+   },
+   "41297": {
+    "johnny_gain": 0.493691,
+    "marie_gain": -0.28689,
+    "asks_unchanged": 0.0
+   },
+   "41299": {
+    "johnny_gain": 5.033837,
+    "marie_gain": 2.520773,
+    "asks_unchanged": 0.0
+   },
+   "41301": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41303": {
+    "johnny_gain": -0.531273,
+    "marie_gain": 0.068353,
+    "asks_unchanged": 0.0
+   },
+   "41305": {
+    "johnny_gain": 0.164069,
+    "marie_gain": -0.073098,
+    "asks_unchanged": 0.0
+   },
+   "41307": {
+    "johnny_gain": 0.717251,
+    "marie_gain": 0.12507,
+    "asks_unchanged": 0.0
+   },
+   "41309": {
+    "johnny_gain": 0.053537,
+    "marie_gain": 0.232428,
+    "asks_unchanged": 0.0
+   },
+   "41311": {
+    "johnny_gain": 0.243603,
+    "marie_gain": -0.102803,
+    "asks_unchanged": 0.0
+   },
+   "41313": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41315": {
+    "johnny_gain": -0.820016,
+    "marie_gain": 0.940568,
+    "asks_unchanged": 0.0
+   },
+   "41317": {
+    "johnny_gain": 1.343728,
+    "marie_gain": 1.197324,
+    "asks_unchanged": 0.0
+   },
+   "41319": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41321": {
+    "johnny_gain": 0.577308,
+    "marie_gain": 1.231424,
+    "asks_unchanged": 0.0
+   },
+   "41323": {
+    "johnny_gain": 0.890602,
+    "marie_gain": -0.403948,
+    "asks_unchanged": 0.0
+   },
+   "41325": {
+    "johnny_gain": 0.376463,
+    "marie_gain": 0.972766,
+    "asks_unchanged": 0.0
+   },
+   "41327": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41329": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41331": {
+    "johnny_gain": 0.965159,
+    "marie_gain": -0.09091,
+    "asks_unchanged": 0.0
+   },
+   "41333": {
+    "johnny_gain": 0.603081,
+    "marie_gain": 0.577957,
+    "asks_unchanged": 0.0
+   },
+   "41335": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41337": {
+    "johnny_gain": 7.617633,
+    "marie_gain": 6.381457,
+    "asks_unchanged": 0.0
+   },
+   "41339": {
+    "johnny_gain": 0.353867,
+    "marie_gain": 0.323002,
+    "asks_unchanged": 0.0
+   },
+   "41341": {
+    "johnny_gain": 1.253049,
+    "marie_gain": -0.957628,
+    "asks_unchanged": 0.0
+   },
+   "41343": {
+    "johnny_gain": -0.001149,
+    "marie_gain": 0.557273,
+    "asks_unchanged": 0.0
+   },
+   "41345": {
+    "johnny_gain": 0.231308,
+    "marie_gain": 0.181954,
+    "asks_unchanged": 0.0
+   },
+   "41347": {
+    "johnny_gain": 1.924636,
+    "marie_gain": 0.085284,
+    "asks_unchanged": 0.0
+   },
+   "41349": {
+    "johnny_gain": -0.675,
+    "marie_gain": -2.175,
+    "asks_unchanged": 0.0
+   },
+   "41351": {
+    "johnny_gain": 2.532522,
+    "marie_gain": -0.510291,
+    "asks_unchanged": 0.0
+   },
+   "41353": {
+    "johnny_gain": 0.834691,
+    "marie_gain": -0.284177,
+    "asks_unchanged": 0.0
+   },
+   "41355": {
+    "johnny_gain": 0.404624,
+    "marie_gain": -1.249538,
+    "asks_unchanged": 0.0
+   },
+   "41357": {
+    "johnny_gain": 0.095053,
+    "marie_gain": 0.80188,
+    "asks_unchanged": 0.0
+   },
+   "41359": {
+    "johnny_gain": 0.349293,
+    "marie_gain": 0.158189,
+    "asks_unchanged": 0.0
+   },
+   "41361": {
+    "johnny_gain": 0.941617,
+    "marie_gain": -0.461419,
+    "asks_unchanged": 0.0
+   },
+   "41363": {
+    "johnny_gain": 0.47378,
+    "marie_gain": 0.433904,
+    "asks_unchanged": 0.0
+   },
+   "41365": {
+    "johnny_gain": 0.268939,
+    "marie_gain": -0.117266,
+    "asks_unchanged": 0.0
+   },
+   "41367": {
+    "johnny_gain": 0.889533,
+    "marie_gain": 0.202924,
+    "asks_unchanged": 0.0
+   },
+   "41369": {
+    "johnny_gain": 0.30254,
+    "marie_gain": 0.24028,
+    "asks_unchanged": 0.0
+   },
+   "41371": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41373": {
+    "johnny_gain": 0.214845,
+    "marie_gain": 1.009958,
+    "asks_unchanged": 0.0
+   },
+   "41375": {
+    "johnny_gain": 0.79867,
+    "marie_gain": -0.39491,
+    "asks_unchanged": 0.0
+   },
+   "41377": {
+    "johnny_gain": 0.940017,
+    "marie_gain": 0.29224,
+    "asks_unchanged": 0.0
+   },
+   "41379": {
+    "johnny_gain": 0.865533,
+    "marie_gain": 0.074255,
+    "asks_unchanged": 0.0
+   },
+   "41381": {
+    "johnny_gain": 1.726895,
+    "marie_gain": 0.011007,
+    "asks_unchanged": 0.0
+   },
+   "41383": {
+    "johnny_gain": 0.759562,
+    "marie_gain": -0.053362,
+    "asks_unchanged": 0.0
+   },
+   "41385": {
+    "johnny_gain": 0.794916,
+    "marie_gain": 1.76383,
+    "asks_unchanged": 0.0
+   },
+   "41387": {
+    "johnny_gain": 0.239451,
+    "marie_gain": 0.723294,
+    "asks_unchanged": 0.0
+   },
+   "41389": {
+    "johnny_gain": 0.307819,
+    "marie_gain": 0.527055,
+    "asks_unchanged": 0.0
+   },
+   "41391": {
+    "johnny_gain": 1.450827,
+    "marie_gain": -0.341722,
+    "asks_unchanged": 0.0
+   },
+   "41393": {
+    "johnny_gain": 0.13861,
+    "marie_gain": 0.45181,
+    "asks_unchanged": 0.0
+   },
+   "41395": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41397": {
+    "johnny_gain": 0.73175,
+    "marie_gain": -0.420433,
+    "asks_unchanged": 0.0
+   },
+   "41399": {
+    "johnny_gain": -0.173824,
+    "marie_gain": 1.15499,
+    "asks_unchanged": 0.0
+   },
+   "41401": {
+    "johnny_gain": -0.426158,
+    "marie_gain": 0.34867,
+    "asks_unchanged": 0.0
+   },
+   "41403": {
+    "johnny_gain": -0.1,
+    "marie_gain": -0.322222,
+    "asks_unchanged": 0.0
+   },
+   "41405": {
+    "johnny_gain": 0.331227,
+    "marie_gain": 0.528215,
+    "asks_unchanged": 0.0
+   },
+   "41407": {
+    "johnny_gain": 0.349453,
+    "marie_gain": 0.029718,
+    "asks_unchanged": 0.0
+   },
+   "41409": {
+    "johnny_gain": 0.662708,
+    "marie_gain": 1.624187,
+    "asks_unchanged": 0.0
+   },
+   "41411": {
+    "johnny_gain": -0.285024,
+    "marie_gain": 0.779992,
+    "asks_unchanged": 0.0
+   },
+   "41413": {
+    "johnny_gain": 0.370951,
+    "marie_gain": -0.121192,
+    "asks_unchanged": 0.0
+   },
+   "41415": {
+    "johnny_gain": -0.012432,
+    "marie_gain": 0.024424,
+    "asks_unchanged": 0.0
+   },
+   "41417": {
+    "johnny_gain": 0.824928,
+    "marie_gain": 0.574658,
+    "asks_unchanged": 0.0
+   },
+   "41419": {
+    "johnny_gain": 2.424484,
+    "marie_gain": 1.922723,
+    "asks_unchanged": 0.0
+   },
+   "41421": {
+    "johnny_gain": 0.200799,
+    "marie_gain": 0.119251,
+    "asks_unchanged": 0.0
+   },
+   "41423": {
+    "johnny_gain": 0.381228,
+    "marie_gain": 0.46958,
+    "asks_unchanged": 0.0
+   },
+   "41425": {
+    "johnny_gain": 0.258367,
+    "marie_gain": 0.790182,
+    "asks_unchanged": 0.0
+   },
+   "41427": {
+    "johnny_gain": 1.692395,
+    "marie_gain": -1.605343,
+    "asks_unchanged": 0.0
+   },
+   "41429": {
+    "johnny_gain": 0.793437,
+    "marie_gain": 0.883544,
+    "asks_unchanged": 0.0
+   },
+   "41431": {
+    "johnny_gain": -0.192908,
+    "marie_gain": -0.023571,
+    "asks_unchanged": 0.0
+   },
+   "41433": {
+    "johnny_gain": 0.495781,
+    "marie_gain": 0.276536,
+    "asks_unchanged": 0.0
+   },
+   "41435": {
+    "johnny_gain": 0.741411,
+    "marie_gain": 0.642795,
+    "asks_unchanged": 0.0
+   },
+   "41437": {
+    "johnny_gain": 0.463772,
+    "marie_gain": 0.302039,
+    "asks_unchanged": 0.0
+   },
+   "41439": {
+    "johnny_gain": 0.222709,
+    "marie_gain": 0.050097,
+    "asks_unchanged": 0.0
+   },
+   "41441": {
+    "johnny_gain": 3.045743,
+    "marie_gain": 0.709518,
+    "asks_unchanged": 0.0
+   },
+   "41443": {
+    "johnny_gain": 0.248763,
+    "marie_gain": 0.034666,
+    "asks_unchanged": 0.0
+   },
+   "41445": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41447": {
+    "johnny_gain": 0.860043,
+    "marie_gain": -0.057261,
+    "asks_unchanged": 0.0
+   },
+   "41449": {
+    "johnny_gain": 0.19248,
+    "marie_gain": 0.56921,
+    "asks_unchanged": 0.0
+   },
+   "41451": {
+    "johnny_gain": -0.013485,
+    "marie_gain": 0.120901,
+    "asks_unchanged": 0.0
+   },
+   "41453": {
+    "johnny_gain": -0.256801,
+    "marie_gain": 0.473948,
+    "asks_unchanged": 0.0
+   },
+   "41455": {
+    "johnny_gain": 5.803661,
+    "marie_gain": 10.233702,
+    "asks_unchanged": 0.0
+   },
+   "41457": {
+    "johnny_gain": 0.35367,
+    "marie_gain": 0.376088,
+    "asks_unchanged": 0.0
+   },
+   "41459": {
+    "johnny_gain": 0.466624,
+    "marie_gain": 0.441203,
+    "asks_unchanged": 0.0
+   },
+   "41461": {
+    "johnny_gain": 0.522078,
+    "marie_gain": 0.763704,
+    "asks_unchanged": 0.0
+   },
+   "41463": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41465": {
+    "johnny_gain": 0.680894,
+    "marie_gain": -0.046681,
+    "asks_unchanged": 0.0
+   },
+   "41467": {
+    "johnny_gain": 2.038721,
+    "marie_gain": -1.802221,
+    "asks_unchanged": 0.0
+   },
+   "41469": {
+    "johnny_gain": 8.92701,
+    "marie_gain": 12.38262,
+    "asks_unchanged": 0.0
+   },
+   "41471": {
+    "johnny_gain": 0.710055,
+    "marie_gain": -0.082977,
+    "asks_unchanged": 0.0
+   },
+   "41473": {
+    "johnny_gain": 0.633298,
+    "marie_gain": -0.183067,
+    "asks_unchanged": 0.0
+   },
+   "41475": {
+    "johnny_gain": 0.252268,
+    "marie_gain": 0.53659,
+    "asks_unchanged": 0.0
+   },
+   "41477": {
+    "johnny_gain": -0.27827,
+    "marie_gain": 0.110415,
+    "asks_unchanged": 0.0
+   },
+   "41479": {
+    "johnny_gain": 1.34794,
+    "marie_gain": 0.363314,
+    "asks_unchanged": 0.0
+   },
+   "41481": {
+    "johnny_gain": 1.991649,
+    "marie_gain": 1.671217,
+    "asks_unchanged": 0.0
+   },
+   "41483": {
+    "johnny_gain": 0.193057,
+    "marie_gain": -0.126498,
+    "asks_unchanged": 0.0
+   },
+   "41485": {
+    "johnny_gain": 0.174845,
+    "marie_gain": 0.129995,
+    "asks_unchanged": 0.0
+   },
+   "41487": {
+    "johnny_gain": 0.422257,
+    "marie_gain": 0.495629,
+    "asks_unchanged": 0.0
+   },
+   "41489": {
+    "johnny_gain": 0.268841,
+    "marie_gain": 0.338339,
+    "asks_unchanged": 0.0
+   },
+   "41491": {
+    "johnny_gain": 0.690719,
+    "marie_gain": 1.774802,
+    "asks_unchanged": 0.0
+   },
+   "41493": {
+    "johnny_gain": 0.209261,
+    "marie_gain": -0.234634,
+    "asks_unchanged": 0.0
+   },
+   "41495": {
+    "johnny_gain": 0.155904,
+    "marie_gain": 0.32625,
+    "asks_unchanged": 0.0
+   },
+   "41497": {
+    "johnny_gain": -0.721476,
+    "marie_gain": 1.027062,
+    "asks_unchanged": 0.0
+   },
+   "41499": {
+    "johnny_gain": 0.111266,
+    "marie_gain": 0.239346,
+    "asks_unchanged": 0.0
+   },
+   "41501": {
+    "johnny_gain": -0.545107,
+    "marie_gain": 0.527358,
+    "asks_unchanged": 0.0
+   },
+   "41503": {
+    "johnny_gain": 0.065751,
+    "marie_gain": 0.545976,
+    "asks_unchanged": 0.0
+   },
+   "41505": {
+    "johnny_gain": 0.074159,
+    "marie_gain": 0.469843,
+    "asks_unchanged": 0.0
+   },
+   "41507": {
+    "johnny_gain": -0.104183,
+    "marie_gain": 0.205356,
+    "asks_unchanged": 0.0
+   },
+   "41509": {
+    "johnny_gain": 0.281257,
+    "marie_gain": -2.407907,
+    "asks_unchanged": 0.0
+   },
+   "41511": {
+    "johnny_gain": 0.416698,
+    "marie_gain": -0.197134,
+    "asks_unchanged": 0.0
+   },
+   "41513": {
+    "johnny_gain": 4.593974,
+    "marie_gain": -0.144131,
+    "asks_unchanged": 0.0
+   },
+   "41515": {
+    "johnny_gain": 0.232243,
+    "marie_gain": 0.463419,
+    "asks_unchanged": 0.0
+   },
+   "41517": {
+    "johnny_gain": 0.255329,
+    "marie_gain": 0.00798,
+    "asks_unchanged": 0.0
+   },
+   "41519": {
+    "johnny_gain": 2.416192,
+    "marie_gain": 0.207626,
+    "asks_unchanged": 0.0
+   },
+   "41521": {
+    "johnny_gain": 0.892452,
+    "marie_gain": -1.841706,
+    "asks_unchanged": 0.0
+   },
+   "41523": {
+    "johnny_gain": 1.694907,
+    "marie_gain": -1.794317,
+    "asks_unchanged": 0.0
+   },
+   "41525": {
+    "johnny_gain": 6.086686,
+    "marie_gain": 0.861455,
+    "asks_unchanged": 0.0
+   },
+   "41527": {
+    "johnny_gain": 0.26896,
+    "marie_gain": 0.739088,
+    "asks_unchanged": 0.0
+   },
+   "41529": {
+    "johnny_gain": 1.729109,
+    "marie_gain": -0.20258,
+    "asks_unchanged": 0.0
+   },
+   "41531": {
+    "johnny_gain": -0.056778,
+    "marie_gain": 0.237493,
+    "asks_unchanged": 0.0
+   },
+   "41533": {
+    "johnny_gain": 0.979893,
+    "marie_gain": 1.13943,
+    "asks_unchanged": 0.0
+   },
+   "41535": {
+    "johnny_gain": 0.129026,
+    "marie_gain": 0.291398,
+    "asks_unchanged": 0.0
+   },
+   "41537": {
+    "johnny_gain": 1.447765,
+    "marie_gain": 0.881327,
+    "asks_unchanged": 0.0
+   },
+   "41539": {
+    "johnny_gain": 0.051851,
+    "marie_gain": -0.136159,
+    "asks_unchanged": 0.0
+   },
+   "41541": {
+    "johnny_gain": 1.022567,
+    "marie_gain": 2.389217,
+    "asks_unchanged": 0.0
+   },
+   "41543": {
+    "johnny_gain": 0.238596,
+    "marie_gain": 0.592131,
+    "asks_unchanged": 0.0
+   },
+   "41545": {
+    "johnny_gain": 2.021184,
+    "marie_gain": -1.87461,
+    "asks_unchanged": 0.0
+   },
+   "41547": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41549": {
+    "johnny_gain": 2.288795,
+    "marie_gain": 0.606621,
+    "asks_unchanged": 0.0
+   },
+   "41551": {
+    "johnny_gain": 0.746524,
+    "marie_gain": -0.311651,
+    "asks_unchanged": 0.0
+   },
+   "41553": {
+    "johnny_gain": 5.886469,
+    "marie_gain": -12.424319,
+    "asks_unchanged": 0.0
+   },
+   "41555": {
+    "johnny_gain": 0.577495,
+    "marie_gain": 0.554928,
+    "asks_unchanged": 0.0
+   },
+   "41557": {
+    "johnny_gain": -0.25035,
+    "marie_gain": 0.737862,
+    "asks_unchanged": 0.0
+   },
+   "41559": {
+    "johnny_gain": -0.065721,
+    "marie_gain": 0.329834,
+    "asks_unchanged": 0.0
+   },
+   "41561": {
+    "johnny_gain": 1.705601,
+    "marie_gain": 0.860974,
+    "asks_unchanged": 0.0
+   },
+   "41563": {
+    "johnny_gain": 2.530109,
+    "marie_gain": -0.123442,
+    "asks_unchanged": 0.0
+   },
+   "41565": {
+    "johnny_gain": 0.766457,
+    "marie_gain": 0.945998,
+    "asks_unchanged": 0.0
+   },
+   "41567": {
+    "johnny_gain": 0.814696,
+    "marie_gain": 0.339144,
+    "asks_unchanged": 0.0
+   },
+   "41569": {
+    "johnny_gain": 0.691998,
+    "marie_gain": 1.726448,
+    "asks_unchanged": 0.0
+   },
+   "41571": {
+    "johnny_gain": 0.529194,
+    "marie_gain": 3.840207,
+    "asks_unchanged": 0.0
+   },
+   "41573": {
+    "johnny_gain": 0.254082,
+    "marie_gain": 0.562477,
+    "asks_unchanged": 0.0
+   },
+   "41575": {
+    "johnny_gain": 2.15093,
+    "marie_gain": 2.016421,
+    "asks_unchanged": 0.0
+   },
+   "41577": {
+    "johnny_gain": 0.350314,
+    "marie_gain": -0.221343,
+    "asks_unchanged": 0.0
+   },
+   "41579": {
+    "johnny_gain": -0.293693,
+    "marie_gain": 0.226352,
+    "asks_unchanged": 0.0
+   },
+   "41581": {
+    "johnny_gain": 0.0,
+    "marie_gain": 0.0,
+    "asks_unchanged": 0.0
+   },
+   "41583": {
+    "johnny_gain": 0.421295,
+    "marie_gain": 0.529652,
+    "asks_unchanged": 0.0
+   },
+   "41585": {
+    "johnny_gain": 1.853354,
+    "marie_gain": 1.510763,
+    "asks_unchanged": 0.0
+   },
+   "41587": {
+    "johnny_gain": 0.749335,
+    "marie_gain": -0.186989,
+    "asks_unchanged": 0.0
+   },
+   "41589": {
+    "johnny_gain": 0.847755,
+    "marie_gain": 1.331873,
+    "asks_unchanged": 0.0
+   },
+   "41591": {
+    "johnny_gain": 0.529479,
+    "marie_gain": -0.356813,
+    "asks_unchanged": 0.0
+   },
+   "41593": {
+    "johnny_gain": 1.120855,
+    "marie_gain": 0.938029,
+    "asks_unchanged": 0.0
+   },
+   "41595": {
+    "johnny_gain": 0.728554,
+    "marie_gain": 0.353726,
+    "asks_unchanged": 0.0
+   },
+   "41597": {
+    "johnny_gain": 1.901022,
+    "marie_gain": 0.496573,
+    "asks_unchanged": 0.0
+   },
+   "41599": {
+    "johnny_gain": 5.072077,
+    "marie_gain": 0.393011,
+    "asks_unchanged": 0.0
+   }
+  }
+ },
+ "checkpoint_sha256": "7ab1ed222f55f6c104c4ad762dcc16d9d224f0fbba968e526fdb1418fc199b83"
+}

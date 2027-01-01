@@ -1,0 +1,10 @@
+{
+  "round_sha256": "3cf053cdec5c188d3f1692368f3f7ce073e8f822d62b760219b5b247ce7844c6",
+  "simulator_sha256": {
+    "sims/the_days_between.py": "8af146d56f0d40b63c56a10653188ff7488fd5afb7f0c61821e9016e23c577d6",
+    "sims/he_tells_marie.py": "aeaaad9c67d4f8d3714bf253aeeee08c08e58712951635b9460ced7bca6801bf",
+    "sims/what_he_does.py": "2306438cea832434917ce05584bf78dad70ed27b2086b4d299228fb5fa977683",
+    "sims/who_asks_for_a_name.py": "a5ac53c63c36856c9d3284ee3112bedfa6f4397f792784d45f44dec86ed88aae"
+  },
+  "registration_id": "be29ab0fda615d9d"
+}

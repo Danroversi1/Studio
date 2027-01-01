@@ -1,0 +1,10 @@
+{
+  "round_sha256": "4b03076f3d7d09065a30d532d422753f5d80c2698ab98c8ea926dcb7820c6c7c",
+  "simulator_sha256": {
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "checkpoints/r38-his-side.json": "7d2a2adeb7c1142a8a4cce60cf5bc2317001760c0a081ab32e4e144b30934b34"
+  },
+  "registration_id": "8d3a24b60128726a"
+}

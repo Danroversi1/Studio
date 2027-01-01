@@ -1,0 +1,8 @@
+{
+  "round_sha256": "1b3f766e9b044705cb10f257908e3c307b8a89eddb93c01324a84d4c85379fef",
+  "simulator_sha256": {
+    "sims/the_president_decides.py": "997832ac8104119c809c937c45342225a5254a3922e4f986f4144da9f85b6f90",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f"
+  },
+  "registration_id": "a7897221c9ba6ab0"
+}

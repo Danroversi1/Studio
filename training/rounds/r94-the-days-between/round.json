@@ -1,0 +1,565 @@
+{
+ "question": "He has found his signature, and repairing, asking why, Marie and the questions of others all go on at once. Does what happens in one change what he does in another, and does he act today on what others may do tomorrow?",
+ "kind": "GPT's design; Johnny plans in a model of his world that he learned by counting and from his memories (exact dynamic programming); the others are those of rounds 91 to 93; all numbers assumed; outside canon",
+ "follows": "r93-who-asks-for-a-name",
+ "simulator": {
+  "module": "sims.the_days_between",
+  "files": [
+   "sims/the_days_between.py",
+   "sims/he_tells_marie.py",
+   "sims/what_he_does.py",
+   "sims/who_asks_for_a_name.py"
+  ]
+ },
+ "seeds": [
+  116298,
+  116299,
+  116300,
+  116301,
+  116302,
+  116303,
+  116304,
+  116305,
+  116306,
+  116307,
+  116308,
+  116309,
+  116310,
+  116311,
+  116312,
+  116313,
+  116314,
+  116315,
+  116316,
+  116317,
+  116318,
+  116319,
+  116320,
+  116321,
+  116322,
+  116323,
+  116324,
+  116325,
+  116326,
+  116327,
+  116328,
+  116329,
+  116330,
+  116331,
+  116332,
+  116333,
+  116334,
+  116335,
+  116336,
+  116337,
+  116338,
+  116339,
+  116340,
+  116341,
+  116342,
+  116343,
+  116344,
+  116345,
+  116346,
+  116347,
+  116348,
+  116349,
+  116350,
+  116351,
+  116352,
+  116353,
+  116354,
+  116355,
+  116356,
+  116357,
+  116358,
+  116359,
+  116360,
+  116361,
+  116362,
+  116363,
+  116364,
+  116365,
+  116366,
+  116367,
+  116368,
+  116369,
+  116370,
+  116371,
+  116372,
+  116373,
+  116374,
+  116375,
+  116376,
+  116377,
+  116378,
+  116379,
+  116380,
+  116381,
+  116382,
+  116383,
+  116384,
+  116385,
+  116386,
+  116387,
+  116388,
+  116389,
+  116390,
+  116391,
+  116392,
+  116393,
+  116394,
+  116395,
+  116396,
+  116397,
+  116398,
+  116399,
+  116400,
+  116401,
+  116402,
+  116403,
+  116404,
+  116405,
+  116406,
+  116407,
+  116408,
+  116409,
+  116410,
+  116411,
+  116412,
+  116413,
+  116414,
+  116415,
+  116416,
+  116417,
+  116418,
+  116419,
+  116420,
+  116421,
+  116422,
+  116423,
+  116424,
+  116425,
+  116426,
+  116427,
+  116428,
+  116429,
+  116430,
+  116431,
+  116432,
+  116433,
+  116434,
+  116435,
+  116436,
+  116437,
+  116438,
+  116439,
+  116440,
+  116441,
+  116442,
+  116443,
+  116444,
+  116445,
+  116446,
+  116447,
+  116448,
+  116449,
+  116450,
+  116451,
+  116452,
+  116453,
+  116454,
+  116455,
+  116456,
+  116457,
+  116458,
+  116459,
+  116460,
+  116461,
+  116462,
+  116463,
+  116464,
+  116465,
+  116466,
+  116467,
+  116468,
+  116469,
+  116470,
+  116471,
+  116472,
+  116473,
+  116474,
+  116475,
+  116476,
+  116477,
+  116478,
+  116479,
+  116480,
+  116481,
+  116482,
+  116483,
+  116484,
+  116485,
+  116486,
+  116487,
+  116488,
+  116489,
+  116490,
+  116491,
+  116492,
+  116493,
+  116494,
+  116495,
+  116496,
+  116497,
+  116498,
+  116499,
+  116500,
+  116501,
+  116502,
+  116503,
+  116504,
+  116505,
+  116506,
+  116507,
+  116508,
+  116509,
+  116510,
+  116511,
+  116512,
+  116513,
+  116514,
+  116515,
+  116516,
+  116517,
+  116518,
+  116519,
+  116520,
+  116521,
+  116522,
+  116523,
+  116524,
+  116525,
+  116526,
+  116527,
+  116528,
+  116529,
+  116530,
+  116531,
+  116532,
+  116533,
+  116534,
+  116535,
+  116536,
+  116537,
+  116538,
+  116539,
+  116540,
+  116541,
+  116542,
+  116543,
+  116544,
+  116545,
+  116546,
+  116547,
+  116548,
+  116549,
+  116550,
+  116551,
+  116552,
+  116553,
+  116554,
+  116555,
+  116556,
+  116557,
+  116558,
+  116559,
+  116560,
+  116561,
+  116562,
+  116563,
+  116564,
+  116565,
+  116566,
+  116567,
+  116568,
+  116569,
+  116570,
+  116571,
+  116572,
+  116573,
+  116574,
+  116575,
+  116576,
+  116577,
+  116578,
+  116579,
+  116580,
+  116581,
+  116582,
+  116583,
+  116584,
+  116585,
+  116586,
+  116587,
+  116588,
+  116589,
+  116590,
+  116591,
+  116592,
+  116593,
+  116594,
+  116595,
+  116596,
+  116597
+ ],
+ "smoke_seeds": [
+  116598,
+  116599
+ ],
+ "arms": {
+  "lab": {
+   "ours": {}
+  },
+  "marie_soon": {
+   "ours": {
+    "urgent": 1
+   }
+  }
+ },
+ "gates": [
+  {
+   "id": "result-travels",
+   "claim": "Asked for a name after a repair, he gives it at least 35 points more often if the repair failed than if it worked",
+   "metric": "result_to_name",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 35.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "looks-back-pays",
+   "claim": "Bringing along what has happened is worth at least 0.6 more to him than taking every scene by itself",
+   "metric": "looks_back",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 0.6,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "first-step-changes",
+   "claim": "Expecting what others may do changes his very first week in at least 50% of the worlds",
+   "metric": "first_changes",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 50.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "tomorrow-changes-today",
+   "claim": "Where a review of the quick kind is under way he starts on it himself at least 10 points less often than where it is of the slow kind",
+   "metric": "tomorrow_anticipating",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 10.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "looks-ahead-pays",
+   "claim": "Expecting what others may do is worth at least 0.5 more to him than being surprised by it",
+   "metric": "looks_ahead",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 0.5,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "the-right-forecast",
+   "claim": "A forecast from reviews of the right kind is worth at least 0.08 more to him than one from the wrong kind",
+   "metric": "right_not_mistaken",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 0.08,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "review-link",
+   "claim": "Without expecting the review he loses at least 0.05",
+   "metric": "worth_review",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 0.05,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "asked-link",
+   "claim": "Without expecting to be asked he loses at least 0.08",
+   "metric": "worth_asked",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 0.08,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "others-pay",
+   "claim": "Where the review is slow, the harm goes on at least 1.5 weeks longer if he counts on others than if he doesn't",
+   "metric": "more_weeks_slow",
+   "arm": "lab",
+   "op": ">=",
+   "threshold": 1.5,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "marie-sooner",
+   "claim": "If Marie's chance is about to pass, he says something to her in the first week at least 4 points more often",
+   "metric": "speaks_anticipating_slow",
+   "arm": "marie_soon",
+   "op": ">=",
+   "threshold": 4.0,
+   "min_seed_share": 0.0,
+   "minus": "lab"
+  }
+ ],
+ "sensitivity": [
+  {
+   "assumption": "what the harm to others weighs",
+   "gate": "others-pay",
+   "authored": 0.5,
+   "values": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a week of repairing costs him",
+   "gate": "tomorrow-changes-today",
+   "authored": 1.0,
+   "values": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "set": {
+    "dial": [
+     "effort",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often a slow review ends the harm in a week",
+   "gate": "others-pay",
+   "authored": 0.03,
+   "values": [
+    0.01,
+    0.03,
+    0.1
+   ],
+   "set": {
+    "dial": [
+     "review_slow",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often somebody asks him in a week",
+   "gate": "asked-link",
+   "authored": 0.25,
+   "values": [
+    0.1,
+    0.25,
+    0.5
+   ],
+   "set": {
+    "dial": [
+     "asks",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many earlier weeks of a review he has seen",
+   "gate": "the-right-forecast",
+   "authored": 30,
+   "values": [
+    10,
+    30
+   ],
+   "set": {
+    "dial": [
+     "seen",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often a repair works once he knows why",
+   "gate": "looks-back-pays",
+   "authored": 0.5,
+   "values": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "set": {
+    "dial": [
+     "works_why",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much a later week counts for him",
+   "gate": "others-pay",
+   "authored": 0.97,
+   "values": [
+    0.9,
+    0.97
+   ],
+   "set": {
+    "dial": [
+     "patience",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much a later week counts for him",
+   "gate": "looks-ahead-pays",
+   "authored": 0.97,
+   "values": [
+    0.9,
+    0.97
+   ],
+   "set": {
+    "dial": [
+     "patience",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what two sentences to Marie cost him, of what it costs to tell it all",
+   "gate": "marie-sooner",
+   "authored": 0.1,
+   "values": [
+    0.1,
+    0.5
+   ],
+   "set": {
+    "dial": [
+     "warns",
+     "VALUE"
+    ]
+   }
+  }
+ ]
+}

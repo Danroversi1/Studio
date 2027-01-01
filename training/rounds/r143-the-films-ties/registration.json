@@ -1,0 +1,10 @@
+{
+  "round_sha256": "d21438ded9d70748f71cf6ae8f879a5d6f4e08b059f35af9c3a5b37a77a466b5",
+  "simulator_sha256": {
+    "sims/kept_lives.py": "282aeb3e04e0f3b64c0294a495e53d45df815ee9e175823a8bda40f9170eec40",
+    "sims/long_lives.py": "f40545cd2e58d9747510784890a2c85cafbbb500dabad7d622f487356485024c",
+    "sims/a_season.py": "5dac7b660580f7bda0ca5f33b3a48bc0dc504a5f635d3918fdb96abf18853abe",
+    "sims/six_leads.py": "42a55f3f2a77a8b1e75122ffb485b864ee4cb770f285341319d3e280f57938f8"
+  },
+  "registration_id": "642337942869c4dd"
+}

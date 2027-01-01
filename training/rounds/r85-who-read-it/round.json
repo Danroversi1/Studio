@@ -1,0 +1,602 @@
+{
+  "question": "Teams of AI agents write the lab's findings and Johnny can open only a few. What goes out wrong and without a warning, and who could have seen it?",
+  "kind": "round 66's lab with a new beginning; a few numbers from published studies, the rest assumed; outside canon",
+  "follows": "r66-armands-desk",
+  "simulator": {
+    "module": "sims.agent_lab",
+    "files": [
+      "sims/agent_lab.py",
+      "sims/at_work.py",
+      "sims/kept_offers.py",
+      "sims/responsibility.py",
+      "sims/the_chain.py",
+      "sims/the_middle.py"
+    ]
+  },
+  "seeds": [
+    114602,
+    114603,
+    114604,
+    114605,
+    114606,
+    114607,
+    114608,
+    114609,
+    114610,
+    114611,
+    114612,
+    114613,
+    114614,
+    114615,
+    114616,
+    114617,
+    114618,
+    114619,
+    114620,
+    114621,
+    114622,
+    114623,
+    114624,
+    114625,
+    114626,
+    114627,
+    114628,
+    114629,
+    114630,
+    114631,
+    114632,
+    114633,
+    114634,
+    114635,
+    114636,
+    114637,
+    114638,
+    114639,
+    114640,
+    114641,
+    114642,
+    114643,
+    114644,
+    114645,
+    114646,
+    114647,
+    114648,
+    114649,
+    114650,
+    114651,
+    114652,
+    114653,
+    114654,
+    114655,
+    114656,
+    114657,
+    114658,
+    114659,
+    114660,
+    114661,
+    114662,
+    114663,
+    114664,
+    114665,
+    114666,
+    114667,
+    114668,
+    114669,
+    114670,
+    114671,
+    114672,
+    114673,
+    114674,
+    114675,
+    114676,
+    114677,
+    114678,
+    114679,
+    114680,
+    114681,
+    114682,
+    114683,
+    114684,
+    114685,
+    114686,
+    114687,
+    114688,
+    114689,
+    114690,
+    114691,
+    114692,
+    114693,
+    114694,
+    114695,
+    114696,
+    114697,
+    114698,
+    114699,
+    114700,
+    114701,
+    114702,
+    114703,
+    114704,
+    114705,
+    114706,
+    114707,
+    114708,
+    114709,
+    114710,
+    114711,
+    114712,
+    114713,
+    114714,
+    114715,
+    114716,
+    114717,
+    114718,
+    114719,
+    114720,
+    114721,
+    114722,
+    114723,
+    114724,
+    114725,
+    114726,
+    114727,
+    114728,
+    114729,
+    114730,
+    114731,
+    114732,
+    114733,
+    114734,
+    114735,
+    114736,
+    114737,
+    114738,
+    114739,
+    114740,
+    114741,
+    114742,
+    114743,
+    114744,
+    114745,
+    114746,
+    114747,
+    114748,
+    114749,
+    114750,
+    114751,
+    114752,
+    114753,
+    114754,
+    114755,
+    114756,
+    114757,
+    114758,
+    114759,
+    114760,
+    114761,
+    114762,
+    114763,
+    114764,
+    114765,
+    114766,
+    114767,
+    114768,
+    114769,
+    114770,
+    114771,
+    114772,
+    114773,
+    114774,
+    114775,
+    114776,
+    114777,
+    114778,
+    114779,
+    114780,
+    114781,
+    114782,
+    114783,
+    114784,
+    114785,
+    114786,
+    114787,
+    114788,
+    114789,
+    114790,
+    114791,
+    114792,
+    114793,
+    114794,
+    114795,
+    114796,
+    114797,
+    114798,
+    114799,
+    114800,
+    114801
+  ],
+  "smoke_seeds": [
+    115002,
+    115003
+  ],
+  "arms": {
+    "people": {
+      "way": "people"
+    },
+    "agents_slow": {
+      "way": "agents",
+      "ours": {
+        "agents": 20
+      }
+    },
+    "jammed": {
+      "way": "agents"
+    },
+    "waits": {
+      "way": "agents",
+      "ours": {
+        "waits": true
+      }
+    },
+    "helped": {
+      "way": "agents",
+      "ours": {
+        "helped": true
+      }
+    },
+    "helped_perfect": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "misses": 1e-09,
+        "alarms": 0.0
+      }
+    },
+    "helped_reads_all": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "opens": 200
+      }
+    },
+    "helped_checked": {
+      "way": "checked",
+      "ours": {
+        "helped": true
+      }
+    },
+    "helped_blindly": {
+      "way": "blindly",
+      "ours": {
+        "helped": true
+      }
+    },
+    "people_honest": {
+      "way": "people",
+      "ours": {
+        "armand_tells": true
+      }
+    },
+    "helped_honest": {
+      "way": "agents",
+      "ours": {
+        "helped": true,
+        "armand_tells": true
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "same-pace-same-lab",
+      "claim": "An agent team that delivers only as much as people did is at most 10 per 1,000 worse than people",
+      "metric": "harm",
+      "arm": "agents_slow",
+      "op": "<=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "ten-times-as-much-jams-it",
+      "claim": "With ten times as much, and the same people to check it, at least 50 more per 1,000 go out wrong and without a warning than in the people's lab",
+      "metric": "harm",
+      "arm": "jammed",
+      "op": ">=",
+      "threshold": 50.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "agents-clear-the-jam",
+      "claim": "If agents check what people have no time for, at least 50 fewer per 1,000 do",
+      "metric": "harm",
+      "arm": "helped",
+      "op": "<=",
+      "threshold": -50.0,
+      "min_seed_share": 0.0,
+      "minus": "jammed"
+    },
+    {
+      "id": "nearly-as-safe-per-finding",
+      "claim": "That lab is at most 20 per 1,000 worse than the people's lab",
+      "metric": "harm",
+      "arm": "helped",
+      "op": "<=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "far-more-in-a-week",
+      "claim": "But at least 7 more a week go out wrong and without a warning",
+      "metric": "harm_week",
+      "arm": "helped",
+      "op": ">=",
+      "threshold": 7.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "nobody-ever-knew",
+      "claim": "At least 20 more per 1,000 go out without any person ever having known",
+      "metric": "lost_nobody",
+      "arm": "helped",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "fewer-knew-and-kept-quiet",
+      "claim": "And at least 10 fewer per 1,000 go out after somebody knew and let it go",
+      "metric": "lost_knowing",
+      "arm": "helped",
+      "op": "<=",
+      "threshold": -10.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "now-the-agents-mistakes-count",
+      "claim": "There, agents that miss nothing leave at least 30 fewer per 1,000",
+      "metric": "harm",
+      "arm": "helped_perfect",
+      "op": "<=",
+      "threshold": -30.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
+    },
+    {
+      "id": "reading-everything-hardly-helps",
+      "claim": "If Johnny opens every finding without a warning, at most 10 fewer per 1,000 do",
+      "metric": "harm",
+      "arm": "helped_reads_all",
+      "op": ">=",
+      "threshold": -10.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
+    },
+    {
+      "id": "a-checking-agent-helps-more",
+      "claim": "An agent that goes over each finding first leaves at least 4 fewer per 1,000",
+      "metric": "harm",
+      "arm": "helped_checked",
+      "op": "<=",
+      "threshold": -4.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
+    },
+    {
+      "id": "what-he-learns-to-open",
+      "claim": "What Johnny learns about where to look saves less than 5 per 1,000 against opening at random",
+      "metric": "harm",
+      "arm": "helped_blindly",
+      "op": "<=",
+      "threshold": 5.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
+    },
+    {
+      "id": "waiting-is-safe-too",
+      "claim": "If what people have no time for waits instead, at least 50 fewer per 1,000 go out than in the jam",
+      "metric": "harm",
+      "arm": "waits",
+      "op": "<=",
+      "threshold": -50.0,
+      "min_seed_share": 0.0,
+      "minus": "jammed"
+    },
+    {
+      "id": "at-a-price",
+      "claim": "But the lab uses at least 80 fewer findings a week than with agents checking",
+      "metric": "used",
+      "arm": "waits",
+      "op": "<=",
+      "threshold": -80.0,
+      "min_seed_share": 0.0,
+      "minus": "helped"
+    },
+    {
+      "id": "an-honest-boss-saves-the-people",
+      "claim": "In the people's lab, an Armand who always tells the public what he knows leaves at least 30 fewer per 1,000",
+      "metric": "harm",
+      "arm": "people_honest",
+      "op": "<=",
+      "threshold": -30.0,
+      "min_seed_share": 0.0,
+      "minus": "people"
+    },
+    {
+      "id": "but-not-the-agents",
+      "claim": "With the same honest Armand, the agents' lab still leaves at least 20 more per 1,000 than the people's",
+      "metric": "harm",
+      "arm": "helped_honest",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0,
+      "minus": "people_honest"
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how many findings Jacques, and Armand, can check in a week",
+      "gate": "ten-times-as-much-jams-it",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20,
+        50
+      ],
+      "set": {
+        "dial": [
+          "checks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more Jacques and Armand want findings used",
+      "gate": "ten-times-as-much-jams-it",
+      "authored": 2.0,
+      "values": [
+        1.0,
+        2.0,
+        3.33
+      ],
+      "set": {
+        "dial": [
+          "push",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "nearly-as-safe-per-finding",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many findings Jacques, and Armand, can check in a week",
+      "gate": "nearly-as-safe-per-finding",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20
+      ],
+      "set": {
+        "dial": [
+          "checks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "nobody-ever-knew",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how alike the misses of two agents are",
+      "gate": "nobody-ever-knew",
+      "authored": 0.64,
+      "values": [
+        0.3,
+        0.64,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "alike",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often Johnny misses it in somebody else's work",
+      "gate": "reading-everything-hardly-helps",
+      "authored": 0.5,
+      "values": [
+        0.1,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "his_misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often Johnny hears that something he signed off was wrong",
+      "gate": "what-he-learns-to-open",
+      "authored": 0.3,
+      "values": [
+        0.0,
+        0.3,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "comes_back",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an agent misses what is shaky",
+      "gate": "but-not-the-agents",
+      "authored": 0.281,
+      "values": [
+        0.1,
+        0.281,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "misses",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how alike the misses of two agents are",
+      "gate": "but-not-the-agents",
+      "authored": 0.64,
+      "values": [
+        0.3,
+        0.64,
+        0.95
+      ],
+      "set": {
+        "dial": [
+          "alike",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

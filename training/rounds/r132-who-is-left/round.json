@@ -1,0 +1,608 @@
+{
+  "question": "When it fails everywhere at once, whoever holds up the people who are hit is not free to take it out. Is that why nobody ends it, although everybody may?",
+  "kind": "GPT's idea of a shared capacity for recovery, on Dan's direction of December 29; Claude's program and numbers, on round 131's; who chooses what follows from what they learned from many earlier histories; all numbers assumed; outside canon except for Dan's sentence and the order in which they are asked",
+  "follows": "r131-each-fix",
+  "simulator": {
+    "module": "sims.who_is_left",
+    "files": [
+      "sims/who_is_left.py",
+      "sims/each_fix.py"
+    ]
+  },
+  "seeds": [
+    140240,
+    140241,
+    140242,
+    140243,
+    140244,
+    140245,
+    140246,
+    140247,
+    140248,
+    140249,
+    140250,
+    140251,
+    140252,
+    140253,
+    140254,
+    140255,
+    140256,
+    140257,
+    140258,
+    140259,
+    140260,
+    140261,
+    140262,
+    140263,
+    140264,
+    140265,
+    140266,
+    140267,
+    140268,
+    140269,
+    140270,
+    140271,
+    140272,
+    140273,
+    140274,
+    140275,
+    140276,
+    140277,
+    140278,
+    140279,
+    140280,
+    140281,
+    140282,
+    140283,
+    140284,
+    140285,
+    140286,
+    140287,
+    140288,
+    140289,
+    140290,
+    140291,
+    140292,
+    140293,
+    140294,
+    140295,
+    140296,
+    140297,
+    140298,
+    140299,
+    140300,
+    140301,
+    140302,
+    140303,
+    140304,
+    140305,
+    140306,
+    140307,
+    140308,
+    140309,
+    140310,
+    140311,
+    140312,
+    140313,
+    140314,
+    140315,
+    140316,
+    140317,
+    140318,
+    140319,
+    140320,
+    140321,
+    140322,
+    140323,
+    140324,
+    140325,
+    140326,
+    140327,
+    140328,
+    140329,
+    140330,
+    140331,
+    140332,
+    140333,
+    140334,
+    140335,
+    140336,
+    140337,
+    140338,
+    140339
+  ],
+  "smoke_seeds": [
+    140340,
+    140341
+  ],
+  "arms": {
+    "main": {}
+  },
+  "gates": [
+    {
+      "id": "needed-twice",
+      "claim": "Beyond everybody, that the same people are needed twice adds at least 5 months of harm, against as many hands in a crew of its own",
+      "metric": "twice_needed_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 5.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "more-catastrophes",
+      "claim": "and at least 2.5 catastrophes in 100",
+      "metric": "twice_needed_catastrophes",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 2.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-government-does-not",
+      "claim": "At most 15 of 100 governments that are asked order it out",
+      "metric": "out_government_same_beyond",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 15.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-government-would",
+      "claim": "With a crew of its own at least 45 do",
+      "metric": "out_government_crew_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 45.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "mr-x-does-not",
+      "claim": "At most 15 of 100 Mr Xs who are asked order it out",
+      "metric": "out_mr_x_same_beyond",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 15.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "mr-x-would",
+      "claim": "With a crew of its own at least 80 do",
+      "metric": "out_mr_x_crew_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 80.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "repairing-loses",
+      "claim": "With the good counted, repairing leaves them at least 4.5 months worse than doing nothing",
+      "metric": "repairing_loses",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 4.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "no-way-back",
+      "claim": "Once one repair was made, allowing no further one is at least 1 month worse than going on",
+      "metric": "stopping_after_one_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 1.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "wisdom-comes-too-late",
+      "claim": "Taking the failure of others at full weight spares at most 0.6",
+      "metric": "wisdom_spares_same",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.6,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "wisdom-would-help",
+      "claim": "With a crew of its own it spares at least 2",
+      "metric": "wisdom_spares_crew",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-first-moment",
+      "claim": "Taken out at once by whoever is asked, at most 2 months of harm are left",
+      "metric": "harm_same_out_beyond",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "right-in-ordinary-kinds",
+      "claim": "In ordinary kinds repairing gains at least 8 months over doing nothing",
+      "metric": "repairing_pays_ordinary",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 8.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "needed-twice",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "the-government-does-not",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more people rely on it after a good month",
+      "gate": "needed-twice",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more people rely on it after a good month",
+      "gate": "the-government-does-not",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far those who are hit need the same hands",
+      "gate": "needed-twice",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "shared",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far those who are hit need the same hands",
+      "gate": "the-government-does-not",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "shared",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of what is left a wide repair reaches",
+      "gate": "needed-twice",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8
+      ],
+      "set": {
+        "dial": [
+          "widely",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of what is left a wide repair reaches",
+      "gate": "the-government-does-not",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8
+      ],
+      "set": {
+        "dial": [
+          "widely",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody has a fault that needs many places",
+      "gate": "needed-twice",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "hidden_beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody has a fault that needs many places",
+      "gate": "the-government-does-not",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "hidden_beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the harm goes away by itself",
+      "gate": "needed-twice",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.25
+      ],
+      "set": {
+        "dial": [
+          "heals",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the harm goes away by itself",
+      "gate": "the-government-does-not",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.25
+      ],
+      "set": {
+        "dial": [
+          "heals",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what it costs to take it out",
+      "gate": "needed-twice",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "back",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what it costs to take it out",
+      "gate": "the-government-does-not",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "back",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good the thing does",
+      "gate": "needed-twice",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good the thing does",
+      "gate": "the-government-does-not",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much worse it is to be hit when nobody does without it",
+      "gate": "needed-twice",
+      "authored": 1.0,
+      "values": [
+        0.0,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much worse it is to be hit when nobody does without it",
+      "gate": "the-government-does-not",
+      "authored": 1.0,
+      "values": [
+        0.0,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "repairing-loses",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more people rely on it after a good month",
+      "gate": "repairing-loses",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody has a fault that needs many places",
+      "gate": "repairing-loses",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "hidden_beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good the thing does",
+      "gate": "repairing-loses",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much can be held up or taken out in a month",
+      "gate": "wisdom-comes-too-late",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "hands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far those who are hit need the same hands",
+      "gate": "wisdom-comes-too-late",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "shared",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

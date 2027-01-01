@@ -1,0 +1,11 @@
+{
+  "round_sha256": "aa471e5b662d996b0790fc682045eabee2d4eb6c59e9352b357cb8cfb710ec5d",
+  "simulator_sha256": {
+    "sims/who_could_have.py": "b15e934f3ec96067a7e83c3d37f0dfef1a5f3ad25e8f62dcf953b52e72257ff7",
+    "sims/wrong_before.py": "0848242129ac7f86682a14a847504925b3d12ca33aaa36c62db8c891370bb173",
+    "sims/stand_down.py": "279915dd1560f5ac0d3d56d9ce4c23282cd9894d5bf3458ca6898804bd937581",
+    "sims/ilya_decides.py": "68f1463463325bc2b474259b5de8eb72170fb956db4c4f368465e1388ba6cc81",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f"
+  },
+  "registration_id": "d405a72cb99b9b4b"
+}

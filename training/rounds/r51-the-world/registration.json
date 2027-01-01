@@ -1,0 +1,11 @@
+{
+  "round_sha256": "a9d9100633991f60fa2a27a64f86ce827485f9c293553aefdadae782256ad711",
+  "simulator_sha256": {
+    "sims/the_world.py": "c782b72037e3652c5c43c2a171dd5572a1a5a58eac0c61d271f35be41efb129d",
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "checkpoints/r45-telling.json": "0fd2104ef49baaa74002e0562ced8ed281e8a40722653940c0c21e11bfb11aed"
+  },
+  "registration_id": "bd83dffe18929afc"
+}

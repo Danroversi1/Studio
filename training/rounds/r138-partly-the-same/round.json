@@ -1,0 +1,1374 @@
+{
+ "question": "The same, if people are only partly the same person in another kind of situation. Does keeping a life still help, and has he learned how far it reaches?",
+ "kind": "GPT's behavioural setting (gpt-post-52 answer), chosen after practice results; several marks are expected to fail and were not weakened; Claude's program and numbers; all numbers assumed; outside canon",
+ "follows": "r137-kept-lives",
+ "simulator": {
+  "module": "sims.kept_lives",
+  "files": [
+   "sims/kept_lives.py"
+  ]
+ },
+ "training": {
+  "seeds": [
+   141412,
+   141413,
+   141414,
+   141415,
+   141416,
+   141417,
+   141418,
+   141419,
+   141420,
+   141421,
+   141422,
+   141423,
+   141424,
+   141425,
+   141426,
+   141427,
+   141428,
+   141429,
+   141430,
+   141431,
+   141432,
+   141433,
+   141434,
+   141435,
+   141436,
+   141437,
+   141438,
+   141439,
+   141440,
+   141441,
+   141442,
+   141443,
+   141444,
+   141445,
+   141446,
+   141447,
+   141448,
+   141449,
+   141450,
+   141451,
+   141452,
+   141453,
+   141454,
+   141455,
+   141456,
+   141457,
+   141458,
+   141459,
+   141460,
+   141461,
+   141462,
+   141463,
+   141464,
+   141465,
+   141466,
+   141467,
+   141468,
+   141469,
+   141470,
+   141471,
+   141472,
+   141473,
+   141474,
+   141475,
+   141476,
+   141477,
+   141478,
+   141479,
+   141480,
+   141481,
+   141482,
+   141483,
+   141484,
+   141485,
+   141486,
+   141487,
+   141488,
+   141489,
+   141490,
+   141491,
+   141492,
+   141493,
+   141494,
+   141495,
+   141496,
+   141497,
+   141498,
+   141499,
+   141500,
+   141501,
+   141502,
+   141503,
+   141504,
+   141505,
+   141506,
+   141507,
+   141508,
+   141509,
+   141510,
+   141511,
+   141512,
+   141513,
+   141514,
+   141515,
+   141516,
+   141517,
+   141518,
+   141519,
+   141520,
+   141521,
+   141522,
+   141523,
+   141524,
+   141525,
+   141526,
+   141527,
+   141528,
+   141529,
+   141530,
+   141531,
+   141532,
+   141533,
+   141534,
+   141535,
+   141536,
+   141537,
+   141538,
+   141539,
+   141540,
+   141541,
+   141542,
+   141543,
+   141544,
+   141545,
+   141546,
+   141547,
+   141548,
+   141549,
+   141550,
+   141551,
+   141552,
+   141553,
+   141554,
+   141555,
+   141556,
+   141557,
+   141558,
+   141559,
+   141560,
+   141561,
+   141562,
+   141563,
+   141564,
+   141565,
+   141566,
+   141567,
+   141568,
+   141569,
+   141570,
+   141571,
+   141572,
+   141573,
+   141574,
+   141575,
+   141576,
+   141577,
+   141578,
+   141579,
+   141580,
+   141581,
+   141582,
+   141583,
+   141584,
+   141585,
+   141586,
+   141587,
+   141588,
+   141589,
+   141590,
+   141591,
+   141592,
+   141593,
+   141594,
+   141595,
+   141596,
+   141597,
+   141598,
+   141599,
+   141600,
+   141601,
+   141602,
+   141603,
+   141604,
+   141605,
+   141606,
+   141607,
+   141608,
+   141609,
+   141610,
+   141611,
+   141612,
+   141613,
+   141614,
+   141615,
+   141616,
+   141617,
+   141618,
+   141619,
+   141620,
+   141621,
+   141622,
+   141623,
+   141624,
+   141625,
+   141626,
+   141627,
+   141628,
+   141629,
+   141630,
+   141631,
+   141632,
+   141633,
+   141634,
+   141635,
+   141636,
+   141637,
+   141638,
+   141639,
+   141640,
+   141641,
+   141642,
+   141643,
+   141644,
+   141645,
+   141646,
+   141647,
+   141648,
+   141649,
+   141650,
+   141651,
+   141652,
+   141653,
+   141654,
+   141655,
+   141656,
+   141657,
+   141658,
+   141659,
+   141660,
+   141661,
+   141662,
+   141663,
+   141664,
+   141665,
+   141666,
+   141667,
+   141668,
+   141669,
+   141670,
+   141671,
+   141672,
+   141673,
+   141674,
+   141675,
+   141676,
+   141677,
+   141678,
+   141679,
+   141680,
+   141681,
+   141682,
+   141683,
+   141684,
+   141685,
+   141686,
+   141687,
+   141688,
+   141689,
+   141690,
+   141691,
+   141692,
+   141693,
+   141694,
+   141695,
+   141696,
+   141697,
+   141698,
+   141699,
+   141700,
+   141701,
+   141702,
+   141703,
+   141704,
+   141705,
+   141706,
+   141707,
+   141708,
+   141709,
+   141710,
+   141711,
+   141712,
+   141713,
+   141714,
+   141715,
+   141716,
+   141717,
+   141718,
+   141719,
+   141720,
+   141721,
+   141722,
+   141723,
+   141724,
+   141725,
+   141726,
+   141727,
+   141728,
+   141729,
+   141730,
+   141731,
+   141732,
+   141733,
+   141734,
+   141735,
+   141736,
+   141737,
+   141738,
+   141739,
+   141740,
+   141741,
+   141742,
+   141743,
+   141744,
+   141745,
+   141746,
+   141747,
+   141748,
+   141749,
+   141750,
+   141751,
+   141752,
+   141753,
+   141754,
+   141755,
+   141756,
+   141757,
+   141758,
+   141759,
+   141760,
+   141761,
+   141762,
+   141763,
+   141764,
+   141765,
+   141766,
+   141767,
+   141768,
+   141769,
+   141770,
+   141771,
+   141772,
+   141773,
+   141774,
+   141775,
+   141776,
+   141777,
+   141778,
+   141779,
+   141780,
+   141781,
+   141782,
+   141783,
+   141784,
+   141785,
+   141786,
+   141787,
+   141788,
+   141789,
+   141790,
+   141791,
+   141792,
+   141793,
+   141794,
+   141795,
+   141796,
+   141797,
+   141798,
+   141799,
+   141800,
+   141801,
+   141802,
+   141803,
+   141804,
+   141805,
+   141806,
+   141807,
+   141808,
+   141809,
+   141810,
+   141811,
+   141812,
+   141813,
+   141814,
+   141815,
+   141816,
+   141817,
+   141818,
+   141819,
+   141820,
+   141821,
+   141822,
+   141823,
+   141824,
+   141825,
+   141826,
+   141827,
+   141828,
+   141829,
+   141830,
+   141831,
+   141832,
+   141833,
+   141834,
+   141835,
+   141836,
+   141837,
+   141838,
+   141839,
+   141840,
+   141841,
+   141842,
+   141843,
+   141844,
+   141845,
+   141846,
+   141847,
+   141848,
+   141849,
+   141850,
+   141851,
+   141852,
+   141853,
+   141854,
+   141855,
+   141856,
+   141857,
+   141858,
+   141859,
+   141860,
+   141861,
+   141862,
+   141863,
+   141864,
+   141865,
+   141866,
+   141867,
+   141868,
+   141869,
+   141870,
+   141871,
+   141872,
+   141873,
+   141874,
+   141875,
+   141876,
+   141877,
+   141878,
+   141879,
+   141880,
+   141881,
+   141882,
+   141883,
+   141884,
+   141885,
+   141886,
+   141887,
+   141888,
+   141889,
+   141890,
+   141891,
+   141892,
+   141893,
+   141894,
+   141895,
+   141896,
+   141897,
+   141898,
+   141899,
+   141900,
+   141901,
+   141902,
+   141903,
+   141904,
+   141905,
+   141906,
+   141907,
+   141908,
+   141909,
+   141910,
+   141911,
+   141912,
+   141913,
+   141914,
+   141915,
+   141916,
+   141917,
+   141918,
+   141919,
+   141920,
+   141921,
+   141922,
+   141923,
+   141924,
+   141925,
+   141926,
+   141927,
+   141928,
+   141929,
+   141930,
+   141931,
+   141932,
+   141933,
+   141934,
+   141935,
+   141936,
+   141937,
+   141938,
+   141939,
+   141940,
+   141941,
+   141942,
+   141943,
+   141944,
+   141945,
+   141946,
+   141947,
+   141948,
+   141949,
+   141950,
+   141951,
+   141952,
+   141953,
+   141954,
+   141955,
+   141956,
+   141957,
+   141958,
+   141959,
+   141960,
+   141961,
+   141962,
+   141963,
+   141964,
+   141965,
+   141966,
+   141967,
+   141968,
+   141969,
+   141970,
+   141971,
+   141972,
+   141973,
+   141974,
+   141975,
+   141976,
+   141977,
+   141978,
+   141979,
+   141980,
+   141981,
+   141982,
+   141983,
+   141984,
+   141985,
+   141986,
+   141987,
+   141988,
+   141989,
+   141990,
+   141991,
+   141992,
+   141993,
+   141994,
+   141995,
+   141996,
+   141997,
+   141998,
+   141999,
+   142000,
+   142001,
+   142002,
+   142003,
+   142004,
+   142005,
+   142006,
+   142007,
+   142008,
+   142009,
+   142010,
+   142011
+  ],
+  "params": {
+   "ours": {
+    "same": 0.7
+   }
+  }
+ },
+ "seeds": [
+  142012,
+  142013,
+  142014,
+  142015,
+  142016,
+  142017,
+  142018,
+  142019,
+  142020,
+  142021,
+  142022,
+  142023,
+  142024,
+  142025,
+  142026,
+  142027,
+  142028,
+  142029,
+  142030,
+  142031,
+  142032,
+  142033,
+  142034,
+  142035,
+  142036,
+  142037,
+  142038,
+  142039,
+  142040,
+  142041,
+  142042,
+  142043,
+  142044,
+  142045,
+  142046,
+  142047,
+  142048,
+  142049,
+  142050,
+  142051,
+  142052,
+  142053,
+  142054,
+  142055,
+  142056,
+  142057,
+  142058,
+  142059,
+  142060,
+  142061,
+  142062,
+  142063,
+  142064,
+  142065,
+  142066,
+  142067,
+  142068,
+  142069,
+  142070,
+  142071
+ ],
+ "smoke_seeds": [
+  142072,
+  142073
+ ],
+ "arms": {
+  "main": {
+   "ours": {
+    "same": 0.7
+   }
+  }
+ },
+ "gates": [
+  {
+   "id": "johnny-beats-a-new-one",
+   "claim": "Johnny about Marie: a kept life foretells the other in new situations at least 0.5 better (Brier x100) than knowing only people",
+   "metric": "johnny_beats_new",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.5,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "marie-beats-a-new-one",
+   "claim": "Marie about Johnny: a kept life foretells the other in new situations at least 0.5 better (Brier x100) than knowing only people",
+   "metric": "marie_beats_new",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.5,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "johnny-beats-the-last-stretch",
+   "claim": "Johnny about Marie: and at least 0.25 better than remembering only the last stretch",
+   "metric": "johnny_beats_last",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.25,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "marie-beats-the-last-stretch",
+   "claim": "Marie about Johnny: and at least 0.25 better than remembering only the last stretch",
+   "metric": "marie_beats_last",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.25,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "johnny-beats-one-number",
+   "claim": "Johnny about Marie: and at least 0.1 better than one learned number about the other",
+   "metric": "johnny_beats_one",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.1,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "marie-beats-one-number",
+   "claim": "Marie about Johnny: and at least 0.1 better than one learned number about the other",
+   "metric": "marie_beats_one",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.1,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "johnny-most-of-the-gain",
+   "claim": "Johnny about Marie: and brings at least 60 of 100 parts of what the same history could bring",
+   "metric": "johnny_most_of_it",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "marie-most-of-the-gain",
+   "claim": "Marie about Johnny: and brings at least 60 of 100 parts of what the same history could bring",
+   "metric": "marie_most_of_it",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "two-alike",
+   "claim": "Of two who did things as often, he sees in at least 60 of 100 new situations where they part which way",
+   "metric": "both_twins_keeps",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 60.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "worse-if-the-other-has-changed",
+   "claim": "If the other has changed out of sight, a kept life is at least 0.2 worse than none",
+   "metric": "both_changed_costs",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.2,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "worth-something-to-the-other",
+   "claim": "The place: a kept life brings at least half of what the same history could, however little that is",
+   "metric": "both_half_of_what_it_could_pay",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "better-than-trusting-all",
+   "claim": "Over four worlds he isn't told apart, having learned how far it reaches is at least 0.3 better than taking all of it to reach",
+   "metric": "both_over_worlds_sure",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.3,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "better-than-a-fixed-part",
+   "claim": "and at least 0.1 better than the best fixed part",
+   "metric": "both_over_worlds_fixed",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 0.1,
+   "min_seed_share": 0.0
+  }
+ ],
+ "sensitivity": [
+  {
+   "assumption": "how far somebody is the same person in another kind of situation",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 0.7,
+   "values": [
+    0.3,
+    0.7,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "same",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in what each circumstance means to them",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "weighs",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in how ready they are",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "ready",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what two circumstances do together, beyond adding up",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 0.15,
+   "values": [
+    0.0,
+    0.15,
+    0.3
+   ],
+   "set": {
+    "dial": [
+     "mixes",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he saw her in each stretch",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 30,
+   "values": [
+    10,
+    30,
+    60
+   ],
+   "set": {
+    "dial": [
+     "occasions",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many people he had known before",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 20,
+   "values": [
+    5,
+    20,
+    60
+   ],
+   "set": {
+    "dial": [
+     "earlier",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he had seen each of those in another kind of situation",
+   "gate": "johnny-beats-a-new-one",
+   "authored": 10,
+   "values": [
+    3,
+    10,
+    30
+   ],
+   "set": {
+    "dial": [
+     "later",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far somebody is the same person in another kind of situation",
+   "gate": "marie-beats-a-new-one",
+   "authored": 0.7,
+   "values": [
+    0.3,
+    0.7,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "same",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in what each circumstance means to them",
+   "gate": "marie-beats-a-new-one",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "weighs",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in how ready they are",
+   "gate": "marie-beats-a-new-one",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "ready",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what two circumstances do together, beyond adding up",
+   "gate": "marie-beats-a-new-one",
+   "authored": 0.15,
+   "values": [
+    0.0,
+    0.15,
+    0.3
+   ],
+   "set": {
+    "dial": [
+     "mixes",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he saw her in each stretch",
+   "gate": "marie-beats-a-new-one",
+   "authored": 30,
+   "values": [
+    10,
+    30,
+    60
+   ],
+   "set": {
+    "dial": [
+     "occasions",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many people he had known before",
+   "gate": "marie-beats-a-new-one",
+   "authored": 20,
+   "values": [
+    5,
+    20,
+    60
+   ],
+   "set": {
+    "dial": [
+     "earlier",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he had seen each of those in another kind of situation",
+   "gate": "marie-beats-a-new-one",
+   "authored": 10,
+   "values": [
+    3,
+    10,
+    30
+   ],
+   "set": {
+    "dial": [
+     "later",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far somebody is the same person in another kind of situation",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 0.7,
+   "values": [
+    0.3,
+    0.7,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "same",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in what each circumstance means to them",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "weighs",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in how ready they are",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "ready",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what two circumstances do together, beyond adding up",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 0.15,
+   "values": [
+    0.0,
+    0.15,
+    0.3
+   ],
+   "set": {
+    "dial": [
+     "mixes",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he saw her in each stretch",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 30,
+   "values": [
+    10,
+    30,
+    60
+   ],
+   "set": {
+    "dial": [
+     "occasions",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many people he had known before",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 20,
+   "values": [
+    5,
+    20,
+    60
+   ],
+   "set": {
+    "dial": [
+     "earlier",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he had seen each of those in another kind of situation",
+   "gate": "johnny-beats-the-last-stretch",
+   "authored": 10,
+   "values": [
+    3,
+    10,
+    30
+   ],
+   "set": {
+    "dial": [
+     "later",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far somebody is the same person in another kind of situation",
+   "gate": "johnny-beats-one-number",
+   "authored": 0.7,
+   "values": [
+    0.3,
+    0.7,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "same",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in what each circumstance means to them",
+   "gate": "johnny-beats-one-number",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "weighs",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in how ready they are",
+   "gate": "johnny-beats-one-number",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "ready",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what two circumstances do together, beyond adding up",
+   "gate": "johnny-beats-one-number",
+   "authored": 0.15,
+   "values": [
+    0.0,
+    0.15,
+    0.3
+   ],
+   "set": {
+    "dial": [
+     "mixes",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he saw her in each stretch",
+   "gate": "johnny-beats-one-number",
+   "authored": 30,
+   "values": [
+    10,
+    30,
+    60
+   ],
+   "set": {
+    "dial": [
+     "occasions",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many people he had known before",
+   "gate": "johnny-beats-one-number",
+   "authored": 20,
+   "values": [
+    5,
+    20,
+    60
+   ],
+   "set": {
+    "dial": [
+     "earlier",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he had seen each of those in another kind of situation",
+   "gate": "johnny-beats-one-number",
+   "authored": 10,
+   "values": [
+    3,
+    10,
+    30
+   ],
+   "set": {
+    "dial": [
+     "later",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far somebody is the same person in another kind of situation",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 0.7,
+   "values": [
+    0.3,
+    0.7,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "same",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in what each circumstance means to them",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "weighs",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far people differ in how ready they are",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 0.6,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "ready",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what two circumstances do together, beyond adding up",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 0.15,
+   "values": [
+    0.0,
+    0.15,
+    0.3
+   ],
+   "set": {
+    "dial": [
+     "mixes",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he saw her in each stretch",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 30,
+   "values": [
+    10,
+    30,
+    60
+   ],
+   "set": {
+    "dial": [
+     "occasions",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how many people he had known before",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 20,
+   "values": [
+    5,
+    20,
+    60
+   ],
+   "set": {
+    "dial": [
+     "earlier",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often he had seen each of those in another kind of situation",
+   "gate": "johnny-most-of-the-gain",
+   "authored": 10,
+   "values": [
+    3,
+    10,
+    30
+   ],
+   "set": {
+    "dial": [
+     "later",
+     "VALUE"
+    ]
+   }
+  }
+ ]
+}

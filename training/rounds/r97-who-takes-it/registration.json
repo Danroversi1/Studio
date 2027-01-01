@@ -1,0 +1,7 @@
+{
+  "round_sha256": "f4f16f04fc5dbab6c8a3f324b74dae3ec249bdc1a3cff0a2d44a93ff73d4193e",
+  "simulator_sha256": {
+    "sims/who_takes_it.py": "17954ced74217a46ac17d3fbfa9385d6ff11f87bf16c89c305473cd142ea5f5e"
+  },
+  "registration_id": "19b4fd5bcedc4a76"
+}

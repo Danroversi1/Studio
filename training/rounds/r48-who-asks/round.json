@@ -1,0 +1,1096 @@
+{
+  "question": "Johnny says nothing about the crash. Marie, Ilya and the Newscaster each see only their own side of him. Who asks, whom does he tell first, and what does it change?",
+  "kind": "round 46's joined world, where those around him decide whether to ask; scored on couples never used; outside canon",
+  "follows": "r47-inner-lives",
+  "simulator": {
+    "module": "sims.who_asks",
+    "files": [
+      "sims/who_asks.py",
+      "sims/one_johnny.py",
+      "sims/telling.py",
+      "sims/responsibility.py",
+      "sims/the_chain.py",
+      "sims/at_work.py",
+      "checkpoints/r45-telling.json",
+      "sims/bad_spell.py",
+      "sims/hurt.py",
+      "sims/good_word.py",
+      "sims/new_couples.py",
+      "sims/fresh_years.py",
+      "sims/kept_offers.py",
+      "sims/round24.py",
+      "private/round24/SHA256SUMS",
+      "private/round24/Orbit24/home/pin.sha256",
+      "private/round24/Orbit24/home/repair.py",
+      "private/round24/Orbit24/home/policy24.py",
+      "private/round12/Orbit8/home/policy.py",
+      "private/round12/Orbit8/home/record.py",
+      "private/round12/Orbit8/home/week.py",
+      "private/round12/Orbit9/home/after_work.py",
+      "private/round12/Orbit12/home/calls.py",
+      "private/round24/Orbit13/home/evenings.py",
+      "private/round24/Orbit14/home/reader.py",
+      "private/round24/Orbit14/home/study.py",
+      "private/round24/Orbit15/home/bridge.py",
+      "private/round24/Orbit15/home/meaning.py",
+      "private/round24/Orbit15/home/run15.py",
+      "private/round24/Orbit15/home/world.py",
+      "private/round24/Orbit16/home/extend16.py",
+      "private/round24/Orbit16/home/roots16.py",
+      "private/round24/Orbit16/home/run16.py",
+      "private/round24/Orbit16/home/speak16.py",
+      "private/round24/Orbit17/home/extend17.py",
+      "private/round24/Orbit17/home/roots17.py",
+      "private/round24/Orbit17/home/run17.py",
+      "private/round24/Orbit17/home/twoviews.py",
+      "sims/he_changes.py",
+      "sims/more_chances.py",
+      "sims/his_word.py",
+      "checkpoints/r42-bad-spell.json"
+    ]
+  },
+  "training": {
+    "from": "r42-bad-spell",
+    "seeds": []
+  },
+  "seeds": [
+    66000,
+    66001,
+    66002,
+    66003,
+    66004,
+    66005,
+    66006,
+    66007,
+    66008,
+    66009,
+    66010,
+    66011,
+    66012,
+    66013,
+    66014,
+    66015,
+    66016,
+    66017,
+    66018,
+    66019,
+    66020,
+    66021,
+    66022,
+    66023,
+    66024,
+    66025,
+    66026,
+    66027,
+    66028,
+    66029,
+    66030,
+    66031,
+    66032,
+    66033,
+    66034,
+    66035,
+    66036,
+    66037,
+    66038,
+    66039,
+    66040,
+    66041,
+    66042,
+    66043,
+    66044,
+    66045,
+    66046,
+    66047,
+    66048,
+    66049,
+    66050,
+    66051,
+    66052,
+    66053,
+    66054,
+    66055,
+    66056,
+    66057,
+    66058,
+    66059,
+    66060,
+    66061,
+    66062,
+    66063,
+    66064,
+    66065,
+    66066,
+    66067,
+    66068,
+    66069,
+    66070,
+    66071,
+    66072,
+    66073,
+    66074,
+    66075,
+    66076,
+    66077,
+    66078,
+    66079,
+    66080,
+    66081,
+    66082,
+    66083,
+    66084,
+    66085,
+    66086,
+    66087,
+    66088,
+    66089,
+    66090,
+    66091,
+    66092,
+    66093,
+    66094,
+    66095,
+    66096,
+    66097,
+    66098,
+    66099,
+    66100,
+    66101,
+    66102,
+    66103,
+    66104,
+    66105,
+    66106,
+    66107,
+    66108,
+    66109,
+    66110,
+    66111,
+    66112,
+    66113,
+    66114,
+    66115,
+    66116,
+    66117,
+    66118,
+    66119,
+    66120,
+    66121,
+    66122,
+    66123,
+    66124,
+    66125,
+    66126,
+    66127,
+    66128,
+    66129,
+    66130,
+    66131,
+    66132,
+    66133,
+    66134,
+    66135,
+    66136,
+    66137,
+    66138,
+    66139,
+    66140,
+    66141,
+    66142,
+    66143,
+    66144,
+    66145,
+    66146,
+    66147,
+    66148,
+    66149,
+    66150,
+    66151,
+    66152,
+    66153,
+    66154,
+    66155,
+    66156,
+    66157,
+    66158,
+    66159,
+    66160,
+    66161,
+    66162,
+    66163,
+    66164,
+    66165,
+    66166,
+    66167,
+    66168,
+    66169,
+    66170,
+    66171,
+    66172,
+    66173,
+    66174,
+    66175,
+    66176,
+    66177,
+    66178,
+    66179,
+    66180,
+    66181,
+    66182,
+    66183,
+    66184,
+    66185,
+    66186,
+    66187,
+    66188,
+    66189,
+    66190,
+    66191,
+    66192,
+    66193,
+    66194,
+    66195,
+    66196,
+    66197,
+    66198,
+    66199,
+    66200,
+    66201,
+    66202,
+    66203,
+    66204,
+    66205,
+    66206,
+    66207,
+    66208,
+    66209,
+    66210,
+    66211,
+    66212,
+    66213,
+    66214,
+    66215,
+    66216,
+    66217,
+    66218,
+    66219,
+    66220,
+    66221,
+    66222,
+    66223,
+    66224,
+    66225,
+    66226,
+    66227,
+    66228,
+    66229,
+    66230,
+    66231,
+    66232,
+    66233,
+    66234,
+    66235,
+    66236,
+    66237,
+    66238,
+    66239,
+    66240,
+    66241,
+    66242,
+    66243,
+    66244,
+    66245,
+    66246,
+    66247,
+    66248,
+    66249,
+    66250,
+    66251,
+    66252,
+    66253,
+    66254,
+    66255,
+    66256,
+    66257,
+    66258,
+    66259,
+    66260,
+    66261,
+    66262,
+    66263,
+    66264,
+    66265,
+    66266,
+    66267,
+    66268,
+    66269,
+    66270,
+    66271,
+    66272,
+    66273,
+    66274,
+    66275,
+    66276,
+    66277,
+    66278,
+    66279,
+    66280,
+    66281,
+    66282,
+    66283,
+    66284,
+    66285,
+    66286,
+    66287,
+    66288,
+    66289,
+    66290,
+    66291,
+    66292,
+    66293,
+    66294,
+    66295,
+    66296,
+    66297,
+    66298,
+    66299,
+    66300,
+    66301,
+    66302,
+    66303,
+    66304,
+    66305,
+    66306,
+    66307,
+    66308,
+    66309,
+    66310,
+    66311,
+    66312,
+    66313,
+    66314,
+    66315,
+    66316,
+    66317,
+    66318,
+    66319,
+    66320,
+    66321,
+    66322,
+    66323,
+    66324,
+    66325,
+    66326,
+    66327,
+    66328,
+    66329,
+    66330,
+    66331,
+    66332,
+    66333,
+    66334,
+    66335,
+    66336,
+    66337,
+    66338,
+    66339,
+    66340,
+    66341,
+    66342,
+    66343,
+    66344,
+    66345,
+    66346,
+    66347,
+    66348,
+    66349,
+    66350,
+    66351,
+    66352,
+    66353,
+    66354,
+    66355,
+    66356,
+    66357,
+    66358,
+    66359,
+    66360,
+    66361,
+    66362,
+    66363,
+    66364,
+    66365,
+    66366,
+    66367,
+    66368,
+    66369,
+    66370,
+    66371,
+    66372,
+    66373,
+    66374,
+    66375,
+    66376,
+    66377,
+    66378,
+    66379,
+    66380,
+    66381,
+    66382,
+    66383,
+    66384,
+    66385,
+    66386,
+    66387,
+    66388,
+    66389,
+    66390,
+    66391,
+    66392,
+    66393,
+    66394,
+    66395,
+    66396,
+    66397,
+    66398,
+    66399,
+    66400,
+    66401,
+    66402,
+    66403,
+    66404,
+    66405,
+    66406,
+    66407,
+    66408,
+    66409,
+    66410,
+    66411,
+    66412,
+    66413,
+    66414,
+    66415,
+    66416,
+    66417,
+    66418,
+    66419,
+    66420,
+    66421,
+    66422,
+    66423,
+    66424,
+    66425,
+    66426,
+    66427,
+    66428,
+    66429,
+    66430,
+    66431,
+    66432,
+    66433,
+    66434,
+    66435,
+    66436,
+    66437,
+    66438,
+    66439,
+    66440,
+    66441,
+    66442,
+    66443,
+    66444,
+    66445,
+    66446,
+    66447,
+    66448,
+    66449,
+    66450,
+    66451,
+    66452,
+    66453,
+    66454,
+    66455,
+    66456,
+    66457,
+    66458,
+    66459,
+    66460,
+    66461,
+    66462,
+    66463,
+    66464,
+    66465,
+    66466,
+    66467,
+    66468,
+    66469,
+    66470,
+    66471,
+    66472,
+    66473,
+    66474,
+    66475,
+    66476,
+    66477,
+    66478,
+    66479,
+    66480,
+    66481,
+    66482,
+    66483,
+    66484,
+    66485,
+    66486,
+    66487,
+    66488,
+    66489,
+    66490,
+    66491,
+    66492,
+    66493,
+    66494,
+    66495,
+    66496,
+    66497,
+    66498,
+    66499,
+    66500,
+    66501,
+    66502,
+    66503,
+    66504,
+    66505,
+    66506,
+    66507,
+    66508,
+    66509,
+    66510,
+    66511,
+    66512,
+    66513,
+    66514,
+    66515,
+    66516,
+    66517,
+    66518,
+    66519,
+    66520,
+    66521,
+    66522,
+    66523,
+    66524,
+    66525,
+    66526,
+    66527,
+    66528,
+    66529,
+    66530,
+    66531,
+    66532,
+    66533,
+    66534,
+    66535,
+    66536,
+    66537,
+    66538,
+    66539,
+    66540,
+    66541,
+    66542,
+    66543,
+    66544,
+    66545,
+    66546,
+    66547,
+    66548,
+    66549,
+    66550,
+    66551,
+    66552,
+    66553,
+    66554,
+    66555,
+    66556,
+    66557,
+    66558,
+    66559,
+    66560,
+    66561,
+    66562,
+    66563,
+    66564,
+    66565,
+    66566,
+    66567,
+    66568,
+    66569,
+    66570,
+    66571,
+    66572,
+    66573,
+    66574,
+    66575,
+    66576,
+    66577,
+    66578,
+    66579,
+    66580,
+    66581,
+    66582,
+    66583,
+    66584,
+    66585,
+    66586,
+    66587,
+    66588,
+    66589,
+    66590,
+    66591,
+    66592,
+    66593,
+    66594,
+    66595,
+    66596,
+    66597,
+    66598,
+    66599
+  ],
+  "smoke_seeds": [
+    90018,
+    90019
+  ],
+  "arms": {
+    "nobody": {
+      "asking": []
+    },
+    "marie": {
+      "asking": [
+        "marie"
+      ]
+    },
+    "ilya": {
+      "asking": [
+        "ilya"
+      ]
+    },
+    "newscaster": {
+      "asking": [
+        "newscaster"
+      ]
+    },
+    "all": {
+      "asking": [
+        "marie",
+        "ilya",
+        "newscaster"
+      ]
+    }
+  },
+  "gates": [
+    {
+      "id": "asking-gets-it-out",
+      "claim": "If all three ask when something troubles them, he tells someone in at least 85 of 100 stories",
+      "metric": "told",
+      "arm": "all",
+      "op": ">=",
+      "threshold": 85.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "marie-hears-first",
+      "claim": "Marie is the first he tells in more than a third of all stories",
+      "metric": "first_marie",
+      "arm": "all",
+      "op": ">=",
+      "threshold": 33.4,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "marie-asking-saves-her-faith",
+      "claim": "If only Marie asks, she ends with faith in him at least 5 points more of the time than if nobody does",
+      "metric": "marie_faith_late",
+      "arm": "marie",
+      "op": ">=",
+      "threshold": 5.0,
+      "min_seed_share": 0.0,
+      "minus": "nobody"
+    },
+    {
+      "id": "ilya-asking-steadies-him",
+      "claim": "If only Ilya asks, Johnny doubts himself for at least 3 fewer pieces of work in 100",
+      "metric": "lost_faith",
+      "arm": "ilya",
+      "op": "<=",
+      "threshold": -3.0,
+      "min_seed_share": 0.0,
+      "minus": "nobody"
+    },
+    {
+      "id": "ilya-asking-reaches-marie",
+      "claim": "And Marie, who is told nothing, ends with faith in him at least 5 points more of the time",
+      "metric": "marie_faith_late",
+      "arm": "ilya",
+      "op": ">=",
+      "threshold": 5.0,
+      "min_seed_share": 0.0,
+      "minus": "nobody"
+    },
+    {
+      "id": "newscaster-asking-hurts-him",
+      "claim": "If only the Newscaster asks, Johnny doubts himself for more pieces of work than if nobody does",
+      "metric": "lost_faith",
+      "arm": "newscaster",
+      "op": ">=",
+      "threshold": 0.0,
+      "min_seed_share": 0.0,
+      "minus": "nobody"
+    },
+    {
+      "id": "it-gets-aired",
+      "claim": "If all three ask, it is on air in at least 25 of 100 stories",
+      "metric": "aired",
+      "arm": "all",
+      "op": ">=",
+      "threshold": 25.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how often someone who is troubled asks",
+      "gate": "asking-gets-it-out",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "asking-gets-it-out",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "asking-gets-it-out",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often someone who is troubled asks",
+      "gate": "marie-hears-first",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much work passes between two meetings with a friend",
+      "gate": "marie-hears-first",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20
+      ],
+      "set": {
+        "dial": [
+          "meets",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much hurt leaves nothing of his commitment to come home",
+      "gate": "marie-hears-first",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "his_limit",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often someone who is troubled asks",
+      "gate": "marie-asking-saves-her-faith",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "marie-asking-saves-her-faith",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "marie-asking-saves-her-faith",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often someone who is troubled asks",
+      "gate": "ilya-asking-steadies-him",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "ilya-asking-steadies-him",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much work passes between two meetings with a friend",
+      "gate": "ilya-asking-steadies-him",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20
+      ],
+      "set": {
+        "dial": [
+          "meets",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much work passes between two meetings with a friend",
+      "gate": "ilya-asking-reaches-marie",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20
+      ],
+      "set": {
+        "dial": [
+          "meets",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "ilya-asking-reaches-marie",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much hurt leaves nothing of his commitment to come home",
+      "gate": "ilya-asking-reaches-marie",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "dial": [
+          "his_limit",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much work passes between two meetings with a friend",
+      "gate": "newscaster-asking-hurts-him",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20
+      ],
+      "set": {
+        "dial": [
+          "meets",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "newscaster-asking-hurts-him",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "newscaster-asking-hurts-him",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often someone who is troubled asks",
+      "gate": "it-gets-aired",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "it-gets-aired",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much work passes between two meetings with a friend",
+      "gate": "it-gets-aired",
+      "authored": 10,
+      "values": [
+        5,
+        10,
+        20
+      ],
+      "set": {
+        "dial": [
+          "meets",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "round_sha256": "3750ac8c52b1f8764a6b3cca913e5b5175e0bf5f19bc2bada7aacb71a7e5db9d",
+  "simulator_sha256": {
+    "sims/stand_down.py": "279915dd1560f5ac0d3d56d9ce4c23282cd9894d5bf3458ca6898804bd937581",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f"
+  },
+  "registration_id": "a3a21a6efb530a8b"
+}

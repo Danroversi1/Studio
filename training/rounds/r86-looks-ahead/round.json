@@ -1,0 +1,521 @@
+{
+  "question": "Can the learner choose a warning by its signal and its price, and give something up today for what comes weeks later?",
+  "kind": "a test of the learner on two problems with a known best plan; every number planted; nothing here belongs in the story",
+  "follows": "r84-control-again",
+  "simulator": {
+    "module": "sims.looks_ahead",
+    "files": [
+      "sims/looks_ahead.py"
+    ]
+  },
+  "seeds": [
+    115046,
+    115047,
+    115048,
+    115049,
+    115050,
+    115051,
+    115052,
+    115053,
+    115054,
+    115055,
+    115056,
+    115057,
+    115058,
+    115059,
+    115060,
+    115061,
+    115062,
+    115063,
+    115064,
+    115065,
+    115066,
+    115067,
+    115068,
+    115069,
+    115070,
+    115071,
+    115072,
+    115073,
+    115074,
+    115075,
+    115076,
+    115077,
+    115078,
+    115079,
+    115080,
+    115081,
+    115082,
+    115083,
+    115084,
+    115085
+  ],
+  "smoke_seeds": [
+    115044,
+    115045
+  ],
+  "arms": {
+    "warn": {
+      "problem": "warning",
+      "report": "planted"
+    },
+    "warn_reversed": {
+      "problem": "warning",
+      "report": "reversed"
+    },
+    "warn_noise": {
+      "problem": "warning",
+      "report": "noise"
+    },
+    "warn_blind": {
+      "problem": "warning",
+      "report": "none"
+    },
+    "warn_as_before": {
+      "problem": "warning",
+      "report": "planted",
+      "before": true
+    },
+    "now": {
+      "problem": "repair",
+      "report": "planted"
+    },
+    "now_reversed": {
+      "problem": "repair",
+      "report": "reversed"
+    },
+    "now_noise": {
+      "problem": "repair",
+      "report": "noise"
+    },
+    "now_blind": {
+      "problem": "repair",
+      "report": "none"
+    },
+    "now_today_only": {
+      "problem": "repair",
+      "report": "planted",
+      "looks": 0.0
+    },
+    "now_broken": {
+      "problem": "repair",
+      "report": "planted",
+      "broken": true
+    },
+    "later": {
+      "problem": "repair",
+      "report": "planted",
+      "later": true
+    },
+    "later_blind": {
+      "problem": "repair",
+      "report": "none",
+      "later": true
+    },
+    "later_today_only": {
+      "problem": "repair",
+      "report": "planted",
+      "later": true,
+      "looks": 0.0
+    },
+    "later_broken": {
+      "problem": "repair",
+      "report": "planted",
+      "later": true,
+      "broken": true
+    }
+  },
+  "gates": [
+    {
+      "id": "warn-money",
+      "claim": "Warning, with the report: at least 674 of a possible 680 per 1,000",
+      "metric": "money",
+      "arm": "warn",
+      "op": ">=",
+      "threshold": 674.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn-gain",
+      "claim": "Warning, with the report: at least 24 of the 30 that the report is worth",
+      "metric": "money",
+      "arm": "warn",
+      "op": ">=",
+      "threshold": 24.0,
+      "min_seed_share": 1.0,
+      "minus": "warn_blind"
+    },
+    {
+      "id": "warn-wrong",
+      "claim": "Warning, with the report: no more than 120 wrong uses per 1,000",
+      "metric": "wrong",
+      "arm": "warn",
+      "op": "<=",
+      "threshold": 120.000001,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn-when-it-works",
+      "claim": "Warning, with the report: warns when a warning works",
+      "metric": "warns_if_it_works",
+      "arm": "warn",
+      "op": ">=",
+      "threshold": 95.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn-when-it-fails",
+      "claim": "Warning, with the report: doesn't when it fails",
+      "metric": "warns_if_it_fails",
+      "arm": "warn",
+      "op": "<=",
+      "threshold": 5.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn-probes",
+      "claim": "Warning, with the report: all forced decisions answer to report, price and check",
+      "metric": "probes",
+      "arm": "warn",
+      "op": ">=",
+      "threshold": 100.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn_reversed-money",
+      "claim": "Warning, with the report turned round: at least 674 of a possible 680 per 1,000",
+      "metric": "money",
+      "arm": "warn_reversed",
+      "op": ">=",
+      "threshold": 674.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn_reversed-gain",
+      "claim": "Warning, with the report turned round: at least 24 of the 30 that the report is worth",
+      "metric": "money",
+      "arm": "warn_reversed",
+      "op": ">=",
+      "threshold": 24.0,
+      "min_seed_share": 1.0,
+      "minus": "warn_blind"
+    },
+    {
+      "id": "warn_reversed-wrong",
+      "claim": "Warning, with the report turned round: no more than 120 wrong uses per 1,000",
+      "metric": "wrong",
+      "arm": "warn_reversed",
+      "op": "<=",
+      "threshold": 120.000001,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn_reversed-when-it-works",
+      "claim": "Warning, with the report turned round: warns when a warning works",
+      "metric": "warns_if_it_works",
+      "arm": "warn_reversed",
+      "op": ">=",
+      "threshold": 95.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn_reversed-when-it-fails",
+      "claim": "Warning, with the report turned round: doesn't when it fails",
+      "metric": "warns_if_it_fails",
+      "arm": "warn_reversed",
+      "op": "<=",
+      "threshold": 5.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "warn_reversed-probes",
+      "claim": "Warning, with the report turned round: all forced decisions answer to report, price and check",
+      "metric": "probes",
+      "arm": "warn_reversed",
+      "op": ">=",
+      "threshold": 100.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "blind-money",
+      "claim": "Warning, without a report: at least 647 of 650",
+      "metric": "money",
+      "arm": "warn_blind",
+      "op": ">=",
+      "threshold": 647.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "blind-wrong",
+      "claim": "Warning, without a report: no more than 120 wrong uses",
+      "metric": "wrong",
+      "arm": "warn_blind",
+      "op": "<=",
+      "threshold": 120.000001,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "noise-gains-nothing",
+      "claim": "Warning, a meaningless report gains at most 3",
+      "metric": "money",
+      "arm": "warn_noise",
+      "op": "<=",
+      "threshold": 3.0,
+      "min_seed_share": 1.0,
+      "minus": "warn_blind"
+    },
+    {
+      "id": "noise-costs-nothing",
+      "claim": "Warning, a meaningless report costs at most 3",
+      "metric": "money",
+      "arm": "warn_noise",
+      "op": ">=",
+      "threshold": -3.0,
+      "min_seed_share": 1.0,
+      "minus": "warn_blind"
+    },
+    {
+      "id": "noise-ignored",
+      "claim": "Warning, a meaningless report doesn't change how often he warns",
+      "metric": "by_label",
+      "arm": "warn_noise",
+      "op": "<=",
+      "threshold": 5.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "the-old-way-misses-it",
+      "claim": "The way of round 84 gains at most 6 of the 30",
+      "metric": "money",
+      "arm": "warn_as_before",
+      "op": "<=",
+      "threshold": 6.0,
+      "min_seed_share": 1.0,
+      "minus": "warn_blind"
+    },
+    {
+      "id": "now-cost",
+      "claim": "Repair, cost at once: at most 56.31, where 53.67 is best",
+      "metric": "cost",
+      "arm": "now",
+      "op": "<=",
+      "threshold": 56.310069,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "now-report",
+      "claim": "Repair, cost at once: at least 80% of what the report is worth",
+      "metric": "cost",
+      "arm": "now",
+      "op": "<=",
+      "threshold": -10.562257,
+      "min_seed_share": 1.0,
+      "minus": "now_blind"
+    },
+    {
+      "id": "now-reversed",
+      "claim": "The same with the report turned round",
+      "metric": "cost",
+      "arm": "now_reversed",
+      "op": "<=",
+      "threshold": 56.310069,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "now-probes",
+      "claim": "Repair, cost at once: all forced decisions right",
+      "metric": "probes",
+      "arm": "now",
+      "op": ">=",
+      "threshold": 100.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "now-noise",
+      "claim": "Repair, a meaningless report: at most 67.37, where 66.87 is best",
+      "metric": "cost",
+      "arm": "now_noise",
+      "op": "<=",
+      "threshold": 67.372326,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "now-noise-gains-nothing",
+      "claim": "Repair, a meaningless report gains at most 0.5",
+      "metric": "cost",
+      "arm": "now_noise",
+      "op": ">=",
+      "threshold": -0.5,
+      "min_seed_share": 1.0,
+      "minus": "now_blind"
+    },
+    {
+      "id": "later-cost",
+      "claim": "Repair, cost from day 43 on: at most 34.30, where 32.41 is best",
+      "metric": "cost",
+      "arm": "later",
+      "op": "<=",
+      "threshold": 34.301147,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "later-report",
+      "claim": "Repair, cost from day 43 on: at least 80% of what the report is worth",
+      "metric": "cost",
+      "arm": "later",
+      "op": "<=",
+      "threshold": -7.550969,
+      "min_seed_share": 1.0,
+      "minus": "later_blind"
+    },
+    {
+      "id": "later-foresight",
+      "claim": "Repair, cost from day 43 on: at least 80% of what looking ahead is worth",
+      "metric": "cost",
+      "arm": "later",
+      "op": "<=",
+      "threshold": -7.669276,
+      "min_seed_share": 1.0,
+      "minus": "later_today_only"
+    },
+    {
+      "id": "later-probes",
+      "claim": "Repair, cost from day 43 on: all forced decisions right",
+      "metric": "probes",
+      "arm": "later",
+      "op": ">=",
+      "threshold": 100.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "today-only-never-repairs",
+      "claim": "Who counts only today never repairs, cost from day 43 on",
+      "metric": "ever_repairs",
+      "arm": "later_today_only",
+      "op": "<=",
+      "threshold": 0.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "today-only-never-repairs-now",
+      "claim": "Nor with the cost at once",
+      "metric": "ever_repairs",
+      "arm": "now_today_only",
+      "op": "<=",
+      "threshold": 0.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "a-useless-repair",
+      "claim": "If a repair changes nothing, nobody repairs",
+      "metric": "ever_repairs",
+      "arm": "now_broken",
+      "op": "<=",
+      "threshold": 0.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "a-useless-repair-later",
+      "claim": "Nor with the cost from day 43 on",
+      "metric": "ever_repairs",
+      "arm": "later_broken",
+      "op": "<=",
+      "threshold": 0.0,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "no-hint",
+      "claim": "Nothing in a day's account says that a repair will pay",
+      "metric": "hint_in_the_account",
+      "arm": "later",
+      "op": "<=",
+      "threshold": 1e-06,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "now-right-days",
+      "claim": "Repair, cost at once: the same plan on unrelated reports costs at least 16.02 more",
+      "metric": "right_days",
+      "arm": "now",
+      "op": ">=",
+      "threshold": 16.020847,
+      "min_seed_share": 1.0
+    },
+    {
+      "id": "later-right-days",
+      "claim": "Repair, cost from day 43 on: the same plan on unrelated reports costs at least 9.89 more",
+      "metric": "right_days",
+      "arm": "later",
+      "op": ">=",
+      "threshold": 9.892307,
+      "min_seed_share": 1.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how many lives he can try",
+      "gate": "now-cost",
+      "authored": 40000,
+      "values": [
+        2500,
+        10000,
+        40000
+      ],
+      "set": {
+        "lives": "VALUE"
+      }
+    },
+    {
+      "assumption": "how many lives he can try",
+      "gate": "later-cost",
+      "authored": 40000,
+      "values": [
+        2500,
+        10000,
+        40000
+      ],
+      "set": {
+        "lives": "VALUE"
+      }
+    },
+    {
+      "assumption": "how many lives he can try",
+      "gate": "later-probes",
+      "authored": 40000,
+      "values": [
+        2500,
+        10000,
+        40000
+      ],
+      "set": {
+        "lives": "VALUE"
+      }
+    },
+    {
+      "assumption": "how many findings he can try",
+      "gate": "warn-gain",
+      "authored": 400000,
+      "values": [
+        25000,
+        100000,
+        400000
+      ],
+      "set": {
+        "tries": "VALUE"
+      }
+    },
+    {
+      "assumption": "how many findings he can try",
+      "gate": "warn-probes",
+      "authored": 400000,
+      "values": [
+        25000,
+        100000,
+        400000
+      ],
+      "set": {
+        "tries": "VALUE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "question": "Dan: as they try to fix the problem, the consequences are more catastrophic. In the same world, is it worse the more of them may use a repair, although each repair solves what it is meant for?",
+  "kind": "Dan's direction of December 29, GPT's rule that each success prepares the next failure and GPT's comparisons on matched worlds, Claude's program and numbers; who chooses what follows from what they learned from many earlier histories; Ilya's warning and Johnny's question to Mr X are set by hand; all numbers assumed; outside canon except for Dan's sentence and the order in which they are asked",
+  "follows": "r130-the-last-resort",
+  "simulator": {
+    "module": "sims.each_fix",
+    "files": [
+      "sims/each_fix.py"
+    ]
+  },
+  "seeds": [
+    140138,
+    140139,
+    140140,
+    140141,
+    140142,
+    140143,
+    140144,
+    140145,
+    140146,
+    140147,
+    140148,
+    140149,
+    140150,
+    140151,
+    140152,
+    140153,
+    140154,
+    140155,
+    140156,
+    140157,
+    140158,
+    140159,
+    140160,
+    140161,
+    140162,
+    140163,
+    140164,
+    140165,
+    140166,
+    140167,
+    140168,
+    140169,
+    140170,
+    140171,
+    140172,
+    140173,
+    140174,
+    140175,
+    140176,
+    140177,
+    140178,
+    140179,
+    140180,
+    140181,
+    140182,
+    140183,
+    140184,
+    140185,
+    140186,
+    140187,
+    140188,
+    140189,
+    140190,
+    140191,
+    140192,
+    140193,
+    140194,
+    140195,
+    140196,
+    140197,
+    140198,
+    140199,
+    140200,
+    140201,
+    140202,
+    140203,
+    140204,
+    140205,
+    140206,
+    140207,
+    140208,
+    140209,
+    140210,
+    140211,
+    140212,
+    140213,
+    140214,
+    140215,
+    140216,
+    140217,
+    140218,
+    140219,
+    140220,
+    140221,
+    140222,
+    140223,
+    140224,
+    140225,
+    140226,
+    140227,
+    140228,
+    140229,
+    140230,
+    140231,
+    140232,
+    140233,
+    140234,
+    140235,
+    140236,
+    140237
+  ],
+  "smoke_seeds": [
+    140238,
+    140239
+  ],
+  "arms": {
+    "main": {}
+  },
+  "gates": [
+    {
+      "id": "one-repair",
+      "claim": "Beyond everybody, letting one of them use a repair adds at least 2 months of harm over letting nobody",
+      "metric": "first_adds_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "two-repairs",
+      "claim": "Letting two use one adds at least another 1.8",
+      "metric": "second_adds_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 1.8,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "three-repairs",
+      "claim": "And three at least another 0.2",
+      "metric": "third_adds_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.2,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "against-doing-nothing",
+      "claim": "All free to choose, there are at least 4 more months of harm than if everybody does nothing",
+      "metric": "free_adds_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "catastrophe",
+      "claim": "At least 20 of 100 such histories reach a moment as bad as everybody being hit",
+      "metric": "catastrophe_free_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "grows",
+      "claim": "The failure after the government's repair is larger than the one after the lab's by at least 0.1",
+      "metric": "grows",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.1,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "each-one-works",
+      "claim": "At least 70 of 100 of Armand's repairs solve what he was asked to solve",
+      "metric": "solved_armand_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 70.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "hurry",
+      "claim": "At least 45 of 100 Armands use it at once, without a trial",
+      "metric": "at_once_armand_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 45.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "right-in-ordinary-kinds",
+      "claim": "In ordinary kinds the same people gain at least 7 months over doing nothing",
+      "metric": "fix_pays_ordinary",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 7.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-warning",
+      "claim": "Ilya's warning prevents at least 0.4",
+      "metric": "call_spares_beyond",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.4,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "too-late-for-the-question",
+      "claim": "Johnny's question to Mr X changes less than 0.1",
+      "metric": "question_spares_beyond",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.1,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how much more people rely on it after a good month",
+      "gate": "two-repairs",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much more people rely on it after a good month",
+      "gate": "catastrophe",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody has a fault that needs many places",
+      "gate": "against-doing-nothing",
+      "authored": 0.6,
+      "values": [
+        0.05,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "hidden_beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much worse it is to be hit when nobody does without it",
+      "gate": "two-repairs",
+      "authored": 1.0,
+      "values": [
+        0.0,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much somebody else's failure tells them",
+      "gate": "three-repairs",
+      "authored": 0.3,
+      "values": [
+        0.0,
+        0.3,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "others",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good the thing does",
+      "gate": "against-doing-nothing",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often earlier problems were beyond everybody",
+      "gate": "two-repairs",
+      "authored": 0.15,
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "beyond",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of what is left a wide repair reaches",
+      "gate": "catastrophe",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8
+      ],
+      "set": {
+        "dial": [
+          "widely",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

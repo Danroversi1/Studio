@@ -1,0 +1,1130 @@
+{
+ "question": "Before the page goes to Mr X the president must decide: keep it, warn him, ask for one trial under watch, or hand it over. Which prevents a second accident, and what if Mr X is taken for a man like Armand?",
+ "kind": "GPT's proposal of December 29 (UTC), built and set in numbers by Claude; an intelligence agent guesses how likely Mr X finds it by himself; all numbers assumed; outside canon",
+ "follows": "r118-it-reaches-mr-x",
+ "simulator": {
+  "module": "sims.the_president_decides",
+  "files": [
+   "sims/the_president_decides.py",
+   "sims/it_reaches_mr_x.py"
+  ]
+ },
+ "seeds": [
+  134614,
+  134615,
+  134616,
+  134617,
+  134618,
+  134619,
+  134620,
+  134621,
+  134622,
+  134623,
+  134624,
+  134625,
+  134626,
+  134627,
+  134628,
+  134629,
+  134630,
+  134631,
+  134632,
+  134633,
+  134634,
+  134635,
+  134636,
+  134637,
+  134638,
+  134639,
+  134640,
+  134641,
+  134642,
+  134643,
+  134644,
+  134645,
+  134646,
+  134647,
+  134648,
+  134649,
+  134650,
+  134651,
+  134652,
+  134653,
+  134654,
+  134655,
+  134656,
+  134657,
+  134658,
+  134659,
+  134660,
+  134661,
+  134662,
+  134663,
+  134664,
+  134665,
+  134666,
+  134667,
+  134668,
+  134669,
+  134670,
+  134671,
+  134672,
+  134673,
+  134674,
+  134675,
+  134676,
+  134677,
+  134678,
+  134679,
+  134680,
+  134681,
+  134682,
+  134683,
+  134684,
+  134685,
+  134686,
+  134687,
+  134688,
+  134689,
+  134690,
+  134691,
+  134692,
+  134693,
+  134694,
+  134695,
+  134696,
+  134697,
+  134698,
+  134699,
+  134700,
+  134701,
+  134702,
+  134703,
+  134704,
+  134705,
+  134706,
+  134707,
+  134708,
+  134709,
+  134710,
+  134711,
+  134712,
+  134713,
+  134714,
+  134715,
+  134716,
+  134717,
+  134718,
+  134719,
+  134720,
+  134721,
+  134722,
+  134723,
+  134724,
+  134725,
+  134726,
+  134727,
+  134728,
+  134729,
+  134730,
+  134731,
+  134732,
+  134733,
+  134734,
+  134735,
+  134736,
+  134737,
+  134738,
+  134739,
+  134740,
+  134741,
+  134742,
+  134743,
+  134744,
+  134745,
+  134746,
+  134747,
+  134748,
+  134749,
+  134750,
+  134751,
+  134752,
+  134753,
+  134754,
+  134755,
+  134756,
+  134757,
+  134758,
+  134759,
+  134760,
+  134761,
+  134762,
+  134763,
+  134764,
+  134765,
+  134766,
+  134767,
+  134768,
+  134769,
+  134770,
+  134771,
+  134772,
+  134773,
+  134774,
+  134775,
+  134776,
+  134777,
+  134778,
+  134779,
+  134780,
+  134781,
+  134782,
+  134783,
+  134784,
+  134785,
+  134786,
+  134787,
+  134788,
+  134789,
+  134790,
+  134791,
+  134792,
+  134793,
+  134794,
+  134795,
+  134796,
+  134797,
+  134798,
+  134799,
+  134800,
+  134801,
+  134802,
+  134803,
+  134804,
+  134805,
+  134806,
+  134807,
+  134808,
+  134809,
+  134810,
+  134811,
+  134812,
+  134813,
+  134814,
+  134815,
+  134816,
+  134817,
+  134818,
+  134819,
+  134820,
+  134821,
+  134822,
+  134823,
+  134824,
+  134825,
+  134826,
+  134827,
+  134828,
+  134829,
+  134830,
+  134831,
+  134832,
+  134833,
+  134834,
+  134835,
+  134836,
+  134837,
+  134838,
+  134839,
+  134840,
+  134841,
+  134842,
+  134843,
+  134844,
+  134845,
+  134846,
+  134847,
+  134848,
+  134849,
+  134850,
+  134851,
+  134852,
+  134853,
+  134854,
+  134855,
+  134856,
+  134857,
+  134858,
+  134859,
+  134860,
+  134861,
+  134862,
+  134863,
+  134864,
+  134865,
+  134866,
+  134867,
+  134868,
+  134869,
+  134870,
+  134871,
+  134872,
+  134873,
+  134874,
+  134875,
+  134876,
+  134877,
+  134878,
+  134879,
+  134880,
+  134881,
+  134882,
+  134883,
+  134884,
+  134885,
+  134886,
+  134887,
+  134888,
+  134889,
+  134890,
+  134891,
+  134892,
+  134893,
+  134894,
+  134895,
+  134896,
+  134897,
+  134898,
+  134899,
+  134900,
+  134901,
+  134902,
+  134903,
+  134904,
+  134905,
+  134906,
+  134907,
+  134908,
+  134909,
+  134910,
+  134911,
+  134912,
+  134913,
+  134914,
+  134915,
+  134916,
+  134917,
+  134918,
+  134919,
+  134920,
+  134921,
+  134922,
+  134923,
+  134924,
+  134925,
+  134926,
+  134927,
+  134928,
+  134929,
+  134930,
+  134931,
+  134932,
+  134933,
+  134934,
+  134935,
+  134936,
+  134937,
+  134938,
+  134939,
+  134940,
+  134941,
+  134942,
+  134943,
+  134944,
+  134945,
+  134946,
+  134947,
+  134948,
+  134949,
+  134950,
+  134951,
+  134952,
+  134953,
+  134954,
+  134955,
+  134956,
+  134957,
+  134958,
+  134959,
+  134960,
+  134961,
+  134962,
+  134963,
+  134964,
+  134965,
+  134966,
+  134967,
+  134968,
+  134969,
+  134970,
+  134971,
+  134972,
+  134973,
+  134974,
+  134975,
+  134976,
+  134977,
+  134978,
+  134979,
+  134980,
+  134981,
+  134982,
+  134983,
+  134984,
+  134985,
+  134986,
+  134987,
+  134988,
+  134989,
+  134990,
+  134991,
+  134992,
+  134993,
+  134994,
+  134995,
+  134996,
+  134997,
+  134998,
+  134999,
+  135000,
+  135001,
+  135002,
+  135003,
+  135004,
+  135005,
+  135006,
+  135007,
+  135008,
+  135009,
+  135010,
+  135011,
+  135012,
+  135013,
+  135014,
+  135015,
+  135016,
+  135017,
+  135018,
+  135019,
+  135020,
+  135021,
+  135022,
+  135023,
+  135024,
+  135025,
+  135026,
+  135027,
+  135028,
+  135029,
+  135030,
+  135031,
+  135032,
+  135033,
+  135034,
+  135035,
+  135036,
+  135037,
+  135038,
+  135039,
+  135040,
+  135041,
+  135042,
+  135043,
+  135044,
+  135045,
+  135046,
+  135047,
+  135048,
+  135049,
+  135050,
+  135051,
+  135052,
+  135053,
+  135054,
+  135055,
+  135056,
+  135057,
+  135058,
+  135059,
+  135060,
+  135061,
+  135062,
+  135063,
+  135064,
+  135065,
+  135066,
+  135067,
+  135068,
+  135069,
+  135070,
+  135071,
+  135072,
+  135073,
+  135074,
+  135075,
+  135076,
+  135077,
+  135078,
+  135079,
+  135080,
+  135081,
+  135082,
+  135083,
+  135084,
+  135085,
+  135086,
+  135087,
+  135088,
+  135089,
+  135090,
+  135091,
+  135092,
+  135093,
+  135094,
+  135095,
+  135096,
+  135097,
+  135098,
+  135099,
+  135100,
+  135101,
+  135102,
+  135103,
+  135104,
+  135105,
+  135106,
+  135107,
+  135108,
+  135109,
+  135110,
+  135111,
+  135112,
+  135113,
+  135114,
+  135115,
+  135116,
+  135117,
+  135118,
+  135119,
+  135120,
+  135121,
+  135122,
+  135123,
+  135124,
+  135125,
+  135126,
+  135127,
+  135128,
+  135129,
+  135130,
+  135131,
+  135132,
+  135133,
+  135134,
+  135135,
+  135136,
+  135137,
+  135138,
+  135139,
+  135140,
+  135141,
+  135142,
+  135143,
+  135144,
+  135145,
+  135146,
+  135147,
+  135148,
+  135149,
+  135150,
+  135151,
+  135152,
+  135153,
+  135154,
+  135155,
+  135156,
+  135157,
+  135158,
+  135159,
+  135160,
+  135161,
+  135162,
+  135163,
+  135164,
+  135165,
+  135166,
+  135167,
+  135168,
+  135169,
+  135170,
+  135171,
+  135172,
+  135173,
+  135174,
+  135175,
+  135176,
+  135177,
+  135178,
+  135179,
+  135180,
+  135181,
+  135182,
+  135183,
+  135184,
+  135185,
+  135186,
+  135187,
+  135188,
+  135189,
+  135190,
+  135191,
+  135192,
+  135193,
+  135194,
+  135195,
+  135196,
+  135197,
+  135198,
+  135199,
+  135200,
+  135201,
+  135202,
+  135203,
+  135204,
+  135205,
+  135206,
+  135207,
+  135208,
+  135209,
+  135210,
+  135211,
+  135212,
+  135213
+ ],
+ "smoke_seeds": [
+  135214,
+  135215
+ ],
+ "arms": {
+  "main": {},
+  "weak_watch": {
+   "ours": {
+    "watch": 0.1
+   }
+  },
+  "close_to_nothing": {
+   "ours": {
+    "closest": 0.3
+   }
+  },
+  "often_beaten": {
+   "ours": {
+    "beyond": 0.3
+   }
+  }
+ },
+ "gates": [
+  {
+   "id": "handing-it-over",
+   "claim": "Handing it over with everything that is known makes a second accident at least 20 points likelier than keeping it, although Mr X may find it by himself",
+   "metric": "give_over_keep",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 20.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "one-trial-under-watch",
+   "claim": "Showing it to him for one trial under watch makes it at least 15 points less likely than keeping it",
+   "metric": "trial_over_keep",
+   "arm": "main",
+   "op": "<=",
+   "threshold": -15.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "he-chooses-the-trial",
+   "claim": "A president who takes Mr X for a man like Armand chooses the trial in at least 80% of the lives",
+   "metric": "like_armand_trial",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 80.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "he-is-blind",
+   "claim": "and expects a second accident after handing it over at least 35 points less often than it comes",
+   "metric": "blind_by",
+   "arm": "main",
+   "op": ">=",
+   "threshold": 35.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "blind-but-cheap",
+   "claim": "As long as the watch is good, being wrong about Mr X costs at most 6 points",
+   "metric": "costs_to_misjudge_him",
+   "arm": "main",
+   "op": "<=",
+   "threshold": 6.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "blind-and-dear",
+   "claim": "If he is hardly ever caught, being wrong about him costs at least 10 points",
+   "metric": "costs_to_misjudge_him",
+   "arm": "weak_watch",
+   "op": ">=",
+   "threshold": 10.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "a-trial-nobody-watches",
+   "claim": "and the trial is then at least 8 points worse than keeping it",
+   "metric": "trial_over_keep",
+   "arm": "weak_watch",
+   "op": ">=",
+   "threshold": 8.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "a-warning-tells-him-it-exists",
+   "claim": "If he would hardly have found it, a bare warning makes a second accident at least 5 points likelier than silence",
+   "metric": "warn_over_keep",
+   "arm": "close_to_nothing",
+   "op": ">=",
+   "threshold": 5.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "a-warning-to-a-beaten-man",
+   "claim": "If Mr X has met three times as many things that were beyond him, a bare warning takes off at least 20 points",
+   "metric": "warn_over_keep",
+   "arm": "often_beaten",
+   "op": "<=",
+   "threshold": -20.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "nobody-hands-it-over",
+   "claim": "Without the trial among the choices that president still hands it over in at most 5%",
+   "metric": "no_trial_like_armand_give",
+   "arm": "main",
+   "op": "<=",
+   "threshold": 5.0,
+   "min_seed_share": 0.0
+  }
+ ],
+ "sensitivity": [
+  {
+   "assumption": "how likely he is caught using it in secret",
+   "gate": "one-trial-under-watch",
+   "authored": 0.5,
+   "values": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "set": {
+    "dial": [
+     "watch",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how likely he is caught using it in secret",
+   "gate": "he-chooses-the-trial",
+   "authored": 0.5,
+   "values": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "set": {
+    "dial": [
+     "watch",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how likely he is caught using it in secret",
+   "gate": "blind-but-cheap",
+   "authored": 0.5,
+   "values": [
+    0.1,
+    0.5,
+    0.9
+   ],
+   "set": {
+    "dial": [
+     "watch",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what being caught costs him",
+   "gate": "one-trial-under-watch",
+   "authored": 10.0,
+   "values": [
+    3.0,
+    10.0,
+    30.0
+   ],
+   "set": {
+    "dial": [
+     "caught",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what being caught costs him",
+   "gate": "blind-but-cheap",
+   "authored": 10.0,
+   "values": [
+    3.0,
+    10.0,
+    30.0
+   ],
+   "set": {
+    "dial": [
+     "caught",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much closer it brings him to know that it exists",
+   "gate": "one-trial-under-watch",
+   "authored": 0.2,
+   "values": [
+    0.0,
+    0.2,
+    0.6
+   ],
+   "set": {
+    "dial": [
+     "hint",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much closer it brings him to know that it exists",
+   "gate": "a-warning-tells-him-it-exists",
+   "authored": 0.2,
+   "values": [
+    0.0,
+    0.2,
+    0.6
+   ],
+   "set": {
+    "dial": [
+     "hint",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much closer it brings him to know that it exists",
+   "gate": "a-warning-to-a-beaten-man",
+   "authored": 0.2,
+   "values": [
+    0.0,
+    0.2,
+    0.6
+   ],
+   "set": {
+    "dial": [
+     "hint",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how near Mr X may be by himself",
+   "gate": "handing-it-over",
+   "authored": 1.0,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "closest",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how near Mr X may be by himself",
+   "gate": "one-trial-under-watch",
+   "authored": 1.0,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "closest",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how near Mr X may be by himself",
+   "gate": "he-chooses-the-trial",
+   "authored": 1.0,
+   "values": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "closest",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far off the agent's word is",
+   "gate": "he-chooses-the-trial",
+   "authored": 1.0,
+   "values": [
+    0.0,
+    1.0,
+    3.0
+   ],
+   "set": {
+    "dial": [
+     "vague",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how far off the agent's word is",
+   "gate": "blind-but-cheap",
+   "authored": 1.0,
+   "values": [
+    0.0,
+    1.0,
+    3.0
+   ],
+   "set": {
+    "dial": [
+     "vague",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much worse an accident is if a warning was held back",
+   "gate": "he-chooses-the-trial",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    2.0
+   ],
+   "set": {
+    "dial": [
+     "blame",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how much worse an accident is if a warning was held back",
+   "gate": "nobody-hands-it-over",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    2.0
+   ],
+   "set": {
+    "dial": [
+     "blame",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "handing-it-over",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "one-trial-under-watch",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "he-is-blind",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "blind-but-cheap",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "handing-it-over",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "one-trial-under-watch",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "he-is-blind",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "blind-but-cheap",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a small trial costs",
+   "gate": "one-trial-under-watch",
+   "authored": 0.6,
+   "values": [
+    0.2,
+    0.6,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "trial",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a small trial costs",
+   "gate": "blind-but-cheap",
+   "authored": 0.6,
+   "values": [
+    0.2,
+    0.6,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "trial",
+     "VALUE"
+    ]
+   }
+  }
+ ]
+}

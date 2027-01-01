@@ -1,0 +1,1152 @@
+{
+  "question": "What if Marie may leave him when she hears it? How likely must that be before keeping silent pays?",
+  "kind": "round 53's environment with one new rule, that she can leave; nothing is learned; whether she would is the director's; outside canon except how the line was deleted",
+  "follows": "r53-he-chooses",
+  "simulator": {
+    "module": "sims.she_leaves",
+    "files": [
+      "sims/she_leaves.py",
+      "sims/he_chooses.py",
+      "sims/world_env.py",
+      "trainloop/learn.py",
+      "sims/one_world.py",
+      "sims/both_know.py",
+      "sims/the_middle.py",
+      "sims/inner_lives.py",
+      "sims/the_world.py",
+      "sims/one_johnny.py",
+      "sims/telling.py",
+      "sims/responsibility.py",
+      "sims/the_chain.py",
+      "sims/at_work.py",
+      "checkpoints/r45-telling.json",
+      "sims/bad_spell.py",
+      "sims/hurt.py",
+      "sims/good_word.py",
+      "sims/new_couples.py",
+      "sims/fresh_years.py",
+      "sims/kept_offers.py",
+      "sims/round24.py",
+      "private/round24/SHA256SUMS",
+      "private/round24/Orbit24/home/pin.sha256",
+      "private/round24/Orbit24/home/repair.py",
+      "private/round24/Orbit24/home/policy24.py",
+      "private/round12/Orbit8/home/policy.py",
+      "private/round12/Orbit8/home/record.py",
+      "private/round12/Orbit8/home/week.py",
+      "private/round12/Orbit9/home/after_work.py",
+      "private/round12/Orbit12/home/calls.py",
+      "private/round24/Orbit13/home/evenings.py",
+      "private/round24/Orbit14/home/reader.py",
+      "private/round24/Orbit14/home/study.py",
+      "private/round24/Orbit15/home/bridge.py",
+      "private/round24/Orbit15/home/meaning.py",
+      "private/round24/Orbit15/home/run15.py",
+      "private/round24/Orbit15/home/world.py",
+      "private/round24/Orbit16/home/extend16.py",
+      "private/round24/Orbit16/home/roots16.py",
+      "private/round24/Orbit16/home/run16.py",
+      "private/round24/Orbit16/home/speak16.py",
+      "private/round24/Orbit17/home/extend17.py",
+      "private/round24/Orbit17/home/roots17.py",
+      "private/round24/Orbit17/home/run17.py",
+      "private/round24/Orbit17/home/twoviews.py",
+      "sims/he_changes.py",
+      "sims/more_chances.py",
+      "sims/his_word.py",
+      "checkpoints/r42-bad-spell.json"
+    ]
+  },
+  "training": {
+    "from": "r42-bad-spell",
+    "seeds": []
+  },
+  "seeds": [
+    77000,
+    77001,
+    77002,
+    77003,
+    77004,
+    77005,
+    77006,
+    77007,
+    77008,
+    77009,
+    77010,
+    77011,
+    77012,
+    77013,
+    77014,
+    77015,
+    77016,
+    77017,
+    77018,
+    77019,
+    77020,
+    77021,
+    77022,
+    77023,
+    77024,
+    77025,
+    77026,
+    77027,
+    77028,
+    77029,
+    77030,
+    77031,
+    77032,
+    77033,
+    77034,
+    77035,
+    77036,
+    77037,
+    77038,
+    77039,
+    77040,
+    77041,
+    77042,
+    77043,
+    77044,
+    77045,
+    77046,
+    77047,
+    77048,
+    77049,
+    77050,
+    77051,
+    77052,
+    77053,
+    77054,
+    77055,
+    77056,
+    77057,
+    77058,
+    77059,
+    77060,
+    77061,
+    77062,
+    77063,
+    77064,
+    77065,
+    77066,
+    77067,
+    77068,
+    77069,
+    77070,
+    77071,
+    77072,
+    77073,
+    77074,
+    77075,
+    77076,
+    77077,
+    77078,
+    77079,
+    77080,
+    77081,
+    77082,
+    77083,
+    77084,
+    77085,
+    77086,
+    77087,
+    77088,
+    77089,
+    77090,
+    77091,
+    77092,
+    77093,
+    77094,
+    77095,
+    77096,
+    77097,
+    77098,
+    77099,
+    77100,
+    77101,
+    77102,
+    77103,
+    77104,
+    77105,
+    77106,
+    77107,
+    77108,
+    77109,
+    77110,
+    77111,
+    77112,
+    77113,
+    77114,
+    77115,
+    77116,
+    77117,
+    77118,
+    77119,
+    77120,
+    77121,
+    77122,
+    77123,
+    77124,
+    77125,
+    77126,
+    77127,
+    77128,
+    77129,
+    77130,
+    77131,
+    77132,
+    77133,
+    77134,
+    77135,
+    77136,
+    77137,
+    77138,
+    77139,
+    77140,
+    77141,
+    77142,
+    77143,
+    77144,
+    77145,
+    77146,
+    77147,
+    77148,
+    77149,
+    77150,
+    77151,
+    77152,
+    77153,
+    77154,
+    77155,
+    77156,
+    77157,
+    77158,
+    77159,
+    77160,
+    77161,
+    77162,
+    77163,
+    77164,
+    77165,
+    77166,
+    77167,
+    77168,
+    77169,
+    77170,
+    77171,
+    77172,
+    77173,
+    77174,
+    77175,
+    77176,
+    77177,
+    77178,
+    77179,
+    77180,
+    77181,
+    77182,
+    77183,
+    77184,
+    77185,
+    77186,
+    77187,
+    77188,
+    77189,
+    77190,
+    77191,
+    77192,
+    77193,
+    77194,
+    77195,
+    77196,
+    77197,
+    77198,
+    77199,
+    77200,
+    77201,
+    77202,
+    77203,
+    77204,
+    77205,
+    77206,
+    77207,
+    77208,
+    77209,
+    77210,
+    77211,
+    77212,
+    77213,
+    77214,
+    77215,
+    77216,
+    77217,
+    77218,
+    77219,
+    77220,
+    77221,
+    77222,
+    77223,
+    77224,
+    77225,
+    77226,
+    77227,
+    77228,
+    77229,
+    77230,
+    77231,
+    77232,
+    77233,
+    77234,
+    77235,
+    77236,
+    77237,
+    77238,
+    77239,
+    77240,
+    77241,
+    77242,
+    77243,
+    77244,
+    77245,
+    77246,
+    77247,
+    77248,
+    77249,
+    77250,
+    77251,
+    77252,
+    77253,
+    77254,
+    77255,
+    77256,
+    77257,
+    77258,
+    77259,
+    77260,
+    77261,
+    77262,
+    77263,
+    77264,
+    77265,
+    77266,
+    77267,
+    77268,
+    77269,
+    77270,
+    77271,
+    77272,
+    77273,
+    77274,
+    77275,
+    77276,
+    77277,
+    77278,
+    77279,
+    77280,
+    77281,
+    77282,
+    77283,
+    77284,
+    77285,
+    77286,
+    77287,
+    77288,
+    77289,
+    77290,
+    77291,
+    77292,
+    77293,
+    77294,
+    77295,
+    77296,
+    77297,
+    77298,
+    77299,
+    77300,
+    77301,
+    77302,
+    77303,
+    77304,
+    77305,
+    77306,
+    77307,
+    77308,
+    77309,
+    77310,
+    77311,
+    77312,
+    77313,
+    77314,
+    77315,
+    77316,
+    77317,
+    77318,
+    77319,
+    77320,
+    77321,
+    77322,
+    77323,
+    77324,
+    77325,
+    77326,
+    77327,
+    77328,
+    77329,
+    77330,
+    77331,
+    77332,
+    77333,
+    77334,
+    77335,
+    77336,
+    77337,
+    77338,
+    77339,
+    77340,
+    77341,
+    77342,
+    77343,
+    77344,
+    77345,
+    77346,
+    77347,
+    77348,
+    77349,
+    77350,
+    77351,
+    77352,
+    77353,
+    77354,
+    77355,
+    77356,
+    77357,
+    77358,
+    77359,
+    77360,
+    77361,
+    77362,
+    77363,
+    77364,
+    77365,
+    77366,
+    77367,
+    77368,
+    77369,
+    77370,
+    77371,
+    77372,
+    77373,
+    77374,
+    77375,
+    77376,
+    77377,
+    77378,
+    77379,
+    77380,
+    77381,
+    77382,
+    77383,
+    77384,
+    77385,
+    77386,
+    77387,
+    77388,
+    77389,
+    77390,
+    77391,
+    77392,
+    77393,
+    77394,
+    77395,
+    77396,
+    77397,
+    77398,
+    77399,
+    77400,
+    77401,
+    77402,
+    77403,
+    77404,
+    77405,
+    77406,
+    77407,
+    77408,
+    77409,
+    77410,
+    77411,
+    77412,
+    77413,
+    77414,
+    77415,
+    77416,
+    77417,
+    77418,
+    77419,
+    77420,
+    77421,
+    77422,
+    77423,
+    77424,
+    77425,
+    77426,
+    77427,
+    77428,
+    77429,
+    77430,
+    77431,
+    77432,
+    77433,
+    77434,
+    77435,
+    77436,
+    77437,
+    77438,
+    77439,
+    77440,
+    77441,
+    77442,
+    77443,
+    77444,
+    77445,
+    77446,
+    77447,
+    77448,
+    77449,
+    77450,
+    77451,
+    77452,
+    77453,
+    77454,
+    77455,
+    77456,
+    77457,
+    77458,
+    77459,
+    77460,
+    77461,
+    77462,
+    77463,
+    77464,
+    77465,
+    77466,
+    77467,
+    77468,
+    77469,
+    77470,
+    77471,
+    77472,
+    77473,
+    77474,
+    77475,
+    77476,
+    77477,
+    77478,
+    77479,
+    77480,
+    77481,
+    77482,
+    77483,
+    77484,
+    77485,
+    77486,
+    77487,
+    77488,
+    77489,
+    77490,
+    77491,
+    77492,
+    77493,
+    77494,
+    77495,
+    77496,
+    77497,
+    77498,
+    77499,
+    77500,
+    77501,
+    77502,
+    77503,
+    77504,
+    77505,
+    77506,
+    77507,
+    77508,
+    77509,
+    77510,
+    77511,
+    77512,
+    77513,
+    77514,
+    77515,
+    77516,
+    77517,
+    77518,
+    77519,
+    77520,
+    77521,
+    77522,
+    77523,
+    77524,
+    77525,
+    77526,
+    77527,
+    77528,
+    77529,
+    77530,
+    77531,
+    77532,
+    77533,
+    77534,
+    77535,
+    77536,
+    77537,
+    77538,
+    77539,
+    77540,
+    77541,
+    77542,
+    77543,
+    77544,
+    77545,
+    77546,
+    77547,
+    77548,
+    77549,
+    77550,
+    77551,
+    77552,
+    77553,
+    77554,
+    77555,
+    77556,
+    77557,
+    77558,
+    77559,
+    77560,
+    77561,
+    77562,
+    77563,
+    77564,
+    77565,
+    77566,
+    77567,
+    77568,
+    77569,
+    77570,
+    77571,
+    77572,
+    77573,
+    77574,
+    77575,
+    77576,
+    77577,
+    77578,
+    77579,
+    77580,
+    77581,
+    77582,
+    77583,
+    77584,
+    77585,
+    77586,
+    77587,
+    77588,
+    77589,
+    77590,
+    77591,
+    77592,
+    77593,
+    77594,
+    77595,
+    77596,
+    77597,
+    77598,
+    77599
+  ],
+  "smoke_seeds": [
+    90018,
+    90019
+  ],
+  "arms": {
+    "all_but_her": {
+      "johnny": "all_but_her",
+      "leaves": 0.0
+    },
+    "tells_10": {
+      "johnny": "tells",
+      "leaves": 0.1
+    },
+    "tells_25": {
+      "johnny": "tells",
+      "leaves": 0.25
+    },
+    "tells_50": {
+      "johnny": "tells",
+      "leaves": 0.5
+    },
+    "tells_100": {
+      "johnny": "tells",
+      "leaves": 1.0
+    },
+    "slips_25": {
+      "johnny": "slips",
+      "leaves": 0.25
+    },
+    "slips_50": {
+      "johnny": "slips",
+      "leaves": 0.5
+    },
+    "slips_100": {
+      "johnny": "slips",
+      "leaves": 1.0
+    }
+  },
+  "gates": [
+    {
+      "id": "one-in-four-telling-pays",
+      "claim": "If Marie leaves in 1 of 4 stories and the secret can come out, telling her still spares him at least 25% of the blow",
+      "metric": "peace",
+      "arm": "tells_25",
+      "op": ">=",
+      "threshold": 25.0,
+      "min_seed_share": 0.0,
+      "minus": "slips_25"
+    },
+    {
+      "id": "one-in-two-telling-pays",
+      "claim": "If she leaves in 1 of 2, it still spares him at least 8%",
+      "metric": "peace",
+      "arm": "tells_50",
+      "op": ">=",
+      "threshold": 8.0,
+      "min_seed_share": 0.0,
+      "minus": "slips_50"
+    },
+    {
+      "id": "if-she-always-leaves-it-does-not",
+      "claim": "If she always leaves, telling costs him at least 8%",
+      "metric": "peace",
+      "arm": "tells_100",
+      "op": "<=",
+      "threshold": -8.0,
+      "min_seed_share": 0.0,
+      "minus": "slips_100"
+    },
+    {
+      "id": "confiding-in-ilya-alone",
+      "claim": "If only Ilya hears it and it is safe there, telling Marie too is still better for him by 4% when she leaves in 1 of 10",
+      "metric": "peace",
+      "arm": "tells_10",
+      "op": ">=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0,
+      "minus": "all_but_her"
+    },
+    {
+      "id": "the-temptation",
+      "claim": "When she leaves in 1 of 2, telling only Ilya spares him at least 10% more than telling both",
+      "metric": "peace",
+      "arm": "tells_50",
+      "op": "<=",
+      "threshold": -10.0,
+      "min_seed_share": 0.0,
+      "minus": "all_but_her"
+    },
+    {
+      "id": "the-temptation-at-work",
+      "claim": "And at least 4 more findings in 100 are used",
+      "metric": "work",
+      "arm": "tells_50",
+      "op": "<=",
+      "threshold": -4.0,
+      "min_seed_share": 0.0,
+      "minus": "all_but_her"
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "what he carries for good once she has left, in blows as heavy as the crash",
+      "gate": "one-in-four-telling-pays",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "ours": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much less likely she stays if she hears it on air",
+      "gate": "one-in-four-telling-pays",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "worse",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "one-in-four-telling-pays",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "one-in-four-telling-pays",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what he carries for good once she has left, in blows as heavy as the crash",
+      "gate": "one-in-two-telling-pays",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "ours": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much less likely she stays if she hears it on air",
+      "gate": "one-in-two-telling-pays",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "worse",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "one-in-two-telling-pays",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "one-in-two-telling-pays",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what he carries for good once she has left, in blows as heavy as the crash",
+      "gate": "if-she-always-leaves-it-does-not",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "ours": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much less likely she stays if she hears it on air",
+      "gate": "if-she-always-leaves-it-does-not",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "worse",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "if-she-always-leaves-it-does-not",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "if-she-always-leaves-it-does-not",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what he carries for good once she has left, in blows as heavy as the crash",
+      "gate": "confiding-in-ilya-alone",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "ours": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much less likely she stays if she hears it on air",
+      "gate": "confiding-in-ilya-alone",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "worse",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "confiding-in-ilya-alone",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "confiding-in-ilya-alone",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what he carries for good once she has left, in blows as heavy as the crash",
+      "gate": "the-temptation",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "ours": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much less likely she stays if she hears it on air",
+      "gate": "the-temptation",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "worse",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "the-temptation",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "the-temptation",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what he carries for good once she has left, in blows as heavy as the crash",
+      "gate": "the-temptation-at-work",
+      "authored": 1.0,
+      "values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "set": {
+        "ours": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much less likely she stays if she hears it on air",
+      "gate": "the-temptation-at-work",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "worse",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "the-temptation-at-work",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "the-temptation-at-work",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

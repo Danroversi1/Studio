@@ -1,0 +1,1157 @@
+{
+  "question": "One world: work, home and what everybody knows on one clock for 60 days. How long can Johnny wait before telling Marie no longer helps?",
+  "kind": "rounds 46, 50 and 51 joined; GPT's round 24 couple at home, scored on couples never used; how the line was deleted is the director's choice, the rest is outside canon",
+  "follows": "r51-the-world",
+  "simulator": {
+    "module": "sims.one_world",
+    "files": [
+      "sims/one_world.py",
+      "sims/both_know.py",
+      "sims/the_middle.py",
+      "sims/inner_lives.py",
+      "sims/the_world.py",
+      "sims/one_johnny.py",
+      "sims/telling.py",
+      "sims/responsibility.py",
+      "sims/the_chain.py",
+      "sims/at_work.py",
+      "checkpoints/r45-telling.json",
+      "sims/bad_spell.py",
+      "sims/hurt.py",
+      "sims/good_word.py",
+      "sims/new_couples.py",
+      "sims/fresh_years.py",
+      "sims/kept_offers.py",
+      "sims/round24.py",
+      "private/round24/SHA256SUMS",
+      "private/round24/Orbit24/home/pin.sha256",
+      "private/round24/Orbit24/home/repair.py",
+      "private/round24/Orbit24/home/policy24.py",
+      "private/round12/Orbit8/home/policy.py",
+      "private/round12/Orbit8/home/record.py",
+      "private/round12/Orbit8/home/week.py",
+      "private/round12/Orbit9/home/after_work.py",
+      "private/round12/Orbit12/home/calls.py",
+      "private/round24/Orbit13/home/evenings.py",
+      "private/round24/Orbit14/home/reader.py",
+      "private/round24/Orbit14/home/study.py",
+      "private/round24/Orbit15/home/bridge.py",
+      "private/round24/Orbit15/home/meaning.py",
+      "private/round24/Orbit15/home/run15.py",
+      "private/round24/Orbit15/home/world.py",
+      "private/round24/Orbit16/home/extend16.py",
+      "private/round24/Orbit16/home/roots16.py",
+      "private/round24/Orbit16/home/run16.py",
+      "private/round24/Orbit16/home/speak16.py",
+      "private/round24/Orbit17/home/extend17.py",
+      "private/round24/Orbit17/home/roots17.py",
+      "private/round24/Orbit17/home/run17.py",
+      "private/round24/Orbit17/home/twoviews.py",
+      "sims/he_changes.py",
+      "sims/more_chances.py",
+      "sims/his_word.py",
+      "checkpoints/r42-bad-spell.json"
+    ]
+  },
+  "training": {
+    "from": "r42-bad-spell",
+    "seeds": []
+  },
+  "seeds": [
+    71000,
+    71001,
+    71002,
+    71003,
+    71004,
+    71005,
+    71006,
+    71007,
+    71008,
+    71009,
+    71010,
+    71011,
+    71012,
+    71013,
+    71014,
+    71015,
+    71016,
+    71017,
+    71018,
+    71019,
+    71020,
+    71021,
+    71022,
+    71023,
+    71024,
+    71025,
+    71026,
+    71027,
+    71028,
+    71029,
+    71030,
+    71031,
+    71032,
+    71033,
+    71034,
+    71035,
+    71036,
+    71037,
+    71038,
+    71039,
+    71040,
+    71041,
+    71042,
+    71043,
+    71044,
+    71045,
+    71046,
+    71047,
+    71048,
+    71049,
+    71050,
+    71051,
+    71052,
+    71053,
+    71054,
+    71055,
+    71056,
+    71057,
+    71058,
+    71059,
+    71060,
+    71061,
+    71062,
+    71063,
+    71064,
+    71065,
+    71066,
+    71067,
+    71068,
+    71069,
+    71070,
+    71071,
+    71072,
+    71073,
+    71074,
+    71075,
+    71076,
+    71077,
+    71078,
+    71079,
+    71080,
+    71081,
+    71082,
+    71083,
+    71084,
+    71085,
+    71086,
+    71087,
+    71088,
+    71089,
+    71090,
+    71091,
+    71092,
+    71093,
+    71094,
+    71095,
+    71096,
+    71097,
+    71098,
+    71099,
+    71100,
+    71101,
+    71102,
+    71103,
+    71104,
+    71105,
+    71106,
+    71107,
+    71108,
+    71109,
+    71110,
+    71111,
+    71112,
+    71113,
+    71114,
+    71115,
+    71116,
+    71117,
+    71118,
+    71119,
+    71120,
+    71121,
+    71122,
+    71123,
+    71124,
+    71125,
+    71126,
+    71127,
+    71128,
+    71129,
+    71130,
+    71131,
+    71132,
+    71133,
+    71134,
+    71135,
+    71136,
+    71137,
+    71138,
+    71139,
+    71140,
+    71141,
+    71142,
+    71143,
+    71144,
+    71145,
+    71146,
+    71147,
+    71148,
+    71149,
+    71150,
+    71151,
+    71152,
+    71153,
+    71154,
+    71155,
+    71156,
+    71157,
+    71158,
+    71159,
+    71160,
+    71161,
+    71162,
+    71163,
+    71164,
+    71165,
+    71166,
+    71167,
+    71168,
+    71169,
+    71170,
+    71171,
+    71172,
+    71173,
+    71174,
+    71175,
+    71176,
+    71177,
+    71178,
+    71179,
+    71180,
+    71181,
+    71182,
+    71183,
+    71184,
+    71185,
+    71186,
+    71187,
+    71188,
+    71189,
+    71190,
+    71191,
+    71192,
+    71193,
+    71194,
+    71195,
+    71196,
+    71197,
+    71198,
+    71199,
+    71200,
+    71201,
+    71202,
+    71203,
+    71204,
+    71205,
+    71206,
+    71207,
+    71208,
+    71209,
+    71210,
+    71211,
+    71212,
+    71213,
+    71214,
+    71215,
+    71216,
+    71217,
+    71218,
+    71219,
+    71220,
+    71221,
+    71222,
+    71223,
+    71224,
+    71225,
+    71226,
+    71227,
+    71228,
+    71229,
+    71230,
+    71231,
+    71232,
+    71233,
+    71234,
+    71235,
+    71236,
+    71237,
+    71238,
+    71239,
+    71240,
+    71241,
+    71242,
+    71243,
+    71244,
+    71245,
+    71246,
+    71247,
+    71248,
+    71249,
+    71250,
+    71251,
+    71252,
+    71253,
+    71254,
+    71255,
+    71256,
+    71257,
+    71258,
+    71259,
+    71260,
+    71261,
+    71262,
+    71263,
+    71264,
+    71265,
+    71266,
+    71267,
+    71268,
+    71269,
+    71270,
+    71271,
+    71272,
+    71273,
+    71274,
+    71275,
+    71276,
+    71277,
+    71278,
+    71279,
+    71280,
+    71281,
+    71282,
+    71283,
+    71284,
+    71285,
+    71286,
+    71287,
+    71288,
+    71289,
+    71290,
+    71291,
+    71292,
+    71293,
+    71294,
+    71295,
+    71296,
+    71297,
+    71298,
+    71299,
+    71300,
+    71301,
+    71302,
+    71303,
+    71304,
+    71305,
+    71306,
+    71307,
+    71308,
+    71309,
+    71310,
+    71311,
+    71312,
+    71313,
+    71314,
+    71315,
+    71316,
+    71317,
+    71318,
+    71319,
+    71320,
+    71321,
+    71322,
+    71323,
+    71324,
+    71325,
+    71326,
+    71327,
+    71328,
+    71329,
+    71330,
+    71331,
+    71332,
+    71333,
+    71334,
+    71335,
+    71336,
+    71337,
+    71338,
+    71339,
+    71340,
+    71341,
+    71342,
+    71343,
+    71344,
+    71345,
+    71346,
+    71347,
+    71348,
+    71349,
+    71350,
+    71351,
+    71352,
+    71353,
+    71354,
+    71355,
+    71356,
+    71357,
+    71358,
+    71359,
+    71360,
+    71361,
+    71362,
+    71363,
+    71364,
+    71365,
+    71366,
+    71367,
+    71368,
+    71369,
+    71370,
+    71371,
+    71372,
+    71373,
+    71374,
+    71375,
+    71376,
+    71377,
+    71378,
+    71379,
+    71380,
+    71381,
+    71382,
+    71383,
+    71384,
+    71385,
+    71386,
+    71387,
+    71388,
+    71389,
+    71390,
+    71391,
+    71392,
+    71393,
+    71394,
+    71395,
+    71396,
+    71397,
+    71398,
+    71399,
+    71400,
+    71401,
+    71402,
+    71403,
+    71404,
+    71405,
+    71406,
+    71407,
+    71408,
+    71409,
+    71410,
+    71411,
+    71412,
+    71413,
+    71414,
+    71415,
+    71416,
+    71417,
+    71418,
+    71419,
+    71420,
+    71421,
+    71422,
+    71423,
+    71424,
+    71425,
+    71426,
+    71427,
+    71428,
+    71429,
+    71430,
+    71431,
+    71432,
+    71433,
+    71434,
+    71435,
+    71436,
+    71437,
+    71438,
+    71439,
+    71440,
+    71441,
+    71442,
+    71443,
+    71444,
+    71445,
+    71446,
+    71447,
+    71448,
+    71449,
+    71450,
+    71451,
+    71452,
+    71453,
+    71454,
+    71455,
+    71456,
+    71457,
+    71458,
+    71459,
+    71460,
+    71461,
+    71462,
+    71463,
+    71464,
+    71465,
+    71466,
+    71467,
+    71468,
+    71469,
+    71470,
+    71471,
+    71472,
+    71473,
+    71474,
+    71475,
+    71476,
+    71477,
+    71478,
+    71479,
+    71480,
+    71481,
+    71482,
+    71483,
+    71484,
+    71485,
+    71486,
+    71487,
+    71488,
+    71489,
+    71490,
+    71491,
+    71492,
+    71493,
+    71494,
+    71495,
+    71496,
+    71497,
+    71498,
+    71499,
+    71500,
+    71501,
+    71502,
+    71503,
+    71504,
+    71505,
+    71506,
+    71507,
+    71508,
+    71509,
+    71510,
+    71511,
+    71512,
+    71513,
+    71514,
+    71515,
+    71516,
+    71517,
+    71518,
+    71519,
+    71520,
+    71521,
+    71522,
+    71523,
+    71524,
+    71525,
+    71526,
+    71527,
+    71528,
+    71529,
+    71530,
+    71531,
+    71532,
+    71533,
+    71534,
+    71535,
+    71536,
+    71537,
+    71538,
+    71539,
+    71540,
+    71541,
+    71542,
+    71543,
+    71544,
+    71545,
+    71546,
+    71547,
+    71548,
+    71549,
+    71550,
+    71551,
+    71552,
+    71553,
+    71554,
+    71555,
+    71556,
+    71557,
+    71558,
+    71559,
+    71560,
+    71561,
+    71562,
+    71563,
+    71564,
+    71565,
+    71566,
+    71567,
+    71568,
+    71569,
+    71570,
+    71571,
+    71572,
+    71573,
+    71574,
+    71575,
+    71576,
+    71577,
+    71578,
+    71579,
+    71580,
+    71581,
+    71582,
+    71583,
+    71584,
+    71585,
+    71586,
+    71587,
+    71588,
+    71589,
+    71590,
+    71591,
+    71592,
+    71593,
+    71594,
+    71595,
+    71596,
+    71597,
+    71598,
+    71599
+  ],
+  "smoke_seeds": [
+    90018,
+    90019
+  ],
+  "arms": {
+    "world": {
+      "names": "close"
+    },
+    "day_1": {
+      "names": "close",
+      "tells_marie": 1
+    },
+    "day_10": {
+      "names": "close",
+      "tells_marie": 10
+    },
+    "day_30": {
+      "names": "close",
+      "tells_marie": 30
+    },
+    "no_air": {
+      "names": "close",
+      "airs": false
+    },
+    "moved": {
+      "names": "close",
+      "moved": true
+    }
+  },
+  "gates": [
+    {
+      "id": "telling-saves-her-faith",
+      "claim": "He tells Marie on day 1: she has faith in him at least 20 points more of the time than if it comes out by itself",
+      "metric": "marie_faith",
+      "arm": "day_1",
+      "op": ">=",
+      "threshold": 20.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "telling-saves-his-work",
+      "claim": "And he doubts himself for at least 25 fewer findings in 100",
+      "metric": "johnny_doubts",
+      "arm": "day_1",
+      "op": "<=",
+      "threshold": -25.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "ten-days-cost",
+      "claim": "If he waits until day 10, he doubts himself for at least 10 more than if he tells her at once",
+      "metric": "johnny_doubts",
+      "arm": "day_10",
+      "op": ">=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0,
+      "minus": "day_1"
+    },
+    {
+      "id": "a-month-is-too-late",
+      "claim": "If he waits until day 30, her faith is less than 6 points better than if it comes out by itself",
+      "metric": "marie_faith",
+      "arm": "day_30",
+      "op": "<=",
+      "threshold": 6.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "marie-hears-it-on-air",
+      "claim": "If it comes out by itself, Marie hears it from the broadcast in at least 25 of 100 stories",
+      "metric": "marie_from_air",
+      "arm": "world",
+      "op": ">=",
+      "threshold": 25.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "marie-knows-more",
+      "claim": "In at least 15 the broadcast leaves Jacques out, and Marie knows better",
+      "metric": "marie_knows_better",
+      "arm": "world",
+      "op": ">=",
+      "threshold": 15.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-broadcast-reaches-the-lab",
+      "claim": "Without a broadcast, at least 1 finding more in 100 is used",
+      "metric": "used",
+      "arm": "no_air",
+      "op": ">=",
+      "threshold": 1.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "jacques-comes-round-too-late",
+      "claim": "If Jacques takes responsibility once the broadcast leaves him out, less than 2 findings more in 100 are used",
+      "metric": "used",
+      "arm": "moved",
+      "op": "<=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "telling-saves-her-faith",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "telling-saves-her-faith",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what is left of Marie's hurt over an absence once she knows why",
+      "gate": "telling-saves-her-faith",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knowing",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "telling-saves-his-work",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "telling-saves-his-work",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what is left of Marie's hurt over an absence once she knows why",
+      "gate": "telling-saves-his-work",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knowing",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "ten-days-cost",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "ten-days-cost",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what is left of Marie's hurt over an absence once she knows why",
+      "gate": "ten-days-cost",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knowing",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "a-month-is-too-late",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "a-month-is-too-late",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "a-month-is-too-late",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "marie-hears-it-on-air",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "marie-hears-it-on-air",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "marie-hears-it-on-air",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "marie-knows-more",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "marie-knows-more",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "marie-knows-more",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "the-broadcast-reaches-the-lab",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "the-broadcast-reaches-the-lab",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "the-broadcast-reaches-the-lab",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "jacques-comes-round-too-late",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "jacques-comes-round-too-late",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the responsibility Johnny takes",
+      "gate": "jacques-comes-round-too-late",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "share",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

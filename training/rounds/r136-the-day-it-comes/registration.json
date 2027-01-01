@@ -1,0 +1,7 @@
+{
+  "round_sha256": "8331320b8cca346277a1c9ee218a0c2b9385f481613fd480c135dc65be187fe0",
+  "simulator_sha256": {
+    "sims/the_door.py": "d634d183d3206f2dcfabee61c8533bbdf6c8c361ff99dc263637d9df2e5ab2d4"
+  },
+  "registration_id": "5aae4c6b8fc49889"
+}

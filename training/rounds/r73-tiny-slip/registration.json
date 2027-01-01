@@ -1,0 +1,8 @@
+{
+  "round_sha256": "bbfe8a90667cde4ca9aca275ca46661c4005557449a869c5b0b899055f8f92d7",
+  "simulator_sha256": {
+    "sims/tiny_slip.py": "6acc92eb9960ed3dbaca821d2c5dcace27a9338f7fd7688ee47032c640768d87",
+    "checkpoints/r45-telling.json": "0fd2104ef49baaa74002e0562ced8ed281e8a40722653940c0c21e11bfb11aed"
+  },
+  "registration_id": "5e466cf6aed80e38"
+}

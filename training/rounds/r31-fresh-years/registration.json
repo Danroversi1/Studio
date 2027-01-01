@@ -1,0 +1,17 @@
+{
+  "round_sha256": "d0188e4a8b563de4eacc4d58b58cc92a3aa0b9c08e97be002eb72d5d7e0ace15",
+  "simulator_sha256": {
+    "sims/fresh_years.py": "5e2eee0c5777b5dbe963bfce595294a7507430ed67611498c15a5747e311abd5",
+    "sims/his_word.py": "5c639f9f3a52afa07ad085ea8f564a75308b3efecad0204894fa45d6132aa466",
+    "sims/more_chances.py": "1ba8a1b7f6f897f310b756e60f39b09809737c7b6f7cd311779966522d60bc7e",
+    "sims/he_changes.py": "77dfb7fd81b85774607a4f50b0ffc9282e1b0be77ae5f8288ad41752f7bc602b",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "private/round24/SHA256SUMS": "82127da6d2f9acd9004b1bf13bd146c8da51973d804a07fceff38eed40f42bc3",
+    "private/round24/Orbit24/home/pin.sha256": "d75d0c076a719a8b1afedca268d3e393d05d6e2625504d09abdec0830446c229",
+    "private/round24/Orbit24/home/repair.py": "af8f1a1bcd20aa0b459692b33ee767fde173475a8cf9c7f03eb59761cecc676b",
+    "private/round24/Orbit24/home/policy24.py": "45d67cc68e987efbe0b9a85834c702a399793889a1c06fba1b3ebdcd02c50321",
+    "checkpoints/r30-his-word.json": "77c61df37967b9982d4975d7d9f5ce55e185d3eca111b20e437798bda0db4ddc"
+  },
+  "registration_id": "70edf50314f8f4de"
+}

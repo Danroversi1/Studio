@@ -1,0 +1,9 @@
+{
+  "round_sha256": "b8f29f5d9b6f881943e7969c344889eb92efe51549ee4767297dc0ffc6c15097",
+  "simulator_sha256": {
+    "sims/show_me_what_failed.py": "a84fbf7d666997227b73ef39ad06c9ac7d14646e02f871dacd09e8b3c63f01f0",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f",
+    "sims/the_president_decides.py": "997832ac8104119c809c937c45342225a5254a3922e4f986f4144da9f85b6f90"
+  },
+  "registration_id": "cbe1556dc9f5cd18"
+}

@@ -1,0 +1,815 @@
+{
+  "question": "Mr X's repair worked, and then something happened that nobody can explain. Do they call him again, and is it because of him?",
+  "kind": "GPT's question and its comparison of three pasts (gpt-another-event.md, gpt-another-event-review.md), Claude's program and numbers, on round 133; only what people remember differs between the arms, never the world; all numbers assumed; outside canon except that Mr X's repair works",
+  "follows": "r133-another-event",
+  "simulator": {
+    "module": "sims.twice",
+    "files": [
+      "sims/twice.py",
+      "sims/another_event.py",
+      "sims/who_is_left.py",
+      "sims/each_fix.py"
+    ]
+  },
+  "seeds": [
+    140444,
+    140445,
+    140446,
+    140447,
+    140448,
+    140449,
+    140450,
+    140451,
+    140452,
+    140453,
+    140454,
+    140455,
+    140456,
+    140457,
+    140458,
+    140459,
+    140460,
+    140461,
+    140462,
+    140463,
+    140464,
+    140465,
+    140466,
+    140467,
+    140468,
+    140469,
+    140470,
+    140471,
+    140472,
+    140473,
+    140474,
+    140475,
+    140476,
+    140477,
+    140478,
+    140479,
+    140480,
+    140481,
+    140482,
+    140483,
+    140484,
+    140485,
+    140486,
+    140487,
+    140488,
+    140489,
+    140490,
+    140491,
+    140492,
+    140493,
+    140494,
+    140495,
+    140496,
+    140497,
+    140498,
+    140499,
+    140500,
+    140501,
+    140502,
+    140503,
+    140504,
+    140505,
+    140506,
+    140507,
+    140508,
+    140509,
+    140510,
+    140511,
+    140512,
+    140513,
+    140514,
+    140515,
+    140516,
+    140517,
+    140518,
+    140519,
+    140520,
+    140521,
+    140522,
+    140523,
+    140524,
+    140525,
+    140526,
+    140527,
+    140528,
+    140529,
+    140530,
+    140531,
+    140532,
+    140533,
+    140534,
+    140535,
+    140536,
+    140537,
+    140538,
+    140539,
+    140540,
+    140541,
+    140542,
+    140543
+  ],
+  "smoke_seeds": [
+    140544,
+    140545
+  ],
+  "arms": {
+    "main": {},
+    "new": {
+      "ours": {
+        "deep_known": 0
+      }
+    },
+    "one": {
+      "ours": {
+        "deep_known": 1
+      }
+    },
+    "many": {
+      "ours": {
+        "deep_known": 10
+      }
+    },
+    "never_again": {
+      "ours": {
+        "again": 0.0
+      }
+    },
+    "says_nothing": {
+      "tells": false
+    }
+  },
+  "gates": [
+    {
+      "id": "ordinary-calling-is-right",
+      "claim": "In an ordinary case, calling the one who repaired it is at least 9 months better than taking it out",
+      "metric": "calling_pays_ordinary",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 9.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "it-is-the-wrong-call",
+      "claim": "In a case beyond everybody it is at least 15 months worse",
+      "metric": "calling_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 15.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "new-ones-call-him",
+      "claim": "Of those who know no such case, at least 90 of 100 call him again",
+      "metric": "call_he",
+      "arm": "new",
+      "op": ">=",
+      "threshold": 90.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "they-hope-too-much",
+      "claim": "and it turns out at least 40 months worse than they thought",
+      "metric": "hopes_he",
+      "arm": "new",
+      "op": ">=",
+      "threshold": 40.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "one-case-is-not-enough",
+      "claim": "Of those who know one, at least 60 of 100",
+      "metric": "call_he",
+      "arm": "one",
+      "op": ">=",
+      "threshold": 60.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "three-cases",
+      "claim": "Of those who know three, at most 60",
+      "metric": "call_he",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 60.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "ten-cases",
+      "claim": "Of those who know ten, at most 32",
+      "metric": "call_he",
+      "arm": "many",
+      "op": "<=",
+      "threshold": 32.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "because-it-was-he",
+      "claim": "That it was he who had repaired it, and not an equally able team, moves fewer than 10 of 100 (GPT's mark was at least 10)",
+      "metric": "because_it_was_he",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "but-something",
+      "claim": "but at least 4",
+      "metric": "because_it_was_he",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "says-nothing",
+      "claim": "If somebody's success says nothing about him in their cases, at most 2",
+      "metric": "because_it_was_he",
+      "arm": "says_nothing",
+      "op": "<=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "asking-spares-little",
+      "claim": "Asking him what he had expected to happen next spares at most half a month",
+      "metric": "asking_spares",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "foretold-is-not-enough",
+      "claim": "because even if he had foretold it, calling him is at least 9 months worse than taking it out",
+      "metric": "foretold_still_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 9.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "without-another-one",
+      "claim": "If it could never come again, taking it out would be at least 12 months worse than helping those who are hit",
+      "metric": "helping_costs",
+      "arm": "never_again",
+      "op": "<=",
+      "threshold": -12.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how many who are asked understand what they repair",
+      "gate": "new-ones-call-him",
+      "authored": 0.15,
+      "values": [
+        0.05,
+        0.15,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "understands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many who are asked understand what they repair",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.15,
+      "values": [
+        0.05,
+        0.15,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "understands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many who are asked understand what they repair",
+      "gate": "because-it-was-he",
+      "authored": 0.15,
+      "values": [
+        0.05,
+        0.15,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "understands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many who are asked understand what they repair",
+      "gate": "asking-spares-little",
+      "authored": 0.15,
+      "values": [
+        0.05,
+        0.15,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "understands",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody works for one who doesn't understand it",
+      "gate": "new-ones-call-him",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "deep_other",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody works for one who doesn't understand it",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "deep_other",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody works for one who doesn't understand it",
+      "gate": "because-it-was-he",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "deep_other",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often a repair beyond everybody works for one who doesn't understand it",
+      "gate": "asking-spares-little",
+      "authored": 0.1,
+      "values": [
+        0.1,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "deep_other",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an ordinary repair works for one who isn't good at it",
+      "gate": "new-ones-call-him",
+      "authored": 0.45,
+      "values": [
+        0.45,
+        0.85
+      ],
+      "set": {
+        "dial": [
+          "other_works",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an ordinary repair works for one who isn't good at it",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.45,
+      "values": [
+        0.45,
+        0.85
+      ],
+      "set": {
+        "dial": [
+          "other_works",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an ordinary repair works for one who isn't good at it",
+      "gate": "because-it-was-he",
+      "authored": 0.45,
+      "values": [
+        0.45,
+        0.85
+      ],
+      "set": {
+        "dial": [
+          "other_works",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often an ordinary repair works for one who isn't good at it",
+      "gate": "asking-spares-little",
+      "authored": 0.45,
+      "values": [
+        0.45,
+        0.85
+      ],
+      "set": {
+        "dial": [
+          "other_works",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often it comes again",
+      "gate": "new-ones-call-him",
+      "authored": 0.1,
+      "values": [
+        0.03,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "again",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often it comes again",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.1,
+      "values": [
+        0.03,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "again",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often it comes again",
+      "gate": "because-it-was-he",
+      "authored": 0.1,
+      "values": [
+        0.03,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "again",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often it comes again",
+      "gate": "asking-spares-little",
+      "authored": 0.1,
+      "values": [
+        0.03,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "again",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "new-ones-call-him",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "because-it-was-he",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast people come to rely on it",
+      "gate": "asking-spares-little",
+      "authored": 0.15,
+      "values": [
+        0.0,
+        0.15
+      ],
+      "set": {
+        "dial": [
+          "leans",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "new-ones-call-him",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "because-it-was-he",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what good it does",
+      "gate": "asking-spares-little",
+      "authored": 0.3,
+      "values": [
+        0.2,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "helps",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the additional crew can do in a month",
+      "gate": "new-ones-call-him",
+      "authored": 0.25,
+      "values": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "crew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the additional crew can do in a month",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.25,
+      "values": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "crew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the additional crew can do in a month",
+      "gate": "because-it-was-he",
+      "authored": 0.25,
+      "values": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "crew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the additional crew can do in a month",
+      "gate": "asking-spares-little",
+      "authored": 0.25,
+      "values": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "set": {
+        "dial": [
+          "crew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many ordinary cases they remember of each sort",
+      "gate": "new-ones-call-him",
+      "authored": 60,
+      "values": [
+        20,
+        60
+      ],
+      "set": {
+        "dial": [
+          "ordinary",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many ordinary cases they remember of each sort",
+      "gate": "it-is-the-wrong-call",
+      "authored": 60,
+      "values": [
+        20,
+        60
+      ],
+      "set": {
+        "dial": [
+          "ordinary",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many ordinary cases they remember of each sort",
+      "gate": "because-it-was-he",
+      "authored": 60,
+      "values": [
+        20,
+        60
+      ],
+      "set": {
+        "dial": [
+          "ordinary",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many ordinary cases they remember of each sort",
+      "gate": "asking-spares-little",
+      "authored": 60,
+      "values": [
+        20,
+        60
+      ],
+      "set": {
+        "dial": [
+          "ordinary",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often somebody who understands it had said what would come",
+      "gate": "new-ones-call-him",
+      "authored": 0.8,
+      "values": [
+        0.8,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often somebody who understands it had said what would come",
+      "gate": "it-is-the-wrong-call",
+      "authored": 0.8,
+      "values": [
+        0.8,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often somebody who understands it had said what would come",
+      "gate": "because-it-was-he",
+      "authored": 0.8,
+      "values": [
+        0.8,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knew",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often somebody who understands it had said what would come",
+      "gate": "asking-spares-little",
+      "authored": 0.8,
+      "values": [
+        0.8,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "knew",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

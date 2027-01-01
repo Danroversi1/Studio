@@ -1,0 +1,1176 @@
+{
+ "question": "The page that nobody could understand climbs from Johnny to the president, and is finally shared with Mr X, the feared rival. What happens?",
+ "kind": "Dan's question of December 28; Claude's design, not yet reviewed by GPT; words get lost on the way up; Mr X and Armand each learned from their own careers and answer each other until nobody changes; all numbers assumed; outside canon",
+ "follows": "r115-nobody-could",
+ "simulator": {
+  "module": "sims.it_reaches_mr_x",
+  "files": [
+   "sims/it_reaches_mr_x.py"
+  ]
+ },
+ "seeds": [
+  134012,
+  134013,
+  134014,
+  134015,
+  134016,
+  134017,
+  134018,
+  134019,
+  134020,
+  134021,
+  134022,
+  134023,
+  134024,
+  134025,
+  134026,
+  134027,
+  134028,
+  134029,
+  134030,
+  134031,
+  134032,
+  134033,
+  134034,
+  134035,
+  134036,
+  134037,
+  134038,
+  134039,
+  134040,
+  134041,
+  134042,
+  134043,
+  134044,
+  134045,
+  134046,
+  134047,
+  134048,
+  134049,
+  134050,
+  134051,
+  134052,
+  134053,
+  134054,
+  134055,
+  134056,
+  134057,
+  134058,
+  134059,
+  134060,
+  134061,
+  134062,
+  134063,
+  134064,
+  134065,
+  134066,
+  134067,
+  134068,
+  134069,
+  134070,
+  134071,
+  134072,
+  134073,
+  134074,
+  134075,
+  134076,
+  134077,
+  134078,
+  134079,
+  134080,
+  134081,
+  134082,
+  134083,
+  134084,
+  134085,
+  134086,
+  134087,
+  134088,
+  134089,
+  134090,
+  134091,
+  134092,
+  134093,
+  134094,
+  134095,
+  134096,
+  134097,
+  134098,
+  134099,
+  134100,
+  134101,
+  134102,
+  134103,
+  134104,
+  134105,
+  134106,
+  134107,
+  134108,
+  134109,
+  134110,
+  134111,
+  134112,
+  134113,
+  134114,
+  134115,
+  134116,
+  134117,
+  134118,
+  134119,
+  134120,
+  134121,
+  134122,
+  134123,
+  134124,
+  134125,
+  134126,
+  134127,
+  134128,
+  134129,
+  134130,
+  134131,
+  134132,
+  134133,
+  134134,
+  134135,
+  134136,
+  134137,
+  134138,
+  134139,
+  134140,
+  134141,
+  134142,
+  134143,
+  134144,
+  134145,
+  134146,
+  134147,
+  134148,
+  134149,
+  134150,
+  134151,
+  134152,
+  134153,
+  134154,
+  134155,
+  134156,
+  134157,
+  134158,
+  134159,
+  134160,
+  134161,
+  134162,
+  134163,
+  134164,
+  134165,
+  134166,
+  134167,
+  134168,
+  134169,
+  134170,
+  134171,
+  134172,
+  134173,
+  134174,
+  134175,
+  134176,
+  134177,
+  134178,
+  134179,
+  134180,
+  134181,
+  134182,
+  134183,
+  134184,
+  134185,
+  134186,
+  134187,
+  134188,
+  134189,
+  134190,
+  134191,
+  134192,
+  134193,
+  134194,
+  134195,
+  134196,
+  134197,
+  134198,
+  134199,
+  134200,
+  134201,
+  134202,
+  134203,
+  134204,
+  134205,
+  134206,
+  134207,
+  134208,
+  134209,
+  134210,
+  134211,
+  134212,
+  134213,
+  134214,
+  134215,
+  134216,
+  134217,
+  134218,
+  134219,
+  134220,
+  134221,
+  134222,
+  134223,
+  134224,
+  134225,
+  134226,
+  134227,
+  134228,
+  134229,
+  134230,
+  134231,
+  134232,
+  134233,
+  134234,
+  134235,
+  134236,
+  134237,
+  134238,
+  134239,
+  134240,
+  134241,
+  134242,
+  134243,
+  134244,
+  134245,
+  134246,
+  134247,
+  134248,
+  134249,
+  134250,
+  134251,
+  134252,
+  134253,
+  134254,
+  134255,
+  134256,
+  134257,
+  134258,
+  134259,
+  134260,
+  134261,
+  134262,
+  134263,
+  134264,
+  134265,
+  134266,
+  134267,
+  134268,
+  134269,
+  134270,
+  134271,
+  134272,
+  134273,
+  134274,
+  134275,
+  134276,
+  134277,
+  134278,
+  134279,
+  134280,
+  134281,
+  134282,
+  134283,
+  134284,
+  134285,
+  134286,
+  134287,
+  134288,
+  134289,
+  134290,
+  134291,
+  134292,
+  134293,
+  134294,
+  134295,
+  134296,
+  134297,
+  134298,
+  134299,
+  134300,
+  134301,
+  134302,
+  134303,
+  134304,
+  134305,
+  134306,
+  134307,
+  134308,
+  134309,
+  134310,
+  134311,
+  134312,
+  134313,
+  134314,
+  134315,
+  134316,
+  134317,
+  134318,
+  134319,
+  134320,
+  134321,
+  134322,
+  134323,
+  134324,
+  134325,
+  134326,
+  134327,
+  134328,
+  134329,
+  134330,
+  134331,
+  134332,
+  134333,
+  134334,
+  134335,
+  134336,
+  134337,
+  134338,
+  134339,
+  134340,
+  134341,
+  134342,
+  134343,
+  134344,
+  134345,
+  134346,
+  134347,
+  134348,
+  134349,
+  134350,
+  134351,
+  134352,
+  134353,
+  134354,
+  134355,
+  134356,
+  134357,
+  134358,
+  134359,
+  134360,
+  134361,
+  134362,
+  134363,
+  134364,
+  134365,
+  134366,
+  134367,
+  134368,
+  134369,
+  134370,
+  134371,
+  134372,
+  134373,
+  134374,
+  134375,
+  134376,
+  134377,
+  134378,
+  134379,
+  134380,
+  134381,
+  134382,
+  134383,
+  134384,
+  134385,
+  134386,
+  134387,
+  134388,
+  134389,
+  134390,
+  134391,
+  134392,
+  134393,
+  134394,
+  134395,
+  134396,
+  134397,
+  134398,
+  134399,
+  134400,
+  134401,
+  134402,
+  134403,
+  134404,
+  134405,
+  134406,
+  134407,
+  134408,
+  134409,
+  134410,
+  134411,
+  134412,
+  134413,
+  134414,
+  134415,
+  134416,
+  134417,
+  134418,
+  134419,
+  134420,
+  134421,
+  134422,
+  134423,
+  134424,
+  134425,
+  134426,
+  134427,
+  134428,
+  134429,
+  134430,
+  134431,
+  134432,
+  134433,
+  134434,
+  134435,
+  134436,
+  134437,
+  134438,
+  134439,
+  134440,
+  134441,
+  134442,
+  134443,
+  134444,
+  134445,
+  134446,
+  134447,
+  134448,
+  134449,
+  134450,
+  134451,
+  134452,
+  134453,
+  134454,
+  134455,
+  134456,
+  134457,
+  134458,
+  134459,
+  134460,
+  134461,
+  134462,
+  134463,
+  134464,
+  134465,
+  134466,
+  134467,
+  134468,
+  134469,
+  134470,
+  134471,
+  134472,
+  134473,
+  134474,
+  134475,
+  134476,
+  134477,
+  134478,
+  134479,
+  134480,
+  134481,
+  134482,
+  134483,
+  134484,
+  134485,
+  134486,
+  134487,
+  134488,
+  134489,
+  134490,
+  134491,
+  134492,
+  134493,
+  134494,
+  134495,
+  134496,
+  134497,
+  134498,
+  134499,
+  134500,
+  134501,
+  134502,
+  134503,
+  134504,
+  134505,
+  134506,
+  134507,
+  134508,
+  134509,
+  134510,
+  134511,
+  134512,
+  134513,
+  134514,
+  134515,
+  134516,
+  134517,
+  134518,
+  134519,
+  134520,
+  134521,
+  134522,
+  134523,
+  134524,
+  134525,
+  134526,
+  134527,
+  134528,
+  134529,
+  134530,
+  134531,
+  134532,
+  134533,
+  134534,
+  134535,
+  134536,
+  134537,
+  134538,
+  134539,
+  134540,
+  134541,
+  134542,
+  134543,
+  134544,
+  134545,
+  134546,
+  134547,
+  134548,
+  134549,
+  134550,
+  134551,
+  134552,
+  134553,
+  134554,
+  134555,
+  134556,
+  134557,
+  134558,
+  134559,
+  134560,
+  134561,
+  134562,
+  134563,
+  134564,
+  134565,
+  134566,
+  134567,
+  134568,
+  134569,
+  134570,
+  134571,
+  134572,
+  134573,
+  134574,
+  134575,
+  134576,
+  134577,
+  134578,
+  134579,
+  134580,
+  134581,
+  134582,
+  134583,
+  134584,
+  134585,
+  134586,
+  134587,
+  134588,
+  134589,
+  134590,
+  134591,
+  134592,
+  134593,
+  134594,
+  134595,
+  134596,
+  134597,
+  134598,
+  134599,
+  134600,
+  134601,
+  134602,
+  134603,
+  134604,
+  134605,
+  134606,
+  134607,
+  134608,
+  134609,
+  134610,
+  134611
+ ],
+ "smoke_seeds": [
+  134612,
+  134613
+ ],
+ "arms": {
+  "nobody": {
+   "ours": {}
+  },
+  "exception": {
+   "ours": {
+    "exception": true
+   }
+  },
+  "beaten": {
+   "ours": {
+    "beyond": 0.3
+   }
+  }
+ },
+ "gates": [
+  {
+   "id": "he-uses-it-at-once",
+   "claim": "If the page reaches Mr X with what is left of the words, he mends it and uses it at once in at least 80% of the lives",
+   "metric": "x_goes_by_page",
+   "arm": "nobody",
+   "op": ">=",
+   "threshold": 80.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "a-second-accident",
+   "claim": "and a second accident is at least 50 points likelier than if the government had kept it",
+   "metric": "more_accidents_by_page",
+   "arm": "nobody",
+   "op": ">=",
+   "threshold": 50.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "johnny-himself-helps",
+   "claim": "If Johnny himself tells him everything, a second accident is at least 5 points less likely than with the page alone",
+   "metric": "first_hand_spares",
+   "arm": "nobody",
+   "op": ">=",
+   "threshold": 5.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "johnny-isnt-enough",
+   "claim": "and still it comes in at least half of the lives",
+   "metric": "second_first_hand",
+   "arm": "nobody",
+   "op": ">=",
+   "threshold": 50.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "one-trial-together",
+   "claim": "Offering both one small trial together takes off at least 2 points more",
+   "metric": "together_spares",
+   "arm": "nobody",
+   "op": ">=",
+   "threshold": 2.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "a-man-who-has-been-beaten",
+   "claim": "A Mr X who has met three times as many things that were beyond him makes a second accident at least 30 points less likely, if Johnny tells him",
+   "metric": "second_first_hand",
+   "arm": "beaten",
+   "op": "<=",
+   "threshold": -30.0,
+   "min_seed_share": 0.0,
+   "minus": "nobody"
+  },
+  {
+   "id": "only-if-he-hears",
+   "claim": "If only the page reaches him, that same experience takes off at most 15 points",
+   "metric": "second_by_page",
+   "arm": "beaten",
+   "op": ">=",
+   "threshold": -15.0,
+   "min_seed_share": 0.0,
+   "minus": "nobody"
+  },
+  {
+   "id": "armand-tries-first",
+   "claim": "Armand, who has it from Johnny, tries it out small first in at least 80% of the lives if nobody else has it",
+   "metric": "armand_tries_kept",
+   "arm": "nobody",
+   "op": ">=",
+   "threshold": 80.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "fear-moves-armand-little",
+   "claim": "That Mr X has it too makes him rush in at most 15 points more",
+   "metric": "armand_rushes_first_hand",
+   "arm": "nobody",
+   "op": "<=",
+   "threshold": 15.0,
+   "min_seed_share": 0.0
+  },
+  {
+   "id": "if-he-is-the-exception",
+   "claim": "If Mr X is the one man who can understand it, a second accident comes in at most 30%",
+   "metric": "second_by_page",
+   "arm": "exception",
+   "op": "<=",
+   "threshold": 30.0,
+   "min_seed_share": 0.0
+  }
+ ],
+ "sensitivity": [
+  {
+   "assumption": "what the finding is worth",
+   "gate": "he-uses-it-at-once",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "a-second-accident",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "johnny-himself-helps",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "johnny-isnt-enough",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "one-trial-together",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the finding is worth",
+   "gate": "fear-moves-armand-little",
+   "authored": 3.0,
+   "values": [
+    1.0,
+    3.0,
+    8.0
+   ],
+   "set": {
+    "dial": [
+     "prize",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "he-uses-it-at-once",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "a-second-accident",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "johnny-himself-helps",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "johnny-isnt-enough",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "one-trial-together",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what doing harm costs whoever did it",
+   "gate": "fear-moves-armand-little",
+   "authored": 5.0,
+   "values": [
+    2.0,
+    5.0,
+    20.0
+   ],
+   "set": {
+    "dial": [
+     "harm",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the other's prize takes from him",
+   "gate": "he-uses-it-at-once",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "rivalry",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the other's prize takes from him",
+   "gate": "a-second-accident",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "rivalry",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the other's prize takes from him",
+   "gate": "johnny-himself-helps",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "rivalry",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the other's prize takes from him",
+   "gate": "johnny-isnt-enough",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "rivalry",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the other's prize takes from him",
+   "gate": "one-trial-together",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "rivalry",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what the other's prize takes from him",
+   "gate": "fear-moves-armand-little",
+   "authored": 0.5,
+   "values": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "rivalry",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a small trial costs",
+   "gate": "he-uses-it-at-once",
+   "authored": 0.6,
+   "values": [
+    0.2,
+    0.6,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "trial",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a small trial costs",
+   "gate": "johnny-isnt-enough",
+   "authored": 0.6,
+   "values": [
+    0.2,
+    0.6,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "trial",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a small trial costs",
+   "gate": "one-trial-together",
+   "authored": 0.6,
+   "values": [
+    0.2,
+    0.6,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "trial",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what a small trial costs",
+   "gate": "fear-moves-armand-little",
+   "authored": 0.6,
+   "values": [
+    0.2,
+    0.6,
+    1.5
+   ],
+   "set": {
+    "dial": [
+     "trial",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what is left for the second",
+   "gate": "johnny-isnt-enough",
+   "authored": 0.3,
+   "values": [
+    0.0,
+    0.3,
+    0.7
+   ],
+   "set": {
+    "dial": [
+     "late",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "what is left for the second",
+   "gate": "fear-moves-armand-little",
+   "authored": 0.3,
+   "values": [
+    0.0,
+    0.3,
+    0.7
+   ],
+   "set": {
+    "dial": [
+     "late",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how likely each thing survives one retelling",
+   "gate": "he-uses-it-at-once",
+   "authored": 0.77,
+   "values": [
+    0.5,
+    0.77,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "keeps",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how likely each thing survives one retelling",
+   "gate": "johnny-himself-helps",
+   "authored": 0.77,
+   "values": [
+    0.5,
+    0.77,
+    1.0
+   ],
+   "set": {
+    "dial": [
+     "keeps",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often good people had passed an ordinary failure",
+   "gate": "johnny-himself-helps",
+   "authored": 0.3,
+   "values": [
+    0.1,
+    0.3,
+    0.8
+   ],
+   "set": {
+    "dial": [
+     "yes_then",
+     "VALUE"
+    ]
+   }
+  },
+  {
+   "assumption": "how often good people had passed an ordinary failure",
+   "gate": "johnny-isnt-enough",
+   "authored": 0.3,
+   "values": [
+    0.1,
+    0.3,
+    0.8
+   ],
+   "set": {
+    "dial": [
+     "yes_then",
+     "VALUE"
+    ]
+   }
+  }
+ ]
+}

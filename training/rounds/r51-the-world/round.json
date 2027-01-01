@@ -1,0 +1,1046 @@
+{
+  "question": "Everybody lives through the same 60 days after the crash. Who learns that the line was deleted, from whom, and in which version?",
+  "kind": "the first round on one shared clock, with the secondary cast; our own small simulator; outside canon",
+  "follows": "r50-both-know",
+  "simulator": {
+    "module": "sims.the_world",
+    "files": [
+      "sims/the_world.py",
+      "sims/at_work.py",
+      "sims/kept_offers.py",
+      "sims/round24.py",
+      "checkpoints/r45-telling.json"
+    ]
+  },
+  "training": {
+    "from": "r45-telling",
+    "seeds": []
+  },
+  "seeds": [
+    70000,
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70014,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019,
+    70020,
+    70021,
+    70022,
+    70023,
+    70024,
+    70025,
+    70026,
+    70027,
+    70028,
+    70029,
+    70030,
+    70031,
+    70032,
+    70033,
+    70034,
+    70035,
+    70036,
+    70037,
+    70038,
+    70039,
+    70040,
+    70041,
+    70042,
+    70043,
+    70044,
+    70045,
+    70046,
+    70047,
+    70048,
+    70049,
+    70050,
+    70051,
+    70052,
+    70053,
+    70054,
+    70055,
+    70056,
+    70057,
+    70058,
+    70059,
+    70060,
+    70061,
+    70062,
+    70063,
+    70064,
+    70065,
+    70066,
+    70067,
+    70068,
+    70069,
+    70070,
+    70071,
+    70072,
+    70073,
+    70074,
+    70075,
+    70076,
+    70077,
+    70078,
+    70079,
+    70080,
+    70081,
+    70082,
+    70083,
+    70084,
+    70085,
+    70086,
+    70087,
+    70088,
+    70089,
+    70090,
+    70091,
+    70092,
+    70093,
+    70094,
+    70095,
+    70096,
+    70097,
+    70098,
+    70099,
+    70100,
+    70101,
+    70102,
+    70103,
+    70104,
+    70105,
+    70106,
+    70107,
+    70108,
+    70109,
+    70110,
+    70111,
+    70112,
+    70113,
+    70114,
+    70115,
+    70116,
+    70117,
+    70118,
+    70119,
+    70120,
+    70121,
+    70122,
+    70123,
+    70124,
+    70125,
+    70126,
+    70127,
+    70128,
+    70129,
+    70130,
+    70131,
+    70132,
+    70133,
+    70134,
+    70135,
+    70136,
+    70137,
+    70138,
+    70139,
+    70140,
+    70141,
+    70142,
+    70143,
+    70144,
+    70145,
+    70146,
+    70147,
+    70148,
+    70149,
+    70150,
+    70151,
+    70152,
+    70153,
+    70154,
+    70155,
+    70156,
+    70157,
+    70158,
+    70159,
+    70160,
+    70161,
+    70162,
+    70163,
+    70164,
+    70165,
+    70166,
+    70167,
+    70168,
+    70169,
+    70170,
+    70171,
+    70172,
+    70173,
+    70174,
+    70175,
+    70176,
+    70177,
+    70178,
+    70179,
+    70180,
+    70181,
+    70182,
+    70183,
+    70184,
+    70185,
+    70186,
+    70187,
+    70188,
+    70189,
+    70190,
+    70191,
+    70192,
+    70193,
+    70194,
+    70195,
+    70196,
+    70197,
+    70198,
+    70199,
+    70200,
+    70201,
+    70202,
+    70203,
+    70204,
+    70205,
+    70206,
+    70207,
+    70208,
+    70209,
+    70210,
+    70211,
+    70212,
+    70213,
+    70214,
+    70215,
+    70216,
+    70217,
+    70218,
+    70219,
+    70220,
+    70221,
+    70222,
+    70223,
+    70224,
+    70225,
+    70226,
+    70227,
+    70228,
+    70229,
+    70230,
+    70231,
+    70232,
+    70233,
+    70234,
+    70235,
+    70236,
+    70237,
+    70238,
+    70239,
+    70240,
+    70241,
+    70242,
+    70243,
+    70244,
+    70245,
+    70246,
+    70247,
+    70248,
+    70249,
+    70250,
+    70251,
+    70252,
+    70253,
+    70254,
+    70255,
+    70256,
+    70257,
+    70258,
+    70259,
+    70260,
+    70261,
+    70262,
+    70263,
+    70264,
+    70265,
+    70266,
+    70267,
+    70268,
+    70269,
+    70270,
+    70271,
+    70272,
+    70273,
+    70274,
+    70275,
+    70276,
+    70277,
+    70278,
+    70279,
+    70280,
+    70281,
+    70282,
+    70283,
+    70284,
+    70285,
+    70286,
+    70287,
+    70288,
+    70289,
+    70290,
+    70291,
+    70292,
+    70293,
+    70294,
+    70295,
+    70296,
+    70297,
+    70298,
+    70299,
+    70300,
+    70301,
+    70302,
+    70303,
+    70304,
+    70305,
+    70306,
+    70307,
+    70308,
+    70309,
+    70310,
+    70311,
+    70312,
+    70313,
+    70314,
+    70315,
+    70316,
+    70317,
+    70318,
+    70319,
+    70320,
+    70321,
+    70322,
+    70323,
+    70324,
+    70325,
+    70326,
+    70327,
+    70328,
+    70329,
+    70330,
+    70331,
+    70332,
+    70333,
+    70334,
+    70335,
+    70336,
+    70337,
+    70338,
+    70339,
+    70340,
+    70341,
+    70342,
+    70343,
+    70344,
+    70345,
+    70346,
+    70347,
+    70348,
+    70349,
+    70350,
+    70351,
+    70352,
+    70353,
+    70354,
+    70355,
+    70356,
+    70357,
+    70358,
+    70359,
+    70360,
+    70361,
+    70362,
+    70363,
+    70364,
+    70365,
+    70366,
+    70367,
+    70368,
+    70369,
+    70370,
+    70371,
+    70372,
+    70373,
+    70374,
+    70375,
+    70376,
+    70377,
+    70378,
+    70379,
+    70380,
+    70381,
+    70382,
+    70383,
+    70384,
+    70385,
+    70386,
+    70387,
+    70388,
+    70389,
+    70390,
+    70391,
+    70392,
+    70393,
+    70394,
+    70395,
+    70396,
+    70397,
+    70398,
+    70399,
+    70400,
+    70401,
+    70402,
+    70403,
+    70404,
+    70405,
+    70406,
+    70407,
+    70408,
+    70409,
+    70410,
+    70411,
+    70412,
+    70413,
+    70414,
+    70415,
+    70416,
+    70417,
+    70418,
+    70419,
+    70420,
+    70421,
+    70422,
+    70423,
+    70424,
+    70425,
+    70426,
+    70427,
+    70428,
+    70429,
+    70430,
+    70431,
+    70432,
+    70433,
+    70434,
+    70435,
+    70436,
+    70437,
+    70438,
+    70439,
+    70440,
+    70441,
+    70442,
+    70443,
+    70444,
+    70445,
+    70446,
+    70447,
+    70448,
+    70449,
+    70450,
+    70451,
+    70452,
+    70453,
+    70454,
+    70455,
+    70456,
+    70457,
+    70458,
+    70459,
+    70460,
+    70461,
+    70462,
+    70463,
+    70464,
+    70465,
+    70466,
+    70467,
+    70468,
+    70469,
+    70470,
+    70471,
+    70472,
+    70473,
+    70474,
+    70475,
+    70476,
+    70477,
+    70478,
+    70479,
+    70480,
+    70481,
+    70482,
+    70483,
+    70484,
+    70485,
+    70486,
+    70487,
+    70488,
+    70489,
+    70490,
+    70491,
+    70492,
+    70493,
+    70494,
+    70495,
+    70496,
+    70497,
+    70498,
+    70499,
+    70500,
+    70501,
+    70502,
+    70503,
+    70504,
+    70505,
+    70506,
+    70507,
+    70508,
+    70509,
+    70510,
+    70511,
+    70512,
+    70513,
+    70514,
+    70515,
+    70516,
+    70517,
+    70518,
+    70519,
+    70520,
+    70521,
+    70522,
+    70523,
+    70524,
+    70525,
+    70526,
+    70527,
+    70528,
+    70529,
+    70530,
+    70531,
+    70532,
+    70533,
+    70534,
+    70535,
+    70536,
+    70537,
+    70538,
+    70539,
+    70540,
+    70541,
+    70542,
+    70543,
+    70544,
+    70545,
+    70546,
+    70547,
+    70548,
+    70549,
+    70550,
+    70551,
+    70552,
+    70553,
+    70554,
+    70555,
+    70556,
+    70557,
+    70558,
+    70559,
+    70560,
+    70561,
+    70562,
+    70563,
+    70564,
+    70565,
+    70566,
+    70567,
+    70568,
+    70569,
+    70570,
+    70571,
+    70572,
+    70573,
+    70574,
+    70575,
+    70576,
+    70577,
+    70578,
+    70579,
+    70580,
+    70581,
+    70582,
+    70583,
+    70584,
+    70585,
+    70586,
+    70587,
+    70588,
+    70589,
+    70590,
+    70591,
+    70592,
+    70593,
+    70594,
+    70595,
+    70596,
+    70597,
+    70598,
+    70599
+  ],
+  "smoke_seeds": [
+    90018,
+    90019
+  ],
+  "arms": {
+    "world": {},
+    "carries_all": {
+      "shares": [
+        1.0,
+        0.0
+      ]
+    },
+    "tells_marie": {
+      "tells_marie": true
+    },
+    "no_trace": {
+      "traces": false
+    }
+  },
+  "gates": [
+    {
+      "id": "marie-hears-it-on-air",
+      "claim": "In at least 10 of 100 stories Marie learns it from the broadcast and not from Johnny",
+      "metric": "marie_from_air",
+      "arm": "world",
+      "op": ">=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "armand-hears-it-on-air",
+      "claim": "In at least 25 Armand learns from the broadcast what was deleted in his own lab",
+      "metric": "armand_from_air",
+      "arm": "world",
+      "op": ">=",
+      "threshold": 25.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "shame-delays-the-truth",
+      "claim": "If Johnny carries all of it instead of half, it is on air in at least 5 fewer stories",
+      "metric": "aired",
+      "arm": "carries_all",
+      "op": "<=",
+      "threshold": -5.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "and-marie-waits",
+      "claim": "And Marie learns it at least 3 days later",
+      "metric": "marie_day",
+      "arm": "carries_all",
+      "op": ">=",
+      "threshold": 3.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "telling-marie-opens-him",
+      "claim": "If he tells Marie on the first day, it is on air more often, because she eases him and he talks to the Newscaster too",
+      "metric": "aired",
+      "arm": "tells_marie",
+      "op": ">=",
+      "threshold": 0.0,
+      "min_seed_share": 0.0,
+      "minus": "world"
+    },
+    {
+      "id": "copies-look-like-sources",
+      "claim": "If the Agent doesn't trace where a report came from, the Director acts on one source told twice in at least 30 of 100",
+      "metric": "acted_on_one_source",
+      "arm": "no_trace",
+      "op": ">=",
+      "threshold": 30.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-second-source-is-missing",
+      "claim": "If the Agent does, the Director finds two real sources in at most 10",
+      "metric": "acted",
+      "arm": "world",
+      "op": "<=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "marie-hears-it-on-air",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "marie-hears-it-on-air",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast Marie's asking grows",
+      "gate": "marie-hears-it-on-air",
+      "authored": 0.01,
+      "values": [
+        0.003,
+        0.01,
+        0.03
+      ],
+      "set": {
+        "dial": [
+          "marie_asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often Jacques tells Armand unasked",
+      "gate": "armand-hears-it-on-air",
+      "authored": 0.02,
+      "values": [
+        0.005,
+        0.02,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "jacques_tells",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "armand-hears-it-on-air",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "armand-hears-it-on-air",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "shame-delays-the-truth",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "shame-delays-the-truth",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "shame-delays-the-truth",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "and-marie-waits",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "and-marie-waits",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast Marie's asking grows",
+      "gate": "and-marie-waits",
+      "authored": 0.01,
+      "values": [
+        0.003,
+        0.01,
+        0.03
+      ],
+      "set": {
+        "dial": [
+          "marie_asks",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "telling-marie-opens-him",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "telling-marie-opens-him",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "telling-marie-opens-him",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often someone who knows passes it on",
+      "gate": "copies-look-like-sources",
+      "authored": 0.2,
+      "values": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "passes_on",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "copies-look-like-sources",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "copies-look-like-sources",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often someone who knows passes it on",
+      "gate": "the-second-source-is-missing",
+      "authored": 0.2,
+      "values": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "passes_on",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often Jacques tells Armand unasked",
+      "gate": "the-second-source-is-missing",
+      "authored": 0.02,
+      "values": [
+        0.005,
+        0.02,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "jacques_tells",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "the Newscaster's daily chance of choosing the story over the friend",
+      "gate": "the-second-source-is-missing",
+      "authored": 0.05,
+      "values": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "set": {
+        "dial": [
+          "airs",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

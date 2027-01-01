@@ -1,0 +1,7 @@
+{
+  "round_sha256": "9c7b91c861108867d3a382cc35c99a9efcd36725689e56096a294d297983f7b9",
+  "simulator_sha256": {
+    "sims/carried_trust.py": "796bac1a0242c72f7ab2ee15c7f7079547c4ebeecee6c2a42d1aa95f13d21129"
+  },
+  "registration_id": "36a67273eb5fa0e6"
+}

@@ -1,0 +1,8 @@
+{
+  "round_sha256": "c4ee984e1cf91eefecf0c8aba2f4ed96dce7e31184fe892bd7d76f7f6649c176",
+  "simulator_sha256": {
+    "sims/who_is_left.py": "0db1ee3adc272725fbb6ca9399ae42d2db85140346eb6b6083517fd4f00aca2b",
+    "sims/each_fix.py": "3bca64ca4840e7bbc23acbf0dccd50e1bdf09d4a395d60c20fd275b230b8a647"
+  },
+  "registration_id": "a8749ab5c48c15af"
+}

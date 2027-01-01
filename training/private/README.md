@@ -1,0 +1,1 @@
+Everything else in this folder is ignored by git. Put simulators or inputs that contain character text, prompts or director files here. A round can still use them: the registration records a hash of each file, never its contents.

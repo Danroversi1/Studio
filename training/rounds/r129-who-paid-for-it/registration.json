@@ -1,0 +1,8 @@
+{
+  "round_sha256": "9903db7e4244ba502be226e62133c7f107cd72116b33fa8c5977937b56cdd57a",
+  "simulator_sha256": {
+    "sims/who_paid_for_it.py": "1a075de762cbeff0353b57ad4213b37ff47ba298171a4181d29a62109942673c",
+    "sims/it_reaches_mr_x.py": "7debac48f43b3b52404ed1e17789af53e124e47a74a8870ad21436a07cf6569f"
+  },
+  "registration_id": "d1befe069c199f54"
+}

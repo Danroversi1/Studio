@@ -1,0 +1,15 @@
+{
+  "round_sha256": "881c536e8b77bb525442d7d7e9fdb668bbd05e0d428c10e2309de5abb03f8012",
+  "simulator_sha256": {
+    "sims/more_chances.py": "1ba8a1b7f6f897f310b756e60f39b09809737c7b6f7cd311779966522d60bc7e",
+    "sims/he_changes.py": "77dfb7fd81b85774607a4f50b0ffc9282e1b0be77ae5f8288ad41752f7bc602b",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "private/round24/SHA256SUMS": "82127da6d2f9acd9004b1bf13bd146c8da51973d804a07fceff38eed40f42bc3",
+    "private/round24/Orbit24/home/pin.sha256": "d75d0c076a719a8b1afedca268d3e393d05d6e2625504d09abdec0830446c229",
+    "private/round24/Orbit24/home/repair.py": "af8f1a1bcd20aa0b459692b33ee767fde173475a8cf9c7f03eb59761cecc676b",
+    "private/round24/Orbit24/home/policy24.py": "45d67cc68e987efbe0b9a85834c702a399793889a1c06fba1b3ebdcd02c50321",
+    "checkpoints/r28-he-changes.json": "db502917d9c278303a9284065f733be75ce25cb2473d3491d947578843ed083a"
+  },
+  "registration_id": "6b0c9dc1b7a2a235"
+}

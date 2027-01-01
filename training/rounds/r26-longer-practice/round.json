@@ -1,0 +1,164 @@
+{
+  "question": "When Marie's trust lasts from day to day and a broken promise weighs more than a kept one, does a warm month make her more forgiving, and does Johnny learn to break fewer promises without giving up shared evenings?",
+  "kind": "synthetic mechanism test on authored assumptions; outside canon",
+  "simulator": {
+    "module": "sims.carried_trust",
+    "files": [
+      "sims/carried_trust.py"
+    ]
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+  ],
+  "smoke_seeds": [
+    9001,
+    9002
+  ],
+  "arms": {
+    "no_carry": {
+      "days": 120,
+      "train_seasons": 6000,
+      "test_seasons": 50,
+      "foresight": 0.95,
+      "carry": false,
+      "kept_rate": 0.15,
+      "broken_rate": 0.15
+    },
+    "carry_equal": {
+      "days": 120,
+      "train_seasons": 6000,
+      "test_seasons": 50,
+      "foresight": 0.95,
+      "carry": true,
+      "kept_rate": 0.15,
+      "broken_rate": 0.15
+    },
+    "carry_heavy": {
+      "days": 120,
+      "train_seasons": 6000,
+      "test_seasons": 50,
+      "foresight": 0.95,
+      "carry": true,
+      "kept_rate": 0.15,
+      "broken_rate": 0.3
+    },
+    "carry_heavy_no_foresight": {
+      "days": 120,
+      "train_seasons": 6000,
+      "test_seasons": 50,
+      "foresight": 0.0,
+      "carry": true,
+      "kept_rate": 0.15,
+      "broken_rate": 0.3
+    }
+  },
+  "gates": [
+    {
+      "id": "learned-enough",
+      "claim": "Johnny does at least as well as a fixed rule that always promises and always keeps it (126.8 on a development seed)",
+      "metric": "johnny_per_100_days",
+      "arm": "carry_heavy",
+      "op": ">=",
+      "threshold": 126.0,
+      "min_seed_share": 0.75
+    },
+    {
+      "id": "forgiveness",
+      "claim": "A warm month makes her more forgiving after one broken promise (close to built in once trust carries)",
+      "metric": "forgiveness_gap",
+      "arm": "carry_heavy",
+      "op": ">=",
+      "threshold": 0.1,
+      "min_seed_share": 0.9
+    },
+    {
+      "id": "forgiveness-control",
+      "claim": "Without carried trust, the month before makes no difference",
+      "metric": "forgiveness_gap",
+      "arm": "no_carry",
+      "op": "<=",
+      "threshold": 0.02,
+      "min_seed_share": 0.9
+    },
+    {
+      "id": "keeps-word",
+      "claim": "With carried trust, Johnny learns to break at least 2 fewer promises per 100 days",
+      "metric": "broken_per_100_days",
+      "arm": "carry_heavy",
+      "op": "<=",
+      "threshold": -2.0,
+      "min_seed_share": 0.9,
+      "minus": "no_carry"
+    },
+    {
+      "id": "because-of-later",
+      "claim": "That needs foresight: a Johnny who ignores later days breaks at least 2 more",
+      "metric": "broken_per_100_days",
+      "arm": "carry_heavy",
+      "op": "<=",
+      "threshold": -2.0,
+      "min_seed_share": 0.9,
+      "minus": "carry_heavy_no_foresight"
+    },
+    {
+      "id": "weight-matters",
+      "claim": "Counting a broken promise double adds something beyond carrying alone: at least 1 fewer broken",
+      "metric": "broken_per_100_days",
+      "arm": "carry_heavy",
+      "op": "<=",
+      "threshold": -1.0,
+      "min_seed_share": 0.75,
+      "minus": "carry_equal"
+    },
+    {
+      "id": "not-hollow",
+      "claim": "He does not get there by simply being home less: shared evenings are no lower than without carried trust",
+      "metric": "shared_per_100_days",
+      "arm": "carry_heavy",
+      "op": ">=",
+      "threshold": 0.0,
+      "min_seed_share": 0.75,
+      "minus": "no_carry"
+    }
+  ],
+  "follows": "r25-carried-trust. Same simulator and gates. Johnny gets 20 times the practice, the seeds are new, and a gate now checks that he has learned enough for the other gates to mean anything."
+}

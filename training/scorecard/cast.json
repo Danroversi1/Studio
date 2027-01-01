@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "Perception and relevance",
+    "Memory by meaning",
+    "Knowledge integrity",
+    "Theory of mind",
+    "Intuition",
+    "Learning from consequences",
+    "Initiative",
+    "Commitments",
+    "Communication fidelity",
+    "Emotion and appraisal",
+    "Relationships",
+    "Organisational behaviour"
+  ],
+  "cast": {
+    "Leads": [
+      "Johnny",
+      "Marie",
+      "Ilya",
+      "Newscaster",
+      "Jacques",
+      "Armand"
+    ],
+    "Secondary": [
+      "Intelligence agent",
+      "Intelligence director",
+      "Mr. X"
+    ],
+    "Others": [
+      "Famous writer",
+      "Mysterious man",
+      "Pilot",
+      "Attendant",
+      "Kid on plane",
+      "Man with welcome home sign",
+      "Person on laptop",
+      "President"
+    ]
+  }
+}

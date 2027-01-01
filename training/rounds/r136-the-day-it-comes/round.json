@@ -1,0 +1,1093 @@
+{
+  "question": "The day the second event comes, six years after Mr X's repair, four places in five stand still. How many do those in the fifth let in, who is first, and what if the readings look normal until it gives way?",
+  "kind": "Dan's choice of the day and of six years; GPT's objections to the first sum (gpt-the-day.md: count deaths four ways, readings that look healthy until the end); Claude's program and numbers; the same places and dice for every rule; all numbers assumed; outside canon except that Mr X's repair works",
+  "follows": "r135-one-more-year",
+  "simulator": {
+    "module": "sims.the_door",
+    "files": [
+      "sims/the_door.py"
+    ]
+  },
+  "seeds": [
+    140648,
+    140649,
+    140650,
+    140651,
+    140652,
+    140653,
+    140654,
+    140655,
+    140656,
+    140657,
+    140658,
+    140659,
+    140660,
+    140661,
+    140662,
+    140663,
+    140664,
+    140665,
+    140666,
+    140667,
+    140668,
+    140669,
+    140670,
+    140671,
+    140672,
+    140673,
+    140674,
+    140675,
+    140676,
+    140677,
+    140678,
+    140679,
+    140680,
+    140681,
+    140682,
+    140683,
+    140684,
+    140685,
+    140686,
+    140687
+  ],
+  "smoke_seeds": [
+    140748,
+    140749
+  ],
+  "arms": {
+    "main": {}
+  },
+  "gates": [
+    {
+      "id": "shutting-is-bad",
+      "claim": "Letting nobody in costs at least 1.5 lives in 100 more than letting some in and watching",
+      "metric": "shut_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 1.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "letting-all-in-is-bad",
+      "claim": "Letting in all who ask costs at least 1.3 more",
+      "metric": "all_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 1.3,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-fragile-first",
+      "claim": "Taking the menders before the fragile costs at least 0.8 more",
+      "metric": "menders_first_cost",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.8,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "counting-does-nearly-as-well",
+      "claim": "A fixed number that never changes costs at most 0.4 more than watching (rival)",
+      "metric": "number_costs",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.4,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "the-usual-reading-kills",
+      "claim": "If the readings only show what is usual, and nobody knows it, at least 0.5 more die",
+      "metric": "usual_costs",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.5,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "and-it-gives-way",
+      "claim": "and the fifth gives way in at least 30 of 100 days",
+      "metric": "falls_usual",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 30.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "not-with-true-readings",
+      "claim": "With true readings in at most 10",
+      "metric": "falls_watch",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 10.0,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "care-doesnt-help",
+      "claim": "Being more careful, with the best of four levels of care, then saves at most 0.1",
+      "metric": "care_saves",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.1,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "worse-than-no-reading",
+      "claim": "Such readings cost at least 0.35 more than having none and knowing it",
+      "metric": "worse_than_none",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.35,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "doubt-is-cheap",
+      "claim": "Those who doubt the readings from the start lose at most 0.1 where they are true",
+      "metric": "doubt_costs",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.1,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "doubt-saves-some",
+      "claim": "and save at least 0.1 where they only show what is usual",
+      "metric": "doubt_saves",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.1,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "a-fresh-test-saves",
+      "claim": "If the limit was tried out just before the day, that saves at least 0.7 under such readings",
+      "metric": "fresh_saves_usual",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.7,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "half-a-test-saves-too",
+      "claim": "A test with only half as many as ask saves at least 0.6",
+      "metric": "half_saves_usual",
+      "arm": "main",
+      "op": ">=",
+      "threshold": 0.6,
+      "min_seed_share": 0.0
+    },
+    {
+      "id": "an-old-test-hardly",
+      "claim": "A test six years old saves at most 0.25",
+      "metric": "old_saves_usual",
+      "arm": "main",
+      "op": "<=",
+      "threshold": 0.25,
+      "min_seed_share": 0.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "shutting-is-bad",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "care-doesnt-help",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "worse-than-no-reading",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far one week's reading is off",
+      "gate": "an-old-test-hardly",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "noise",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "shutting-is-bad",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "care-doesnt-help",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "worse-than-no-reading",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how far places differ in what they can bear",
+      "gate": "an-old-test-hardly",
+      "authored": 0.6,
+      "values": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "set": {
+        "dial": [
+          "spread",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "shutting-is-bad",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "care-doesnt-help",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "worse-than-no-reading",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast the fragile die without it",
+      "gate": "an-old-test-hardly",
+      "authored": 0.15,
+      "values": [
+        0.075,
+        0.15,
+        0.3
+      ],
+      "set": {
+        "dial": [
+          "loss",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "shutting-is-bad",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "care-doesnt-help",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "worse-than-no-reading",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how many guests a place can usually bear",
+      "gate": "an-old-test-hardly",
+      "authored": 0.05,
+      "values": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "set": {
+        "dial": [
+          "bears",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "shutting-is-bad",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "care-doesnt-help",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "worse-than-no-reading",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how fast a test goes out of date",
+      "gate": "an-old-test-hardly",
+      "authored": 0.1,
+      "values": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "set": {
+        "dial": [
+          "changes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "shutting-is-bad",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "letting-all-in-is-bad",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "the-usual-reading-kills",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "care-doesnt-help",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "worse-than-no-reading",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "a-fresh-test-saves",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "from how many earlier places they know this",
+      "gate": "an-old-test-hardly",
+      "authored": 40,
+      "values": [
+        10,
+        40,
+        1000
+      ],
+      "set": {
+        "dial": [
+          "earlier",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "shutting-is-bad",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "care-doesnt-help",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "worse-than-no-reading",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the menders get done without a place that works",
+      "gate": "an-old-test-hardly",
+      "authored": 0.3,
+      "values": [
+        0.15,
+        0.3,
+        0.6
+      ],
+      "set": {
+        "dial": [
+          "alone",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "shutting-is-bad",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "letting-all-in-is-bad",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "the-usual-reading-kills",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "care-doesnt-help",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "worse-than-no-reading",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "a-fresh-test-saves",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "what a week without it costs all the others",
+      "gate": "an-old-test-hardly",
+      "authored": 0.002,
+      "values": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "set": {
+        "dial": [
+          "rest",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

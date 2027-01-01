@@ -1,0 +1,1144 @@
+{
+  "question": "The Newscaster warns Johnny before airing it: tell her, or she hears it from me. How long should they give him?",
+  "kind": "round 53's environment; nothing is learned; whether they would warn him is the director's; outside canon except how the line was deleted",
+  "follows": "r56-the-friend",
+  "simulator": {
+    "module": "sims.the_warning",
+    "files": [
+      "sims/the_warning.py",
+      "sims/he_chooses.py",
+      "sims/world_env.py",
+      "trainloop/learn.py",
+      "sims/one_world.py",
+      "sims/both_know.py",
+      "sims/the_middle.py",
+      "sims/inner_lives.py",
+      "sims/the_world.py",
+      "sims/one_johnny.py",
+      "sims/telling.py",
+      "sims/responsibility.py",
+      "sims/the_chain.py",
+      "sims/at_work.py",
+      "checkpoints/r45-telling.json",
+      "sims/bad_spell.py",
+      "sims/hurt.py",
+      "sims/good_word.py",
+      "sims/new_couples.py",
+      "sims/fresh_years.py",
+      "sims/kept_offers.py",
+      "sims/round24.py",
+      "private/round24/SHA256SUMS",
+      "private/round24/Orbit24/home/pin.sha256",
+      "private/round24/Orbit24/home/repair.py",
+      "private/round24/Orbit24/home/policy24.py",
+      "private/round12/Orbit8/home/policy.py",
+      "private/round12/Orbit8/home/record.py",
+      "private/round12/Orbit8/home/week.py",
+      "private/round12/Orbit9/home/after_work.py",
+      "private/round12/Orbit12/home/calls.py",
+      "private/round24/Orbit13/home/evenings.py",
+      "private/round24/Orbit14/home/reader.py",
+      "private/round24/Orbit14/home/study.py",
+      "private/round24/Orbit15/home/bridge.py",
+      "private/round24/Orbit15/home/meaning.py",
+      "private/round24/Orbit15/home/run15.py",
+      "private/round24/Orbit15/home/world.py",
+      "private/round24/Orbit16/home/extend16.py",
+      "private/round24/Orbit16/home/roots16.py",
+      "private/round24/Orbit16/home/run16.py",
+      "private/round24/Orbit16/home/speak16.py",
+      "private/round24/Orbit17/home/extend17.py",
+      "private/round24/Orbit17/home/roots17.py",
+      "private/round24/Orbit17/home/run17.py",
+      "private/round24/Orbit17/home/twoviews.py",
+      "sims/he_changes.py",
+      "sims/more_chances.py",
+      "sims/his_word.py",
+      "checkpoints/r42-bad-spell.json"
+    ]
+  },
+  "training": {
+    "from": "r42-bad-spell",
+    "seeds": []
+  },
+  "seeds": [
+    80000,
+    80001,
+    80002,
+    80003,
+    80004,
+    80005,
+    80006,
+    80007,
+    80008,
+    80009,
+    80010,
+    80011,
+    80012,
+    80013,
+    80014,
+    80015,
+    80016,
+    80017,
+    80018,
+    80019,
+    80020,
+    80021,
+    80022,
+    80023,
+    80024,
+    80025,
+    80026,
+    80027,
+    80028,
+    80029,
+    80030,
+    80031,
+    80032,
+    80033,
+    80034,
+    80035,
+    80036,
+    80037,
+    80038,
+    80039,
+    80040,
+    80041,
+    80042,
+    80043,
+    80044,
+    80045,
+    80046,
+    80047,
+    80048,
+    80049,
+    80050,
+    80051,
+    80052,
+    80053,
+    80054,
+    80055,
+    80056,
+    80057,
+    80058,
+    80059,
+    80060,
+    80061,
+    80062,
+    80063,
+    80064,
+    80065,
+    80066,
+    80067,
+    80068,
+    80069,
+    80070,
+    80071,
+    80072,
+    80073,
+    80074,
+    80075,
+    80076,
+    80077,
+    80078,
+    80079,
+    80080,
+    80081,
+    80082,
+    80083,
+    80084,
+    80085,
+    80086,
+    80087,
+    80088,
+    80089,
+    80090,
+    80091,
+    80092,
+    80093,
+    80094,
+    80095,
+    80096,
+    80097,
+    80098,
+    80099,
+    80100,
+    80101,
+    80102,
+    80103,
+    80104,
+    80105,
+    80106,
+    80107,
+    80108,
+    80109,
+    80110,
+    80111,
+    80112,
+    80113,
+    80114,
+    80115,
+    80116,
+    80117,
+    80118,
+    80119,
+    80120,
+    80121,
+    80122,
+    80123,
+    80124,
+    80125,
+    80126,
+    80127,
+    80128,
+    80129,
+    80130,
+    80131,
+    80132,
+    80133,
+    80134,
+    80135,
+    80136,
+    80137,
+    80138,
+    80139,
+    80140,
+    80141,
+    80142,
+    80143,
+    80144,
+    80145,
+    80146,
+    80147,
+    80148,
+    80149,
+    80150,
+    80151,
+    80152,
+    80153,
+    80154,
+    80155,
+    80156,
+    80157,
+    80158,
+    80159,
+    80160,
+    80161,
+    80162,
+    80163,
+    80164,
+    80165,
+    80166,
+    80167,
+    80168,
+    80169,
+    80170,
+    80171,
+    80172,
+    80173,
+    80174,
+    80175,
+    80176,
+    80177,
+    80178,
+    80179,
+    80180,
+    80181,
+    80182,
+    80183,
+    80184,
+    80185,
+    80186,
+    80187,
+    80188,
+    80189,
+    80190,
+    80191,
+    80192,
+    80193,
+    80194,
+    80195,
+    80196,
+    80197,
+    80198,
+    80199,
+    80200,
+    80201,
+    80202,
+    80203,
+    80204,
+    80205,
+    80206,
+    80207,
+    80208,
+    80209,
+    80210,
+    80211,
+    80212,
+    80213,
+    80214,
+    80215,
+    80216,
+    80217,
+    80218,
+    80219,
+    80220,
+    80221,
+    80222,
+    80223,
+    80224,
+    80225,
+    80226,
+    80227,
+    80228,
+    80229,
+    80230,
+    80231,
+    80232,
+    80233,
+    80234,
+    80235,
+    80236,
+    80237,
+    80238,
+    80239,
+    80240,
+    80241,
+    80242,
+    80243,
+    80244,
+    80245,
+    80246,
+    80247,
+    80248,
+    80249,
+    80250,
+    80251,
+    80252,
+    80253,
+    80254,
+    80255,
+    80256,
+    80257,
+    80258,
+    80259,
+    80260,
+    80261,
+    80262,
+    80263,
+    80264,
+    80265,
+    80266,
+    80267,
+    80268,
+    80269,
+    80270,
+    80271,
+    80272,
+    80273,
+    80274,
+    80275,
+    80276,
+    80277,
+    80278,
+    80279,
+    80280,
+    80281,
+    80282,
+    80283,
+    80284,
+    80285,
+    80286,
+    80287,
+    80288,
+    80289,
+    80290,
+    80291,
+    80292,
+    80293,
+    80294,
+    80295,
+    80296,
+    80297,
+    80298,
+    80299,
+    80300,
+    80301,
+    80302,
+    80303,
+    80304,
+    80305,
+    80306,
+    80307,
+    80308,
+    80309,
+    80310,
+    80311,
+    80312,
+    80313,
+    80314,
+    80315,
+    80316,
+    80317,
+    80318,
+    80319,
+    80320,
+    80321,
+    80322,
+    80323,
+    80324,
+    80325,
+    80326,
+    80327,
+    80328,
+    80329,
+    80330,
+    80331,
+    80332,
+    80333,
+    80334,
+    80335,
+    80336,
+    80337,
+    80338,
+    80339,
+    80340,
+    80341,
+    80342,
+    80343,
+    80344,
+    80345,
+    80346,
+    80347,
+    80348,
+    80349,
+    80350,
+    80351,
+    80352,
+    80353,
+    80354,
+    80355,
+    80356,
+    80357,
+    80358,
+    80359,
+    80360,
+    80361,
+    80362,
+    80363,
+    80364,
+    80365,
+    80366,
+    80367,
+    80368,
+    80369,
+    80370,
+    80371,
+    80372,
+    80373,
+    80374,
+    80375,
+    80376,
+    80377,
+    80378,
+    80379,
+    80380,
+    80381,
+    80382,
+    80383,
+    80384,
+    80385,
+    80386,
+    80387,
+    80388,
+    80389,
+    80390,
+    80391,
+    80392,
+    80393,
+    80394,
+    80395,
+    80396,
+    80397,
+    80398,
+    80399,
+    80400,
+    80401,
+    80402,
+    80403,
+    80404,
+    80405,
+    80406,
+    80407,
+    80408,
+    80409,
+    80410,
+    80411,
+    80412,
+    80413,
+    80414,
+    80415,
+    80416,
+    80417,
+    80418,
+    80419,
+    80420,
+    80421,
+    80422,
+    80423,
+    80424,
+    80425,
+    80426,
+    80427,
+    80428,
+    80429,
+    80430,
+    80431,
+    80432,
+    80433,
+    80434,
+    80435,
+    80436,
+    80437,
+    80438,
+    80439,
+    80440,
+    80441,
+    80442,
+    80443,
+    80444,
+    80445,
+    80446,
+    80447,
+    80448,
+    80449,
+    80450,
+    80451,
+    80452,
+    80453,
+    80454,
+    80455,
+    80456,
+    80457,
+    80458,
+    80459,
+    80460,
+    80461,
+    80462,
+    80463,
+    80464,
+    80465,
+    80466,
+    80467,
+    80468,
+    80469,
+    80470,
+    80471,
+    80472,
+    80473,
+    80474,
+    80475,
+    80476,
+    80477,
+    80478,
+    80479,
+    80480,
+    80481,
+    80482,
+    80483,
+    80484,
+    80485,
+    80486,
+    80487,
+    80488,
+    80489,
+    80490,
+    80491,
+    80492,
+    80493,
+    80494,
+    80495,
+    80496,
+    80497,
+    80498,
+    80499,
+    80500,
+    80501,
+    80502,
+    80503,
+    80504,
+    80505,
+    80506,
+    80507,
+    80508,
+    80509,
+    80510,
+    80511,
+    80512,
+    80513,
+    80514,
+    80515,
+    80516,
+    80517,
+    80518,
+    80519,
+    80520,
+    80521,
+    80522,
+    80523,
+    80524,
+    80525,
+    80526,
+    80527,
+    80528,
+    80529,
+    80530,
+    80531,
+    80532,
+    80533,
+    80534,
+    80535,
+    80536,
+    80537,
+    80538,
+    80539,
+    80540,
+    80541,
+    80542,
+    80543,
+    80544,
+    80545,
+    80546,
+    80547,
+    80548,
+    80549,
+    80550,
+    80551,
+    80552,
+    80553,
+    80554,
+    80555,
+    80556,
+    80557,
+    80558,
+    80559,
+    80560,
+    80561,
+    80562,
+    80563,
+    80564,
+    80565,
+    80566,
+    80567,
+    80568,
+    80569,
+    80570,
+    80571,
+    80572,
+    80573,
+    80574,
+    80575,
+    80576,
+    80577,
+    80578,
+    80579,
+    80580,
+    80581,
+    80582,
+    80583,
+    80584,
+    80585,
+    80586,
+    80587,
+    80588,
+    80589,
+    80590,
+    80591,
+    80592,
+    80593,
+    80594,
+    80595,
+    80596,
+    80597,
+    80598,
+    80599
+  ],
+  "smoke_seeds": [
+    90018,
+    90019
+  ],
+  "arms": {
+    "at_once": {
+      "grace": 0,
+      "warns": false
+    },
+    "warn_2": {
+      "grace": 2,
+      "warns": true
+    },
+    "warn_7": {
+      "grace": 7,
+      "warns": true
+    },
+    "warn_14": {
+      "grace": 14,
+      "warns": true
+    },
+    "silent_7": {
+      "grace": 7,
+      "warns": false
+    },
+    "silent_14": {
+      "grace": 14,
+      "warns": false
+    }
+  },
+  "gates": [
+    {
+      "id": "she-hears-it-from-him",
+      "claim": "Warned a week ahead, he tells her himself in at least 35 more stories in 100 than if the Newscaster waits as long and says nothing",
+      "metric": "from_johnny",
+      "arm": "warn_7",
+      "op": ">=",
+      "threshold": 35.0,
+      "min_seed_share": 0.0,
+      "minus": "silent_7"
+    },
+    {
+      "id": "her-faith",
+      "claim": "She has faith in him at least 5 points more of the time",
+      "metric": "faith",
+      "arm": "warn_7",
+      "op": ">=",
+      "threshold": 5.0,
+      "min_seed_share": 0.0,
+      "minus": "silent_7"
+    },
+    {
+      "id": "he-carries-less",
+      "claim": "He carries at least 3% less of the blow",
+      "metric": "peace",
+      "arm": "warn_7",
+      "op": ">=",
+      "threshold": 3.0,
+      "min_seed_share": 0.0,
+      "minus": "silent_7"
+    },
+    {
+      "id": "not-her-evenings",
+      "claim": "But her evenings are less than 2 points better",
+      "metric": "home",
+      "arm": "warn_7",
+      "op": "<=",
+      "threshold": 2.0,
+      "min_seed_share": 0.0,
+      "minus": "silent_7"
+    },
+    {
+      "id": "two-days-are-enough",
+      "claim": "Two days' warning does at least 7 points more for her faith than airing it at once",
+      "metric": "faith",
+      "arm": "warn_2",
+      "op": ">=",
+      "threshold": 7.0,
+      "min_seed_share": 0.0,
+      "minus": "at_once"
+    },
+    {
+      "id": "longer-hardly-helps",
+      "claim": "Two weeks do less than 4 points more for it than two days",
+      "metric": "faith",
+      "arm": "warn_14",
+      "op": "<=",
+      "threshold": 4.0,
+      "min_seed_share": 0.0,
+      "minus": "warn_2"
+    }
+  ],
+  "sensitivity": [
+    {
+      "assumption": "how often he heeds the warning",
+      "gate": "she-hears-it-from-him",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "heeds",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the time he is given he lets go by",
+      "gate": "she-hears-it-from-him",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "puts_off",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "she-hears-it-from-him",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "she-hears-it-from-him",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often he heeds the warning",
+      "gate": "her-faith",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "heeds",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the time he is given he lets go by",
+      "gate": "her-faith",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "puts_off",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "her-faith",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "her-faith",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often he heeds the warning",
+      "gate": "he-carries-less",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "heeds",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the time he is given he lets go by",
+      "gate": "he-carries-less",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "puts_off",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "he-carries-less",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "he-carries-less",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often he heeds the warning",
+      "gate": "not-her-evenings",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "heeds",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the time he is given he lets go by",
+      "gate": "not-her-evenings",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "puts_off",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "not-her-evenings",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "not-her-evenings",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often he heeds the warning",
+      "gate": "two-days-are-enough",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "heeds",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the time he is given he lets go by",
+      "gate": "two-days-are-enough",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "puts_off",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "two-days-are-enough",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "two-days-are-enough",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how often he heeds the warning",
+      "gate": "longer-hardly-helps",
+      "authored": 0.8,
+      "values": [
+        0.4,
+        0.8,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "heeds",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much of the time he is given he lets go by",
+      "gate": "longer-hardly-helps",
+      "authored": 0.5,
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "ours": [
+          "puts_off",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how much the crash weighs, where an ordinary mistake weighs 2",
+      "gate": "longer-hardly-helps",
+      "authored": 30.0,
+      "values": [
+        10.0,
+        30.0,
+        100.0
+      ],
+      "set": {
+        "dial": [
+          "stakes",
+          "VALUE"
+        ]
+      }
+    },
+    {
+      "assumption": "how readily he opens up when asked, before shame",
+      "gate": "longer-hardly-helps",
+      "authored": 0.5,
+      "values": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "set": {
+        "dial": [
+          "opens",
+          "VALUE"
+        ]
+      }
+    }
+  ]
+}

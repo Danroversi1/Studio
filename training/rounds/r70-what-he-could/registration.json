@@ -1,0 +1,21 @@
+{
+  "round_sha256": "71f1882907d991e12161bbd808e2d04eab7fb026d632b73a3cc056894b1ec457",
+  "simulator_sha256": {
+    "sims/what_he_could.py": "eae7a7660bb817fbdc237910f140f14ac004413941de7b9c1aab0c5f639f13aa",
+    "sims/real_deadlines.py": "bd94bf83afcdcf924b5b035f86ad4476f307f7c82daeaf024d81ffd6316cf3fb",
+    "sims/armands_desk.py": "b4a43865815b8bc08414b71933c307a0c589d6eb4fa3b2a4fc421598281e76a0",
+    "sims/armand_learns.py": "cd341ef44aacc9a79c6918c562ddbd948345f9c11fa14b725191d95826099f6e",
+    "sims/lab_env.py": "4475724c1ca2444287ffb66bd96359df72ea40335f29b8b13e27e602dbe1eb55",
+    "trainloop/restarts.py": "b3657b8b4021a6f1c5b22915717f3669ad406dd39d5a35661ee6f695476c0fc2",
+    "trainloop/learn.py": "3d5c5e581f03c26d0a0eb81be3f88b7033208ed88b18bad0c4047245e40ad88f",
+    "sims/launch_weeks.py": "43541fe28e9d8b7c65261f9c42c0b60f8ac0a81fb8171703a51917a7da98a192",
+    "sims/the_middle.py": "b0ddd353cbd3f729aa011a76c0637370604e9f3a6ff164865161208fa2e294ae",
+    "sims/responsibility.py": "fd156030ab1eae0df03c06cef232ddd24be29190f22684bde1f18958877f7cd6",
+    "sims/the_chain.py": "22a71130fc2c0056177a7749d0f9fe9ace196b5e6df1bb35538f6fe385ba9bb4",
+    "sims/at_work.py": "c86be63175a62b39adfc547262646c7496495efca9633f52b26522e015c98d54",
+    "sims/kept_offers.py": "b3756715904dec65412238e2cca84c4717acd7384b5c11a60adf6f266572ae60",
+    "sims/round24.py": "b99134b66fcd6a39d8258b284b4841426c84d0af5231dcd04f5cfc1e865c4164",
+    "checkpoints/r69-armand-learns.json": "de1ae6802976f435f3ef862d248923fa2a9ef3d5265cc0e97991eba153669e75"
+  },
+  "registration_id": "7396a2f9c1d89e79"
+}

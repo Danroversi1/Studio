@@ -1,0 +1,7 @@
+{
+  "round_sha256": "b287911f6392da7393e341ee8b6b5262d86b735331ac8c6af595b73d785098b6",
+  "simulator_sha256": {
+    "sims/looks_ahead.py": "81093a1854815c88a73559d6b43ab66f3a8cff4bba150fb750a98e3d66ba0b37"
+  },
+  "registration_id": "ac5f9b75ea9c6746"
+}

@@ -1,0 +1,8 @@
+{
+  "round_sha256": "18b7fdb41a882f01e524295fc50d950961270fd07c0c94910c49ed58649497ad",
+  "simulator_sha256": {
+    "sims/not_knowing.py": "02f1d7bc27c84b3b2f479d3da054b8474262ab0663dc2573fdf8d7e1795ff435",
+    "sims/their_own_eyes.py": "355373de7808f7df978551b9aa5648ee2aceed3a41992b41f0f63843788c7026"
+  },
+  "registration_id": "f5a586f5a7e40b41"
+}

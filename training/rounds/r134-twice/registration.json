@@ -1,0 +1,10 @@
+{
+  "round_sha256": "3ccb378ba53be7eba6d6dd8dedc4aa9974572819dea4682cf98779f1904d6569",
+  "simulator_sha256": {
+    "sims/twice.py": "e5c1714f007d7f0d7cff78e8b5e9479b363564c737cabbb08a58feaf27bf0fe1",
+    "sims/another_event.py": "8b226ff5b8c0f5fcaf682a42c3a92bf1400598f1e936ba751d42e9534046e65f",
+    "sims/who_is_left.py": "0db1ee3adc272725fbb6ca9399ae42d2db85140346eb6b6083517fd4f00aca2b",
+    "sims/each_fix.py": "3bca64ca4840e7bbc23acbf0dccd50e1bdf09d4a395d60c20fd275b230b8a647"
+  },
+  "registration_id": "234334dad7f44b63"
+}
