@@ -104,3 +104,4 @@
 {"round": "r140-how-consistent-she-is", "at": "2026-12-31T16:09:15+00:00", "registration_id": "8cacd1520d31e83d", "python": "3.12.3", "results_sha256": "50370f15365fdbc94f86806d54fad3e5d9169c257299dd37a67963fd63e5c3d2", "passed": false}
 {"round": "r141-a-season", "at": "2026-12-31T19:05:29+00:00", "registration_id": "01a816f3058a90a1", "python": "3.12.3", "results_sha256": "026306ccbc3402424435464e03df369bb39fed9e820b9301d3ed8de70619142e", "passed": true}
 {"round": "r142-six-people", "at": "2026-12-31T22:16:17+00:00", "registration_id": "eff403d3edefa70a", "python": "3.12.3", "results_sha256": "9b50d643dcbaeeb8419a2f55a7c8d6e5a621ad6353dce87921439e0c924f37d6", "passed": false}
+{"round": "r143-the-films-ties", "at": "2027-01-01T00:08:45+00:00", "registration_id": "642337942869c4dd", "python": "3.12.3", "results_sha256": "eb1db6dccadd2a143bc01144f7257ac913238d69a0df59c6e3729df83b848c97", "passed": false}
