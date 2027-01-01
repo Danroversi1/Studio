@@ -20,7 +20,7 @@ from .spec import ROOT, PrivateFilesMissing, RoundError
 
 NEARLY = 0.001
 # Numbers that count which of two equal things comes out on top, so that rounding alone decides many of them. No mark uses them.
-TIES = {"r138-partly-the-same": ("twins_one",)}    # two people about whom this way of knowing says the same
+TIES = {name: ("twins_one",) for name in ("r137-kept-lives", "r138-partly-the-same")}    # two people about whom this way of knowing says the same
 
 
 def without_ties(name, x):
