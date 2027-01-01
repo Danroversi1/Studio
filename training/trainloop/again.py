@@ -19,6 +19,7 @@ from .__main__ import execute
 from .spec import ROOT, PrivateFilesMissing, RoundError
 
 NEARLY = 0.001
+SELDOM = 0.03         # of the histories may take another course, see `another_course`
 # Numbers that count which of two equal things comes out on top, so that rounding alone decides many of them. No mark uses them.
 TIES = {name: ("twins_one",) for name in ("r137-kept-lives", "r138-partly-the-same")}    # two people about whom this way of knowing says the same
 
@@ -66,6 +67,38 @@ def same_but_for_rounding(saved, new):
     return f"{len(off)} of {count} numbers differ, by at most {max(off, default=0):.6f}"
 
 
+def another_course(saved, new):
+    """In a world where people choose between nearly equal things, one last digit can send a whole history another way.
+
+    Still the same result if that happened to at most SELDOM of the histories, every other history is the same but for rounding, every
+    verdict is the same, and no average moved by more than half its standard error. Asked only after `same_but_for_rounding` said no."""
+    def verdicts(x):
+        return ([(g["id"], g["passed"]) for g in x["score"]["gates"]], [[p["verdict"] for p in s["points"]] for s in x.get("sensitivity", [])])
+
+    if verdicts(saved) != verdicts(new) or saved.get("checkpoint_sha256") != new.get("checkpoint_sha256"):
+        return None
+    strayed, count, most = 0, 0, 0.0
+    for arm, lives in saved["results"].items():
+        if lives.keys() != new["results"][arm].keys():
+            return None
+        for seed, before in lives.items():
+            off, _ = apart(before, new["results"][arm][seed])
+            if off is None:
+                return None
+            strayed, count = strayed + (max(off, default=0) > NEARLY), count + 1
+        for metric in next(iter(lives.values())):
+            before, after = ([life[metric] for life in x["results"][arm].values()] for x in (saved, new))
+            if before != after:
+                error = statistics.stdev(before) / len(before) ** 0.5 if len(before) > 1 else 0.0
+                moved = abs(statistics.fmean(before) - statistics.fmean(after))
+                if moved > max(error / 2, NEARLY):
+                    return None
+                most = max(most, moved / error if error else 0.0)
+    if strayed > SELDOM * count:
+        return None
+    return f"{strayed} of {count} histories took another course, no average moved by more than {most:.2f} of its standard error"
+
+
 def main(name):
     design = spec.load(name)
     spec.check_registered(name)
@@ -83,6 +116,10 @@ def main(name):
         if name in TIES:
             print("left out, because ties decide them:", *TIES[name])
         print(f"REPRODUCED EXCEPT FOR ROUNDING {digest[:16]}: {rounding}")
+        return 0
+    course = another_course(old, new)
+    if course:
+        print(f"REPRODUCED, THOUGH NOT EVERY HISTORY {digest[:16]}: {course}; every verdict is the same")
         return 0
     print("DIFFERENT RESULT", digest[:16])
     return 1

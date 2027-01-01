@@ -27,5 +27,21 @@ class Ties(unittest.TestCase):
         self.assertIsNone(again.same_but_for_rounding(old, new))
 
 
+class AnotherCourse(unittest.TestCase):
+    def result(self, strays=0, by=5.0, passed=True, verdict="holds"):
+        lives = {str(i): {"gain": float(i % 7), "asked": float(i % 5)} for i in range(100)}
+        for i in range(strays):
+            lives[str(i)] = {"gain": lives[str(i)]["gain"] + by, "asked": 4.0 - lives[str(i)]["asked"]}
+        return {"score": {"gates": [{"id": "g", "passed": passed}]}, "results": {"main": lives},
+                "sensitivity": [{"points": [{"verdict": verdict}]}], "checkpoint_sha256": "x"}
+
+    def test_a_stray_history_is_told_and_allowed(self):
+        self.assertIn("2 of 100", again.another_course(self.result(), self.result(2)))
+
+    def test_anything_more_is_a_different_result(self):
+        for other in (self.result(4), self.result(2, by=50.0), self.result(2, passed=False), self.result(2, verdict="unclear")):
+            self.assertIsNone(again.another_course(self.result(), other))
+
+
 if __name__ == "__main__":
     unittest.main()
